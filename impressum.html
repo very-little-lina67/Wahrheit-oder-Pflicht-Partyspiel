@@ -128,6 +128,7 @@
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
+                <button type="button" id="btn-nl" onclick="setLang('nl')">🇳🇱 Nederlands</button>
             </div>
         </header>
 
@@ -247,6 +248,70 @@
             </div>
         </div>
 
+                <div id="content-nl" class="lang-block">
+            <div class="card">
+                <h2>Gegevens overeenkomstig § 5 TMG / § 18 MStV</h2>
+                <p><strong>Exploitant van de website:</strong></p>
+                <p>
+                    Christian Heinrich<br>
+                    Robert-Koch-Str. 7<br>
+                    26133 Oldenburg<br>
+                    Duitsland
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Contact</h2>
+                <p>
+                    E-mail: <a href="mailto:info@omoflow.de">info@omoflow.de</a><br>
+                    Telefoon: <a href="tel:+4915565338830">+49 155 65338830</a><br>
+                    Website: <a href="https://www.wop.omoflow.de">https://www.wop.omoflow.de</a>
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Verantwoordelijk voor de inhoud volgens § 18 Abs. 2 MStV</h2>
+                <p>
+                    Christian Heinrich<br>
+                    Robert-Koch-Str. 7<br>
+                    26133 Oldenburg<br>
+                    Duitsland
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Disclaimer</h2>
+                <p>
+                    De inhoud van deze website is met de grootst mogelijke zorg samengesteld. Wij kunnen echter geen garantie geven voor de juistheid, volledigheid of actualiteit van de inhoud.
+                </p>
+                <p>
+                    Als dienstverlener zijn wij volgens § 7 Abs. 1 TMG verantwoordelijk voor eigen inhoud op deze pagina’s volgens de algemene wetten. Volgens §§ 8 tot 10 TMG zijn wij als dienstverlener echter niet verplicht om doorgegeven of opgeslagen informatie van derden te controleren of te onderzoeken op omstandigheden die op een onrechtmatige activiteit wijzen.
+                </p>
+                <p>
+                    De taken en spellen die in Waarheid of Opdracht worden aangeboden, dienen uitsluitend ter vermaak. Het gebruik van de app en deelname aan taken geschiedt uitdrukkelijk op eigen risico en verantwoordelijkheid van de deelnemende spelers.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Aansprakelijkheid voor links</h2>
+                <p>
+                    Ons aanbod bevat links naar externe websites van derden waarop wij geen invloed hebben. Daarom kunnen wij voor deze externe inhoud geen aansprakelijkheid aanvaarden. Voor de inhoud van de gelinkte pagina’s is altijd de betreffende aanbieder of exploitant verantwoordelijk. De gelinkte pagina’s zijn op het moment van linken gecontroleerd op mogelijke rechtsinbreuken. Onrechtmatige inhoud was op dat moment niet herkenbaar.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Geschillenbeslechting (EU-consumenten)</h2>
+                <p>
+                    De Europese Commissie biedt een platform voor onlinegeschillenbeslechting (ODR):
+                    <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr/</a>
+                </p>
+                <p>
+                    Wij zijn niet verplicht en in beginsel niet bereid deel te nemen aan een geschillenbeslechtingsprocedure voor een consumentenarbitragecommissie.
+                </p>
+            </div>
+        </div>
+
+
         <footer>
             <a href="index.html">Spiel</a> ·
             <a href="regelwerk.html">Regelwerk</a> ·
@@ -258,40 +323,33 @@
         function setLang(lang) {
             const de = document.getElementById('content-de');
             const en = document.getElementById('content-en');
+            const nl = document.getElementById('content-nl');
             const bDe = document.getElementById('btn-de');
             const bEn = document.getElementById('btn-en');
-            const nav = document.getElementById('nav-back');
-            const title = document.getElementById('page-title');
-            const sub = document.getElementById('page-sub');
-
+            const bNl = document.getElementById('btn-nl');
+            [de, en, nl].forEach(function (el) { if (el) el.classList.remove('visible'); });
+            [bDe, bEn, bNl].forEach(function (el) { if (el) el.classList.remove('active'); });
             if (lang === 'en') {
-                de.classList.remove('visible');
-                en.classList.add('visible');
-                bDe.classList.remove('active');
-                bEn.classList.add('active');
+                if (en) en.classList.add('visible');
+                if (bEn) bEn.classList.add('active');
                 document.documentElement.lang = 'en';
-                if (nav) nav.textContent = '← Back to game';
-                if (title) title.textContent = '📋 Legal Notice (Imprint)';
-                if (sub) sub.textContent = 'Truth or Dare – Multiplayer Party Game';
-                try { localStorage.setItem('wop_legal_lang', 'en'); } catch (e) {}
+            } else if (lang === 'nl') {
+                if (nl) nl.classList.add('visible');
+                if (bNl) bNl.classList.add('active');
+                document.documentElement.lang = 'nl';
             } else {
-                en.classList.remove('visible');
-                de.classList.add('visible');
-                bEn.classList.remove('active');
-                bDe.classList.add('active');
+                if (de) de.classList.add('visible');
+                if (bDe) bDe.classList.add('active');
                 document.documentElement.lang = 'de';
-                if (nav) nav.textContent = '← Zurück zum Spiel';
-                if (title) title.textContent = '📋 Impressum';
-                if (sub) sub.textContent = 'Wahrheit oder Pflicht – Multiplayer-Partyspiel';
-                try { localStorage.setItem('wop_legal_lang', 'de'); } catch (e) {}
             }
+            try { localStorage.setItem('wop_legal_lang', lang); } catch (e) {}
         }
         (function init() {
             let pref = 'de';
             try {
-                pref = localStorage.getItem('wop_legal_lang') || localStorage.getItem('lang') || 'de';
+                pref = localStorage.getItem('wop_legal_lang') || localStorage.getItem('wop_lang') || localStorage.getItem('lang') || 'de';
             } catch (e) {}
-            setLang(pref === 'en' ? 'en' : 'de');
+            setLang(pref === 'en' || pref === 'nl' ? pref : 'de');
         })();
     </script>
 </body>

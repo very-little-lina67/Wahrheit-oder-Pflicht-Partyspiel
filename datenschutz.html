@@ -138,6 +138,7 @@
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
+                <button type="button" id="btn-nl" onclick="setLang('nl')">🇳🇱 Nederlands</button>
             </div>
         </header>
 
@@ -274,6 +275,79 @@
             </div>
         </div>
 
+                <div id="content-nl" class="lang-block">
+            <div class="card">
+                <h2>1. Verantwoordelijke</h2>
+                <p>
+                    Verantwoordelijke voor de gegevensverwerking in de zin van de AVG is:<br><br>
+                    <strong>Christian Heinrich</strong><br>
+                    Robert-Koch-Str. 7<br>
+                    26133 Oldenburg<br>
+                    Duitsland<br><br>
+                    E-mail: <a href="mailto:info@omoflow.de">info@omoflow.de</a><br>
+                    Telefoon: <a href="tel:+4915565338830">+49 155 65338830</a>
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>2. Welke gegevens worden verwerkt?</h2>
+                <p>Voor het gebruik van het partyspel verwerken wij de volgende gegevens:</p>
+                <ul>
+                    <li><strong>Accountgegevens:</strong> e-mailadres, gebruikersnaam, wachtwoord (versleuteld/gehasht)</li>
+                    <li><strong>Spelvoortgang:</strong> XP, level, munten, reeksen, badges, jokers, shop-items, thema’s</li>
+                    <li><strong>Communicatie:</strong> chatberichten (openbaar/privé) en vriendschapsverzoeken tijdens het gebruik</li>
+                    <li><strong>Technische gegevens:</strong> IP-adres (tijdelijk in serverlogs), browsersessie, socket-verbinding voor multiplayer</li>
+                    <li><strong>Optioneel:</strong> feedbackberichten die je zelf verstuurt (inclusief technische diagnoserapporten bij foutmeldingen)</li>
+                </ul>
+                <p class="note">Er worden geen advertentie- of trackingcookies van derden gebruikt. Geen US-cloudproviders voor account- of spelgegevens.</p>
+            </div>
+
+            <div class="card">
+                <h2>3. Rechtsgrondslagen</h2>
+                <ul>
+                    <li><strong>Art. 6 lid 1 lit. b AVG</strong> – uitvoering van de gebruiksovereenkomst (account, multiplayer, shop, voortgang)</li>
+                    <li><strong>Art. 6 lid 1 lit. f AVG</strong> – gerechtvaardigd belang (stabiliteit, beveiliging, misbruikpreventie, serverlogs)</li>
+                    <li><strong>Art. 6 lid 1 lit. a AVG</strong> – toestemming, voor zover je vrijwillig feedback of optionele gegevens deelt</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>4. Hosting &amp; gegevensopslag op eigen server (geen US-cloudtransfer)</h2>
+                <p>
+                    De applicatie, databases en websockets draaien op een <strong>eigen serverinfrastructuur</strong>.
+                    Account- en spelgegevens worden niet naar Amerikaanse cloudproviders (zoals Firebase/Google) overgedragen.
+                    Technische logbestanden dienen uitsluitend voor foutanalyse en beveiliging en worden niet voor reclame gebruikt.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>5. Bewaartermijn &amp; accountverwijdering</h2>
+                <p>
+                    Account- en voortgangsgegevens blijven bewaard zolang je account bestaat.
+                    Je kunt je account in de app permanent verwijderen; bijbehorende persoonsgegevens worden dan gewist, voor zover geen wettelijke bewaarplichten gelden.
+                    Serverlogs worden na een korte periode geroteerd/gewist.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>6. Jouw rechten</h2>
+                <p>Je hebt onder de AVG onder meer recht op:</p>
+                <ul>
+                    <li>Inzage (Art. 15)</li>
+                    <li>Rectificatie (Art. 16)</li>
+                    <li>Wissing (Art. 17)</li>
+                    <li>Beperking van de verwerking (Art. 18)</li>
+                    <li>Gegevensoverdraagbaarheid (Art. 20)</li>
+                    <li>Bezwaar (Art. 21)</li>
+                </ul>
+                <p>
+                    Neem contact op via <a href="mailto:info@omoflow.de">info@omoflow.de</a>.
+                    Daarnaast heb je het recht een klacht in te dienen bij een toezichthoudende autoriteit.
+                </p>
+            </div>
+        </div>
+
+
         <footer>
             <a href="index.html">Spiel</a> ·
             <a href="regelwerk.html">Regelwerk</a> ·
@@ -285,40 +359,33 @@
         function setLang(lang) {
             const de = document.getElementById('content-de');
             const en = document.getElementById('content-en');
+            const nl = document.getElementById('content-nl');
             const bDe = document.getElementById('btn-de');
             const bEn = document.getElementById('btn-en');
-            const nav = document.getElementById('nav-back');
-            const title = document.getElementById('page-title');
-            const sub = document.getElementById('page-sub');
-
+            const bNl = document.getElementById('btn-nl');
+            [de, en, nl].forEach(function (el) { if (el) el.classList.remove('visible'); });
+            [bDe, bEn, bNl].forEach(function (el) { if (el) el.classList.remove('active'); });
             if (lang === 'en') {
-                de.classList.remove('visible');
-                en.classList.add('visible');
-                bDe.classList.remove('active');
-                bEn.classList.add('active');
+                if (en) en.classList.add('visible');
+                if (bEn) bEn.classList.add('active');
                 document.documentElement.lang = 'en';
-                if (nav) nav.textContent = '← Back to game';
-                if (title) title.textContent = '🔒 Privacy Policy';
-                if (sub) sub.textContent = 'Truth or Dare – Multiplayer Party Game';
-                try { localStorage.setItem('wop_legal_lang', 'en'); } catch (e) {}
+            } else if (lang === 'nl') {
+                if (nl) nl.classList.add('visible');
+                if (bNl) bNl.classList.add('active');
+                document.documentElement.lang = 'nl';
             } else {
-                en.classList.remove('visible');
-                de.classList.add('visible');
-                bEn.classList.remove('active');
-                bDe.classList.add('active');
+                if (de) de.classList.add('visible');
+                if (bDe) bDe.classList.add('active');
                 document.documentElement.lang = 'de';
-                if (nav) nav.textContent = '← Zurück zum Spiel';
-                if (title) title.textContent = '🔒 Datenschutzerklärung';
-                if (sub) sub.textContent = 'Wahrheit oder Pflicht – Multiplayer-Partyspiel';
-                try { localStorage.setItem('wop_legal_lang', 'de'); } catch (e) {}
             }
+            try { localStorage.setItem('wop_legal_lang', lang); } catch (e) {}
         }
         (function init() {
             let pref = 'de';
             try {
-                pref = localStorage.getItem('wop_legal_lang') || localStorage.getItem('lang') || 'de';
+                pref = localStorage.getItem('wop_legal_lang') || localStorage.getItem('wop_lang') || localStorage.getItem('lang') || 'de';
             } catch (e) {}
-            setLang(pref === 'en' ? 'en' : 'de');
+            setLang(pref === 'en' || pref === 'nl' ? pref : 'de');
         })();
     </script>
 </body>
