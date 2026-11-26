@@ -1,6 +1,20 @@
-# Changelog: Truth or Dare
+# Changelog: Truth or Dare Party Game
 
-All notable changes to this project are documented in this file in a precise, technical style.
+All notable changes to this project are documented in this file.
+
+---
+
+## [2.0.37] - 2026-11-26
+
+### New Features / Improvements
+- **Dutch language (NL) added (`js/app.js`, `index.html`):**
+  - Full UI translations for Dutch (`translations.nl`) including wheel sectors, auth, lobby, shop, status, feedback and admin texts.
+  - Language selectors extended with “🇳🇱 Nederlands” (auth select and app select).
+  - `changeLanguage` / localStorage now accept `nl`; legal footer labels for NL added.
+  - Title and fallbacks adjusted so starting a lobby and normal play continue to work stably.
+
+### Misc
+- Version **2.0.37**; cache-busting `?v=2.0.37`; Service Worker cache **`wop-party-v13`**.
 
 ---
 

@@ -4,6 +4,20 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.37] - 2026-11-26
+
+### New Features / Improvements
+- **Niederländische Sprache (NL) hinzugefügt (`js/app.js`, `index.html`):**
+  - Vollständige UI-Übersetzungen für Niederländisch (`translations.nl`) inklusive Rad-Sektoren, Auth, Lobby, Shop, Status, Feedback und Admin-Texte.
+  - Sprachauswahl um Option „🇳🇱 Nederlands“ erweitert (Auth-Select und App-Select).
+  - `changeLanguage` / LocalStorage akzeptieren jetzt `nl`; Legal-Footer-Labels für NL ergänzt.
+  - Titel und Fallbacks angepasst, sodass Lobby starten und normales Spielen weiterhin stabil funktionieren.
+
+### Misc
+- Version **2.0.37**; Cache-Busting `?v=2.0.37`; Service-Worker-Cache **`wop-party-v13`**.
+
+---
+
 ## [2.0.36] - 2026-11-06
 
 ### New Features / Improvements
