@@ -134,7 +134,7 @@
 
         <header>
             <h1 id="page-title">🔒 Datenschutzerklärung</h1>
-            <p id="page-sub">Wahrheit oder Pflicht – Multiplayer-Partyspiel (www.wop.omoflow.de)</p>
+            <p id="page-sub">Wahrheit oder Pflicht – Multiplayer-Partyspiel (www.wop.omoflow.de) · Stand v2.0.41</p>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
@@ -167,6 +167,12 @@
                     <li><strong>Echtzeit- & Sitzungsdaten:</strong> Online-Präsenz (verbunden via WebSocket), aktuelle Lobby-ID, temporäre Aktionen und Nachrichten während einer Spielrunde.</li>
                     <li><strong>Freundesliste & DMs:</strong> Verknüpfungen befreundeter Spieler, Chatverläufe zwischen zwei Nutzern sowie offene Freundschaftsanfragen.</li>
                     <li><strong>Server-Logdaten:</strong> Beim Aufruf der Website erfasst der Webserver (Nginx) technisch notwendige Zugriffsdaten (IP-Adresse, Datum/Uhrzeit, Browser-User-Agent, aufgerufene URL) zur Fehleranalyse und Gewährleistung der Serversicherheit.</li>
+                    <li><strong>Moderation &amp; Missbrauchsschutz:</strong>
+                        Zur Durchsetzung der Spielregeln speichern wir bei Login, Registrierung und App-Start die zuletzt genutzte <strong>Netzwerk-Adresse (IP)</strong> am Benutzerkonto.
+                        Admins und Master können Verwarnungen (mit optionalem Grund und Zeitstempel) und Kontosperren (Bann) verhängen.
+                        Bei einem Bann kann die zugehörige Netzwerk-Adresse gesperrt werden, damit von derselben Verbindung keine neuen Accounts angelegt bzw. genutzt werden können.
+                        Im Admin-Bereich sehen berechtigte Moderatoren nur, <em>ob</em> Konten dieselbe Netzwerk-Kennung teilen (z.&nbsp;B. Hinweis „Selbe IP wie …“), <strong>nicht</strong> die technische IP-Adresse in Klartext in der Benutzeroberfläche.
+                    </li>
                 </ul>
             </div>
 
@@ -174,7 +180,7 @@
                 <h2>3. Rechtsgrundlagen</h2>
                 <ul>
                     <li><strong>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung):</strong> Zur Bereitstellung des Spiels, deines Benutzerkontos, der Lobbys und Spielfunktionen.</li>
-                    <li><strong>Art. 6 Abs. 1 lit. f DSGVO (Berechtigtes Interesse):</strong> Zur Abwehr von Missbrauch, Gewährleistung der Serverstabilität und Bereitstellung verschlüsselter Datenübertragung.</li>
+                    <li><strong>Art. 6 Abs. 1 lit. f DSGVO (Berechtigtes Interesse):</strong> Zur Abwehr von Missbrauch und Regelverstößen (inkl. Verwarnungen, Kontosperren und netzwerkbezogener Sperren), Gewährleistung der Serverstabilität und Bereitstellung verschlüsselter Datenübertragung.</li>
                     <li><strong>Art. 6 Abs. 1 lit. a DSGVO (Einwilligung):</strong> Bei freiwilligem Absenden von Feedback oder Supportanfragen.</li>
                 </ul>
             </div>
@@ -193,7 +199,9 @@
                 <h2>5. Speicherdauer & Kontolöschung</h2>
                 <ul>
                     <li><strong>Kontodaten:</strong> Bleiben gespeichert, solange dein Account aktiv ist. Du kannst dein Konto jederzeit in den Kontoeinstellungen dauerhaft löschen lassen.</li>
-                    <li><strong>Lobby- & Spieldaten:</strong> Lobbys und flüchtige Spielzüge sind temporär und werden nach Verlassen bzw. Abschluss der Runde aus dem Arbeitsspeicher entfernt.</li>
+                    <li><strong>Lobby- &amp; Spieldaten:</strong> Lobbys und flüchtige Spielzüge sind temporär und werden nach Verlassen bzw. Abschluss der Runde aus dem Arbeitsspeicher entfernt.</li>
+                    <li><strong>Netzwerk-Adresse am Konto (last IP):</strong> Wird bei Anmeldung bzw. App-Start aktualisiert und mit dem Konto gespeichert, solange das Konto besteht; bei Kontolöschung wird sie entfernt.</li>
+                    <li><strong>Verwarnungen &amp; Bann:</strong> Verwarnungshistorie und Bann-Status bleiben am Konto, solange es existiert bzw. die Maßnahme aktiv ist. Netzwerk-Sperren (IP-Bans) bleiben aktiv, bis ein Admin/Master sie aufhebt oder die damit verbundene Maßnahme entfällt.</li>
                     <li><strong>Logdaten:</strong> Werden rollierend nach maximal 14 Tagen gelöscht oder anonymisiert.</li>
                 </ul>
             </div>
@@ -238,6 +246,12 @@
                     <li><strong>Real-time & session data:</strong> Online presence (connected via WebSocket), active lobby ID, temporary in-game actions and round messages.</li>
                     <li><strong>Friends list & direct messages:</strong> Friend connections, 1-on-1 chats, and pending friend requests.</li>
                     <li><strong>Server log data:</strong> Standard web server logs (IP address, timestamp, browser user-agent, requested URL) collected by Nginx for security and troubleshooting purposes.</li>
+                    <li><strong>Moderation &amp; abuse prevention:</strong>
+                        To enforce the rules we store the last used <strong>network address (IP)</strong> on the user account at login, registration and app start.
+                        Admins and masters may issue warnings (optional reason and timestamp) and account bans.
+                        A ban may also block the associated network address so that new accounts cannot be created or used from the same connection.
+                        In the admin area, authorised moderators only see <em>whether</em> accounts share the same network identifier (e.g. “Same IP as …”), <strong>not</strong> the raw IP address in the user interface.
+                    </li>
                 </ul>
             </div>
 
@@ -245,7 +259,7 @@
                 <h2>3. Legal Bases</h2>
                 <ul>
                     <li><strong>Art. 6 (1) lit. b GDPR (Contract Performance):</strong> To operate the game, your profile, lobbies, and game sessions.</li>
-                    <li><strong>Art. 6 (1) lit. f GDPR (Legitimate Interest):</strong> To ensure server security, prevent abuse, and maintain stability.</li>
+                    <li><strong>Art. 6 (1) lit. f GDPR (Legitimate Interest):</strong> To prevent abuse and rule violations (including warnings, account bans and network-related blocks), ensure server security, and maintain stability.</li>
                     <li><strong>Art. 6 (1) lit. a GDPR (Consent):</strong> For voluntary feedback submissions or support inquiries.</li>
                 </ul>
             </div>
@@ -265,6 +279,8 @@
                 <ul>
                     <li><strong>Account data:</strong> Retained as long as your account exists. You may delete your account at any time in the profile settings.</li>
                     <li><strong>Lobby data:</strong> Transient in-game session data is cleared upon leaving or concluding a lobby.</li>
+                    <li><strong>Network address on the account (last IP):</strong> Updated at login or app start and stored with the account while it exists; removed when the account is deleted.</li>
+                    <li><strong>Warnings &amp; bans:</strong> Warning history and ban status remain on the account while it exists or the measure is active. Network blocks (IP bans) remain until an admin/master lifts them or the related measure ends.</li>
                     <li><strong>Log files:</strong> Automatically rotated and purged within 14 days.</li>
                 </ul>
             </div>
@@ -297,6 +313,12 @@
                     <li><strong>Spelvoortgang:</strong> XP, level, munten, reeksen, badges, jokers, shop-items, thema’s</li>
                     <li><strong>Communicatie:</strong> chatberichten (openbaar/privé) en vriendschapsverzoeken tijdens het gebruik</li>
                     <li><strong>Technische gegevens:</strong> IP-adres (tijdelijk in serverlogs), browsersessie, socket-verbinding voor multiplayer</li>
+                    <li><strong>Moderatie &amp; misbruikpreventie:</strong>
+                        Bij login, registratie en app-start slaan we het laatst gebruikte <strong>netwerkadres (IP)</strong> bij het account op.
+                        Admins en masters kunnen waarschuwingen (optionele reden en tijdstempel) en accountbans opleggen.
+                        Bij een ban kan het bijbehorende netwerkadres worden geblokkeerd, zodat vanaf dezelfde verbinding geen nieuwe accounts kunnen worden aangemaakt of gebruikt.
+                        In het adminpaneel zien bevoegde moderators alleen <em>of</em> accounts dezelfde netwerkidentificatie delen (bijv. „Zelfde IP als …“), <strong>niet</strong> het technische IP-adres in de gebruikersinterface.
+                    </li>
                     <li><strong>Optioneel:</strong> feedbackberichten die je zelf verstuurt (inclusief technische diagnoserapporten bij foutmeldingen)</li>
                 </ul>
                 <p class="note">Er worden geen advertentie- of trackingcookies van derden gebruikt. Geen US-cloudproviders voor account- of spelgegevens.</p>
@@ -306,7 +328,7 @@
                 <h2>3. Rechtsgrondslagen</h2>
                 <ul>
                     <li><strong>Art. 6 lid 1 lit. b AVG</strong> – uitvoering van de gebruiksovereenkomst (account, multiplayer, shop, voortgang)</li>
-                    <li><strong>Art. 6 lid 1 lit. f AVG</strong> – gerechtvaardigd belang (stabiliteit, beveiliging, misbruikpreventie, serverlogs)</li>
+                    <li><strong>Art. 6 lid 1 lit. f AVG</strong> – gerechtvaardigd belang (stabiliteit, beveiliging, misbruikpreventie inclusief waarschuwingen/bans en netwerkgerelateerde blokkades, serverlogs)</li>
                     <li><strong>Art. 6 lid 1 lit. a AVG</strong> – toestemming, voor zover je vrijwillig feedback of optionele gegevens deelt</li>
                 </ul>
             </div>
@@ -325,6 +347,8 @@
                 <p>
                     Account- en voortgangsgegevens blijven bewaard zolang je account bestaat.
                     Je kunt je account in de app permanent verwijderen; bijbehorende persoonsgegevens worden dan gewist, voor zover geen wettelijke bewaarplichten gelden.
+                    Het netwerkadres bij het account (laatste IP) wordt bij login of app-start bijgewerkt en verwijderd bij accountverwijdering.
+                    Waarschuwingshistorie en banstatus blijven bij het account zolang het bestaat of de maatregel actief is; IP-blokkades blijven tot opheffing door admin/master.
                     Serverlogs worden na een korte periode geroteerd/gewist.
                 </p>
             </div>
