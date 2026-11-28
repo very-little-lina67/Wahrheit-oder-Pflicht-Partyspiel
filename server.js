@@ -9,6 +9,7 @@ import { Server } from 'socket.io';
 import webpush from 'web-push';
 
 import dns from 'dns/promises';
+import crypto from 'crypto';
 import {
     initializeDatabase,
     dbRun,
@@ -86,13 +87,32 @@ function isMasterEmail(email) {
 /** Client-IP hinter Nginx/Proxy (X-Forwarded-For) oder Socket */
 function getClientIp(req) {
     try {
-        const xf = req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '';
+        const xf = req.headers['x-forwarded-for'] || '';
         if (xf) {
             const first = String(xf).split(',')[0].trim();
-            if (first) return first.slice(0, 64);
+            if (first && first !== 'unknown') return first.replace(/^::ffff:/, '').slice(0, 64);
         }
-        const ip = (req.socket && req.socket.remoteAddress) || req.ip || '';
+        const xr = req.headers['x-real-ip'] || '';
+        if (xr) return String(xr).trim().replace(/^::ffff:/, '').slice(0, 64);
+        if (req.ip) return String(req.ip).replace(/^::ffff:/, '').slice(0, 64);
+        const ip = (req.socket && req.socket.remoteAddress) || '';
         return String(ip || '').replace(/^::ffff:/, '').slice(0, 64);
+    } catch (_) {
+        return '';
+    }
+}
+
+function getSocketClientIp(socket) {
+    try {
+        const h = (socket && socket.handshake && socket.handshake.headers) || {};
+        const xf = h['x-forwarded-for'] || '';
+        if (xf) {
+            const first = String(xf).split(',')[0].trim();
+            if (first && first !== 'unknown') return first.replace(/^::ffff:/, '').slice(0, 64);
+        }
+        if (h['x-real-ip']) return String(h['x-real-ip']).trim().replace(/^::ffff:/, '').slice(0, 64);
+        const addr = (socket.handshake && socket.handshake.address) || (socket.conn && socket.conn.remoteAddress) || '';
+        return String(addr || '').replace(/^::ffff:/, '').slice(0, 64);
     } catch (_) {
         return '';
     }
@@ -721,6 +741,34 @@ app.post('/api/auth/login', async (req, res) => {
     }
 });
 
+
+app.post('/api/user/track-ip', async (req, res) => {
+    try {
+        const email = String((req.body && req.body.email) || '').trim().toLowerCase();
+        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const user = await getUserByEmail(email);
+        if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        const ip = getClientIp(req);
+        if (ip) {
+            await updateUserLastIp(email, ip);
+        }
+        // IP-Ban prüfen (nicht für Master)
+        if (ip && !isMasterEmail(email)) {
+            const ban = await isIpBanned(ip);
+            if (ban || user.banned) {
+                return res.status(403).json({
+                    error: 'Dieses Konto oder Netzwerk ist gesperrt.',
+                    banned: true,
+                    banReason: (user.banReason || (ban && ban.reason) || '')
+                });
+            }
+        }
+        res.json({ success: true, tracked: !!ip });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 app.get('/api/user/profile', async (req, res) => {
     try {
         const email = req.query.email;
@@ -1267,12 +1315,17 @@ app.get('/api/admin/users', async (req, res) => {
             return res.status(403).json({ error: 'Zugriff verweigert.' });
         }
         const users = await getAllUsers();
+        // crypto (top-level import)
         const enriched = users.map(user => {
             const email = String(user.email || '').trim().toLowerCase();
             const liveOnline = userSockets.has(email);
             const stored = normalizePresenceStatus(user.presenceStatus);
             const effective = !liveOnline ? 'offline' : stored;
             const liveLobby = liveOnline ? findLiveLobbyForUser(email) : '';
+            const rawIp = user.lastIp || '';
+            const ipMask = rawIp
+                ? ('ip:' + crypto.createHash('sha256').update(String(rawIp)).digest('hex').slice(0, 10))
+                : '';
             return {
                 ...user,
                 email,
@@ -1284,7 +1337,9 @@ app.get('/api/admin/users', async (req, res) => {
                         ? user.lastActive
                         : new Date(user.lastActive).toISOString())
                     : null,
-                lastIp: user.lastIp || '',
+                lastIp: ipMask,
+                _rawIp: rawIp,
+                hasIp: !!rawIp,
                 banned: Boolean(user.banned),
                 banReason: user.banReason || '',
                 bannedAt: user.bannedAt || '',
@@ -1293,21 +1348,27 @@ app.get('/api/admin/users', async (req, res) => {
                 warnNotes: user.warnNotes || '[]'
             };
         });
-        // Same-IP Verknüpfungen für Admin-Ansicht
         const ipMap = new Map();
         for (const u of enriched) {
-            const ip = String(u.lastIp || '').trim();
+            const ip = String(u._rawIp || '').trim();
             if (!ip) continue;
             if (!ipMap.has(ip)) ipMap.set(ip, []);
             ipMap.get(ip).push({ email: u.email, name: u.name, banned: u.banned });
         }
         for (const u of enriched) {
-            const ip = String(u.lastIp || '').trim();
+            const ip = String(u._rawIp || '').trim();
             const related = ip && ipMap.has(ip)
                 ? ipMap.get(ip).filter(x => x.email !== u.email)
                 : [];
-            u.sameIpAccounts = related;
+            u.sameIpAccounts = related.map(a => ({
+                name: a.name || a.email,
+                banned: !!a.banned
+            }));
             u.sameIpCount = related.length;
+            u.sameIpLabel = related.length
+                ? related.map(a => a.name || 'Spieler').slice(0, 5).join(', ')
+                : '';
+            delete u._rawIp;
         }
         res.json(enriched);
     } catch (err) {
@@ -1584,6 +1645,12 @@ io.on('connection', (socket) => {
         }
         userSockets.get(email).add(socket.id);
         socket.join(`user:${email}`);
+
+        // IP bei jedem Identify / App-Start aktualisieren (Session-Restore ohne erneuten Login)
+        try {
+            const sip = getSocketClientIp(socket);
+            if (sip) await updateUserLastIp(email, sip);
+        } catch (_) {}
 
         // Gespeicherten Presence-Status laden (manuelles Offline bleibt offline)
         let status = 'online';
