@@ -431,6 +431,7 @@
                 adminFbHead: "📥 Feedback:",
                 adminCloseBtn: "Schließen",
                 footerDiscord: "Profil öffnen",
+                footerDiscordHint: "Questions? Message me on Discord.",
                 discordCardTitle: "Discord Support",
                 discordCardSub: "Fragen zum Spiel? Schreib mir auf Discord.",
                 discordCardHint: 'Status aktualisiert sich automatisch. <span class="ds-online">Grün = online</span> · <span class="ds-idle">Gelb = abwesend</span> · <span class="ds-dnd">Rot = bitte nicht stören</span> · <span class="ds-offline">Grau = offline</span>.',
@@ -862,7 +863,7 @@
                 statStreak: "Dagelijkse reeks",
                 statTruth: "Waarheden",
                 statDare: "Opdrachten",
-                statTotal: "Totaal taken",
+                statTotal: "Taken totaal",
                 statJokersUsed: "Jokers gebruikt",
                 statJokersSkipUsed: "Skip-jokers gebruikt",
                 statJokersForceUsed: "Force-jokers gebruikt",
@@ -874,12 +875,12 @@
                 profileStatsHead: "📊 Statistieken",
                 profileBadgesHead: "🏆 Badges & trofeeën",
                 profileClose: "Sluiten",
-                accessoriesHead: "🛍️ Avatar-accessoires",
+                accessoriesHead: "🛍 Avatar-accessoires",
                 itemCrown: "Kroon",
                 itemGlasses: "Zonnebril",
-                itemHat: "Feestmuts",
+                itemHat: "Partyhoed",
                 itemBeard: "Snor",
-                itemSparkles: "Glitters",
+                itemSparkles: "Glitter",
                 itemHeadphones: "Koptelefoon",
                 itemUnicorn: "Eenhoorn",
                 itemCap: "Pet",
@@ -892,20 +893,20 @@
                 itemFlame: "Vlam",
                 itemCool: "Bril",
                 itemMoon: "Maan",
-                itemClover: "Klaver",
+                itemClover: "Klavertje",
                 itemTarget: "Doelwit",
                 itemPizza: "Pizza",
                 itemGamepad: "Controller",
                 itemRocket: "Raket",
                 itemDragon: "Draak",
-                itemIcecream: "IJsje",
-                itemTrophy: "Trofee",
+                itemIcecream: "IJs",
+                itemTrophy: "Beker",
                 profileEmotesHead: "🙂 Profiel-emoji's",
-                profileEmotesDesc: "Koop emoji's en selecteer ze als je profiel-avatar-emoji – niet als decoratie!",
+                profileEmotesDesc: "Koop emoji's en kies ze in je profiel als avatar-emoji – niet als decoratie!",
                 jokersHead: "🃏 Jokers",
-                jokersDesc: "Buy jokers to skip tasks or force other players to skip. Consumable – used up after one use!",
+                jokersDesc: "Koop jokers om taken over te slaan of andere spelers te forceren. Verbruiksartikel – na gebruik weg!",
                 jokerSkipName: "Skip-Joker",
-                jokerSkipDesc: "Sla je eigen taak over",
+                jokerSkipDesc: "Eigen taak overslaan",
                 jokerForceName: "Force-Skip-Joker",
                 jokerForceDesc: "Forceer de huidige speler om over te slaan",
                 jokerSkipPackName: "Skip-Pack",
@@ -927,23 +928,33 @@
                 themePikachuWarm: "Pikachu & Ash (Warm)",
                 themePikachuRain: "Pikachu & Ash (Rain)",
                 avatarEmoteLabel: "🙂 Kies je eigen emote / avatar",
-                avatarEmotePick: "Choose emoji",
-                emoteHappy: "Happy", emoteCool: "Cool", emoteExcited: "Excited", emoteParty: "Party", emoteCheeky: "Cheeky", emoteRobot: "Robot", emoteGhost: "Ghost", emoteCat: "Cat", emoteFox: "Fox", emoteFrog: "Frog", emoteSkull: "Skull", emoteFire: "Fire",
+                avatarEmotePick: "Kies emoji",
+                emoteHappy: "Blij",
+                emoteCool: "Cool",
+                emoteExcited: "Opgewonden",
+                emoteParty: "Feest",
+                emoteCheeky: "Brutaal",
+                emoteRobot: "Robot",
+                emoteGhost: "Geest",
+                emoteCat: "Kat",
+                emoteFox: "Vos",
+                emoteFrog: "Kikker",
+                emoteSkull: "Schedel",
+                emoteFire: "Vuur",
                 buyEquipBtn: "Kopen / Uitrusten",
-                themesHead: "🎨 Color Themes",
+                themesHead: "🎨 Kleurenthema's",
                 unlockBtn: "Ontgrendelen",
                 lbTitle: "🏆 Ranglijst",
                 lbDesc: "Spelers met de meeste munten:",
-                lbGlobalTitle: "🌍 All-time ranking – total coins",
+                lbGlobalTitle: "🌍 All-time ranking – totale munten",
                 lbMonthlyTitle: "📅 Maandelijkse ranking – munten deze maand",
                 lbCoins: "Munten",
-                lbLoading: "Loading leaderboard …",
+                lbLoading: "Ranglijst laden …",
                 lbError: "Kon de ranglijst niet laden.",
                 btnLogout: "Uitloggen",
                 btnDeleteAccount: "Account verwijderen",
                 deleteAccountWarning: "⚠️ Waarschuwing: Account verwijderen is permanent. XP, munten, badges, reeksen en aankopen gaan voor altijd verloren.",
-                
-                msgNoPermission: "No permission.",
+                msgNoPermission: "Geen toestemming.",
                 msgNotLoggedIn: "Log eerst in.",
                 msgLoginFirst: "Log eerst in.",
                 msgErrorGeneric: "Er is iets misgegaan. Probeer het opnieuw.",
@@ -952,15 +963,15 @@
                 msgErrorLoad: "Kon niet laden.",
                 msgNeedEmailName: "Vul e-mail of naam in.",
                 msgAlreadyFriends: "Jullie zijn al vrienden.",
-                msgRequestSent: "Request already sent.",
+                msgRequestSent: "Verzoek al verzonden.",
                 msgFriendRequestOk: "Vriendschapsverzoek verzonden.",
-                msgNowFriends: "You are now friends.",
+                msgNowFriends: "Jullie zijn nu vrienden.",
                 msgNotEnoughCoins: "Niet genoeg munten.",
                 msgNeedText: "Vul een bericht in.",
                 msgFeedbackOk: "Feedback verzonden. Bedankt!",
                 msgFbFilterAll: "Alles",
                 msgFbFilterBug: "Bugs",
-                msgFbFilterIdea: "Suggestions",
+                msgFbFilterIdea: "Suggesties",
                 msgNoFeedback: "Nog geen feedback.",
                 msgNoFeedbackFilter: "Geen feedback in dit filter.",
                 msgLoadingFeedback: "Feedback laden…",
@@ -973,112 +984,112 @@
                 alertDeleteOwnError: "Fout bij het verwijderen van het account. Probeer later opnieuw.",
                 alertDeleteAdminConfirm: "Deze gebruiker echt verwijderen?",
                 btnClose: "Sluiten",
-                hudStreakText: "Streak",
+                hudStreakText: "Reeks",
                 hudCoinsText: "Munten",
                 hudJokersText: "Joker",
-                miniTitle: "⏱️ Wait Mini: Reaction Blitz",
-                miniDesc: "When the button turns green – tap!",
-                miniReady: "Tap to start",
-                miniWait: "Wait…",
-                miniGo: "NOW!",
-                miniEarly: "Too early! Try again",
-                miniResult: "Reaction: {ms} ms",
-                miniBest: "Best: {ms} ms",
-                miniAgain: "Play again",
+                miniTitle: "⏱️ Wacht Mini: Reaction Blitz",
+                miniDesc: "Wanneer de knop groen wordt – tik!",
+                miniReady: "Tik om te starten",
+                miniWait: "Wacht…",
+                miniGo: "NU!",
+                miniEarly: "Te vroeg! Probeer opnieuw",
+                miniResult: "Reactie: {ms} ms",
+                miniBest: "Beste: {ms} ms",
+                miniAgain: "Opnieuw spelen",
                 btnShop: "🛒 Shop",
                 btnAdmin: "🛡️ Admin",
                 btnLeaderboard: "🏆 Ranglijst",
-                btnFriends: "👥 Friends",
-                btnPlayers: "🌐 Players",
+                btnFriends: "👥 Vrienden",
+                btnPlayers: "🌐 Spelers",
                 btnFeedback: "📝 Feedback",
                 opTitle: "🌐 Online spelers & uitnodigingen",
                 opDesc: "Zie wie online is en nodig spelers uit in jouw lobby!",
                 opClose: "Sluiten",
-                friendsTitle: "👥 Friends",
-                friendsListTab: "Vriendenlijst",
-                friendsReqTab: "Requests",
-                friendsAddTab: "Add Friend",
+                friendsTitle: "👥 Vrienden",
+                friendsListTab: "Vrienden",
+                friendsReqTab: "Verzoeken",
+                friendsAddTab: "Vriend toevoegen",
                 friendsListDesc: "Jouw vrienden – online status & lobby-uitnodiging",
                 friendsReqDesc: "Inkomende vriendschapsverzoeken",
                 friendsAddDesc: "Zoek vriend op e-mail of naam",
-                friendSearchPlaceholder: "Email or display name...",
-                friendSearchBtn: "Search & Send Request",
+                friendSearchPlaceholder: "E-mail of weergavenaam...",
+                friendSearchBtn: "Zoeken & verzoek sturen",
                 friendsCloseBtn: "Sluiten",
-                privateLobbyHint: "🔑 Create a private lobby and share the code with friends – or join with a code.",
+                privateLobbyHint: "🔑 Maak een privé-lobby en deel de code met vrienden – of doe mee met een code.",
                 lobbyCodeJoinLabel: "Meedoen met code",
                 lookingToggleLabel: "🔍 Spelers gezocht (openbaar zichtbaar)",
                 chatHead: "💬 Live-chat",
                 buyJokerBtn: "Buy",
-                buyJokerBtnPlus: "Buy (+{n})",
+                buyJokerBtnPlus: "Kopen (+{n})",
                 unlockEmoteBtn: "Ontgrendelen",
-                equippedBtn: "Equipped",
-                hostBtnPrivate: "Create Lobby (Host) 🏠",
-                lbTabGlobal: "🌍 Global",
-                lbTabFriends: "👥 Friends",
-                lbMetricTotal: "💰 Total",
-                lbMetricMonthly: "📅 Month",
+                equippedBtn: "Uitgerust",
+                hostBtnPrivate: "Lobby maken (Host) 🏠",
+                lbTabGlobal: "🌍 Globaal",
+                lbTabFriends: "👥 Vrienden",
+                lbMetricTotal: "💰 Totaal",
+                lbMetricMonthly: "📅 Maand",
                 lbMetricLevel: "⭐ Level",
-                lbLevelTitle: "Level ranking (by XP)",
+                lbLevelTitle: "Level-ranking (op XP)",
                 lbLevelUnit: "Level",
                 lbXpHint: "XP",
                 lbClose: "Sluiten",
                 langLabelText: "Taal",
-                title: "Truth or Dare Party Game 🍻🚻",
+                title: "Waarheid of Opdracht Partyspel 🍻🚻",
                 subtitle: "Speel om de beurt waarheid of opdracht. Na elke volle ronde draait het rad!",
                 setupHead: "Online Lobby",
-                hostBtn: "🏠 Create Lobby (Host)",
-                hostLookingBtn: "🏠 Create lobby & look for players",
+                hostBtn: "🏠 Lobby maken (Host)",
+                hostLookingBtn: "🏠 Lobby maken & spelers zoeken",
                 findPlayersBtn: "🔍 Spelers gezocht – open rondes",
                 findTitle: "🔍 Spelers zoeken",
-                findDesc: "Open lobbies that still need players – tap Join!",
-                findRefresh: "🔄 Refresh",
-                findCreate: "🏠 Host yourself",
-                lobbyCodeInputPlaceholder: "Enter lobby code...",
-                joinBtn: "🚀 Join lobby",
-                lobbyCodeTitle: "Lobby Code: ",
-                shareCode: "Share this code with your friends!",
+                findDesc: "Open lobby's die nog spelers zoeken – tik op Meedoen!",
+                findRefresh: "🔄 Vernieuwen",
+                findCreate: "🏠 Zelf hosten",
+                lobbyCodeInputPlaceholder: "Lobbycode invoeren...",
+                joinBtn: "🚀 Lobby meedoen",
+                lobbyCodeTitle: "Lobbycode: ",
+                shareCode: "Deel deze code met je vrienden!",
                 startBtn: "Start het spel! 🔥",
-                clientWaitMsg: "Connected to lobby! Waiting for host...",
-                leaveBtn: "🚪 Leave Lobby",
-                turnTitle: "Current Turn: ",
-                choiceLabel: "What do you choose?",
-                optTruth: "Truth (+XP / +4 Coins)",
-                optDare: "Dare (+XP / +8 Coins)",
-                selectBtn: "Select 🎲",
+                clientWaitMsg: "Verbonden met lobby! Wachten op de host...",
+                leaveBtn: "🚪 Lobby verlaten",
+                turnTitle: "Huidige beurt: ",
+                choiceLabel: "Wat kies je?",
+                optTruth: "Waarheid (+XP / +4 Munten)",
+                optDare: "Opdracht (+XP / +8 Munten)",
+                selectBtn: "Kiezen 🎲",
                 sendTaskBtn: "Naar speler sturen 🚀",
                 taskInputPlaceholder: "Typ hier je vraag of opdracht…",
                 answerLabel: "Jouw antwoord:",
                 answerPlaceholder: "Typ hier je antwoord…",
-                submitAnswerBtn: "✅ Submit Answer",
-                dareDoneBtn: "✅ Dare completed & confirm!",
-                doneHead: "🎉 Done!",
-                nextTurnBtn: "✅ I confirm",
+                submitAnswerBtn: "✅ Antwoord indienen",
+                dareDoneBtn: "✅ Opdracht voltooid & bevestigen!",
+                doneHead: "🎉 Klaar!",
+                nextTurnBtn: "✅ Ik bevestig",
                 waitingOther: "Wachten tot andere spelers bevestigen…",
                 waitingOtherRound: "Wachten op bevestigingen van andere spelers…",
-                wheelHead: "🎡 WHEEL MODE: Everyone acts!",
+                wheelHead: "🎡 RADMODUS: Iedereen speelt!",
                 wheelDesc: "Iedereen heeft waarheid of opdracht gespeeld. Nu draait het rad voor iedereen!",
-                wheelReady: "Wheel ready!",
+                wheelReady: "Rad is klaar!",
                 spinBtn: "Draai nu het rad 🎡",
-                nextRoundBtn: "➡️ Next Round!",
-                chatPlaceholder: "Type a message...",
+                nextRoundBtn: "➡️ Volgende ronde!",
+                chatPlaceholder: "Typ een bericht...",
                 chatSend: "Sturen",
                 chatToLabel: "Aan:",
                 chatToAll: "🌐 Iedereen (openbaar)",
-                chatPrivateTo: "🔒 Private to",
-                chatPrivateFrom: "🔒 Private from",
-                chatPrivateSelf: "🔒 You →",
-                emergencyDesc: "Anyone who caves or leaks loses immediately!",
-                leakBtn: "🚨 I leaked / had to pee (Lost!)",
+                chatPrivateTo: "🔒 Privé aan",
+                chatPrivateFrom: "🔒 Privé van",
+                chatPrivateSelf: "🔒 Jij →",
+                emergencyDesc: "Wie toegeeft of lekt, verliest meteen!",
+                leakBtn: "🚨 Ik heb gelekt / moest plassen (Verloren!)",
                 adminKickBtn: "🛡️ Speler kicken (Admin)",
-                fbTitle: "📝 Report Bug & Feedback",
-                fbDesc: "Bug gevonden of een suggestie? Stuur feedback – of bericht me op Discord!",
+                fbTitle: "📝 Bug & feedback melden",
+                fbDesc: "Bugs, ideeën of feedback – we lezen alles!",
                 footerDiscord: "Profiel openen",
                 discordCardTitle: "Discord Support",
-                discordCardSub: "Vragen over het spel? Bericht me op Discord.",
-                discordCardHint: 'Status updates automatically. <span class="ds-online">Green = online</span> · <span class="ds-idle">Yellow = idle</span> · <span class="ds-dnd">Red = do not disturb</span> · <span class="ds-offline">Gray = offline</span>.',
+                discordCardSub: "Vragen over het spel? Stuur me een bericht op Discord.",
+                discordCardHint: "Status wordt automatisch bijgewerkt. <span class=\"ds-online\">Groen = online</span> · <span class=\"ds-idle\">Geel = afwezig</span> · <span class=\"ds-dnd\">Rood = niet storen</span> · <span class=\"ds-offline\">Grijs = offline</span>.",
                 presenceHead: "🟢 Online status",
                 presenceDesc: "Jouw status wordt live getoond. Bij „Niet storen” kunnen anderen je geen speluitnodigingen sturen. Offline verschijnt meteen wanneer je de app sluit.",
-                presenceLegend: '<span class="ds-online">Green = online</span> · <span class="ds-idle">Yellow = idle</span> · <span class="ds-dnd">Red = do not disturb</span> · <span class="ds-offline">Gray = offline</span>',
+                presenceLegend: "<span class=\"ds-online\">Groen = online</span> · <span class=\"ds-idle\">Geel = afwezig</span> · <span class=\"ds-dnd\">Rood = niet storen</span> · <span class=\"ds-offline\">Grijs = offline</span>",
                 presenceOnline: "Online",
                 presenceAway: "Afwezig",
                 presenceDnd: "Niet storen",
@@ -1144,26 +1155,10 @@
                 alcoholShort: "Alcohol",
                 thirstShort: "Dorst",
                 energyShort: "Moe",
-                wheelSectors: [
-                    { title: "🍻 [DRINKEN] 500 ml in één teug", desc: "DRINKEN: Iedereen drinkt meteen ca. 500 ml (een halve liter) van zijn drankje – bij voorkeur in één teug." },
-                    { title: "🍻 [DRINKEN] Grote slok", desc: "DRINKEN: Iedereen neemt meteen één duidelijk grote slok (minstens 3 seconden aan het glas)." },
-                    { title: "🍻 [DRINKEN] 2 slokken geven", desc: "DRINKEN: Iedereen kiest iemand anders en geeft 2 slokken – die persoon moet drinken." },
-                    { title: "💧 [DRINKEN] Glas water leeg", desc: "DRINKEN: Iedereen drinkt een vol glas water (of non-alcoholisch) zo zonder pauze mogelijk leeg." },
-                    { title: "💧 [DRINKEN] Water-vervanging", desc: "DRINKEN: Wie geen alcoholisch drankje heeft, drinkt in plaats daarvan een glas water leeg." },
-                    { title: "🍻 [DRINKEN] Proost-ronde", desc: "DRINKEN: Iedereen stoot aan en neemt samen één normale slok." },
-                    { title: "🍻 [DRINKEN] Zwakke-hand-slok", desc: "DRINKEN: Iedereen neemt een slok alleen met de niet-dominante hand." },
-                    { title: "🚫 Toiletverbod 3 rondes", desc: "Niemand mag de komende 3 radrondes / beurten naar het toilet. (Blijf fair – bij echte nood de lek-knop.)" },
-                    { title: "🤫 2 beurten stilte", desc: "Niemand mag de komende 2 spelersbeurten praten. Alleen knikken/gebaren." },
-                    { title: "🤫 2 beurten stil", desc: "Geen harde geluiden, geen hard lachen – blijf zo stil mogelijk 2 beurten." },
-                    { title: "⚡ Blaasdruk 30 sec.", desc: "Iedereen legt 30 seconden de platte hand op de onderbuik en drukt licht – blijf stil staan of zitten." },
-                    { title: "⚡ Blaasdruk 45 sec.", desc: "Zelfde als blaasdruk, maar 45 seconden. Stop je eerder: neem één slok (DRINKEN)." },
-                    { title: "⏱️ Huppelen 30 seconden", desc: "Iedereen huppelt 30 seconden op de plaats (kleine huppels zijn oké)." },
-                    { title: "🏋️ 15 squats", desc: "Iedereen doet meteen 15 langzame, nette squats." },
-                    { title: "⏱️ 30 sec plank", desc: "Iedereen houdt 30 seconden een onderarmplank. Stop je eerder: 1 slok (DRINKEN)." },
-                    { title: "🦵 Eénbeenstand 20 sec.", desc: "Iedereen staat 20 seconden op één been (kant naar keuze). Evenwicht verliezen: 1 slok (DRINKEN)." },
-                    { title: "🔄 Plaatsen wisselen", desc: "Iedereen staat kort op en wisselt van stoel/positie." },
-                    { title: "🎯 Vinger-op-voorhoofd 15 sec.", desc: "Houd 15 seconden je wijsvinger op je voorhoofd zonder te lachen – wie lacht: 1 slok (DRINKEN)." }
-                ]
+                wheelSectors: [{"title":"🍻 [DRINKEN] 500 ml in één teug","desc":"DRINKEN: Iedereen drinkt meteen ca. 500 ml (een halve liter) van zijn drankje – bij voorkeur in één teug."},{"title":"🍻 [DRINKEN] Grote slok","desc":"DRINKEN: Iedereen neemt meteen één duidelijk grote slok (minstens 3 seconden aan het glas)."},{"title":"🍻 [DRINKEN] 2 slokken geven","desc":"DRINKEN: Iedereen kiest iemand anders en geeft 2 slokken – die persoon moet drinken."},{"title":"💧 [DRINKEN] Glas water leeg","desc":"DRINKEN: Iedereen drinkt een vol glas water (of non-alcoholisch) zo zonder pauze mogelijk leeg."},{"title":"💧 [DRINKEN] Water-vervanging","desc":"DRINKEN: Wie geen alcoholisch drankje heeft, drinkt in plaats daarvan een glas water leeg."},{"title":"🍻 [DRINKEN] Proost-ronde","desc":"DRINKEN: Iedereen stoot aan en neemt samen één normale slok."},{"title":"🍻 [DRINKEN] Zwakke-hand-slok","desc":"DRINKEN: Iedereen neemt een slok alleen met de niet-dominante hand."},{"title":"🚫 Toiletverbod 3 rondes","desc":"Niemand mag de komende 3 radrondes / beurten naar het toilet. (Blijf fair – bij echte nood de lek-knop.)"},{"title":"🤫 2 beurten stilte","desc":"Niemand mag de komende 2 spelersbeurten praten. Alleen knikken/gebaren."},{"title":"🤫 2 beurten stil","desc":"Geen harde geluiden, geen hard lachen – blijf zo stil mogelijk 2 beurten."},{"title":"⚡ Blaasdruk 30 sec.","desc":"Iedereen legt 30 seconden de platte hand op de onderbuik en drukt licht – blijf stil staan of zitten."},{"title":"⚡ Blaasdruk 45 sec.","desc":"Zelfde als blaasdruk, maar 45 seconden. Stop je eerder: neem één slok (DRINKEN)."},{"title":"⏱️ Huppelen 30 seconden","desc":"Iedereen huppelt 30 seconden op de plaats (kleine huppels zijn oké)."},{"title":"🏋️ 15 squats","desc":"Iedereen doet meteen 15 langzame, nette squats."},{"title":"⏱️ 30 sec plank","desc":"Iedereen houdt 30 seconden een onderarmplank. Stop je eerder: 1 slok (DRINKEN)."},{"title":"🦵 Eénbeenstand 20 sec.","desc":"Iedereen staat 20 seconden op één been (kant naar keuze). Evenwicht verliezen: 1 slok (DRINKEN)."},{"title":"🔄 Plaatsen wisselen","desc":"Iedereen staat kort op en wisselt van stoel/positie."},{"title":"🎯 Vinger-op-voorhoofd 15 sec.","desc":"Houd 15 seconden je wijsvinger op je voorhoofd zonder te lachen – wie lacht: 1 slok (DRINKEN)."}],
+                footerDiscordHint: "Vragen? Stuur me een bericht op Discord.",
+                buyBtn: "Kopen",
+                accessoriesDesc: "Koop accessoires en rust ze uit op je avatar.",
             }
         };
 
@@ -1175,13 +1170,13 @@
         let lastDiscordStatus = "unknown";
 
         function discordStatusLabel(status) {
-            const de = currentLang === "de";
+            const lang = currentLang;
             switch (status) {
-                case "online": return de ? "Online" : "Online";
-                case "idle": return de ? "Abwesend" : "Idle";
-                case "dnd": return de ? "Bitte nicht stören" : "Do not disturb";
-                case "offline": return de ? "Offline" : "Offline";
-                default: return de ? "Status unbekannt" : "Status unknown";
+                case "online": return "Online";
+                case "idle": return lang === "de" ? "Abwesend" : lang === "nl" ? "Afwezig" : "Idle";
+                case "dnd": return lang === "de" ? "Bitte nicht stören" : lang === "nl" ? "Niet storen" : "Do not disturb";
+                case "offline": return "Offline";
+                default: return lang === "de" ? "Status unbekannt" : lang === "nl" ? "Status onbekend" : "Status unknown";
             }
         }
 
@@ -1228,7 +1223,7 @@
         }
 
 
-        /** Einheitliche Kurz-Meldungen (DE/EN) */
+        /** Einheitliche Kurz-Meldungen (DE/EN/NL) – nutzt translations[currentLang] */
         function msg(key, fallbackDe, fallbackEn) {
             const t = translations[currentLang] || {};
             if (key && t[key]) return t[key];
@@ -1286,23 +1281,23 @@
             const badgesHead = document.getElementById("ui-badges-head"); if (badgesHead) badgesHead.innerText = t.badgesHead;
             const accHead = document.getElementById("ui-accessories-head"); if (accHead) accHead.innerText = t.accessoriesHead;
             // Profil-Modal Texte
-            const profileTitle = document.getElementById("ui-profile-title"); if (profileTitle) profileTitle.innerText = t.profileTitle || (currentLang === "de" ? "👤 Profil & Statistiken" : "👤 Profile & Statistics");
-            const profileStatsHead = document.getElementById("ui-profile-stats-head"); if (profileStatsHead) profileStatsHead.innerText = t.profileStatsHead || (currentLang === "de" ? "📊 Statistiken" : "📊 Statistics");
-            const profileBadgesHead = document.getElementById("ui-profile-badges-head"); if (profileBadgesHead) profileBadgesHead.innerText = t.profileBadgesHead || (currentLang === "de" ? "🏆 Badges & Trophäen" : "🏆 Badges & Trophies");
-            const profileClose = document.getElementById("ui-profile-close-btn"); if (profileClose) profileClose.innerText = t.profileClose || t.btnClose || (currentLang === "de" ? "Schließen" : "Close");
+            const profileTitle = document.getElementById("ui-profile-title"); if (profileTitle) profileTitle.innerText = t.profileTitle || (currentLang === "de" ? "👤 Profil & Statistiken" : currentLang === "nl" ? "👤 Profiel & statistieken" : "👤 Profile & Statistics");
+            const profileStatsHead = document.getElementById("ui-profile-stats-head"); if (profileStatsHead) profileStatsHead.innerText = t.profileStatsHead || (currentLang === "de" ? "📊 Statistiken" : currentLang === "nl" ? "📊 Statistieken" : "📊 Statistics");
+            const profileBadgesHead = document.getElementById("ui-profile-badges-head"); if (profileBadgesHead) profileBadgesHead.innerText = t.profileBadgesHead || (currentLang === "de" ? "🏆 Badges & Trophäen" : currentLang === "nl" ? "🏆 Badges & trofeeën" : "🏆 Badges & Trophies");
+            const profileClose = document.getElementById("ui-profile-close-btn"); if (profileClose) profileClose.innerText = t.profileClose || t.btnClose || (currentLang === "de" ? "Schließen" : currentLang === "nl" ? "Sluiten" : "Close");
             // profile button translated in HUD block above
             const statLabels = {
                 "ui-stat-level-label": t.statLevel || "Level",
                 "ui-stat-xp-label": t.statXp || "XP",
                 "ui-stat-coins-label": t.statCoins || "Coins",
-                "ui-stat-monthly-label": t.statMonthly || (currentLang === "de" ? "Diesen Monat" : "This month"),
-                "ui-stat-streak-label": t.statStreak || (currentLang === "de" ? "Tages-Streak" : "Daily Streak"),
-                "ui-stat-truth-label": t.statTruth || (currentLang === "de" ? "Wahrheiten" : "Truths"),
-                "ui-stat-dare-label": t.statDare || (currentLang === "de" ? "Pflichten" : "Dares"),
-                "ui-stat-total-label": t.statTotal || (currentLang === "de" ? "Aufgaben gesamt" : "Total tasks"),
-                "ui-stat-jokers-used-label": t.statJokersUsed || (currentLang === "de" ? "Joker verwendet" : "Jokers used"),
-                "ui-stat-jokers-skip-used-label": t.statJokersSkipUsed || (currentLang === "de" ? "Skip-Joker genutzt" : "Skip jokers used"),
-                "ui-stat-jokers-force-used-label": t.statJokersForceUsed || (currentLang === "de" ? "Force-Joker genutzt" : "Force jokers used"),
+                "ui-stat-monthly-label": t.statMonthly || (currentLang === "de" ? "Diesen Monat" : currentLang === "nl" ? "Deze maand" : "This month"),
+                "ui-stat-streak-label": t.statStreak || (currentLang === "de" ? "Tages-Streak" : currentLang === "nl" ? "Dagelijkse reeks" : "Daily Streak"),
+                "ui-stat-truth-label": t.statTruth || (currentLang === "de" ? "Wahrheiten" : currentLang === "nl" ? "Waarheden" : "Truths"),
+                "ui-stat-dare-label": t.statDare || (currentLang === "de" ? "Pflichten" : currentLang === "nl" ? "Opdrachten" : "Dares"),
+                "ui-stat-total-label": t.statTotal || (currentLang === "de" ? "Aufgaben gesamt" : currentLang === "nl" ? "Taken totaal" : "Total tasks"),
+                "ui-stat-jokers-used-label": t.statJokersUsed || (currentLang === "de" ? "Joker verwendet" : currentLang === "nl" ? "Jokers gebruikt" : "Jokers used"),
+                "ui-stat-jokers-skip-used-label": t.statJokersSkipUsed || (currentLang === "de" ? "Skip-Joker genutzt" : currentLang === "nl" ? "Skip-jokers gebruikt" : "Skip jokers used"),
+                "ui-stat-jokers-force-used-label": t.statJokersForceUsed || (currentLang === "de" ? "Force-Joker genutzt" : currentLang === "nl" ? "Force-jokers gebruikt" : "Force jokers used"),
                 "ui-stat-badges-label": t.statBadges || "Badges",
                 "ui-stat-items-label": t.statItems || "Items",
                 "ui-stat-themes-label": t.statThemes || "Themes"
@@ -1335,7 +1330,7 @@
             });
             // Profil-Emoji-Shop
             const peHead = document.getElementById("ui-profile-emotes-head");
-            if (peHead) peHead.innerText = t.profileEmotesHead || (currentLang === "de" ? "🙂 Profil-Emojis" : "🙂 Profile Emojis");
+            if (peHead) peHead.innerText = t.profileEmotesHead || (currentLang === "de" ? "🙂 Profil-Emojis" : currentLang === "nl" ? "🙂 Profiel-emoji's" : "🙂 Profile Emojis");
             const peDesc = document.getElementById("ui-profile-emotes-desc");
             if (peDesc) peDesc.innerText = t.profileEmotesDesc || (currentLang === "de"
                 ? "Kaufe Emojis und wähle sie im Profil als dein Avatar-Emoji – nicht als Dekoration!"
@@ -1373,7 +1368,7 @@
             const jfpDesc = document.getElementById("ui-joker-force-pack-desc"); if (jfpDesc) jfpDesc.innerText = t.jokerForcePackDesc || "";
             const jsBtn = document.getElementById("ui-joker-skip-btn-text"); if (jsBtn) jsBtn.innerText = t.jokerSkipBtnText || "Aufgabe überspringen";
             const jfBtn = document.getElementById("ui-joker-force-btn-text"); if (jfBtn) jfBtn.innerText = t.jokerForceBtnText || "Spieler aussetzen";
-            const cjfBtn = document.getElementById("ui-creator-joker-force-text"); if (cjfBtn) cjfBtn.innerText = currentLang === "de" ? "Spieler vorab aussetzen" : "Force player skip";
+            const cjfBtn = document.getElementById("ui-creator-joker-force-text"); if (cjfBtn) cjfBtn.innerText = currentLang === "de" ? "Spieler vorab aussetzen" : currentLang === "nl" ? "Speler forceren over te slaan" : "Force player skip";
             const themeIds = {
                 "ui-theme-cyberpunk": t.themeCyberpunk,
                 "ui-theme-retro": t.themeRetro,
@@ -1393,7 +1388,7 @@
                 if (el && label) el.innerText = label;
             });
             const emoteLabel = document.getElementById("ui-avatar-emote-label");
-            if (emoteLabel) emoteLabel.innerText = t.avatarEmotePick || (currentLang === "de" ? "Emoji wählen" : "Choose emoji");
+            if (emoteLabel) emoteLabel.innerText = t.avatarEmotePick || (currentLang === "de" ? "Emoji wählen" : currentLang === "nl" ? "Kies emoji" : "Choose emoji");
             const emoteLabels = {
                 "ui-emote-happy": ["😊 ", t.emoteHappy],
                 "ui-emote-excited": ["🤩 ", t.emoteExcited], "ui-emote-party": ["🥳 ", t.emoteParty],
@@ -1413,10 +1408,10 @@
             document.querySelectorAll(".joker-buy-btn").forEach(el => {
                 const n = parseInt(el.getAttribute("data-joker-amount") || "1", 10);
                 if (n > 1) {
-                    const tpl = t.buyJokerBtnPlus || (currentLang === "de" ? "Kaufen (+{n})" : "Buy (+{n})");
+                    const tpl = t.buyJokerBtnPlus || (currentLang === "de" ? "Kaufen (+{n})" : currentLang === "nl" ? "Kopen (+{n})" : "Buy (+{n})");
                     el.innerText = tpl.replace("{n}", String(n));
                 } else {
-                    el.innerText = (t.buyJokerBtn || (currentLang === "de" ? "Kaufen" : "Buy")) + " (+1)";
+                    el.innerText = (t.buyJokerBtn || (currentLang === "de" ? "Kaufen" : currentLang === "nl" ? "Kopen" : "Buy")) + " (+1)";
                 }
             });
             const btnLogout = document.getElementById("ui-btn-logout"); if (btnLogout) btnLogout.innerText = t.btnLogout;
@@ -1424,25 +1419,29 @@
             const delWarn = document.getElementById("ui-delete-account-warning");
             if (delWarn) delWarn.innerText = t.deleteAccountWarning || (currentLang === "de"
                 ? "⚠️ Achtung: Konto löschen ist endgültig. XP, Coins, Badges, Streaks und Shop-Items gehen verloren und können nicht wiederhergestellt werden."
+                : currentLang === "nl"
+                ? "⚠️ Waarschuwing: Account verwijderen is permanent. XP, munten, badges, reeksen en aankopen gaan voor altijd verloren."
                 : "⚠️ Warning: Deleting your account is permanent. XP, coins, badges, streaks and shop items will be lost and cannot be restored.");
             const btnClose = document.getElementById("ui-btn-close"); if (btnClose) btnClose.innerText = t.btnClose;
 
             // Feedback Modal
             const fbTitle = document.getElementById("ui-fb-title"); if (fbTitle) fbTitle.innerText = t.fbTitle;
             const fbDesc = document.getElementById("ui-fb-desc"); if (fbDesc) fbDesc.innerText = t.fbDesc;
-            const discordBtnLabel = currentLang === "de" ? "Profil öffnen" : "Open profile";
+            const discordBtnLabel = currentLang === "de" ? "Profil öffnen" : currentLang === "nl" ? "Profiel openen" : "Open profile";
             const fbDiscord = document.getElementById("ui-fb-discord-link");
             if (fbDiscord) fbDiscord.innerText = t.fbDiscordLink || discordBtnLabel;
             const footDiscord = document.getElementById("ui-footer-discord");
             if (footDiscord) footDiscord.innerText = t.footerDiscord || discordBtnLabel;
             const titles = document.querySelectorAll("#ui-discord-card-title, #ui-discord-card-title-fb");
             titles.forEach(el => {
-                el.innerText = t.discordCardTitle || (currentLang === "de" ? "Discord Support" : "Discord Support");
+                el.innerText = t.discordCardTitle || (currentLang === "de" ? "Discord Support" : currentLang === "nl" ? "Discord Support" : "Discord Support");
             });
             const subs = document.querySelectorAll("#ui-discord-card-sub, #ui-discord-card-sub-fb");
             subs.forEach(el => {
                 el.innerText = t.discordCardSub || (currentLang === "de"
                     ? "Fragen zum Spiel? Schreib mir auf Discord."
+                    : currentLang === "nl"
+                    ? "Vragen over het spel? Stuur me een bericht op Discord."
                     : "Questions about the game? Message me on Discord.");
             });
             const footDiscordHint = document.getElementById("ui-footer-discord-hint");
@@ -1458,7 +1457,7 @@
             const fbOptImp = document.getElementById("ui-fb-opt-imp"); if (fbOptImp) fbOptImp.innerText = t.fbOptImp;
             const fbMsgLabel = document.getElementById("ui-fb-msg-label"); if (fbMsgLabel) fbMsgLabel.innerText = t.fbMsgLabel;
             const fbTextInp = document.getElementById("feedback-text-input"); if (fbTextInp) fbTextInp.placeholder = t.fbPlaceholder;
-            const fbDiagHint = document.getElementById("ui-fb-diag-hint-text"); if (fbDiagHint) fbDiagHint.innerText = t.fbDiagHint || (currentLang === "de" ? "Fehler- und Systemberichte werden zur schnellen Analyse automatisch mitgesendet." : "Error and system reports are automatically attached for fast analysis.");
+            const fbDiagHint = document.getElementById("ui-fb-diag-hint-text"); if (fbDiagHint) fbDiagHint.innerText = t.fbDiagHint || (currentLang === "de" ? "Fehler- und Systemberichte werden zur schnellen Analyse automatisch mitgesendet." : currentLang === "nl" ? "Fout- en systeemrapporten worden automatisch meegestuurd voor snelle analyse." : "Error and system reports are automatically attached for fast analysis.");
             const fbSendBtn = document.getElementById("ui-fb-send-btn"); if (fbSendBtn) fbSendBtn.innerText = t.fbSendBtn;
             const fbCloseBtn = document.getElementById("ui-fb-close-btn"); if (fbCloseBtn) fbCloseBtn.innerText = t.fbCloseBtn;
 
@@ -1468,9 +1467,9 @@
             const lbCloseEl = document.getElementById("ui-lb-close-btn"); if (lbCloseEl) lbCloseEl.innerText = t.lbClose;
             const lbTabGlob = document.getElementById("lb-tab-global"); if (lbTabGlob) lbTabGlob.innerText = t.lbTabGlobal;
             const lbTabFr = document.getElementById("lb-tab-friends"); if (lbTabFr) lbTabFr.innerText = t.lbTabFriends;
-            const lbMetricTotal = document.getElementById("lb-metric-total"); if (lbMetricTotal) lbMetricTotal.innerText = t.lbMetricTotal || (currentLang === "de" ? "💰 Gesamt" : "💰 Total");
-            const lbMetricMonthly = document.getElementById("lb-metric-monthly"); if (lbMetricMonthly) lbMetricMonthly.innerText = t.lbMetricMonthly || (currentLang === "de" ? "📅 Monat" : "📅 Month");
-            const lbMetricLevel = document.getElementById("lb-metric-level"); if (lbMetricLevel) lbMetricLevel.innerText = t.lbMetricLevel || (currentLang === "de" ? "⭐ Level" : "⭐ Level");
+            const lbMetricTotal = document.getElementById("lb-metric-total"); if (lbMetricTotal) lbMetricTotal.innerText = t.lbMetricTotal || (currentLang === "de" ? "💰 Gesamt" : currentLang === "nl" ? "💰 Totaal" : "💰 Total");
+            const lbMetricMonthly = document.getElementById("lb-metric-monthly"); if (lbMetricMonthly) lbMetricMonthly.innerText = t.lbMetricMonthly || (currentLang === "de" ? "📅 Monat" : currentLang === "nl" ? "📅 Maand" : "📅 Month");
+            const lbMetricLevel = document.getElementById("lb-metric-level"); if (lbMetricLevel) lbMetricLevel.innerText = t.lbMetricLevel || (currentLang === "de" ? "⭐ Level" : currentLang === "nl" ? "⭐ Level" : "⭐ Level");
 
             // Online Players Modal
             const opTitleEl = document.getElementById("ui-op-title"); if (opTitleEl) opTitleEl.innerText = t.opTitle;
@@ -1492,9 +1491,9 @@
 
             // Friends Modal
             const frTitle = document.getElementById("ui-friends-title"); if (frTitle) frTitle.innerText = t.friendsTitle;
-            const frTabListText = document.getElementById("ui-friends-tab-list-text"); if (frTabListText) frTabListText.innerText = t.friendsListTab || (currentLang === "de" ? "Freunde" : "Friends");
+            const frTabListText = document.getElementById("ui-friends-tab-list-text"); if (frTabListText) frTabListText.innerText = t.friendsListTab || (currentLang === "de" ? "Freunde" : currentLang === "nl" ? "Vrienden" : "Friends");
             const frTabOnline = document.getElementById("ui-friends-tab-online-text");
-            if (frTabOnline) frTabOnline.innerText = currentLang === "de" ? "Online" : "Online";
+            if (frTabOnline) frTabOnline.innerText = currentLang === "de" ? "Online" : currentLang === "nl" ? "Online" : "Online";
             const frOnlineDesc = document.getElementById("ui-friends-online-desc");
             if (frOnlineDesc) frOnlineDesc.innerText = currentLang === "de"
                 ? "Spieler, die gerade online sind – Nachricht, Einladung oder Freundschaftsanfrage."
@@ -1519,7 +1518,7 @@
             // HUD & Navigation
             const hudStreak = document.getElementById("ui-hud-streak-text"); if (hudStreak) hudStreak.innerText = t.hudStreakText;
             const hudTimer = document.getElementById("ui-hud-timer-text");
-            if (hudTimer) hudTimer.innerText = currentLang === "de" ? "Spielzeit" : "Play time";
+            if (hudTimer) hudTimer.innerText = currentLang === "de" ? "Spielzeit" : currentLang === "nl" ? "Speeltijd" : "Play time";
             const hudCoins = document.getElementById("ui-hud-coins-text"); if (hudCoins) hudCoins.innerText = t.hudCoinsText;
             const hudJokers = document.getElementById("ui-hud-jokers-text"); if (hudJokers) hudJokers.innerText = t.hudJokersText || "Joker";
             const miniTitle = document.getElementById("ui-mini-title"); if (miniTitle) miniTitle.innerText = t.miniTitle || "⏱️ Blitz-Reaktion";
@@ -1546,13 +1545,13 @@
                 else lbBtn.innerText = t.btnLeaderboard;
             }
             const msgBtnLabel = document.getElementById("ui-btn-messages-label");
-            if (msgBtnLabel) msgBtnLabel.innerText = currentLang === "de" ? "Chat" : "Chat";
+            if (msgBtnLabel) msgBtnLabel.innerText = currentLang === "de" ? "Chat" : currentLang === "nl" ? "Chat" : "Chat";
             const frSub = document.getElementById("ui-btn-friends-sub");
             if (frSub) frSub.innerText = currentLang === "de" ? "+ online" : "+ online";
             const frMain = document.querySelector("#ui-btn-friends-label .app-nav-label-main");
-            if (frMain) frMain.innerText = currentLang === "de" ? "Freunde" : "Friends";
+            if (frMain) frMain.innerText = currentLang === "de" ? "Freunde" : currentLang === "nl" ? "Vrienden" : "Friends";
             const dmInboxTitle = document.getElementById("ui-dm-inbox-title");
-            if (dmInboxTitle) dmInboxTitle.innerText = currentLang === "de" ? "💬 Nachrichten" : "💬 Messages";
+            if (dmInboxTitle) dmInboxTitle.innerText = currentLang === "de" ? "💬 Nachrichten" : currentLang === "nl" ? "💬 Berichten" : "💬 Messages";
             const dmInboxDesc = document.getElementById("ui-dm-inbox-desc");
             if (dmInboxDesc) dmInboxDesc.innerText = currentLang === "de"
                 ? "Private Chats – auch ohne Lobby. Tippe auf eine Person, um zu antworten."
@@ -1561,8 +1560,8 @@
             if (dmInboxClose) {
                 // Kleiner Zurück-Button: nur Pfeil, kein langer Text (sonst läuft Schrift raus)
                 dmInboxClose.innerHTML = "←";
-                dmInboxClose.setAttribute("aria-label", currentLang === "de" ? "Zurück" : "Back");
-                dmInboxClose.title = currentLang === "de" ? "Zurück" : "Back";
+                dmInboxClose.setAttribute("aria-label", currentLang === "de" ? "Zurück" : currentLang === "nl" ? "Terug" : "Back");
+                dmInboxClose.title = currentLang === "de" ? "Zurück" : currentLang === "nl" ? "Terug" : "Back";
             }
             const frBtn = document.getElementById("ui-btn-friends");
             if (frBtn) {
@@ -1570,8 +1569,8 @@
                 // gestapeltes Label: nur Haupt-/Unterzeile setzen
                 const frMain2 = document.querySelector("#ui-btn-friends-label .app-nav-label-main");
                 const frSub2 = document.getElementById("ui-btn-friends-sub");
-                if (frMain2) frMain2.innerText = currentLang === "de" ? "Freunde" : "Friends";
-                else if (fl) fl.innerText = currentLang === "de" ? "Freunde" : "Friends";
+                if (frMain2) frMain2.innerText = currentLang === "de" ? "Freunde" : currentLang === "nl" ? "Vrienden" : "Friends";
+                else if (fl) fl.innerText = currentLang === "de" ? "Freunde" : currentLang === "nl" ? "Vrienden" : "Friends";
                 if (frSub2) frSub2.innerText = currentLang === "de" ? "+ online" : "+ online";
                 else {
                     // Preserve badge if present
@@ -1596,7 +1595,7 @@
             if (profileBtn) {
                 const prl = document.getElementById("ui-btn-profile-label");
                 if (prl) prl.innerText = (t.btnProfile || "Profil").replace(/^👤\s*/, "");
-                else profileBtn.innerText = t.btnProfile || (currentLang === "de" ? "👤 Profil" : "👤 Profile");
+                else profileBtn.innerText = t.btnProfile || (currentLang === "de" ? "👤 Profil" : currentLang === "nl" ? "👤 Profiel" : "👤 Profile");
             }
             const shopBtn = document.getElementById("ui-btn-shop");
             if (shopBtn) {
@@ -1621,11 +1620,11 @@
             const spectateBtn = document.getElementById("ui-spectate-btn"); if (spectateBtn) spectateBtn.innerText = t.spectateBtn;
             const specBadge = document.getElementById("hud-spectator-badge"); if (specBadge) specBadge.innerText = t.spectatorBadge;
             const chatHead = document.getElementById("ui-chat-head");
-            if (chatHead) chatHead.innerText = t.chatHead || (currentLang === "de" ? "💬 Live-Chat" : "💬 Live Chat");
+            if (chatHead) chatHead.innerText = t.chatHead || (currentLang === "de" ? "💬 Live-Chat" : currentLang === "nl" ? "💬 Live-chat" : "💬 Live Chat");
             const lobbyCodeLbl = document.getElementById("ui-lobby-code-label");
-            if (lobbyCodeLbl) lobbyCodeLbl.innerText = t.lobbyCodeJoinLabel || (currentLang === "de" ? "Mit Code beitreten" : "Join with code");
+            if (lobbyCodeLbl) lobbyCodeLbl.innerText = t.lobbyCodeJoinLabel || (currentLang === "de" ? "Mit Code beitreten" : currentLang === "nl" ? "Meedoen met code" : "Join with code");
             const lookingLbl = document.getElementById("ui-looking-toggle-label");
-            if (lookingLbl) lookingLbl.innerText = t.lookingToggleLabel || (currentLang === "de" ? "🔍 Mitspieler gesucht (öffentlich sichtbar)" : "🔍 Looking for players (publicly visible)");
+            if (lookingLbl) lookingLbl.innerText = t.lookingToggleLabel || (currentLang === "de" ? "🔍 Mitspieler gesucht (öffentlich sichtbar)" : currentLang === "nl" ? "🔍 Spelers gezocht (openbaar zichtbaar)" : "🔍 Looking for players (publicly visible)");
 
             // Lobby Wartesaal
             const lobbyCodeTitle = document.getElementById("ui-lobby-code-title");
@@ -1640,9 +1639,9 @@
                 ? "📱 Mitspieler ohne Gerät? Namen hier hinzufügen – nur du steuerst diese Sitze auf deinem Gerät."
                 : "📱 Player without a device? Add their name here – only you control that seat on your device.";
             const addLocalBtn = document.getElementById("ui-add-local-player-btn");
-            if (addLocalBtn) addLocalBtn.innerText = currentLang === "de" ? "+ Hinzufügen" : "+ Add";
+            if (addLocalBtn) addLocalBtn.innerText = currentLang === "de" ? "+ Hinzufügen" : currentLang === "nl" ? "+ Toevoegen" : "+ Add";
             const localInput = document.getElementById("local-player-name-input");
-            if (localInput) localInput.placeholder = currentLang === "de" ? "Name des Mitspielers" : "Player name";
+            if (localInput) localInput.placeholder = currentLang === "de" ? "Name des Mitspielers" : currentLang === "nl" ? "Spelersnaam" : "Player name";
             const clientWait = document.getElementById("client-wait-msg"); if (clientWait) clientWait.innerText = t.clientWaitMsg;
 
             // Wahrheit / Pflicht
@@ -1685,24 +1684,24 @@
             const waitOtherRound = document.getElementById("ui-waiting-other-round"); if (waitOtherRound) waitOtherRound.innerText = t.waitingOtherRound;
             const chatInp = document.getElementById("chat-input"); if (chatInp) chatInp.placeholder = t.chatPlaceholder;
             const chatSend = document.getElementById("ui-chat-send"); if (chatSend) chatSend.innerText = t.chatSend;
-            const chatToLabel = document.getElementById("ui-chat-to-label"); if (chatToLabel) chatToLabel.innerText = t.chatToLabel || (currentLang === "de" ? "An:" : "To:");
-            const chatToAll = document.getElementById("ui-chat-to-all"); if (chatToAll) chatToAll.innerText = t.chatToAll || (currentLang === "de" ? "🌐 Alle (öffentlich)" : "🌐 Everyone (public)");
+            const chatToLabel = document.getElementById("ui-chat-to-label"); if (chatToLabel) chatToLabel.innerText = t.chatToLabel || (currentLang === "de" ? "An:" : currentLang === "nl" ? "Aan:" : "To:");
+            const chatToAll = document.getElementById("ui-chat-to-all"); if (chatToAll) chatToAll.innerText = t.chatToAll || (currentLang === "de" ? "🌐 Alle (öffentlich)" : currentLang === "nl" ? "🌐 Iedereen (openbaar)" : "🌐 Everyone (public)");
             refreshChatRecipientSelect();
             const emDesc = document.getElementById("ui-emergency-desc"); if (emDesc) emDesc.innerText = t.emergencyDesc;
             const leakBtn = document.getElementById("ui-leak-btn"); if (leakBtn) leakBtn.innerText = t.leakBtn;
-            const adminKickBtn = document.getElementById("ui-admin-kick-btn"); if (adminKickBtn) adminKickBtn.innerText = t.adminKickBtn || (currentLang === "de" ? "🛡️ Spieler kicken (Admin)" : "🛡️ Kick player (Admin)");
+            const adminKickBtn = document.getElementById("ui-admin-kick-btn"); if (adminKickBtn) adminKickBtn.innerText = t.adminKickBtn || (currentLang === "de" ? "🛡️ Spieler kicken (Admin)" : currentLang === "nl" ? "🛡️ Speler kicken (Admin)" : "🛡️ Kick player (Admin)");
 
             // Spieler-Status Panel + Einstellungs-Modal
             const statusTitle = document.getElementById("status-panel-title");
-            if (statusTitle) statusTitle.innerText = t.statusPanelTitle || (currentLang === "de" ? "📊 Spieler-Status" : "📊 Player Status");
+            if (statusTitle) statusTitle.innerText = t.statusPanelTitle || (currentLang === "de" ? "📊 Spieler-Status" : currentLang === "nl" ? "📊 Spelerstatus" : "📊 Player Status");
             const statusBtn = document.getElementById("ui-btn-status-settings");
-            if (statusBtn) statusBtn.innerText = t.statusSettingsBtn || (currentLang === "de" ? "⚙️ Status einstellen" : "⚙️ Set Status");
+            if (statusBtn) statusBtn.innerText = t.statusSettingsBtn || (currentLang === "de" ? "⚙️ Status einstellen" : currentLang === "nl" ? "⚙️ Status instellen" : "⚙️ Set Status");
             const statusSetTitle = document.getElementById("ui-status-settings-title");
-            if (statusSetTitle) statusSetTitle.innerText = t.statusSettingsTitle || (currentLang === "de" ? "⚙️ Mein Status einstellen" : "⚙️ Set my status");
+            if (statusSetTitle) statusSetTitle.innerText = t.statusSettingsTitle || (currentLang === "de" ? "⚙️ Mein Status einstellen" : currentLang === "nl" ? "⚙️ Mijn status instellen" : "⚙️ Set my status");
             const statusSetDesc = document.getElementById("ui-status-settings-desc");
-            if (statusSetDesc) statusSetDesc.innerText = t.statusSettingsDesc || (currentLang === "de" ? "Stelle deine aktuellen Werte ein – sie werden live an die Lobby gesendet." : "Adjust your current values – they are sent live to the lobby.");
+            if (statusSetDesc) statusSetDesc.innerText = t.statusSettingsDesc || (currentLang === "de" ? "Stelle deine aktuellen Werte ein – sie werden live an die Lobby gesendet." : currentLang === "nl" ? "Stel je huidige waarden in – ze worden live naar de lobby gestuurd." : "Adjust your current values – they are sent live to the lobby.");
             const statusSetClose = document.getElementById("ui-status-settings-close");
-            if (statusSetClose) statusSetClose.innerText = t.statusSettingsClose || (currentLang === "de" ? "Schließen" : "Close");
+            if (statusSetClose) statusSetClose.innerText = t.statusSettingsClose || (currentLang === "de" ? "Schließen" : currentLang === "nl" ? "Sluiten" : "Close");
             const statusLabelMap = [
                 { id: "ui-toilet-label", valueId: "toilet-level-value", key: "toiletLabel", fallbackDe: "💧 Blasenfüllstand / Pipi", fallbackEn: "💧 Bladder fill / Pee" },
                 { id: "ui-horny-label", valueId: "horny-level-value", key: "hornyLabel", fallbackDe: "🔥 Horny-Level", fallbackEn: "🔥 Horny Level" },
@@ -1720,7 +1719,7 @@
             });
 
             // Footer
-            const footerRules = document.getElementById("ui-footer-rules"); if (footerRules) footerRules.innerText = t.footerRules || (currentLang === "de" ? "Regelwerk" : "Rules");
+            const footerRules = document.getElementById("ui-footer-rules"); if (footerRules) footerRules.innerText = t.footerRules || (currentLang === "de" ? "Regelwerk" : currentLang === "nl" ? "Regelwerk" : "Rules");
             const footerImp = document.getElementById("ui-footer-imprint"); if (footerImp) footerImp.innerText = t.footerImprint;
             const footerPriv = document.getElementById("ui-footer-privacy"); if (footerPriv) footerPriv.innerText = t.footerPrivacy;
 
@@ -1893,8 +1892,8 @@
         function presenceLabel(status) {
             const s = normalizePresenceClient(status);
             const t = translations[currentLang] || translations.de || {};
-            if (s === "away") return t.presenceAway || (currentLang === "de" ? "Abwesend" : "Idle");
-            if (s === "dnd") return t.presenceDnd || (currentLang === "de" ? "Bitte nicht stören" : "Do not disturb");
+            if (s === "away") return t.presenceAway || (currentLang === "de" ? "Abwesend" : currentLang === "nl" ? "Afwezig" : "Idle");
+            if (s === "dnd") return t.presenceDnd || (currentLang === "de" ? "Bitte nicht stören" : currentLang === "nl" ? "Niet storen" : "Do not disturb");
             if (s === "offline") return t.presenceOffline || "Offline";
             return t.presenceOnline || "Online";
         }
@@ -1955,7 +1954,7 @@
 
             let timeStr = "";
             if (diffMin < 1) {
-                timeStr = currentLang === "de" ? "Gerade eben" : "Just now";
+                timeStr = currentLang === "de" ? "Gerade eben" : currentLang === "nl" ? "Zojuist" : "Just now";
             } else if (diffMin < 60) {
                 timeStr = currentLang === "de" ? `vor ${diffMin} Min.` : `${diffMin}m ago`;
             } else if (diffHours < 24) {
@@ -1996,8 +1995,8 @@
             }
             const map = {
                 online: t.presenceOnline || "Online",
-                away: t.presenceAway || (currentLang === "de" ? "Abwesend" : "Idle"),
-                dnd: t.presenceDnd || (currentLang === "de" ? "Bitte nicht stören" : "Do not disturb"),
+                away: t.presenceAway || (currentLang === "de" ? "Abwesend" : currentLang === "nl" ? "Afwezig" : "Idle"),
+                dnd: t.presenceDnd || (currentLang === "de" ? "Bitte nicht stören" : currentLang === "nl" ? "Niet storen" : "Do not disturb"),
                 offline: t.presenceOffline || "Offline"
             };
             document.querySelectorAll("#presence-status-grid .presence-status-btn").forEach(btn => {
@@ -2584,11 +2583,11 @@
             const lbDescEl = document.getElementById("ui-lb-desc");
             if (lbDescEl) {
                 if (currentLbMetric === "monthly") {
-                    lbDescEl.innerText = currentLang === "de" ? "Die Spieler mit den meisten Coins diesen Monat:" : "Players with the most coins this month:";
+                    lbDescEl.innerText = currentLang === "de" ? "Die Spieler mit den meisten Coins diesen Monat:" : currentLang === "nl" ? "Spelers met de meeste munten deze maand:" : "Players with the most coins this month:";
                 } else if (currentLbMetric === "level") {
-                    lbDescEl.innerText = currentLang === "de" ? "Die Spieler mit dem höchsten Level (sortiert nach XP):" : "Players with the highest level (sorted by XP):";
+                    lbDescEl.innerText = currentLang === "de" ? "Die Spieler mit dem höchsten Level (sortiert nach XP):" : currentLang === "nl" ? "Spelers met het hoogste level (gesorteerd op XP):" : "Players with the highest level (sorted by XP):";
                 } else {
-                    lbDescEl.innerText = t.lbDesc || (currentLang === "de" ? "Die Spieler mit den meisten Coins:" : "Players with the most coins:");
+                    lbDescEl.innerText = t.lbDesc || (currentLang === "de" ? "Die Spieler mit den meisten Coins:" : currentLang === "nl" ? "Spelers met de meeste munten:" : "Players with the most coins:");
                 }
             }
 
@@ -2606,7 +2605,7 @@
                         const xp = Number(data.xp) || 0;
                         users.push({
                             email: doc.id,
-                            name: (typeof data.name === "string" && data.name.trim()) ? data.name.trim() : (currentLang === "de" ? "Party-Spieler" : "Party Player"),
+                            name: (typeof data.name === "string" && data.name.trim()) ? data.name.trim() : (currentLang === "de" ? "Party-Spieler" : currentLang === "nl" ? "Party-speler" : "Party Player"),
                             accessory: data.accessory || "",
                             coins: Number(data.coins) || 0,
                             monthlyCoins: m,
@@ -2622,7 +2621,7 @@
                 // Filter for friends tab
                 if (currentLbTab === "friends") {
                     if (!myFriends.length) {
-                        container.innerHTML = `<span style="font-size:13px;color:#888;">${currentLang === "de" ? "Noch keine Freunde in der Liste. Füge Freunde hinzu, um ihre Rangliste zu sehen!" : "No friends yet. Add friends to see their ranking!"}</span>`;
+                        container.innerHTML = `<span style="font-size:13px;color:#888;">${currentLang === "de" ? "Noch keine Freunde in der Liste. Füge Freunde hinzu, um ihre Rangliste zu sehen!" : currentLang === "nl" ? "Nog geen vrienden in de lijst. Voeg vrienden toe om hun ranking te zien!" : "No friends yet. Add friends to see their ranking!"}</span>`;
                         return;
                     }
                     users = users.filter(u => myFriends.includes(u.email) || u.email === myEmail);
@@ -2639,7 +2638,7 @@
                     if (!arr.length) {
                         const empty = document.createElement("span");
                         empty.style.cssText = "font-size:12px;color:#888;";
-                        empty.textContent = currentLang === "de" ? "Keine Einträge." : "No entries.";
+                        empty.textContent = currentLang === "de" ? "Keine Einträge." : currentLang === "nl" ? "Geen vermeldingen." : "No entries.";
                         section.appendChild(empty);
                     }
                     arr.forEach((data, i) => {
@@ -2647,7 +2646,7 @@
                         row.style.cssText = "display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);padding:8px;border-radius:6px;margin-bottom:5px;font-size:13px;";
                         const isMe = data.email === myEmail;
                         const name = document.createElement("b");
-                        name.textContent = `${i+1}. ${i===0?'👑 ':i===1?'🥈 ':i===2?'🥉 ':''}${data.name}${isMe ? (currentLang === "de" ? " (Du)" : " (You)") : ""}`;
+                        name.textContent = `${i+1}. ${i===0?'👑 ':i===1?'🥈 ':i===2?'🥉 ':''}${data.name}${isMe ? (currentLang === "de" ? " (Du)" : currentLang === "nl" ? " (Jij)" : " (You)") : ""}`;
                         if (isMe) name.style.color = "var(--primary-color)";
                         const left = document.createElement("div");
                         left.appendChild(name);
@@ -2672,16 +2671,16 @@
 
                 container.innerHTML = "";
                 const prefix = currentLbTab === "friends"
-                    ? (currentLang === "de" ? "👥 Freunde – " : "👥 Friends – ")
+                    ? (currentLang === "de" ? "👥 Freunde – " : currentLang === "nl" ? "👥 Vrienden – " : "👥 Friends – ")
                     : (currentLang === "de" ? "🌍 " : "🌍 ");
                 // Eine Liste je Metrik – Level-Rangliste sortiert nach XP
                 if (currentLbMetric === "monthly") {
-                    render(prefix + (t.lbMonthlyTitle || (currentLang === "de" ? "Monatliche Coin-Rangliste" : "Monthly coin ranking")), "monthlyCoins", "🪙");
+                    render(prefix + (t.lbMonthlyTitle || (currentLang === "de" ? "Monatliche Coin-Rangliste" : currentLang === "nl" ? "Maandelijkse muntenranking" : "Monthly coin ranking")), "monthlyCoins", "🪙");
                 } else if (currentLbMetric === "level") {
                     // Sortierung über XP (key), Anzeige Level + XP
-                    render(prefix + (t.lbLevelTitle || (currentLang === "de" ? "Level-Rangliste (nach XP)" : "Level ranking (by XP)")), "xp", "⭐");
+                    render(prefix + (t.lbLevelTitle || (currentLang === "de" ? "Level-Rangliste (nach XP)" : currentLang === "nl" ? "Level-ranking (op XP)" : "Level ranking (by XP)")), "xp", "⭐");
                 } else {
-                    render(prefix + (t.lbGlobalTitle || (currentLang === "de" ? "Allgemeine Coin-Rangliste" : "All-time coin ranking")), "coins", "💰");
+                    render(prefix + (t.lbGlobalTitle || (currentLang === "de" ? "Allgemeine Coin-Rangliste" : currentLang === "nl" ? "All-time muntenranking" : "All-time coin ranking")), "coins", "💰");
                 }
             } catch(e) {
                 console.error(e);
@@ -2731,7 +2730,7 @@
 
                     if (playerName !== myName && isRecentlyOnline) {
                         found = true;
-                        let lobbyInfo = data.currentLobby ? `(Lobby: ${String(data.currentLobby).toUpperCase()})` : (currentLang === "de" ? "(Bereit)" : "(Ready)");
+                        let lobbyInfo = data.currentLobby ? `(Lobby: ${String(data.currentLobby).toUpperCase()})` : (currentLang === "de" ? "(Bereit)" : currentLang === "nl" ? "(Klaar)" : "(Ready)");
                         const safeEmail = String(doc.id).replace(/'/g, "\\'");
                         const safeName = playerName.replace(/'/g, "\\'");
                         const safeDisplayName = playerName.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -2743,7 +2742,7 @@
                             <div><b>${safeAccessory} ${safeDisplayName}</b> <br><span style="color:#28a745; font-size:10px;">${lobbyInfo}</span></div>
                             <div style="display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;">
                                 ${spectateBtnHtml}
-                                <button class="btn-blue" style="padding:4px 8px; font-size:11px; margin:0; width:auto;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : "💬 Message"}</button>
+                                <button class="btn-blue" style="padding:4px 8px; font-size:11px; margin:0; width:auto;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
                                 <button class="btn-blue" style="padding:4px 6px; font-size:10px; margin:0; width:auto;" onclick="sendFriendRequest('${safeEmail}', '${safeName}')">👥</button>
                                 <button class="btn-green" style="padding:4px 8px; font-size:11px; margin:0; width:auto;" onclick="sendGameInvite('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Einladen 📨" : "Invite 📨"}</button>
                             </div>
@@ -2755,13 +2754,13 @@
                     container.innerHTML = `<span style="font-size:12px; color:#888;">${currentLang === "de" ? "Keine anderen Spieler online." : "No other players online."}</span>`;
                 }
             } catch(e) {
-                container.innerHTML = currentLang === "de" ? "Fehler beim Laden der Spieler." : "Error loading players.";
+                container.innerHTML = currentLang === "de" ? "Fehler beim Laden der Spieler." : currentLang === "nl" ? "Fout bij het laden van spelers." : "Error loading players.";
             }
         }
 
         async function sendGameInvite(targetEmail, targetName) {
             if (!activeLobbyCode) {
-                alert(translations[currentLang]?.alertNeedLobbyHost || (currentLang === "de" ? "Du musst zuerst eine Lobby erstellen (Host), um jemanden einzuladen!" : "You must first create a lobby (Host) to invite someone!"));
+                alert(translations[currentLang]?.alertNeedLobbyHost || (currentLang === "de" ? "Du musst zuerst eine Lobby erstellen (Host), um jemanden einzuladen!" : currentLang === "nl" ? "Je moet eerst een lobby maken (Host) om iemand uit te nodigen!" : "You must first create a lobby (Host) to invite someone!"));
                 return;
             }
             try {
@@ -2778,8 +2777,8 @@
                 if (!canInvitePresence(targetStatus)) {
                     const tt = translations[currentLang] || translations.de || {};
                     alert(targetStatus === "dnd"
-                        ? (tt.alertInviteDnd || (currentLang === "de" ? "Dieser Spieler möchte nicht gestört werden." : "This player does not want to be disturbed."))
-                        : (tt.alertInviteOffline || (currentLang === "de" ? "Dieser Spieler ist offline." : "This player is offline.")));
+                        ? (tt.alertInviteDnd || (currentLang === "de" ? "Dieser Spieler möchte nicht gestört werden." : currentLang === "nl" ? "Deze speler wil niet gestoord worden." : "This player does not want to be disturbed."))
+                        : (tt.alertInviteOffline || (currentLang === "de" ? "Dieser Spieler ist offline." : currentLang === "nl" ? "Deze speler is offline." : "This player is offline.")));
                     return;
                 }
 
@@ -6319,7 +6318,7 @@
                         <div><b>${accessory} ${safeDisplayName}</b><br>${statusHtml}</div>
                         <div style="display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;">
                             ${spectateBtnHtml}
-                            <button class="btn-blue" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : "💬 Message"}</button>
+                            <button class="btn-blue" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
                             <button class="btn-blue" style="padding:4px 6px;font-size:10px;margin:0;width:auto;" onclick="sendFriendRequest('${safeEmail}', '${safeName}')">👥</button>
                             ${inviteBtn}
                         </div>
@@ -6330,7 +6329,7 @@
                     : `<span style="font-size:12px;color:#888;">${currentLang === "de" ? "Keine anderen Spieler gerade online." : "No other players online right now."}</span>`;
             } catch (e) {
                 console.error(e);
-                container.innerHTML = currentLang === "de" ? "Fehler beim Laden der Spieler." : "Error loading players.";
+                container.innerHTML = currentLang === "de" ? "Fehler beim Laden der Spieler." : currentLang === "nl" ? "Fout bij het laden van spelers." : "Error loading players.";
             }
         }
 
@@ -6402,7 +6401,7 @@
                             ${statusHtml}
                         </div>
                         <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
-                            <button class="btn-blue" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : "💬 Message"}</button>
+                            <button class="btn-blue" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
                             ${spectateBtn}
                             ${inviteBtn}
                             <button class="btn-danger" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" onclick="removeFriend('${safeEmail}')">✕</button>
@@ -6462,7 +6461,7 @@
                         html += `<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
                             <div><b>${displayName.replace(/</g,"&lt;")}</b><br><span style="font-size:10px;color:#888;">${maskEmail(email)}</span></div>
                             <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
-                                <button class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : "💬 Message"}</button>
+                                <button class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
                                 ${alreadyFriend
                                     ? `<span style="color:#28a745;font-size:11px;align-self:center;">${currentLang === "de" ? "✓ Freund" : "✓ Friend"}</span>`
                                     : `<button class="btn-green" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="sendFriendRequest('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Anfrage" : "Request"}</button>`}
@@ -6487,7 +6486,7 @@
                             html += `<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
                                 <div><b>${displayName.replace(/</g,"&lt;")}</b><br><span style="font-size:10px;color:#888;">${maskEmail(email)}</span></div>
                                 <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
-                                    <button class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : "💬 Message"}</button>
+                                    <button class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
                                     ${alreadyFriend
                                         ? `<span style="color:#28a745;font-size:11px;align-self:center;">${currentLang === "de" ? "✓ Freund" : "✓ Friend"}</span>`
                                         : `<button class="btn-green" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="sendFriendRequest('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Anfrage" : "Request"}</button>`}
@@ -8234,7 +8233,7 @@
             if (!sel) return;
             const prev = sel.value || "all";
             const t = translations[currentLang] || translations.de;
-            const allLabel = t.chatToAll || (currentLang === "de" ? "🌐 Alle (öffentlich)" : "🌐 Everyone (public)");
+            const allLabel = t.chatToAll || (currentLang === "de" ? "🌐 Alle (öffentlich)" : currentLang === "nl" ? "🌐 Iedereen (openbaar)" : "🌐 Everyone (public)");
 
             // Bestehende Optionen außer „all“ entfernen
             while (sel.options.length > 1) {
