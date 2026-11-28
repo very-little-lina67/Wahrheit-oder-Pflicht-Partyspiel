@@ -220,6 +220,40 @@ export async function initializeDatabase() {
                 }
             });
 
+            db.run(`ALTER TABLE users ADD COLUMN lastIp TEXT DEFAULT ''`, (err) => {
+                if (err && !String(err.message).includes('duplicate')) console.warn('lastIp migration:', err.message);
+            });
+            db.run(`ALTER TABLE users ADD COLUMN banned INTEGER DEFAULT 0`, (err) => {
+                if (err && !String(err.message).includes('duplicate')) console.warn('banned migration:', err.message);
+            });
+            db.run(`ALTER TABLE users ADD COLUMN banReason TEXT DEFAULT ''`, (err) => {
+                if (err && !String(err.message).includes('duplicate')) console.warn('banReason migration:', err.message);
+            });
+            db.run(`ALTER TABLE users ADD COLUMN bannedAt TEXT DEFAULT ''`, (err) => {
+                if (err && !String(err.message).includes('duplicate')) console.warn('bannedAt migration:', err.message);
+            });
+            db.run(`ALTER TABLE users ADD COLUMN bannedBy TEXT DEFAULT ''`, (err) => {
+                if (err && !String(err.message).includes('duplicate')) console.warn('bannedBy migration:', err.message);
+            });
+            db.run(`ALTER TABLE users ADD COLUMN warnCount INTEGER DEFAULT 0`, (err) => {
+                if (err && !String(err.message).includes('duplicate')) console.warn('warnCount migration:', err.message);
+            });
+            db.run(`ALTER TABLE users ADD COLUMN warnNotes TEXT DEFAULT '[]'`, (err) => {
+                if (err && !String(err.message).includes('duplicate')) console.warn('warnNotes migration:', err.message);
+            });
+
+            // IP-Bans (verhindert neue Accounts von derselben IP)
+            db.run(`
+                CREATE TABLE IF NOT EXISTS ip_bans (
+                    ip TEXT PRIMARY KEY,
+                    reason TEXT DEFAULT '',
+                    bannedBy TEXT DEFAULT '',
+                    relatedEmail TEXT DEFAULT '',
+                    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
+                )
+            `);
+
+
             // Beim Serverstart alle User als offline markieren (da noch keine WebSockets verbunden sind)
             db.run(`UPDATE users SET isOnline = 0, currentLobby = ''`);
 
@@ -254,7 +288,14 @@ export async function getUserByEmail(email) {
         emotes: parseJsonArray(row.emotes),
         isOnline: Boolean(row.isOnline),
         presenceStatus,
-        emailVerified: row.emailVerified === undefined || row.emailVerified === null ? true : Boolean(row.emailVerified)
+        emailVerified: row.emailVerified === undefined || row.emailVerified === null ? true : Boolean(row.emailVerified),
+        banned: Boolean(row.banned),
+        warnCount: Number(row.warnCount) || 0,
+        lastIp: row.lastIp || '',
+        banReason: row.banReason || '',
+        bannedAt: row.bannedAt || '',
+        bannedBy: row.bannedBy || '',
+        warnNotes: row.warnNotes || '[]'
     };
 }
 
@@ -455,7 +496,8 @@ export async function getAllUsers() {
     const rows = await dbAll(`
         SELECT email, name, role, xp, coins, monthlyCoins, monthlyCoinsMonth,
                streak, truthCount, dareCount, accessory, avatarEmote,
-               isOnline, currentLobby, lastActive, createdAt, presenceStatus
+               isOnline, currentLobby, lastActive, createdAt, presenceStatus,
+               lastIp, banned, banReason, bannedAt, bannedBy, warnCount, warnNotes
         FROM users ORDER BY createdAt DESC
     `);
     return rows.map(r => ({
@@ -836,3 +878,110 @@ function safeJsonParse(val, fallback = {}) {
         return fallback;
     }
 }
+
+// ==============================================================================
+// BAN / WARN / IP TRACKING
+// ==============================================================================
+
+export async function updateUserLastIp(email, ip) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const cleanIp = String(ip || '').trim().slice(0, 64);
+    if (!cleanEmail || !cleanIp) return;
+    const now = new Date().toISOString();
+    await dbRun(`UPDATE users SET lastIp = ?, updatedAt = ? WHERE email = ?`, [cleanIp, now, cleanEmail]);
+}
+
+export async function isIpBanned(ip) {
+    const cleanIp = String(ip || '').trim();
+    if (!cleanIp) return null;
+    const row = await dbGet(`SELECT * FROM ip_bans WHERE ip = ?`, [cleanIp]);
+    return row || null;
+}
+
+export async function banIp(ip, reason, bannedBy, relatedEmail) {
+    const cleanIp = String(ip || '').trim();
+    if (!cleanIp) return;
+    const now = new Date().toISOString();
+    await dbRun(
+        `INSERT INTO ip_bans (ip, reason, bannedBy, relatedEmail, createdAt)
+         VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT(ip) DO UPDATE SET reason = excluded.reason, bannedBy = excluded.bannedBy, relatedEmail = excluded.relatedEmail, createdAt = excluded.createdAt`,
+        [cleanIp, String(reason || '').slice(0, 500), String(bannedBy || '').toLowerCase(), String(relatedEmail || '').toLowerCase(), now]
+    );
+}
+
+export async function unbanIp(ip) {
+    const cleanIp = String(ip || '').trim();
+    if (!cleanIp) return;
+    await dbRun(`DELETE FROM ip_bans WHERE ip = ?`, [cleanIp]);
+}
+
+export async function banUser(email, reason, bannedBy, alsoBanIp = true) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const now = new Date().toISOString();
+    const user = await getUserByEmail(cleanEmail);
+    if (!user) return null;
+    await dbRun(
+        `UPDATE users SET banned = 1, banReason = ?, bannedAt = ?, bannedBy = ?, updatedAt = ? WHERE email = ?`,
+        [String(reason || '').slice(0, 500), now, String(bannedBy || '').toLowerCase(), now, cleanEmail]
+    );
+    if (alsoBanIp && user.lastIp) {
+        await banIp(user.lastIp, reason, bannedBy, cleanEmail);
+    }
+    return getUserByEmail(cleanEmail);
+}
+
+export async function unbanUser(email, alsoUnbanIp = true) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const user = await getUserByEmail(cleanEmail);
+    if (!user) return null;
+    const now = new Date().toISOString();
+    await dbRun(
+        `UPDATE users SET banned = 0, banReason = '', bannedAt = '', bannedBy = '', updatedAt = ? WHERE email = ?`,
+        [now, cleanEmail]
+    );
+    if (alsoUnbanIp && user.lastIp) {
+        await unbanIp(user.lastIp);
+    }
+    return getUserByEmail(cleanEmail);
+}
+
+export async function warnUser(email, note, warnedBy) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const user = await getUserByEmail(cleanEmail);
+    if (!user) return null;
+    let notes = [];
+    try {
+        notes = typeof user.warnNotes === 'string' ? JSON.parse(user.warnNotes || '[]') : (user.warnNotes || []);
+        if (!Array.isArray(notes)) notes = [];
+    } catch (_) { notes = []; }
+    notes.push({
+        note: String(note || '').slice(0, 500),
+        by: String(warnedBy || '').toLowerCase(),
+        at: new Date().toISOString()
+    });
+    if (notes.length > 50) notes = notes.slice(-50);
+    const count = notes.length;
+    const now = new Date().toISOString();
+    await dbRun(
+        `UPDATE users SET warnCount = ?, warnNotes = ?, updatedAt = ? WHERE email = ?`,
+        [count, JSON.stringify(notes), now, cleanEmail]
+    );
+    return getUserByEmail(cleanEmail);
+}
+
+export async function getUsersByIp(ip) {
+    const cleanIp = String(ip || '').trim();
+    if (!cleanIp) return [];
+    const rows = await dbAll(
+        `SELECT email, name, role, banned, banReason, warnCount, lastIp, createdAt, lastActive
+         FROM users WHERE lastIp = ? ORDER BY createdAt DESC`,
+        [cleanIp]
+    );
+    return rows || [];
+}
+
+export async function getIpBanList() {
+    return dbAll(`SELECT * FROM ip_bans ORDER BY createdAt DESC`) || [];
+}
+

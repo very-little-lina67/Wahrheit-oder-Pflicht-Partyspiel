@@ -53,7 +53,16 @@ import {
     getOrInitVapidKeys,
     savePushSubscription,
     deletePushSubscription,
-    sendWebPushNotification
+    sendWebPushNotification,
+    updateUserLastIp,
+    isIpBanned,
+    banIp,
+    unbanIp,
+    banUser,
+    unbanUser,
+    warnUser,
+    getUsersByIp,
+    getIpBanList
 } from './database.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -72,6 +81,21 @@ const MASTER_EMAIL_LIST = (
 const MASTER_EMAIL = MASTER_EMAIL_LIST[0] || 'master@vibe.party';
 function isMasterEmail(email) {
     return MASTER_EMAIL_LIST.includes(String(email || '').trim().toLowerCase());
+}
+
+/** Client-IP hinter Nginx/Proxy (X-Forwarded-For) oder Socket */
+function getClientIp(req) {
+    try {
+        const xf = req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '';
+        if (xf) {
+            const first = String(xf).split(',')[0].trim();
+            if (first) return first.slice(0, 64);
+        }
+        const ip = (req.socket && req.socket.remoteAddress) || req.ip || '';
+        return String(ip || '').replace(/^::ffff:/, '').slice(0, 64);
+    } catch (_) {
+        return '';
+    }
 }
 
 /** Wegwerf- / Spaß-Domains blockieren */
@@ -498,6 +522,14 @@ app.post('/api/auth/register', async (req, res) => {
             return res.status(409).json({ error: 'Ein Account mit dieser E-Mail existiert bereits.' });
         }
 
+        const clientIp = getClientIp(req);
+        const ipBan = await isIpBanned(clientIp);
+        if (ipBan && !isMasterEmail(cleanEmail)) {
+            return res.status(403).json({
+                error: 'Registrierung von diesem Gerät/Netzwerk ist gesperrt.' + (ipBan.reason ? ' Grund: ' + ipBan.reason : '')
+            });
+        }
+
         const role = isMasterEmail(cleanEmail) ? 'master' : 'user';
         const finalHash = passHash || password;
         const code = generateVerificationCode();
@@ -514,6 +546,9 @@ app.post('/api/auth/register', async (req, res) => {
             verificationCode: emailVerified ? '' : code,
             verificationExpires: emailVerified ? '' : expires
         });
+        if (clientIp) {
+            try { await updateUserLastIp(cleanEmail, clientIp); } catch (_) {}
+        }
 
         if (!emailVerified) {
             const mailResult = await sendVerificationEmail(cleanEmail, code);
@@ -627,6 +662,28 @@ app.post('/api/auth/login', async (req, res) => {
 
         if (!matches) {
             return res.status(401).json({ error: 'Ungültiges Passwort.' });
+        }
+
+        if (user.banned && !isMasterEmail(cleanEmail)) {
+            return res.status(403).json({
+                error: 'Dieses Konto ist gesperrt.' + (user.banReason ? ' Grund: ' + user.banReason : ''),
+                banned: true,
+                banReason: user.banReason || ''
+            });
+        }
+
+        const loginIp = getClientIp(req);
+        if (loginIp && !isMasterEmail(cleanEmail)) {
+            const ipBanLogin = await isIpBanned(loginIp);
+            if (ipBanLogin) {
+                return res.status(403).json({
+                    error: 'Anmeldung von diesem Gerät/Netzwerk ist gesperrt.' + (ipBanLogin.reason ? ' Grund: ' + ipBanLogin.reason : ''),
+                    banned: true
+                });
+            }
+        }
+        if (loginIp) {
+            try { await updateUserLastIp(cleanEmail, loginIp); } catch (_) {}
         }
 
         // Neue Accounts müssen E-Mail bestätigen (bestehende bleiben freigeschaltet)
@@ -1222,14 +1279,36 @@ app.get('/api/admin/users', async (req, res) => {
                 isOnline: effective !== 'offline',
                 presenceStatus: effective,
                 currentLobby: liveLobby || (liveOnline ? (user.currentLobby || '') : ''),
-                // lastActive als ISO-String für den Client
                 lastActive: user.lastActive
                     ? (typeof user.lastActive === 'string'
                         ? user.lastActive
                         : new Date(user.lastActive).toISOString())
-                    : null
+                    : null,
+                lastIp: user.lastIp || '',
+                banned: Boolean(user.banned),
+                banReason: user.banReason || '',
+                bannedAt: user.bannedAt || '',
+                bannedBy: user.bannedBy || '',
+                warnCount: Number(user.warnCount) || 0,
+                warnNotes: user.warnNotes || '[]'
             };
         });
+        // Same-IP Verknüpfungen für Admin-Ansicht
+        const ipMap = new Map();
+        for (const u of enriched) {
+            const ip = String(u.lastIp || '').trim();
+            if (!ip) continue;
+            if (!ipMap.has(ip)) ipMap.set(ip, []);
+            ipMap.get(ip).push({ email: u.email, name: u.name, banned: u.banned });
+        }
+        for (const u of enriched) {
+            const ip = String(u.lastIp || '').trim();
+            const related = ip && ipMap.has(ip)
+                ? ipMap.get(ip).filter(x => x.email !== u.email)
+                : [];
+            u.sameIpAccounts = related;
+            u.sameIpCount = related.length;
+        }
         res.json(enriched);
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -1326,6 +1405,137 @@ app.delete('/api/admin/user', async (req, res) => {
         res.status(500).json({ error: err.message });
     }
 });
+
+
+// --- Admin: Warn / Ban / Unban ---
+app.post('/api/admin/user/warn', async (req, res) => {
+    try {
+        const { requester, email, note } = req.body || {};
+        const cleanRequester = String(requester || '').trim().toLowerCase();
+        const cleanEmail = String(email || '').trim().toLowerCase();
+        if (!cleanRequester || !cleanEmail) {
+            return res.status(400).json({ error: 'Requester und E-Mail erforderlich.' });
+        }
+        const u = await getUserByEmail(cleanRequester);
+        if (!u || !isAdminOrMaster(u.role, cleanRequester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        if (isMasterEmail(cleanEmail)) {
+            return res.status(403).json({ error: 'Master-Account kann nicht verwarnt werden.' });
+        }
+        const target = await getUserByEmail(cleanEmail);
+        if (!target) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        const reqIsMaster = isMasterEmail(cleanRequester) || String(u.role || '').toLowerCase() === 'master';
+        const targetIsAdmin = String(target.role || '').toLowerCase() === 'admin' || String(target.role || '').toLowerCase() === 'master';
+        if (!reqIsMaster && targetIsAdmin) {
+            return res.status(403).json({ error: 'Admins dürfen keine anderen Admins/Master verwarnen.' });
+        }
+        const updated = await warnUser(cleanEmail, note || 'Verwarnung', cleanRequester);
+        res.json({ success: true, user: { email: updated.email, warnCount: updated.warnCount, warnNotes: updated.warnNotes } });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/admin/user/ban', async (req, res) => {
+    try {
+        const { requester, email, reason, banIp: doBanIp } = req.body || {};
+        const cleanRequester = String(requester || '').trim().toLowerCase();
+        const cleanEmail = String(email || '').trim().toLowerCase();
+        if (!cleanRequester || !cleanEmail) {
+            return res.status(400).json({ error: 'Requester und E-Mail erforderlich.' });
+        }
+        const u = await getUserByEmail(cleanRequester);
+        if (!u || !isAdminOrMaster(u.role, cleanRequester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        if (isMasterEmail(cleanEmail)) {
+            return res.status(403).json({ error: 'Master-Account kann nicht gebannt werden.' });
+        }
+        if (cleanEmail === cleanRequester) {
+            return res.status(400).json({ error: 'Du kannst dich nicht selbst bannen.' });
+        }
+        const target = await getUserByEmail(cleanEmail);
+        if (!target) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        const reqIsMaster = isMasterEmail(cleanRequester) || String(u.role || '').toLowerCase() === 'master';
+        const targetRole = String(target.role || '').toLowerCase();
+        if (!reqIsMaster && (targetRole === 'admin' || targetRole === 'master')) {
+            return res.status(403).json({ error: 'Admins dürfen keine anderen Admins/Master bannen.' });
+        }
+        const alsoIp = doBanIp !== false; // default true
+        const updated = await banUser(cleanEmail, reason || 'Regelverstoß', cleanRequester, alsoIp);
+
+        // Aktive Sockets trennen
+        const targetSockets = userSockets.get(cleanEmail);
+        if (targetSockets) {
+            for (const sid of targetSockets) {
+                const s = io.sockets.sockets.get(sid);
+                if (s) {
+                    try {
+                        s.emit('auth:banned', {
+                            message: 'Dein Konto wurde gesperrt.' + (reason ? ' Grund: ' + reason : ''),
+                            banReason: reason || ''
+                        });
+                        s.disconnect(true);
+                    } catch (_) {}
+                }
+            }
+            userSockets.delete(cleanEmail);
+        }
+        broadcastPresence(cleanEmail, false, 'offline');
+
+        res.json({
+            success: true,
+            user: {
+                email: updated.email,
+                banned: true,
+                banReason: updated.banReason,
+                lastIp: updated.lastIp || '',
+                ipBanned: alsoIp && !!(updated.lastIp)
+            }
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/admin/user/unban', async (req, res) => {
+    try {
+        const { requester, email, unbanIp: doUnbanIp } = req.body || {};
+        const cleanRequester = String(requester || '').trim().toLowerCase();
+        const cleanEmail = String(email || '').trim().toLowerCase();
+        if (!cleanRequester || !cleanEmail) {
+            return res.status(400).json({ error: 'Requester und E-Mail erforderlich.' });
+        }
+        const u = await getUserByEmail(cleanRequester);
+        if (!u || !isAdminOrMaster(u.role, cleanRequester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        const alsoIp = doUnbanIp !== false;
+        const updated = await unbanUser(cleanEmail, alsoIp);
+        if (!updated) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        res.json({ success: true, user: { email: updated.email, banned: false } });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/admin/ip/:ip', async (req, res) => {
+    try {
+        const requester = req.query.requester;
+        const u = await getUserByEmail(requester);
+        if (!u || !isAdminOrMaster(u.role, requester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        const ip = String(req.params.ip || '').trim();
+        const accounts = await getUsersByIp(ip);
+        const ban = await isIpBanned(ip);
+        res.json({ ip, banned: !!ban, banInfo: ban || null, accounts });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 
 app.get('/api/admin/feedback', async (req, res) => {
     try {
