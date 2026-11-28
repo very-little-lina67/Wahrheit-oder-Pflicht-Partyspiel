@@ -429,6 +429,24 @@
                 adminDesc: "Verwalte Benutzer und Feedback.",
                 adminUsersHead: "👥 Benutzer:",
                 adminFbHead: "📥 Feedback:",
+                
+                adminWarnBtn: "Verwarnen",
+                adminBanBtn: "Bannen",
+                adminUnbanBtn: "Entbannen",
+                adminBannedLabel: "GESPERRT",
+                adminWarnsLabel: "Verwarnungen",
+                adminIpLabel: "IP",
+                adminSameIpLabel: "Gleiche IP",
+                adminNoIp: "keine IP",
+                adminWarnPrompt: "Verwarnungsgrund (optional):",
+                adminBanPrompt: "Bann-Grund:",
+                adminBanConfirm: "Diesen Spieler wirklich bannen? Die IP wird ebenfalls gesperrt (keine neuen Accounts).",
+                adminUnbanConfirm: "Bann und IP-Sperre für diesen Spieler aufheben?",
+                adminWarnSuccess: "Verwarnung gespeichert.",
+                adminBanSuccess: "Spieler wurde gebannt.",
+                adminUnbanSuccess: "Bann wurde aufgehoben.",
+                adminActionError: "Aktion fehlgeschlagen.",
+                adminBanIpHint: "IP ebenfalls sperren (Standard: ja)",
                 adminCloseBtn: "Schließen",
                 footerDiscord: "Profil öffnen",
                 footerDiscordHint: "Questions? Message me on Discord.",
@@ -778,6 +796,23 @@
                 adminDesc: "Manage users and feedback.",
                 adminUsersHead: "👥 Users:",
                 adminFbHead: "📥 Feedback:",
+                adminWarnBtn: "Warn",
+                adminBanBtn: "Ban",
+                adminUnbanBtn: "Unban",
+                adminBannedLabel: "BANNED",
+                adminWarnsLabel: "Warnings",
+                adminIpLabel: "IP",
+                adminSameIpLabel: "Same IP",
+                adminNoIp: "no IP",
+                adminWarnPrompt: "Warning reason (optional):",
+                adminBanPrompt: "Ban reason:",
+                adminBanConfirm: "Really ban this player? Their IP will also be blocked (no new accounts).",
+                adminUnbanConfirm: "Lift ban and IP block for this player?",
+                adminWarnSuccess: "Warning saved.",
+                adminBanSuccess: "Player has been banned.",
+                adminUnbanSuccess: "Ban has been lifted.",
+                adminActionError: "Action failed.",
+                adminBanIpHint: "Also block IP (default: yes)",
                 adminCloseBtn: "Close",
                 footerRules: "Rules",
                 footerImprint: "Imprint",
@@ -1116,6 +1151,23 @@
                 adminDesc: "Beheer gebruikers en feedback.",
                 adminUsersHead: "👥 Gebruikers:",
                 adminFbHead: "📥 Feedback:",
+                adminWarnBtn: "Waarschuwen",
+                adminBanBtn: "Bannen",
+                adminUnbanBtn: "Ban opheffen",
+                adminBannedLabel: "GEBLOKKEERD",
+                adminWarnsLabel: "Waarschuwingen",
+                adminIpLabel: "IP",
+                adminSameIpLabel: "Zelfde IP",
+                adminNoIp: "geen IP",
+                adminWarnPrompt: "Waarschuwingsreden (optioneel):",
+                adminBanPrompt: "Ban-reden:",
+                adminBanConfirm: "Deze speler echt bannen? Het IP-adres wordt ook geblokkeerd (geen nieuwe accounts).",
+                adminUnbanConfirm: "Ban en IP-blokkade voor deze speler opheffen?",
+                adminWarnSuccess: "Waarschuwing opgeslagen.",
+                adminBanSuccess: "Speler is geband.",
+                adminUnbanSuccess: "Ban is opgeheven.",
+                adminActionError: "Actie mislukt.",
+                adminBanIpHint: "IP ook blokkeren (standaard: ja)",
                 adminCloseBtn: "Sluiten",
                 footerRules: "Regels",
                 footerImprint: "Colofon",
@@ -4947,6 +4999,80 @@
                 window.adminSetChatFilterEnabled = adminSetChatFilterEnabled;
         if (typeof setAdminFeedbackFilter === "function") window.setAdminFeedbackFilter = setAdminFeedbackFilter;
 
+        
+        async function adminWarnUser(email) {
+            const t = translations[currentLang] || translations.de || {};
+            const note = prompt(t.adminWarnPrompt || "Verwarnungsgrund (optional):", "");
+            if (note === null) return;
+            try {
+                const res = await fetch("/api/admin/user/warn", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ requester: myEmail, email, note: note || "Verwarnung" })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    alert(data.error || t.adminActionError || "Aktion fehlgeschlagen.");
+                    return;
+                }
+                adminUserListCache = null;
+                alert(t.adminWarnSuccess || "Verwarnung gespeichert.");
+                renderAdminUserList();
+            } catch (e) {
+                alert(t.adminActionError || "Aktion fehlgeschlagen.");
+            }
+        }
+
+        async function adminBanUser(email) {
+            const t = translations[currentLang] || translations.de || {};
+            if (!confirm(t.adminBanConfirm || "Diesen Spieler wirklich bannen?")) return;
+            const reason = prompt(t.adminBanPrompt || "Bann-Grund:", "");
+            if (reason === null) return;
+            try {
+                const res = await fetch("/api/admin/user/ban", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ requester: myEmail, email, reason: reason || "Regelverstoß", banIp: true })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    alert(data.error || t.adminActionError || "Aktion fehlgeschlagen.");
+                    return;
+                }
+                adminUserListCache = null;
+                alert(t.adminBanSuccess || "Spieler wurde gebannt.");
+                renderAdminUserList();
+            } catch (e) {
+                alert(t.adminActionError || "Aktion fehlgeschlagen.");
+            }
+        }
+
+        async function adminUnbanUser(email) {
+            const t = translations[currentLang] || translations.de || {};
+            if (!confirm(t.adminUnbanConfirm || "Bann aufheben?")) return;
+            try {
+                const res = await fetch("/api/admin/user/unban", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ requester: myEmail, email, unbanIp: true })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    alert(data.error || t.adminActionError || "Aktion fehlgeschlagen.");
+                    return;
+                }
+                adminUserListCache = null;
+                alert(t.adminUnbanSuccess || "Bann wurde aufgehoben.");
+                renderAdminUserList();
+            } catch (e) {
+                alert(t.adminActionError || "Aktion fehlgeschlagen.");
+            }
+        }
+        window.adminWarnUser = adminWarnUser;
+        window.adminBanUser = adminBanUser;
+        window.adminUnbanUser = adminUnbanUser;
+
+
         async function renderAdminUserList() {
             let container = document.getElementById("admin-user-list");
             if (!container) return;
@@ -4999,10 +5125,25 @@
                         spectateBtnHtml = `<button class="btn-purple" style="padding:2px 6px; font-size:10px; margin-left:6px; background:#6200ea;" onclick="joinLobbyAsSpectator('${u.currentLobby}')">👁️ ${currentLang === 'de' ? 'Zuschauen' : 'Spectate'}</button>`;
                     }
 
-                    let html = `<div style="background:rgba(255,255,255,0.05); padding:6px; border-radius:6px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
-                        <div>
-                            <b>${u.name || 'Spieler'}</b> (${maskedMail}) ${spectateBtnHtml}<br>
-                            <span style="color:#00bfff;">${roleLabel}${displayRole}</span> · ${statusHtml}
+                    const tAdm = translations[currentLang] || translations.de || {};
+                    const bannedBadge = u.banned
+                        ? ` <span style="background:#dc2626;color:#fff;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:bold;">${tAdm.adminBannedLabel || "GESPERRT"}</span>`
+                        : "";
+                    const warnBadge = (Number(u.warnCount) > 0)
+                        ? ` <span style="background:#d97706;color:#fff;padding:1px 6px;border-radius:4px;font-size:10px;">${tAdm.adminWarnsLabel || "Verwarnungen"}: ${Number(u.warnCount)}</span>`
+                        : "";
+                    const ipText = u.lastIp
+                        ? `${tAdm.adminIpLabel || "IP"}: ${String(u.lastIp).replace(/</g,"")}`
+                        : (tAdm.adminNoIp || "keine IP");
+                    const sameIp = Array.isArray(u.sameIpAccounts) ? u.sameIpAccounts : [];
+                    const sameIpHtml = sameIp.length
+                        ? `<br><span style="color:#fbbf24;font-size:10px;">${tAdm.adminSameIpLabel || "Gleiche IP"} (${sameIp.length}): ${sameIp.map(a => (a.name || a.email) + (a.banned ? " 🚫" : "")).join(", ").replace(/</g,"")}</span>`
+                        : "";
+                    let html = `<div style="background:rgba(255,255,255,0.05); padding:6px; border-radius:6px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:flex-start; font-size:12px; gap:8px;">
+                        <div style="flex:1;min-width:0;">
+                            <b>${u.name || 'Spieler'}</b> (${maskedMail}) ${bannedBadge}${warnBadge} ${spectateBtnHtml}<br>
+                            <span style="color:#00bfff;">${roleLabel}${displayRole}</span> · ${statusHtml}<br>
+                            <span style="color:#94a3b8;font-size:10px;">${ipText}</span>${sameIpHtml}
                         </div>`;
                     
                     // Feste Master-E-Mails sind unveränderlich.
@@ -5013,21 +5154,41 @@
                         (myRole === "admin" && !isMaster && u.role !== "admin")
                     );
 
+                    const canModeration = (
+                        (myRole === "master" && !isFixedMaster && email !== String(myEmail || "").toLowerCase()) ||
+                        (myRole === "admin" && !isMaster && u.role !== "admin" && email !== String(myEmail || "").toLowerCase())
+                    );
+                    const tB = translations[currentLang] || translations.de || {};
+                    let modBtns = "";
+                    if (canModeration) {
+                        if (u.banned) {
+                            modBtns += `<button type="button" style="padding:2px 6px;font-size:10px;margin:2px;background:#16a34a;color:#fff;border:none;border-radius:4px;cursor:pointer;" onclick="adminUnbanUser('${email}')">${tB.adminUnbanBtn || "Entbannen"}</button>`;
+                        } else {
+                            modBtns += `<button type="button" style="padding:2px 6px;font-size:10px;margin:2px;background:#d97706;color:#fff;border:none;border-radius:4px;cursor:pointer;" onclick="adminWarnUser('${email}')">${tB.adminWarnBtn || "Verwarnen"}</button>`;
+                            modBtns += `<button type="button" style="padding:2px 6px;font-size:10px;margin:2px;background:#dc2626;color:#fff;border:none;border-radius:4px;cursor:pointer;" onclick="adminBanUser('${email}')">${tB.adminBanBtn || "Bannen"}</button>`;
+                        }
+                    }
+
                     if (canModify) {
                         const masterOption = (myRole === "master")
                             ? `<option value="master" ${displayRole==='master'?'selected':''}>Master</option>`
                             : "";
-                        html += `<div>
-                            <select onchange="changeUserRole('${email}', this.value)" style="padding:3px; font-size:11px; width:auto; margin:0;">
-                                <option value="user" ${displayRole==='user'?'selected':''}>User</option>
-                                <option value="moderator" ${displayRole==='moderator'?'selected':''}>Mod</option>
-                                <option value="admin" ${displayRole==='admin'?'selected':''}>Admin</option>
-                                ${masterOption}
-                            </select>
-                            <button class="btn-danger" style="padding:3px 6px; font-size:10px; margin:0;" onclick="deleteUser('${email}')">X</button>
+                        html += `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                            <div style="display:flex;gap:4px;align-items:center;">
+                                <select onchange="changeUserRole('${email}', this.value)" style="padding:3px; font-size:11px; width:auto; margin:0;">
+                                    <option value="user" ${displayRole==='user'?'selected':''}>User</option>
+                                    <option value="moderator" ${displayRole==='moderator'?'selected':''}>Mod</option>
+                                    <option value="admin" ${displayRole==='admin'?'selected':''}>Admin</option>
+                                    ${masterOption}
+                                </select>
+                                <button class="btn-danger" style="padding:3px 6px; font-size:10px; margin:0;" onclick="deleteUser('${email}')">X</button>
+                            </div>
+                            <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;">${modBtns}</div>
                         </div>`;
                     } else if (isMaster) {
                         html += `<span style="color:#ff0055; font-weight:bold;">👑</span>`;
+                    } else if (modBtns) {
+                        html += `<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;">${modBtns}</div>`;
                     } else {
                         html += `<span style="color:#888; font-size:10px;">-</span>`;
                     }

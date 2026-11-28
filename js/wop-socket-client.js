@@ -320,6 +320,19 @@
             }
         });
 
+        socket.on("auth:banned", (data) => {
+            const msg = (data && data.message) || "Dein Konto wurde gesperrt.";
+            try { alert(msg); } catch (_) {}
+            try {
+                localStorage.removeItem("wop_user_email_v6");
+                localStorage.removeItem("wop_user_name_v6");
+            } catch (_) {}
+            try {
+                if (typeof window.logoutUser === "function") window.logoutUser();
+                else location.reload();
+            } catch (_) { location.reload(); }
+        });
+
         socket.on("auth:deleted", (data) => {
             try {
                 localStorage.removeItem("wop_user_email_v6");
