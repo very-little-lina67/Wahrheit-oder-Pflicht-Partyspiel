@@ -173,7 +173,7 @@
 
         <header>
             <h1>📜 Regelwerk</h1>
-            <p>Wahrheit oder Pflicht – Multiplayer-Partyspiel</p>
+            <p>Wahrheit oder Pflicht – Multiplayer-Partyspiel · Stand v2.0.41</p>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setRulesLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setRulesLang('en')">🇬🇧 English</button>
@@ -196,6 +196,7 @@
                 <p class="note">
                     Ein Konto (E-Mail + Benutzername + Passwort) speichert XP, Coins, Tages-Streak, Spiel-Streak, Badges, Joker-Statistiken und Shop-Items.
                     Ohne Login ist der Fortschritt nicht cloud-gesichert.
+                    Die Oberfläche ist in <strong>Deutsch</strong>, <strong>Englisch</strong> und <strong>Niederländisch</strong> verfügbar (Sprachwahl im Login und in der App).
                 </p>
             </div>
 
@@ -262,6 +263,14 @@
                     <li>
                         <span class="badge">Admin-Kick</span>
                         Admins/Master können einen aktiven Spieler kicken – auch aus dem unsichtbaren Zuschauer-Modus heraus. Der Gekickte scheidet aus.
+                    </li>
+                    <li>
+                        <span class="badge warn">Verwarnung &amp; Bann</span>
+                        <strong>Admin</strong> und <strong>Master</strong> können Spieler im Admin-Panel <strong>verwarnen</strong> oder <strong>bannen</strong>.
+                        Eine Verwarnung wird gespeichert (mit optionalem Grund). Ein Bann sperrt das Konto: Login ist nicht mehr möglich, aktive Verbindungen werden getrennt.
+                        Beim Bann kann die zuletzt genutzte Netzwerk-Kennung mitgesperrt werden – dann sind auch <strong>neue Accounts von derselben Verbindung</strong> blockiert.
+                        Im Admin-Panel sehen Admins/Master, ob Konten dieselbe Netzwerk-Kennung teilen (angezeigt z.&nbsp;B. als „Selbe IP wie …“, ohne die technische Adresse zu zeigen).
+                        Master-Konten und (für normale Admins) andere Admins sind von Verwarnung/Bann ausgenommen.
                     </li>
                     <li>Ausgeschiedene zählen nicht mehr für Abstimmungen („Ich bestätige“ / nächste Runde).</li>
                     <li>Normale Zuschauer (falls vorhanden) können nicht eliminieren. <strong>Admin/Master im unsichtbaren Zuschauer-Modus</strong> behalten ihre Kick-Rechte und können aktive Spieler kicken, ohne dass die anderen sehen, dass ein Admin/Master anwesend ist.</li>
@@ -348,7 +357,8 @@
                 <ul>
                     <li>Nur mit einvernehmlichen, volljährigen Mitspielern spielen. Respektiert Grenzen.</li>
                     <li>Kein Belästigen, kein Missbrauch von Kick/Admin-Rechten.</li>
-                    <li><strong>Chat-Filter:</strong> Beleidigungen (DE/EN) werden automatisch blockiert und erscheinen nicht im Chat (öffentlich &amp; privat). Ein-/Ausschalten nur durch <strong>Admin/Master</strong> im Admin-Panel.</li>
+                    <li><strong>Verwarnung &amp; Bann:</strong> Wiederholte Regelverstöße können zur Verwarnung oder zum Bann führen. Ein Bann kann auch neue Accounts von derselben Verbindung verhindern.</li>
+                    <li><strong>Chat-Filter:</strong> Beleidigungen (DE/EN/NL) werden automatisch blockiert und erscheinen nicht im Chat (öffentlich &amp; privat). Ein-/Ausschalten nur durch <strong>Admin/Master</strong> im Admin-Panel.</li>
                     <li>Private Nachrichten und Statuswerte sind Teil des Spiels – trotzdem fair bleiben.</li>
                     <li>Technische Störungen: Seite neu laden; die Lobby-Session sollte wiederhergestellt werden.</li>
                 </ul>
@@ -363,7 +373,8 @@
                     <tbody>
                         <tr><td>Spieler</td><td>Spielen, chatten, Status, Joker, Shop</td></tr>
                         <tr><td>Host</td><td>Lobby erstellen, Spiel starten, Sync führen</td></tr>
-                        <tr><td>Admin / Master</td><td>Kick, unsichtbarer Zuschauer-Modus (keiner sieht die Anwesenheit), Admin-Panel, Chat-Filter</td></tr>
+                        <tr><td>Moderator</td><td>Erweiterte Rechte je nach Vergabe durch Admin/Master</td></tr>
+                        <tr><td>Admin / Master</td><td>Kick, unsichtbarer Zuschauer-Modus, Admin-Panel, Chatfilter, Verwarnen, Bannen/Entbannen, Rollen vergeben, Feedback einsehen; Netzwerk-Hinweise bei gleichen Verbindungen</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -384,6 +395,7 @@
                 <p class="note">
                     An account (email + username + password) stores XP, coins, daily streak, game streak, badges, joker stats and shop items.
                     Without login, progress is not cloud-saved.
+                    The interface is available in <strong>German</strong>, <strong>English</strong> and <strong>Dutch</strong> (language selector on login and in the app).
                 </p>
             </div>
 
@@ -450,6 +462,14 @@
                     <li>
                         <span class="badge">Admin kick</span>
                         Admins/masters can kick an active player – including from invisible spectator mode. The kicked player is eliminated.
+                    </li>
+                    <li>
+                        <span class="badge warn">Warning &amp; ban</span>
+                        <strong>Admin</strong> and <strong>Master</strong> can <strong>warn</strong> or <strong>ban</strong> players in the admin panel.
+                        Warnings are stored (optional reason). A ban locks the account: login is blocked and active connections are disconnected.
+                        Banning can also block the last network identifier used – then <strong>new accounts from the same connection</strong> are rejected.
+                        Admins/masters can see whether accounts share the same network identifier (shown e.g. as “Same IP as …”, without revealing the technical address).
+                        Master accounts and (for regular admins) other admins cannot be warned or banned.
                     </li>
                     <li>Eliminated players no longer count for confirm votes.</li>
                     <li>Regular spectators (if any) cannot eliminate. <strong>Admin/Master in invisible spectator mode</strong> keep their kick rights and can kick active players without others seeing that an Admin/Master is present.</li>
@@ -535,6 +555,7 @@
                 <ul>
                     <li>Only play with consenting adults. Respect boundaries.</li>
                     <li>No harassment; do not abuse kick/admin powers.</li>
+                    <li><strong>Warning &amp; ban:</strong> Repeated rule breaks can lead to a warning or ban. A ban can also prevent new accounts from the same connection.</li>
                     <li>Private messages and status values are part of the game – stay fair.</li>
                     <li>On technical issues: reload; the lobby session should restore.</li>
                 </ul>
@@ -549,7 +570,8 @@
                     <tbody>
                         <tr><td>Player</td><td>Play, chat, status, jokers, shop</td></tr>
                         <tr><td>Host</td><td>Create lobby, start game, lead sync</td></tr>
-                        <tr><td>Admin / Master</td><td>Kick, invisible spectator mode (presence hidden from others), admin panel, chat filter</td></tr>
+                        <tr><td>Moderator</td><td>Extended rights as granted by Admin/Master</td></tr>
+                        <tr><td>Admin / Master</td><td>Kick, invisible spectator mode, admin panel, chat filter, warn, ban/unban, assign roles, review feedback; network hints for shared connections</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -569,6 +591,7 @@
                 <p class="note">
                     Een account (e-mail + gebruikersnaam + wachtwoord) slaat XP, munten, dagelijkse reeks, speelreeks, badges, joker-statistieken en shop-items op.
                     Zonder login wordt de voortgang niet in de cloud bewaard.
+                    De interface is beschikbaar in het <strong>Duits</strong>, <strong>Engels</strong> en <strong>Nederlands</strong> (taalkeuze bij login en in de app).
                 </p>
             </div>
 
@@ -616,6 +639,14 @@
                 <ul>
                     <li><strong>Lek / nood:</strong> Wie de lekknop gebruikt (echte nood), scheidt uit de ronde uit en verliest de speelreeks.</li>
                     <li><strong>Kick:</strong> Admins/Master kunnen een actieve speler kicken – ook vanuit de onzichtbare toeschouwermodus. De gekickte scheidt uit.</li>
+                    <li>
+                        <strong>Waarschuwing &amp; ban:</strong>
+                        <strong>Admin</strong> en <strong>Master</strong> kunnen spelers in het adminpaneel <strong>waarschuwen</strong> of <strong>bannen</strong>.
+                        Waarschuwingen worden opgeslagen (optionele reden). Een ban blokkeert het account: inloggen is niet meer mogelijk, actieve verbindingen worden verbroken.
+                        Bij een ban kan de laatst gebruikte netwerkidentificatie mee worden geblokkeerd – dan zijn ook <strong>nieuwe accounts vanaf dezelfde verbinding</strong> geblokkeerd.
+                        In het adminpaneel zien admins/masters of accounts dezelfde netwerkidentificatie delen (bijv. „Zelfde IP als …“, zonder het technische adres te tonen).
+                        Master-accounts en (voor gewone admins) andere admins kunnen niet worden gewaarschuwd of geband.
+                    </li>
                     <li>Uitgescheiden spelers tellen niet meer mee voor bevestigingen („Ik bevestig” / volgende ronde).</li>
                     <li>Normale toeschouwers (indien aanwezig) kunnen niet elimineren. <strong>Admin/Master in onzichtbare toeschouwermodus</strong> behouden hun kickrechten en kunnen actieve spelers kicken, zonder dat anderen zien dat een Admin/Master aanwezig is.</li>
                 </ul>
@@ -696,6 +727,7 @@
                 <ul>
                     <li>Speel alleen met instemmende, meerderjarige medespelers. Respecteer grenzen.</li>
                     <li>Geen pesten, geen misbruik van kick-/adminrechten.</li>
+                    <li><strong>Waarschuwing &amp; ban:</strong> Herhaalde regelovertredingen kunnen tot een waarschuwing of ban leiden. Een ban kan ook nieuwe accounts vanaf dezelfde verbinding voorkomen.</li>
                     <li><strong>Chatfilter:</strong> Beledigingen (DE/EN/NL) worden automatisch geblokkeerd en verschijnen niet in de chat (openbaar &amp; privé). Aan-/uitzetten alleen door <strong>Admin/Master</strong> in het adminpaneel.</li>
                     <li>Privéberichten en statuswaarden horen bij het spel – blijf toch fair.</li>
                     <li>Technische problemen: pagina herladen; de lobbysessie zou moeten herstellen.</li>
@@ -711,7 +743,8 @@
                     <tbody>
                         <tr><td>Speler</td><td>Spelen, chatten, status, jokers, shop</td></tr>
                         <tr><td>Host</td><td>Lobby maken, spel starten, sync leiden</td></tr>
-                        <tr><td>Admin / Master</td><td>Kick, onzichtbare toeschouwermodus (niemand ziet de aanwezigheid), adminpaneel, chatfilter</td></tr>
+                        <tr><td>Moderator</td><td>Uitgebreide rechten zoals toegekend door Admin/Master</td></tr>
+                        <tr><td>Admin / Master</td><td>Kick, onzichtbare toeschouwermodus, adminpaneel, chatfilter, waarschuwen, bannen/opheffen, rollen toekennen, feedback inzien; netwerkhints bij gedeelde verbindingen</td></tr>
                     </tbody>
                 </table>
             </div>
