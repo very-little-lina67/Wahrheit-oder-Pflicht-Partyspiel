@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.41] - 2026-11-28
+
+### Bugfixes
+- **IP tracking not working (admin showed “no IP”) (`server.js`, `js/app.js`):**
+  - Cause: IP was only set on login POST; session restore via socket `auth:identify` did not update `lastIp`. Also missing `trust proxy` for correct client IP behind Nginx.
+  - Fix: `app.set('trust proxy', true)`; store IP on every `auth:identify` from socket handshake / `X-Forwarded-For`; new `POST /api/user/track-ip` called on app start/reload and after identify.
+  - Admin UI no longer shows raw IP – shows “IP recorded” and matches like **“Same IP as Michelle”** (names only).
+
+### Misc
+- Version **2.0.41**; cache-busting `?v=2.0.41`; Service Worker **`wop-party-v17`**.
+
+---
+
+
 ## [2.0.40] - 2026-11-28
 
 ### New Features
