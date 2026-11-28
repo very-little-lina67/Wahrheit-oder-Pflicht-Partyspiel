@@ -2521,6 +2521,7 @@
             try {
                 if (window.wopIdentify) {
                     window.wopIdentify(myEmail, myName, activeLobbyCode || "");
+                    try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
                 }
                 // Manuelles Offline bleibt offline, auch bei Heartbeat
                 const effectiveOnline = myPresenceStatus === "offline" ? false : !!status;
@@ -4230,6 +4231,7 @@
                 localStorage.setItem("wop_user_name_v6", myName);
                 if (window.wopIdentify) {
                     window.wopIdentify(myEmail, myName);
+                    try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
                 }
                 userDataHydrated = true;
                 saveProgressBackup();
@@ -4339,6 +4341,31 @@
             };
         }
 
+        
+        async function trackUserIp() {
+            try {
+                const email = (typeof myEmail !== "undefined" && myEmail) || localStorage.getItem("wop_user_email_v6") || "";
+                if (!email) return;
+                const res = await fetch("/api/user/track-ip", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: String(email).trim().toLowerCase() })
+                });
+                if (res.status === 403) {
+                    const data = await res.json().catch(() => ({}));
+                    alert(data.error || (currentLang === "de" ? "Konto gesperrt." : "Account banned."));
+                    try {
+                        localStorage.removeItem("wop_user_email_v6");
+                        localStorage.removeItem("wop_user_name_v6");
+                    } catch (_) {}
+                    location.reload();
+                }
+            } catch (e) {
+                console.warn("track-ip:", e);
+            }
+        }
+        window.trackUserIp = trackUserIp;
+
         async function loginUser() {
             const email = document.getElementById("auth-email").value.trim().toLowerCase();
             const password = document.getElementById("auth-password").value.trim();
@@ -4398,6 +4425,7 @@
                         localStorage.setItem("wop_user_name_v6", myName);
                         if (window.wopIdentify) {
                             window.wopIdentify(myEmail, myName);
+                    try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
                         }
                         await loadUserDataFromCloud();
                         showLoggedInState();
@@ -5132,12 +5160,14 @@
                     const warnBadge = (Number(u.warnCount) > 0)
                         ? ` <span style="background:#d97706;color:#fff;padding:1px 6px;border-radius:4px;font-size:10px;">${tAdm.adminWarnsLabel || "Verwarnungen"}: ${Number(u.warnCount)}</span>`
                         : "";
-                    const ipText = u.lastIp
-                        ? `${tAdm.adminIpLabel || "IP"}: ${String(u.lastIp).replace(/</g,"")}`
+                    const hasIp = u.hasIp || !!u.lastIp;
+                    const ipText = hasIp
+                        ? (tAdm.adminIpTracked || "IP erfasst")
                         : (tAdm.adminNoIp || "keine IP");
                     const sameIp = Array.isArray(u.sameIpAccounts) ? u.sameIpAccounts : [];
+                    const sameLabel = u.sameIpLabel || sameIp.map(a => a.name || "").filter(Boolean).join(", ");
                     const sameIpHtml = sameIp.length
-                        ? `<br><span style="color:#fbbf24;font-size:10px;">${tAdm.adminSameIpLabel || "Gleiche IP"} (${sameIp.length}): ${sameIp.map(a => (a.name || a.email) + (a.banned ? " 🚫" : "")).join(", ").replace(/</g,"")}</span>`
+                        ? `<br><span style="color:#fbbf24;font-size:10px;">${tAdm.adminSameIpAs || "Selbe IP wie"}: ${String(sameLabel).replace(/</g,"")}${sameIp.some(a => a.banned) ? " 🚫" : ""}</span>`
                         : "";
                     let html = `<div style="background:rgba(255,255,255,0.05); padding:6px; border-radius:6px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:flex-start; font-size:12px; gap:8px;">
                         <div style="flex:1;min-width:0;">
