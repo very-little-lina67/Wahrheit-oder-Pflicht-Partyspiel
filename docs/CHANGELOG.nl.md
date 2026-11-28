@@ -4,6 +4,24 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.40] - 2026-11-28
+
+### Nieuwe functies
+- **Admin/Master: Waarschuwen & Bannen (`server.js`, `database.js`, `js/app.js`):**
+  - In het admin-paneel per gebruiker: **Waarschuwen**, **Bannen**, **Ban opheffen**.
+  - Waarschuwingen met reden, admin en tijdstempel (`warnCount` / `warnNotes`).
+  - Ban blokkeert login en verbreekt actieve sockets (`auth:banned`).
+  - Bij bannen wordt standaard ook het **laatste IP** geblokkeerd (`ip_bans`) – nieuwe registraties vanaf dat IP worden geweigerd.
+  - **IP-tracking:** `lastIp` bij login/registratie (via `X-Forwarded-For` / proxy).
+  - Adminlijst toont IP, ban-status, aantal waarschuwingen en **accounts met hetzelfde IP**.
+  - Bescherming: master-accounts (en voor normale admins andere admins) kunnen niet worden gewaarschuwd/geband.
+
+### Overig
+- Versie **2.0.40**; cache-busting `?v=2.0.40`; Service Worker **`wop-party-v16`**.
+
+---
+
+
 ## [2.0.39] - 2026-11-28
 
 ### Bugfixes

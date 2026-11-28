@@ -4,6 +4,24 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.40] - 2026-11-28
+
+### New Features
+- **Admin/Master: Warn & Ban (`server.js`, `database.js`, `js/app.js`):**
+  - Admin panel per user: **Warn**, **Ban**, **Unban**.
+  - Warnings stored with reason, admin and timestamp (`warnCount` / `warnNotes`).
+  - Ban blocks login and disconnects active sockets (`auth:banned`).
+  - Banning also blocks the **last IP** by default (`ip_bans`) – new sign-ups from that IP are rejected.
+  - **IP tracking:** `lastIp` saved on login/register (via `X-Forwarded-For` / proxy).
+  - Admin list shows IP, ban status, warning count and **accounts sharing the same IP**.
+  - Protection: master accounts (and for regular admins other admins) cannot be warned/banned.
+
+### Misc
+- Version **2.0.40**; cache-busting `?v=2.0.40`; Service Worker **`wop-party-v16`**.
+
+---
+
+
 ## [2.0.39] - 2026-11-28
 
 ### Bugfixes
