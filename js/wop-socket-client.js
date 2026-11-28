@@ -15,11 +15,17 @@
     try {
         if (typeof io !== "undefined") {
             socket = io({
+                path: "/socket.io/",
+                transports: ["websocket", "polling"],
+                upgrade: true,
                 reconnection: true,
-                reconnectionAttempts: 20,
+                reconnectionAttempts: 30,
                 reconnectionDelay: 1000,
-                reconnectionDelayMax: 5000,
-                timeout: 20000
+                reconnectionDelayMax: 8000,
+                randomizationFactor: 0.5,
+                timeout: 25000,
+                // Bei HTTPS immer wss nutzen (kein Mixed-Content / falsches ws:// in Logs)
+                secure: (typeof location !== "undefined" && location.protocol === "https:")
             });
 
             let pendingIdentify = null;
@@ -103,7 +109,13 @@
 
             socket.on("disconnect", (reason) => {
                 console.warn("⚠️ WebSocket getrennt:", reason);
-                if (reason === "io server disconnect" || reason === "transport close") {
+                // ping timeout / transport close / server disconnect → zügig reconnecten
+                if (
+                    reason === "io server disconnect" ||
+                    reason === "transport close" ||
+                    reason === "ping timeout" ||
+                    reason === "transport error"
+                ) {
                     setTimeout(() => {
                         if (socket && !socket.connected) {
                             socket.connect();
@@ -116,7 +128,7 @@
                 console.warn("WebSocket Verbindungsfehler:", err.message);
                 if (window.__wopServerErrors) {
                     window.__wopServerErrors.push({
-                        url: "ws://" + location.host + "/socket.io/",
+                        url: (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/socket.io/",
                         method: "WS",
                         status: 0,
                         statusText: "WebSocket Connect Error",
