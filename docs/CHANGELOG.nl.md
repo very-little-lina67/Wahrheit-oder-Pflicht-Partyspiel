@@ -10,7 +10,7 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 - **IP-tracking werkte niet (admin toonde „geen IP“) (`server.js`, `js/app.js`):**
   - Oorzaak: IP alleen bij login-POST; session-restore via socket `auth:identify` werkte `lastIp` niet bij. Ook `trust proxy` ontbrak achter Nginx.
   - Fix: `app.set('trust proxy', true)`; IP bij elke `auth:identify` opslaan; nieuw endpoint `POST /api/user/track-ip` bij app-start/reload.
-  - Admin-UI toont geen ruwe IP meer, wel „IP geregistreerd“ en bij match **„Zelfde IP als Michelle“**.
+  - Admin-UI toont geen ruwe IP meer, wel „IP geregistreerd“ en bij match **„Zelfde IP als Lina“**.
 
 ### Overig
 - Versie **2.0.41**; cache-busting `?v=2.0.41`; Service Worker **`wop-party-v17`**.
