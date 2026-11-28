@@ -4,6 +4,37 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.39] - 2026-11-28
+
+### Bugfixes
+- **WebSocket-timeout op mobiel (WOP-ERR-SOCKET / `timeout`) opgelost (`server.js`, `js/wop-socket-client.js`):**
+  - Server: `pingInterval` van 8s naar **25s**, `pingTimeout` van 5s naar **20s**; `connectTimeout: 20000` gezet. Te agressieve heartbeats veroorzaakten op Android (tab op de achtergrond / korte netwerkhickups) veel disconnects en `connect_error: timeout`.
+  - Client: `transports: ["websocket", "polling"]`, langer reconnect-venster (30 pogingen, max delay 8s), `timeout: 25000`, `secure` bij HTTPS.
+  - `connect_error`-logging gebruikt nu `wss://` onder HTTPS (voorheen ten onrechte `ws://` in diagnoses).
+  - Disconnect-handler reconnect ook bij `ping timeout` en `transport error`.
+
+### Overig
+- Versie **2.0.39** (inclusief NL-fixes uit 2.0.38).
+
+---
+
+
+## [2.0.38] - 2026-11-28
+
+### Bugfixes / Verbeteringen
+- **Nederlandse vertalingen voltooid en fallbacks gecorrigeerd (`js/app.js`):**
+  - Veel UI-teksten in `translations.nl` die nog Engels waren (lobby, beurt, rad, chat, shop, minigame, ranglijst, status, feedback e.d.) op correct Nederlands gezet.
+  - Ontbrekende key `footerDiscordHint` voor NL (en EN) toegevoegd.
+  - Veel `currentLang === "de" ? … : …`-fallbacks in `changeLanguage` en elders uitgebreid met NL-takken (profiel, stats, Discord-status, knoppen, ranglijst, vrienden, chat, status-UI).
+  - `discordStatusLabel` ondersteunt nu NL (Afwezig / Niet storen / Status onbekend).
+  - Commentaar bij `msg()` bijgewerkt voor DE/EN/NL; NL blijft de volledige `translations.nl`-items gebruiken.
+
+### Overig
+- Versie **2.0.38**; cache-busting `?v=2.0.38`; Service Worker-cache **`wop-party-v14`**.
+
+---
+
+
 ## [2.0.37] - 2026-11-26
 
 ### Nieuwe functies / Verbeteringen
