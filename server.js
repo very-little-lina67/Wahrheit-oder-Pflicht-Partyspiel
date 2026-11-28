@@ -370,8 +370,11 @@ const io = new Server(server, {
         origin: '*',
         methods: ['GET', 'POST']
     },
-    pingInterval: 8000,
-    pingTimeout: 5000
+    // Mobile-freundlich: Tab im Hintergrund / kurze Netzaussetzer nicht sofort als tot werten
+    // (vorher: pingInterval 8s / pingTimeout 5s → häufige Timeouts auf Android)
+    pingInterval: 25000,
+    pingTimeout: 20000,
+    connectTimeout: 20000
 });
 
 // ==============================================================================
