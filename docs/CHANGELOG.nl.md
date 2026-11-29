@@ -4,6 +4,28 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.46] - 2026-11-29
+
+### Verbeteringen
+- **Kerst-standaardachtergrond tot 28-12-2026:** alleen gratis standaard; shop-thema's ongewijzigd; daarna automatisch terug.
+
+### Overig
+- Versie **2.0.46**; `?v=2.0.46`; SW **`wop-party-v22`**.
+
+---
+
+
+## [2.0.46] - 2026-11-29
+
+### Nieuwe functies
+- **Seizoensgebonden kerst-standaardachtergrond** (29-11-2026 – 02-01-2027): alleen gratis standaard; shop-thema’s ongewijzigd; daarna automatisch terug.
+
+### Overig
+- Versie **2.0.46**; `?v=2.0.46`; SW **`wop-party-v22`**.
+
+---
+
+
 ## [2.0.45] - 2026-11-29
 
 ### Verbeteringen

@@ -4,6 +4,28 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.46] - 2026-11-29
+
+### Improvements
+- **Christmas default background until 28 Dec 2026:** free default theme only; shop themes unchanged; auto-revert after that date.
+
+### Misc
+- Version **2.0.46**; `?v=2.0.46`; SW **`wop-party-v22`**.
+
+---
+
+
+## [2.0.46] - 2026-11-29
+
+### New Features
+- **Seasonal Christmas default background** (29 Nov 2026 – 2 Jan 2027): free default only; shop themes unchanged; auto-reverts after.
+
+### Misc
+- Version **2.0.46**; `?v=2.0.46`; SW **`wop-party-v22`**.
+
+---
+
+
 ## [2.0.45] - 2026-11-29
 
 ### Improvements

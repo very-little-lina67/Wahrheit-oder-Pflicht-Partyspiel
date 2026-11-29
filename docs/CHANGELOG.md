@@ -4,6 +4,35 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.46] - 2026-11-29
+
+### Verbesserungen
+- **Weihnachts-Standard-Hintergrund bis 28.12.2026 (`js/app.js`):**
+  - Der kostenlose Standard-Hintergrund (`theme-default`) ist bis einschließlich **28.12.2026** (Europe/Berlin) der Weihnachts-Look (`theme-christmas-default`).
+  - Ab **29.12.2026** automatisch wieder der normale Standard – **keine Shop-Themes** betroffen.
+  - Tageswechsel wird geprüft, falls die App über Mitternacht offen bleibt.
+
+### Misc
+- Version **2.0.46**; Cache-Busting `?v=2.0.46`; Service-Worker **`wop-party-v22`**.
+
+---
+
+
+## [2.0.46] - 2026-11-29
+
+### Neue Funktionen
+- **Saisonaler Weihnachts-Standard-Hintergrund (`css/style.css`, `js/app.js`, `index.html`):**
+  - Vom **29.11.2026 bis 02.01.2027** (5 Wochen, Europe/Berlin) ersetzt der **kostenlose Standard-Hintergrund** ein weihnachtliches Rot/Grün/Gold-Design.
+  - **Shop-Themes bleiben unberührt** – nur wer den normalen Standard nutzt, sieht Weihnachten.
+  - Ab dem **03.01.2027** automatisch wieder der bisherige Standard (`theme-default`).
+  - In der Cloud wird weiterhin `theme-default` gespeichert (kein festes Weihnachts-Theme im Profil).
+
+### Misc
+- Version **2.0.46**; Cache-Busting `?v=2.0.46`; Service-Worker **`wop-party-v22`**.
+
+---
+
+
 ## [2.0.45] - 2026-11-29
 
 ### Verbesserungen
