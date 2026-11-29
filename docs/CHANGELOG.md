@@ -4,13 +4,28 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.42] - 2026-11-29
+
+### Neue Funktionen
+- **Adventssonntag-Geschenk (`server.js`, `database.js`, `js/app.js`, `index.html`, `css/style.css`):**
+  - An den **vier Adventssonntagen 2026** (29.11., 06.12., 13.12., 20.12., Zeitzone Europe/Berlin) erscheint beim ersten Login/App-Start des Tages ein weihnachtliches Popup mit Adventsspruch.
+  - Bestätigung mit Button → **+20 XP** (serverseitig einmal pro Adventssonntag, Feld `adventClaimDate`).
+  - Weihnachtliches Design (rot/grün/Gold, Schnee-Effekt); Texte DE/EN/NL.
+  - Nur an Adventssonntagen aktiv – nicht an Werktagen.
+
+### Misc
+- Version **2.0.42**; Cache-Busting `?v=2.0.42`; Service-Worker **`wop-party-v18`**.
+
+---
+
+
 ## [2.0.41] - 2026-11-28
 
 ### Bugfixes
 - **IP-Tracking funktionierte nicht (Admin zeigte „keine IP“) (`server.js`, `js/app.js`):**
   - Ursache: IP wurde nur beim klassischen Login-POST gesetzt; Session-Restore über Socket `auth:identify` aktualisierte `lastIp` nicht. Zusätzlich fehlte `trust proxy` für korrekte Client-IP hinter Nginx.
   - Fix: `app.set('trust proxy', true)`; IP bei jedem `auth:identify` über Socket-Handshake/`X-Forwarded-For` speichern; neues Endpoint `POST /api/user/track-ip` wird beim App-Start/Reload und nach Identify aufgerufen.
-  - Admin-UI zeigt **keine Roh-IP** mehr, sondern „IP erfasst“ und bei Übereinstimmung z. B. **„Selbe IP wie Lina“** (Namen, keine Adresse).
+  - Admin-UI zeigt **keine Roh-IP** mehr, sondern „IP erfasst“ und bei Übereinstimmung z. B. **„Selbe IP wie Michelle“** (Namen, keine Adresse).
 
 ### Misc
 - Version **2.0.41**; Cache-Busting `?v=2.0.41`; Service-Worker **`wop-party-v17`**.

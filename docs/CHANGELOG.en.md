@@ -4,13 +4,27 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.42] - 2026-11-29
+
+### New Features
+- **Advent Sunday gift (`server.js`, `database.js`, `js/app.js`, `index.html`, `css/style.css`):**
+  - On the **four Advent Sundays 2026** (29 Nov, 6 Dec, 13 Dec, 20 Dec, Europe/Berlin) a Christmas-themed popup with an Advent saying appears on the first login/app start of that day.
+  - Confirm with the button → **+20 XP** (once per Advent Sunday server-side, `adventClaimDate`).
+  - Christmas styling; texts DE/EN/NL. Only active on Advent Sundays.
+
+### Misc
+- Version **2.0.42**; cache-busting `?v=2.0.42`; Service Worker **`wop-party-v18`**.
+
+---
+
+
 ## [2.0.41] - 2026-11-28
 
 ### Bugfixes
 - **IP tracking not working (admin showed “no IP”) (`server.js`, `js/app.js`):**
   - Cause: IP was only set on login POST; session restore via socket `auth:identify` did not update `lastIp`. Also missing `trust proxy` for correct client IP behind Nginx.
   - Fix: `app.set('trust proxy', true)`; store IP on every `auth:identify` from socket handshake / `X-Forwarded-For`; new `POST /api/user/track-ip` called on app start/reload and after identify.
-  - Admin UI no longer shows raw IP – shows “IP recorded” and matches like **“Same IP as Lina”** (names only).
+  - Admin UI no longer shows raw IP – shows “IP recorded” and matches like **“Same IP as Michelle”** (names only).
 
 ### Misc
 - Version **2.0.41**; cache-busting `?v=2.0.41`; Service Worker **`wop-party-v17`**.
