@@ -3,7 +3,7 @@
  * WAHRHEIT ODER PFLICHT - MULTIPLAYER PARTYSPIEL
  * ==============================================================================
  * Architektur & Features:
- * - Firebase Firestore für Echtzeit-Lobby-Synchronisation & Benutzerprofile
+ * - für Echtzeit-Lobby-Synchronisation & Benutzerprofile
  * - Sichere Passwort-Verschlüsselung (SHA-256 mit WebCrypto & Fallback)
  * - Level-, XP-, Streak-, Badges- und Coin-System mit In-Game Shop
  * - Echtzeit-Lobby: Host-Client Kommunikation, Aufgaben-Erstellung, Rad-Phase
