@@ -4,6 +4,28 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.48] - 2026-11-29
+
+### Verbeteringen
+- **Tik op uitgerust thema om af te leggen:** terug naar standaardachtergrond.
+
+### Overig
+- Versie **2.0.48**; `?v=2.0.48`; SW **`wop-party-v24`**.
+
+---
+
+
+## [2.0.47] - 2026-11-29
+
+### Nieuwe functies
+- **Thema's afleggen / standaardachtergrond:** knop in de shop om terug te gaan naar de gratis standaard; gekochte thema's blijven ontgrendeld.
+
+### Overig
+- Versie **2.0.47**; `?v=2.0.47`; SW **`wop-party-v23`**.
+
+---
+
+
 ## [2.0.46] - 2026-11-29
 
 ### Verbeteringen

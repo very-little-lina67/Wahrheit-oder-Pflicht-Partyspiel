@@ -4,6 +4,28 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.48] - 2026-11-29
+
+### Improvements
+- **Tap equipped theme to unequip:** switches back to the default background.
+
+### Misc
+- Version **2.0.48**; `?v=2.0.48`; SW **`wop-party-v24`**.
+
+---
+
+
+## [2.0.47] - 2026-11-29
+
+### New Features
+- **Unequip themes / default background:** Shop button to return to free default; owned themes stay unlocked; equip/unequip labels.
+
+### Misc
+- Version **2.0.47**; `?v=2.0.47`; SW **`wop-party-v23`**.
+
+---
+
+
 ## [2.0.46] - 2026-11-29
 
 ### Improvements

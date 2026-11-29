@@ -4,6 +4,31 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.48] - 2026-11-29
+
+### Verbesserungen
+- **Theme ablegen per Tipp:** Ist ein Shop-Theme aktiv, zeigt der Button **„Ablegen (Standard)“**. Erneutes Tippen legt es ab und wechselt zum Standard-Hintergrund (saisonal Weihnachten bis 28.12.2026).
+
+### Misc
+- Version **2.0.48**; `?v=2.0.48`; SW **`wop-party-v24`**.
+
+---
+
+
+## [2.0.47] - 2026-11-29
+
+### Neue Funktionen
+- **Themes ablegen / Standard-Hintergrund (`js/app.js`, `index.html`):**
+  - Im Shop-Tab Themes: Button **„Standard-Hintergrund“** – legt das ausgerüstete Shop-Theme ab und aktiviert wieder den kostenlosen Standard (inkl. saisonalem Weihnachts-Look bis 28.12.2026).
+  - Freigeschaltete Themes bleiben gekauft; Buttons zeigen **Freischalten** / **Ausrüsten** / **Ausgerüstet**.
+  - Auswahl wird in der Cloud gespeichert.
+
+### Misc
+- Version **2.0.47**; Cache-Busting `?v=2.0.47`; Service-Worker **`wop-party-v23`**.
+
+---
+
+
 ## [2.0.46] - 2026-11-29
 
 ### Verbesserungen
