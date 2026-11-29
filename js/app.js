@@ -54,6 +54,58 @@
             return na === nb || na.toLowerCase() === nb.toLowerCase();
         }
 
+        /** Deutsche Zeit (Europe/Berlin) – für Fehler, Feedback, Anzeigen */
+        function formatGermanDateTime(input, opts = {}) {
+            const d = input instanceof Date ? input
+                : (typeof input === "number" ? new Date(input)
+                : (input ? new Date(input) : new Date()));
+            if (isNaN(d.getTime())) return "";
+            const withDate = opts.withDate !== false;
+            const withSeconds = opts.withSeconds !== false;
+            try {
+                const parts = new Intl.DateTimeFormat("de-DE", {
+                    timeZone: "Europe/Berlin",
+                    year: withDate ? "numeric" : undefined,
+                    month: withDate ? "2-digit" : undefined,
+                    day: withDate ? "2-digit" : undefined,
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: withSeconds ? "2-digit" : undefined,
+                    hour12: false
+                }).formatToParts(d);
+                const get = (t) => (parts.find(p => p.type === t) || {}).value || "";
+                if (withDate) {
+                    return get("day") + "." + get("month") + "." + get("year") + " " + get("hour") + ":" + get("minute") + (withSeconds ? (":" + get("second")) : "");
+                }
+                return get("hour") + ":" + get("minute") + (withSeconds ? (":" + get("second")) : "");
+            } catch (_) {
+                return d.toLocaleString("de-DE", { timeZone: "Europe/Berlin" });
+            }
+        }
+        function nowGermanIsoLike() {
+            // Speichert lesbare DE-Zeit inkl. Offset-Hinweis für Logs
+            return formatGermanDateTime(new Date(), { withDate: true, withSeconds: true });
+        }
+        window.formatGermanDateTime = formatGermanDateTime;
+        function formatErrorAt(at) {
+            if (at == null || at === "") return formatGermanDateTime(new Date(), { withDate: false, withSeconds: true });
+            if (typeof at === "number") return formatGermanDateTime(at, { withDate: false, withSeconds: true });
+            const s = String(at);
+            // Bereits deutsche Anzeige (enthält Punkt als Datumstrenner)
+            if (/\d{2}\.\d{2}\.\d{4}/.test(s)) {
+                // nur Uhrzeit extrahieren falls vorhanden
+                const m = s.match(/(\d{2}:\d{2}(?::\d{2})?)/);
+                return m ? m[1] : s;
+            }
+            // ISO / parseable
+            const t = Date.parse(s);
+            if (!isNaN(t)) return formatGermanDateTime(t, { withDate: false, withSeconds: true });
+            // Fallback: alte slice-Logik vermeiden
+            return s.length > 19 ? s.slice(0, 19) : s;
+        }
+        window.formatErrorAt = formatErrorAt;
+
+
         // --- PURE JS SHA-256 IMPLEMENTATION (Funktioniert überall, auch offline, HTTP & Webview) ---
         function sha256_pure(ascii) {
             function rightRotate(value, amount) {
@@ -4690,7 +4742,7 @@
                     const entry = {
                         message: formatted.slice(0, 1000),
                         stack,
-                        at: new Date().toISOString(),
+                        at: nowGermanIsoLike(),
                         timestamp: Date.now()
                     };
                     window.__wopConsoleErrors.push(entry);
@@ -4732,7 +4784,7 @@
                                     status: res.status,
                                     statusText: res.statusText || "",
                                     error: errMsg,
-                                    at: new Date().toISOString(),
+                                    at: nowGermanIsoLike(),
                                     timestamp: Date.now()
                                 });
                                 if (window.__wopServerErrors.length > 30) window.__wopServerErrors.shift();
@@ -4747,7 +4799,7 @@
                         status: 0,
                         statusText: "Network Error",
                         error: networkErr ? (networkErr.message || String(networkErr)) : "Network failure",
-                        at: new Date().toISOString(),
+                        at: nowGermanIsoLike(),
                         timestamp: Date.now()
                     });
                     if (window.__wopServerErrors.length > 30) window.__wopServerErrors.shift();
@@ -4766,7 +4818,7 @@
                     line: ev.lineno || 0,
                     col: ev.colno || 0,
                     stack: ev.error && ev.error.stack ? String(ev.error.stack).slice(0, 800) : "",
-                    at: new Date().toISOString(),
+                    at: nowGermanIsoLike(),
                     timestamp: Date.now()
                 };
                 window.__wopLastError = entry;
@@ -4782,7 +4834,7 @@
                     line: 0,
                     col: 0,
                     stack: reason && reason.stack ? String(reason.stack).slice(0, 800) : "",
-                    at: new Date().toISOString(),
+                    at: nowGermanIsoLike(),
                     timestamp: Date.now()
                 };
                 window.__wopLastError = entry;
@@ -4976,7 +5028,7 @@
                     url: location.href || "",
                     lang: currentLang,
                     lobby: (typeof activeLobbyCode !== "undefined" ? (activeLobbyCode || "") : ""),
-                    at: new Date().toISOString()
+                    at: nowGermanIsoLike()
                 };
             }
 
@@ -4991,7 +5043,7 @@
                     errorCode: errorCode,
                     analysis: analysis,
                     meta: meta,
-                    date: new Date().toLocaleString()
+                    date: formatGermanDateTime(new Date(), { withDate: true, withSeconds: true })
                 });
                 document.getElementById("feedback-modal").classList.add("hidden");
                 if (errorCode) {
@@ -5463,7 +5515,7 @@
                                 <div style="margin-top:4px;display:flex;flex-direction:column;gap:4px;">
                                     ${ceList.map(e => `
                                         <div style="background:rgba(0,0,0,0.3);padding:4px 6px;border-radius:4px;">
-                                            <span style="opacity:0.75;font-size:10px;">[${String(e.at || '').slice(11,19)}]</span>
+                                            <span style="opacity:0.75;font-size:10px;">[${formatErrorAt(e.at || e.timestamp)}]</span>
                                             <span style="font-weight:600;color:#fecaca;"> ${String(e.message || '').replace(/</g, "&lt;")}</span>
                                             ${e.stack ? `<pre style="white-space:pre-wrap;font-size:9px;margin:2px 0 0;color:#fda4af;max-height:80px;overflow:auto;">${String(e.stack).replace(/</g, "&lt;")}</pre>` : ""}
                                         </div>
@@ -5479,7 +5531,7 @@
                                 <div style="margin-top:4px;display:flex;flex-direction:column;gap:4px;">
                                     ${seList.map(e => `
                                         <div style="background:rgba(0,0,0,0.3);padding:4px 6px;border-radius:4px;">
-                                            <span style="opacity:0.75;font-size:10px;">[${String(e.at || '').slice(11,19)}]</span>
+                                            <span style="opacity:0.75;font-size:10px;">[${formatErrorAt(e.at || e.timestamp)}]</span>
                                             <span style="font-weight:700;color:#facc15;">${e.status ? 'HTTP ' + e.status : 'Netzwerk'}:</span>
                                             <span style="color:#fef08a;"> ${String(e.url || '').replace(/</g, "&lt;")}</span>
                                             <div style="color:#fed7aa;font-size:10px;margin-top:2px;">${String(e.error || '').replace(/</g, "&lt;")}</div>
@@ -6117,9 +6169,9 @@
                 const safe = String(d.text || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
                 let time = "";
                 try {
-                    if (d.createdAt && d.createdAt.toDate) time = d.createdAt.toDate().toLocaleString([], { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
-                    else if (d.createdAtMs) time = new Date(d.createdAtMs).toLocaleString([], { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
-                    else if (d.createdAt) time = new Date(d.createdAt).toLocaleString([], { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
+                    if (d.createdAt && d.createdAt.toDate) time = d.createdAt.toDate().toLocaleString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
+                    else if (d.createdAtMs) time = new Date(d.createdAtMs).toLocaleString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
+                    else if (d.createdAt) time = new Date(d.createdAt).toLocaleString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
                 } catch (e) {}
                 html += `<div class="dm-msg${isOwn ? " own" : ""}"><div class="dm-meta">${name}${time ? " · " + time : ""}</div>${safe}</div>`;
             });
