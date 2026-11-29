@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.46"></script>
+    <script src="js/wop-socket-client.js?v=2.0.48"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.46">
+    <link rel="stylesheet" href="css/style.css?v=2.0.48">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.46">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.48">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -326,6 +326,8 @@
                         <div class="box-section shop-panel hidden" id="shop-panel-themes" style="padding:8px;">
                 <h4 id="ui-themes-head" style="margin: 0 0 6px 0; color: var(--primary-color); font-size: 13px;">🎨 Themes</h4>
                 <p id="ui-themes-desc" style="font-size:11px; color:#aaa; margin:0 0 8px 0;">Schalte Farb-Themes frei und wechsle den Look der App.</p>
+                <p id="ui-theme-reset-hint" style="font-size:11px;color:#94a3b8;margin:0 0 6px 0;">Gekauftes Theme ablegen und Standard nutzen:</p>
+                <button type="button" id="ui-theme-default-btn" class="btn-blue" style="padding:8px;font-size:12px;margin-bottom:10px;width:100%;" onclick="resetToDefaultTheme()">Standard-Hintergrund</button>
                 <div class="shop-grid shop-grid-emotes">
                     <div class="shop-item shop-item-emote">
                         <div class="shop-emote-preview">💜</div>
@@ -333,7 +335,7 @@
                             <span class="shop-emote-name" id="ui-theme-cyberpunk">Cyberpunk</span>
                             <span class="shop-emote-price">240C</span>
                         </div>
-                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" onclick="buyTheme('theme-cyberpunk', 240)">Freischalten</button>
+                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" data-theme-id="theme-cyberpunk" data-theme-cost="240" onclick="buyTheme('theme-cyberpunk', 240)">Freischalten</button>
                     </div>
                     <div class="shop-item shop-item-emote">
                         <div class="shop-emote-preview">👾</div>
@@ -341,7 +343,7 @@
                             <span class="shop-emote-name" id="ui-theme-retro">Retro-Pixel</span>
                             <span class="shop-emote-price">240C</span>
                         </div>
-                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" onclick="buyTheme('theme-retro', 240)">Freischalten</button>
+                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" data-theme-id="theme-retro" data-theme-cost="240" onclick="buyTheme('theme-retro', 240)">Freischalten</button>
                     </div>
                     <div class="shop-item shop-item-emote">
                         <div class="shop-emote-preview">🎉</div>
@@ -349,7 +351,7 @@
                             <span class="shop-emote-name" id="ui-theme-party">Party Neon</span>
                             <span class="shop-emote-price">215C</span>
                         </div>
-                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" onclick="buyTheme('theme-party', 215)">Freischalten</button>
+                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" data-theme-id="theme-party" data-theme-cost="215" onclick="buyTheme('theme-party', 215)">Freischalten</button>
                     </div>
                     <div class="shop-item shop-item-emote">
                         <div class="shop-emote-preview">🌊</div>
@@ -357,7 +359,7 @@
                             <span class="shop-emote-name" id="ui-theme-ocean">Ocean Wave</span>
                             <span class="shop-emote-price">215C</span>
                         </div>
-                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" onclick="buyTheme('theme-ocean', 215)">Freischalten</button>
+                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" data-theme-id="theme-ocean" data-theme-cost="215" onclick="buyTheme('theme-ocean', 215)">Freischalten</button>
                     </div>
                     <div class="shop-item shop-item-emote">
                         <div class="shop-emote-preview">🌅</div>
@@ -365,7 +367,7 @@
                             <span class="shop-emote-name" id="ui-theme-sunset">Sunset Glow</span>
                             <span class="shop-emote-price">190C</span>
                         </div>
-                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" onclick="buyTheme('theme-sunset', 190)">Freischalten</button>
+                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" data-theme-id="theme-sunset" data-theme-cost="190" onclick="buyTheme('theme-sunset', 190)">Freischalten</button>
                     </div>
                     <div class="shop-item shop-item-emote">
                         <div class="shop-emote-preview">🌲</div>
@@ -373,7 +375,7 @@
                             <span class="shop-emote-name" id="ui-theme-forest">Forest Green</span>
                             <span class="shop-emote-price">190C</span>
                         </div>
-                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" onclick="buyTheme('theme-forest', 190)">Freischalten</button>
+                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" data-theme-id="theme-forest" data-theme-cost="190" onclick="buyTheme('theme-forest', 190)">Freischalten</button>
                     </div>
                     <div class="shop-item shop-item-emote">
                         <div class="shop-emote-preview">🌌</div>
@@ -381,7 +383,7 @@
                             <span class="shop-emote-name" id="ui-theme-galaxy">Galaxy Night</span>
                             <span class="shop-emote-price">265C</span>
                         </div>
-                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" onclick="buyTheme('theme-galaxy', 265)">Freischalten</button>
+                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" data-theme-id="theme-galaxy" data-theme-cost="265" onclick="buyTheme('theme-galaxy', 265)">Freischalten</button>
                     </div>
                     <div class="shop-item shop-item-emote">
                         <div class="shop-emote-preview">🍬</div>
@@ -389,7 +391,7 @@
                             <span class="shop-emote-name" id="ui-theme-candy">Candy Pop</span>
                             <span class="shop-emote-price">180C</span>
                         </div>
-                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" onclick="buyTheme('theme-candy', 180)">Freischalten</button>
+                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" data-theme-id="theme-candy" data-theme-cost="180" onclick="buyTheme('theme-candy', 180)">Freischalten</button>
                     </div>
                     <div class="shop-item shop-item-emote">
                         <div class="shop-emote-preview">🌙</div>
@@ -397,7 +399,7 @@
                             <span class="shop-emote-name" id="ui-theme-midnight">Midnight</span>
                             <span class="shop-emote-price">230C</span>
                         </div>
-                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" onclick="buyTheme('theme-midnight', 230)">Freischalten</button>
+                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" data-theme-id="theme-midnight" data-theme-cost="230" onclick="buyTheme('theme-midnight', 230)">Freischalten</button>
                     </div>
                     <div class="shop-item shop-item-emote">
                         <div class="shop-emote-preview">✨</div>
@@ -405,7 +407,7 @@
                             <span class="shop-emote-name" id="ui-theme-gold">Gold Lux</span>
                             <span class="shop-emote-price">300C</span>
                         </div>
-                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" onclick="buyTheme('theme-gold', 300)">Freischalten</button>
+                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" data-theme-id="theme-gold" data-theme-cost="300" onclick="buyTheme('theme-gold', 300)">Freischalten</button>
                     </div>
                     <div class="shop-item shop-item-emote">
                         <div class="shop-emote-preview">⚡</div>
@@ -413,7 +415,7 @@
                             <span class="shop-emote-name" id="ui-theme-pikachu-warm">Pikachu Warm</span>
                             <span class="shop-emote-price">480C</span>
                         </div>
-                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" onclick="buyTheme('theme-pikachu-warm', 480)">Freischalten</button>
+                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" data-theme-id="theme-pikachu-warm" data-theme-cost="480" onclick="buyTheme('theme-pikachu-warm', 480)">Freischalten</button>
                     </div>
                     <div class="shop-item shop-item-emote">
                         <div class="shop-emote-preview">🌧️</div>
@@ -421,7 +423,7 @@
                             <span class="shop-emote-name" id="ui-theme-pikachu-rain">Pikachu Rain</span>
                             <span class="shop-emote-price">480C</span>
                         </div>
-                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" onclick="buyTheme('theme-pikachu-rain', 480)">Freischalten</button>
+                        <button type="button" class="btn-green theme-action-btn" style="padding:5px;font-size:11px;margin-top:4px;width:100%;" data-theme-id="theme-pikachu-rain" data-theme-cost="480" onclick="buyTheme('theme-pikachu-rain', 480)">Freischalten</button>
                     </div>
                 </div>
             </div>
@@ -1039,9 +1041,9 @@
     </div>
 
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.46"></script>
+    <script src="js/sileo-bundle.js?v=2.0.48"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.46"></script>
+    <script src="js/app.js?v=2.0.48"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
