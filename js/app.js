@@ -4258,6 +4258,47 @@
             return m ? m[0] : raw;
         }
 
+        
+        function ensureChristmasSnow() {
+            try {
+                let layer = document.getElementById("wop-snow-layer");
+                if (!layer) {
+                    layer = document.createElement("div");
+                    layer.id = "wop-snow-layer";
+                    layer.setAttribute("aria-hidden", "true");
+                    document.body.insertBefore(layer, document.body.firstChild);
+                }
+                const want = /\btheme-christmas-default\b/.test(document.body.className || "");
+                if (!want) {
+                    layer.innerHTML = "";
+                    return;
+                }
+                if (layer.childElementCount > 0) return;
+                if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                const count = Math.min(42, Math.max(22, Math.floor(window.innerWidth / 28)));
+                const glyphs = ["❄", "❅", "❆", "•", "·"];
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < count; i++) {
+                    const s = document.createElement("span");
+                    s.className = "wop-snowflake";
+                    s.textContent = glyphs[i % glyphs.length];
+                    const size = 8 + Math.random() * 14;
+                    const left = Math.random() * 100;
+                    const delay = -Math.random() * 18;
+                    const dur = 9 + Math.random() * 14;
+                    const drift = (Math.random() * 80 - 40).toFixed(1) + "px";
+                    s.style.left = left + "%";
+                    s.style.fontSize = size + "px";
+                    s.style.opacity = String(0.45 + Math.random() * 0.5);
+                    s.style.animationDuration = dur.toFixed(2) + "s";
+                    s.style.animationDelay = delay.toFixed(2) + "s";
+                    s.style.setProperty("--wop-drift", drift);
+                    frag.appendChild(s);
+                }
+                layer.appendChild(frag);
+            } catch (_) {}
+        }
+
         function setTheme(className) {
             const resolved = resolveThemeClass(className);
             const keep = [];
@@ -4267,6 +4308,7 @@
                 });
             } catch (_) {}
             document.body.className = [resolved].concat(keep).filter(Boolean).join(" ");
+            try { ensureChristmasSnow(); } catch (_) {}
         }
         // Beim Laden: Standard ggf. auf Weihnachten umstellen
         (function applySeasonalDefaultThemeOnBoot() {
@@ -4276,6 +4318,7 @@
                 if (isDefaultThemeName(cur) || /theme-default|theme-christmas-default/.test(cur) || !/theme-/.test(cur)) {
                     setTheme("theme-default");
                 }
+                try { ensureChristmasSnow(); } catch (_) {}
             } catch (_) {}
         })();
         // Nach Mitternacht (Berlin): Standard ggf. von Weihnachten zurück auf normal
