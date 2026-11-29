@@ -242,6 +242,11 @@ export async function initializeDatabase() {
                 if (err && !String(err.message).includes('duplicate')) console.warn('warnNotes migration:', err.message);
             });
 
+            db.run(`ALTER TABLE users ADD COLUMN adventClaimDate TEXT DEFAULT ''`, (err) => {
+                if (err && !String(err.message).includes('duplicate')) console.warn('adventClaimDate migration:', err.message);
+            });
+
+
             // IP-Bans (verhindert neue Accounts von derselben IP)
             db.run(`
                 CREATE TABLE IF NOT EXISTS ip_bans (
@@ -985,3 +990,25 @@ export async function getIpBanList() {
     return dbAll(`SELECT * FROM ip_bans ORDER BY createdAt DESC`) || [];
 }
 
+
+export async function claimAdventReward(email, dayKey) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const key = String(dayKey || '').trim();
+    if (!cleanEmail || !key) return { ok: false, error: 'invalid' };
+    const user = await getUserByEmail(cleanEmail);
+    if (!user) return { ok: false, error: 'not_found' };
+    if (user.banned) return { ok: false, error: 'banned' };
+    const already = String(user.adventClaimDate || '').trim();
+    if (already === key) {
+        return { ok: false, error: 'already_claimed', xp: Number(user.xp) || 0, adventClaimDate: already };
+    }
+    const xpGain = 20;
+    const newXp = (Number(user.xp) || 0) + xpGain;
+    const now = new Date().toISOString();
+    await dbRun(
+        `UPDATE users SET xp = ?, adventClaimDate = ?, updatedAt = ? WHERE email = ?`,
+        [newXp, key, now, cleanEmail]
+    );
+    const updated = await getUserByEmail(cleanEmail);
+    return { ok: true, xpGain, xp: Number(updated.xp) || newXp, adventClaimDate: key };
+}

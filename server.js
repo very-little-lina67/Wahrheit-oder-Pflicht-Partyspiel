@@ -63,7 +63,8 @@ import {
     unbanUser,
     warnUser,
     getUsersByIp,
-    getIpBanList
+    getIpBanList,
+    claimAdventReward
 } from './database.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -741,6 +742,90 @@ app.post('/api/auth/login', async (req, res) => {
     }
 });
 
+
+
+// --- Adventssonntage: einmal pro Adventssonntag +20 XP ---
+function getAdventDayKey(d = new Date()) {
+    // Europe/Berlin Kalenderdatum YYYY-MM-DD
+    try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+    } catch (_) {
+        const x = new Date(d.getTime() + 60 * 60 * 1000);
+        return x.toISOString().slice(0, 10);
+    }
+}
+
+/** Adventssonntage 2026 (1.–4. Advent) – Europe/Berlin */
+const ADVENT_SUNDAYS_2026 = ['2026-11-29', '2026-12-06', '2026-12-13', '2026-12-20'];
+
+function isAdventSunday(dayKey) {
+    if (!dayKey || dayKey.length < 10) return false;
+    if (ADVENT_SUNDAYS_2026.includes(dayKey)) return true;
+    // Fallback: Sonntag im Adventsfenster (29.11.–20.12.2026)
+    if (dayKey < '2026-11-29' || dayKey > '2026-12-20') return false;
+    try {
+        const [y, m, d] = dayKey.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+        // Wochentag in Berlin: Sonntag = 0
+        const wd = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Berlin', weekday: 'short' }).format(dt);
+        return wd === 'Sun';
+    } catch (_) {
+        return false;
+    }
+}
+
+function getAdventSundayIndex(dayKey) {
+    const i = ADVENT_SUNDAYS_2026.indexOf(dayKey);
+    return i >= 0 ? i + 1 : 0;
+}
+
+function isAdventSeason(dayKey) {
+    // Nur an Adventssonntagen aktiv (nicht an Werktagen)
+    return isAdventSunday(dayKey);
+}
+
+app.get('/api/user/advent-status', async (req, res) => {
+    try {
+        const email = String(req.query.email || '').trim().toLowerCase();
+        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const user = await getUserByEmail(email);
+        if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        const dayKey = getAdventDayKey();
+        const active = isAdventSeason(dayKey);
+        const claimed = String(user.adventClaimDate || '').trim() === dayKey;
+        res.json({
+            active,
+            dayKey,
+            claimed,
+            xpReward: 20,
+            sundayIndex: getAdventSundayIndex(dayKey),
+            adventClaimDate: user.adventClaimDate || ''
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/user/advent-claim', async (req, res) => {
+    try {
+        const email = String((req.body && req.body.email) || '').trim().toLowerCase();
+        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const dayKey = getAdventDayKey();
+        if (!isAdventSeason(dayKey)) {
+            return res.status(400).json({ error: 'Außerhalb der Adventszeit.', active: false });
+        }
+        const result = await claimAdventReward(email, dayKey);
+        if (!result.ok) {
+            if (result.error === 'already_claimed') {
+                return res.json({ success: false, alreadyClaimed: true, xp: result.xp, dayKey });
+            }
+            return res.status(400).json({ error: result.error || 'Claim fehlgeschlagen.' });
+        }
+        res.json({ success: true, xpGain: result.xpGain, xp: result.xp, dayKey, sundayIndex: getAdventSundayIndex(dayKey) });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
 
 app.post('/api/user/track-ip', async (req, res) => {
     try {

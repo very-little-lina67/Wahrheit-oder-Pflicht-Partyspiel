@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.41"></script>
+    <script src="js/wop-socket-client.js?v=2.0.42"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.41">
+    <link rel="stylesheet" href="css/style.css?v=2.0.42">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.41">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.42">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -1028,9 +1028,9 @@
     </div>
 
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.41"></script>
+    <script src="js/sileo-bundle.js?v=2.0.42"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.41"></script>
+    <script src="js/app.js?v=2.0.42"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
@@ -1145,6 +1145,21 @@
         try { applyLegalLang(detect()); } catch (e) {}
     })();
     </script>
+
+
+    <!-- Adventssonntag: einmaliger Spruch + 20 XP -->
+    <div id="advent-modal" class="modal-overlay hidden" style="z-index: 99999;">
+        <div class="advent-modal-card" role="dialog" aria-labelledby="advent-title">
+            <div class="advent-snow" aria-hidden="true"></div>
+            <div class="advent-modal-inner">
+                <p class="advent-eyebrow" id="advent-eyebrow">🎄 1. Advent</p>
+                <h2 id="advent-title">Frohen Advent!</h2>
+                <p class="advent-quote" id="advent-quote">„Es ist Zeit, dem Licht entgegenzugehen."</p>
+                <p class="advent-reward" id="advent-reward">+20 XP als kleines Geschenk</p>
+                <button type="button" class="advent-confirm-btn" id="advent-confirm-btn" onclick="window.claimAdventReward && claimAdventReward()">Geschenk annehmen 🎁</button>
+            </div>
+        </div>
+    </div>
 
 </body>
 </html>
