@@ -4,6 +4,17 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.49] - 2026-11-29
+
+### Verbesserungen
+- **Bewegte Schneeflocken** auf dem Weihnachts-Standard-Hintergrund (`theme-christmas-default`): leichte CSS-Animation, nur bei aktivem Weihnachts-Standard, respektiert `prefers-reduced-motion`.
+
+### Misc
+- Version **2.0.49**; `?v=2.0.49`; SW **`wop-party-v25`**.
+
+---
+
+
 ## [2.0.48] - 2026-11-29
 
 ### Verbesserungen

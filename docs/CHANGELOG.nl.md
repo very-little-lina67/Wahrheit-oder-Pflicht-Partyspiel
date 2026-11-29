@@ -4,6 +4,17 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.49] - 2026-11-29
+
+### Verbeteringen
+- **Bewegende sneeuwvlokken** op de kerst-standaardachtergrond; respecteert reduced-motion.
+
+### Overig
+- Versie **2.0.49**; `?v=2.0.49`; SW **`wop-party-v25`**.
+
+---
+
+
 ## [2.0.48] - 2026-11-29
 
 ### Verbeteringen

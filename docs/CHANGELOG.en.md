@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.49] - 2026-11-29
+
+### Improvements
+- **Animated snowflakes** on the Christmas default background only; respects reduced-motion.
+
+### Misc
+- Version **2.0.49**; `?v=2.0.49`; SW **`wop-party-v25`**.
+
+---
+
+
 ## [2.0.48] - 2026-11-29
 
 ### Improvements
