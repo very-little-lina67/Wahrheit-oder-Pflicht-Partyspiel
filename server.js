@@ -355,10 +355,29 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Serverfehler-Ringpuffer für Diagnostik & Feedback (max. 50 Einträge)
 const recentServerErrors = [];
+
+/** Deutsche Zeit Europe/Berlin für Logs & Feedback */
+function formatGermanDateTime(input = new Date()) {
+    const d = input instanceof Date ? input : new Date(input);
+    if (isNaN(d.getTime())) return '';
+    try {
+        const parts = new Intl.DateTimeFormat('de-DE', {
+            timeZone: 'Europe/Berlin',
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit',
+            hour12: false
+        }).formatToParts(d);
+        const get = (t) => (parts.find(p => p.type === t) || {}).value || '';
+        return get('day') + '.' + get('month') + '.' + get('year') + ' ' + get('hour') + ':' + get('minute') + ':' + get('second');
+    } catch (_) {
+        return d.toISOString();
+    }
+}
+
 function recordServerError(entry) {
     try {
         const item = {
-            timestamp: new Date().toISOString(),
+            timestamp: formatGermanDateTime(),
             at: Date.now(),
             path: entry.path || '',
             method: entry.method || '',
@@ -492,7 +511,7 @@ app.get('/api/health', (req, res) => {
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
-        timestamp: new Date().toISOString()
+        timestamp: formatGermanDateTime()
     });
 });
 
