@@ -4,6 +4,19 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.43] - 2026-11-29
+
+### Bugfixes
+- **Spel blijft na start hangen op „Wachten op spelers / taak…” (`js/app.js`):**
+  - Oorzaak: `pendingChoice` / creator-velden werden bij `START_GAME` niet gewist.
+  - Reset bij start; host start UI niet dubbel; creator-UI lokaal op host; host relayt `SHOW_TASK`; namen case-insensitive.
+
+### Overig
+- Versie **2.0.43**; cache-busting `?v=2.0.43`; Service Worker **`wop-party-v19`**.
+
+---
+
+
 ## [2.0.42] - 2026-11-29
 
 ### Nieuwe functies

@@ -4,6 +4,22 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.43] - 2026-11-29
+
+### Bugfixes
+- **Spiel hängt nach Start in „Warte auf Mitspieler / Aufgabe…“ (`js/app.js`):**
+  - Ursache: Beim Start (`START_GAME` / `startOnlineGame`) wurden `pendingChoice`, `currentTaskText` und `currentTaskCreator` nicht geleert. Reste vom vorherigen Spiel führten sofort in den Warte-Zustand.
+  - Beim Spielstart werden Zug-Felder jetzt zurückgesetzt; Host startet die UI nicht mehr doppelt.
+  - `assignTaskCreator` setzt die Creator-UI lokal beim Host und broadcastet separat (Socket schließt den Sender aus).
+  - Host leitet `SHOW_TASK` von Clients an alle weiter (`_fromRelay`), damit alle Clients die Aufgabe sehen.
+  - `namesEqual` vergleicht zusätzlich case-insensitive.
+
+### Misc
+- Version **2.0.43**; Cache-Busting `?v=2.0.43`; Service-Worker **`wop-party-v19`**.
+
+---
+
+
 ## [2.0.42] - 2026-11-29
 
 ### Neue Funktionen

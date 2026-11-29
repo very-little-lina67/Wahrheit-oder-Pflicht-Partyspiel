@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.43] - 2026-11-29
+
+### Bugfixes
+- **Game stuck after start on “Waiting for players / task…” (`js/app.js`):**
+  - Cause: `pendingChoice` / task creator fields were not cleared on `START_GAME`, so a previous round left everyone waiting.
+  - Reset turn fields on start; host no longer double-starts UI; creator UI applied locally on host; host relays `SHOW_TASK` from clients; case-insensitive name match.
+
+### Misc
+- Version **2.0.43**; cache-busting `?v=2.0.43`; Service Worker **`wop-party-v19`**.
+
+---
+
+
 ## [2.0.42] - 2026-11-29
 
 ### New Features
