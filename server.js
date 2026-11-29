@@ -505,7 +505,7 @@ app.get('/api/lobby/:code', async (req, res) => {
             lobby = await getLobbyState(cleanCode);
         }
         if (!lobby) {
-            return res.status(404).json({ error: 'Lobby nicht gefunden.' });
+            return res.status(404).json({ exists: false, error: 'Lobby nicht gefunden.' });
         }
         // Einheitliche Form für Clients (Admin/Master-Zuschauer bei laufender Runde)
         const payload = {
