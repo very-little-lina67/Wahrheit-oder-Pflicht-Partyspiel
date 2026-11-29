@@ -2522,6 +2522,7 @@
                 if (window.wopIdentify) {
                     window.wopIdentify(myEmail, myName, activeLobbyCode || "");
                     try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
+                    try { if (typeof checkAdventReward === "function") checkAdventReward(); } catch (_) {}
                 }
                 // Manuelles Offline bleibt offline, auch bei Heartbeat
                 const effectiveOnline = myPresenceStatus === "offline" ? false : !!status;
@@ -4232,6 +4233,7 @@
                 if (window.wopIdentify) {
                     window.wopIdentify(myEmail, myName);
                     try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
+                    try { if (typeof checkAdventReward === "function") checkAdventReward(); } catch (_) {}
                 }
                 userDataHydrated = true;
                 saveProgressBackup();
@@ -4366,6 +4368,144 @@
         }
         window.trackUserIp = trackUserIp;
 
+        // ===== Adventssonntag: Spruch + 20 XP (1x pro Adventssonntag) =====
+        const ADVENT_SAYINGS = {
+            de: [
+                'Der erste Advent bringt Hoffnung ins Herz \u2013 und ein kleines Licht in die Dunkelheit.',
+                'Im zweiten Advent w\u00e4chst die Vorfreude \u2013 teile W\u00e4rme mit denen, die dir nahe sind.',
+                'Der dritte Advent leuchtet heller: Freude ist ansteckend \u2013 gib sie weiter.',
+                'Am vierten Advent ist das Warten fast vorbei \u2013 Frieden beginnt bei uns selbst.'
+            ],
+            en: [
+                'The first Sunday of Advent brings hope \u2013 a small light in the dark.',
+                'On the second Sunday of Advent, anticipation grows \u2013 share warmth with those close to you.',
+                'The third Sunday of Advent shines brighter: joy is contagious \u2013 pass it on.',
+                'On the fourth Sunday of Advent, waiting is almost over \u2013 peace begins with us.'
+            ],
+            nl: [
+                'De eerste adventszondag brengt hoop \u2013 een klein licht in het donker.',
+                'Op de tweede adventszondag groeit de verwachting \u2013 deel warmte met wie je dierbaar is.',
+                'De derde adventszondag straalt feller: vreugde is aanstekelijk \u2013 geef ze door.',
+                'Op de vierde adventszondag is het wachten bijna voorbij \u2013 vrede begint bij onszelf.'
+            ]
+        };
+
+        function adventLocalDayKey() {
+            try {
+                return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+            } catch (_) {
+                return new Date().toISOString().slice(0, 10);
+            }
+        }
+
+        async function checkAdventReward() {
+            try {
+                const email = (typeof myEmail !== "undefined" && myEmail) || localStorage.getItem("wop_user_email_v6") || "";
+                if (!email) return;
+                const dayKey = adventLocalDayKey();
+                // Client-Hinweis: schon heute bestätigt (zusätzlich Server-Check)
+                try {
+                    if (localStorage.getItem("wop_advent_claimed") === dayKey) return;
+                } catch (_) {}
+                const res = await fetch("/api/user/advent-status?email=" + encodeURIComponent(String(email).trim().toLowerCase()));
+                if (!res.ok) return;
+                const data = await res.json();
+                if (!data || !data.active || data.claimed) {
+                    if (data && data.claimed) {
+                        try { localStorage.setItem("wop_advent_claimed", data.dayKey || dayKey); } catch (_) {}
+                    }
+                    return;
+                }
+                showAdventModal(data);
+            } catch (e) {
+                console.warn("advent-status", e);
+            }
+        }
+
+        function showAdventModal(data) {
+            const modal = document.getElementById("advent-modal");
+            if (!modal) return;
+            const lang = (typeof currentLang !== "undefined" && currentLang) || "de";
+            const idx = Math.max(0, Math.min(3, (Number(data.sundayIndex) || 1) - 1));
+            const sayings = ADVENT_SAYINGS[lang] || ADVENT_SAYINGS.de;
+            const titles = {
+                de: ["1. Advent", "2. Advent", "3. Advent", "4. Advent"],
+                en: ["1st Sunday of Advent", "2nd Sunday of Advent", "3rd Sunday of Advent", "4th Sunday of Advent"],
+                nl: ["1e adventszondag", "2e adventszondag", "3e adventszondag", "4e adventszondag"]
+            };
+            const t = titles[lang] || titles.de;
+            const eyebrow = document.getElementById("advent-eyebrow");
+            const title = document.getElementById("advent-title");
+            const quote = document.getElementById("advent-quote");
+            const reward = document.getElementById("advent-reward");
+            const btn = document.getElementById("advent-confirm-btn");
+            if (eyebrow) eyebrow.textContent = "🎄 " + (t[idx] || t[0]);
+            if (title) {
+                title.textContent = lang === "nl" ? "Zalige Advent!" : lang === "en" ? "Happy Advent!" : "Frohen Advent!";
+            }
+            if (quote) quote.textContent = sayings[idx] || sayings[0];
+            if (reward) {
+                reward.textContent = lang === "nl" ? "+20 XP als klein cadeautje" : lang === "en" ? "+20 XP as a little gift" : "+20 XP als kleines Geschenk";
+            }
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = lang === "nl" ? "Cadeau aannemen 🎁" : lang === "en" ? "Accept gift 🎁" : "Geschenk annehmen 🎁";
+            }
+            modal.classList.remove("hidden");
+        }
+
+        async function claimAdventReward() {
+            const btn = document.getElementById("advent-confirm-btn");
+            const email = (typeof myEmail !== "undefined" && myEmail) || localStorage.getItem("wop_user_email_v6") || "";
+            if (!email) return;
+            if (btn) btn.disabled = true;
+            try {
+                const res = await fetch("/api/user/advent-claim", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: String(email).trim().toLowerCase() })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success) {
+                    try { localStorage.setItem("wop_advent_claimed", data.dayKey || adventLocalDayKey()); } catch (_) {}
+                    // XP lokal spiegeln falls Profil geladen
+                    try {
+                        if (typeof playerData !== "undefined" && playerData) {
+                            playerData.xp = data.xp;
+                        }
+                        if (typeof myXp !== "undefined") myXp = data.xp;
+                        if (typeof updateProfileXpBar === "function") updateProfileXpBar();
+                        if (typeof refreshHudStats === "function") refreshHudStats();
+                    } catch (_) {}
+                    const modal = document.getElementById("advent-modal");
+                    if (modal) modal.classList.add("hidden");
+                    const lang = (typeof currentLang !== "undefined" && currentLang) || "de";
+                    const msg = lang === "nl" ? "🎄 +20 XP! Zalige Advent!" : lang === "en" ? "🎄 +20 XP! Happy Advent!" : "🎄 +20 XP! Frohen Advent!";
+                    try {
+                        if (typeof showToast === "function") showToast(msg);
+                        else alert(msg);
+                    } catch (_) { alert(msg); }
+                } else if (data.alreadyClaimed) {
+                    try { localStorage.setItem("wop_advent_claimed", data.dayKey || adventLocalDayKey()); } catch (_) {}
+                    const modal = document.getElementById("advent-modal");
+                    if (modal) modal.classList.add("hidden");
+                } else {
+                    if (btn) btn.disabled = false;
+                    alert(data.error || "Fehler");
+                }
+            } catch (e) {
+                if (btn) btn.disabled = false;
+                console.warn(e);
+            }
+        }
+        window.checkAdventReward = checkAdventReward;
+        window.claimAdventReward = claimAdventReward;
+        // Nach Login / App-Start prüfen
+        setTimeout(function () { try { checkAdventReward(); } catch (_) {} }, 2000);
+        setTimeout(function () { try { checkAdventReward(); } catch (_) {} }, 6000);
+
+
+
         async function loginUser() {
             const email = document.getElementById("auth-email").value.trim().toLowerCase();
             const password = document.getElementById("auth-password").value.trim();
@@ -4426,6 +4566,7 @@
                         if (window.wopIdentify) {
                             window.wopIdentify(myEmail, myName);
                     try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
+                    try { if (typeof checkAdventReward === "function") checkAdventReward(); } catch (_) {}
                         }
                         await loadUserDataFromCloud();
                         showLoggedInState();
