@@ -3,7 +3,7 @@
  * WAHRHEIT ODER PFLICHT - MULTIPLAYER PARTYSPIEL
  * ==============================================================================
  * Architektur & Features:
- * - für Echtzeit-Lobby-Synchronisation & Benutzerprofile
+ * - Firebase Firestore für Echtzeit-Lobby-Synchronisation & Benutzerprofile
  * - Sichere Passwort-Verschlüsselung (SHA-256 mit WebCrypto & Fallback)
  * - Level-, XP-, Streak-, Badges- und Coin-System mit In-Game Shop
  * - Echtzeit-Lobby: Host-Client Kommunikation, Aufgaben-Erstellung, Rad-Phase
@@ -50,7 +50,8 @@
         function namesEqual(a, b) {
             const na = getUserDisplayName(a, "");
             const nb = getUserDisplayName(b, "");
-            return !!(na && nb && na === nb);
+            if (!na || !nb) return false;
+            return na === nb || na.toLowerCase() === nb.toLowerCase();
         }
 
         // --- PURE JS SHA-256 IMPLEMENTATION (Funktioniert überall, auch offline, HTTP & Webview) ---
@@ -8371,6 +8372,16 @@
                         players.push(normalizePlayerEntry(p, p));
                     }
                 });
+                // Frischen Zug erzwingen (kein alter pendingChoice/Creator von vorheriger Runde)
+                gamePhase = "wop";
+                currentPlayerIndex = 0;
+                pendingChoice = "";
+                currentTaskText = "";
+                currentTaskCreator = "";
+                taskCompleted = false;
+                currentSharedResult = null;
+                nextTurnVotedPlayers = [];
+                nextRoundVotedPlayers = [];
                 startGameUI();
             } else if (data.type === 'SUBMIT_CHOICE') {
                 pendingChoice = data.choice;
@@ -8384,6 +8395,17 @@
             } else if (data.type === 'SHOW_TASK') {
                 currentTaskText = data.taskText;
                 displayTaskScreen(data.targetPlayer, data.choice, data.taskText, data.creator);
+                // Client-Creator: Host leitet an alle weiter (Socket schließt Sender aus – Host muss relayen)
+                if (isHost && data._fromRelay !== true) {
+                    broadcastLobbyData({
+                        type: 'SHOW_TASK',
+                        targetPlayer: data.targetPlayer,
+                        choice: data.choice,
+                        taskText: data.taskText,
+                        creator: data.creator,
+                        _fromRelay: true
+                    });
+                }
             } else if (data.type === 'SHOW_RESULT') {
                 currentSharedResult = {
                     targetPlayer: data.targetPlayer,
@@ -8684,9 +8706,15 @@
             lastCreatorForTarget = {};
             lastCreatorByTargetAndChoice = {};
             creatorCounts = {};
+            // Wichtig: Zug-Zustand leeren – sonst bleibt pendingChoice/Creator vom letzten Spiel
+            // und alle hängen sofort in „Warte auf Aufgabe…“
+            pendingChoice = "";
+            currentTaskText = "";
+            currentTaskCreator = "";
+            taskCompleted = false;
             saveLobbyPlayers();
             sendData({ type: 'START_GAME', players: serializePlayersForSync() });
-            startGameUI();
+            // startGameUI wird über sendData→handleIncomingData(START_GAME) einmal ausgeführt (Host)
             scheduleSaveGameState();
         }
 
@@ -9100,8 +9128,15 @@
                 if (recentTaskCreators.length > 10) recentTaskCreators.shift();
             }
 
-            sendData({ type: 'ASSIGN_CREATOR', targetPlayer: targetName, choice: choice, creatorName: creatorName });
-            if (isHost) scheduleSaveGameState();
+            // Host: lokal sofort Creator-UI (Broadcast schließt Sender aus / Doppel-Send vermeiden)
+            setupCreatorUI(targetDisplayName, choice, creatorName);
+            // An alle anderen
+            if (isHost) {
+                broadcastLobbyData({ type: 'ASSIGN_CREATOR', targetPlayer: targetName, choice: choice, creatorName: creatorName });
+                scheduleSaveGameState();
+            } else {
+                sendData({ type: 'ASSIGN_CREATOR', targetPlayer: targetName, choice: choice, creatorName: creatorName });
+            }
         }
 
         function setupCreatorUI(targetPlayer, choice, creatorName) {
