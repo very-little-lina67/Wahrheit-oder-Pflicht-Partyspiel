@@ -326,6 +326,13 @@
                 emoteHappy: "Fröhlich", emoteCool: "Cool", emoteExcited: "Begeistert", emoteParty: "Party", emoteCheeky: "Frech", emoteRobot: "Roboter", emoteGhost: "Geist", emoteCat: "Katze", emoteFox: "Fuchs", emoteFrog: "Frosch", emoteSkull: "Totenkopf", emoteFire: "Feuer",
                 buyEquipBtn: "Kaufen / Ausrüsten",
                 themesHead: "🎨 Farb-Themes",
+                themesDesc: "Schalte Themes frei, rüste sie aus oder wechsle zurück zum Standard.",
+                themeUseBtn: "Ausrüsten",
+                themeEquippedBtn: "Ausgerüstet",
+                themeDefaultBtn: "Standard-Hintergrund",
+                themeDefaultActive: "Standard aktiv",
+                themeUnequipBtn: "Ablegen (Standard)",
+                themeResetHint: "Gekauftes Theme ablegen und Standard nutzen:",
                 unlockBtn: "Freischalten",
                 lbTitle: "🏆 Rangliste",
                 lbDesc: "Die Spieler mit den meisten Coins:",
@@ -675,6 +682,13 @@
                 emoteHappy: "Happy", emoteCool: "Cool", emoteExcited: "Excited", emoteParty: "Party", emoteCheeky: "Cheeky", emoteRobot: "Robot", emoteGhost: "Ghost", emoteCat: "Cat", emoteFox: "Fox", emoteFrog: "Frog", emoteSkull: "Skull", emoteFire: "Fire",
                 buyEquipBtn: "Buy / Equip",
                 themesHead: "🎨 Color Themes",
+                themesDesc: "Unlock themes, equip them, or switch back to the default.",
+                themeUseBtn: "Equip",
+                themeEquippedBtn: "Equipped",
+                themeDefaultBtn: "Default background",
+                themeDefaultActive: "Default active",
+                themeUnequipBtn: "Unequip (default)",
+                themeResetHint: "Unequip purchased theme and use default:",
                 unlockBtn: "Unlock",
                 lbTitle: "🏆 Ranking",
                 lbDesc: "Players with the most coins:",
@@ -1031,6 +1045,13 @@
                 emoteFire: "Vuur",
                 buyEquipBtn: "Kopen / Uitrusten",
                 themesHead: "🎨 Kleurenthema's",
+                themesDesc: "Ontgrendel thema's, rust ze uit of ga terug naar de standaard.",
+                themeUseBtn: "Uitrusten",
+                themeEquippedBtn: "Uitgerust",
+                themeDefaultBtn: "Standaardachtergrond",
+                themeDefaultActive: "Standaard actief",
+                themeUnequipBtn: "Afleggen (standaard)",
+                themeResetHint: "Gekocht thema afleggen en standaard gebruiken:",
                 unlockBtn: "Ontgrendelen",
                 lbTitle: "🏆 Ranglijst",
                 lbDesc: "Spelers met de meeste munten:",
@@ -1508,7 +1529,9 @@
             });
             document.querySelectorAll(".shop-action-btn").forEach(el => el.innerText = t.buyEquipBtn);
             const themesHead = document.getElementById("ui-themes-head"); if (themesHead) themesHead.innerText = t.themesHead;
-            document.querySelectorAll(".theme-action-btn").forEach(el => el.innerText = t.unlockBtn);
+            const themesDesc = document.getElementById("ui-themes-desc"); if (themesDesc) themesDesc.innerText = t.themesDesc || themesDesc.innerText;
+            const themeResetHint = document.getElementById("ui-theme-reset-hint"); if (themeResetHint) themeResetHint.innerText = t.themeResetHint || themeResetHint.innerText;
+            try { if (typeof updateThemeShopButtons === "function") updateThemeShopButtons(); } catch (_) {}
             // Joker-Kauf-Buttons (data-joker-amount steuert +n)
             document.querySelectorAll(".joker-buy-btn").forEach(el => {
                 const n = parseInt(el.getAttribute("data-joker-amount") || "1", 10);
@@ -2431,6 +2454,7 @@
                         myFriends = [...new Set(raw.map(e => String(e || "").trim().toLowerCase()).filter(Boolean))];
                     }
                     if (data.theme) setTheme(data.theme);
+                    try { updateThemeShopButtons(); } catch (_) {}
                 } else {
                     console.warn("Benutzerdaten nicht gefunden - Logout.");
                     logoutUser();
@@ -4116,6 +4140,65 @@
         }
         window.updateForceJokerUI = updateForceJokerUI;
 
+        function getActiveThemeClass() {
+            try {
+                const m = String(document.body.className || "").match(/\btheme-[a-z0-9-]+/i);
+                return m ? m[0] : "theme-default";
+            } catch (_) {
+                return "theme-default";
+            }
+        }
+
+        function isShopThemeEquipped() {
+            return !isDefaultThemeName(getActiveThemeClass());
+        }
+
+        async function resetToDefaultTheme() {
+            setTheme("theme-default");
+            try { await saveUserDataToCloud(); } catch (_) {}
+            updateHUD();
+            try { updateProfileModal(); } catch (_) {}
+            updateThemeShopButtons();
+        }
+        window.resetToDefaultTheme = resetToDefaultTheme;
+
+        function updateThemeShopButtons() {
+            const t = (translations[currentLang] || translations.de || {});
+            const active = getActiveThemeClass();
+            const isDefault = isDefaultThemeName(active);
+            const defBtn = document.getElementById("ui-theme-default-btn");
+            if (defBtn) {
+                defBtn.disabled = isDefault;
+                defBtn.innerText = isDefault
+                    ? (t.themeDefaultActive || "Standard aktiv")
+                    : (t.themeDefaultBtn || "Standard-Hintergrund");
+                defBtn.classList.toggle("btn-blue", isDefault);
+                defBtn.classList.toggle("btn-green", !isDefault);
+            }
+            document.querySelectorAll("[data-theme-id]").forEach((btn) => {
+                const id = btn.getAttribute("data-theme-id");
+                const cost = Number(btn.getAttribute("data-theme-cost") || 0);
+                const owned = Array.isArray(unlockedThemes) && unlockedThemes.includes(id);
+                const equipped = !isDefault && active === id;
+                btn.disabled = false;
+                if (!owned) {
+                    btn.innerText = (t.unlockBtn || "Freischalten") + (cost ? " (" + cost + "C)" : "");
+                    btn.className = "btn-green theme-action-btn";
+                    btn.style.cssText = "padding:5px;font-size:11px;margin-top:4px;width:100%;";
+                } else if (equipped) {
+                    btn.innerText = t.themeUnequipBtn || t.themeEquippedBtn || "Ablegen (Standard)";
+                    btn.disabled = false;
+                    btn.className = "btn-blue theme-action-btn";
+                    btn.style.cssText = "padding:5px;font-size:11px;margin-top:4px;width:100%;";
+                } else {
+                    btn.innerText = t.themeUseBtn || "Ausrüsten";
+                    btn.className = "btn-green theme-action-btn";
+                    btn.style.cssText = "padding:5px;font-size:11px;margin-top:4px;width:100%;";
+                }
+            });
+        }
+        window.updateThemeShopButtons = updateThemeShopButtons;
+
         async function buyTheme(themeName, cost) {
             const alreadyUnlocked = unlockedThemes.includes(themeName);
 
@@ -4127,14 +4210,23 @@
 
                 userCoins -= cost;
                 unlockedThemes.push(themeName);
-                alert(currentLang === 'de' ? "Theme freigeschaltet!" : "Theme unlocked!");
+                alert(currentLang === "de" ? "Theme freigeschaltet!" : currentLang === "nl" ? "Thema ontgrendeld!" : "Theme unlocked!");
+            }
+
+            // Bereits ausgerüstet → Ablegen und zurück zum Standard-Hintergrund
+            const active = getActiveThemeClass();
+            if (alreadyUnlocked && active === themeName) {
+                await resetToDefaultTheme();
+                return;
             }
 
             setTheme(themeName);
             await saveUserDataToCloud();
             updateHUD();
             updateProfileModal();
+            updateThemeShopButtons();
         }
+        window.buyTheme = buyTheme;
 
         
         /** Weihnachts-Standard-Hintergrund bis 28.12.2026 (Europe/Berlin), danach wieder theme-default */
@@ -4763,6 +4855,9 @@
                 if (tab) tab.classList.toggle("active", id === tabId);
             });
             saveActivePage({ page: "shop", tab: tabId });
+            if (tabId === "themes") {
+                try { updateThemeShopButtons(); } catch (_) {}
+            }
         }
 
         function openAccountModal(initialTab = "emotes") {
