@@ -4,6 +4,20 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.45] - 2026-11-29
+
+### Verbesserungen
+- **Deutsche Zeit in Fehlern & Feedback (`js/app.js`, `server.js`):**
+  - Fehler- und Server-Logs nutzen jetzt **Europe/Berlin** (MEZ/MESZ), z.&nbsp;B. `29.11.2026 15:03:12` statt UTC aus `toISOString()`.
+  - Anzeige im Admin-Feedback (Serverfehler / Konsolenfehler) formatiert die Uhrzeit korrekt auf Deutsch.
+  - Ältere ISO-Zeitstempel werden beim Anzeigen nach Berlin umgerechnet.
+
+### Misc
+- Version **2.0.45**; Cache-Busting `?v=2.0.45`; Service-Worker **`wop-party-v21`**.
+
+---
+
+
 ## [2.0.44] - 2026-11-29
 
 ### Bugfixes

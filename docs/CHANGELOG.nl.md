@@ -4,6 +4,17 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.45] - 2026-11-29
+
+### Verbeteringen
+- **Duitse tijd in fouten & feedback:** Europe/Berlin in plaats van UTC in logs en adminweergave.
+
+### Overig
+- Versie **2.0.45**; `?v=2.0.45`; SW **`wop-party-v21`**.
+
+---
+
+
 ## [2.0.44] - 2026-11-29
 
 ### Bugfixes

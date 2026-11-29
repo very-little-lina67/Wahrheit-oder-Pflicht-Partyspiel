@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.45] - 2026-11-29
+
+### Improvements
+- **German time in errors & feedback:** Europe/Berlin timestamps instead of UTC in logs and admin feedback display.
+
+### Misc
+- Version **2.0.45**; `?v=2.0.45`; SW **`wop-party-v21`**.
+
+---
+
+
 ## [2.0.44] - 2026-11-29
 
 ### Bugfixes
