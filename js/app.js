@@ -2247,7 +2247,7 @@
                     jokersUsedSkip: jokersUsedSkip,
                     jokersUsedForce: jokersUsedForce,
                     lastLoginDate: lastLoginDate || "",
-                    theme: (typeof document !== "undefined" && document.body) ? document.body.className : "",
+                    theme: (typeof document !== "undefined" && document.body) ? (isDefaultThemeName(document.body.className) ? "theme-default" : document.body.className) : "",
                     savedAt: Date.now()
                 };
                 localStorage.setItem(PROGRESS_BACKUP_KEY, JSON.stringify(payload));
@@ -2557,7 +2557,7 @@
                     jokersUsedSkip: jokersUsedSkip,
                     jokersUsedForce: jokersUsedForce,
                     lastLoginDate: lastLoginDate || "",
-                    theme: document.body.className,
+                    theme: (isDefaultThemeName(document.body.className) ? "theme-default" : document.body.className),
                     lastActive: firebase.firestore.FieldValue.serverTimestamp(),
                     isOnline: true,
                     currentLobby: activeLobbyCode || ""
@@ -4136,9 +4136,73 @@
             updateProfileModal();
         }
 
-        function setTheme(className) {
-            document.body.className = className;
+        
+        /** Weihnachts-Standard-Hintergrund bis 28.12.2026 (Europe/Berlin), danach wieder theme-default */
+        function isChristmasDefaultSeason(d = new Date()) {
+            let key;
+            try {
+                key = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+            } catch (_) {
+                key = d.toISOString().slice(0, 10);
+            }
+            // Nur kostenloser Standard – Shop-Themes bleiben unberührt
+            return key >= "2026-11-29" && key <= "2026-12-28";
         }
+        function isDefaultThemeName(className) {
+            const c = String(className || "").trim();
+            if (!c) return true;
+            // Nur reiner Standard (ggf. mit wop-*-Klassen), kein Shop-Theme
+            if (/\btheme-(cyberpunk|retro|party|ocean|sunset|forest|galaxy|candy|midnight|gold|pikachu)/.test(c)) return false;
+            return /\btheme-default\b/.test(c) || /\btheme-christmas-default\b/.test(c) || !/\btheme-/.test(c);
+        }
+        /** Shop-Themes unverändert; nur der kostenlose Standard wird saisonal zu Weihnachten */
+        function resolveThemeClass(className) {
+            const raw = String(className || "").trim();
+            if (isDefaultThemeName(raw)) {
+                return isChristmasDefaultSeason() ? "theme-christmas-default" : "theme-default";
+            }
+            // Nur den Theme-Klassennamen behalten (erste theme-*)
+            const m = raw.match(/\btheme-[a-z0-9-]+/i);
+            return m ? m[0] : raw;
+        }
+
+        function setTheme(className) {
+            const resolved = resolveThemeClass(className);
+            const keep = [];
+            try {
+                document.body.classList.forEach(c => {
+                    if (c === "wop-authed" || (c.indexOf("wop-") === 0 && c.indexOf("theme-") !== 0)) keep.push(c);
+                });
+            } catch (_) {}
+            document.body.className = [resolved].concat(keep).filter(Boolean).join(" ");
+        }
+        // Beim Laden: Standard ggf. auf Weihnachten umstellen
+        (function applySeasonalDefaultThemeOnBoot() {
+            try {
+                if (typeof document === "undefined" || !document.body) return;
+                const cur = document.body.className || "";
+                if (isDefaultThemeName(cur) || /theme-default|theme-christmas-default/.test(cur) || !/theme-/.test(cur)) {
+                    setTheme("theme-default");
+                }
+            } catch (_) {}
+        })();
+        // Nach Mitternacht (Berlin): Standard ggf. von Weihnachten zurück auf normal
+        (function seasonalThemeDayCheck() {
+            let lastKey = "";
+            try {
+                lastKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+            } catch (_) {}
+            setInterval(function () {
+                try {
+                    const key = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+                    if (key === lastKey) return;
+                    lastKey = key;
+                    const cur = document.body.className || "";
+                    if (isDefaultThemeName(cur)) setTheme("theme-default");
+                } catch (_) {}
+            }, 60000);
+        })();
+
 
         window.addEventListener("DOMContentLoaded", async () => {
             startMonthlyResetWatcher();
