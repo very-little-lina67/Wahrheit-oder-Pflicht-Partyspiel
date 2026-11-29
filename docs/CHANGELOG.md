@@ -4,6 +4,22 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.44] - 2026-11-29
+
+### Bugfixes
+- **Feedback-Spam „Lobby nicht gefunden“ / WebSocket-Timeout (`js/app.js`, `js/wop-socket-client.js`, `server.js`):**
+  - Beendete Lobbies (Host weg) blieben in der Session → Endlos-Reconnect mit HTTP 404 und WS-Timeouts im Feedback.
+  - Bei 404 / „Lobby nicht gefunden“: Session löschen, Reconnect stoppen, `activeLobbyCode` leeren.
+  - Reconnect prüft vorher per API, ob die Lobby noch existiert (max. 12 Versuche).
+  - Fetch-Interceptor loggt erwartete Antworten nicht mehr als Serverfehler: Lobby-404, Register-409, Auth-401.
+  - WebSocket: aggressiveres Reconnect, Connect-Error-Logs max. 1×/30s; bei Join-Fehler „nicht gefunden“ Session clearen.
+
+### Misc
+- Version **2.0.44**; Cache-Busting `?v=2.0.44`; Service-Worker **`wop-party-v20`**.
+
+---
+
+
 ## [2.0.43] - 2026-11-29
 
 ### Bugfixes

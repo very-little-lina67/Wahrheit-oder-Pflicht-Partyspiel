@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.44] - 2026-11-29
+
+### Bugfixes
+- **Feedback spam “Lobby not found” / WebSocket timeout:** clear dead lobby sessions, stop reconnect loops, don’t log expected 404/409 as server errors, harden socket reconnect.
+
+### Misc
+- Version **2.0.44**; `?v=2.0.44`; SW **`wop-party-v20`**.
+
+---
+
+
 ## [2.0.43] - 2026-11-29
 
 ### Bugfixes
