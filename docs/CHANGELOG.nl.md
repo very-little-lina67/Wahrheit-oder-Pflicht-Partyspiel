@@ -4,6 +4,28 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.51] - 2026-11-29
+
+### Verbeteringen
+- **Kerstachtergrond overal tot 28-12-2026** als geen shop-thema actief is (vrienden, chat, shop, profiel + sneeuw).
+
+### Overig
+- Versie **2.0.51**; `?v=2.0.51`; SW **`wop-party-v27`**.
+
+---
+
+
+## [2.0.50] - 2026-11-29
+
+### Bugfixes
+- **Vriendenpagina weer volledig scherm:** kerstsneeuw-CSS verbreekt `.app-page` niet meer.
+
+### Overig
+- Versie **2.0.50**; `?v=2.0.50`; SW **`wop-party-v26`**.
+
+---
+
+
 ## [2.0.49] - 2026-11-29
 
 ### Verbeteringen

@@ -4,6 +4,28 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.51] - 2026-11-29
+
+### Improvements
+- **Christmas background everywhere until 28 Dec 2026** when no shop theme is equipped (friends, chat, shop, profile, modals + snow).
+
+### Misc
+- Version **2.0.51**; `?v=2.0.51`; SW **`wop-party-v27`**.
+
+---
+
+
+## [2.0.50] - 2026-11-29
+
+### Bugfixes
+- **Friends page full-screen again:** Christmas snow CSS no longer breaks `.app-page` fixed layout.
+
+### Misc
+- Version **2.0.50**; `?v=2.0.50`; SW **`wop-party-v26`**.
+
+---
+
+
 ## [2.0.49] - 2026-11-29
 
 ### Improvements

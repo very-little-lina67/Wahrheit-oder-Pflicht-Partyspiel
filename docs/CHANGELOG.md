@@ -4,6 +4,28 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.51] - 2026-11-29
+
+### Verbesserungen
+- **Weihnachts-Hintergrund überall bis 28.12.2026:** Solange kein Shop-Theme aktiv ist (`theme-christmas-default`), gelten Weihnachtsfarben und Schneeflocken auch auf Freunde, Chat, Shop, Profil und anderen Vollbild-Seiten – nicht nur auf dem Home-Screen.
+
+### Misc
+- Version **2.0.51**; `?v=2.0.51`; SW **`wop-party-v27`**.
+
+---
+
+
+## [2.0.50] - 2026-11-29
+
+### Bugfixes
+- **Freunde-Seite wieder Vollbild (`css/style.css`):** Der Weihnachts-Schnee hatte `position: relative` auf `.app-page` gesetzt – dadurch wirkten Freunde/Profil/Shop wie ein kleines Overlay. App-Seiten und DM-Seiten behalten wieder `position: fixed` und decken den Bildschirm ab.
+
+### Misc
+- Version **2.0.50**; `?v=2.0.50`; SW **`wop-party-v26`**.
+
+---
+
+
 ## [2.0.49] - 2026-11-29
 
 ### Verbesserungen
