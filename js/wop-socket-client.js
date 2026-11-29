@@ -19,12 +19,13 @@
                 transports: ["websocket", "polling"],
                 upgrade: true,
                 reconnection: true,
-                reconnectionAttempts: 30,
-                reconnectionDelay: 1000,
-                reconnectionDelayMax: 8000,
-                randomizationFactor: 0.5,
-                timeout: 25000,
-                // Bei HTTPS immer wss nutzen (kein Mixed-Content / falsches ws:// in Logs)
+                reconnectionAttempts: Infinity,
+                reconnectionDelay: 800,
+                reconnectionDelayMax: 12000,
+                randomizationFactor: 0.4,
+                timeout: 20000,
+                forceNew: false,
+                // Bei HTTPS immer wss nutzen
                 secure: (typeof location !== "undefined" && location.protocol === "https:")
             });
 
@@ -56,6 +57,16 @@
                         code: currentLobby,
                         player: { name: name || "Spieler", email, accessory },
                         isSpectator: isSpec
+                    }, (cb) => {
+                        if (cb && cb.success === false) {
+                            const err = String(cb.error || "").toLowerCase();
+                            if (err.includes("nicht gefunden") || err.includes("not found")) {
+                                try {
+                                    if (typeof window.clearSavedLobbySession === "function") window.clearSavedLobbySession();
+                                } catch (_) {}
+                                window.activeLobbyCode = "";
+                            }
+                        }
                     });
                 }
             });
@@ -124,9 +135,13 @@
                 }
             });
 
+            let _lastWsErrLog = 0;
             socket.on("connect_error", (err) => {
                 console.warn("WebSocket Verbindungsfehler:", err.message);
-                if (window.__wopServerErrors) {
+                const now = Date.now();
+                // Max. 1 Eintrag / 30s – kein Spam im Feedback
+                if (window.__wopServerErrors && (now - _lastWsErrLog > 30000)) {
+                    _lastWsErrLog = now;
                     window.__wopServerErrors.push({
                         url: (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/socket.io/",
                         method: "WS",
@@ -134,7 +149,7 @@
                         statusText: "WebSocket Connect Error",
                         error: err.message || "connect_error",
                         at: new Date().toISOString(),
-                        timestamp: Date.now()
+                        timestamp: now
                     });
                     if (window.__wopServerErrors.length > 30) window.__wopServerErrors.shift();
                 }

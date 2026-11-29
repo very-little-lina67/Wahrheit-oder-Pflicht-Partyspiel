@@ -4710,6 +4710,15 @@
                     const res = await origFetch.apply(this, args);
                     if (!res.ok && res.status >= 400) {
                         try {
+                            const urlStr = String(url || "");
+                            // Erwartete Antworten: keine „Serverfehler“ im Feedback
+                            const expected =
+                                (res.status === 404 && /\/api\/lobby\//i.test(urlStr)) ||
+                                (res.status === 409 && /\/api\/auth\/register/i.test(urlStr)) ||
+                                (res.status === 401 && /\/api\/auth\//i.test(urlStr));
+                            if (expected) {
+                                return res;
+                            }
                             const clone = res.clone();
                             clone.text().then(txt => {
                                 let errMsg = txt.slice(0, 300);
@@ -7354,6 +7363,7 @@
             } catch (e) {}
             clearLobbyCookie();
         }
+        window.clearSavedLobbySession = clearSavedLobbySession;
 
         function saveLobbyPlayers() {
             // Nur noch als leichter Cache; der echte Stand liegt in Firebase lobbies/{code}
@@ -7666,12 +7676,33 @@
         function scheduleLobbyReconnect() {
             if (leavingLobbyManually || !activeLobbyCode || reconnectTimer) return;
             if (window.wopSocket && window.wopSocket.connected) return;
+            if (reconnectAttempts >= 12) {
+                // Zu viele Fehlversuche: tote Session verwerfen
+                try { clearSavedLobbySession(); } catch (_) {}
+                activeLobbyCode = "";
+                window.activeLobbyCode = "";
+                reconnectAttempts = 0;
+                return;
+            }
 
             reconnectAttempts++;
             const delay = Math.min(RECONNECT_DELAY * Math.max(1, Math.min(reconnectAttempts, 8)), 10000);
+            const codeToCheck = activeLobbyCode;
 
-            reconnectTimer = setTimeout(() => {
+            reconnectTimer = setTimeout(async () => {
                 reconnectTimer = null;
+                if (leavingLobbyManually || !codeToCheck) return;
+                // Vor Rejoin prüfen, ob Lobby noch existiert
+                try {
+                    const r = await fetch("/api/lobby/" + encodeURIComponent(codeToCheck));
+                    if (r.status === 404) {
+                        try { clearSavedLobbySession(); } catch (_) {}
+                        activeLobbyCode = "";
+                        window.activeLobbyCode = "";
+                        reconnectAttempts = 0;
+                        return;
+                    }
+                } catch (_) {}
                 reconnectLobby();
             }, delay);
         }
@@ -7946,14 +7977,21 @@
                 }
 
                 if (!hostEmail) {
+                    // Session & Reconnect stoppen – sonst Endlos-404 / WebSocket-Reconnect auf tote Lobby
+                    try { clearSavedLobbySession(); } catch (_) {}
+                    try { stopReconnectTimer(); } catch (_) {}
+                    activeLobbyCode = "";
+                    window.activeLobbyCode = "";
+                    lobbyHostEmail = "";
+                    restoringLobby = false;
                     if (!restoring) {
                         alert(currentLang === "de"
                             ? (asSpectator
                                 ? "Lobby für Zuschauer nicht erreichbar. Code prüfen – die Runde muss auf dem Server aktiv sein (Host online)."
-                                : "Lobby nicht gefunden. Prüfe den Lobby-Code.")
+                                : "Lobby nicht gefunden. Prüfe den Lobby-Code – sie wurde beendet oder der Code ist falsch.")
                             : (asSpectator
                                 ? "Lobby not reachable for spectators. Check the code – the round must be active on the server (host online)."
-                                : "Lobby not found. Check the lobby code."));
+                                : "Lobby not found. Check the code – it may have ended or the code is wrong."));
                     }
                     return;
                 }
