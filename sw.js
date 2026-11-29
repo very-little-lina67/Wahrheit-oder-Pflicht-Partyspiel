@@ -1,5 +1,5 @@
 /* Service Worker – macht die App in Chrome installierbar (PWA) */
-const CACHE_NAME = "wop-party-v25";
+const CACHE_NAME = "wop-party-v27";
 const PRECACHE = [
   "./",
   "./index.html",
