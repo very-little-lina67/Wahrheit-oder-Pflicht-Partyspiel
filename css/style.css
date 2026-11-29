@@ -96,7 +96,7 @@
             --bg-gradient: linear-gradient(155deg, #1a0a0c, #2d1218, #0f1f14);
         }
 
-        /* Fallende Schneeflocken nur beim Weihnachts-Standard */
+        /* Fallende Schneeflocken – über allen Seiten sichtbar (nur Weihnachts-Standard) */
         #wop-snow-layer {
             display: none;
             pointer-events: none;
@@ -107,12 +107,31 @@
         }
         body.theme-christmas-default #wop-snow-layer {
             display: block;
+            z-index: 10055;
         }
+        /* Inhalt über dem Body-Hintergrund */
         body.theme-christmas-default .wrap,
-        body.theme-christmas-default .modal-overlay,
-        body.theme-christmas-default .app-page {
+        body.theme-christmas-default .container {
             position: relative;
             z-index: 1;
+        }
+        /* Überall derselbe Weihnachts-Hintergrund (Freunde, Chat, Shop, Profil, Modals…) */
+        body.theme-christmas-default .app-page,
+        body.theme-christmas-default .dm-page,
+        body.theme-christmas-default .modal-overlay {
+            z-index: 10040 !important;
+            background-color: #1a0a0c !important;
+            background-image:
+                radial-gradient(ellipse at 15% 10%, rgba(220, 38, 38, 0.35), transparent 42%),
+                radial-gradient(ellipse at 85% 20%, rgba(22, 101, 52, 0.28), transparent 40%),
+                radial-gradient(ellipse at 50% 90%, rgba(252, 211, 77, 0.12), transparent 45%),
+                linear-gradient(155deg, #1a0a0c 0%, #2d1218 35%, #0f1f14 70%, #1a1520 100%) !important;
+            background-attachment: fixed !important;
+        }
+        body.theme-christmas-default .app-page > .modal-content,
+        body.theme-christmas-default .dm-page-inner,
+        body.theme-christmas-default .modal-overlay > .modal-content {
+            background: rgba(0, 0, 0, 0.35) !important;
         }
         .wop-snowflake {
             position: absolute;
@@ -2536,13 +2555,17 @@ textarea:focus {
 
 /* Volle Seiten für Freunde / Profil / Shop / Nachrichten */
 .app-page {
-    position: fixed;
-    inset: 0;
-    z-index: 10040;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 10040 !important;
     background: linear-gradient(160deg, #0f0c29 0%, #1a1535 40%, #16213e 100%);
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border-radius: 0;
 }
 .app-page.hidden {
     display: none !important;
