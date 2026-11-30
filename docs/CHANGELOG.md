@@ -4,6 +4,19 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.62] - 2026-11-30
+
+### Bugfixes
+- **Einstellungen öffnen:** fehlende `toggleProfileSettingsPanel` wiederhergestellt.
+- **Schneeflocken:** `isSnowEnabled` / `ensureChristmasSnow` / Toggle wieder angebunden.
+- **Countdown:** `updateSnowToggleUI` blendet die Saison-Leiste wieder ein; Countdown läuft erneut live.
+
+### Misc
+- Version **2.0.62**; `?v=2.0.62`; SW **`wop-party-v38`**.
+
+---
+
+
 ## [2.0.61] - 2026-11-30
 
 ### Verbesserungen

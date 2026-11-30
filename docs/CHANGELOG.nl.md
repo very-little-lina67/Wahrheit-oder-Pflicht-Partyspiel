@@ -4,6 +4,17 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.62] - 2026-11-30
+
+### Bugfixes
+- Instellingen, sneeuwvlokken en aftelling hersteld.
+
+### Overig
+- Versie **2.0.62**; SW **`wop-party-v38`**.
+
+---
+
+
 ## [2.0.61] - 2026-11-30
 
 ### Verbeteringen

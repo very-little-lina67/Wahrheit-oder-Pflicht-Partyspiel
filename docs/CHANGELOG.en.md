@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.62] - 2026-11-30
+
+### Bugfixes
+- Settings panel, snowflakes, and countdown restored (missing UI handlers).
+
+### Misc
+- Version **2.0.62**; SW **`wop-party-v38`**.
+
+---
+
+
 ## [2.0.61] - 2026-11-30
 
 ### Improvements
