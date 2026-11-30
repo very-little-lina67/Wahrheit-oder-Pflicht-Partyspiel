@@ -4,6 +4,17 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.60] - 2026-11-30
+
+### Verwijderd
+- **Kerstmuziek volledig verwijderd** (playlist, auto-start, knoppen, Spotify-link).
+
+### Overig
+- Versie **2.0.60**; SW **`wop-party-v36`**.
+
+---
+
+
 ## [2.0.59] - 2026-11-30
 
 ### Verbeteringen

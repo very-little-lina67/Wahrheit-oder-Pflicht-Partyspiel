@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.60] - 2026-11-30
+
+### Removed
+- **Christmas music fully removed** (playlist, auto-start, toggles, Spotify link).
+
+### Misc
+- Version **2.0.60**; SW **`wop-party-v36`**.
+
+---
+
+
 ## [2.0.59] - 2026-11-30
 
 ### Improvements
