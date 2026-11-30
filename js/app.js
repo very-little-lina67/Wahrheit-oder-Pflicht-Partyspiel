@@ -4413,6 +4413,12 @@
         let _wopMusicCtx = null;
         let _wopMusicTimer = null;
         let _wopMusicGain = null;
+        let _wopMusicStep = 0;
+        const WOP_XMAS_MELODY = [
+            523.25, 523.25, 523.25, 659.25, 783.99, 783.99,
+            698.46, 659.25, 587.33, 523.25, 587.33, 659.25, 523.25,
+            523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 523.25
+        ];
         function isMusicEnabled() {
             try {
                 return localStorage.getItem("wop_music_enabled_v1") === "1";
@@ -4422,8 +4428,12 @@
         }
         function setMusicEnabled(on) {
             try { localStorage.setItem("wop_music_enabled_v1", on ? "1" : "0"); } catch (_) {}
-            if (on) startChristmasMusic();
-            else stopChristmasMusic();
+            if (on) {
+                // Wichtig: Start im gleichen User-Gesture (Tap), sonst blockiert Mobile den AudioContext
+                startChristmasMusic();
+            } else {
+                stopChristmasMusic();
+            }
             try { updateMusicToggleUI(); } catch (_) {}
         }
         function toggleMusicEnabled() {
@@ -4432,58 +4442,90 @@
         window.toggleMusicEnabled = toggleMusicEnabled;
         function stopChristmasMusic() {
             try {
-                if (_wopMusicTimer) { clearInterval(_wopMusicTimer); _wopMusicTimer = null; }
-                if (_wopMusicGain) {
-                    try { _wopMusicGain.gain.setValueAtTime(0, _wopMusicCtx.currentTime); } catch (_) {}
+                if (_wopMusicTimer) {
+                    clearInterval(_wopMusicTimer);
+                    _wopMusicTimer = null;
                 }
                 if (_wopMusicCtx) {
-                    try { _wopMusicCtx.close(); } catch (_) {}
+                    try {
+                        if (_wopMusicGain) _wopMusicGain.gain.value = 0;
+                    } catch (_) {}
+                    const ctx = _wopMusicCtx;
                     _wopMusicCtx = null;
                     _wopMusicGain = null;
+                    try {
+                        if (ctx.state !== "closed") ctx.close();
+                    } catch (_) {}
                 }
             } catch (_) {}
         }
+        function _wopPlayMusicNote() {
+            if (!_wopMusicCtx || !isMusicEnabled()) return;
+            try {
+                if (_wopMusicCtx.state === "suspended") {
+                    _wopMusicCtx.resume().catch(function () {});
+                }
+                if (_wopMusicCtx.state === "closed") return;
+                const osc = _wopMusicCtx.createOscillator();
+                const g = _wopMusicCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.value = WOP_XMAS_MELODY[_wopMusicStep % WOP_XMAS_MELODY.length];
+                const t0 = _wopMusicCtx.currentTime;
+                // Nur lineare Ramps – stabiler auf Mobile als exponentialRamp
+                g.gain.setValueAtTime(0.0001, t0);
+                g.gain.linearRampToValueAtTime(0.35, t0 + 0.04);
+                g.gain.linearRampToValueAtTime(0.22, t0 + 0.2);
+                g.gain.linearRampToValueAtTime(0.0001, t0 + 0.55);
+                osc.connect(g);
+                g.connect(_wopMusicGain || _wopMusicCtx.destination);
+                osc.start(t0);
+                osc.stop(t0 + 0.58);
+                _wopMusicStep++;
+            } catch (e) {
+                console.warn("Musik-Note:", e);
+            }
+        }
         function startChristmasMusic() {
             stopChristmasMusic();
-            if (!isChristmasDefaultSeason() && !isChristmasSeasonUI()) return;
+            if (!isChristmasDefaultSeason() && !isChristmasSeasonUI()) {
+                console.warn("Musik: außerhalb der Weihnachtszeit");
+                return;
+            }
             try {
                 const AC = window.AudioContext || window.webkitAudioContext;
-                if (!AC) return;
+                if (!AC) {
+                    console.warn("Musik: AudioContext nicht verfügbar");
+                    return;
+                }
                 _wopMusicCtx = new AC();
                 _wopMusicGain = _wopMusicCtx.createGain();
-                _wopMusicGain.gain.value = 0.08;
+                _wopMusicGain.gain.value = 0.45;
                 _wopMusicGain.connect(_wopMusicCtx.destination);
-                // Einfache festliche Melodie (Web-Audio, keine externe Datei)
-                const melody = [
-                    523.25, 523.25, 523.25, 659.25, 783.99, 783.99,
-                    698.46, 659.25, 587.33, 523.25, 587.33, 659.25, 523.25
-                ];
-                let step = 0;
-                const playNote = () => {
+                _wopMusicStep = 0;
+
+                const kickOff = function () {
                     if (!_wopMusicCtx || !isMusicEnabled()) return;
-                    try {
-                        if (_wopMusicCtx.state === "suspended") _wopMusicCtx.resume();
-                        const osc = _wopMusicCtx.createOscillator();
-                        const g = _wopMusicCtx.createGain();
-                        osc.type = "triangle";
-                        osc.frequency.value = melody[step % melody.length];
-                        g.gain.value = 0.0001;
-                        const t0 = _wopMusicCtx.currentTime;
-                        g.gain.linearRampToValueAtTime(0.12, t0 + 0.03);
-                        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.45);
-                        osc.connect(g);
-                        g.connect(_wopMusicGain);
-                        osc.start(t0);
-                        osc.stop(t0 + 0.5);
-                        step++;
-                    } catch (_) {}
+                    _wopPlayMusicNote();
+                    if (_wopMusicTimer) clearInterval(_wopMusicTimer);
+                    _wopMusicTimer = setInterval(_wopPlayMusicNote, 480);
                 };
-                playNote();
-                _wopMusicTimer = setInterval(playNote, 520);
+
+                // Mobile: Context oft "suspended" bis resume() nach User-Tap
+                if (_wopMusicCtx.state === "suspended") {
+                    _wopMusicCtx.resume().then(kickOff).catch(function (err) {
+                        console.warn("Musik resume:", err);
+                        // Trotzdem versuchen
+                        kickOff();
+                    });
+                } else {
+                    kickOff();
+                }
             } catch (e) {
                 console.warn("Musik:", e);
             }
         }
+        window.startChristmasMusic = startChristmasMusic;
+        window.stopChristmasMusic = stopChristmasMusic;
         function updateMusicToggleUI() {
             const btn = document.getElementById("ui-music-toggle");
             const t = (translations[currentLang] || translations.de || {});
