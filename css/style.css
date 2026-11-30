@@ -3187,3 +3187,74 @@ body:not(.wop-authed) #app-bottom-nav {
     opacity: 0.75;
     background: rgba(0,0,0,0.25) !important;
 }
+
+
+/* Spiel bewerten */
+.rate-stars {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+.rate-star-btn {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 32px !important;
+    line-height: 1 !important;
+    color: #64748b !important;
+    padding: 4px 6px !important;
+    cursor: pointer;
+    width: auto !important;
+    transform: none !important;
+}
+.rate-star-btn.active {
+    color: #fbbf24 !important;
+    text-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
+}
+.hud-btn-gold {
+    background: linear-gradient(135deg, #b45309, #d97706) !important;
+    color: #fff !important;
+}
+.xmas-emote-banner {
+    font-size: 12px;
+    color: #fde68a;
+    background: rgba(220, 38, 38, 0.15);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin: 0 0 10px 0;
+}
+.xmas-emote-banner.hidden { display: none !important; }
+
+
+/* Profil-Einstellungen: Schnee & Musik */
+.profile-settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.settings-toggle-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+  border-radius: 10px !important;
+}
+.settings-toggle-btn.snow-toggle-off,
+.settings-toggle-btn:not(.music-toggle-on)#ui-music-toggle {
+  opacity: 0.85;
+}
+.xmas-emote-banner {
+  font-size: 12px;
+  color: #fde68a;
+  background: rgba(220, 38, 38, 0.15);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 8px;
+  padding: 6px 8px;
+  margin: 0 0 8px 0;
+}
+.hud-btn-gold {
+  background: linear-gradient(135deg, #b45309, #d97706) !important;
+  color: #fff !important;
+}
