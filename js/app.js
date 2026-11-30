@@ -436,12 +436,8 @@
                 xmasSetupHead: "🎄 Weihnachts-Lobby",
                 snowToggleOn: "❄ Schnee an",
                 snowToggleOff: "❄ Schnee aus",
-                musicToggleOn: "🎵 Musik an",
-                musicToggleOff: "🎵 Musik aus",
-                musicNext: "⏭ Nächster Titel",
-                musicNowPlaying: "▶",
                 settingsHead: "⚙️ Einstellungen",
-                settingsDesc: "Darstellung & Weihnachts-Atmosphäre",
+                settingsDesc: "Darstellung & Schnee",
                 settingsXmasHint: "Schnee & Musik nur in der Weihnachtszeit (Hintergrund bis 28.12.).",
                 rateGameTitle: "⭐ Spiel bewerten",
                 rateGameDesc: "Wie gefällt dir Wahrheit oder Pflicht? (1–5 Sterne)",
@@ -819,13 +815,9 @@
                 xmasSetupHead: "🎄 Christmas Lobby",
                 snowToggleOn: "❄ Snow on",
                 snowToggleOff: "❄ Snow off",
-                musicToggleOn: "🎵 Music on",
-                musicToggleOff: "🎵 Music off",
-                musicNext: "⏭ Next track",
-                musicNowPlaying: "▶",
                 settingsHead: "⚙️ Settings",
-                settingsDesc: "Look & Christmas atmosphere",
-                settingsXmasHint: "Snow & music only during the Christmas season (background until 28 Dec).",
+                settingsDesc: "Look & snow",
+                settingsXmasHint: "Snow only during the Christmas season (background until 28 Dec).",
                 rateGameTitle: "⭐ Rate the game",
                 rateGameDesc: "How do you like Truth or Dare? (1–5 stars)",
                 rateGameSend: "Submit rating",
@@ -1208,13 +1200,9 @@
                 xmasSetupHead: "🎄 Kerstlobby",
                 snowToggleOn: "❄ Sneeuw aan",
                 snowToggleOff: "❄ Sneeuw uit",
-                musicToggleOn: "🎵 Muziek aan",
-                musicToggleOff: "🎵 Muziek uit",
-                musicNext: "⏭ Volgend nummer",
-                musicNowPlaying: "▶",
                 settingsHead: "⚙️ Instellingen",
-                settingsDesc: "Weergave & kerstsfeer",
-                settingsXmasHint: "Sneeuw & muziek alleen in de kerstperiode (achtergrond tot 28-12).",
+                settingsDesc: "Weergave & sneeuw",
+                settingsXmasHint: "Sneeuw alleen in de kerstperiode (achtergrond tot 28-12).",
                 rateGameTitle: "⭐ Beoordeel het spel",
                 rateGameDesc: "Hoe vind je Waarheid of Durven? (1–5 sterren)",
                 rateGameSend: "Beoordeling versturen",
@@ -1942,7 +1930,6 @@
             const setDesc = document.getElementById("ui-settings-desc"); if (setDesc) setDesc.innerText = t.settingsDesc || setDesc.innerText;
             const setHint = document.getElementById("ui-settings-xmas-hint"); if (setHint) setHint.innerText = t.settingsXmasHint || setHint.innerText;
             try { updateSnowToggleUI(); } catch (_) {}
-            try { updateMusicToggleUI(); } catch (_) {}
             const footerRules = document.getElementById("ui-footer-rules"); if (footerRules) footerRules.innerText = t.footerRules || (currentLang === "de" ? "Regelwerk" : currentLang === "nl" ? "Regelwerk" : "Rules");
             const footerImp = document.getElementById("ui-footer-imprint"); if (footerImp) footerImp.innerText = t.footerImprint;
             const footerPriv = document.getElementById("ui-footer-privacy"); if (footerPriv) footerPriv.innerText = t.footerPrivacy;
@@ -3590,7 +3577,6 @@
             try { updateNotifSettingsUI(); } catch (e) {}
             try { updatePresenceButtonsUI(); } catch (e) {}
             try { updateSnowToggleUI(); } catch (e) {}
-            try { updateMusicToggleUI(); } catch (e) {}
             const modal = document.getElementById("profile-modal");
             if (modal) modal.classList.remove("hidden");
             saveActivePage({ page: "profile" });
@@ -4433,205 +4419,9 @@
             if (chev) chev.textContent = open ? "▴" : "▾";
             if (open) {
                 try { updateSnowToggleUI(); } catch (_) {}
-                try { updateMusicToggleUI(); } catch (_) {}
             }
         }
         window.toggleProfileSettingsPanel = toggleProfileSettingsPanel;
-
-
-        // Weihnachts-Playlist: echte MP3s (Internet Archive / Public Domain) – kein Spotify (nicht steuerbar ohne Login/Werbung)
-        let _wopAudio = null;
-        let _wopTrackIndex = 0;
-        const WOP_XMAS_PLAYLIST = [
-            // Nur Public-Domain / klar freie Weihnachtslieder (Internet Archive „Christmas_Hymns“, PD Mark 1.0).
-            // Keine modernen Hits (Mariah, Wham!, Bublé, Cohen-Hallelujah, …).
-            { title: "Silent Night", url: "https://archive.org/download/Christmas_Hymns/Silent_Night_V1_240825_24.mp3" },
-            { title: "Joy To The World", url: "https://archive.org/download/Christmas_Hymns/Joy_To_The_World_V1_240830_04.mp3" },
-            { title: "Hark! The Herald Angels Sing", url: "https://archive.org/download/Christmas_Hymns/Hark_The_Herald_Angels_Sing_V1_240905_04.mp3" },
-            { title: "O Come All Ye Faithful", url: "https://archive.org/download/Christmas_Hymns/O_Come_All_Ye_Faithful_V1_240825_03.mp3" },
-            { title: "The First Noel", url: "https://archive.org/download/Christmas_Hymns/The_First_Noel_V1_240825_29.mp3" },
-            { title: "O Holy Night", url: "https://archive.org/download/Christmas_Hymns/O_Holy_Night_V1_241219_21.mp3" },
-            { title: "O Little Town Of Bethlehem", url: "https://archive.org/download/Christmas_Hymns/O_Little_Town_Of_Bethlehem_V1_240825_21.mp3" },
-            { title: "God Rest Ye Merry Gentlemen", url: "https://archive.org/download/Christmas_Hymns/God_Rest_Ye_Merry_Gentlemen_V1_240827_01.mp3" },
-            { title: "Good King Wenceslas", url: "https://archive.org/download/Christmas_Hymns/Good_King_Wenceslas_V1_240824_27.mp3" },
-            { title: "We Three Kings", url: "https://archive.org/download/Christmas_Hymns/We_Three_Kings_V1_240826_18.mp3" },
-            { title: "What Child Is This", url: "https://archive.org/download/Christmas_Hymns/What_Child_Is_This_V1_240826_14.mp3" },
-            { title: "Away In The Manger", url: "https://archive.org/download/Christmas_Hymns/Away_In_The_Manger_V1_240824_17.mp3" },
-            { title: "Angels We Have Heard On High", url: "https://archive.org/download/Christmas_Hymns/Angels_We_Have_Heard_On_High_V1_240829_23.mp3" },
-            { title: "Angels From The Realms Of Glory", url: "https://archive.org/download/Christmas_Hymns/Angels_From_The_Realms_Of_Glory_V1_240824_12.mp3" },
-            { title: "It Came Upon The Midnight Clear", url: "https://archive.org/download/Christmas_Hymns/It_Came_Upon_The_Midnight_Clear_V1_240830_07.mp3" },
-            { title: "O Come, O Come Emmanuel", url: "https://archive.org/download/Christmas_Hymns/O_Come_Emmanuel_V1_240825_09_093.mp3" },
-            { title: "Go Tell It On The Mountain", url: "https://archive.org/download/Christmas_Hymns/Go_Tell_It_On_The_Mtn_V1_240821_18.mp3" },
-            { title: "While Shepherds Watched", url: "https://archive.org/download/Christmas_Hymns/While_Shepherds_Watched_V1_240826_07.mp3" },
-            { title: "As With Gladness Men Of Old", url: "https://archive.org/download/Christmas_Hymns/As_With_Gladness_Men_Of_Old_V1_240824_22.mp3" },
-            { title: "There's A Song In The Air", url: "https://archive.org/download/Christmas_Hymns/Theres_A_Song_In_The_Air_V1_240826_02.mp3" },
-            // Weitere freie traditionelle Aufnahmen
-            { title: "Come All Ye Shepherds", url: "https://archive.org/download/FreeChristmasMusic/ComeAllYeShepherds.mp3" },
-            { title: "In The Bleak Midwinter", url: "https://archive.org/download/FreeChristmasMusic/InTheBleakMid-winter.mp3" },
-            { title: "What Child / Away In A Manger / Silent Night (Medley)", url: "https://archive.org/download/FreeChristmasMusic/Medley-WhatChildIsThisAwayInAMangerSilentNight.mp3" }
-        ];
-        function isMusicEnabled() {
-            try {
-                const v = localStorage.getItem("wop_music_enabled_v1");
-                if (v === null || v === undefined || v === "") {
-                    // Standard in der Weihnachtszeit: an (bis User ausschaltet)
-                    return !!(typeof isChristmasDefaultSeason === "function" && isChristmasDefaultSeason());
-                }
-                return v === "1" || v === "true";
-            } catch (_) {
-                return false;
-            }
-        }
-        function setMusicEnabled(on) {
-            try { localStorage.setItem("wop_music_enabled_v1", on ? "1" : "0"); } catch (_) {}
-            if (on) startChristmasMusic();
-            else stopChristmasMusic();
-            try { updateMusicToggleUI(); } catch (_) {}
-        }
-        function toggleMusicEnabled() {
-            setMusicEnabled(!isMusicEnabled());
-        }
-        window.toggleMusicEnabled = toggleMusicEnabled;
-        function stopChristmasMusic() {
-            try {
-                if (_wopAudio) {
-                    _wopAudio.pause();
-                    try { _wopAudio.removeAttribute("src"); _wopAudio.load(); } catch (_) {}
-                }
-            } catch (_) {}
-            const nowEl = document.getElementById("ui-music-now");
-            if (nowEl) nowEl.textContent = "";
-        }
-        function _wopEnsureAudio() {
-            if (_wopAudio) return _wopAudio;
-            const a = new Audio();
-            a.preload = "auto";
-            a.volume = 0.6;
-            a.crossOrigin = "anonymous";
-            a.addEventListener("ended", function () {
-                if (!isMusicEnabled()) return;
-                _wopTrackIndex = (_wopTrackIndex + 1) % WOP_XMAS_PLAYLIST.length;
-                _wopPlayTrack(_wopTrackIndex);
-            });
-            a.addEventListener("error", function () {
-                console.warn("Musik-Track Fehler, nächster Titel…");
-                if (!isMusicEnabled()) return;
-                _wopTrackIndex = (_wopTrackIndex + 1) % WOP_XMAS_PLAYLIST.length;
-                setTimeout(function () { _wopPlayTrack(_wopTrackIndex); }, 400);
-            });
-            a.addEventListener("playing", function () {
-                try { updateMusicNowPlaying(); } catch (_) {}
-            });
-            _wopAudio = a;
-            return a;
-        }
-        function updateMusicNowPlaying() {
-            const nowEl = document.getElementById("ui-music-now");
-            if (!nowEl) return;
-            if (!isMusicEnabled() || !_wopAudio || _wopAudio.paused) {
-                nowEl.textContent = "";
-                return;
-            }
-            const track = WOP_XMAS_PLAYLIST[_wopTrackIndex];
-            const t = (translations[currentLang] || translations.de || {});
-            nowEl.textContent = track
-                ? ((t.musicNowPlaying || "▶") + " " + track.title)
-                : "";
-        }
-        function _wopPlayTrack(index) {
-            if (!isMusicEnabled()) return;
-            if (!isChristmasDefaultSeason() && !isChristmasSeasonUI()) return;
-            const list = WOP_XMAS_PLAYLIST;
-            if (!list.length) return;
-            _wopTrackIndex = ((index % list.length) + list.length) % list.length;
-            const track = list[_wopTrackIndex];
-            const a = _wopEnsureAudio();
-            try {
-                a.pause();
-                a.src = track.url;
-                a.load();
-                const p = a.play();
-                if (p && typeof p.then === "function") {
-                    p.then(function () {
-                        try { updateMusicNowPlaying(); } catch (_) {}
-                    }).catch(function (err) {
-                        console.warn("Musik play() blockiert:", err);
-                        // Einmal kurz warten und erneut versuchen (manche Browser brauchen 2. Anstoß)
-                        setTimeout(function () {
-                            if (!isMusicEnabled()) return;
-                            a.play().catch(function (e2) {
-                                console.warn("Musik play Retry fehlgeschlagen:", e2);
-                            });
-                        }, 250);
-                    });
-                }
-                try { updateMusicNowPlaying(); } catch (_) {}
-            } catch (e) {
-                console.warn("Musik:", e);
-            }
-        }
-        function startChristmasMusic() {
-            if (!isChristmasDefaultSeason() && !isChristmasSeasonUI()) {
-                console.warn("Musik: außerhalb der Weihnachtszeit");
-                return;
-            }
-            _wopPlayTrack(_wopTrackIndex || 0);
-        }
-        function nextChristmasTrack() {
-            if (!isMusicEnabled()) {
-                setMusicEnabled(true);
-                return;
-            }
-            _wopTrackIndex = (_wopTrackIndex + 1) % WOP_XMAS_PLAYLIST.length;
-            _wopPlayTrack(_wopTrackIndex);
-        }
-        window.startChristmasMusic = startChristmasMusic;
-
-        /** Browser blockieren Autoplay – beim ersten Tippen/Klick starten, wenn Musik an */
-        function wopArmMusicAutoplay() {
-            if (window.__wopMusicArmInstalled) return;
-            window.__wopMusicArmInstalled = true;
-            const tryStart = function () {
-                try {
-                    if (!isMusicEnabled()) return;
-                    if (!isChristmasDefaultSeason() && !isChristmasSeasonUI()) return;
-                    if (_wopAudio && !_wopAudio.paused && !_wopAudio.ended) return;
-                    startChristmasMusic();
-                } catch (_) {}
-            };
-            ["pointerdown", "touchstart", "keydown", "click"].forEach(function (ev) {
-                document.addEventListener(ev, tryStart, { capture: true, passive: true });
-            });
-            // Auch nach sichtbarer Seite (Tab zurück)
-            document.addEventListener("visibilitychange", function () {
-                if (document.visibilityState === "visible") tryStart();
-            });
-        }
-        window.wopArmMusicAutoplay = wopArmMusicAutoplay;
-
-        window.stopChristmasMusic = stopChristmasMusic;
-        window.nextChristmasTrack = nextChristmasTrack;
-
-        function updateMusicToggleUI() {
-            const btn = document.getElementById("ui-music-toggle");
-            const nextBtn = document.getElementById("ui-music-next");
-            const t = (translations[currentLang] || translations.de || {});
-            const season = isChristmasDefaultSeason() || isChristmasSeasonUI();
-            if (btn) {
-                btn.classList.toggle("hidden", !season);
-                const on = isMusicEnabled();
-                btn.innerText = on ? (t.musicToggleOn || "🎵 Musik an") : (t.musicToggleOff || "🎵 Musik aus");
-                btn.setAttribute("aria-pressed", on ? "true" : "false");
-                btn.classList.toggle("music-toggle-on", on);
-            }
-            if (nextBtn) {
-                nextBtn.classList.toggle("hidden", !season);
-                nextBtn.innerText = t.musicNext || "⏭ Nächster Titel";
-            }
-            try { updateMusicNowPlaying(); } catch (_) {}
-        }
-        window.updateMusicToggleUI = updateMusicToggleUI;
-
         function updateSnowToggleUI() {
             const btn = document.getElementById("ui-snow-toggle");
             const wrap = document.getElementById("xmas-season-bar");
@@ -4646,7 +4436,6 @@
                 btn.setAttribute("aria-pressed", on ? "true" : "false");
                 btn.classList.toggle("snow-toggle-off", !on);
             }
-            try { updateMusicToggleUI(); } catch (_) {}
         }
         function updateChristmasCountdown() {
             const box = document.getElementById("xmas-countdown");
@@ -4703,10 +4492,6 @@
             // Schnee-Schalter: sichtbar solange Weihnachts-Hintergrund-Saison (bis 28.12.)
             updateChristmasCountdown();
             updateSnowToggleUI();
-            try {
-                if (isMusicEnabled() && (isChristmasDefaultSeason() || isChristmasSeasonUI())) startChristmasMusic();
-                else stopChristmasMusic();
-            } catch (_) {}
         }
         window.applyChristmasSeasonTexts = applyChristmasSeasonTexts;
 
@@ -4718,28 +4503,22 @@
             } catch (_) {
                 key = d.toISOString().slice(0, 10);
             }
-            // Nur kostenloser Standard – Shop-Themes bleiben unberührt
             return key >= "2026-11-29" && key <= "2026-12-28";
         }
         function isDefaultThemeName(className) {
             const c = String(className || "").trim();
             if (!c) return true;
-            // Nur reiner Standard (ggf. mit wop-*-Klassen), kein Shop-Theme
             if (/\btheme-(cyberpunk|retro|party|ocean|sunset|forest|galaxy|candy|midnight|gold|pikachu)/.test(c)) return false;
             return /\btheme-default\b/.test(c) || /\btheme-christmas-default\b/.test(c) || !/\btheme-/.test(c);
         }
-        /** Shop-Themes unverändert; nur der kostenlose Standard wird saisonal zu Weihnachten */
         function resolveThemeClass(className) {
             const raw = String(className || "").trim();
             if (isDefaultThemeName(raw)) {
                 return isChristmasDefaultSeason() ? "theme-christmas-default" : "theme-default";
             }
-            // Nur den Theme-Klassennamen behalten (erste theme-*)
             const m = raw.match(/\btheme-[a-z0-9-]+/i);
             return m ? m[0] : raw;
         }
-
-        
         function ensureChristmasSnow() {
             try {
                 let layer = document.getElementById("wop-snow-layer");
@@ -4758,7 +4537,6 @@
                     layer.innerHTML = "";
                     return;
                 }
-                // Neu aufbauen (Toggle / Theme-Wechsel)
                 layer.innerHTML = "";
                 const count = Math.min(70, Math.max(36, Math.floor(window.innerWidth / 16)));
                 const glyphs = ["❄", "❅", "❆", "❄", "❅", "•"];
@@ -4774,16 +4552,16 @@
                     const drift = (Math.random() * 80 - 40).toFixed(1) + "px";
                     s.style.left = left + "%";
                     s.style.fontSize = size + "px";
-                    s.style.opacity = String(0.45 + Math.random() * 0.5);
-                    s.style.animationDuration = dur.toFixed(2) + "s";
-                    s.style.animationDelay = delay.toFixed(2) + "s";
+                    s.style.animationDuration = dur + "s";
+                    s.style.animationDelay = delay + "s";
                     s.style.setProperty("--wop-drift", drift);
                     frag.appendChild(s);
                 }
                 layer.appendChild(frag);
-            } catch (_) {}
+            } catch (e) {
+                console.warn("snow:", e);
+            }
         }
-
         function setTheme(className) {
             const resolved = resolveThemeClass(className);
             const keep = [];
@@ -4795,7 +4573,7 @@
             document.body.className = [resolved].concat(keep).filter(Boolean).join(" ");
             try { ensureChristmasSnow(); } catch (_) {}
         }
-        // Beim Laden: Standard ggf. auf Weihnachten umstellen
+        window.setTheme = setTheme;
         (function applySeasonalDefaultThemeOnBoot() {
             try {
                 if (typeof document === "undefined" || !document.body) return;
@@ -4807,10 +4585,6 @@
                 try { applyChristmasSeasonTexts(); } catch (_) {}
                 try { updateChristmasCountdown(); } catch (_) {}
                 try { updateSnowToggleUI(); } catch (_) {}
-                try { wopArmMusicAutoplay(); } catch (_) {}
-                try {
-                    if (isMusicEnabled() && (isChristmasDefaultSeason() || isChristmasSeasonUI())) startChristmasMusic();
-                } catch (_) {}
             } catch (_) {}
         })();
         // Countdown einmal pro Minute aktualisieren
@@ -4836,12 +4610,6 @@
 
 
         window.addEventListener("DOMContentLoaded", async () => {
-            try { wopArmMusicAutoplay(); } catch (_) {}
-            try {
-                if (isMusicEnabled() && (isChristmasDefaultSeason() || isChristmasSeasonUI())) {
-                    startChristmasMusic();
-                }
-            } catch (_) {}
             startMonthlyResetWatcher();
 
             const savedEmail = localStorage.getItem("wop_user_email_v6");
