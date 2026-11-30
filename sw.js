@@ -1,10 +1,11 @@
 /* Service Worker – macht die App in Chrome installierbar (PWA) */
-const CACHE_NAME = "wop-party-v40";
+const CACHE_NAME = "wop-party-v41";
 const PRECACHE = [
   "./",
   "./index.html",
   "./css/style.css",
   "./js/app.js",
+  "./js/cookie-consent.js",
   "./js/wop-socket-client.js",
   "./js/sileo-bundle.js",
   "./js/sileo-bundle.css",

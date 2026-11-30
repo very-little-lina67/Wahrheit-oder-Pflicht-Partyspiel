@@ -759,9 +759,12 @@
             <a href="impressum.html">Impressum</a>
             <span>·</span>
             <a href="datenschutz.html">Datenschutz</a>
+            <span>·</span>
+            <a href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
         </footer>
     </div>
 
+    <script src="js/cookie-consent.js?v=2.0.65"></script>
     <script>
         function setRulesLang(lang) {
             var de = document.getElementById("rules-de");
@@ -786,6 +789,7 @@
                 document.documentElement.lang = "de";
             }
             try { localStorage.setItem("wop_rules_lang", lang); } catch (e) {}
+            try { if (window.wopCookieConsent) window.wopCookieConsent.updateLang(lang); } catch (e) {}
         }
         (function () {
             try {

@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.64"></script>
+    <script src="js/wop-socket-client.js?v=2.0.65"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.64">
+    <link rel="stylesheet" href="css/style.css?v=2.0.65">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.64">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.65">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -113,6 +113,8 @@
                 <a id="auth-link-privacy" href="datenschutz.html" style="color: #94a3b8; text-decoration: none;">Datenschutz</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-changelog" href="changelog.html" style="color: #94a3b8; text-decoration: none;">Changelog</a>
+                <span style="color: rgba(255,255,255,0.2);">·</span>
+                <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
             </div>
         </div>
     </div>
@@ -552,11 +554,30 @@
                     <span id="ui-settings-chevron" class="settings-chevron" aria-hidden="true">▾</span>
                 </button>
                 <div id="profile-settings-panel" class="profile-settings-panel hidden">
-                    <p id="ui-settings-desc" style="font-size:11px;color:#aaa;margin:8px 0;">Darstellung & Schnee</p>
+                    <p id="ui-settings-desc" style="font-size:11px;color:#aaa;margin:8px 0;">Darstellung, Schnee &amp; Passwort</p>
                     <div class="profile-settings-row">
                         <button type="button" id="ui-snow-toggle" class="btn-blue settings-toggle-btn" onclick="toggleSnowEnabled()" aria-pressed="true">❄ Schnee an</button>
                     </div>
                     <p id="ui-settings-xmas-hint" style="font-size:11px;color:#94a3b8;margin:8px 0 0 0;">Schnee nur während der Weihnachtszeit (Hintergrund bis 28.12.).</p>
+
+                    <div class="pw-change-section">
+                        <h4 id="ui-pw-change-head" style="margin:0 0 8px 0;color:#fde68a;font-size:13px;">🔑 Passwort ändern</h4>
+                        <form id="change-password-form" class="pw-change-form" onsubmit="event.preventDefault(); changeUserPassword();" novalidate>
+                            <input type="email" id="pw-change-email" name="username" autocomplete="username" class="hidden" readonly tabindex="-1">
+                            <label for="pw-current" id="ui-pw-current-label" class="pw-change-label">Aktuelles Passwort:</label>
+                            <input type="password" id="pw-current" name="current-password" autocomplete="current-password" placeholder="Aktuelles Passwort" required enterkeyhint="next">
+                            <label for="pw-new" id="ui-pw-new-label" class="pw-change-label">Neues Passwort (mind. 6 Zeichen):</label>
+                            <input type="password" id="pw-new" name="new-password" autocomplete="new-password" placeholder="Neues Passwort" minlength="6" required enterkeyhint="next">
+                            <label for="pw-confirm" id="ui-pw-confirm-label" class="pw-change-label">Neues Passwort bestätigen:</label>
+                            <input type="password" id="pw-confirm" name="confirm-password" autocomplete="new-password" placeholder="Neues Passwort wiederholen" minlength="6" required enterkeyhint="done">
+                            <label class="pw-show-toggle">
+                                <input type="checkbox" id="pw-show-toggle" onchange="togglePasswordChangeVisibility(this.checked)">
+                                <span id="ui-pw-show-label">Passwörter anzeigen</span>
+                            </label>
+                            <p id="pw-change-status" class="pw-change-status" aria-live="polite"></p>
+                            <button type="submit" id="ui-pw-save-btn" class="btn-green" style="width:100%;padding:8px;font-size:12px;">Passwort speichern</button>
+                        </form>
+                    </div>
                 </div>
             </div>
 
@@ -1112,14 +1133,18 @@
             <a id="ui-footer-privacy" href="datenschutz.html">Datenschutz</a>
             <span class="legal-sep">·</span>
             <a id="ui-footer-changelog" class="legal-version" href="changelog.html">Changelog</a>
+            <span class="legal-sep">·</span>
+            <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
+    <!-- DSGVO / TDDDG Cookie-Consent -->
+    <script src="js/cookie-consent.js?v=2.0.65"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.64"></script>
+    <script src="js/sileo-bundle.js?v=2.0.65"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.64"></script>
+    <script src="js/app.js?v=2.0.65"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
@@ -1178,9 +1203,9 @@
     /* Legal-Footer + Login-Links: DE/EN (Changelog-Link, keine Versionszahl im Footer) */
     (function () {
         var labels = {
-            de: { rules: "Regelwerk", imprint: "Impressum", privacy: "Datenschutz", changelog: "Changelog" },
-            en: { rules: "Rules", imprint: "Legal notice", privacy: "Privacy", changelog: "Changelog" },
-            nl: { rules: "Regels", imprint: "Colofon", privacy: "Privacy", changelog: "Changelog" }
+            de: { rules: "Regelwerk", imprint: "Impressum", privacy: "Datenschutz", changelog: "Changelog", cookies: "Cookies" },
+            en: { rules: "Rules", imprint: "Legal notice", privacy: "Privacy", changelog: "Changelog", cookies: "Cookies" },
+            nl: { rules: "Regels", imprint: "Colofon", privacy: "Privacy", changelog: "Changelog", cookies: "Cookies" }
         };
         function applyLegalLang(lang) {
             var L = labels[lang] || labels.de;
@@ -1189,10 +1214,12 @@
                 ["ui-footer-imprint", L.imprint],
                 ["ui-footer-privacy", L.privacy],
                 ["ui-footer-changelog", L.changelog],
+                ["ui-footer-cookies", L.cookies],
                 ["auth-link-rules", L.rules],
                 ["auth-link-imprint", L.imprint],
                 ["auth-link-privacy", L.privacy],
-                ["auth-link-changelog", L.changelog]
+                ["auth-link-changelog", L.changelog],
+                ["auth-link-cookies", L.cookies]
             ];
             for (var i = 0; i < map.length; i++) {
                 var el = document.getElementById(map[i][0]);

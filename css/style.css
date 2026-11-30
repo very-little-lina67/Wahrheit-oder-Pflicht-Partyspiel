@@ -3434,3 +3434,51 @@ body.wop-modal-scroll-lock {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
+
+/* Passwort ändern in den Profileinstellungen */
+.pw-change-section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.pw-change-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pw-change-label {
+  font-size: 11px;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+.pw-change-form input[type="password"],
+.pw-change-form input[type="text"] {
+  margin: 0 !important;
+  font-size: 13px !important;
+  padding: 8px 10px !important;
+}
+.pw-show-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #cbd5e1;
+  cursor: pointer;
+  margin: 4px 0 2px;
+}
+.pw-show-toggle input[type="checkbox"] {
+  width: auto !important;
+  margin: 0 !important;
+}
+.pw-change-status {
+  margin: 2px 0;
+  min-height: 16px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.pw-change-status.is-error {
+  color: #fca5a5;
+}
+.pw-change-status.is-success {
+  color: #86efac;
+}

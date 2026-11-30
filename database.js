@@ -551,6 +551,14 @@ export async function updateUserRole(email, newRole) {
     await dbRun('UPDATE users SET role = ?, updatedAt = ? WHERE email = ?', [role, new Date().toISOString(), cleanEmail]);
 }
 
+export async function updateUserPassword(email, newPassHash) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const hash = String(newPassHash || '').trim();
+    if (!cleanEmail || !hash) return null;
+    await dbRun('UPDATE users SET passHash = ?, updatedAt = ? WHERE email = ?', [hash, new Date().toISOString(), cleanEmail]);
+    return getUserByEmail(cleanEmail);
+}
+
 export async function deleteUser(email) {
     const cleanEmail = String(email).trim().toLowerCase();
     await dbRun('DELETE FROM users WHERE email = ?', [cleanEmail]);
@@ -561,6 +569,7 @@ export async function deleteUser(email) {
     await dbRun('DELETE FROM feedback WHERE email = ?', [cleanEmail]);
     await dbRun('DELETE FROM push_subscriptions WHERE email = ?', [cleanEmail]);
     await dbRun('DELETE FROM lobbies WHERE hostEmail = ?', [cleanEmail]);
+    await dbRun('DELETE FROM user_ip_history WHERE email = ?', [cleanEmail]).catch(() => {});
 }
 
 // ==============================================================================

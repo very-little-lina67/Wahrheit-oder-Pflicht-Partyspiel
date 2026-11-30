@@ -83,6 +83,9 @@ Alle REST-Endpunkte laufen unter dem Präfix `/api`.
 - **`POST /api/auth/login`**
   - Body: `{ email, password }`
   - Validiert Zugangsdaten, migriert ggf. alte Klartext-Passwörter.
+- **`POST /api/auth/change-password`**
+  - Body: `{ email, currentPasswordHash, newPasswordHash }`
+  - Prüft den aktuellen SHA-256 Passwort-Hash gegen `users.passHash`, lehnt identische oder ungültige Hashes ab und speichert den neuen Passwort-Hash in SQLite.
 - **`GET /api/user/profile?email=:email`**
   - Liefert Profildaten (XP, Coins, Badges, Items, Themes, Stats).
 - **`PUT /api/user/profile`**
@@ -112,11 +115,11 @@ Alle REST-Endpunkte laufen unter dem Präfix `/api`.
   - **Payload:** `{ email, name, type, text, errorCode, analysis, meta, author }`
   - **Meta-Objekt:** Enthält automatisch erfasste Konsolenfehler (`consoleErrors`), HTTP-/Netzwerkfehler (`clientServerErrors`), Laufzeitfehler (`runtimeErrors`) sowie serverseitig korrelierte 4xx/5xx-Fehler (`serverErrors`).
 - **`GET /api/admin/users`** (Nur Admin / Master)
-  - Ruft vollständige Nutzerliste ab.
+  - Ruft vollständige Nutzerliste ab. Gibt aus Datenschutzgründen **keine** IP-Adressen oder IP-Hashes (`lastIp` / `ipHistory` werden nicht zurückgegeben) zurück, sondern ausschließlich `hasIp` sowie Hinweise auf Konten mit identischer IP (`sameIpAccounts`, `sameIpCount`, `sameIpLabel`).
 - **`PUT /api/admin/user/role`** (Nur Admin / Master)
   - Ändert die Rolle eines Nutzers.
 - **`DELETE /api/admin/user`** (Admin / Master / Eigenes Konto)
-  - Löscht ein Benutzerkonto dauerhaft und kaskadierend aus allen Tabellen (`users`, `friends`, `friend_requests`, `direct_messages`, `invites`, `feedback`, `push_subscriptions`, `lobbies`).
+  - Löscht ein Benutzerkonto dauerhaft und kaskadierend aus allen Tabellen (`users`, `friends`, `friend_requests`, `direct_messages`, `invites`, `feedback`, `push_subscriptions`, `lobbies`, `user_ip_history`).
   - Unterstützt Parameter sowohl über den JSON-Body (`{ requester, email }`) als auch über URL-Query-Parameter (`?requester=...&email=...`).
   - **Berechtigungslogik:**
     - **Feste Master-Accounts:** Können niemals gelöscht werden (Schutz gegen versehentlichen Ausschluss).

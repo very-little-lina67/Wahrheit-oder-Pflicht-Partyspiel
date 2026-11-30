@@ -4,6 +4,29 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.65] - 2026-11-30
+
+### Nieuwe functies
+- **Wachtwoord wijzigen in profielinstellingen (`index.html`, `css/style.css`, `js/app.js`, `server.js`, `database.js`):**
+  - Nieuw formulier **„🔑 Wachtwoord wijzigen“** in `#profile-settings-panel` (huidig wachtwoord, nieuw wachtwoord, bevestiging, wachtwoord-tonen-schakelaar, volledig DE/EN/NL).
+  - Client-side SHA-256-hashing en nieuw eindpunt `POST /api/auth/change-password` voor verificatie en veilige opslag in SQLite.
+- **Drietalige AVG-cookiebanner (`js/cookie-consent.js`, `index.html`, `js/app.js`):**
+  - Native `<dialog>` consent-banner in het **Duits, Engels en Nederlands** met taalkeuze in de banner en `Cookies`-link in de voettekst en privacyverklaring.
+  - Gelijkwaardige knoppen voor **„Alleen noodzakelijke cookies“** en **„Alles accepteren“**; bij alleen noodzakelijk worden optionele opslag en externe Discord Lanyard-API-aanvragen (`api.lanyard.rest`) geblokkeerd.
+- **Uitgebreide AVG-privacyverklaring & bijgewerkte contactgegevens (`datenschutz.html`, `impressum.html`):**
+  - Verantwoordelijke voor de inhoud (§ 18 Abs. 2 MStV) in alle 3 talen bijgewerkt naar **Lina Ulrich** (`lu2239934@gmail.com`).
+  - `datenschutz.html` (DE/EN/NL) uitgebreid met een volledig overzicht van alle cookies, `localStorage`/`sessionStorage`-sleutels en PWA-caches inclusief classificatie (`Technisch noodzakelijk` vs. `Optioneel / comfort & externe diensten`), rechtsgronden, sectie over Nginx-/reverse-proxy-serverlogbestanden (`Art. 6 lid 1 lit. f AVG`, 14 dagen logrotatie), Web Push, e-mailverificatie, foutdiagnose, 14-dagen-IP-historie en klachtrecht (art. 77 AVG).
+
+### Bugfixes
+- **Admin-paneel verbergt IP-adressen consequent (`server.js`, `js/app.js`, `database.js`):**
+  - `lastIp`, `ipHistory` en ruwe IP-velden verwijderd uit de Admin-API-antwoorden en het IP-overzicht uit de Admin-UI gehaald; alleen de melding „Zelfde IP als …“ blijft behouden.
+  - `deleteUser()` verwijdert nu ook `user_ip_history`.
+
+### Overig
+- Versie **2.0.65**; `?v=2.0.65`; SW **`wop-party-v41`**.
+
+---
+
 ## [2.0.64] - 2026-11-30
 
 ### Bugfixes

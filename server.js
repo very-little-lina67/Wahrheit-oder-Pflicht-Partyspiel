@@ -30,6 +30,7 @@ import {
     getAllUsers,
     getLeaderboardUsers,
     updateUserRole,
+    updateUserPassword,
     deleteUser,
     getFriends,
     addFriendPair,
@@ -767,6 +768,41 @@ app.post('/api/auth/login', async (req, res) => {
     }
 });
 
+app.post('/api/auth/change-password', async (req, res) => {
+    try {
+        const { email, currentPasswordHash, newPasswordHash } = req.body || {};
+        const cleanEmail = String(email || '').trim().toLowerCase();
+        const currHash = String(currentPasswordHash || '').trim();
+        const nextHash = String(newPasswordHash || '').trim();
+
+        if (!cleanEmail || !currHash || !nextHash) {
+            return res.status(400).json({ error: 'Bitte E-Mail sowie aktuelles und neues Passwort angeben.' });
+        }
+        if (!/^[a-f0-9]{64}$/i.test(nextHash)) {
+            return res.status(400).json({ error: 'Ungültiges Passwort-Format.' });
+        }
+
+        const user = await getUserByEmail(cleanEmail);
+        if (!user) {
+            return res.status(404).json({ error: 'Benutzerkonto nicht gefunden.' });
+        }
+
+        if (!user.passHash || user.passHash !== currHash) {
+            return res.status(401).json({ error: 'Das aktuelle Passwort ist falsch.' });
+        }
+
+        if (nextHash === user.passHash) {
+            return res.status(400).json({ error: 'Das neue Passwort darf nicht dem aktuellen Passwort entsprechen.' });
+        }
+
+        await updateUserPassword(cleanEmail, nextHash);
+        res.json({ success: true });
+    } catch (err) {
+        console.error('Passwort-Änderungs-Fehler:', err);
+        res.status(500).json({ error: 'Interner Serverfehler beim Ändern des Passworts.' });
+    }
+});
+
 
 
 // --- Adventssonntage: einmal pro Adventssonntag +20 XP ---
@@ -1462,7 +1498,6 @@ app.get('/api/admin/users', async (req, res) => {
             return res.status(403).json({ error: 'Zugriff verweigert.' });
         }
         const users = await getAllUsers();
-        // crypto (top-level import)
         const enriched = users.map(user => {
             const email = String(user.email || '').trim().toLowerCase();
             const liveOnline = userSockets.has(email);
@@ -1470,9 +1505,6 @@ app.get('/api/admin/users', async (req, res) => {
             const effective = !liveOnline ? 'offline' : stored;
             const liveLobby = liveOnline ? findLiveLobbyForUser(email) : '';
             const rawIp = user.lastIp || '';
-            const ipMask = rawIp
-                ? ('ip:' + crypto.createHash('sha256').update(String(rawIp)).digest('hex').slice(0, 10))
-                : '';
             return {
                 ...user,
                 email,
@@ -1484,7 +1516,6 @@ app.get('/api/admin/users', async (req, res) => {
                         ? user.lastActive
                         : new Date(user.lastActive).toISOString())
                     : null,
-                lastIp: ipMask,
                 _rawIp: rawIp,
                 hasIp: !!rawIp,
                 banned: Boolean(user.banned),
@@ -1515,25 +1546,9 @@ app.get('/api/admin/users', async (req, res) => {
             u.sameIpLabel = related.length
                 ? related.map(a => a.name || 'Spieler').slice(0, 5).join(', ')
                 : '';
-            // IP-Historie 14 Tage
-            try {
-                const hist = await getUserIpHistory(u.email, 14);
-                const unique = [];
-                const seen = new Set();
-                for (const h of hist) {
-                    const ip = String(h.ip || '').trim();
-                    if (!ip || seen.has(ip)) continue;
-                    seen.add(ip);
-                    unique.push({
-                        mask: 'ip:' + crypto.createHash('sha256').update(ip).digest('hex').slice(0, 10),
-                        seenAt: h.seenAt
-                    });
-                }
-                u.ipHistory = unique;
-            } catch (_) {
-                u.ipHistory = [];
-            }
             delete u._rawIp;
+            delete u.lastIp;
+            delete u.ipHistory;
         }
         try { await purgeOldIpHistory(14); } catch (_) {}
         res.json(enriched);
@@ -1717,7 +1732,6 @@ app.post('/api/admin/user/ban', async (req, res) => {
                 email: updated.email,
                 banned: true,
                 banReason: updated.banReason,
-                lastIp: updated.lastIp || '',
                 ipBanned: alsoIp && !!(updated.lastIp)
             }
         });
@@ -1757,7 +1771,10 @@ app.get('/api/admin/ip/:ip', async (req, res) => {
         const ip = String(req.params.ip || '').trim();
         const accounts = await getUsersByIp(ip);
         const ban = await isIpBanned(ip);
-        res.json({ ip, banned: !!ban, banInfo: ban || null, accounts });
+        res.json({
+            banned: !!ban,
+            accounts: (accounts || []).map(({ lastIp, ...rest }) => rest)
+        });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }

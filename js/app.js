@@ -442,8 +442,25 @@
                 snowToggleOn: "❄ Schnee an",
                 snowToggleOff: "❄ Schnee aus",
                 settingsHead: "⚙️ Einstellungen",
-                settingsDesc: "Darstellung & Schnee",
+                settingsDesc: "Darstellung, Schnee & Passwort",
                 settingsXmasHint: "Schnee & Musik nur in der Weihnachtszeit (Hintergrund bis 28.12.).",
+                pwChangeHead: "🔑 Passwort ändern",
+                pwCurrentLabel: "Aktuelles Passwort:",
+                pwCurrentPlaceholder: "Aktuelles Passwort",
+                pwNewLabel: "Neues Passwort (mind. 6 Zeichen):",
+                pwNewPlaceholder: "Neues Passwort",
+                pwConfirmLabel: "Neues Passwort bestätigen:",
+                pwConfirmPlaceholder: "Neues Passwort wiederholen",
+                pwShowLabel: "Passwörter anzeigen",
+                pwSaveBtn: "Passwort speichern",
+                pwSavingBtn: "Speichere…",
+                pwErrEmpty: "Bitte alle drei Passwort-Felder ausfüllen.",
+                pwErrTooShort: "Das neue Passwort muss mindestens 6 Zeichen lang sein.",
+                pwErrMismatch: "Die neuen Passwörter stimmen nicht überein.",
+                pwErrSame: "Das neue Passwort darf nicht dem aktuellen Passwort entsprechen.",
+                pwErrWrongCurrent: "Das aktuelle Passwort ist falsch.",
+                pwErrGeneric: "Passwort konnte nicht geändert werden.",
+                pwSuccess: "Passwort erfolgreich geändert!",
                 rateGameTitle: "⭐ Spiel bewerten",
                 rateGameDesc: "Wie gefällt dir Wahrheit oder Pflicht? (1–5 Sterne)",
                 rateGameSend: "Bewertung senden",
@@ -826,8 +843,25 @@
                 snowToggleOn: "❄ Snow on",
                 snowToggleOff: "❄ Snow off",
                 settingsHead: "⚙️ Settings",
-                settingsDesc: "Look & snow",
+                settingsDesc: "Look, snow & password",
                 settingsXmasHint: "Snow only during the Christmas season (background until 28 Dec).",
+                pwChangeHead: "🔑 Change password",
+                pwCurrentLabel: "Current password:",
+                pwCurrentPlaceholder: "Current password",
+                pwNewLabel: "New password (min. 6 chars):",
+                pwNewPlaceholder: "New password",
+                pwConfirmLabel: "Confirm new password:",
+                pwConfirmPlaceholder: "Repeat new password",
+                pwShowLabel: "Show passwords",
+                pwSaveBtn: "Save password",
+                pwSavingBtn: "Saving…",
+                pwErrEmpty: "Please fill in all three password fields.",
+                pwErrTooShort: "The new password must be at least 6 characters long.",
+                pwErrMismatch: "The new passwords do not match.",
+                pwErrSame: "The new password must differ from your current password.",
+                pwErrWrongCurrent: "Your current password is incorrect.",
+                pwErrGeneric: "Could not change password.",
+                pwSuccess: "Password changed successfully!",
                 rateGameTitle: "⭐ Rate the game",
                 rateGameDesc: "How do you like Truth or Dare? (1–5 stars)",
                 rateGameSend: "Submit rating",
@@ -1216,8 +1250,25 @@
                 snowToggleOn: "❄ Sneeuw aan",
                 snowToggleOff: "❄ Sneeuw uit",
                 settingsHead: "⚙️ Instellingen",
-                settingsDesc: "Weergave & sneeuw",
+                settingsDesc: "Weergave, sneeuw & wachtwoord",
                 settingsXmasHint: "Sneeuw alleen in de kerstperiode (achtergrond tot 28-12).",
+                pwChangeHead: "🔑 Wachtwoord wijzigen",
+                pwCurrentLabel: "Huidig wachtwoord:",
+                pwCurrentPlaceholder: "Huidig wachtwoord",
+                pwNewLabel: "Nieuw wachtwoord (min. 6 tekens):",
+                pwNewPlaceholder: "Nieuw wachtwoord",
+                pwConfirmLabel: "Nieuw wachtwoord bevestigen:",
+                pwConfirmPlaceholder: "Herhaal nieuw wachtwoord",
+                pwShowLabel: "Wachtwoorden tonen",
+                pwSaveBtn: "Wachtwoord opslaan",
+                pwSavingBtn: "Opslaan…",
+                pwErrEmpty: "Vul alle drie de wachtwoordvelden in.",
+                pwErrTooShort: "Het nieuwe wachtwoord moet minimaal 6 tekens lang zijn.",
+                pwErrMismatch: "De nieuwe wachtwoorden komen niet overeen.",
+                pwErrSame: "Het nieuwe wachtwoord mag niet gelijk zijn aan het huidige wachtwoord.",
+                pwErrWrongCurrent: "Het huidige wachtwoord is onjuist.",
+                pwErrGeneric: "Wachtwoord kon niet worden gewijzigd.",
+                pwSuccess: "Wachtwoord succesvol gewijzigd!",
                 rateGameTitle: "⭐ Beoordeel het spel",
                 rateGameDesc: "Hoe vind je Waarheid of Durven? (1–5 sterren)",
                 rateGameSend: "Beoordeling versturen",
@@ -1390,7 +1441,33 @@
             }
         }
 
+        function hasOptionalCookieConsent() {
+            return !!(typeof window !== "undefined" && window.wopCookieConsent && window.wopCookieConsent.hasOptional());
+        }
+
+        function applyDiscordDisabledUI() {
+            const label = currentLang === "de"
+                ? "Live-Status deaktiviert (Cookies)"
+                : currentLang === "nl"
+                ? "Livestatus uitgeschakeld (Cookies)"
+                : "Live status disabled (Cookies)";
+            ["discord-status-footer", "discord-status-feedback"].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.className = "discord-status-badge discord-status-unknown";
+                el.title = "Discord: " + label;
+            });
+            ["discord-status-footer-text", "discord-status-feedback-text"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = label;
+            });
+        }
+
         function applyDiscordStatusUI(status) {
+            if (!hasOptionalCookieConsent()) {
+                applyDiscordDisabledUI();
+                return;
+            }
             lastDiscordStatus = status || "unknown";
             const cls = "discord-status-" + (
                 ["online", "idle", "dnd", "offline"].includes(lastDiscordStatus)
@@ -1411,6 +1488,10 @@
         }
 
         async function refreshDiscordStatus() {
+            if (!hasOptionalCookieConsent()) {
+                applyDiscordDisabledUI();
+                return;
+            }
             try {
                 const res = await fetch("https://api.lanyard.rest/v1/users/" + DISCORD_USER_ID, { cache: "no-store" });
                 if (!res.ok) throw new Error("http " + res.status);
@@ -1426,10 +1507,31 @@
         }
 
         function startDiscordStatusPolling() {
+            if (discordStatusTimer) {
+                clearInterval(discordStatusTimer);
+                discordStatusTimer = null;
+            }
+            if (!hasOptionalCookieConsent()) {
+                applyDiscordDisabledUI();
+                return;
+            }
             refreshDiscordStatus();
-            if (discordStatusTimer) clearInterval(discordStatusTimer);
             // Alle 30s aktualisieren
             discordStatusTimer = setInterval(refreshDiscordStatus, 30000);
+        }
+
+        if (typeof window !== "undefined" && window.wopCookieConsent && typeof window.wopCookieConsent.onChange === "function") {
+            window.wopCookieConsent.onChange(function (choice) {
+                if (choice === "all") {
+                    startDiscordStatusPolling();
+                } else {
+                    if (discordStatusTimer) {
+                        clearInterval(discordStatusTimer);
+                        discordStatusTimer = null;
+                    }
+                    applyDiscordDisabledUI();
+                }
+            });
         }
 
 
@@ -1460,6 +1562,9 @@
             try {
                 localStorage.setItem("lang", currentLang);
                 localStorage.setItem("wop_lang", currentLang);
+            } catch (e) {}
+            try {
+                if (window.wopCookieConsent) window.wopCookieConsent.updateLang(currentLang);
             } catch (e) {}
 
             document.documentElement.lang = currentLang;
@@ -1944,6 +2049,15 @@
             const setHead = document.getElementById("ui-settings-head"); if (setHead) setHead.innerText = t.settingsHead || setHead.innerText;
             const setDesc = document.getElementById("ui-settings-desc"); if (setDesc) setDesc.innerText = t.settingsDesc || setDesc.innerText;
             const setHint = document.getElementById("ui-settings-xmas-hint"); if (setHint) setHint.innerText = t.settingsXmasHint || setHint.innerText;
+            const pwHead = document.getElementById("ui-pw-change-head"); if (pwHead && t.pwChangeHead) pwHead.innerText = t.pwChangeHead;
+            const pwCurLbl = document.getElementById("ui-pw-current-label"); if (pwCurLbl && t.pwCurrentLabel) pwCurLbl.innerText = t.pwCurrentLabel;
+            const pwCurInp = document.getElementById("pw-current"); if (pwCurInp && t.pwCurrentPlaceholder) pwCurInp.placeholder = t.pwCurrentPlaceholder;
+            const pwNewLbl = document.getElementById("ui-pw-new-label"); if (pwNewLbl && t.pwNewLabel) pwNewLbl.innerText = t.pwNewLabel;
+            const pwNewInp = document.getElementById("pw-new"); if (pwNewInp && t.pwNewPlaceholder) pwNewInp.placeholder = t.pwNewPlaceholder;
+            const pwConfLbl = document.getElementById("ui-pw-confirm-label"); if (pwConfLbl && t.pwConfirmLabel) pwConfLbl.innerText = t.pwConfirmLabel;
+            const pwConfInp = document.getElementById("pw-confirm"); if (pwConfInp && t.pwConfirmPlaceholder) pwConfInp.placeholder = t.pwConfirmPlaceholder;
+            const pwShowLbl = document.getElementById("ui-pw-show-label"); if (pwShowLbl && t.pwShowLabel) pwShowLbl.innerText = t.pwShowLabel;
+            const pwSaveBtn = document.getElementById("ui-pw-save-btn"); if (pwSaveBtn && t.pwSaveBtn && !pwSaveBtn.disabled) pwSaveBtn.innerText = t.pwSaveBtn;
             try { updateSnowToggleUI(); } catch (_) {}
             const footerRules = document.getElementById("ui-footer-rules"); if (footerRules) footerRules.innerText = t.footerRules || (currentLang === "de" ? "Regelwerk" : currentLang === "nl" ? "Regelwerk" : "Rules");
             const footerImp = document.getElementById("ui-footer-imprint"); if (footerImp) footerImp.innerText = t.footerImprint;
@@ -2373,7 +2487,7 @@
         }
 
         function saveProgressBackup() {
-            if (!myEmail) return;
+            if (!myEmail || !hasOptionalCookieConsent()) return;
             try {
                 const payload = {
                     email: String(myEmail).toLowerCase(),
@@ -4374,17 +4488,27 @@
         
         
 
+        let sessionSnowEnabledOverride = null;
         function isSnowEnabled() {
+            if (sessionSnowEnabledOverride !== null && !hasOptionalCookieConsent()) {
+                return sessionSnowEnabledOverride;
+            }
             try {
-                const v = localStorage.getItem("wop_snow_enabled_v1");
-                if (v === null || v === undefined || v === "") return true;
-                return v !== "0" && v !== "false";
+                if (hasOptionalCookieConsent()) {
+                    const v = localStorage.getItem("wop_snow_enabled_v1");
+                    if (v === null || v === undefined || v === "") return true;
+                    return v !== "0" && v !== "false";
+                }
             } catch (_) {
                 return true;
             }
+            return sessionSnowEnabledOverride === null ? true : sessionSnowEnabledOverride;
         }
         function setSnowEnabled(on) {
-            try { localStorage.setItem("wop_snow_enabled_v1", on ? "1" : "0"); } catch (_) {}
+            sessionSnowEnabledOverride = !!on;
+            if (hasOptionalCookieConsent()) {
+                try { localStorage.setItem("wop_snow_enabled_v1", on ? "1" : "0"); } catch (_) {}
+            }
             try { ensureChristmasSnow(); } catch (_) {}
             try { updateSnowToggleUI(); } catch (_) {}
         }
@@ -4392,6 +4516,119 @@
             setSnowEnabled(!isSnowEnabled());
         }
         window.toggleSnowEnabled = toggleSnowEnabled;
+        function resetPasswordChangeForm() {
+            ["pw-current", "pw-new", "pw-confirm"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.value = "";
+                    el.type = "password";
+                }
+            });
+            const toggle = document.getElementById("pw-show-toggle");
+            if (toggle) toggle.checked = false;
+            const status = document.getElementById("pw-change-status");
+            if (status) {
+                status.textContent = "";
+                status.className = "pw-change-status";
+            }
+            const mailInp = document.getElementById("pw-change-email");
+            if (mailInp) mailInp.value = myEmail || "";
+        }
+
+        function togglePasswordChangeVisibility(show) {
+            const type = show ? "text" : "password";
+            ["pw-current", "pw-new", "pw-confirm"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.type = type;
+            });
+        }
+        window.togglePasswordChangeVisibility = togglePasswordChangeVisibility;
+
+        function setPasswordChangeStatus(message, kind) {
+            const status = document.getElementById("pw-change-status");
+            if (!status) return;
+            status.textContent = message || "";
+            status.className = "pw-change-status" + (kind === "error" ? " is-error" : kind === "success" ? " is-success" : "");
+        }
+
+        async function changeUserPassword() {
+            const t = translations[currentLang] || translations.de || {};
+            if (!myEmail) {
+                setPasswordChangeStatus(msg("msgLoginFirst", "Bitte zuerst einloggen.", "Please log in first."), "error");
+                return;
+            }
+            const curEl = document.getElementById("pw-current");
+            const newEl = document.getElementById("pw-new");
+            const confEl = document.getElementById("pw-confirm");
+            const btn = document.getElementById("ui-pw-save-btn");
+
+            const currentPass = curEl ? curEl.value : "";
+            const newPass = newEl ? newEl.value : "";
+            const confirmPass = confEl ? confEl.value : "";
+
+            if (!currentPass || !newPass || !confirmPass) {
+                setPasswordChangeStatus(t.pwErrEmpty || "Bitte alle drei Passwort-Felder ausfüllen.", "error");
+                return;
+            }
+            if (newPass.length < 6) {
+                setPasswordChangeStatus(t.pwErrTooShort || "Das neue Passwort muss mindestens 6 Zeichen lang sein.", "error");
+                return;
+            }
+            if (newPass !== confirmPass) {
+                setPasswordChangeStatus(t.pwErrMismatch || "Die neuen Passwörter stimmen nicht überein.", "error");
+                return;
+            }
+            if (newPass === currentPass) {
+                setPasswordChangeStatus(t.pwErrSame || "Das neue Passwort darf nicht dem aktuellen Passwort entsprechen.", "error");
+                return;
+            }
+
+            if (btn) {
+                btn.disabled = true;
+                btn.innerText = t.pwSavingBtn || "Speichere…";
+            }
+            setPasswordChangeStatus("", "");
+
+            try {
+                const currentPasswordHash = await hashPassword(currentPass);
+                const newPasswordHash = await hashPassword(newPass);
+
+                const res = await fetch("/api/auth/change-password", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        email: myEmail,
+                        currentPasswordHash,
+                        newPasswordHash
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) {
+                    const errText = res.status === 401
+                        ? (t.pwErrWrongCurrent || "Das aktuelle Passwort ist falsch.")
+                        : (data.error || t.pwErrGeneric || "Passwort konnte nicht geändert werden.");
+                    setPasswordChangeStatus(errText, "error");
+                    return;
+                }
+
+                resetPasswordChangeForm();
+                const okMsg = t.pwSuccess || "Passwort erfolgreich geändert!";
+                setPasswordChangeStatus(okMsg, "success");
+                if (typeof showAppToast === "function") {
+                    try { showAppToast("🔑 " + okMsg); } catch (_) {}
+                }
+            } catch (err) {
+                console.error("changeUserPassword:", err);
+                setPasswordChangeStatus(t.pwErrGeneric || "Passwort konnte nicht geändert werden.", "error");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerText = t.pwSaveBtn || "Passwort speichern";
+                }
+            }
+        }
+        window.changeUserPassword = changeUserPassword;
+
         function toggleProfileSettingsPanel(forceOpen) {
             const panel = document.getElementById("profile-settings-panel");
             const btn = document.getElementById("ui-settings-open-btn");
@@ -4408,6 +4645,10 @@
             if (chev) chev.textContent = open ? "▴" : "▾";
             if (open) {
                 try { updateSnowToggleUI(); } catch (_) {}
+                const mailInp = document.getElementById("pw-change-email");
+                if (mailInp) mailInp.value = myEmail || "";
+            } else {
+                try { resetPasswordChangeForm(); } catch (_) {}
             }
         }
         window.toggleProfileSettingsPanel = toggleProfileSettingsPanel;
@@ -6118,24 +6359,16 @@
                     const warnBadge = (Number(u.warnCount) > 0)
                         ? ` <span style="background:#d97706;color:#fff;padding:1px 6px;border-radius:4px;font-size:10px;">${tAdm.adminWarnsLabel || "Verwarnungen"}: ${Number(u.warnCount)}</span>`
                         : "";
-                    const hasIp = u.hasIp || !!u.lastIp;
-                    const ipText = hasIp
-                        ? (tAdm.adminIpTracked || "IP erfasst")
-                        : (tAdm.adminNoIp || "keine IP");
                     const sameIp = Array.isArray(u.sameIpAccounts) ? u.sameIpAccounts : [];
                     const sameLabel = u.sameIpLabel || sameIp.map(a => a.name || "").filter(Boolean).join(", ");
+                    const sameIpDefault = currentLang === "de" ? "Selbe IP wie" : currentLang === "nl" ? "Zelfde IP als" : "Same IP as";
                     const sameIpHtml = sameIp.length
-                        ? `<br><span style="color:#fbbf24;font-size:10px;">${tAdm.adminSameIpAs || "Selbe IP wie"}: ${String(sameLabel).replace(/</g,"")}${sameIp.some(a => a.banned) ? " 🚫" : ""}</span>`
-                        : "";
-                    const hist = Array.isArray(u.ipHistory) ? u.ipHistory : [];
-                    const histHtml = hist.length
-                        ? `<div class="admin-ip-history">IPs (14 Tage): ${hist.slice(0, 5).map(h => (h.mask || "") + (h.seenAt ? " · " + String(h.seenAt).slice(0, 10) : "")).join(" | ")}</div>`
+                        ? `<br><span style="color:#fbbf24;font-size:10px;">${tAdm.adminSameIpAs || sameIpDefault}: ${String(sameLabel).replace(/</g,"")}${sameIp.some(a => a.banned) ? " 🚫" : ""}</span>`
                         : "";
                     let html = `<div style="background:rgba(255,255,255,0.05); padding:6px; border-radius:6px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:flex-start; font-size:12px; gap:8px;">
                         <div style="flex:1;min-width:0;">
                             <b>${u.name || 'Spieler'}</b> (${maskedMail}) ${bannedBadge}${warnBadge} ${spectateBtnHtml}<br>
-                            <span style="color:#00bfff;">${roleLabel}${displayRole}</span> · ${statusHtml}<br>
-                            <span style="color:#94a3b8;font-size:10px;">${ipText}</span>${sameIpHtml}${histHtml}
+                            <span style="color:#00bfff;">${roleLabel}${displayRole}</span> · ${statusHtml}${sameIpHtml}
                         </div>`;
                     
                     // Feste Master-E-Mails sind unveränderlich.
@@ -7246,6 +7479,7 @@
         const ACTIVE_PAGE_STORAGE_KEY = "wop_active_page_v2";
 
         function saveActivePage(pageData) {
+            if (!hasOptionalCookieConsent()) return;
             if (!pageData || !pageData.page || pageData.page === "home") {
                 clearActivePage();
                 return;

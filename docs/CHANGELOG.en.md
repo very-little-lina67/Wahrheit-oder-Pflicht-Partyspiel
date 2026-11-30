@@ -4,6 +4,29 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.65] - 2026-11-30
+
+### New Features
+- **Change Password in Profile Settings (`index.html`, `css/style.css`, `js/app.js`, `server.js`, `database.js`):**
+  - Added a **“🔑 Change password”** form inside `#profile-settings-panel` (current password, new password, confirmation, show-passwords toggle, full DE/EN/NL translations).
+  - Uses client-side SHA-256 hashing and a new `POST /api/auth/change-password` endpoint validating the current hash before updating `passHash` in SQLite.
+- **Trilingual GDPR Cookie Consent Banner (`js/cookie-consent.js`, `index.html`, `js/app.js`):**
+  - Native `<dialog>` consent banner in **German, English, and Dutch** with built-in language switcher and direct `Cookies` settings links in the footer and privacy policy.
+  - Equally prominent **“Necessary cookies only”** and **“Accept all”** choices; selecting necessary-only disables optional comfort persistence and external Discord Lanyard API (`api.lanyard.rest`) requests.
+- **Expanded GDPR Privacy Policy & Updated Content Contact (`datenschutz.html`, `impressum.html`):**
+  - Updated “Responsible for Content (§ 18 (2) MStV)” in all 3 languages to **Lina Ulrich** (`lu2239934@gmail.com`).
+  - Expanded `datenschutz.html` (DE/EN/NL) with a full cookie, `localStorage`, `sessionStorage`, and PWA cache classification table, legal bases (`Art. 6 GDPR`, `Section 25 TDDDG`), dedicated Nginx / Reverse-Proxy server log files section (`Art. 6 (1) lit. f GDPR`, 14-day log rotation), Web Push, email verification, bug diagnostics, 14-day IP history rules, and supervisory authority rights (`Art. 77 GDPR`).
+
+### Bug Fixes
+- **Admin Panel no longer exposes IPs (`server.js`, `js/app.js`, `database.js`):**
+  - Stripped `lastIp`, `ipHistory`, and raw IP fields from `/api/admin/users`, `/api/admin/user/ban`, and `/api/admin/ip/:ip` responses and removed the IP history block from the Admin UI, keeping only the “Same IP as …” duplicate-account indicator.
+  - `deleteUser()` now also purges `user_ip_history`.
+
+### Misc
+- Version **2.0.65**; `?v=2.0.65`; SW **`wop-party-v41`**.
+
+---
+
 ## [2.0.64] - 2026-11-30
 
 ### Bugfixes

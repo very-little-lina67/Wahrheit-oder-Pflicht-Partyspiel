@@ -4,6 +4,30 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.65] - 2026-11-30
+
+### New Features
+- **Passwort ändern in den Profileinstellungen (`index.html`, `css/style.css`, `js/app.js`, `server.js`, `database.js`):**
+  - Neuer Bereich **„🔑 Passwort ändern“** im aufklappbaren Einstellungs-Panel (`#profile-settings-panel`) mit aktuellem Passwort, neuem Passwort, Bestätigung und Passwort-anzeigen-Umschalter (`DE` / `EN` / `NL`).
+  - Clientseitiges SHA-256-Hashing via `hashPassword()` sowie neuer Endpunkt `POST /api/auth/change-password` zur Prüfung des aktuellen Hashes und sicheren Aktualisierung in SQLite.
+- **Dreispachiger DSGVO-Cookie-Consent-Banner (`js/cookie-consent.js`, `index.html`, `js/app.js`):**
+  - Eigenständiges Consent-Modul mit nativem `<dialog>` in **Deutsch, Englisch und Niederländisch** inkl. Sprachumschalter im Banner.
+  - Bietet gleichwertige Auswahl zwischen **„Nur notwendige Cookies“** und **„Alle akzeptieren“** sowie jederzeit änderbare Einstellungen über den Footer-Link `Cookies` bzw. in `datenschutz.html`.
+  - Bei Wahl „Nur notwendige Cookies“ werden optionale Komfort-Speicherungen (`wop_active_page_v2`, `wop_progress_backup_v1`, `wop_snow_enabled_v1`) sowie externe Abfragen an die Discord-Lanyard-API (`api.lanyard.rest`) blockiert.
+- **Erweiterte Datenschutzerklärung & aktualisierte Kontaktdaten (`datenschutz.html`, `impressum.html`):**
+  - Verantwortliche für den Inhalt (§ 18 Abs. 2 MStV) in allen 3 Sprachen auf **Lina Ulrich** (`lu2239934@gmail.com`) aktualisiert; Verweise auf `§ 5 DDG` und aktuelle EU-Schlichtungsstelle angepasst.
+  - `datenschutz.html` in DE/EN/NL gründlich um vollständige Cookie-/LocalStorage-/SessionStorage-/Cache-Tabellen inkl. Klassifizierung (`Technisch notwendig` vs. `Optional / Komfort & externe Dienste`), Rechtsgrundlagen (`§ 25 TDDDG`, `Art. 6 DSGVO`), Abschnitt zu Nginx-/Reverse-Proxy-Server-Logdateien (`Art. 6 Abs. 1 lit. f DSGVO`, 14 Tage Log-Rotation), Web-Push-VAPID, E-Mail-Verifizierung, Fehlerdiagnose-Telemetrie, 14-Tage-IP-Historie und Beschwerderecht bei der Aufsichtsbehörde (Art. 77 DSGVO) ergänzt.
+
+### Bug Fixes
+- **Admin-Panel blendet IP-Adressen konsequent aus (`server.js`, `js/app.js`, `database.js`):**
+  - `GET /api/admin/users`, `POST /api/admin/user/ban` und `GET /api/admin/ip/:ip` entfernen `lastIp`, `ipHistory` und rohe IP-Strings aus den API-Antworten; im Admin-Panel entfallen IP-Historie und IP-Anzeige.
+  - Die Moderationserkennung „Selbe IP wie …“ bleibt serverseitig erhalten, ohne IP-Adressen oder IP-Hashes im Frontend darzustellen; `deleteUser()` löscht zudem `user_ip_history` mit.
+
+### Misc
+- Version **2.0.65**; `?v=2.0.65`; SW **`wop-party-v41`**.
+
+---
+
 ## [2.0.64] - 2026-11-30
 
 ### Bugfixes / Verbesserungen

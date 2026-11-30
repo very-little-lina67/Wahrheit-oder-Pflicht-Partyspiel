@@ -133,7 +133,7 @@
         <header>
             <h1 id="page-title">Changelog</h1>
             <p id="page-subtitle">Alle wesentlichen Änderungen am Projekt</p>
-            <span class="version-badge" id="version-badge">Aktuell: v2.0.64</span>
+            <span class="version-badge" id="version-badge">Aktuell: v2.0.65</span>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setChangelogLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setChangelogLang('en')">🇬🇧 English</button>
@@ -153,8 +153,12 @@
             <a href="impressum.html" id="ft-imprint">Impressum</a>
             <span class="sep">·</span>
             <a href="datenschutz.html" id="ft-privacy">Datenschutz</a>
+            <span class="sep">·</span>
+            <a href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
         </footer>
     </div>
+
+    <script src="js/cookie-consent.js?v=2.0.65"></script>
 
     <script>
     (function () {
@@ -167,7 +171,7 @@
                 title: "Changelog",
                 docTitle: "Changelog – Wahrheit oder Pflicht Partyspiel",
                 subtitle: "Alle wesentlichen Änderungen am Projekt",
-                badge: "Aktuell: v2.0.64",
+                badge: "Aktuell: v2.0.65",
                 back: "← Zurück zum Spiel",
                 loading: "Changelog wird geladen …",
                 game: "Spiel",
@@ -181,7 +185,7 @@
                 title: "Changelog",
                 docTitle: "Changelog – Truth or Dare Party Game",
                 subtitle: "All notable changes to this project",
-                badge: "Current: v2.0.64",
+                badge: "Current: v2.0.65",
                 back: "← Back to game",
                 loading: "Loading changelog …",
                 game: "Game",
@@ -195,7 +199,7 @@
                 title: "Changelog",
                 docTitle: "Changelog – Waarheid of Opdracht Partyspel",
                 subtitle: "Alle belangrijke wijzigingen aan dit project",
-                badge: "Actueel: v2.0.64",
+                badge: "Actueel: v2.0.65",
                 back: "← Terug naar het spel",
                 loading: "Changelog wordt geladen …",
                 game: "Spel",
@@ -400,6 +404,7 @@
             if (lang === "en" || lang === "nl") currentLang = lang;
             else currentLang = "de";
             try { localStorage.setItem("wop_changelog_lang", currentLang); } catch (e) {}
+            try { if (window.wopCookieConsent) window.wopCookieConsent.updateLang(currentLang); } catch (e) {}
             applyChrome(currentLang);
             loadLang(currentLang);
         };

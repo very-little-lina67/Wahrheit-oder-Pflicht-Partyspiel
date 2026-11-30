@@ -132,3 +132,11 @@ Alle Tabellen werden beim Start per `CREATE TABLE IF NOT EXISTS` automatisch ini
 | `state` | TEXT | JSON mit aktuellem Spielzustand (Turn, Task, Players) |
 | `updatedAt` | DATETIME DEFAULT CURRENT_TIMESTAMP | Letztes Update |
 
+---
+
+## 4. Datenschutz & Einwilligungsverwaltung (`js/cookie-consent.js`)
+
+- **`js/cookie-consent.js`** implementiert ein dreisprachiges (DE/EN/NL) DSGVO-/TDDDG-konformes Cookie-Consent-Modal (`#wop-cookie-consent-dialog`).
+- Nutzer wählen zwischen **„Nur notwendige Cookies“** (`necessary`) und **„Alle akzeptieren“** (`all`). Die Entscheidung wird im Cookie `wop_cookie_consent_v1` sowie im `localStorage` gespeichert.
+- Ohne Einwilligung (`all`) werden optionale Komfort-Speicherschlüssel (`wop_active_page_v2`, `wop_progress_backup_v1`, `wop_snow_enabled_v1`) nicht persistiert und externe Requests an die Discord-Lanyard-API (`api.lanyard.rest`) unterbunden.
+
