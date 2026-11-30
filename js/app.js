@@ -3599,6 +3599,7 @@
         function closeProfileModal() {
             const modal = document.getElementById("profile-modal");
             if (modal) modal.classList.add("hidden");
+            try { toggleProfileSettingsPanel(false); } catch (_) {}
             setBottomNavActive(null);
             clearActivePage();
         }
@@ -4416,20 +4417,67 @@
         }
         window.toggleSnowEnabled = toggleSnowEnabled;
 
+        function toggleProfileSettingsPanel(forceOpen) {
+            const panel = document.getElementById("profile-settings-panel");
+            const btn = document.getElementById("ui-settings-open-btn");
+            const chev = document.getElementById("ui-settings-chevron");
+            if (!panel) return;
+            let open;
+            if (typeof forceOpen === "boolean") open = forceOpen;
+            else open = panel.classList.contains("hidden");
+            panel.classList.toggle("hidden", !open);
+            if (btn) {
+                btn.setAttribute("aria-expanded", open ? "true" : "false");
+                btn.classList.toggle("settings-open", open);
+            }
+            if (chev) chev.textContent = open ? "▴" : "▾";
+            if (open) {
+                try { updateSnowToggleUI(); } catch (_) {}
+                try { updateMusicToggleUI(); } catch (_) {}
+            }
+        }
+        window.toggleProfileSettingsPanel = toggleProfileSettingsPanel;
+
+
         // Weihnachts-Playlist: echte MP3s (Internet Archive / Public Domain) – kein Spotify (nicht steuerbar ohne Login/Werbung)
         let _wopAudio = null;
         let _wopTrackIndex = 0;
         const WOP_XMAS_PLAYLIST = [
-            { title: "Christmas Time Is Here", url: "https://archive.org/download/FreeChristmasMusic/ChristmasTimeIsHere.mp3" },
-            { title: "Come All Ye Shepherds", url: "https://archive.org/download/FreeChristmasMusic/ComeAllYeShepherds.mp3" },
-            { title: "God Rest Ye Merry Gentlemen", url: "https://archive.org/download/FreeChristmasMusic/GodRestYeMerryGentlemen.mp3" },
-            { title: "Angels We Have Heard On High", url: "https://archive.org/download/Christmas_Hymns/Angels_We_Have_Heard_On_High_V1_240829_23.mp3" },
+            // Nur Public-Domain / klar freie Weihnachtslieder (Internet Archive „Christmas_Hymns“, PD Mark 1.0).
+            // Keine modernen Hits (Mariah, Wham!, Bublé, Cohen-Hallelujah, …).
+            { title: "Silent Night", url: "https://archive.org/download/Christmas_Hymns/Silent_Night_V1_240825_24.mp3" },
+            { title: "Joy To The World", url: "https://archive.org/download/Christmas_Hymns/Joy_To_The_World_V1_240830_04.mp3" },
+            { title: "Hark! The Herald Angels Sing", url: "https://archive.org/download/Christmas_Hymns/Hark_The_Herald_Angels_Sing_V1_240905_04.mp3" },
+            { title: "O Come All Ye Faithful", url: "https://archive.org/download/Christmas_Hymns/O_Come_All_Ye_Faithful_V1_240825_03.mp3" },
+            { title: "The First Noel", url: "https://archive.org/download/Christmas_Hymns/The_First_Noel_V1_240825_29.mp3" },
+            { title: "O Holy Night", url: "https://archive.org/download/Christmas_Hymns/O_Holy_Night_V1_241219_21.mp3" },
+            { title: "O Little Town Of Bethlehem", url: "https://archive.org/download/Christmas_Hymns/O_Little_Town_Of_Bethlehem_V1_240825_21.mp3" },
+            { title: "God Rest Ye Merry Gentlemen", url: "https://archive.org/download/Christmas_Hymns/God_Rest_Ye_Merry_Gentlemen_V1_240827_01.mp3" },
+            { title: "Good King Wenceslas", url: "https://archive.org/download/Christmas_Hymns/Good_King_Wenceslas_V1_240824_27.mp3" },
+            { title: "We Three Kings", url: "https://archive.org/download/Christmas_Hymns/We_Three_Kings_V1_240826_18.mp3" },
+            { title: "What Child Is This", url: "https://archive.org/download/Christmas_Hymns/What_Child_Is_This_V1_240826_14.mp3" },
             { title: "Away In The Manger", url: "https://archive.org/download/Christmas_Hymns/Away_In_The_Manger_V1_240824_17.mp3" },
-            { title: "Go Tell It On The Mountain", url: "https://archive.org/download/Christmas_Hymns/Go_Tell_It_On_The_Mtn_V1_240821_18.mp3" }
+            { title: "Angels We Have Heard On High", url: "https://archive.org/download/Christmas_Hymns/Angels_We_Have_Heard_On_High_V1_240829_23.mp3" },
+            { title: "Angels From The Realms Of Glory", url: "https://archive.org/download/Christmas_Hymns/Angels_From_The_Realms_Of_Glory_V1_240824_12.mp3" },
+            { title: "It Came Upon The Midnight Clear", url: "https://archive.org/download/Christmas_Hymns/It_Came_Upon_The_Midnight_Clear_V1_240830_07.mp3" },
+            { title: "O Come, O Come Emmanuel", url: "https://archive.org/download/Christmas_Hymns/O_Come_Emmanuel_V1_240825_09_093.mp3" },
+            { title: "Go Tell It On The Mountain", url: "https://archive.org/download/Christmas_Hymns/Go_Tell_It_On_The_Mtn_V1_240821_18.mp3" },
+            { title: "While Shepherds Watched", url: "https://archive.org/download/Christmas_Hymns/While_Shepherds_Watched_V1_240826_07.mp3" },
+            { title: "As With Gladness Men Of Old", url: "https://archive.org/download/Christmas_Hymns/As_With_Gladness_Men_Of_Old_V1_240824_22.mp3" },
+            { title: "There's A Song In The Air", url: "https://archive.org/download/Christmas_Hymns/Theres_A_Song_In_The_Air_V1_240826_02.mp3" },
+            // Weitere freie traditionelle Aufnahmen
+            { title: "Come All Ye Shepherds", url: "https://archive.org/download/FreeChristmasMusic/ComeAllYeShepherds.mp3" },
+            { title: "In The Bleak Midwinter", url: "https://archive.org/download/FreeChristmasMusic/InTheBleakMid-winter.mp3" },
+            { title: "What Child / Away In A Manger / Silent Night (Medley)", url: "https://archive.org/download/FreeChristmasMusic/Medley-WhatChildIsThisAwayInAMangerSilentNight.mp3" }
         ];
         function isMusicEnabled() {
             try {
-                return localStorage.getItem("wop_music_enabled_v1") === "1";
+                const v = localStorage.getItem("wop_music_enabled_v1");
+                if (v === null || v === undefined || v === "") {
+                    // Standard in der Weihnachtszeit: an (bis User ausschaltet)
+                    return !!(typeof isChristmasDefaultSeason === "function" && isChristmasDefaultSeason());
+                }
+                return v === "1" || v === "true";
             } catch (_) {
                 return false;
             }
@@ -4538,6 +4586,29 @@
             _wopPlayTrack(_wopTrackIndex);
         }
         window.startChristmasMusic = startChristmasMusic;
+
+        /** Browser blockieren Autoplay – beim ersten Tippen/Klick starten, wenn Musik an */
+        function wopArmMusicAutoplay() {
+            if (window.__wopMusicArmInstalled) return;
+            window.__wopMusicArmInstalled = true;
+            const tryStart = function () {
+                try {
+                    if (!isMusicEnabled()) return;
+                    if (!isChristmasDefaultSeason() && !isChristmasSeasonUI()) return;
+                    if (_wopAudio && !_wopAudio.paused && !_wopAudio.ended) return;
+                    startChristmasMusic();
+                } catch (_) {}
+            };
+            ["pointerdown", "touchstart", "keydown", "click"].forEach(function (ev) {
+                document.addEventListener(ev, tryStart, { capture: true, passive: true });
+            });
+            // Auch nach sichtbarer Seite (Tab zurück)
+            document.addEventListener("visibilitychange", function () {
+                if (document.visibilityState === "visible") tryStart();
+            });
+        }
+        window.wopArmMusicAutoplay = wopArmMusicAutoplay;
+
         window.stopChristmasMusic = stopChristmasMusic;
         window.nextChristmasTrack = nextChristmasTrack;
 
@@ -4736,6 +4807,10 @@
                 try { applyChristmasSeasonTexts(); } catch (_) {}
                 try { updateChristmasCountdown(); } catch (_) {}
                 try { updateSnowToggleUI(); } catch (_) {}
+                try { wopArmMusicAutoplay(); } catch (_) {}
+                try {
+                    if (isMusicEnabled() && (isChristmasDefaultSeason() || isChristmasSeasonUI())) startChristmasMusic();
+                } catch (_) {}
             } catch (_) {}
         })();
         // Countdown einmal pro Minute aktualisieren
@@ -4761,6 +4836,12 @@
 
 
         window.addEventListener("DOMContentLoaded", async () => {
+            try { wopArmMusicAutoplay(); } catch (_) {}
+            try {
+                if (isMusicEnabled() && (isChristmasDefaultSeason() || isChristmasSeasonUI())) {
+                    startChristmasMusic();
+                }
+            } catch (_) {}
             startMonthlyResetWatcher();
 
             const savedEmail = localStorage.getItem("wop_user_email_v6");
