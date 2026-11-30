@@ -4,6 +4,19 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.56] - 2026-11-30
+
+### Bugfixes / Verbesserungen
+- **Weihnachtsmusik funktioniert jetzt mit echter Playlist:** HTML5-Audio mit freien Weihnachtstiteln (Internet Archive / Public Domain) statt synthetischer Töne.
+- **Kein Spotify-Embed** (nicht zuverlässig steuerbar, Login/Werbung) – dafür werbefreie MP3-Playlist mit Auto-Weiter und „Nächster Titel“.
+- Anzeige des aktuellen Titels unter den Einstellungen.
+
+### Misc
+- Version **2.0.56**; `?v=2.0.56`; SW **`wop-party-v32`**.
+
+---
+
+
 ## [2.0.55] - 2026-11-30
 
 ### Bugfixes

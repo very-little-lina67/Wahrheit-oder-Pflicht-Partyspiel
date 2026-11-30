@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.56] - 2026-11-30
+
+### Bugfixes / Improvements
+- **Christmas music:** real HTML5 playlist (public-domain tracks from Internet Archive), next-track button, now-playing label. No Spotify embed.
+
+### Misc
+- Version **2.0.56**; SW **`wop-party-v32`**.
+
+---
+
+
 ## [2.0.55] - 2026-11-30
 
 ### Bugfixes

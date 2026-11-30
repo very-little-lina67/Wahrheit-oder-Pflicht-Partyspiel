@@ -4,6 +4,17 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.56] - 2026-11-30
+
+### Bugfixes / Verbeteringen
+- **Kerstmuziek:** echte HTML5-playlist (publiek domein, Internet Archive), volgende track, nu-spelen-label. Geen Spotify-embed.
+
+### Overig
+- Versie **2.0.56**; SW **`wop-party-v32`**.
+
+---
+
+
 ## [2.0.55] - 2026-11-30
 
 ### Bugfixes
