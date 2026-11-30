@@ -10,7 +10,7 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 - Aftelling tot kerstavond; feestelijke teksten tot 24-12; sneeuw aan/uit met dichtere sneeuw (thema tot 28-12).
 
 ### Overig
-- Versie **2.0.52**; SW **`wop-party-v28`**.
+- Versie **2.0.53**; SW **`wop-party-v28`**.
 
 ---
 
