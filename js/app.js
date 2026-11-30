@@ -429,6 +429,11 @@
                 xmasCountdownToday: "Heute ist Heiligabend! 🎄",
                 xmasCountdownDays: "{n} Tage",
                 xmasCountdownDay: "1 Tag",
+                xmasCountdownTz: "Nach deutscher Zeit (Europe/Berlin)",
+                xmasCountdownUnitDays: "T",
+                xmasCountdownUnitHours: "Std",
+                xmasCountdownUnitMins: "Min",
+                xmasCountdownUnitSecs: "Sek",
                 xmasGreeting: "Frohe Weihnachten & eine gemütliche Runde!",
                 xmasTitle: "Wahrheit oder Pflicht – Weihnachts-Edition 🎄",
                 xmasSubtitle: "Spielt nacheinander Wahrheit oder Pflicht – mit etwas Weihnachtszauber. Nach jeder Runde dreht sich das Rad!",
@@ -808,6 +813,11 @@
                 xmasCountdownToday: "Christmas Eve is today! 🎄",
                 xmasCountdownDays: "{n} days",
                 xmasCountdownDay: "1 day",
+                xmasCountdownTz: "Based on German time (Europe/Berlin)",
+                xmasCountdownUnitDays: "d",
+                xmasCountdownUnitHours: "h",
+                xmasCountdownUnitMins: "m",
+                xmasCountdownUnitSecs: "s",
                 xmasGreeting: "Merry Christmas & have a cozy round!",
                 xmasTitle: "Truth or Dare – Christmas Edition 🎄",
                 xmasSubtitle: "Take turns with Truth or Dare – with a little Christmas magic. After each round the wheel spins!",
@@ -1193,6 +1203,11 @@
                 xmasCountdownToday: "Vandaag is kerstavond! 🎄",
                 xmasCountdownDays: "{n} dagen",
                 xmasCountdownDay: "1 dag",
+                xmasCountdownTz: "Volgens Duitse tijd (Europe/Berlin)",
+                xmasCountdownUnitDays: "d",
+                xmasCountdownUnitHours: "u",
+                xmasCountdownUnitMins: "m",
+                xmasCountdownUnitSecs: "s",
                 xmasGreeting: "Vrolijk kerstfeest & een gezellige ronde!",
                 xmasTitle: "Waarheid of Durven – Kersteditie 🎄",
                 xmasSubtitle: "Speel om de beurt Waarheid of Durven – met een beetje kerstsfeer. Na elke ronde draait het rad!",
@@ -4368,79 +4383,43 @@
             }
             return key >= "2026-11-29" && key <= "2026-12-24";
         }
-        function getDaysUntilChristmasEve() {
+        /** Ziel: 24.12.2026 00:00:00 Europe/Berlin (CET = UTC+1) */
+        function getTimeUntilChristmasEve() {
             try {
-                const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" });
-                const key = fmt.format(new Date());
-                const target = "2026-12-24";
-                if (key > "2026-12-24") return null; // nach Heiligabend kein Countdown mehr
-                if (key === target) return 0;
-                const [y, m, d] = key.split("-").map(Number);
-                const [ty, tm, td] = target.split("-").map(Number);
-                const start = Date.UTC(y, m - 1, d);
-                const end = Date.UTC(ty, tm - 1, td);
-                return Math.max(0, Math.round((end - start) / 86400000));
+                // 24.12.2026 fällt in MEZ (kein Sommerzeit) → 00:00 Berlin = 23:00 UTC am 23.12.
+                const TARGET_MS = Date.parse("2026-12-23T23:00:00.000Z");
+                let dayKey;
+                try {
+                    dayKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+                } catch (_) {
+                    dayKey = new Date().toISOString().slice(0, 10);
+                }
+                if (dayKey > "2026-12-24") return null;
+                if (dayKey === "2026-12-24") {
+                    return { days: 0, hours: 0, minutes: 0, seconds: 0, today: true };
+                }
+                const diff = TARGET_MS - Date.now();
+                if (diff <= 0) {
+                    return { days: 0, hours: 0, minutes: 0, seconds: 0, today: true };
+                }
+                const totalSec = Math.floor(diff / 1000);
+                const days = Math.floor(totalSec / 86400);
+                const hours = Math.floor((totalSec % 86400) / 3600);
+                const minutes = Math.floor((totalSec % 3600) / 60);
+                const seconds = totalSec % 60;
+                return { days: days, hours: hours, minutes: minutes, seconds: seconds, today: false };
             } catch (_) {
                 return null;
             }
         }
-        function isSnowEnabled() {
-            try {
-                const v = localStorage.getItem("wop_snow_enabled_v1");
-                if (v === null || v === undefined || v === "") return true;
-                return v !== "0" && v !== "false";
-            } catch (_) {
-                return true;
-            }
-        }
-        function setSnowEnabled(on) {
-            try { localStorage.setItem("wop_snow_enabled_v1", on ? "1" : "0"); } catch (_) {}
-            try { ensureChristmasSnow(); } catch (_) {}
-            try { updateSnowToggleUI(); } catch (_) {}
-        }
-        function toggleSnowEnabled() {
-            setSnowEnabled(!isSnowEnabled());
-        }
-        window.toggleSnowEnabled = toggleSnowEnabled;
-
-        function toggleProfileSettingsPanel(forceOpen) {
-            const panel = document.getElementById("profile-settings-panel");
-            const btn = document.getElementById("ui-settings-open-btn");
-            const chev = document.getElementById("ui-settings-chevron");
-            if (!panel) return;
-            let open;
-            if (typeof forceOpen === "boolean") open = forceOpen;
-            else open = panel.classList.contains("hidden");
-            panel.classList.toggle("hidden", !open);
-            if (btn) {
-                btn.setAttribute("aria-expanded", open ? "true" : "false");
-                btn.classList.toggle("settings-open", open);
-            }
-            if (chev) chev.textContent = open ? "▴" : "▾";
-            if (open) {
-                try { updateSnowToggleUI(); } catch (_) {}
-            }
-        }
-        window.toggleProfileSettingsPanel = toggleProfileSettingsPanel;
-        function updateSnowToggleUI() {
-            const btn = document.getElementById("ui-snow-toggle");
-            const wrap = document.getElementById("xmas-season-bar");
-            const t = (translations[currentLang] || translations.de || {});
-            // Countdown-Leiste: nur Text-Saison (bis 24.12.)
-            if (wrap) wrap.classList.toggle("hidden", !isChristmasSeasonUI());
-            if (btn) {
-                const season = isChristmasDefaultSeason();
-                btn.classList.toggle("hidden", !season);
-                const on = isSnowEnabled();
-                btn.innerText = on ? (t.snowToggleOn || "❄ Schnee an") : (t.snowToggleOff || "❄ Schnee aus");
-                btn.setAttribute("aria-pressed", on ? "true" : "false");
-                btn.classList.toggle("snow-toggle-off", !on);
-            }
+        function pad2(n) {
+            return String(n < 10 ? "0" + n : n);
         }
         function updateChristmasCountdown() {
             const box = document.getElementById("xmas-countdown");
             const labelEl = document.getElementById("xmas-countdown-label");
             const valueEl = document.getElementById("xmas-countdown-value");
+            const tzEl = document.getElementById("xmas-countdown-tz");
             const greetEl = document.getElementById("xmas-greeting");
             const t = (translations[currentLang] || translations.de || {});
             if (!isChristmasSeasonUI()) {
@@ -4453,22 +4432,35 @@
                 greetEl.innerText = t.xmasGreeting || "Frohe Weihnachten!";
             }
             if (!box || !valueEl) return;
-            const days = getDaysUntilChristmasEve();
-            if (days === null) {
+            const parts = getTimeUntilChristmasEve();
+            if (!parts) {
                 box.classList.add("hidden");
                 return;
             }
             box.classList.remove("hidden");
             if (labelEl) labelEl.innerText = t.xmasCountdownLabel || "Bis Heiligabend";
-            if (days === 0) {
-                valueEl.innerText = t.xmasCountdownToday || "Heute ist Heiligabend! 🎄";
-            } else if (days === 1) {
-                valueEl.innerText = t.xmasCountdownDay || "1 Tag";
-            } else {
-                valueEl.innerText = String(t.xmasCountdownDays || "{n} Tage").replace("{n}", String(days));
+            if (tzEl) tzEl.innerText = t.xmasCountdownTz || "Nach deutscher Zeit (Europe/Berlin)";
+            if (parts.today) {
+                valueEl.innerHTML = "";
+                valueEl.textContent = t.xmasCountdownToday || "Heute ist Heiligabend! 🎄";
+                valueEl.classList.remove("xmas-countdown-units");
+                return;
             }
+            valueEl.classList.add("xmas-countdown-units");
+            const uD = t.xmasCountdownUnitDays || "T";
+            const uH = t.xmasCountdownUnitHours || "Std";
+            const uM = t.xmasCountdownUnitMins || "Min";
+            const uS = t.xmasCountdownUnitSecs || "Sek";
+            valueEl.innerHTML =
+                '<span class="xmas-unit"><strong>' + parts.days + '</strong><small>' + uD + '</small></span>' +
+                '<span class="xmas-unit-sep">:</span>' +
+                '<span class="xmas-unit"><strong>' + pad2(parts.hours) + '</strong><small>' + uH + '</small></span>' +
+                '<span class="xmas-unit-sep">:</span>' +
+                '<span class="xmas-unit"><strong>' + pad2(parts.minutes) + '</strong><small>' + uM + '</small></span>' +
+                '<span class="xmas-unit-sep">:</span>' +
+                '<span class="xmas-unit"><strong>' + pad2(parts.seconds) + '</strong><small>' + uS + '</small></span>';
         }
-        window.updateChristmasCountdown = updateChristmasCountdown;
+                window.updateChristmasCountdown = updateChristmasCountdown;
         function applyChristmasSeasonTexts() {
             const t = (translations[currentLang] || translations.de || {});
             const mainTitle = document.getElementById("ui-title");
@@ -4587,10 +4579,10 @@
                 try { updateSnowToggleUI(); } catch (_) {}
             } catch (_) {}
         })();
-        // Countdown einmal pro Minute aktualisieren
+        // Countdown jede Sekunde aktualisieren (Tage/Std/Min/Sek)
         setInterval(function () {
             try { updateChristmasCountdown(); } catch (_) {}
-        }, 60000);
+        }, 1000);
         // Nach Mitternacht (Berlin): Standard ggf. von Weihnachten zurück auf normal
         (function seasonalThemeDayCheck() {
             let lastKey = "";
