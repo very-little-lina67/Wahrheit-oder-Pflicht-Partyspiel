@@ -258,6 +258,19 @@ export async function initializeDatabase() {
                 )
             `);
 
+            // IP-Historie pro Account (max. 14 Tage)
+            db.run(`
+                CREATE TABLE IF NOT EXISTS user_ip_history (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    email TEXT NOT NULL,
+                    ip TEXT NOT NULL,
+                    seenAt TEXT NOT NULL
+                )
+            `);
+            db.run(`CREATE INDEX IF NOT EXISTS idx_user_ip_hist_email ON user_ip_history(email)`);
+            db.run(`CREATE INDEX IF NOT EXISTS idx_user_ip_hist_seen ON user_ip_history(seenAt)`);
+            db.run(`CREATE INDEX IF NOT EXISTS idx_user_ip_hist_ip ON user_ip_history(ip)`);
+
 
             // Beim Serverstart alle User als offline markieren (da noch keine WebSockets verbunden sind)
             db.run(`UPDATE users SET isOnline = 0, currentLobby = ''`);
@@ -894,6 +907,49 @@ export async function updateUserLastIp(email, ip) {
     if (!cleanEmail || !cleanIp) return;
     const now = new Date().toISOString();
     await dbRun(`UPDATE users SET lastIp = ?, updatedAt = ? WHERE email = ?`, [cleanIp, now, cleanEmail]);
+    try {
+        await dbRun(
+            `INSERT INTO user_ip_history (email, ip, seenAt) VALUES (?, ?, ?)`,
+            [cleanEmail, cleanIp, now]
+        );
+        const cutoff = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
+        await dbRun(`DELETE FROM user_ip_history WHERE seenAt < ?`, [cutoff]);
+    } catch (e) {
+        console.warn('ip history:', e && e.message ? e.message : e);
+    }
+}
+
+/** Alle IPs eines Users der letzten 14 Tage (neueste zuerst) */
+export async function getUserIpHistory(email, days = 14) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return [];
+    const cutoff = new Date(Date.now() - Number(days) * 24 * 60 * 60 * 1000).toISOString();
+    try { await dbRun(`DELETE FROM user_ip_history WHERE seenAt < ?`, [cutoff]); } catch (_) {}
+    try {
+        return await dbAll(
+            `SELECT ip, seenAt FROM user_ip_history WHERE email = ? AND seenAt >= ? ORDER BY seenAt DESC`,
+            [cleanEmail, cutoff]
+        );
+    } catch (_) { return []; }
+}
+
+export async function getEmailsForIp(ip, days = 14) {
+    const cleanIp = String(ip || '').trim();
+    if (!cleanIp) return [];
+    const cutoff = new Date(Date.now() - Number(days) * 24 * 60 * 60 * 1000).toISOString();
+    try {
+        const rows = await dbAll(
+            `SELECT DISTINCT email FROM user_ip_history WHERE ip = ? AND seenAt >= ?`,
+            [cleanIp, cutoff]
+        );
+        return (rows || []).map(r => r.email);
+    } catch (_) { return []; }
+}
+
+export async function purgeOldIpHistory(days = 14) {
+    const cutoff = new Date(Date.now() - Number(days) * 24 * 60 * 60 * 1000).toISOString();
+    try { return await dbRun(`DELETE FROM user_ip_history WHERE seenAt < ?`, [cutoff]); }
+    catch (e) { console.warn('purgeOldIpHistory', e.message); return null; }
 }
 
 export async function isIpBanned(ip) {

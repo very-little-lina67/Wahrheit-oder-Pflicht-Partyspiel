@@ -56,6 +56,9 @@ import {
     deletePushSubscription,
     sendWebPushNotification,
     updateUserLastIp,
+    getUserIpHistory,
+    getEmailsForIp,
+    purgeOldIpHistory,
     isIpBanned,
     banIp,
     unbanIp,
@@ -75,6 +78,9 @@ dotenv.config({ path: path.join(__dirname, '.env') });
 dotenv.config();
 
 const PORT = parseInt(process.env.PORT, 10) || 3002;
+/** Zeitpunkt des letzten Server-/App-Starts (Prozessstart) */
+const SERVER_STARTED_AT = new Date();
+const SERVER_STARTED_AT_ISO = SERVER_STARTED_AT.toISOString();
 const MASTER_EMAIL_LIST = (
     process.env.MASTER_EMAILS ||
     process.env.MASTER_EMAIL ||
@@ -1411,6 +1417,43 @@ app.post('/api/feedback', async (req, res) => {
 });
 
 // 6. Admin Panel
+app.get('/api/admin/status', async (req, res) => {
+    try {
+        const requester = req.query.requester;
+        const u = await getUserByEmail(requester);
+        if (!u || !isAdminOrMaster(u.role, requester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        try { await purgeOldIpHistory(14); } catch (_) {}
+        const started = typeof SERVER_STARTED_AT !== 'undefined' ? SERVER_STARTED_AT : new Date(Date.now() - process.uptime() * 1000);
+        res.json({
+            serverStartedAt: started.toISOString(),
+            serverStartedAtBerlin: new Intl.DateTimeFormat('de-DE', {
+                timeZone: 'Europe/Berlin',
+                dateStyle: 'medium',
+                timeStyle: 'medium'
+            }).format(started),
+            uptimeSeconds: Math.floor(process.uptime()),
+            uptimeHuman: formatUptime(process.uptime()),
+            activeConnections: typeof socketUsers !== 'undefined' ? socketUsers.size : 0,
+            activeLobbies: typeof activeLobbies !== 'undefined' ? activeLobbies.size : 0
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+function formatUptime(sec) {
+    sec = Math.floor(Number(sec) || 0);
+    const d = Math.floor(sec / 86400);
+    const h = Math.floor((sec % 86400) / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    if (d > 0) return d + 'd ' + h + 'h ' + m + 'm';
+    if (h > 0) return h + 'h ' + m + 'm ' + s + 's';
+    return m + 'm ' + s + 's';
+}
+
 app.get('/api/admin/users', async (req, res) => {
     try {
         const requester = req.query.requester;
@@ -1472,8 +1515,27 @@ app.get('/api/admin/users', async (req, res) => {
             u.sameIpLabel = related.length
                 ? related.map(a => a.name || 'Spieler').slice(0, 5).join(', ')
                 : '';
+            // IP-Historie 14 Tage
+            try {
+                const hist = await getUserIpHistory(u.email, 14);
+                const unique = [];
+                const seen = new Set();
+                for (const h of hist) {
+                    const ip = String(h.ip || '').trim();
+                    if (!ip || seen.has(ip)) continue;
+                    seen.add(ip);
+                    unique.push({
+                        mask: 'ip:' + crypto.createHash('sha256').update(ip).digest('hex').slice(0, 10),
+                        seenAt: h.seenAt
+                    });
+                }
+                u.ipHistory = unique;
+            } catch (_) {
+                u.ipHistory = [];
+            }
             delete u._rawIp;
         }
+        try { await purgeOldIpHistory(14); } catch (_) {}
         res.json(enriched);
     } catch (err) {
         res.status(500).json({ error: err.message });

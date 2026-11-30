@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.62"></script>
+    <script src="js/wop-socket-client.js?v=2.0.63"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.62">
+    <link rel="stylesheet" href="css/style.css?v=2.0.63">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.62">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.63">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -704,24 +704,42 @@
         <div class="modal-content admin-modal-content">
             <h2 id="ui-admin-title" style="color: #ff3300; margin-top:0; font-size: 1.35rem;">🛡️ Admin Panel</h2>
             <p id="ui-admin-desc" style="font-size: 13px; color: #ccc;">Verwalte Benutzer und Feedback.</p>
+            <div id="admin-server-status" class="admin-server-status">
+                <span id="ui-admin-restart-label">Letzter App-Neustart:</span>
+                <strong id="admin-restart-time">—</strong>
+                <span id="admin-uptime" class="admin-uptime"></span>
+            </div>
+            <div class="admin-tabs" role="tablist">
+                <button type="button" class="admin-tab active" data-admin-tab="users" onclick="switchAdminTab('users')" id="ui-admin-tab-users">👥 Benutzer</button>
+                <button type="button" class="admin-tab" data-admin-tab="ratings" onclick="switchAdminTab('ratings')" id="ui-admin-tab-ratings">⭐ Bewertungen</button>
+                <button type="button" class="admin-tab" data-admin-tab="feedback" onclick="switchAdminTab('feedback')" id="ui-admin-tab-feedback">📥 Feedback</button>
+                <button type="button" class="admin-tab" data-admin-tab="tools" onclick="switchAdminTab('tools')" id="ui-admin-tab-tools">🛠️ Tools</button>
+            </div>
             
-            <div class="box-section admin-users-box">
+            <div class="box-section admin-users-box admin-panel" data-admin-panel="users">
                 <h4 id="ui-admin-users-head" style="margin:0 0 8px 0; color:var(--accent-color); font-size: 13px;">👥 Benutzer:</h4>
                 <div id="admin-user-list"></div>
             </div>
 
-            <div class="box-section admin-feedback-box">
+            <div class="box-section admin-panel hidden" data-admin-panel="ratings" id="admin-ratings-box">
+                <h4 id="ui-admin-ratings-head" style="margin:0 0 8px 0; color:#fbbf24; font-size: 13px;">⭐ Spiel-Bewertungen</h4>
+                <p id="ui-admin-ratings-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Sterne-Bewertungen der Spieler (eigene Kategorie, nicht unter Feedback).</p>
+                <div id="admin-ratings-summary" class="admin-ratings-summary"></div>
+                <div id="admin-ratings-list" class="admin-list"></div>
+            </div>
+
+            <div class="box-section admin-feedback-box admin-panel hidden" data-admin-panel="feedback" id="admin-feedback-box">
                 <h4 id="ui-admin-fb-head" style="margin:0 0 8px 0; color:var(--primary-color); font-size: 13px;">📥 Feedback:</h4>
                 <div class="admin-fb-filters" id="admin-fb-filters">
                     <button type="button" id="admin-fb-filter-all" class="admin-fb-filter active" onclick="setAdminFeedbackFilter('all')">Alle</button>
                     <button type="button" id="admin-fb-filter-bug" class="admin-fb-filter" onclick="setAdminFeedbackFilter('bug')">Bugs</button>
                     <button type="button" id="admin-fb-filter-improvement" class="admin-fb-filter" onclick="setAdminFeedbackFilter('improvement')">Vorschläge</button>
-                    <button type="button" id="admin-fb-filter-rating" class="admin-fb-filter" onclick="setAdminFeedbackFilter('rating')">⭐ Bewertungen</button>
+                    
                 </div>
                 <div id="admin-feedback-list"></div>
             </div>
 
-            <div class="box-section admin-tools-box" id="admin-tools-box">
+            <div class="box-section admin-tools-box admin-panel hidden" data-admin-panel="tools" id="admin-tools-box">
                 <h4 id="ui-admin-tools-head" style="margin:0 0 8px 0; color:#f87171; font-size: 13px;">🛠️ Admin-Werkzeuge</h4>
                 <div id="admin-filter-panel">
                     <h4 id="ui-admin-filter-head" style="margin:8px 0 6px 0; color:#c084fc; font-size: 13px;">🛡️ Chat-Filter (Beleidigungen)</h4>
@@ -850,9 +868,11 @@
         <div id="xmas-season-bar" class="xmas-season-bar hidden">
             <p id="xmas-greeting" class="xmas-greeting hidden">Frohe Weihnachten & eine gemütliche Runde!</p>
             <div id="xmas-countdown" class="xmas-countdown hidden">
-                <span class="xmas-countdown-icon" aria-hidden="true">🎄</span>
                 <div class="xmas-countdown-body">
-                    <span id="xmas-countdown-label">Bis Heiligabend</span>
+                    <div class="xmas-countdown-label-row">
+                        <span class="xmas-countdown-icon" aria-hidden="true">🎄</span>
+                        <span id="xmas-countdown-label">Bis Heiligabend</span>
+                    </div>
                     <div id="xmas-countdown-value" class="xmas-countdown-units">—</div>
                     <span id="xmas-countdown-tz" class="xmas-countdown-tz">Nach deutscher Zeit (Europe/Berlin)</span>
                 </div>
@@ -1093,9 +1113,9 @@
     </div>
 
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.62"></script>
+    <script src="js/sileo-bundle.js?v=2.0.63"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.62"></script>
+    <script src="js/app.js?v=2.0.63"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
