@@ -4,6 +4,17 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.61] - 2026-11-30
+
+### Verbeteringen
+- Aftelling toont **dagen, uren, minuten, seconden**; vermelding dat het **Duitse tijd (Europe/Berlin)** gebruikt in alle talen.
+
+### Overig
+- Versie **2.0.61**; SW **`wop-party-v37`**.
+
+---
+
+
 ## [2.0.60] - 2026-11-30
 
 ### Verwijderd

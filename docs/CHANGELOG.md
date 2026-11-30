@@ -4,6 +4,18 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.61] - 2026-11-30
+
+### Verbesserungen
+- **Countdown bis Heiligabend:** Anzeige von **Tagen, Stunden, Minuten und Sekunden** (live, jede Sekunde).
+- Hinweis in DE/EN/NL: Berechnung nach **deutscher Zeit (Europe/Berlin)**.
+
+### Misc
+- Version **2.0.61**; `?v=2.0.61`; SW **`wop-party-v37`**.
+
+---
+
+
 ## [2.0.60] - 2026-11-30
 
 ### Entfernt

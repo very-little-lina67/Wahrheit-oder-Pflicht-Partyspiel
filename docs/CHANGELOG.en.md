@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.61] - 2026-11-30
+
+### Improvements
+- Countdown shows **days, hours, minutes, seconds**; note that it uses **German time (Europe/Berlin)** in all languages.
+
+### Misc
+- Version **2.0.61**; SW **`wop-party-v37`**.
+
+---
+
+
 ## [2.0.60] - 2026-11-30
 
 ### Removed
