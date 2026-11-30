@@ -4373,6 +4373,64 @@
 
         
         
+
+        function isSnowEnabled() {
+            try {
+                const v = localStorage.getItem("wop_snow_enabled_v1");
+                if (v === null || v === undefined || v === "") return true;
+                return v !== "0" && v !== "false";
+            } catch (_) {
+                return true;
+            }
+        }
+        function setSnowEnabled(on) {
+            try { localStorage.setItem("wop_snow_enabled_v1", on ? "1" : "0"); } catch (_) {}
+            try { ensureChristmasSnow(); } catch (_) {}
+            try { updateSnowToggleUI(); } catch (_) {}
+        }
+        function toggleSnowEnabled() {
+            setSnowEnabled(!isSnowEnabled());
+        }
+        window.toggleSnowEnabled = toggleSnowEnabled;
+        function toggleProfileSettingsPanel(forceOpen) {
+            const panel = document.getElementById("profile-settings-panel");
+            const btn = document.getElementById("ui-settings-open-btn");
+            const chev = document.getElementById("ui-settings-chevron");
+            if (!panel) return;
+            let open;
+            if (typeof forceOpen === "boolean") open = forceOpen;
+            else open = panel.classList.contains("hidden");
+            panel.classList.toggle("hidden", !open);
+            if (btn) {
+                btn.setAttribute("aria-expanded", open ? "true" : "false");
+                btn.classList.toggle("settings-open", open);
+            }
+            if (chev) chev.textContent = open ? "▴" : "▾";
+            if (open) {
+                try { updateSnowToggleUI(); } catch (_) {}
+            }
+        }
+        window.toggleProfileSettingsPanel = toggleProfileSettingsPanel;
+        function updateSnowToggleUI() {
+            const btn = document.getElementById("ui-snow-toggle");
+            const wrap = document.getElementById("xmas-season-bar");
+            const t = (translations[currentLang] || translations.de || {});
+            // Countdown-Leiste sichtbar in Text-Saison (bis 24.12.)
+            if (wrap) wrap.classList.toggle("hidden", !isChristmasSeasonUI());
+            if (btn) {
+                const season = isChristmasDefaultSeason();
+                btn.classList.toggle("hidden", !season);
+                const on = isSnowEnabled();
+                btn.innerText = on ? (t.snowToggleOn || "❄ Schnee an") : (t.snowToggleOff || "❄ Schnee aus");
+                btn.setAttribute("aria-pressed", on ? "true" : "false");
+                btn.classList.toggle("snow-toggle-off", !on);
+            }
+            // Countdown-Werte frisch setzen wenn Leiste sichtbar
+            try {
+                if (isChristmasSeasonUI()) updateChristmasCountdown();
+            } catch (_) {}
+        }
+
         /** Weihnachts-Texte & Countdown nur bis 24.12.2026 (Berlin). Hintergrund/Schnee bis 28.12. separat. */
         function isChristmasSeasonUI(d = new Date()) {
             let key;
@@ -4460,7 +4518,7 @@
                 '<span class="xmas-unit-sep">:</span>' +
                 '<span class="xmas-unit"><strong>' + pad2(parts.seconds) + '</strong><small>' + uS + '</small></span>';
         }
-                window.updateChristmasCountdown = updateChristmasCountdown;
+        window.updateChristmasCountdown = updateChristmasCountdown;
         function applyChristmasSeasonTexts() {
             const t = (translations[currentLang] || translations.de || {});
             const mainTitle = document.getElementById("ui-title");
