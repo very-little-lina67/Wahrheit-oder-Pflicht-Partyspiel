@@ -4,6 +4,39 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.59] - 2026-11-30
+
+### Verbeteringen
+- **23 publiek-domein kerstliederen** (veilig te gebruiken); moderne beschermde hits verwijderd.
+
+### Overig
+- Versie **2.0.59**; SW **`wop-party-v35`**.
+
+---
+
+
+## [2.0.58] - 2026-11-30
+
+### Verbeteringen
+- Grotere gratis kerstplaylist; Spotify-hits niet in te bedden – link naar Spotify; start bij app-open als muziek aan staat.
+
+### Overig
+- Versie **2.0.58**; SW **`wop-party-v34`**.
+
+---
+
+
+## [2.0.57] - 2026-11-30
+
+### Verbeteringen
+- **Profielinstellingen:** inklapbare knop „Instellingen“; opties pas na openen zichtbaar.
+
+### Overig
+- Versie **2.0.57**; SW **`wop-party-v33`**.
+
+---
+
+
 ## [2.0.56] - 2026-11-30
 
 ### Bugfixes / Verbeteringen

@@ -4,6 +4,42 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.59] - 2026-11-30
+
+### Verbesserungen
+- **Weihnachts-Playlist stark erweitert (23 Titel)** – nur **Public-Domain / freie** klassische Weihnachtslieder (Internet Archive *Christmas_Hymns*, PD Mark 1.0), z. B. Silent Night, Joy To The World, Hark the Herald, O Holy Night, The First Noel, Good King Wenceslas, …
+- Moderne geschützte Hits entfernt (z. B. Hallelujah/Cohen, Have Yourself A Merry Little Christmas).
+
+### Misc
+- Version **2.0.59**; `?v=2.0.59`; SW **`wop-party-v35`**.
+
+---
+
+
+## [2.0.58] - 2026-11-30
+
+### Verbesserungen
+- **Weihnachts-Playlist erweitert** (15 freie Titel, Internet Archive) – Spotify-Hits der Filtr-Playlist können rechtlich nicht als MP3 im Spiel laufen; Link „Auf Spotify öffnen“ ergänzt.
+- **Musik startet beim App-Start**, wenn Musik an ist (Standard in der Weihnachtszeit: an). Zusätzlich Start beim ersten Tippen (Browser-Autoplay-Regeln).
+- Dauerschleife der Playlist bis Saisonende.
+
+### Misc
+- Version **2.0.58**; `?v=2.0.58`; SW **`wop-party-v34`**.
+
+---
+
+
+## [2.0.57] - 2026-11-30
+
+### Verbesserungen
+- **Einstellungen im Profil:** Nur noch Button **„⚙️ Einstellungen“** – Optionen (Schnee, Musik, nächster Titel) erscheinen erst nach dem Öffnen; beim Schließen des Profils wieder eingeklappt.
+
+### Misc
+- Version **2.0.57**; `?v=2.0.57`; SW **`wop-party-v33`**.
+
+---
+
+
 ## [2.0.56] - 2026-11-30
 
 ### Bugfixes / Verbesserungen

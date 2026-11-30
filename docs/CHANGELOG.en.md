@@ -4,6 +4,39 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.59] - 2026-11-30
+
+### Improvements
+- **23 public-domain Christmas carols** only (safe to use); modern copyrighted hits removed.
+
+### Misc
+- Version **2.0.59**; SW **`wop-party-v35`**.
+
+---
+
+
+## [2.0.58] - 2026-11-30
+
+### Improvements
+- Larger free Christmas playlist; Spotify commercial tracks cannot be embedded – open-in-Spotify link added; auto-start when music is on.
+
+### Misc
+- Version **2.0.58**; SW **`wop-party-v34`**.
+
+---
+
+
+## [2.0.57] - 2026-11-30
+
+### Improvements
+- **Profile settings:** collapsible “Settings” button; options only visible after opening.
+
+### Misc
+- Version **2.0.57**; SW **`wop-party-v33`**.
+
+---
+
+
 ## [2.0.56] - 2026-11-30
 
 ### Bugfixes / Improvements
