@@ -4,6 +4,28 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.52] - 2026-11-30
+
+### Features
+- Countdown to Christmas Eve; festive texts until 24 Dec; snow toggle with denser flakes (theme until 28 Dec).
+
+### Misc
+- Version **2.0.52**; SW **`wop-party-v28`**.
+
+---
+
+
+## [2.0.52] - 2026-11-30
+
+### New (Christmas)
+- Countdown to Christmas Eve, seasonal UI texts, snow on/off toggle.
+
+### Misc
+- Version **2.0.52**; `?v=2.0.52`; SW **`wop-party-v28`**.
+
+---
+
+
 ## [2.0.51] - 2026-11-29
 
 ### Improvements

@@ -4,6 +4,32 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.52] - 2026-11-30
+
+### Neue Funktionen / Feinschliff Weihnachten
+- **Countdown bis Heiligabend** auf dem Home-Screen (bis 24.12.2026).
+- **Festliche Texte** (Titel, Untertitel, Lobby-Hinweis) nur bis **24.12.2026** – ab 25.12. wieder normale Texte.
+- **Schnee an/aus** per Button; stärkerer Schneefall; sichtbar solange Weihnachts-Hintergrund (bis 28.12.).
+
+### Misc
+- Version **2.0.52**; `?v=2.0.52`; SW **`wop-party-v28`**.
+
+---
+
+
+## [2.0.52] - 2026-11-30
+
+### Neue Funktionen (Weihnachten)
+- **Countdown bis Heiligabend** auf dem Home-Screen (Europe/Berlin), bis inkl. 26.12. sichtbar.
+- **Saisonale UI-Texte** (DE/EN/NL): Titel, Untertitel, Lobby-Hinweis, Begrüßung „Frohe Weihnachten…“ solange Weihnachts-Saison (bis 28.12.2026).
+- **Schnee an/aus**: Button in der Weihnachts-Leiste; Einstellung bleibt im `localStorage` (`wop_snow_enabled_v1`).
+
+### Misc
+- Version **2.0.52**; `?v=2.0.52`; SW **`wop-party-v28`**.
+
+---
+
+
 ## [2.0.51] - 2026-11-29
 
 ### Verbesserungen

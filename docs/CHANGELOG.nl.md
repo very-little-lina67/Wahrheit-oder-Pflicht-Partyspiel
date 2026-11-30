@@ -4,6 +4,28 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.52] - 2026-11-30
+
+### Functies
+- Aftelling tot kerstavond; feestelijke teksten tot 24-12; sneeuw aan/uit met dichtere sneeuw (thema tot 28-12).
+
+### Overig
+- Versie **2.0.52**; SW **`wop-party-v28`**.
+
+---
+
+
+## [2.0.52] - 2026-11-30
+
+### Nieuw (Kerst)
+- Countdown tot kerstavond, seizoensteksten, sneeuw aan/uit.
+
+### Overig
+- Versie **2.0.52**; `?v=2.0.52`; SW **`wop-party-v28`**.
+
+---
+
+
 ## [2.0.51] - 2026-11-29
 
 ### Verbeteringen
