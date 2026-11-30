@@ -436,6 +436,20 @@
                 xmasSetupHead: "🎄 Weihnachts-Lobby",
                 snowToggleOn: "❄ Schnee an",
                 snowToggleOff: "❄ Schnee aus",
+                musicToggleOn: "🎵 Musik an",
+                musicToggleOff: "🎵 Musik aus",
+                settingsHead: "⚙️ Einstellungen",
+                settingsDesc: "Darstellung & Weihnachts-Atmosphäre",
+                settingsXmasHint: "Schnee & Musik nur in der Weihnachtszeit (Hintergrund bis 28.12.).",
+                rateGameTitle: "⭐ Spiel bewerten",
+                rateGameDesc: "Wie gefällt dir Wahrheit oder Pflicht? (1–5 Sterne)",
+                rateGameSend: "Bewertung senden",
+                rateGameThanks: "Danke für deine Bewertung!",
+                rateGameNeedStars: "Bitte wähle 1 bis 5 Sterne.",
+                rateGameAlready: "Du hast das Spiel bereits bewertet. Danke!",
+                xmasShopBanner: "🎄 Weihnachts-Emojis – nur bis 28.12.2026 im Shop!",
+                xmasShopEnded: "Weihnachts-Aktion beendet",
+                fbOptRating: "⭐ Spiel bewerten",
                 title: "Wahrheit oder Pflicht Partyspiel 🍻🚻",
                 subtitle: "Spielt nacheinander Wahrheit oder Pflicht. Nach jeder Runde dreht sich das Rad!",
                 setupHead: "Online Lobby",
@@ -803,6 +817,20 @@
                 xmasSetupHead: "🎄 Christmas Lobby",
                 snowToggleOn: "❄ Snow on",
                 snowToggleOff: "❄ Snow off",
+                musicToggleOn: "🎵 Music on",
+                musicToggleOff: "🎵 Music off",
+                settingsHead: "⚙️ Settings",
+                settingsDesc: "Look & Christmas atmosphere",
+                settingsXmasHint: "Snow & music only during the Christmas season (background until 28 Dec).",
+                rateGameTitle: "⭐ Rate the game",
+                rateGameDesc: "How do you like Truth or Dare? (1–5 stars)",
+                rateGameSend: "Submit rating",
+                rateGameThanks: "Thanks for your rating!",
+                rateGameNeedStars: "Please choose 1 to 5 stars.",
+                rateGameAlready: "You already rated the game. Thanks!",
+                xmasShopBanner: "🎄 Christmas emojis – only until 28 Dec 2026!",
+                xmasShopEnded: "Christmas offer ended",
+                fbOptRating: "⭐ Rate the game",
                 title: "Truth or Dare Party Game 🍻🚻",
                 subtitle: "Take turns playing truth or dare. After every full round, the wheel spins!",
                 setupHead: "Online Lobby",
@@ -1176,6 +1204,20 @@
                 xmasSetupHead: "🎄 Kerstlobby",
                 snowToggleOn: "❄ Sneeuw aan",
                 snowToggleOff: "❄ Sneeuw uit",
+                musicToggleOn: "🎵 Muziek aan",
+                musicToggleOff: "🎵 Muziek uit",
+                settingsHead: "⚙️ Instellingen",
+                settingsDesc: "Weergave & kerstsfeer",
+                settingsXmasHint: "Sneeuw & muziek alleen in de kerstperiode (achtergrond tot 28-12).",
+                rateGameTitle: "⭐ Beoordeel het spel",
+                rateGameDesc: "Hoe vind je Waarheid of Durven? (1–5 sterren)",
+                rateGameSend: "Beoordeling versturen",
+                rateGameThanks: "Bedankt voor je beoordeling!",
+                rateGameNeedStars: "Kies 1 tot 5 sterren.",
+                rateGameAlready: "Je hebt het spel al beoordeeld. Bedankt!",
+                xmasShopBanner: "🎄 Kerst-emoji's – alleen tot 28-12-2026!",
+                xmasShopEnded: "Kerstactie afgelopen",
+                fbOptRating: "⭐ Beoordeel het spel",
                 title: "Waarheid of Opdracht Partyspel 🍻🚻",
                 subtitle: "Speel om de beurt waarheid of opdracht. Na elke volle ronde draait het rad!",
                 setupHead: "Online Lobby",
@@ -1776,6 +1818,15 @@
                 ? "🔑 Erstelle eine private Lobby und teile den Code mit deinen Freunden – oder tritt mit einem Code bei."
                 : "🔑 Create a private lobby and share the code with friends – or join with a code.");
             try { applyChristmasSeasonTexts(); } catch (_) {}
+            const rateLbl = document.getElementById("ui-btn-rate-label");
+            if (rateLbl) rateLbl.innerText = currentLang === "de" ? "Bewerten" : currentLang === "nl" ? "Beoordelen" : "Rate";
+            const rateTitle = document.getElementById("ui-rate-title");
+            if (rateTitle) rateTitle.innerText = t.rateGameTitle || rateTitle.innerText;
+            const rateDesc = document.getElementById("ui-rate-desc");
+            if (rateDesc) rateDesc.innerText = t.rateGameDesc || rateDesc.innerText;
+            const rateSend = document.getElementById("ui-rate-send");
+            if (rateSend) rateSend.innerText = t.rateGameSend || rateSend.innerText;
+            try { updateShopEmoteButtons(); } catch (_) {}
             const hostBtn = document.getElementById("ui-host-btn"); if (hostBtn) hostBtn.innerText = t.hostBtn;
             const lobbyInp = document.getElementById("lobby-code-input"); if (lobbyInp) lobbyInp.placeholder = t.lobbyCodeInputPlaceholder;
             const joinBtn = document.getElementById("ui-join-btn"); if (joinBtn) joinBtn.innerText = t.joinBtn;
@@ -1881,6 +1932,11 @@
             });
 
             // Footer
+            const setHead = document.getElementById("ui-settings-head"); if (setHead) setHead.innerText = t.settingsHead || setHead.innerText;
+            const setDesc = document.getElementById("ui-settings-desc"); if (setDesc) setDesc.innerText = t.settingsDesc || setDesc.innerText;
+            const setHint = document.getElementById("ui-settings-xmas-hint"); if (setHint) setHint.innerText = t.settingsXmasHint || setHint.innerText;
+            try { updateSnowToggleUI(); } catch (_) {}
+            try { updateMusicToggleUI(); } catch (_) {}
             const footerRules = document.getElementById("ui-footer-rules"); if (footerRules) footerRules.innerText = t.footerRules || (currentLang === "de" ? "Regelwerk" : currentLang === "nl" ? "Regelwerk" : "Rules");
             const footerImp = document.getElementById("ui-footer-imprint"); if (footerImp) footerImp.innerText = t.footerImprint;
             const footerPriv = document.getElementById("ui-footer-privacy"); if (footerPriv) footerPriv.innerText = t.footerPrivacy;
@@ -1998,6 +2054,35 @@
             { emoji: "🔮", key: "crystal", cost: 165, de: "Kristallkugel", en: "Crystal ball" },
             { emoji: "⚡", key: "bolt", cost: 115, de: "Blitz", en: "Lightning" }
         ];
+        /** Weihnachts-Profil-Emojis: kaufbar nur 30.11.2026–28.12.2026 (Berlin); Besitz bleibt danach nutzbar */
+        const XMAS_SHOP_EMOTES = [
+            { emoji: "🎄", key: "xmasTree", cost: 90, de: "Tannenbaum", en: "Christmas tree", nl: "Kerstboom", seasonal: "xmas2026" },
+            { emoji: "🎅", key: "santa", cost: 120, de: "Weihnachtsmann", en: "Santa", nl: "Kerstman", seasonal: "xmas2026" },
+            { emoji: "🤶", key: "mrsClaus", cost: 120, de: "Frau Claus", en: "Mrs. Claus", nl: "Kerstvrouw", seasonal: "xmas2026" },
+            { emoji: "🦌", key: "reindeer", cost: 100, de: "Rentier", en: "Reindeer", nl: "Rendier", seasonal: "xmas2026" },
+            { emoji: "⛄", key: "snowman", cost: 85, de: "Schneemann", en: "Snowman", nl: "Sneeuwpop", seasonal: "xmas2026" },
+            { emoji: "🎁", key: "gift", cost: 95, de: "Geschenk", en: "Gift", nl: "Cadeau", seasonal: "xmas2026" },
+            { emoji: "🍪", key: "cookie", cost: 70, de: "Plätzchen", en: "Cookie", nl: "Koekje", seasonal: "xmas2026" },
+            { emoji: "🔔", key: "bell", cost: 75, de: "Glocke", en: "Bell", nl: "Bel", seasonal: "xmas2026" },
+            { emoji: "❄️", key: "snowflakeE", cost: 80, de: "Schneeflocke", en: "Snowflake", nl: "Sneeuwvlok", seasonal: "xmas2026" },
+            { emoji: "🌟", key: "xmasStar", cost: 110, de: "Weihnachtsstern", en: "Holiday star", nl: "Kerstster", seasonal: "xmas2026" }
+        ];
+        function isChristmasShopSeason(d = new Date()) {
+            let key;
+            try {
+                key = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+            } catch (_) {
+                key = d.toISOString().slice(0, 10);
+            }
+            return key >= "2026-11-30" && key <= "2026-12-28";
+        }
+        function getShopEmoteCatalog() {
+            const list = PREMIUM_EMOTES.slice();
+            if (isChristmasShopSeason()) {
+                XMAS_SHOP_EMOTES.forEach(x => list.push(x));
+            }
+            return list;
+        }
         const FREE_EMOTES = ["😊", "🤩", "🥳", "😈", "🤖", "👻", "🐱", "🦊", "🐸", "💀", "🔥"];
 
         // --- IN-MEMORY CACHES ZUR PERFORMANCE-STEIGERUNG & FIREBASE-ENTLASTUNG ---
@@ -3498,6 +3583,8 @@
             fillProfileStats();
             try { updateNotifSettingsUI(); } catch (e) {}
             try { updatePresenceButtonsUI(); } catch (e) {}
+            try { updateSnowToggleUI(); } catch (e) {}
+            try { updateMusicToggleUI(); } catch (e) {}
             const modal = document.getElementById("profile-modal");
             if (modal) modal.classList.remove("hidden");
             saveActivePage({ page: "profile" });
@@ -3815,6 +3902,15 @@
                 await saveUserDataToCloud();
                 return;
             }
+            const xmasItem = XMAS_SHOP_EMOTES.find(x => x.emoji === emoji);
+            if (xmasItem && !isChristmasShopSeason()) {
+                alert(currentLang === "de"
+                    ? "Dieses Weihnachts-Emoji ist nur bis zum 28.12.2026 kaufbar."
+                    : currentLang === "nl"
+                    ? "Deze kerst-emoji is alleen tot 28-12-2026 te koop."
+                    : "This Christmas emoji is only available until 28 Dec 2026.");
+                return;
+            }
             cost = Number(cost) || 0;
             if (userCoins < cost) {
                 alert(msg("msgNotEnoughCoins", "Nicht genug Coins.", "Not enough coins."));
@@ -3865,8 +3961,8 @@
                 "🔥": t.emoteFire || "Feuer"
             };
             const premiumLabels = {};
-            PREMIUM_EMOTES.forEach(p => {
-                premiumLabels[p.emoji] = currentLang === "de" ? (p.de || p.emoji) : (p.en || p.emoji);
+            PREMIUM_EMOTES.concat(XMAS_SHOP_EMOTES).forEach(p => {
+                premiumLabels[p.emoji] = currentLang === "de" ? (p.de || p.emoji) : currentLang === "nl" ? (p.nl || p.en || p.emoji) : (p.en || p.emoji);
             });
 
             const current = avatarEmote || "😊";
@@ -3910,10 +4006,15 @@
             const grid = document.getElementById("shop-emotes-grid");
             const t = translations[currentLang] || translations.de;
             const unlockLabel = t.unlockBtn || (currentLang === "de" ? "Freischalten" : "Unlock");
-            const selectLabel = currentLang === "de" ? "Auswählen" : "Select";
+            const selectLabel = currentLang === "de" ? "Auswählen" : currentLang === "nl" ? "Kiezen" : "Select";
+            const banner = document.getElementById("ui-xmas-emote-banner");
+            if (banner) {
+                banner.classList.toggle("hidden", !isChristmasShopSeason());
+                banner.innerText = t.xmasShopBanner || "🎄 Weihnachts-Emojis – nur bis 28.12.2026 im Shop!";
+            }
             if (grid) {
                 grid.innerHTML = "";
-                PREMIUM_EMOTES.forEach(p => {
+                getShopEmoteCatalog().forEach(p => {
                     const owned = unlockedEmotes.includes(p.emoji);
                     const name = currentLang === "de" ? p.de : p.en;
                     const item = document.createElement("div");
@@ -4308,20 +4409,109 @@
             setSnowEnabled(!isSnowEnabled());
         }
         window.toggleSnowEnabled = toggleSnowEnabled;
+
+        let _wopMusicCtx = null;
+        let _wopMusicTimer = null;
+        let _wopMusicGain = null;
+        function isMusicEnabled() {
+            try {
+                return localStorage.getItem("wop_music_enabled_v1") === "1";
+            } catch (_) {
+                return false;
+            }
+        }
+        function setMusicEnabled(on) {
+            try { localStorage.setItem("wop_music_enabled_v1", on ? "1" : "0"); } catch (_) {}
+            if (on) startChristmasMusic();
+            else stopChristmasMusic();
+            try { updateMusicToggleUI(); } catch (_) {}
+        }
+        function toggleMusicEnabled() {
+            setMusicEnabled(!isMusicEnabled());
+        }
+        window.toggleMusicEnabled = toggleMusicEnabled;
+        function stopChristmasMusic() {
+            try {
+                if (_wopMusicTimer) { clearInterval(_wopMusicTimer); _wopMusicTimer = null; }
+                if (_wopMusicGain) {
+                    try { _wopMusicGain.gain.setValueAtTime(0, _wopMusicCtx.currentTime); } catch (_) {}
+                }
+                if (_wopMusicCtx) {
+                    try { _wopMusicCtx.close(); } catch (_) {}
+                    _wopMusicCtx = null;
+                    _wopMusicGain = null;
+                }
+            } catch (_) {}
+        }
+        function startChristmasMusic() {
+            stopChristmasMusic();
+            if (!isChristmasDefaultSeason() && !isChristmasSeasonUI()) return;
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                _wopMusicCtx = new AC();
+                _wopMusicGain = _wopMusicCtx.createGain();
+                _wopMusicGain.gain.value = 0.08;
+                _wopMusicGain.connect(_wopMusicCtx.destination);
+                // Einfache festliche Melodie (Web-Audio, keine externe Datei)
+                const melody = [
+                    523.25, 523.25, 523.25, 659.25, 783.99, 783.99,
+                    698.46, 659.25, 587.33, 523.25, 587.33, 659.25, 523.25
+                ];
+                let step = 0;
+                const playNote = () => {
+                    if (!_wopMusicCtx || !isMusicEnabled()) return;
+                    try {
+                        if (_wopMusicCtx.state === "suspended") _wopMusicCtx.resume();
+                        const osc = _wopMusicCtx.createOscillator();
+                        const g = _wopMusicCtx.createGain();
+                        osc.type = "triangle";
+                        osc.frequency.value = melody[step % melody.length];
+                        g.gain.value = 0.0001;
+                        const t0 = _wopMusicCtx.currentTime;
+                        g.gain.linearRampToValueAtTime(0.12, t0 + 0.03);
+                        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.45);
+                        osc.connect(g);
+                        g.connect(_wopMusicGain);
+                        osc.start(t0);
+                        osc.stop(t0 + 0.5);
+                        step++;
+                    } catch (_) {}
+                };
+                playNote();
+                _wopMusicTimer = setInterval(playNote, 520);
+            } catch (e) {
+                console.warn("Musik:", e);
+            }
+        }
+        function updateMusicToggleUI() {
+            const btn = document.getElementById("ui-music-toggle");
+            const t = (translations[currentLang] || translations.de || {});
+            if (!btn) return;
+            const season = isChristmasDefaultSeason() || isChristmasSeasonUI();
+            btn.classList.toggle("hidden", !season);
+            const on = isMusicEnabled();
+            btn.innerText = on ? (t.musicToggleOn || "🎵 Musik an") : (t.musicToggleOff || "🎵 Musik aus");
+            btn.setAttribute("aria-pressed", on ? "true" : "false");
+            btn.classList.toggle("music-toggle-on", on);
+        }
+        window.updateMusicToggleUI = updateMusicToggleUI;
+
         function updateSnowToggleUI() {
             const btn = document.getElementById("ui-snow-toggle");
             const wrap = document.getElementById("xmas-season-bar");
             const t = (translations[currentLang] || translations.de || {});
-            // Leiste: Texte bis 24.12., Schnee-Button bis 28.12. (Hintergrund-Saison)
-            const showBar = isChristmasSeasonUI() || isChristmasDefaultSeason();
-            if (wrap) wrap.classList.toggle("hidden", !showBar);
+            // Countdown-Leiste: nur Text-Saison (bis 24.12.)
+            if (wrap) wrap.classList.toggle("hidden", !isChristmasSeasonUI());
             if (btn) {
-                btn.classList.toggle("hidden", !isChristmasDefaultSeason());
+                const season = isChristmasDefaultSeason();
+                btn.classList.toggle("hidden", !season);
                 const on = isSnowEnabled();
                 btn.innerText = on ? (t.snowToggleOn || "❄ Schnee an") : (t.snowToggleOff || "❄ Schnee aus");
                 btn.setAttribute("aria-pressed", on ? "true" : "false");
                 btn.classList.toggle("snow-toggle-off", !on);
             }
+            try { updateMusicToggleUI(); } catch (_) {}
         }
         function updateChristmasCountdown() {
             const box = document.getElementById("xmas-countdown");
@@ -4378,6 +4568,10 @@
             // Schnee-Schalter: sichtbar solange Weihnachts-Hintergrund-Saison (bis 28.12.)
             updateChristmasCountdown();
             updateSnowToggleUI();
+            try {
+                if (isMusicEnabled() && (isChristmasDefaultSeason() || isChristmasSeasonUI())) startChristmasMusic();
+                else stopChristmasMusic();
+            } catch (_) {}
         }
         window.applyChristmasSeasonTexts = applyChristmasSeasonTexts;
 
@@ -5348,6 +5542,90 @@
                 matchedServerError
             };
         }
+
+        
+        let selectedGameRating = 0;
+        function setGameRatingStars(n) {
+            selectedGameRating = Math.max(0, Math.min(5, Number(n) || 0));
+            for (let i = 1; i <= 5; i++) {
+                const el = document.getElementById("rate-star-" + i);
+                if (el) {
+                    el.classList.toggle("active", i <= selectedGameRating);
+                    el.setAttribute("aria-pressed", i <= selectedGameRating ? "true" : "false");
+                }
+            }
+            const val = document.getElementById("rate-stars-value");
+            if (val) val.textContent = selectedGameRating ? (selectedGameRating + " / 5") : "—";
+        }
+        window.setGameRatingStars = setGameRatingStars;
+        function openRateGameModal() {
+            if (!myEmail) {
+                alert(msg("msgLoginFirst", "Bitte zuerst einloggen.", "Please log in first."));
+                return;
+            }
+            try {
+                if (localStorage.getItem("wop_game_rated_v1") === "1") {
+                    const t = translations[currentLang] || translations.de;
+                    alert(t.rateGameAlready || "Du hast das Spiel bereits bewertet.");
+                    return;
+                }
+            } catch (_) {}
+            selectedGameRating = 0;
+            setGameRatingStars(0);
+            const note = document.getElementById("rate-game-note");
+            if (note) note.value = "";
+            const modal = document.getElementById("rate-game-modal");
+            if (modal) modal.classList.remove("hidden");
+        }
+        window.openRateGameModal = openRateGameModal;
+        function closeRateGameModal() {
+            document.getElementById("rate-game-modal")?.classList.add("hidden");
+        }
+        window.closeRateGameModal = closeRateGameModal;
+        async function submitGameRating() {
+            const t = translations[currentLang] || translations.de;
+            if (!myEmail) {
+                alert(msg("msgLoginFirst", "Bitte zuerst einloggen.", "Please log in first."));
+                return;
+            }
+            if (selectedGameRating < 1 || selectedGameRating > 5) {
+                alert(t.rateGameNeedStars || "Bitte wähle 1 bis 5 Sterne.");
+                return;
+            }
+            try {
+                if (localStorage.getItem("wop_game_rated_v1") === "1") {
+                    alert(t.rateGameAlready || "Bereits bewertet.");
+                    closeRateGameModal();
+                    return;
+                }
+            } catch (_) {}
+            const note = (document.getElementById("rate-game-note")?.value || "").trim();
+            const text = "Sterne: " + selectedGameRating + "/5" + (note ? " — " + note : "");
+            try {
+                const res = await fetch("/api/feedback", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        email: myEmail,
+                        name: myName,
+                        author: myName,
+                        type: "rating",
+                        text: text,
+                        errorCode: "",
+                        analysis: "rating=" + selectedGameRating,
+                        meta: { rating: selectedGameRating, note: note }
+                    })
+                });
+                if (!res.ok) throw new Error("rating failed");
+                try { localStorage.setItem("wop_game_rated_v1", "1"); } catch (_) {}
+                closeRateGameModal();
+                alert(t.rateGameThanks || "Danke für deine Bewertung!");
+            } catch (e) {
+                console.warn(e);
+                alert(currentLang === "de" ? "Senden fehlgeschlagen." : "Could not send rating.");
+            }
+        }
+        window.submitGameRating = submitGameRating;
 
         function openFeedbackModal() {
             document.getElementById("feedback-text-input").value = "";
