@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.52"></script>
+    <script src="js/wop-socket-client.js?v=2.0.54"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.52">
+    <link rel="stylesheet" href="css/style.css?v=2.0.54">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.52">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.54">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -273,6 +273,7 @@
             <div class="box-section shop-panel" id="shop-panel-emotes" style="padding:8px;">
                 <h4 id="ui-profile-emotes-head" style="margin: 0 0 6px 0; color: #c084fc; font-size: 13px;">🙂 Profil-Emojis</h4>
                 <p id="ui-profile-emotes-desc" style="font-size:11px; color:#aaa; margin:0 0 8px 0;">Kaufe Emojis und wähle sie im Profil als dein Avatar-Emoji.</p>
+                <p id="ui-xmas-emote-banner" class="xmas-emote-banner hidden">🎄 Weihnachts-Emojis – nur bis 28.12.2026 im Shop!</p>
                 <div class="shop-grid shop-grid-emotes" id="shop-emotes-grid"></div>
             </div>
 
@@ -545,6 +546,16 @@
                 <p id="ui-presence-hint" style="font-size:11px;color:#94a3b8;margin:8px 0 0 0;"></p>
             </div>
 
+            <div class="box-section" id="profile-settings-box" style="padding:10px; margin-top:10px;">
+                <h4 id="ui-settings-head" style="margin:0 0 6px 0; color:#fbbf24; font-size:13px;">⚙️ Einstellungen</h4>
+                <p id="ui-settings-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Darstellung & Weihnachts-Atmosphäre</p>
+                <div class="profile-settings-row">
+                    <button type="button" id="ui-snow-toggle" class="btn-blue settings-toggle-btn" onclick="toggleSnowEnabled()" aria-pressed="true">❄ Schnee an</button>
+                    <button type="button" id="ui-music-toggle" class="btn-blue settings-toggle-btn" onclick="toggleMusicEnabled()" aria-pressed="false">🎵 Musik aus</button>
+                </div>
+                <p id="ui-settings-xmas-hint" style="font-size:11px;color:#94a3b8;margin:8px 0 0 0;">Schnee & Musik nur während der Weihnachtszeit (Hintergrund bis 28.12.).</p>
+            </div>
+
             <div class="box-section" id="notif-settings-box" style="padding:10px; margin-top:10px;">
                 <h4 id="ui-notif-head" style="margin:0 0 6px 0; color:#a78bfa; font-size:13px;">🔔 Benachrichtigungen</h4>
                 <p id="ui-notif-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Auch bei geschlossener / im Hintergrund laufender App (wenn erlaubt und als PWA installiert): z. B. neue Privatnachrichten. Bitte „Zum Startbildschirm hinzufügen“ / installieren und Benachrichtigungen erlauben.</p>
@@ -645,6 +656,7 @@
             <select id="feedback-type" style="font-size: 13px; padding: 8px;">
                 <option value="bug" id="ui-fb-opt-bug">🐛 Bug / Fehler</option>
                 <option value="improvement" id="ui-fb-opt-imp">💡 Verbesserung / Feature-Wunsch</option>
+                <option value="rating" id="ui-fb-opt-rating">⭐ Spiel bewerten</option>
             </select>
 
             <label id="ui-fb-msg-label" style="font-size:12px; color:#ccc; margin-top:6px; display:block;">Nachricht:</label>
@@ -657,6 +669,28 @@
             <div style="display: flex; gap: 8px; margin-top: 10px; justify-content: space-between;">
                 <button class="btn-green" onclick="submitFeedback()" id="ui-fb-send-btn" style="flex:1; padding: 8px; font-size: 13px;">Absenden</button>
                 <button class="btn-blue" onclick="closeFeedbackModal()" id="ui-fb-close-btn" style="flex:1; padding: 8px; font-size: 13px;">Schließen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SPIEL BEWERTEN -->
+    <div id="rate-game-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width:400px;">
+            <h2 id="ui-rate-title" style="color:var(--accent-color);margin-top:0;font-size:1.2rem;">⭐ Spiel bewerten</h2>
+            <p id="ui-rate-desc" style="font-size:13px;color:#ccc;margin:0 0 12px 0;">Wie gefällt dir Wahrheit oder Pflicht? (1–5 Sterne)</p>
+            <div id="rate-stars" class="rate-stars" role="group" aria-label="Sterne">
+                <button type="button" id="rate-star-1" class="rate-star-btn" onclick="setGameRatingStars(1)" aria-label="1 Stern">★</button>
+                <button type="button" id="rate-star-2" class="rate-star-btn" onclick="setGameRatingStars(2)" aria-label="2 Sterne">★</button>
+                <button type="button" id="rate-star-3" class="rate-star-btn" onclick="setGameRatingStars(3)" aria-label="3 Sterne">★</button>
+                <button type="button" id="rate-star-4" class="rate-star-btn" onclick="setGameRatingStars(4)" aria-label="4 Sterne">★</button>
+                <button type="button" id="rate-star-5" class="rate-star-btn" onclick="setGameRatingStars(5)" aria-label="5 Sterne">★</button>
+            </div>
+            <p style="text-align:center;margin:8px 0 12px;color:#fbbf24;font-weight:600;"><span id="rate-stars-value">—</span></p>
+            <label for="rate-game-note" id="ui-rate-note-label" style="font-size:12px;color:#ccc;">Optionaler Kommentar</label>
+            <textarea id="rate-game-note" rows="2" placeholder="Was gefällt dir / was fehlt?" style="font-size:13px;width:100%;margin-bottom:12px;"></textarea>
+            <div style="display:flex;gap:8px;">
+                <button type="button" class="btn-green" style="flex:1;padding:8px;" onclick="submitGameRating()" id="ui-rate-send">Bewertung senden</button>
+                <button type="button" class="btn-blue" style="flex:1;padding:8px;" onclick="closeRateGameModal()" id="ui-rate-close">Schließen</button>
             </div>
         </div>
     </div>
@@ -678,6 +712,7 @@
                     <button type="button" id="admin-fb-filter-all" class="admin-fb-filter active" onclick="setAdminFeedbackFilter('all')">Alle</button>
                     <button type="button" id="admin-fb-filter-bug" class="admin-fb-filter" onclick="setAdminFeedbackFilter('bug')">Bugs</button>
                     <button type="button" id="admin-fb-filter-improvement" class="admin-fb-filter" onclick="setAdminFeedbackFilter('improvement')">Vorschläge</button>
+                    <button type="button" id="admin-fb-filter-rating" class="admin-fb-filter" onclick="setAdminFeedbackFilter('rating')">⭐ Bewertungen</button>
                 </div>
                 <div id="admin-feedback-list"></div>
             </div>
@@ -789,6 +824,7 @@
                 <button id="btn-admin-panel" class="hud-btn hud-btn-danger hidden" onclick="window.openAdminModal&&openAdminModal()">🛡️ <span id="ui-btn-admin-label">Admin</span></button>
                 <button id="ui-btn-leaderboard" class="hud-btn hud-btn-green" onclick="openLeaderboard()">🏆 <span id="ui-btn-lb-label">Rangliste</span></button>
                 <button id="ui-btn-feedback" class="hud-btn hud-btn-teal" onclick="openFeedbackModal()">📝 <span id="ui-btn-fb-label">Feedback</span></button>
+                <button id="ui-btn-rate-game" class="hud-btn hud-btn-gold" onclick="openRateGameModal()">⭐ <span id="ui-btn-rate-label">Bewerten</span></button>
             </div>
         </div>
 
@@ -814,7 +850,6 @@
                 <span id="xmas-countdown-label">Bis Heiligabend</span>
                 <strong id="xmas-countdown-value">—</strong>
             </div>
-            <button type="button" id="ui-snow-toggle" class="snow-toggle-btn" onclick="toggleSnowEnabled()" aria-pressed="true">❄ Schnee an</button>
         </div>
 
         <!-- SETUP (LOBBY) – nur private Lobbys -->
@@ -1051,9 +1086,9 @@
     </div>
 
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.52"></script>
+    <script src="js/sileo-bundle.js?v=2.0.54"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.52"></script>
+    <script src="js/app.js?v=2.0.54"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
