@@ -136,13 +136,14 @@
         .wop-snowflake {
             position: absolute;
             top: -12px;
-            color: rgba(255, 255, 255, 0.85);
-            text-shadow: 0 0 6px rgba(255,255,255,0.45);
+            color: rgba(255, 255, 255, 0.92);
+            text-shadow: 0 0 8px rgba(255,255,255,0.55), 0 0 2px rgba(255,255,255,0.8);
             user-select: none;
             will-change: transform;
             animation-name: wop-snow-fall;
             animation-timing-function: linear;
             animation-iteration-count: infinite;
+            filter: drop-shadow(0 0 1px rgba(255,255,255,0.4));
         }
         @keyframes wop-snow-fall {
             0%   { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
@@ -3134,4 +3135,55 @@ body:not(.wop-authed) #app-bottom-nav {
 .advent-confirm-btn:disabled {
   opacity: 0.7;
   cursor: wait;
+}
+
+
+/* Weihnachts-Saison: Countdown + Schnee-Schalter */
+.xmas-season-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: 0 0 12px 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.18), rgba(22, 101, 52, 0.16));
+    border: 1px solid rgba(251, 191, 36, 0.28);
+}
+.xmas-season-bar.hidden { display: none !important; }
+.xmas-greeting {
+    width: 100%;
+    margin: 0;
+    font-size: 13px;
+    color: #fde68a;
+    font-weight: 600;
+}
+.xmas-greeting.hidden { display: none !important; }
+.xmas-countdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #fef3c7;
+}
+.xmas-countdown.hidden { display: none !important; }
+.xmas-countdown-icon { font-size: 18px; }
+#xmas-countdown-value {
+    color: #fbbf24;
+    font-size: 14px;
+}
+.snow-toggle-btn {
+    margin-left: auto;
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+    width: auto !important;
+    border-radius: 999px !important;
+    background: rgba(255,255,255,0.12) !important;
+    border: 1px solid rgba(255,255,255,0.22) !important;
+    color: #e2e8f0 !important;
+    cursor: pointer;
+}
+.snow-toggle-btn.snow-toggle-off {
+    opacity: 0.75;
+    background: rgba(0,0,0,0.25) !important;
 }
