@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.63"></script>
+    <script src="js/wop-socket-client.js?v=2.0.64"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.63">
+    <link rel="stylesheet" href="css/style.css?v=2.0.64">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.63">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.64">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -1046,6 +1046,10 @@
         <div class="modal-content" style="max-width:420px;">
             <h2 id="ui-status-settings-title" style="color: var(--accent-color); margin-top:0; font-size:1.2rem;">⚙️ Mein Status einstellen</h2>
             <p id="ui-status-settings-desc" style="font-size:12px; color:#ccc; margin:0 0 12px 0;">Stelle deine aktuellen Werte ein – sie werden live an die Lobby gesendet.</p>
+            <div id="status-player-select-wrap" style="margin:0 0 12px 0;">
+                <label for="status-player-select" id="ui-status-player-label" style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">Status für Spieler</label>
+                <select id="status-player-select" onchange="onStatusPlayerSelectChange()" style="width:100%;padding:8px;border-radius:10px;font-size:13px;"></select>
+            </div>
 
             <div style="font-size:12px;margin-bottom:10px;">
                 <label id="ui-toilet-label" for="toilet-level">💧 Blasenfüllstand / Pipi: <span id="toilet-level-value">0%</span></label>
@@ -1113,9 +1117,9 @@
     </div>
 
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.63"></script>
+    <script src="js/sileo-bundle.js?v=2.0.64"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.63"></script>
+    <script src="js/app.js?v=2.0.64"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
