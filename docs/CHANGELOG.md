@@ -4,6 +4,19 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.64] - 2026-11-30
+
+### Bugfixes / Verbesserungen
+- **Status-Modal:** kein Hintergrund-Scrollen mehr; bei mehreren Spielern auf einem Gerät Status **pro Name** wählbar (Dropdown).
+- **Reload mitten im Spiel:** Setup/„Lobby erstellen“ erscheint nicht mehr; Session speichert `gameStarted`/`phase`, Restore setzt die laufende Runde fort.
+- **Chat:** Doppelte Nachrichten nach Reload reduziert (Dedupe + sauberer Restore).
+
+### Misc
+- Version **2.0.64**; `?v=2.0.64`; SW **`wop-party-v40`**.
+
+---
+
+
 ## [2.0.63] - 2026-11-30
 
 ### Neue Funktionen

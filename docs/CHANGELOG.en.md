@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.64] - 2026-11-30
+
+### Bugfixes
+- Status modal scroll lock; per-player status on shared device; reload resumes game without lobby-create screen; chat dedupe.
+
+### Misc
+- Version **2.0.64**; SW **`wop-party-v40`**.
+
+---
+
+
 ## [2.0.63] - 2026-11-30
 
 ### Features
