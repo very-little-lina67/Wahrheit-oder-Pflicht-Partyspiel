@@ -438,6 +438,8 @@
                 snowToggleOff: "❄ Schnee aus",
                 musicToggleOn: "🎵 Musik an",
                 musicToggleOff: "🎵 Musik aus",
+                musicNext: "⏭ Nächster Titel",
+                musicNowPlaying: "▶",
                 settingsHead: "⚙️ Einstellungen",
                 settingsDesc: "Darstellung & Weihnachts-Atmosphäre",
                 settingsXmasHint: "Schnee & Musik nur in der Weihnachtszeit (Hintergrund bis 28.12.).",
@@ -819,6 +821,8 @@
                 snowToggleOff: "❄ Snow off",
                 musicToggleOn: "🎵 Music on",
                 musicToggleOff: "🎵 Music off",
+                musicNext: "⏭ Next track",
+                musicNowPlaying: "▶",
                 settingsHead: "⚙️ Settings",
                 settingsDesc: "Look & Christmas atmosphere",
                 settingsXmasHint: "Snow & music only during the Christmas season (background until 28 Dec).",
@@ -1206,6 +1210,8 @@
                 snowToggleOff: "❄ Sneeuw uit",
                 musicToggleOn: "🎵 Muziek aan",
                 musicToggleOff: "🎵 Muziek uit",
+                musicNext: "⏭ Volgend nummer",
+                musicNowPlaying: "▶",
                 settingsHead: "⚙️ Instellingen",
                 settingsDesc: "Weergave & kerstsfeer",
                 settingsXmasHint: "Sneeuw & muziek alleen in de kerstperiode (achtergrond tot 28-12).",
@@ -4410,14 +4416,16 @@
         }
         window.toggleSnowEnabled = toggleSnowEnabled;
 
-        let _wopMusicCtx = null;
-        let _wopMusicTimer = null;
-        let _wopMusicGain = null;
-        let _wopMusicStep = 0;
-        const WOP_XMAS_MELODY = [
-            523.25, 523.25, 523.25, 659.25, 783.99, 783.99,
-            698.46, 659.25, 587.33, 523.25, 587.33, 659.25, 523.25,
-            523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 523.25
+        // Weihnachts-Playlist: echte MP3s (Internet Archive / Public Domain) – kein Spotify (nicht steuerbar ohne Login/Werbung)
+        let _wopAudio = null;
+        let _wopTrackIndex = 0;
+        const WOP_XMAS_PLAYLIST = [
+            { title: "Christmas Time Is Here", url: "https://archive.org/download/FreeChristmasMusic/ChristmasTimeIsHere.mp3" },
+            { title: "Come All Ye Shepherds", url: "https://archive.org/download/FreeChristmasMusic/ComeAllYeShepherds.mp3" },
+            { title: "God Rest Ye Merry Gentlemen", url: "https://archive.org/download/FreeChristmasMusic/GodRestYeMerryGentlemen.mp3" },
+            { title: "Angels We Have Heard On High", url: "https://archive.org/download/Christmas_Hymns/Angels_We_Have_Heard_On_High_V1_240829_23.mp3" },
+            { title: "Away In The Manger", url: "https://archive.org/download/Christmas_Hymns/Away_In_The_Manger_V1_240824_17.mp3" },
+            { title: "Go Tell It On The Mountain", url: "https://archive.org/download/Christmas_Hymns/Go_Tell_It_On_The_Mtn_V1_240821_18.mp3" }
         ];
         function isMusicEnabled() {
             try {
@@ -4428,12 +4436,8 @@
         }
         function setMusicEnabled(on) {
             try { localStorage.setItem("wop_music_enabled_v1", on ? "1" : "0"); } catch (_) {}
-            if (on) {
-                // Wichtig: Start im gleichen User-Gesture (Tap), sonst blockiert Mobile den AudioContext
-                startChristmasMusic();
-            } else {
-                stopChristmasMusic();
-            }
+            if (on) startChristmasMusic();
+            else stopChristmasMusic();
             try { updateMusicToggleUI(); } catch (_) {}
         }
         function toggleMusicEnabled() {
@@ -4442,100 +4446,118 @@
         window.toggleMusicEnabled = toggleMusicEnabled;
         function stopChristmasMusic() {
             try {
-                if (_wopMusicTimer) {
-                    clearInterval(_wopMusicTimer);
-                    _wopMusicTimer = null;
-                }
-                if (_wopMusicCtx) {
-                    try {
-                        if (_wopMusicGain) _wopMusicGain.gain.value = 0;
-                    } catch (_) {}
-                    const ctx = _wopMusicCtx;
-                    _wopMusicCtx = null;
-                    _wopMusicGain = null;
-                    try {
-                        if (ctx.state !== "closed") ctx.close();
-                    } catch (_) {}
+                if (_wopAudio) {
+                    _wopAudio.pause();
+                    try { _wopAudio.removeAttribute("src"); _wopAudio.load(); } catch (_) {}
                 }
             } catch (_) {}
+            const nowEl = document.getElementById("ui-music-now");
+            if (nowEl) nowEl.textContent = "";
         }
-        function _wopPlayMusicNote() {
-            if (!_wopMusicCtx || !isMusicEnabled()) return;
-            try {
-                if (_wopMusicCtx.state === "suspended") {
-                    _wopMusicCtx.resume().catch(function () {});
-                }
-                if (_wopMusicCtx.state === "closed") return;
-                const osc = _wopMusicCtx.createOscillator();
-                const g = _wopMusicCtx.createGain();
-                osc.type = "sine";
-                osc.frequency.value = WOP_XMAS_MELODY[_wopMusicStep % WOP_XMAS_MELODY.length];
-                const t0 = _wopMusicCtx.currentTime;
-                // Nur lineare Ramps – stabiler auf Mobile als exponentialRamp
-                g.gain.setValueAtTime(0.0001, t0);
-                g.gain.linearRampToValueAtTime(0.35, t0 + 0.04);
-                g.gain.linearRampToValueAtTime(0.22, t0 + 0.2);
-                g.gain.linearRampToValueAtTime(0.0001, t0 + 0.55);
-                osc.connect(g);
-                g.connect(_wopMusicGain || _wopMusicCtx.destination);
-                osc.start(t0);
-                osc.stop(t0 + 0.58);
-                _wopMusicStep++;
-            } catch (e) {
-                console.warn("Musik-Note:", e);
-            }
+        function _wopEnsureAudio() {
+            if (_wopAudio) return _wopAudio;
+            const a = new Audio();
+            a.preload = "auto";
+            a.volume = 0.6;
+            a.crossOrigin = "anonymous";
+            a.addEventListener("ended", function () {
+                if (!isMusicEnabled()) return;
+                _wopTrackIndex = (_wopTrackIndex + 1) % WOP_XMAS_PLAYLIST.length;
+                _wopPlayTrack(_wopTrackIndex);
+            });
+            a.addEventListener("error", function () {
+                console.warn("Musik-Track Fehler, nächster Titel…");
+                if (!isMusicEnabled()) return;
+                _wopTrackIndex = (_wopTrackIndex + 1) % WOP_XMAS_PLAYLIST.length;
+                setTimeout(function () { _wopPlayTrack(_wopTrackIndex); }, 400);
+            });
+            a.addEventListener("playing", function () {
+                try { updateMusicNowPlaying(); } catch (_) {}
+            });
+            _wopAudio = a;
+            return a;
         }
-        function startChristmasMusic() {
-            stopChristmasMusic();
-            if (!isChristmasDefaultSeason() && !isChristmasSeasonUI()) {
-                console.warn("Musik: außerhalb der Weihnachtszeit");
+        function updateMusicNowPlaying() {
+            const nowEl = document.getElementById("ui-music-now");
+            if (!nowEl) return;
+            if (!isMusicEnabled() || !_wopAudio || _wopAudio.paused) {
+                nowEl.textContent = "";
                 return;
             }
+            const track = WOP_XMAS_PLAYLIST[_wopTrackIndex];
+            const t = (translations[currentLang] || translations.de || {});
+            nowEl.textContent = track
+                ? ((t.musicNowPlaying || "▶") + " " + track.title)
+                : "";
+        }
+        function _wopPlayTrack(index) {
+            if (!isMusicEnabled()) return;
+            if (!isChristmasDefaultSeason() && !isChristmasSeasonUI()) return;
+            const list = WOP_XMAS_PLAYLIST;
+            if (!list.length) return;
+            _wopTrackIndex = ((index % list.length) + list.length) % list.length;
+            const track = list[_wopTrackIndex];
+            const a = _wopEnsureAudio();
             try {
-                const AC = window.AudioContext || window.webkitAudioContext;
-                if (!AC) {
-                    console.warn("Musik: AudioContext nicht verfügbar");
-                    return;
-                }
-                _wopMusicCtx = new AC();
-                _wopMusicGain = _wopMusicCtx.createGain();
-                _wopMusicGain.gain.value = 0.45;
-                _wopMusicGain.connect(_wopMusicCtx.destination);
-                _wopMusicStep = 0;
-
-                const kickOff = function () {
-                    if (!_wopMusicCtx || !isMusicEnabled()) return;
-                    _wopPlayMusicNote();
-                    if (_wopMusicTimer) clearInterval(_wopMusicTimer);
-                    _wopMusicTimer = setInterval(_wopPlayMusicNote, 480);
-                };
-
-                // Mobile: Context oft "suspended" bis resume() nach User-Tap
-                if (_wopMusicCtx.state === "suspended") {
-                    _wopMusicCtx.resume().then(kickOff).catch(function (err) {
-                        console.warn("Musik resume:", err);
-                        // Trotzdem versuchen
-                        kickOff();
+                a.pause();
+                a.src = track.url;
+                a.load();
+                const p = a.play();
+                if (p && typeof p.then === "function") {
+                    p.then(function () {
+                        try { updateMusicNowPlaying(); } catch (_) {}
+                    }).catch(function (err) {
+                        console.warn("Musik play() blockiert:", err);
+                        // Einmal kurz warten und erneut versuchen (manche Browser brauchen 2. Anstoß)
+                        setTimeout(function () {
+                            if (!isMusicEnabled()) return;
+                            a.play().catch(function (e2) {
+                                console.warn("Musik play Retry fehlgeschlagen:", e2);
+                            });
+                        }, 250);
                     });
-                } else {
-                    kickOff();
                 }
+                try { updateMusicNowPlaying(); } catch (_) {}
             } catch (e) {
                 console.warn("Musik:", e);
             }
         }
+        function startChristmasMusic() {
+            if (!isChristmasDefaultSeason() && !isChristmasSeasonUI()) {
+                console.warn("Musik: außerhalb der Weihnachtszeit");
+                return;
+            }
+            _wopPlayTrack(_wopTrackIndex || 0);
+        }
+        function nextChristmasTrack() {
+            if (!isMusicEnabled()) {
+                setMusicEnabled(true);
+                return;
+            }
+            _wopTrackIndex = (_wopTrackIndex + 1) % WOP_XMAS_PLAYLIST.length;
+            _wopPlayTrack(_wopTrackIndex);
+        }
         window.startChristmasMusic = startChristmasMusic;
         window.stopChristmasMusic = stopChristmasMusic;
+        window.nextChristmasTrack = nextChristmasTrack;
+
         function updateMusicToggleUI() {
             const btn = document.getElementById("ui-music-toggle");
+            const nextBtn = document.getElementById("ui-music-next");
             const t = (translations[currentLang] || translations.de || {});
-            if (!btn) return;
             const season = isChristmasDefaultSeason() || isChristmasSeasonUI();
-            btn.classList.toggle("hidden", !season);
-            const on = isMusicEnabled();
-            btn.innerText = on ? (t.musicToggleOn || "🎵 Musik an") : (t.musicToggleOff || "🎵 Musik aus");
-            btn.setAttribute("aria-pressed", on ? "true" : "false");
-            btn.classList.toggle("music-toggle-on", on);
+            if (btn) {
+                btn.classList.toggle("hidden", !season);
+                const on = isMusicEnabled();
+                btn.innerText = on ? (t.musicToggleOn || "🎵 Musik an") : (t.musicToggleOff || "🎵 Musik aus");
+                btn.setAttribute("aria-pressed", on ? "true" : "false");
+                btn.classList.toggle("music-toggle-on", on);
+            }
+            if (nextBtn) {
+                nextBtn.classList.toggle("hidden", !season);
+                nextBtn.innerText = t.musicNext || "⏭ Nächster Titel";
+            }
+            try { updateMusicNowPlaying(); } catch (_) {}
         }
         window.updateMusicToggleUI = updateMusicToggleUI;
 
