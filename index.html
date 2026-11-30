@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.55"></script>
+    <script src="js/wop-socket-client.js?v=2.0.56"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.55">
+    <link rel="stylesheet" href="css/style.css?v=2.0.56">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.55">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.56">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -552,7 +552,9 @@
                 <div class="profile-settings-row">
                     <button type="button" id="ui-snow-toggle" class="btn-blue settings-toggle-btn" onclick="toggleSnowEnabled()" aria-pressed="true">❄ Schnee an</button>
                     <button type="button" id="ui-music-toggle" class="btn-blue settings-toggle-btn" onclick="toggleMusicEnabled()" aria-pressed="false">🎵 Musik aus</button>
+                    <button type="button" id="ui-music-next" class="btn-blue settings-toggle-btn" onclick="nextChristmasTrack()">⏭ Nächster Titel</button>
                 </div>
+                <p id="ui-music-now" style="font-size:11px;color:#fde68a;margin:6px 0 0 0;min-height:16px;"></p>
                 <p id="ui-settings-xmas-hint" style="font-size:11px;color:#94a3b8;margin:8px 0 0 0;">Schnee & Musik nur während der Weihnachtszeit (Hintergrund bis 28.12.).</p>
             </div>
 
@@ -1086,9 +1088,9 @@
     </div>
 
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.55"></script>
+    <script src="js/sileo-bundle.js?v=2.0.56"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.55"></script>
+    <script src="js/app.js?v=2.0.56"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
