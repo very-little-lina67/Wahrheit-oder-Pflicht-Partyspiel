@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.63] - 2026-11-30
+
+### Features
+- Admin last restart time; 14-day IP history; dedicated Ratings tab; centered countdown with tree next to label.
+
+### Misc
+- Version **2.0.63**; SW **`wop-party-v39`**.
+
+---
+
+
 ## [2.0.62] - 2026-11-30
 
 ### Bugfixes

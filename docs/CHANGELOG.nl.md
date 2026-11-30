@@ -4,6 +4,17 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.63] - 2026-11-30
+
+### Functies
+- Admin laatste herstart; IP-historie 14 dagen; tab Beoordelingen; gecentreerde aftelling.
+
+### Overig
+- Versie **2.0.63**; SW **`wop-party-v39`**.
+
+---
+
+
 ## [2.0.62] - 2026-11-30
 
 ### Bugfixes

@@ -4,6 +4,20 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.63] - 2026-11-30
+
+### Neue Funktionen
+- **Admin: Letzter App-Neustart** inkl. Laufzeit (Server-Startzeit, deutsche Anzeige).
+- **IP-Historie 14 Tage:** Jeder Login speichert die IP; Einträge älter als 14 Tage werden automatisch gelöscht. Im Admin sichtbar (maskiert) + „Selbe IP wie …“.
+- **Admin-Tab „⭐ Bewertungen“:** eigene Seite für Sterne-Bewertungen (nicht mehr unter Feedback/Vorschläge); Durchschnitt + Karten.
+- **Countdown:** alles zentriert; Tannenbaum neben „Bis Heiligabend“.
+
+### Misc
+- Version **2.0.63**; `?v=2.0.63`; SW **`wop-party-v39`**.
+
+---
+
+
 ## [2.0.62] - 2026-11-30
 
 ### Bugfixes
