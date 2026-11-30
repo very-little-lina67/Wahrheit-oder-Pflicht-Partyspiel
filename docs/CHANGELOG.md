@@ -4,7 +4,7 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
-## [2.0.52] - 2026-11-30
+## [2.0.53] - 2026-11-30
 
 ### Neue Funktionen / Feinschliff Weihnachten
 - **Countdown bis Heiligabend** auf dem Home-Screen (bis 24.12.2026).
