@@ -4669,6 +4669,23 @@
                 myEmail = savedEmail;
                 myName = savedName;
                 await loadUserDataFromCloud();
+                // Lobby-Session VOR showLoggedInState prüfen – sonst blinkt „Lobby erstellen“
+                const savedLobby = getSavedLobbySession();
+                if (savedLobby && savedLobby.code) {
+                    activeLobbyCode = String(savedLobby.code).toLowerCase();
+                    window.activeLobbyCode = activeLobbyCode;
+                    isHost = savedLobby.role === "host";
+                    isSpectator = !!savedLobby.isSpectator || savedLobby.role === "spectator";
+                    restoringLobby = true;
+                    if (savedLobby.gameStarted) {
+                        gameStarted = true;
+                        gamePhase = savedLobby.phase || "wop";
+                    }
+                    try {
+                        document.getElementById("setup")?.classList.add("hidden");
+                        document.getElementById("auth-modal")?.classList.add("hidden");
+                    } catch (_) {}
+                }
                 showLoggedInState();
                 startOnlineHeartbeat();
                 listenForInvitations();
@@ -4678,20 +4695,11 @@
                 loadFriendsData();
                 listenForFriendRequests();
 
-                // Nach einem Reload automatisch in die vorhandene Lobby zurück.
-                // Spieler/Status kommen aus Firebase – hier NICHT neu in die Liste schreiben.
-                const savedLobby = getSavedLobbySession();
                 if (savedLobby && savedLobby.code) {
-                    activeLobbyCode = String(savedLobby.code).toLowerCase();
-                    window.activeLobbyCode = activeLobbyCode;
-                    isHost = savedLobby.role === "host";
-                    isSpectator = !!savedLobby.isSpectator || savedLobby.role === "spectator";
-                    restoringLobby = true;
                     try { restoreLobbyChat(activeLobbyCode); } catch (_) {}
                     setTimeout(() => reconnectLobby(), 250);
                 }
 
-                // Vorherige aktive Seite nach Reload verlässlich wiederherstellen!
                 try {
                     restoreActivePage();
                 } catch (e) {
@@ -5197,9 +5205,12 @@
             document.getElementById("auth-modal").classList.add("hidden");
             document.getElementById("account-modal")?.classList.add("hidden");
             document.getElementById("profile-modal")?.classList.add("hidden");
-            // Bei Lobby-Restore bleibt Setup versteckt (applyGameState steuert die UI)
-            if (!restoringLobby && !gameStarted && !activeLobbyCode) {
+            // Bei Lobby-Restore / laufendem Spiel bleibt Setup versteckt
+            const hasSession = !!(activeLobbyCode || restoringLobby || gameStarted || (typeof getSavedLobbySession === "function" && getSavedLobbySession()));
+            if (!hasSession) {
                 document.getElementById("setup")?.classList.remove("hidden");
+            } else {
+                document.getElementById("setup")?.classList.add("hidden");
             }
             try {
                 document.documentElement.classList.add("wop-authed");
@@ -8122,6 +8133,8 @@
                 role: isHost ? "host" : (isSpectator ? "spectator" : "client"),
                 isSpectator: !!isSpectator,
                 name: myName,
+                gameStarted: !!gameStarted,
+                phase: gamePhase || (gameStarted ? "wop" : "lobby"),
                 savedAt: Date.now()
             };
             try {
@@ -8372,6 +8385,13 @@
 
             gamePhase = phase;
             gameStarted = started;
+            if (started || phase === "wop" || phase === "wheel") {
+                try {
+                    document.getElementById("setup")?.classList.add("hidden");
+                    document.getElementById("lobby-wait-box")?.classList.remove("hidden");
+                } catch (_) {}
+            }
+            try { saveLobbySession(); } catch (_) {}
             if (typeof data.chatFilterEnabled === "boolean") {
                 chatFilterEnabled = data.chatFilterEnabled;
                 try { localStorage.setItem("wop_chat_filter_v1", chatFilterEnabled ? "1" : "0"); } catch (e) {}
@@ -9455,9 +9475,53 @@
             sel.value = stillThere ? prev : "all";
         }
 
-        function openStatusSettingsModal() {
-            // Aktuelle Werte aus playerStatuses in die Slider übernehmen
-            const st = playerStatuses[myName] || {};
+        function getControllableStatusPlayers() {
+            const list = [];
+            const seen = new Set();
+            const add = (name) => {
+                const n = String(name || "").trim();
+                if (!n || seen.has(n.toLowerCase())) return;
+                seen.add(n.toLowerCase());
+                list.push(n);
+            };
+            add(myName);
+            (players || []).forEach(p => {
+                const name = typeof p === "string" ? p : (p && p.name);
+                if (!name) return;
+                if (typeof p === "object" && p.isLocal) {
+                    // Lokale Sitze auf diesem Gerät: Owner = ich
+                    if (!p.localOwner || namesEqual(p.localOwner, myName) || namesEqual(p.localOwnerEmail, myEmail)) {
+                        add(name);
+                    }
+                }
+            });
+            return list;
+        }
+        function getSelectedStatusPlayerName() {
+            const sel = document.getElementById("status-player-select");
+            const v = (sel && sel.value) || myName;
+            return String(v || myName || "").trim();
+        }
+        function fillStatusPlayerSelect(preferred) {
+            const sel = document.getElementById("status-player-select");
+            const wrap = document.getElementById("status-player-select-wrap");
+            if (!sel) return;
+            const opts = getControllableStatusPlayers();
+            sel.innerHTML = "";
+            opts.forEach(name => {
+                const o = document.createElement("option");
+                o.value = name;
+                o.textContent = name;
+                sel.appendChild(o);
+            });
+            const want = preferred && opts.some(n => namesEqual(n, preferred))
+                ? preferred
+                : (opts.includes(myName) ? myName : opts[0]);
+            if (want) sel.value = want;
+            if (wrap) wrap.style.display = opts.length > 1 ? "" : "none";
+        }
+        function loadStatusSlidersForPlayer(playerName) {
+            const st = playerStatuses[playerName] || {};
             ["toilet", "horny", "alcohol", "thirst", "energy"].forEach(kind => {
                 const input = document.getElementById(kind + "-level");
                 if (input) {
@@ -9465,12 +9529,51 @@
                 }
             });
             updateOwnStatusPreview();
-            document.getElementById("status-settings-modal")?.classList.remove("hidden");
+        }
+        function onStatusPlayerSelectChange() {
+            loadStatusSlidersForPlayer(getSelectedStatusPlayerName());
+        }
+        window.onStatusPlayerSelectChange = onStatusPlayerSelectChange;
+
+        function setModalScrollLock(on) {
+            try {
+                if (on) {
+                    if (!document.body.dataset.wopScrollY) {
+                        document.body.dataset.wopScrollY = String(window.scrollY || window.pageYOffset || 0);
+                    }
+                    document.body.classList.add("wop-modal-scroll-lock");
+                    document.documentElement.classList.add("wop-modal-scroll-lock");
+                } else {
+                    const y = Number(document.body.dataset.wopScrollY || 0);
+                    document.body.classList.remove("wop-modal-scroll-lock");
+                    document.documentElement.classList.remove("wop-modal-scroll-lock");
+                    delete document.body.dataset.wopScrollY;
+                    try { window.scrollTo(0, y); } catch (_) {}
+                }
+            } catch (_) {}
+        }
+
+        function openStatusSettingsModal() {
+            fillStatusPlayerSelect(getSelectedStatusPlayerName() || myName);
+            loadStatusSlidersForPlayer(getSelectedStatusPlayerName());
+            const modal = document.getElementById("status-settings-modal");
+            if (modal) {
+                modal.classList.remove("hidden");
+                modal.style.display = "flex";
+            }
+            setModalScrollLock(true);
         }
 
         function closeStatusSettingsModal() {
-            document.getElementById("status-settings-modal")?.classList.add("hidden");
+            const modal = document.getElementById("status-settings-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.style.display = "";
+            }
+            setModalScrollLock(false);
         }
+        window.openStatusSettingsModal = openStatusSettingsModal;
+        window.closeStatusSettingsModal = closeStatusSettingsModal;
 
         function updateOwnStatusPreview() {
             ["toilet", "horny", "alcohol", "thirst", "energy"].forEach(kind => {
@@ -9482,19 +9585,21 @@
 
         let publishStatusDebounceTimer = null;
         function publishOwnStatus() {
+            const playerName = getSelectedStatusPlayerName() || myName;
+            if (!playerName) return;
             const read = id => Number(document.getElementById(id)?.value || 0);
             const toilet = read("toilet-level");
             const horny = read("horny-level");
             const alcohol = read("alcohol-level");
             const thirst = read("thirst-level");
             const energy = read("energy-level");
-            playerStatuses[myName] = { toilet, horny, alcohol, thirst, energy };
+            playerStatuses[playerName] = { toilet, horny, alcohol, thirst, energy };
             renderPlayerStatuses();
 
             if (publishStatusDebounceTimer) clearTimeout(publishStatusDebounceTimer);
             publishStatusDebounceTimer = setTimeout(() => {
                 publishStatusDebounceTimer = null;
-                sendData({ type: "PLAYER_STATUS", playerName: myName, toilet, horny, alcohol, thirst, energy });
+                sendData({ type: "PLAYER_STATUS", playerName, toilet, horny, alcohol, thirst, energy });
             }, 250);
         }
 
@@ -10919,8 +11024,13 @@
             const box = document.getElementById("chat-messages");
             if (!box) return;
             box.innerHTML = "";
+            try {
+                if (typeof chatSeenIds !== "undefined" && chatSeenIds.clear) chatSeenIds.clear();
+            } catch (_) {}
             list.forEach(msg => {
                 if (msg.id) chatSeenIds.add(msg.id);
+                const dedupeKey = "c:" + String(msg.sender || "") + "|" + String(msg.text || "");
+                chatSeenIds.add(dedupeKey);
                 if (msg.isPrivate) {
                     appendPrivateChat(msg.sender, msg.to, msg.text, namesEqual(msg.sender, myName), true);
                 } else {
@@ -10948,6 +11058,13 @@
             if (!box) return;
             if (String(sender || "").toLowerCase() !== "system" && typeof passChatFilter === "function" && !passChatFilter(text)) {
                 return;
+            }
+            const dedupeKey = "c:" + String(sender || "") + "|" + String(text || "");
+            if (isRestoring) {
+                // Beim Restore nur Inhalt zeichnen; IDs schon in restoreLobbyChat
+            } else {
+                if (typeof chatSeenIds !== "undefined" && chatSeenIds.has(dedupeKey)) return;
+                if (typeof chatSeenIds !== "undefined") chatSeenIds.add(dedupeKey);
             }
             if (!isRestoring && activeLobbyCode) {
                 saveLobbyChatMessage(activeLobbyCode, {
