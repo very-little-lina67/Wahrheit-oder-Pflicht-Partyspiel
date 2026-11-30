@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.60"></script>
+    <script src="js/wop-socket-client.js?v=2.0.61"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.60">
+    <link rel="stylesheet" href="css/style.css?v=2.0.61">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.60">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.61">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -851,8 +851,11 @@
             <p id="xmas-greeting" class="xmas-greeting hidden">Frohe Weihnachten & eine gemütliche Runde!</p>
             <div id="xmas-countdown" class="xmas-countdown hidden">
                 <span class="xmas-countdown-icon" aria-hidden="true">🎄</span>
-                <span id="xmas-countdown-label">Bis Heiligabend</span>
-                <strong id="xmas-countdown-value">—</strong>
+                <div class="xmas-countdown-body">
+                    <span id="xmas-countdown-label">Bis Heiligabend</span>
+                    <div id="xmas-countdown-value" class="xmas-countdown-units">—</div>
+                    <span id="xmas-countdown-tz" class="xmas-countdown-tz">Nach deutscher Zeit (Europe/Berlin)</span>
+                </div>
             </div>
         </div>
 
@@ -1090,9 +1093,9 @@
     </div>
 
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.60"></script>
+    <script src="js/sileo-bundle.js?v=2.0.61"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.60"></script>
+    <script src="js/app.js?v=2.0.61"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
