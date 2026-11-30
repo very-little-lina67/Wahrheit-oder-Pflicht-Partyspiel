@@ -425,6 +425,17 @@
                 lbXpHint: "XP",
                 lbClose: "Schließen",
                 langLabelText: "Sprache",
+                xmasCountdownLabel: "Bis Heiligabend",
+                xmasCountdownToday: "Heute ist Heiligabend! 🎄",
+                xmasCountdownDays: "{n} Tage",
+                xmasCountdownDay: "1 Tag",
+                xmasGreeting: "Frohe Weihnachten & eine gemütliche Runde!",
+                xmasTitle: "Wahrheit oder Pflicht – Weihnachts-Edition 🎄",
+                xmasSubtitle: "Spielt nacheinander Wahrheit oder Pflicht – mit etwas Weihnachtszauber. Nach jeder Runde dreht sich das Rad!",
+                xmasLobbyHint: "🔑 Erstelle eine private Weihnachts-Lobby und teile den Code mit deinen Freunden – oder tritt mit einem Code bei.",
+                xmasSetupHead: "🎄 Weihnachts-Lobby",
+                snowToggleOn: "❄ Schnee an",
+                snowToggleOff: "❄ Schnee aus",
                 title: "Wahrheit oder Pflicht Partyspiel 🍻🚻",
                 subtitle: "Spielt nacheinander Wahrheit oder Pflicht. Nach jeder Runde dreht sich das Rad!",
                 setupHead: "Online Lobby",
@@ -781,6 +792,17 @@
                 lbXpHint: "XP",
                 lbClose: "Close",
                 langLabelText: "Language",
+                xmasCountdownLabel: "Until Christmas Eve",
+                xmasCountdownToday: "Christmas Eve is today! 🎄",
+                xmasCountdownDays: "{n} days",
+                xmasCountdownDay: "1 day",
+                xmasGreeting: "Merry Christmas & have a cozy round!",
+                xmasTitle: "Truth or Dare – Christmas Edition 🎄",
+                xmasSubtitle: "Take turns with Truth or Dare – with a little Christmas magic. After each round the wheel spins!",
+                xmasLobbyHint: "🔑 Create a private Christmas lobby and share the code with friends – or join with a code.",
+                xmasSetupHead: "🎄 Christmas Lobby",
+                snowToggleOn: "❄ Snow on",
+                snowToggleOff: "❄ Snow off",
                 title: "Truth or Dare Party Game 🍻🚻",
                 subtitle: "Take turns playing truth or dare. After every full round, the wheel spins!",
                 setupHead: "Online Lobby",
@@ -1143,6 +1165,17 @@
                 lbXpHint: "XP",
                 lbClose: "Sluiten",
                 langLabelText: "Taal",
+                xmasCountdownLabel: "Tot kerstavond",
+                xmasCountdownToday: "Vandaag is kerstavond! 🎄",
+                xmasCountdownDays: "{n} dagen",
+                xmasCountdownDay: "1 dag",
+                xmasGreeting: "Vrolijk kerstfeest & een gezellige ronde!",
+                xmasTitle: "Waarheid of Durven – Kersteditie 🎄",
+                xmasSubtitle: "Speel om de beurt Waarheid of Durven – met een beetje kerstsfeer. Na elke ronde draait het rad!",
+                xmasLobbyHint: "🔑 Maak een privé kerstlobby en deel de code met vrienden – of doe mee met een code.",
+                xmasSetupHead: "🎄 Kerstlobby",
+                snowToggleOn: "❄ Sneeuw aan",
+                snowToggleOff: "❄ Sneeuw uit",
                 title: "Waarheid of Opdracht Partyspel 🍻🚻",
                 subtitle: "Speel om de beurt waarheid of opdracht. Na elke volle ronde draait het rad!",
                 setupHead: "Online Lobby",
@@ -1742,6 +1775,7 @@
             if (privHint) privHint.innerText = t.privateLobbyHint || (currentLang === "de"
                 ? "🔑 Erstelle eine private Lobby und teile den Code mit deinen Freunden – oder tritt mit einem Code bei."
                 : "🔑 Create a private lobby and share the code with friends – or join with a code.");
+            try { applyChristmasSeasonTexts(); } catch (_) {}
             const hostBtn = document.getElementById("ui-host-btn"); if (hostBtn) hostBtn.innerText = t.hostBtn;
             const lobbyInp = document.getElementById("lobby-code-input"); if (lobbyInp) lobbyInp.placeholder = t.lobbyCodeInputPlaceholder;
             const joinBtn = document.getElementById("ui-join-btn"); if (joinBtn) joinBtn.innerText = t.joinBtn;
@@ -4229,6 +4263,124 @@
         window.buyTheme = buyTheme;
 
         
+        
+        /** Weihnachts-Texte & Countdown nur bis 24.12.2026 (Berlin). Hintergrund/Schnee bis 28.12. separat. */
+        function isChristmasSeasonUI(d = new Date()) {
+            let key;
+            try {
+                key = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+            } catch (_) {
+                key = d.toISOString().slice(0, 10);
+            }
+            return key >= "2026-11-29" && key <= "2026-12-24";
+        }
+        function getDaysUntilChristmasEve() {
+            try {
+                const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" });
+                const key = fmt.format(new Date());
+                const target = "2026-12-24";
+                if (key > "2026-12-24") return null; // nach Heiligabend kein Countdown mehr
+                if (key === target) return 0;
+                const [y, m, d] = key.split("-").map(Number);
+                const [ty, tm, td] = target.split("-").map(Number);
+                const start = Date.UTC(y, m - 1, d);
+                const end = Date.UTC(ty, tm - 1, td);
+                return Math.max(0, Math.round((end - start) / 86400000));
+            } catch (_) {
+                return null;
+            }
+        }
+        function isSnowEnabled() {
+            try {
+                const v = localStorage.getItem("wop_snow_enabled_v1");
+                if (v === null || v === undefined || v === "") return true;
+                return v !== "0" && v !== "false";
+            } catch (_) {
+                return true;
+            }
+        }
+        function setSnowEnabled(on) {
+            try { localStorage.setItem("wop_snow_enabled_v1", on ? "1" : "0"); } catch (_) {}
+            try { ensureChristmasSnow(); } catch (_) {}
+            try { updateSnowToggleUI(); } catch (_) {}
+        }
+        function toggleSnowEnabled() {
+            setSnowEnabled(!isSnowEnabled());
+        }
+        window.toggleSnowEnabled = toggleSnowEnabled;
+        function updateSnowToggleUI() {
+            const btn = document.getElementById("ui-snow-toggle");
+            const wrap = document.getElementById("xmas-season-bar");
+            const t = (translations[currentLang] || translations.de || {});
+            // Leiste: Texte bis 24.12., Schnee-Button bis 28.12. (Hintergrund-Saison)
+            const showBar = isChristmasSeasonUI() || isChristmasDefaultSeason();
+            if (wrap) wrap.classList.toggle("hidden", !showBar);
+            if (btn) {
+                btn.classList.toggle("hidden", !isChristmasDefaultSeason());
+                const on = isSnowEnabled();
+                btn.innerText = on ? (t.snowToggleOn || "❄ Schnee an") : (t.snowToggleOff || "❄ Schnee aus");
+                btn.setAttribute("aria-pressed", on ? "true" : "false");
+                btn.classList.toggle("snow-toggle-off", !on);
+            }
+        }
+        function updateChristmasCountdown() {
+            const box = document.getElementById("xmas-countdown");
+            const labelEl = document.getElementById("xmas-countdown-label");
+            const valueEl = document.getElementById("xmas-countdown-value");
+            const greetEl = document.getElementById("xmas-greeting");
+            const t = (translations[currentLang] || translations.de || {});
+            if (!isChristmasSeasonUI()) {
+                if (box) box.classList.add("hidden");
+                if (greetEl) greetEl.classList.add("hidden");
+                return;
+            }
+            if (greetEl) {
+                greetEl.classList.remove("hidden");
+                greetEl.innerText = t.xmasGreeting || "Frohe Weihnachten!";
+            }
+            if (!box || !valueEl) return;
+            const days = getDaysUntilChristmasEve();
+            if (days === null) {
+                box.classList.add("hidden");
+                return;
+            }
+            box.classList.remove("hidden");
+            if (labelEl) labelEl.innerText = t.xmasCountdownLabel || "Bis Heiligabend";
+            if (days === 0) {
+                valueEl.innerText = t.xmasCountdownToday || "Heute ist Heiligabend! 🎄";
+            } else if (days === 1) {
+                valueEl.innerText = t.xmasCountdownDay || "1 Tag";
+            } else {
+                valueEl.innerText = String(t.xmasCountdownDays || "{n} Tage").replace("{n}", String(days));
+            }
+        }
+        window.updateChristmasCountdown = updateChristmasCountdown;
+        function applyChristmasSeasonTexts() {
+            const t = (translations[currentLang] || translations.de || {});
+            const mainTitle = document.getElementById("ui-title");
+            const sub = document.getElementById("ui-subtitle");
+            const setupHead = document.getElementById("ui-setup-head");
+            const lobbyHint = document.getElementById("ui-private-lobby-hint");
+            if (isChristmasSeasonUI()) {
+                if (mainTitle && t.xmasTitle) mainTitle.innerText = t.xmasTitle;
+                if (sub && t.xmasSubtitle) sub.innerText = t.xmasSubtitle;
+                if (setupHead && t.xmasSetupHead) setupHead.innerText = t.xmasSetupHead;
+                if (lobbyHint && t.xmasLobbyHint) lobbyHint.innerText = t.xmasLobbyHint;
+            } else {
+                // Ab 25.12.: keine Weihnachtstexte mehr
+                if (mainTitle && t.title) mainTitle.innerText = t.title;
+                if (sub && t.subtitle) sub.innerText = t.subtitle;
+                if (setupHead && t.setupHead) setupHead.innerText = t.setupHead;
+                if (lobbyHint) {
+                    lobbyHint.innerText = t.privateLobbyHint || lobbyHint.innerText;
+                }
+            }
+            // Schnee-Schalter: sichtbar solange Weihnachts-Hintergrund-Saison (bis 28.12.)
+            updateChristmasCountdown();
+            updateSnowToggleUI();
+        }
+        window.applyChristmasSeasonTexts = applyChristmasSeasonTexts;
+
         /** Weihnachts-Standard-Hintergrund bis 28.12.2026 (Europe/Berlin), danach wieder theme-default */
         function isChristmasDefaultSeason(d = new Date()) {
             let key;
@@ -4268,24 +4420,28 @@
                     layer.setAttribute("aria-hidden", "true");
                     document.body.insertBefore(layer, document.body.firstChild);
                 }
-                const want = /\btheme-christmas-default\b/.test(document.body.className || "");
+                const want = /\btheme-christmas-default\b/.test(document.body.className || "") && isSnowEnabled();
                 if (!want) {
                     layer.innerHTML = "";
                     return;
                 }
-                if (layer.childElementCount > 0) return;
-                if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-                const count = Math.min(42, Math.max(22, Math.floor(window.innerWidth / 28)));
-                const glyphs = ["❄", "❅", "❆", "•", "·"];
+                if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    layer.innerHTML = "";
+                    return;
+                }
+                // Neu aufbauen (Toggle / Theme-Wechsel)
+                layer.innerHTML = "";
+                const count = Math.min(70, Math.max(36, Math.floor(window.innerWidth / 16)));
+                const glyphs = ["❄", "❅", "❆", "❄", "❅", "•"];
                 const frag = document.createDocumentFragment();
                 for (let i = 0; i < count; i++) {
                     const s = document.createElement("span");
                     s.className = "wop-snowflake";
                     s.textContent = glyphs[i % glyphs.length];
-                    const size = 8 + Math.random() * 14;
+                    const size = 10 + Math.random() * 18;
                     const left = Math.random() * 100;
-                    const delay = -Math.random() * 18;
-                    const dur = 9 + Math.random() * 14;
+                    const delay = -Math.random() * 16;
+                    const dur = 7 + Math.random() * 12;
                     const drift = (Math.random() * 80 - 40).toFixed(1) + "px";
                     s.style.left = left + "%";
                     s.style.fontSize = size + "px";
@@ -4319,8 +4475,15 @@
                     setTheme("theme-default");
                 }
                 try { ensureChristmasSnow(); } catch (_) {}
+                try { applyChristmasSeasonTexts(); } catch (_) {}
+                try { updateChristmasCountdown(); } catch (_) {}
+                try { updateSnowToggleUI(); } catch (_) {}
             } catch (_) {}
         })();
+        // Countdown einmal pro Minute aktualisieren
+        setInterval(function () {
+            try { updateChristmasCountdown(); } catch (_) {}
+        }, 60000);
         // Nach Mitternacht (Berlin): Standard ggf. von Weihnachten zurück auf normal
         (function seasonalThemeDayCheck() {
             let lastKey = "";
