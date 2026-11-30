@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.55] - 2026-11-30
+
+### Bugfixes
+- **Christmas music:** proper AudioContext resume on tap; louder stable loop when “Music on”.
+
+### Misc
+- Version **2.0.55**; SW **`wop-party-v31`**.
+
+---
+
+
 ## [2.0.54] - 2026-11-30
 
 ### Features

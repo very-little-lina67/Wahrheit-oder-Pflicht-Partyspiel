@@ -4,6 +4,17 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.55] - 2026-11-30
+
+### Bugfixes
+- **Weihnachtsmusik:** AudioContext wird nach Tipp korrekt per `resume()` gestartet (Mobile), lautere stabile Noten, zuverlässiger Loop – Musik läuft nach „Musik an“.
+
+### Misc
+- Version **2.0.55**; `?v=2.0.55`; SW **`wop-party-v31`**.
+
+---
+
+
 ## [2.0.54] - 2026-11-30
 
 ### Neue Funktionen

@@ -4,6 +4,17 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.55] - 2026-11-30
+
+### Bugfixes
+- **Kerstmuziek:** AudioContext hervat na tik; luider stabiel loop bij „Muziek aan“.
+
+### Overig
+- Versie **2.0.55**; SW **`wop-party-v31`**.
+
+---
+
+
 ## [2.0.54] - 2026-11-30
 
 ### Functies
