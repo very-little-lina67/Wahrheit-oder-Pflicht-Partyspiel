@@ -12,7 +12,7 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 - **Schnee an/aus** per Button; stärkerer Schneefall; sichtbar solange Weihnachts-Hintergrund (bis 28.12.).
 
 ### Misc
-- Version **2.0.52**; `?v=2.0.52`; SW **`wop-party-v28`**.
+- Version **2.0.53**; `?v=2.0.52`; SW **`wop-party-v28`**.
 
 ---
 
