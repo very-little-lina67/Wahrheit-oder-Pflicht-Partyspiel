@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.56"></script>
+    <script src="js/wop-socket-client.js?v=2.0.59"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.56">
+    <link rel="stylesheet" href="css/style.css?v=2.0.59">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.56">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.59">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -547,15 +547,23 @@
             </div>
 
             <div class="box-section" id="profile-settings-box" style="padding:10px; margin-top:10px;">
-                <h4 id="ui-settings-head" style="margin:0 0 6px 0; color:#fbbf24; font-size:13px;">⚙️ Einstellungen</h4>
-                <p id="ui-settings-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Darstellung & Weihnachts-Atmosphäre</p>
-                <div class="profile-settings-row">
-                    <button type="button" id="ui-snow-toggle" class="btn-blue settings-toggle-btn" onclick="toggleSnowEnabled()" aria-pressed="true">❄ Schnee an</button>
-                    <button type="button" id="ui-music-toggle" class="btn-blue settings-toggle-btn" onclick="toggleMusicEnabled()" aria-pressed="false">🎵 Musik aus</button>
-                    <button type="button" id="ui-music-next" class="btn-blue settings-toggle-btn" onclick="nextChristmasTrack()">⏭ Nächster Titel</button>
+                <button type="button" id="ui-settings-open-btn" class="btn-blue settings-open-btn" onclick="toggleProfileSettingsPanel()" aria-expanded="false">
+                    <span id="ui-settings-head">⚙️ Einstellungen</span>
+                    <span id="ui-settings-chevron" class="settings-chevron" aria-hidden="true">▾</span>
+                </button>
+                <div id="profile-settings-panel" class="profile-settings-panel hidden">
+                    <p id="ui-settings-desc" style="font-size:11px;color:#aaa;margin:8px 0;">Darstellung & Weihnachts-Atmosphäre</p>
+                    <div class="profile-settings-row">
+                        <button type="button" id="ui-snow-toggle" class="btn-blue settings-toggle-btn" onclick="toggleSnowEnabled()" aria-pressed="true">❄ Schnee an</button>
+                        <button type="button" id="ui-music-toggle" class="btn-blue settings-toggle-btn" onclick="toggleMusicEnabled()" aria-pressed="false">🎵 Musik aus</button>
+                        <button type="button" id="ui-music-next" class="btn-blue settings-toggle-btn" onclick="nextChristmasTrack()">⏭ Nächster Titel</button>
+                    </div>
+                    <p id="ui-music-now" style="font-size:11px;color:#fde68a;margin:6px 0 0 0;min-height:16px;"></p>
+                    <p id="ui-settings-xmas-hint" style="font-size:11px;color:#94a3b8;margin:8px 0 0 0;">Schnee & Musik nur während der Weihnachtszeit (Hintergrund bis 28.12.).</p>
+                    <p style="font-size:11px;margin:8px 0 0 0;">
+                        <a id="ui-spotify-playlist-link" href="https://open.spotify.com/playlist/4H05cR7Q8jU211OBCBsOEt" target="_blank" rel="noopener noreferrer" style="color:#1db954;">🎧 Weihnachts-Hits auf Spotify öffnen</a>
+                    </p>
                 </div>
-                <p id="ui-music-now" style="font-size:11px;color:#fde68a;margin:6px 0 0 0;min-height:16px;"></p>
-                <p id="ui-settings-xmas-hint" style="font-size:11px;color:#94a3b8;margin:8px 0 0 0;">Schnee & Musik nur während der Weihnachtszeit (Hintergrund bis 28.12.).</p>
             </div>
 
             <div class="box-section" id="notif-settings-box" style="padding:10px; margin-top:10px;">
@@ -1088,9 +1096,9 @@
     </div>
 
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.56"></script>
+    <script src="js/sileo-bundle.js?v=2.0.59"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.56"></script>
+    <script src="js/app.js?v=2.0.59"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
