@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 
 ---
 
-## [2.0.52] - 2026-11-30
+## [2.0.53] - 2026-11-30
 
 ### Features
 - Countdown to Christmas Eve; festive texts until 24 Dec; snow toggle with denser flakes (theme until 28 Dec).
