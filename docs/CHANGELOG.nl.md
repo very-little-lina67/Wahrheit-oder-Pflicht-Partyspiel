@@ -4,7 +4,7 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
-## [2.0.52] - 2026-11-30
+## [2.0.53] - 2026-11-30
 
 ### Functies
 - Aftelling tot kerstavond; feestelijke teksten tot 24-12; sneeuw aan/uit met dichtere sneeuw (thema tot 28-12).
