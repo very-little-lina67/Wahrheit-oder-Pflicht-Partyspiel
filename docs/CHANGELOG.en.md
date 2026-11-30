@@ -4,13 +4,26 @@ All notable changes to this project are documented in this file.
 
 ---
 
-## [2.0.53] - 2026-11-30
+## [2.0.54] - 2026-11-30
+
+### Features
+- **Rate the game:** 1–5 stars + optional comment (HUD); stored as feedback type `rating`; once per device/browser.
+- **Christmas profile emojis in shop** (🎄🎅🤶🦌⛄🎁🍪🔔❄️🌟) buyable only **30 Nov–28 Dec 2026**; already owned stay usable.
+- **Christmas music** on/off (Web Audio melody).
+- **Profile settings:** snow on/off and music on/off (snow control no longer next to the countdown).
+
+### Misc
+- Version **2.0.54**; `?v=2.0.54`; SW **`wop-party-v30`**.
+
+---
+
+## [2.0.52] - 2026-11-30
 
 ### Features
 - Countdown to Christmas Eve; festive texts until 24 Dec; snow toggle with denser flakes (theme until 28 Dec).
 
 ### Misc
-- Version **2.0.53**; SW **`wop-party-v28`**.
+- Version **2.0.52**; SW **`wop-party-v28`**.
 
 ---
 

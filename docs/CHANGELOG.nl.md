@@ -4,13 +4,26 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
-## [2.0.53] - 2026-11-30
+## [2.0.54] - 2026-11-30
+
+### Functies
+- **Spel beoordelen:** 1–5 sterren + optionele opmerking (HUD); opgeslagen als feedback-type `rating`; één keer per apparaat/browser.
+- **Kerst-profiel-emoji's in de shop** (🎄🎅🤶🦌⛄🎁🍪🔔❄️🌟) alleen koopbaar **30-11 t/m 28-12-2026**; gekochte blijven bruikbaar.
+- **Kerstmuziek** aan/uit (Web Audio).
+- **Instellingen in profiel:** sneeuw aan/uit en muziek aan/uit (niet meer bij de aftelling).
+
+### Overig
+- Versie **2.0.54**; `?v=2.0.54`; SW **`wop-party-v30`**.
+
+---
+
+## [2.0.52] - 2026-11-30
 
 ### Functies
 - Aftelling tot kerstavond; feestelijke teksten tot 24-12; sneeuw aan/uit met dichtere sneeuw (thema tot 28-12).
 
 ### Overig
-- Versie **2.0.53**; SW **`wop-party-v28`**.
+- Versie **2.0.52**; SW **`wop-party-v28`**.
 
 ---
 

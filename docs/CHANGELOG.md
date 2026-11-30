@@ -4,7 +4,20 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
-## [2.0.53] - 2026-11-30
+## [2.0.54] - 2026-11-30
+
+### Neue Funktionen
+- **Spiel bewerten:** Sterne 1–5 + optionaler Kommentar (HUD-Button „⭐ Bewerten“); Speicherung als Feedback-Typ `rating` im Admin; einmal pro Gerät/Browser.
+- **Weihnachts-Profil-Emojis im Shop** (🎄🎅🤶🦌⛄🎁🍪🔔❄️🌟) nur **30.11.–28.12.2026** (Europe/Berlin) kaufbar; Besitz bleibt danach nutzbar.
+- **Weihnachtsmusik** an/aus (Web-Audio-Melodie, keine externe Datei).
+- **Einstellungen im Profil:** Schnee an/aus und Musik an/aus (Schnee-Button nicht mehr beim Countdown).
+
+### Misc
+- Version **2.0.54**; Cache-Busting `?v=2.0.54`; Service-Worker **`wop-party-v30`**.
+
+---
+
+## [2.0.52] - 2026-11-30
 
 ### Neue Funktionen / Feinschliff Weihnachten
 - **Countdown bis Heiligabend** auf dem Home-Screen (bis 24.12.2026).
@@ -12,7 +25,7 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 - **Schnee an/aus** per Button; stärkerer Schneefall; sichtbar solange Weihnachts-Hintergrund (bis 28.12.).
 
 ### Misc
-- Version **2.0.53**; `?v=2.0.52`; SW **`wop-party-v28`**.
+- Version **2.0.52**; `?v=2.0.52`; SW **`wop-party-v28`**.
 
 ---
 
