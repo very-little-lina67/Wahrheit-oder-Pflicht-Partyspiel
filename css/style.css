@@ -3242,9 +3242,7 @@ body:not(.wop-authed) #app-bottom-nav {
   border-radius: 10px !important;
 }
 .settings-toggle-btn.snow-toggle-off,
-.settings-toggle-btn:not(.music-toggle-on)#ui-music-toggle {
-  opacity: 0.85;
-}
+
 .xmas-emote-banner {
   font-size: 12px;
   color: #fde68a;
@@ -3257,4 +3255,35 @@ body:not(.wop-authed) #app-bottom-nav {
 .hud-btn-gold {
   background: linear-gradient(135deg, #b45309, #d97706) !important;
   color: #fff !important;
+}
+
+
+/* Profil: Einstellungen als aufklappbarer Button */
+.settings-open-btn {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(234, 179, 8, 0.12)) !important;
+  border: 1px solid rgba(251, 191, 36, 0.35) !important;
+  color: #fde68a !important;
+}
+.settings-open-btn.settings-open {
+  border-color: rgba(251, 191, 36, 0.55) !important;
+}
+.settings-chevron {
+  font-size: 12px;
+  opacity: 0.85;
+}
+.profile-settings-panel {
+  margin-top: 10px;
+  padding-top: 4px;
+}
+.profile-settings-panel.hidden {
+  display: none !important;
 }
