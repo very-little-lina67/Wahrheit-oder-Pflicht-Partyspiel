@@ -10,7 +10,7 @@ All notable changes to this project are documented in this file.
 - Countdown to Christmas Eve; festive texts until 24 Dec; snow toggle with denser flakes (theme until 28 Dec).
 
 ### Misc
-- Version **2.0.52**; SW **`wop-party-v28`**.
+- Version **2.0.53**; SW **`wop-party-v28`**.
 
 ---
 
