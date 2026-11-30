@@ -5795,6 +5795,142 @@
             return;
         }
 
+        
+        let adminActiveTab = "users";
+        function switchAdminTab(tab) {
+            adminActiveTab = tab || "users";
+            document.querySelectorAll(".admin-tab").forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("data-admin-tab") === adminActiveTab);
+            });
+            document.querySelectorAll(".admin-panel").forEach(panel => {
+                const id = panel.getAttribute("data-admin-panel");
+                panel.classList.toggle("hidden", id !== adminActiveTab);
+            });
+            if (adminActiveTab === "ratings") {
+                try { renderAdminRatingsList(); } catch (e) { console.warn(e); }
+            }
+            if (adminActiveTab === "feedback") {
+                try { renderAdminFeedbackList(false); } catch (e) { console.warn(e); }
+            }
+        }
+        window.switchAdminTab = switchAdminTab;
+
+        async function loadAdminServerStatus() {
+            const timeEl = document.getElementById("admin-restart-time");
+            const upEl = document.getElementById("admin-uptime");
+            if (!timeEl) return;
+            try {
+                const res = await fetch("/api/admin/status?requester=" + encodeURIComponent(myEmail || ""));
+                if (!res.ok) throw new Error("status " + res.status);
+                const data = await res.json();
+                timeEl.textContent = data.serverStartedAtBerlin || data.serverStartedAt || "—";
+                if (upEl) {
+                    upEl.textContent = data.uptimeHuman
+                        ? ("(" + (currentLang === "de" ? "Laufzeit: " : "Uptime: ") + data.uptimeHuman + ")")
+                        : "";
+                }
+            } catch (e) {
+                timeEl.textContent = "—";
+                if (upEl) upEl.textContent = "";
+            }
+        }
+        window.loadAdminServerStatus = loadAdminServerStatus;
+
+        async function renderAdminRatingsList() {
+            const list = document.getElementById("admin-ratings-list");
+            const sum = document.getElementById("admin-ratings-summary");
+            if (!list) return;
+            list.innerHTML = currentLang === "de" ? "Lade Bewertungen…" : "Loading ratings…";
+            try {
+                let items = [];
+                // API (SQLite)
+                try {
+                    const res = await fetch("/api/admin/feedback?requester=" + encodeURIComponent(myEmail || ""));
+                    if (res.ok) {
+                        const data = await res.json();
+                        items = Array.isArray(data) ? data : (data.feedback || data.items || []);
+                    }
+                } catch (_) {}
+                // Fallback Firebase cache
+                if (!items.length && Array.isArray(adminFeedbackCache)) {
+                    items = adminFeedbackCache;
+                }
+                const ratings = items.filter(fb => String(fb.type || "").toLowerCase() === "rating");
+                // Stars from meta or text
+                const parsed = ratings.map(fb => {
+                    let stars = 0;
+                    try {
+                        const meta = typeof fb.meta === "string" ? JSON.parse(fb.meta) : (fb.meta || {});
+                        stars = Number(meta.rating) || 0;
+                    } catch (_) {}
+                    if (!stars && fb.analysis && String(fb.analysis).startsWith("rating=")) {
+                        stars = Number(String(fb.analysis).replace("rating=", "")) || 0;
+                    }
+                    if (!stars && fb.text) {
+                        const m = String(fb.text).match(/(\d)\s*\/\s*5/);
+                        if (m) stars = Number(m[1]) || 0;
+                    }
+                    let note = "";
+                    try {
+                        const meta = typeof fb.meta === "string" ? JSON.parse(fb.meta) : (fb.meta || {});
+                        note = meta.note || "";
+                    } catch (_) {}
+                    if (!note && fb.text && fb.text.includes("—")) {
+                        note = fb.text.split("—").slice(1).join("—").trim();
+                    }
+                    return {
+                        id: fb.id,
+                        name: fb.name || fb.author || fb.email || "?",
+                        email: fb.email || "",
+                        stars: Math.max(0, Math.min(5, stars)),
+                        note: note,
+                        createdAt: fb.createdAt || fb.date || ""
+                    };
+                });
+                parsed.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+                if (sum) {
+                    if (!parsed.length) {
+                        sum.textContent = currentLang === "de" ? "Noch keine Bewertungen." : "No ratings yet.";
+                    } else {
+                        const avg = parsed.reduce((s, r) => s + r.stars, 0) / parsed.length;
+                        sum.textContent = (currentLang === "de" ? "Durchschnitt: " : "Average: ")
+                            + avg.toFixed(2) + " / 5 · " + parsed.length
+                            + (currentLang === "de" ? " Bewertung(en)" : " rating(s)");
+                    }
+                }
+                list.innerHTML = "";
+                if (!parsed.length) {
+                    list.innerHTML = "<span style='font-size:11px;color:#888;'>"
+                        + (currentLang === "de" ? "Keine Bewertungen vorhanden." : "No ratings.")
+                        + "</span>";
+                    return;
+                }
+                parsed.forEach(r => {
+                    const card = document.createElement("div");
+                    card.className = "admin-rating-card";
+                    const stars = "★".repeat(r.stars) + "☆".repeat(5 - r.stars);
+                    card.innerHTML =
+                        "<div style='font-weight:600;color:#fef3c7;'>" + escapeHtml(r.name) + "</div>"
+                        + "<div class='admin-rating-stars'>" + stars + " <span style='font-size:12px;color:#fde68a;'>" + r.stars + "/5</span></div>"
+                        + (r.note ? "<div style='font-size:12px;color:#e2e8f0;margin:4px 0;'>" + escapeHtml(r.note) + "</div>" : "")
+                        + "<div class='admin-rating-meta'>" + escapeHtml(String(r.createdAt || "")) + "</div>";
+                    list.appendChild(card);
+                });
+            } catch (e) {
+                console.warn(e);
+                list.innerHTML = "<span style='color:#f87171;'>Error</span>";
+            }
+        }
+        window.renderAdminRatingsList = renderAdminRatingsList;
+
+        function escapeHtml(s) {
+            return String(s || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
         function openAdminModal() {
             try {
                 if (myRole !== "master" && myRole !== "admin" && myRole !== "moderator") {
@@ -5806,6 +5942,8 @@
                 // Frische User-Liste (Online-Status) – Cache verwerfen
                 adminUserListCache = null;
                 adminUserListCacheTime = 0;
+                try { loadAdminServerStatus(); } catch (e) { console.warn(e); }
+                try { switchAdminTab("users"); } catch (e) { console.warn(e); }
                 try { renderAdminUserList(); } catch (e) { console.warn(e); }
                 try { renderAdminFeedbackList(false); } catch (e) { console.warn(e); }
                 const modal = document.getElementById("admin-modal");
@@ -5978,11 +6116,15 @@
                     const sameIpHtml = sameIp.length
                         ? `<br><span style="color:#fbbf24;font-size:10px;">${tAdm.adminSameIpAs || "Selbe IP wie"}: ${String(sameLabel).replace(/</g,"")}${sameIp.some(a => a.banned) ? " 🚫" : ""}</span>`
                         : "";
+                    const hist = Array.isArray(u.ipHistory) ? u.ipHistory : [];
+                    const histHtml = hist.length
+                        ? `<div class="admin-ip-history">IPs (14 Tage): ${hist.slice(0, 5).map(h => (h.mask || "") + (h.seenAt ? " · " + String(h.seenAt).slice(0, 10) : "")).join(" | ")}</div>`
+                        : "";
                     let html = `<div style="background:rgba(255,255,255,0.05); padding:6px; border-radius:6px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:flex-start; font-size:12px; gap:8px;">
                         <div style="flex:1;min-width:0;">
                             <b>${u.name || 'Spieler'}</b> (${maskedMail}) ${bannedBadge}${warnBadge} ${spectateBtnHtml}<br>
                             <span style="color:#00bfff;">${roleLabel}${displayRole}</span> · ${statusHtml}<br>
-                            <span style="color:#94a3b8;font-size:10px;">${ipText}</span>${sameIpHtml}
+                            <span style="color:#94a3b8;font-size:10px;">${ipText}</span>${sameIpHtml}${histHtml}
                         </div>`;
                     
                     // Feste Master-E-Mails sind unveränderlich.
@@ -6064,8 +6206,9 @@
                 }
 
                 const filtered = items.filter(fb => {
-                    if (adminFeedbackFilter === "all") return true;
                     const t = String(fb.type || "improvement").toLowerCase();
+                    if (t === "rating") return false; // eigene Admin-Seite
+                    if (adminFeedbackFilter === "all") return true;
                     if (adminFeedbackFilter === "bug") return t === "bug";
                     return t !== "bug";
                 });
