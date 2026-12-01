@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.68] - 2026-12-01
+
+### Bugfixes
+- **Settings:** Hint text no longer mentions music (there is no music feature); snow-only wording kept.
+
+### Misc
+- Version **2.0.68**; `?v=2.0.68`; SW **`wop-party-v44`**.
+
+---
+
 ## [2.0.67] - 2026-12-01
 
 ### New features

@@ -4,6 +4,16 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.68] - 2026-12-01
+
+### Bugfixes
+- **Instellingen:** Hinttekst noemt geen muziek meer (er is geen muziekfunctie); alleen sneeuw in de kerstperiode.
+
+### Overig
+- Versie **2.0.68**; `?v=2.0.68`; SW **`wop-party-v44`**.
+
+---
+
 ## [2.0.67] - 2026-12-01
 
 ### Nieuwe functies

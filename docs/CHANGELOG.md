@@ -4,6 +4,16 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.68] - 2026-12-01
+
+### Bugfixes
+- **Einstellungen:** Hinweistext korrigiert – „Schnee & Musik …“ → **„Schnee nur in der Weihnachtszeit …“** (es gibt keine Musik-Funktion im Spiel).
+
+### Misc
+- Version **2.0.68**; `?v=2.0.68`; SW **`wop-party-v44`**.
+
+---
+
 ## [2.0.67] - 2026-12-01
 
 ### Neue Funktionen
