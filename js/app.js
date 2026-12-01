@@ -443,7 +443,7 @@
                 snowToggleOff: "❄ Schnee aus",
                 settingsHead: "⚙️ Einstellungen",
                 settingsDesc: "Darstellung, Schnee & Passwort",
-                settingsXmasHint: "Schnee & Musik nur in der Weihnachtszeit (Hintergrund bis 28.12.).",
+                settingsXmasHint: "Schnee nur in der Weihnachtszeit (Hintergrund bis 28.12.).",
                 pwChangeHead: "🔑 Passwort ändern",
                 pwCurrentLabel: "Aktuelles Passwort:",
                 pwCurrentPlaceholder: "Aktuelles Passwort",
