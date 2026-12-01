@@ -518,7 +518,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.0.68',
+        version: '2.0.69',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -601,27 +601,29 @@ app.post('/api/auth/register', async (req, res) => {
             try { await updateUserLastIp(cleanEmail, clientIp); } catch (_) {}
         }
 
+        let mailSent = true;
+        let mailError = '';
         if (!emailVerified) {
             const mailResult = await sendVerificationEmail(cleanEmail, code);
-            if (!mailResult.sent) {
-                // Account wieder entfernen, damit keine „halben“ Konten ohne erreichbaren Code bleiben
-                try {
-                    await deleteUser(cleanEmail);
-                } catch (delErr) {
-                    console.warn('[VERIFY] Rollback nach Mail-Fehler:', delErr.message);
-                }
-                return res.status(503).json({
-                    error: 'Bestätigungscode konnte nicht per E-Mail gesendet werden. Bitte später erneut versuchen oder den Admin informieren (SMTP).'
-                });
+            mailSent = !!(mailResult && mailResult.sent);
+            if (!mailSent) {
+                // Account behalten – Nutzer kann „Code erneut senden“.
+                // Früher: Rollback → Registrierung wirkte dauerhaft kaputt bei SMTP-Problemen.
+                mailError = (mailResult && (mailResult.error || mailResult.message)) || 'SMTP send failed';
+                console.warn('[VERIFY] Mail-Versand fehlgeschlagen, Account bleibt bestehen:', mailError);
             }
         }
 
         res.status(201).json({
             success: true,
             needsVerification: !emailVerified,
+            mailSent: emailVerified ? true : mailSent,
+            mailError: mailSent || emailVerified ? undefined : mailError,
             message: emailVerified
                 ? 'Registrierung erfolgreich.'
-                : 'Registrierung erfolgreich. Bitte den Code aus deiner E-Mail eingeben.',
+                : (mailSent
+                    ? 'Registrierung erfolgreich. Bitte den Code aus deiner E-Mail eingeben.'
+                    : 'Registrierung erfolgreich, aber E-Mail konnte nicht gesendet werden. Bitte Code erneut anfordern.'),
             user: { ...user, verificationCode: undefined, passHash: undefined }
         });
     } catch (err) {
@@ -931,6 +933,11 @@ app.get('/api/user/profile', async (req, res) => {
         const effectiveStatus = !liveOnline ? 'offline' : storedStatus;
         user.isOnline = liveOnline && effectiveStatus !== 'offline';
         user.presenceStatus = effectiveStatus;
+        if (user && typeof user === 'object') {
+            delete user.passHash;
+            delete user.pass;
+            delete user.verificationCode;
+        }
         res.json(user);
     } catch (err) {
         res.status(500).json({ error: err.message });
