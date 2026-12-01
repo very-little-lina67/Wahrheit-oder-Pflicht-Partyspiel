@@ -4,6 +4,37 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.67] - 2026-12-01
+
+### New features
+- **Community average visible:** The “⭐ Rate” button and the rating dialog show the **average of all star ratings** (e.g. `4.20 ★ (12)`).
+- **One rating per account:** Star ratings are bound to the **email / account**, no longer to per-device `localStorage`. Server rejects duplicates (`409 ALREADY_RATED`).
+
+### API
+- `GET /api/ratings/summary` → `{ average, count }`
+- `GET /api/ratings/me?email=` → `{ rated }`
+
+### Misc
+- Version **2.0.67**; `?v=2.0.67`; SW **`wop-party-v43`**.
+
+---
+
+## [2.0.66] - 2026-12-01
+
+### Bugfixes
+- **Admin → Ratings: Delete button** for Admin/Master (star ratings can be deleted like feedback). Both lists refresh after delete.
+- **Feedback list:** loads primarily via REST `/api/admin/feedback` (SQLite); Firebase shim is fallback only.
+- **WebSocket timeouts (Android/5G):** client timeout 45s, longer reconnect backoff; server `pingInterval` 30s / `pingTimeout` 60s; Nginx socket location with buffering off and 60s connect timeout. Fewer `timeout` / `websocket error` reports.
+
+### Rules
+- Rulebook version set to **v2.0.66** (was stuck at v2.0.41).
+- Note: password can be changed in settings (DE/EN/NL).
+
+### Misc
+- Version **2.0.66**; `?v=2.0.66`; SW **`wop-party-v42`**.
+
+---
+
 ## [2.0.65] - 2026-11-30
 
 ### New Features

@@ -4,6 +4,37 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.67] - 2026-12-01
+
+### Nieuwe functies
+- **Community-gemiddelde zichtbaar:** Op de knop „⭐ Beoordelen“ en in het dialoogvenster wordt het **gemiddelde van alle sterren** getoond (bijv. `4.20 ★ (12)`).
+- **Eén beoordeling per account:** Sterren zijn gekoppeld aan **e-mail / account**, niet meer aan `localStorage` per apparaat. Server weigert duplicaten (`409 ALREADY_RATED`).
+
+### API
+- `GET /api/ratings/summary` → `{ average, count }`
+- `GET /api/ratings/me?email=` → `{ rated }`
+
+### Overig
+- Versie **2.0.67**; `?v=2.0.67`; SW **`wop-party-v43`**.
+
+---
+
+## [2.0.66] - 2026-12-01
+
+### Bugfixes
+- **Admin → Beoordelingen: Verwijderknop** voor Admin/Master (sterren kunnen zoals feedback worden verwijderd). Beide lijsten worden na verwijderen vernieuwd.
+- **Feedbacklijst:** laadt primair via REST `/api/admin/feedback` (SQLite); Firebase-shim alleen als fallback.
+- **WebSocket-timeouts (Android/5G):** client-timeout 45s, langere reconnect-backoff; server `pingInterval` 30s / `pingTimeout` 60s; Nginx socket-location zonder buffering en met 60s connect-timeout. Minder `timeout` / `websocket error`.
+
+### Regels
+- Regelboekversie op **v2.0.66** gezet (stond nog op v2.0.41).
+- Tip: wachtwoord kan in de instellingen worden gewijzigd (DE/EN/NL).
+
+### Overig
+- Versie **2.0.66**; `?v=2.0.66`; SW **`wop-party-v42`**.
+
+---
+
 ## [2.0.65] - 2026-11-30
 
 ### Nieuwe functies

@@ -4,6 +4,37 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.67] - 2026-12-01
+
+### Neue Funktionen
+- **Community-Durchschnitt sichtbar:** Am Button „⭐ Bewerten“ und im Bewertungs-Dialog wird der **Durchschnitt aller Sterne-Bewertungen** angezeigt (z. B. `4.20 ★ (12)`).
+- **Eine Bewertung pro Account:** Sterne-Bewertungen sind an die **E-Mail / den Account** gebunden, nicht mehr an `localStorage` pro Gerät. Server prüft Duplikate (`409 ALREADY_RATED`).
+
+### API
+- `GET /api/ratings/summary` → `{ average, count }`
+- `GET /api/ratings/me?email=` → `{ rated }`
+
+### Misc
+- Version **2.0.67**; `?v=2.0.67`; SW **`wop-party-v43`**.
+
+---
+
+## [2.0.66] - 2026-12-01
+
+### Bugfixes
+- **Admin → Bewertungen: Löschen-Button** für Admin/Master ergänzt (Sterne-Einträge können wie Feedback gelöscht werden). Nach dem Löschen werden Feedback- und Bewertungsliste aktualisiert.
+- **Feedback-Liste:** lädt primär über REST `/api/admin/feedback` (SQLite); Firebase-Shim nur noch Fallback. Löschen nutzt weiterhin die Admin-API und refresht beide Tabs.
+- **WebSocket-Timeouts (Android/5G):** Client-Timeout auf 45s, Reconnect-Backoff erhöht; Server `pingInterval` 30s / `pingTimeout` 60s; Nginx WebSocket-Location mit `proxy_buffering off`, `proxy_connect_timeout 60s`. Reduziert `timeout` / `websocket error` (z. B. WOP-ERR-SOCKET-*).
+
+### Regelwerk
+- Versionsstand im Regelwerk auf **v2.0.66** aktualisiert (vorher fälschlich v2.0.41).
+- Hinweis: Passwort kann in den Einstellungen geändert werden (DE/EN/NL).
+
+### Misc
+- Version **2.0.66**; `?v=2.0.66`; SW **`wop-party-v42`**.
+
+---
+
 ## [2.0.65] - 2026-11-30
 
 ### New Features
