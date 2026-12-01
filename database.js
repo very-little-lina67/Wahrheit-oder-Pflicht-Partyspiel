@@ -246,6 +246,17 @@ export async function initializeDatabase() {
                 if (err && !String(err.message).includes('duplicate')) console.warn('adventClaimDate migration:', err.message);
             });
 
+            // Migration: Passwort-Reset-Codes (6-stelliger Einmal-Code, 15 Min. gültig, SHA-256 gehasht)
+            db.run(`ALTER TABLE users ADD COLUMN resetCode TEXT DEFAULT ''`, (err) => {
+                if (err && !String(err.message || '').includes('duplicate')) console.warn('resetCode migration:', err.message);
+            });
+            db.run(`ALTER TABLE users ADD COLUMN resetExpires TEXT DEFAULT ''`, (err) => {
+                if (err && !String(err.message || '').includes('duplicate')) console.warn('resetExpires migration:', err.message);
+            });
+            db.run(`ALTER TABLE users ADD COLUMN resetAttempts INTEGER DEFAULT 0`, (err) => {
+                if (err && !String(err.message || '').includes('duplicate')) console.warn('resetAttempts migration:', err.message);
+            });
+
 
             // IP-Bans (verhindert neue Accounts von derselben IP)
             db.run(`
@@ -556,6 +567,57 @@ export async function updateUserPassword(email, newPassHash) {
     const hash = String(newPassHash || '').trim();
     if (!cleanEmail || !hash) return null;
     await dbRun('UPDATE users SET passHash = ?, updatedAt = ? WHERE email = ?', [hash, new Date().toISOString(), cleanEmail]);
+    return getUserByEmail(cleanEmail);
+}
+
+export async function setPasswordResetCode(email, codeHash, expiresIso) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail || !codeHash) return;
+    await dbRun(
+        `UPDATE users SET resetCode = ?, resetExpires = ?, resetAttempts = 0, updatedAt = ? WHERE email = ?`,
+        [String(codeHash), String(expiresIso || ''), new Date().toISOString(), cleanEmail]
+    );
+}
+
+export async function incrementPasswordResetAttempts(email) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return 0;
+    const now = new Date().toISOString();
+    await dbRun(
+        `UPDATE users SET resetAttempts = COALESCE(resetAttempts, 0) + 1, updatedAt = ? WHERE email = ?`,
+        [now, cleanEmail]
+    );
+    const row = await dbGet('SELECT resetAttempts FROM users WHERE email = ?', [cleanEmail]);
+    const attempts = Number(row && row.resetAttempts) || 0;
+    if (attempts >= 5) {
+        await dbRun(
+            `UPDATE users SET resetCode = '', resetExpires = '', updatedAt = ? WHERE email = ?`,
+            [now, cleanEmail]
+        );
+    }
+    return attempts;
+}
+
+export async function clearPasswordResetCode(email) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return;
+    await dbRun(
+        `UPDATE users SET resetCode = '', resetExpires = '', resetAttempts = 0, updatedAt = ? WHERE email = ?`,
+        [new Date().toISOString(), cleanEmail]
+    );
+}
+
+export async function completePasswordReset(email, newPassHash) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const hash = String(newPassHash || '').trim();
+    if (!cleanEmail || !hash) return null;
+    await dbRun(
+        `UPDATE users
+         SET passHash = ?, emailVerified = 1, verificationCode = '', verificationExpires = '',
+             resetCode = '', resetExpires = '', resetAttempts = 0, updatedAt = ?
+         WHERE email = ?`,
+        [hash, new Date().toISOString(), cleanEmail]
+    );
     return getUserByEmail(cleanEmail);
 }
 

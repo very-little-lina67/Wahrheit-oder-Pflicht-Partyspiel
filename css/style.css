@@ -3482,3 +3482,44 @@ body.wop-modal-scroll-lock {
 .pw-change-status.is-success {
   color: #86efac;
 }
+
+/* Passwort vergessen (Login & Reset-Modal) */
+.auth-forgot-row {
+  margin-top: 8px;
+  text-align: center;
+}
+.auth-forgot-link {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #93c5fd !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 4px 8px !important;
+  width: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+.auth-forgot-link:hover {
+  color: #bfdbfe !important;
+}
+.forgot-code-input {
+  text-align: center !important;
+  font-size: 18px !important;
+  letter-spacing: 4px !important;
+  font-weight: 700 !important;
+}
+.forgot-secondary-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.forgot-secondary-row button {
+  flex: 1;
+  padding: 8px !important;
+  font-size: 12px !important;
+  margin: 0 !important;
+}

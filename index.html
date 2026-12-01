@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.69"></script>
+    <script src="js/wop-socket-client.js?v=2.0.70"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.69">
+    <link rel="stylesheet" href="css/style.css?v=2.0.70">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.69">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.70">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -103,6 +103,9 @@
                 <button id="ui-btn-register" onclick="registerUser()" style="padding: 10px; font-size: 14px;">Register</button>
                 <button id="ui-btn-login" onclick="loginUser()" style="padding: 10px; font-size: 14px;">Log In</button>
             </div>
+            <div class="auth-forgot-row">
+                <button type="button" id="ui-btn-forgot-pass" class="auth-forgot-link" onclick="openForgotPasswordModal()">Passwort vergessen?</button>
+            </div>
 
             <!-- Rechtliche Links direkt auf der Login-Seite -->
             <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 11px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 12px;">
@@ -116,6 +119,50 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
             </div>
+        </div>
+    </div>
+
+    <!-- PASSWORT ZURÜCKSETZEN MODAL -->
+    <div id="forgot-password-modal" class="modal-overlay hidden" style="z-index: 10050;">
+        <div class="modal-content" style="max-width: 400px;">
+            <h2 id="ui-forgot-title" style="color: var(--accent-color); margin-top:0; font-size: 1.2rem;">🔑 Passwort zurücksetzen</h2>
+
+            <div id="forgot-step-email">
+                <p id="ui-forgot-desc" style="font-size: 12px; color: #cbd5e1; margin: 0 0 10px;">Gib deine E-Mail-Adresse ein. Wir senden dir einen 6-stelligen Code zum Zurücksetzen.</p>
+                <form id="forgot-email-form" class="pw-change-form" onsubmit="event.preventDefault(); requestPasswordResetCode();" novalidate>
+                    <label for="forgot-email" id="ui-forgot-email-label" class="pw-change-label">E-Mail-Adresse:</label>
+                    <input type="email" id="forgot-email" name="email" autocomplete="username" spellcheck="false" placeholder="name@example.com" required enterkeyhint="send">
+                    <button type="submit" id="ui-forgot-send-btn" class="btn-green" style="width:100%;padding:10px;font-size:13px;">Code anfordern</button>
+                </form>
+                <div style="text-align:center;margin-top:8px;">
+                    <button type="button" id="ui-forgot-have-code-btn" class="auth-forgot-link" onclick="switchForgotToCodeStep()">Ich habe bereits einen Code</button>
+                </div>
+            </div>
+
+            <div id="forgot-step-reset" class="hidden">
+                <p id="ui-forgot-step2-hint" style="font-size: 12px; color: #cbd5e1; margin: 0 0 10px;"></p>
+                <form id="forgot-reset-form" class="pw-change-form" onsubmit="event.preventDefault(); submitPasswordReset();" novalidate>
+                    <input type="email" id="forgot-reset-email-hidden" name="username" autocomplete="username" class="hidden" readonly tabindex="-1">
+                    <label for="forgot-code" id="ui-forgot-code-label" class="pw-change-label">6-stelliger Code:</label>
+                    <input type="text" id="forgot-code" name="one-time-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" class="forgot-code-input" required enterkeyhint="next">
+                    <label for="forgot-new-pass" id="ui-forgot-new-label" class="pw-change-label">Neues Passwort (mind. 6 Zeichen):</label>
+                    <input type="password" id="forgot-new-pass" name="new-password" autocomplete="new-password" minlength="6" placeholder="Neues Passwort" required enterkeyhint="next">
+                    <label for="forgot-confirm-pass" id="ui-forgot-confirm-label" class="pw-change-label">Neues Passwort bestätigen:</label>
+                    <input type="password" id="forgot-confirm-pass" name="confirm-password" autocomplete="new-password" minlength="6" placeholder="Neues Passwort wiederholen" required enterkeyhint="done">
+                    <label class="pw-show-toggle">
+                        <input type="checkbox" id="forgot-show-toggle" onchange="toggleForgotPasswordVisibility(this.checked)">
+                        <span id="ui-forgot-show-label">Passwörter anzeigen</span>
+                    </label>
+                    <button type="submit" id="ui-forgot-reset-btn" class="btn-green" style="width:100%;padding:10px;font-size:13px;">Neues Passwort speichern</button>
+                </form>
+                <div class="forgot-secondary-row">
+                    <button type="button" id="ui-forgot-resend-btn" class="btn-blue" onclick="requestPasswordResetCode(true)">Code erneut senden</button>
+                    <button type="button" id="ui-forgot-back-btn" class="btn-blue" onclick="showForgotStep('email')">Zurück</button>
+                </div>
+            </div>
+
+            <p id="forgot-status" class="pw-change-status" aria-live="polite"></p>
+            <button type="button" id="ui-forgot-close-btn" class="btn-blue" onclick="closeForgotPasswordModal()" style="width:100%;margin-top:8px;padding:8px;font-size:13px;">Schließen</button>
         </div>
     </div>
 
@@ -1141,11 +1188,11 @@
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.0.69"></script>
+    <script src="js/cookie-consent.js?v=2.0.70"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.69"></script>
+    <script src="js/sileo-bundle.js?v=2.0.70"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.69"></script>
+    <script src="js/app.js?v=2.0.70"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {

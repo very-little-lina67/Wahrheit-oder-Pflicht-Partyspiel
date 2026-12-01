@@ -4,6 +4,20 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.70] - 2026-12-01
+
+### New Features
+- **„Passwort vergessen?“-Funktion auf der Login-Seite (`index.html`, `css/style.css`, `js/app.js`, `server.js`, `database.js`):**
+  - Neuer Button **„Passwort vergessen?“** unter den Login-/Registrierungs-Buttons öffnet ein zweistufiges Modal (`#forgot-password-modal`) in **Deutsch, Englisch und Niederländisch**.
+  - **Schritt 1 (Code anfordern):** `POST /api/auth/forgot-password` sendet bei existierendem, ungesperrtem Konto einen zufälligen 6-stelligen Einmal-Code (15 Minuten gültig) per SMTP; Rate-Limiting (60 Sek./E-Mail, 5 Anfragen/15 Min. pro IP) und generische 200-Antwort für unbekannte E-Mails (Anti-Enumeration).
+  - **Schritt 2 (Neues Passwort setzen):** `POST /api/auth/reset-password` prüft den SHA-256-gehashten Code per `crypto.timingSafeEqual` (max. 5 Fehlversuche bis zur automatischen Ungültigmachung), speichert den neuen `passHash` in SQLite (`completePasswordReset`) und schaltet `emailVerified = 1` frei.
+  - Zentrale Bereinigung sensibler Felder (`passHash`, `pass`, `verificationCode`, `resetCode`, `resetExpires`, `resetAttempts`) in API-Antworten sowie Ergänzung von `datenschutz.html` (DE/EN/NL) um den Hinweis zum E-Mail-Versand für Passwort-Resets.
+
+### Misc
+- Version **2.0.70**; `?v=2.0.70`; SW **`wop-party-v46`**.
+
+---
+
 ## [2.0.69] - 2026-12-01
 
 ### Bugfixes

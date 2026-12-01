@@ -4,6 +4,20 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.70] - 2026-12-01
+
+### Nieuwe functies
+- **„Wachtwoord vergeten?“-functie op het inlogscherm (`index.html`, `css/style.css`, `js/app.js`, `server.js`, `database.js`):**
+  - Nieuwe knop **„Wachtwoord vergeten?“** onder Inloggen/Registreren opent een tweestaps-modal (`#forgot-password-modal`) in **Duits, Engels en Nederlands**.
+  - **Stap 1 (Code aanvragen):** `POST /api/auth/forgot-password` verstuurt voor bestaande, niet-geblokkeerde accounts een willekeurige 6-cijferige code (15 min. geldig) via SMTP met rate-limiting (60s/e-mail, 5 aanvragen/15 min. per IP) en generiek `200`-antwoord voor onbekende e-mailadressen.
+  - **Stap 2 (Nieuw wachtwoord instellen):** `POST /api/auth/reset-password` verifieert de met SHA-256 gehashte code via `crypto.timingSafeEqual` (max. 5 mislukte pogingen), slaat de nieuwe `passHash` op in SQLite (`completePasswordReset`) en zet `emailVerified = 1`.
+  - Gevoelige velden (`passHash`, `pass`, `verificationCode`, `resetCode`, `resetExpires`, `resetAttempts`) centraal verwijderd uit API-antwoorden en `datenschutz.html` (DE/EN/NL) uitgebreid met vermelding van wachtwoord-reset-e-mails.
+
+### Overig
+- Versie **2.0.70**; `?v=2.0.70`; SW **`wop-party-v46`**.
+
+---
+
 ## [2.0.69] - 2026-12-01
 
 ### Bugfixes

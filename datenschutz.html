@@ -201,7 +201,7 @@
 
         <header>
             <h1 id="page-title">🔒 Datenschutzerklärung</h1>
-            <p id="page-sub">Wahrheit oder Pflicht – Multiplayer-Partyspiel (www.wop.omoflow.de) · Stand v2.0.69 (01.12.2026)</p>
+            <p id="page-sub">Wahrheit oder Pflicht – Multiplayer-Partyspiel (www.wop.omoflow.de) · Stand v2.0.70 (01.12.2026)</p>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
@@ -381,7 +381,7 @@
                 <ul>
                     <li><strong>Discord Support &amp; Live-Status:</strong> Sofern du im Cookie-Banner „Alle akzeptieren“ wählst, ruft die App alle 30 Sekunden den Online-Status über <code>api.lanyard.rest</code> ab (Übertragung deiner IP-Adresse an den API-Betreiber). Bei „Nur notwendige Cookies“ findet kein Abruf statt. Beim aktiven Anklicken des Support-Links („Profil öffnen“) verlässt du unsere Seite in Richtung Discord (Discord Inc., USA).</li>
                     <li><strong>Web-Push-Benachrichtigungen (VAPID):</strong> Aktivierst du Benachrichtigungen freiwillig in den Profileinstellungen, werden ein Push-Endpunkt und kryptografische Schlüssel (VAPID) auf unserem Server gespeichert. Die Zustellung erfolgt über den Push-Dienst deines Browsers (z. B. Google FCM, Mozilla Push, Apple APNs). Du kannst Push-Benachrichtigungen jederzeit im Profil oder in den Browsereinstellungen widerrufen.</li>
-                    <li><strong>E-Mail-Verifizierung (SMTP &amp; DNS/MX-Prüfung):</strong> Bei der Registrierung prüfen wir die E-Mail-Domain per DNS/MX-Abfrage (Blockierung von Wegwerf-Adressen) und senden einen 6-stelligen Bestätigungscode über unseren Mailserver (SMTP) an deine Adresse.</li>
+                    <li><strong>E-Mail-Verifizierung &amp; Passwort-Reset (SMTP &amp; DNS/MX-Prüfung):</strong> Bei der Registrierung prüfen wir die E-Mail-Domain per DNS/MX-Abfrage (Blockierung von Wegwerf-Adressen) und senden einen 6-stelligen Bestätigungscode über unseren Mailserver (SMTP) an deine Adresse. Bei Nutzung der Funktion „Passwort vergessen?“ senden wir auf Wunsch einen 6-stelligen Einmal-Code per SMTP (15 Minuten gültig, auf dem Server ausschließlich als SHA-256-Hash gespeichert).</li>
                 </ul>
             </div>
 
@@ -609,7 +609,7 @@
                 <ul>
                     <li><strong>Discord Support &amp; Live Status:</strong> Only if you choose “Accept all” in the cookie banner, the app queries <code>api.lanyard.rest</code> every 30 seconds (transmitting your IP address to the API operator). If you choose “Necessary cookies only”, no external request is made. Clicking the Discord support link opens Discord (Discord Inc., USA).</li>
                     <li><strong>Web Push Notifications (VAPID):</strong> If you opt in via profile settings, a push endpoint and cryptographic VAPID keys are stored on our server. Delivery uses your browser's push provider (e.g. Google FCM, Mozilla Push, Apple APNs). You can revoke this anytime in settings or browser preferences.</li>
-                    <li><strong>Email Verification (SMTP &amp; DNS/MX check):</strong> During registration we verify the email domain via DNS/MX lookup (blocking disposable addresses) and send a 6-digit verification code via our SMTP mail server.</li>
+                    <li><strong>Email Verification &amp; Password Reset (SMTP &amp; DNS/MX check):</strong> During registration we verify the email domain via DNS/MX lookup (blocking disposable addresses) and send a 6-digit verification code via our SMTP mail server. When you use “Forgot password?”, we send a 6-digit one-time reset code via SMTP (valid for 15 minutes, stored server-side strictly as a SHA-256 hash).</li>
                 </ul>
             </div>
 
@@ -816,7 +816,7 @@
                 <ul>
                     <li><strong>Discord Support &amp; Live Status:</strong> Alleen als je kiest voor „Alles accepteren“, haalt de app elke 30 seconden de live-status op via <code>api.lanyard.rest</code>. Bij „Alleen noodzakelijke cookies“ wordt geen externe aanvraag gedaan. Als je op de supportlink klikt, ga je naar Discord (Discord Inc., VS).</li>
                     <li><strong>Web Push-meldingen (VAPID):</strong> Na vrijwillige activering in de profielinstellingen worden je push-endpoint en VAPID-sleutels op onze server opgeslagen; bezorging verloopt via de pushdienst van je browser (Google FCM / Mozilla / Apple APNs).</li>
-                    <li><strong>E-mailverificatie (SMTP &amp; DNS/MX):</strong> Bij registratie controleren wij het domein via DNS/MX en sturen een 6-cijferige code via onze SMTP-server.</li>
+                    <li><strong>E-mailverificatie &amp; wachtwoordreset (SMTP &amp; DNS/MX):</strong> Bij registratie controleren wij het domein via DNS/MX en sturen een 6-cijferige code via onze SMTP-server. Wanneer je „Wachtwoord vergeten?“ gebruikt, sturen wij eenmalig een 6-cijferige resetcode per SMTP (15 minuten geldig, op de server uitsluitend opgeslagen als SHA-256-hash).</li>
                 </ul>
             </div>
 
@@ -865,7 +865,7 @@
         </footer>
     </div>
 
-    <script src="js/cookie-consent.js?v=2.0.69"></script>
+    <script src="js/cookie-consent.js?v=2.0.70"></script>
     <script>
         function setLang(lang) {
             const de = document.getElementById('content-de');

@@ -31,6 +31,10 @@ import {
     getLeaderboardUsers,
     updateUserRole,
     updateUserPassword,
+    setPasswordResetCode,
+    incrementPasswordResetAttempts,
+    clearPasswordResetCode,
+    completePasswordReset,
     deleteUser,
     getFriends,
     addFriendPair,
@@ -286,8 +290,22 @@ function sendRawTlsEmail({ host, port, user, pass, from, to, subject, html, text
     });
 }
 
-/** Bestätigungscode nur per E-Mail senden – nie an den Client zurückgeben */
-async function sendVerificationEmail(toEmail, code) {
+/** Entfernt sensible Felder vor der Rückgabe an Clients */
+function stripSensitiveUserFields(user) {
+    if (!user || typeof user !== 'object') return user;
+    const copy = { ...user };
+    delete copy.passHash;
+    delete copy.pass;
+    delete copy.verificationCode;
+    delete copy.verificationExpires;
+    delete copy.resetCode;
+    delete copy.resetExpires;
+    delete copy.resetAttempts;
+    return copy;
+}
+
+/** Generischer SMTP-Mailversand (nodemailer + Direct-TLS Port 465 Fallback) */
+async function sendAppEmail({ toEmail, subject, text, html, logTag = '[MAIL]' }) {
     const host = process.env.SMTP_HOST || 'mxe8db.netcup.net';
     const user = process.env.SMTP_USER || 'no-reply@omoflow.de';
     let pass = process.env.SMTP_PASS || 'F44l$66ee';
@@ -296,6 +314,36 @@ async function sendVerificationEmail(toEmail, code) {
     const port = parseInt(process.env.SMTP_PORT || '465', 10);
     const secure = process.env.SMTP_SECURE === '1' || process.env.SMTP_SECURE === 'true' || port === 465;
 
+    // 1. Zuerst nodemailer versuchen (falls installiert)
+    try {
+        const nodemailer = await import('nodemailer');
+        const transporter = nodemailer.createTransport({
+            host,
+            port,
+            secure,
+            auth: { user, pass },
+            tls: { rejectUnauthorized: false }
+        });
+        await transporter.sendMail({ from, to: toEmail, subject, text, html });
+        console.log(`${logTag} E-Mail via nodemailer an ${toEmail} gesendet.`);
+        return { sent: true };
+    } catch (nmErr) {
+        console.warn(`${logTag} nodemailer fehlgeschlagen oder nicht installiert (${nmErr.message}), starte Direct-TLS Fallback...`);
+    }
+
+    // 2. Direct-TLS SMTPS Fallback (funktioniert immer direkt über Node.js tls auf Port 465)
+    try {
+        await sendRawTlsEmail({ host, port: 465, user, pass, from, to: toEmail, subject, html, text });
+        console.log(`${logTag} E-Mail via Direct-TLS an ${toEmail} gesendet.`);
+        return { sent: true };
+    } catch (rawErr) {
+        console.error(`${logTag} Direct-TLS SMTP-Fehler:`, rawErr.message);
+        return { sent: false, reason: rawErr.message || 'smtp_error' };
+    }
+}
+
+/** Bestätigungscode nur per E-Mail senden – nie an den Client zurückgeben */
+async function sendVerificationEmail(toEmail, code) {
     const subject = 'Dein Bestätigungscode – Wahrheit oder Pflicht';
     const text =
         `Hallo!\n\n` +
@@ -311,32 +359,53 @@ async function sendVerificationEmail(toEmail, code) {
         `<p style="font-size:13px;color:#94a3b8;margin:0">Gültig für 30 Minuten. Wenn du dich nicht registriert hast, ignoriere diese Nachricht.</p>` +
         `</div>`;
 
-    // 1. Zuerst nodemailer versuchen (falls installiert)
-    try {
-        const nodemailer = await import('nodemailer');
-        const transporter = nodemailer.createTransport({
-            host,
-            port,
-            secure,
-            auth: { user, pass },
-            tls: { rejectUnauthorized: false }
-        });
-        await transporter.sendMail({ from, to: toEmail, subject, text, html });
-        console.log(`[VERIFY] Bestätigungscode via nodemailer an ${toEmail} gesendet.`);
-        return { sent: true };
-    } catch (nmErr) {
-        console.warn(`[VERIFY] nodemailer fehlgeschlagen oder nicht installiert (${nmErr.message}), starte Direct-TLS Fallback...`);
-    }
+    return sendAppEmail({ toEmail, subject, text, html, logTag: '[VERIFY]' });
+}
 
-    // 2. Direct-TLS SMTPS Fallback (funktioniert immer direkt über Node.js tls auf Port 465)
-    try {
-        await sendRawTlsEmail({ host, port: 465, user, pass, from, to: toEmail, subject, html, text });
-        console.log(`[VERIFY] Bestätigungscode via Direct-TLS an ${toEmail} gesendet.`);
-        return { sent: true };
-    } catch (rawErr) {
-        console.error(`[VERIFY] Direct-TLS SMTP-Fehler:`, rawErr.message);
-        return { sent: false, reason: rawErr.message || 'smtp_error' };
-    }
+/** Passwort-Reset-Code per E-Mail senden (DE / EN / NL) – Code niemals an Client zurückgeben */
+async function sendPasswordResetEmail(toEmail, code, lang = 'de') {
+    const l = (lang === 'en' || lang === 'nl') ? lang : 'de';
+    const copy = {
+        de: {
+            subject: 'Passwort zurücksetzen – Wahrheit oder Pflicht',
+            heading: 'Passwort zurücksetzen',
+            intro: 'Du hast einen Code zum Zurücksetzen deines Passworts für <strong>Wahrheit oder Pflicht</strong> angefordert:',
+            textIntro: 'Dein Code zum Zurücksetzen deines Passworts für Wahrheit oder Pflicht lautet:',
+            valid: 'Der Code ist 15 Minuten gültig.',
+            ignore: 'Falls du kein neues Passwort angefordert hast, kannst du diese E-Mail ignorieren.'
+        },
+        en: {
+            subject: 'Reset your password – Truth or Dare',
+            heading: 'Reset your password',
+            intro: 'You requested a code to reset your password for <strong>Truth or Dare</strong>:',
+            textIntro: 'Your password reset code for Truth or Dare is:',
+            valid: 'This code is valid for 15 minutes.',
+            ignore: 'If you did not request a password reset, you can safely ignore this email.'
+        },
+        nl: {
+            subject: 'Wachtwoord opnieuw instellen – Waarheid of Opdracht',
+            heading: 'Wachtwoord opnieuw instellen',
+            intro: 'Je hebt een code aangevraagd om je wachtwoord voor <strong>Waarheid of Opdracht</strong> opnieuw in te stellen:',
+            textIntro: 'Je resetcode voor Waarheid of Opdracht is:',
+            valid: 'Deze code is 15 minuten geldig.',
+            ignore: 'Als je geen nieuw wachtwoord hebt aangevraagd, kun je deze e-mail negeren.'
+        }
+    }[l];
+
+    const text =
+        `${copy.textIntro} ${code}\n\n` +
+        `${copy.valid}\n` +
+        `${copy.ignore}\n\n` +
+        `— WOP / omoflow`;
+    const html =
+        `<div style="font-family:system-ui,sans-serif;max-width:480px;margin:0 auto;padding:24px;background:#0f172a;color:#e2e8f0;border-radius:12px">` +
+        `<h2 style="margin:0 0 12px;color:#38bdf8">${copy.heading}</h2>` +
+        `<p style="margin:0 0 16px">${copy.intro}</p>` +
+        `<p style="font-size:28px;font-weight:700;letter-spacing:6px;text-align:center;padding:16px;background:#1e293b;border-radius:10px;margin:0 0 16px;color:#fde68a">${code}</p>` +
+        `<p style="font-size:13px;color:#94a3b8;margin:0">${copy.valid} ${copy.ignore}</p>` +
+        `</div>`;
+
+    return sendAppEmail({ toEmail, subject: copy.subject, text, html, logTag: '[RESET]' });
 }
 
 const app = express();
@@ -518,7 +587,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.0.69',
+        version: '2.0.70',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -624,7 +693,7 @@ app.post('/api/auth/register', async (req, res) => {
                 : (mailSent
                     ? 'Registrierung erfolgreich. Bitte den Code aus deiner E-Mail eingeben.'
                     : 'Registrierung erfolgreich, aber E-Mail konnte nicht gesendet werden. Bitte Code erneut anfordern.'),
-            user: { ...user, verificationCode: undefined, passHash: undefined }
+            user: stripSensitiveUserFields(user)
         });
     } catch (err) {
         console.error('Register-Fehler:', err);
@@ -644,7 +713,7 @@ app.post('/api/auth/verify-email', async (req, res) => {
             return res.status(404).json({ error: 'Benutzerkonto nicht gefunden.' });
         }
         if (user.emailVerified) {
-            return res.json({ success: true, alreadyVerified: true, user: { ...user, verificationCode: undefined, passHash: undefined } });
+            return res.json({ success: true, alreadyVerified: true, user: stripSensitiveUserFields(user) });
         }
         const expected = String(user.verificationCode || '').trim();
         const expires = user.verificationExpires ? new Date(user.verificationExpires).getTime() : 0;
@@ -657,7 +726,7 @@ app.post('/api/auth/verify-email', async (req, res) => {
         const verifiedUser = await markEmailVerified(cleanEmail);
         res.json({
             success: true,
-            user: verifiedUser ? { ...verifiedUser, verificationCode: undefined, passHash: undefined } : null
+            user: verifiedUser ? stripSensitiveUserFields(verifiedUser) : null
         });
     } catch (err) {
         console.error('Verify-Fehler:', err);
@@ -767,7 +836,7 @@ app.post('/api/auth/login', async (req, res) => {
             presenceStatus: loginStatus
         });
 
-        res.json({ success: true, user });
+        res.json({ success: true, user: stripSensitiveUserFields(user) });
     } catch (err) {
         console.error('Login-Fehler:', err);
         res.status(500).json({ error: 'Interner Serverfehler beim Login.' });
@@ -806,6 +875,137 @@ app.post('/api/auth/change-password', async (req, res) => {
     } catch (err) {
         console.error('Passwort-Änderungs-Fehler:', err);
         res.status(500).json({ error: 'Interner Serverfehler beim Ändern des Passworts.' });
+    }
+});
+
+// Rate-Limiting für Passwort-Reset (In-Memory)
+const resetRateByEmail = new Map(); // email -> lastRequestMs
+const resetRateByIp = new Map();    // ip -> [timestampsMs]
+
+function sha256Hex(value) {
+    return crypto.createHash('sha256').update(String(value || '')).digest('hex');
+}
+
+function timingSafeHexEqual(a, b) {
+    const s1 = String(a || '').trim().toLowerCase();
+    const s2 = String(b || '').trim().toLowerCase();
+    if (!s1 || s1.length !== s2.length) return false;
+    try {
+        return crypto.timingSafeEqual(Buffer.from(s1, 'utf8'), Buffer.from(s2, 'utf8'));
+    } catch (_) {
+        return false;
+    }
+}
+
+app.post('/api/auth/forgot-password', async (req, res) => {
+    try {
+        const { email, lang } = req.body || {};
+        const cleanEmail = String(email || '').trim().toLowerCase();
+        if (!isValidEmailFormat(cleanEmail)) {
+            return res.status(400).json({ error: 'Bitte eine gültige E-Mail-Adresse eingeben.' });
+        }
+
+        const now = Date.now();
+        const lastForEmail = resetRateByEmail.get(cleanEmail) || 0;
+        if (now - lastForEmail < 60 * 1000) {
+            return res.status(429).json({ error: 'Bitte warte kurz (60 Sekunden), bevor du einen neuen Code anforderst.' });
+        }
+
+        const clientIp = getClientIp(req) || 'unknown';
+        const ipHistory = (resetRateByIp.get(clientIp) || []).filter(ts => now - ts < 15 * 60 * 1000);
+        if (ipHistory.length >= 5) {
+            resetRateByIp.set(clientIp, ipHistory);
+            return res.status(429).json({ error: 'Zu viele Anfragen. Bitte versuche es in einigen Minuten erneut.' });
+        }
+        resetRateByEmail.set(cleanEmail, now);
+        ipHistory.push(now);
+        resetRateByIp.set(clientIp, ipHistory);
+
+        const user = await getUserByEmail(cleanEmail);
+        if (!user) {
+            // Anti-Enumeration: gleiche positive Antwort auch bei unbekannter E-Mail
+            return res.json({ success: true });
+        }
+
+        if (user.banned && !isMasterEmail(cleanEmail)) {
+            return res.status(403).json({
+                error: 'Dieses Konto ist gesperrt.' + (user.banReason ? ' Grund: ' + user.banReason : '')
+            });
+        }
+
+        const code = String(crypto.randomInt(100000, 1000000));
+        const codeHash = sha256Hex(code);
+        const expiresIso = new Date(now + 15 * 60 * 1000).toISOString();
+
+        await setPasswordResetCode(cleanEmail, codeHash, expiresIso);
+
+        const mailResult = await sendPasswordResetEmail(cleanEmail, code, lang);
+        if (!mailResult || !mailResult.sent) {
+            await clearPasswordResetCode(cleanEmail).catch(() => {});
+            return res.status(503).json({
+                error: 'Zurücksetzungs-E-Mail konnte momentan nicht gesendet werden. Bitte später erneut versuchen.'
+            });
+        }
+
+        res.json({ success: true });
+    } catch (err) {
+        console.error('Forgot-Password-Fehler:', err);
+        res.status(500).json({ error: 'Interner Serverfehler beim Passwort-Reset.' });
+    }
+});
+
+app.post('/api/auth/reset-password', async (req, res) => {
+    try {
+        const { email, code, newPasswordHash } = req.body || {};
+        const cleanEmail = String(email || '').trim().toLowerCase();
+        const cleanCode = String(code || '').trim();
+        const nextHash = String(newPasswordHash || '').trim();
+
+        if (!isValidEmailFormat(cleanEmail) || !/^\d{6}$/.test(cleanCode)) {
+            return res.status(400).json({ error: 'Bitte gültige E-Mail-Adresse und 6-stelligen Code angeben.' });
+        }
+        if (!/^[a-f0-9]{64}$/i.test(nextHash)) {
+            return res.status(400).json({ error: 'Ungültiges Passwort-Format.' });
+        }
+
+        const user = await getUserByEmail(cleanEmail);
+        if (!user || !user.resetCode) {
+            return res.status(400).json({ error: 'Ungültiger oder abgelaufener Code.' });
+        }
+
+        if (user.banned && !isMasterEmail(cleanEmail)) {
+            return res.status(403).json({ error: 'Dieses Konto ist gesperrt.' });
+        }
+
+        const expiresMs = user.resetExpires ? new Date(user.resetExpires).getTime() : 0;
+        if (!expiresMs || Date.now() > expiresMs) {
+            await clearPasswordResetCode(cleanEmail);
+            return res.status(400).json({ error: 'Der Code ist abgelaufen. Bitte fordere einen neuen Code an.' });
+        }
+
+        if ((Number(user.resetAttempts) || 0) >= 5) {
+            await clearPasswordResetCode(cleanEmail);
+            return res.status(429).json({ error: 'Zu viele Fehlversuche. Bitte fordere einen neuen Code an.' });
+        }
+
+        const inputCodeHash = sha256Hex(cleanCode);
+        if (!timingSafeHexEqual(inputCodeHash, user.resetCode)) {
+            const attempts = await incrementPasswordResetAttempts(cleanEmail);
+            if (attempts >= 5) {
+                return res.status(429).json({ error: 'Zu viele Fehlversuche. Bitte fordere einen neuen Code an.' });
+            }
+            return res.status(400).json({ error: 'Ungültiger oder abgelaufener Code.' });
+        }
+
+        if (user.passHash && nextHash === user.passHash) {
+            return res.status(400).json({ error: 'Das neue Passwort darf nicht dem aktuellen Passwort entsprechen.' });
+        }
+
+        await completePasswordReset(cleanEmail, nextHash);
+        res.json({ success: true });
+    } catch (err) {
+        console.error('Reset-Password-Fehler:', err);
+        res.status(500).json({ error: 'Interner Serverfehler beim Zurücksetzen des Passworts.' });
     }
 });
 
@@ -933,12 +1133,7 @@ app.get('/api/user/profile', async (req, res) => {
         const effectiveStatus = !liveOnline ? 'offline' : storedStatus;
         user.isOnline = liveOnline && effectiveStatus !== 'offline';
         user.presenceStatus = effectiveStatus;
-        if (user && typeof user === 'object') {
-            delete user.passHash;
-            delete user.pass;
-            delete user.verificationCode;
-        }
-        res.json(user);
+        res.json(stripSensitiveUserFields(user));
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
@@ -1563,6 +1758,13 @@ app.get('/api/admin/users', async (req, res) => {
             delete u._rawIp;
             delete u.lastIp;
             delete u.ipHistory;
+            delete u.passHash;
+            delete u.pass;
+            delete u.verificationCode;
+            delete u.verificationExpires;
+            delete u.resetCode;
+            delete u.resetExpires;
+            delete u.resetAttempts;
         }
         try { await purgeOldIpHistory(14); } catch (_) {}
         res.json(enriched);

@@ -86,6 +86,12 @@ Alle REST-Endpunkte laufen unter dem Präfix `/api`.
 - **`POST /api/auth/change-password`**
   - Body: `{ email, currentPasswordHash, newPasswordHash }`
   - Prüft den aktuellen SHA-256 Passwort-Hash gegen `users.passHash`, lehnt identische oder ungültige Hashes ab und speichert den neuen Passwort-Hash in SQLite.
+- **`POST /api/auth/forgot-password`**
+  - Body: `{ email, lang? }`
+  - Rate-limitiert (max. 1 Anfrage / 60s pro E-Mail, max. 5 Anfragen / 15 Min. pro IP). Sendet einen 6-stelligen Reset-Code (15 Min. gültig, SHA-256 gehasht gespeichert) per E-Mail, sofern das Konto existiert und nicht gesperrt ist. Unbekannte E-Mail-Adressen erhalten eine generische `200`-Antwort (Anti-Enumeration).
+- **`POST /api/auth/reset-password`**
+  - Body: `{ email, code, newPasswordHash }`
+  - Prüft den 6-stelligen Code per `timingSafeEqual` gegen `users.resetCode` (SHA-256), prüft Ablaufzeit und Fehlversuchs-Limit (max. 5 Fehlversuche), aktualisiert `passHash` in SQLite, leert Reset-Metadaten und markiert `emailVerified = 1`.
 - **`GET /api/user/profile?email=:email`**
   - Liefert Profildaten (XP, Coins, Badges, Items, Themes, Stats).
 - **`PUT /api/user/profile`**

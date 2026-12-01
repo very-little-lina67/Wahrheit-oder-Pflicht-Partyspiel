@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.70] - 2026-12-01
+
+### New Features
+- **“Forgot password?” Flow on Login Screen (`index.html`, `css/style.css`, `js/app.js`, `server.js`, `database.js`):**
+  - Added a **“Forgot password?”** action below Login/Register opening a two-step modal (`#forgot-password-modal`) in **German, English, and Dutch**.
+  - **Step 1 (Request Code):** `POST /api/auth/forgot-password` sends a random 6-digit one-time code (valid 15 min) via SMTP for existing, non-banned accounts with rate limiting (60s/email, 5 requests/15 min per IP) and anti-enumeration `200` responses for unknown emails.
+  - **Step 2 (Reset Password):** `POST /api/auth/reset-password` verifies the SHA-256 hashed code with `crypto.timingSafeEqual` (max 5 failed attempts before automatic invalidation), updates `passHash` in SQLite (`completePasswordReset`), and sets `emailVerified = 1`.
+  - Centralized stripping of sensitive fields (`passHash`, `pass`, `verificationCode`, `resetCode`, `resetExpires`, `resetAttempts`) across auth/profile responses and updated `datenschutz.html` (DE/EN/NL) for password reset emails.
+
+### Misc
+- Version **2.0.70**; `?v=2.0.70`; SW **`wop-party-v46`**.
+
+---
+
 ## [2.0.69] - 2026-12-01
 
 ### Bugfixes

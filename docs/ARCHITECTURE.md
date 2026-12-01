@@ -70,6 +70,9 @@ Alle Tabellen werden beim Start per `CREATE TABLE IF NOT EXISTS` automatisch ini
 | `jokersUsedForce` | INTEGER DEFAULT 0 | Verwendete Force-Joker |
 | `lastLoginDate` | TEXT DEFAULT '' | Datum des letzten Logins (JJJJ-MM-TT) |
 | `theme` | TEXT DEFAULT 'theme-default' | Gewähltes Farb-Theme |
+| `resetCode` | TEXT DEFAULT '' | SHA-256 Hash des 6-stelligen Passwort-Reset-Codes |
+| `resetExpires` | TEXT DEFAULT '' | Ablaufzeitpunkt (ISO-Timestamp, 15 Min.) des Reset-Codes |
+| `resetAttempts` | INTEGER DEFAULT 0 | Anzahl fehlgeschlagener Reset-Versuche (max. 5) |
 | `createdAt` | DATETIME DEFAULT CURRENT_TIMESTAMP | Erstellungszeitpunkt |
 | `updatedAt` | DATETIME DEFAULT CURRENT_TIMESTAMP | Letztes Update |
 

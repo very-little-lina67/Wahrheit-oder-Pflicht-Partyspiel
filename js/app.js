@@ -242,6 +242,27 @@
                 authPasswordPlaceholder: "Dein sicheres Passwort",
                 btnRegister: "Registrieren",
                 btnLogin: "Einloggen",
+                btnForgotPass: "Passwort vergessen?",
+                forgotTitle: "🔑 Passwort zurücksetzen",
+                forgotDesc: "Gib deine E-Mail-Adresse ein. Wir senden dir einen 6-stelligen Code zum Zurücksetzen.",
+                forgotEmailLabel: "E-Mail-Adresse:",
+                forgotEmailPlaceholder: "name@example.com",
+                forgotSendBtn: "Code anfordern",
+                forgotSendingBtn: "Sende Code…",
+                forgotHaveCodeBtn: "Ich habe bereits einen Code",
+                forgotStep2Hint: "Prüfe dein Postfach (auch Spam) und gib den 6-stelligen Code sowie dein neues Passwort ein.",
+                forgotCodeLabel: "6-stelliger Code:",
+                forgotResetBtn: "Neues Passwort speichern",
+                forgotResettingBtn: "Speichere…",
+                forgotResendBtn: "Code erneut senden",
+                forgotBackBtn: "Zurück",
+                forgotCloseBtn: "Schließen",
+                forgotErrEmail: "Bitte eine gültige E-Mail-Adresse eingeben.",
+                forgotErrCode: "Bitte den 6-stelligen Code eingeben.",
+                forgotCodeSent: "Wenn ein Konto zu dieser E-Mail existiert, wurde ein 6-stelliger Code gesendet.",
+                forgotRateLimit: "Bitte warte kurz (60 Sekunden), bevor du einen neuen Code anforderst.",
+                forgotResetSuccess: "Passwort zurückgesetzt! Du kannst dich jetzt einloggen.",
+                forgotErrGeneric: "Zurücksetzen fehlgeschlagen.",
                 shopHead: "🛒 Vibe-Shop",
                 shopTabEmotes: "Profil-Emojis",
                 shopTabAccessories: "Accessoires",
@@ -646,6 +667,27 @@
                 authPasswordPlaceholder: "Your secure password",
                 btnRegister: "Register",
                 btnLogin: "Log In",
+                btnForgotPass: "Forgot password?",
+                forgotTitle: "🔑 Reset Password",
+                forgotDesc: "Enter your email address and we will send you a 6-digit reset code.",
+                forgotEmailLabel: "Email Address:",
+                forgotEmailPlaceholder: "name@example.com",
+                forgotSendBtn: "Send reset code",
+                forgotSendingBtn: "Sending code…",
+                forgotHaveCodeBtn: "I already have a code",
+                forgotStep2Hint: "Check your inbox (and spam) and enter the 6-digit code along with your new password.",
+                forgotCodeLabel: "6-digit code:",
+                forgotResetBtn: "Save new password",
+                forgotResettingBtn: "Saving…",
+                forgotResendBtn: "Resend code",
+                forgotBackBtn: "Back",
+                forgotCloseBtn: "Close",
+                forgotErrEmail: "Please enter a valid email address.",
+                forgotErrCode: "Please enter the 6-digit code.",
+                forgotCodeSent: "If an account exists for this email, a 6-digit code has been sent.",
+                forgotRateLimit: "Please wait 60 seconds before requesting a new code.",
+                forgotResetSuccess: "Password reset! You can now log in.",
+                forgotErrGeneric: "Password reset failed.",
                 shopHead: "🛒 Vibe Shop",
                 shopTabEmotes: "Profile Emojis",
                 shopTabAccessories: "Accessories",
@@ -1046,6 +1088,27 @@
                 authPasswordPlaceholder: "Jouw veilige wachtwoord",
                 btnRegister: "Registreren",
                 btnLogin: "Inloggen",
+                btnForgotPass: "Wachtwoord vergeten?",
+                forgotTitle: "🔑 Wachtwoord opnieuw instellen",
+                forgotDesc: "Vul je e-mailadres in. We sturen een 6-cijferige resetcode naar je inbox.",
+                forgotEmailLabel: "E-mailadres:",
+                forgotEmailPlaceholder: "naam@voorbeeld.nl",
+                forgotSendBtn: "Code aanvragen",
+                forgotSendingBtn: "Code versturen…",
+                forgotHaveCodeBtn: "Ik heb al een code",
+                forgotStep2Hint: "Controleer je inbox (ook spam) en vul de 6-cijferige code en je nieuwe wachtwoord in.",
+                forgotCodeLabel: "6-cijferige code:",
+                forgotResetBtn: "Nieuw wachtwoord opslaan",
+                forgotResettingBtn: "Opslaan…",
+                forgotResendBtn: "Code opnieuw sturen",
+                forgotBackBtn: "Terug",
+                forgotCloseBtn: "Sluiten",
+                forgotErrEmail: "Vul een geldig e-mailadres in.",
+                forgotErrCode: "Vul de 6-cijferige code in.",
+                forgotCodeSent: "Als er een account voor dit e-mailadres bestaat, is er een 6-cijferige code verzonden.",
+                forgotRateLimit: "Wacht 60 seconden voordat je een nieuwe code aanvraagt.",
+                forgotResetSuccess: "Wachtwoord gereset! Je kunt nu inloggen.",
+                forgotErrGeneric: "Wachtwoord resetten mislukt.",
                 shopHead: "🛒 Vibe Shop",
                 shopTabEmotes: "Profiel-emoji's",
                 shopTabAccessories: "Accessoires",
@@ -1594,6 +1657,26 @@
             const authPassInp = document.getElementById("auth-password"); if (authPassInp) authPassInp.placeholder = t.authPasswordPlaceholder;
             const btnReg = document.getElementById("ui-btn-register"); if (btnReg) btnReg.innerText = t.btnRegister;
             const btnLog = document.getElementById("ui-btn-login"); if (btnLog) btnLog.innerText = t.btnLogin;
+            const btnForgot = document.getElementById("ui-btn-forgot-pass"); if (btnForgot && t.btnForgotPass) btnForgot.innerText = t.btnForgotPass;
+
+            // Forgot Password Modal
+            const fgTitle = document.getElementById("ui-forgot-title"); if (fgTitle && t.forgotTitle) fgTitle.innerText = t.forgotTitle;
+            const fgDesc = document.getElementById("ui-forgot-desc"); if (fgDesc && t.forgotDesc) fgDesc.innerText = t.forgotDesc;
+            const fgEmailLbl = document.getElementById("ui-forgot-email-label"); if (fgEmailLbl && t.forgotEmailLabel) fgEmailLbl.innerText = t.forgotEmailLabel;
+            const fgEmailInp = document.getElementById("forgot-email"); if (fgEmailInp && t.forgotEmailPlaceholder) fgEmailInp.placeholder = t.forgotEmailPlaceholder;
+            const fgSendBtn = document.getElementById("ui-forgot-send-btn"); if (fgSendBtn && t.forgotSendBtn && !fgSendBtn.disabled) fgSendBtn.innerText = t.forgotSendBtn;
+            const fgHaveCode = document.getElementById("ui-forgot-have-code-btn"); if (fgHaveCode && t.forgotHaveCodeBtn) fgHaveCode.innerText = t.forgotHaveCodeBtn;
+            const fgStep2Hint = document.getElementById("ui-forgot-step2-hint"); if (fgStep2Hint && t.forgotStep2Hint) fgStep2Hint.innerText = t.forgotStep2Hint;
+            const fgCodeLbl = document.getElementById("ui-forgot-code-label"); if (fgCodeLbl && t.forgotCodeLabel) fgCodeLbl.innerText = t.forgotCodeLabel;
+            const fgNewLbl = document.getElementById("ui-forgot-new-label"); if (fgNewLbl && t.pwNewLabel) fgNewLbl.innerText = t.pwNewLabel;
+            const fgNewInp = document.getElementById("forgot-new-pass"); if (fgNewInp && t.pwNewPlaceholder) fgNewInp.placeholder = t.pwNewPlaceholder;
+            const fgConfLbl = document.getElementById("ui-forgot-confirm-label"); if (fgConfLbl && t.pwConfirmLabel) fgConfLbl.innerText = t.pwConfirmLabel;
+            const fgConfInp = document.getElementById("forgot-confirm-pass"); if (fgConfInp && t.pwConfirmPlaceholder) fgConfInp.placeholder = t.pwConfirmPlaceholder;
+            const fgShowLbl = document.getElementById("ui-forgot-show-label"); if (fgShowLbl && t.pwShowLabel) fgShowLbl.innerText = t.pwShowLabel;
+            const fgResetBtn = document.getElementById("ui-forgot-reset-btn"); if (fgResetBtn && t.forgotResetBtn && !fgResetBtn.disabled) fgResetBtn.innerText = t.forgotResetBtn;
+            const fgResendBtn = document.getElementById("ui-forgot-resend-btn"); if (fgResendBtn && t.forgotResendBtn && !fgResendBtn.disabled) fgResendBtn.innerText = t.forgotResendBtn;
+            const fgBackBtn = document.getElementById("ui-forgot-back-btn"); if (fgBackBtn && t.forgotBackBtn) fgBackBtn.innerText = t.forgotBackBtn;
+            const fgCloseBtn = document.getElementById("ui-forgot-close-btn"); if (fgCloseBtn && t.forgotCloseBtn) fgCloseBtn.innerText = t.forgotCloseBtn;
 
             // Shop / Profil Modal
             const shopHead = document.getElementById("ui-shop-head"); if (shopHead) shopHead.innerText = t.shopHead;
@@ -5181,6 +5264,195 @@
                 }
             };
         }
+
+        function setForgotStatus(message, kind) {
+            const status = document.getElementById("forgot-status");
+            if (!status) return;
+            status.textContent = message || "";
+            status.className = "pw-change-status" + (kind === "error" ? " is-error" : kind === "success" ? " is-success" : "");
+        }
+
+        function showForgotStep(step) {
+            const s1 = document.getElementById("forgot-step-email");
+            const s2 = document.getElementById("forgot-step-reset");
+            const isReset = step === "reset";
+            if (s1) s1.classList.toggle("hidden", isReset);
+            if (s2) s2.classList.toggle("hidden", !isReset);
+            const emailVal = (document.getElementById("forgot-email")?.value || "").trim().toLowerCase();
+            const hiddenEmail = document.getElementById("forgot-reset-email-hidden");
+            if (hiddenEmail) hiddenEmail.value = emailVal;
+        }
+        window.showForgotStep = showForgotStep;
+
+        function switchForgotToCodeStep() {
+            const t = translations[currentLang] || translations.de || {};
+            const emailVal = (document.getElementById("forgot-email")?.value || "").trim().toLowerCase();
+            if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+                setForgotStatus(t.forgotErrEmail || "Bitte eine gültige E-Mail-Adresse eingeben.", "error");
+                return;
+            }
+            setForgotStatus("", "");
+            showForgotStep("reset");
+            setTimeout(() => { try { document.getElementById("forgot-code")?.focus(); } catch (_) {} }, 30);
+        }
+        window.switchForgotToCodeStep = switchForgotToCodeStep;
+
+        function toggleForgotPasswordVisibility(show) {
+            const type = show ? "text" : "password";
+            ["forgot-new-pass", "forgot-confirm-pass"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.type = type;
+            });
+        }
+        window.toggleForgotPasswordVisibility = toggleForgotPasswordVisibility;
+
+        function openForgotPasswordModal() {
+            const modal = document.getElementById("forgot-password-modal");
+            if (!modal) return;
+            const authEmail = (document.getElementById("auth-email")?.value || "").trim();
+            const fgEmail = document.getElementById("forgot-email");
+            if (fgEmail && authEmail) fgEmail.value = authEmail;
+            ["forgot-code", "forgot-new-pass", "forgot-confirm-pass"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            toggleForgotPasswordVisibility(false);
+            const showChk = document.getElementById("forgot-show-toggle");
+            if (showChk) showChk.checked = false;
+            setForgotStatus("", "");
+            showForgotStep("email");
+            modal.classList.remove("hidden");
+            setTimeout(() => { try { (fgEmail || document.getElementById("forgot-code"))?.focus(); } catch (_) {} }, 30);
+        }
+        window.openForgotPasswordModal = openForgotPasswordModal;
+
+        function closeForgotPasswordModal() {
+            const modal = document.getElementById("forgot-password-modal");
+            if (modal) modal.classList.add("hidden");
+            ["forgot-code", "forgot-new-pass", "forgot-confirm-pass"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            toggleForgotPasswordVisibility(false);
+            const showChk = document.getElementById("forgot-show-toggle");
+            if (showChk) showChk.checked = false;
+            setForgotStatus("", "");
+        }
+        window.closeForgotPasswordModal = closeForgotPasswordModal;
+
+        async function requestPasswordResetCode(isResend) {
+            const t = translations[currentLang] || translations.de || {};
+            const emailEl = document.getElementById("forgot-email");
+            const email = (emailEl ? emailEl.value : "").trim().toLowerCase();
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+                setForgotStatus(t.forgotErrEmail || "Bitte eine gültige E-Mail-Adresse eingeben.", "error");
+                return;
+            }
+            const sendBtn = document.getElementById(isResend ? "ui-forgot-resend-btn" : "ui-forgot-send-btn");
+            if (sendBtn) {
+                sendBtn.disabled = true;
+                if (!isResend && t.forgotSendingBtn) sendBtn.innerText = t.forgotSendingBtn;
+            }
+            setForgotStatus("", "");
+
+            try {
+                const res = await fetch("/api/auth/forgot-password", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, lang: currentLang })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    const errMsg = res.status === 429
+                        ? (t.forgotRateLimit || data.error || "Bitte warte kurz.")
+                        : (data.error || t.forgotErrGeneric || "Zurücksetzen fehlgeschlagen.");
+                    setForgotStatus(errMsg, "error");
+                    return;
+                }
+                showForgotStep("reset");
+                setForgotStatus(t.forgotCodeSent || "Wenn ein Konto zu dieser E-Mail existiert, wurde ein 6-stelliger Code gesendet.", "success");
+                setTimeout(() => { try { document.getElementById("forgot-code")?.focus(); } catch (_) {} }, 30);
+            } catch (e) {
+                console.error("requestPasswordResetCode:", e);
+                setForgotStatus(t.forgotErrGeneric || "Zurücksetzen fehlgeschlagen.", "error");
+            } finally {
+                if (sendBtn) {
+                    sendBtn.disabled = false;
+                    sendBtn.innerText = isResend
+                        ? (t.forgotResendBtn || "Code erneut senden")
+                        : (t.forgotSendBtn || "Code anfordern");
+                }
+            }
+        }
+        window.requestPasswordResetCode = requestPasswordResetCode;
+
+        async function submitPasswordReset() {
+            const t = translations[currentLang] || translations.de || {};
+            const email = (document.getElementById("forgot-email")?.value || "").trim().toLowerCase();
+            const code = (document.getElementById("forgot-code")?.value || "").trim();
+            const newPass = document.getElementById("forgot-new-pass")?.value || "";
+            const confirmPass = document.getElementById("forgot-confirm-pass")?.value || "";
+            const btn = document.getElementById("ui-forgot-reset-btn");
+
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+                setForgotStatus(t.forgotErrEmail || "Bitte eine gültige E-Mail-Adresse eingeben.", "error");
+                return;
+            }
+            if (!/^\d{6}$/.test(code)) {
+                setForgotStatus(t.forgotErrCode || "Bitte den 6-stelligen Code eingeben.", "error");
+                return;
+            }
+            if (!newPass || newPass.length < 6) {
+                setForgotStatus(t.pwErrTooShort || "Das neue Passwort muss mindestens 6 Zeichen lang sein.", "error");
+                return;
+            }
+            if (newPass !== confirmPass) {
+                setForgotStatus(t.pwErrMismatch || "Die neuen Passwörter stimmen nicht überein.", "error");
+                return;
+            }
+
+            if (btn) {
+                btn.disabled = true;
+                btn.innerText = t.forgotResettingBtn || "Speichere…";
+            }
+            setForgotStatus("", "");
+
+            try {
+                const newPasswordHash = await hashPassword(newPass);
+                const res = await fetch("/api/auth/reset-password", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, code, newPasswordHash })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) {
+                    setForgotStatus(data.error || t.forgotErrGeneric || "Zurücksetzen fehlgeschlagen.", "error");
+                    return;
+                }
+
+                const okMsg = t.forgotResetSuccess || "Passwort zurückgesetzt! Du kannst dich jetzt einloggen.";
+                const authEmailEl = document.getElementById("auth-email");
+                const authPassEl = document.getElementById("auth-password");
+                if (authEmailEl) authEmailEl.value = email;
+                if (authPassEl) authPassEl.value = "";
+                closeForgotPasswordModal();
+                if (typeof showAppToast === "function") {
+                    try { showAppToast("🔑 " + okMsg); } catch (_) {}
+                } else {
+                    alert(okMsg);
+                }
+                try { authPassEl?.focus(); } catch (_) {}
+            } catch (e) {
+                console.error("submitPasswordReset:", e);
+                setForgotStatus(t.forgotErrGeneric || "Zurücksetzen fehlgeschlagen.", "error");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerText = t.forgotResetBtn || "Neues Passwort speichern";
+                }
+            }
+        }
+        window.submitPasswordReset = submitPasswordReset;
 
         
         async function trackUserIp() {
