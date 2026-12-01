@@ -4,6 +4,20 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.69] - 2026-12-01
+
+### Bugfixes
+- **Login/Registrierung repariert:** Login über `POST /api/auth/login` (serverseitige Passwortprüfung).
+- **`loginUser` / `registerUser`** an `window` gebunden (onclick).
+- **Registrierung bei SMTP-Problemen:** Account bleibt bestehen; Code erneut senden möglich (kein Rollback mehr).
+- **Profil-API** liefert keine Passwort-Hashes mehr.
+- **WebSocket:** `polling` vor `websocket` (stabiler auf Android).
+
+### Misc
+- Version **2.0.69**; `?v=2.0.69`; SW **`wop-party-v45`**.
+
+---
+
 ## [2.0.68] - 2026-12-01
 
 ### Bugfixes

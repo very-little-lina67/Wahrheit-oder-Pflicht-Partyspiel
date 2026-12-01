@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.69] - 2026-12-01
+
+### Bugfixes
+- **Login/Register fixed:** server-side `POST /api/auth/login`.
+- **`loginUser` / `registerUser`** on `window`.
+- **SMTP fail:** account kept; resend code works.
+- **Profile API** no longer returns password hashes.
+- **WebSocket:** polling then websocket.
+
+### Misc
+- Version **2.0.69**; `?v=2.0.69`; SW **`wop-party-v45`**.
+
+---
+
 ## [2.0.68] - 2026-12-01
 
 ### Bugfixes

@@ -4,6 +4,20 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.69] - 2026-12-01
+
+### Bugfixes
+- **Login/Registratie hersteld:** `POST /api/auth/login`.
+- **`loginUser` / `registerUser`** op `window`.
+- **SMTP-fout:** account blijft; code opnieuw sturen.
+- **Profiel-API** zonder wachtwoordhashes.
+- **WebSocket:** polling daarna websocket.
+
+### Overig
+- Versie **2.0.69**; `?v=2.0.69`; SW **`wop-party-v45`**.
+
+---
+
 ## [2.0.68] - 2026-12-01
 
 ### Bugfixes
