@@ -467,6 +467,9 @@
                 rateGameThanks: "Danke für deine Bewertung!",
                 rateGameNeedStars: "Bitte wähle 1 bis 5 Sterne.",
                 rateGameAlready: "Du hast das Spiel bereits bewertet. Danke!",
+                rateGameAvg: "Durchschnitt",
+                rateGameAvgEmpty: "Noch keine Bewertungen",
+                rateGameAvgLine: "Community: {avg} ★ ({n})",
                 xmasShopBanner: "🎄 Weihnachts-Emojis – nur bis 28.12.2026 im Shop!",
                 xmasShopEnded: "Weihnachts-Aktion beendet",
                 fbOptRating: "⭐ Spiel bewerten",
@@ -868,6 +871,9 @@
                 rateGameThanks: "Thanks for your rating!",
                 rateGameNeedStars: "Please choose 1 to 5 stars.",
                 rateGameAlready: "You already rated the game. Thanks!",
+                rateGameAvg: "Average",
+                rateGameAvgEmpty: "No ratings yet",
+                rateGameAvgLine: "Community: {avg} ★ ({n})",
                 xmasShopBanner: "🎄 Christmas emojis – only until 28 Dec 2026!",
                 xmasShopEnded: "Christmas offer ended",
                 fbOptRating: "⭐ Rate the game",
@@ -1275,6 +1281,9 @@
                 rateGameThanks: "Bedankt voor je beoordeling!",
                 rateGameNeedStars: "Kies 1 tot 5 sterren.",
                 rateGameAlready: "Je hebt het spel al beoordeeld. Bedankt!",
+                rateGameAvg: "Gemiddelde",
+                rateGameAvgEmpty: "Nog geen beoordelingen",
+                rateGameAvgLine: "Community: {avg} ★ ({n})",
                 xmasShopBanner: "🎄 Kerst-emoji's – alleen tot 28-12-2026!",
                 xmasShopEnded: "Kerstactie afgelopen",
                 fbOptRating: "⭐ Beoordeel het spel",
@@ -1940,6 +1949,8 @@
             if (rateDesc) rateDesc.innerText = t.rateGameDesc || rateDesc.innerText;
             const rateSend = document.getElementById("ui-rate-send");
             if (rateSend) rateSend.innerText = t.rateGameSend || rateSend.innerText;
+            try { updateRatingAvgUI(); } catch (_) {}
+            try { loadRatingSummary(); } catch (_) {}
             try { updateShopEmoteButtons(); } catch (_) {}
             const hostBtn = document.getElementById("ui-host-btn"); if (hostBtn) hostBtn.innerText = t.hostBtn;
             const lobbyInp = document.getElementById("lobby-code-input"); if (lobbyInp) lobbyInp.placeholder = t.lobbyCodeInputPlaceholder;
@@ -5760,6 +5771,61 @@
 
         
         let selectedGameRating = 0;
+        let cachedRatingSummary = { average: 0, count: 0 };
+
+        function formatRatingAvgLine(summary) {
+            const t = translations[currentLang] || translations.de;
+            const avg = summary && summary.count ? Number(summary.average) : 0;
+            const n = summary && summary.count ? Number(summary.count) : 0;
+            if (!n) return t.rateGameAvgEmpty || "Noch keine Bewertungen";
+            return (t.rateGameAvgLine || "Community: {avg} ★ ({n})")
+                .replace("{avg}", avg.toFixed(2))
+                .replace("{n}", String(n));
+        }
+
+        async function loadRatingSummary() {
+            try {
+                const res = await fetch("/api/ratings/summary");
+                if (res.ok) {
+                    const data = await res.json();
+                    cachedRatingSummary = {
+                        average: Number(data.average) || 0,
+                        count: Number(data.count) || 0
+                    };
+                }
+            } catch (_) {}
+            updateRatingAvgUI();
+            return cachedRatingSummary;
+        }
+
+        function updateRatingAvgUI() {
+            const line = formatRatingAvgLine(cachedRatingSummary);
+            const modalAvg = document.getElementById("ui-rate-avg");
+            if (modalAvg) modalAvg.textContent = line;
+            const btnAvg = document.getElementById("ui-btn-rate-avg");
+            if (btnAvg) {
+                if (cachedRatingSummary.count > 0) {
+                    btnAvg.textContent = "(" + Number(cachedRatingSummary.average).toFixed(1) + "★)";
+                    btnAvg.title = line;
+                } else {
+                    btnAvg.textContent = "";
+                    btnAvg.title = "";
+                }
+            }
+        }
+
+        async function hasAccountRated() {
+            if (!myEmail) return false;
+            try {
+                const res = await fetch("/api/ratings/me?email=" + encodeURIComponent(myEmail));
+                if (res.ok) {
+                    const data = await res.json();
+                    return !!data.rated;
+                }
+            } catch (_) {}
+            return false;
+        }
+
         function setGameRatingStars(n) {
             selectedGameRating = Math.max(0, Math.min(5, Number(n) || 0));
             for (let i = 1; i <= 5; i++) {
@@ -5773,18 +5839,18 @@
             if (val) val.textContent = selectedGameRating ? (selectedGameRating + " / 5") : "—";
         }
         window.setGameRatingStars = setGameRatingStars;
-        function openRateGameModal() {
+
+        async function openRateGameModal() {
             if (!myEmail) {
                 alert(msg("msgLoginFirst", "Bitte zuerst einloggen.", "Please log in first."));
                 return;
             }
-            try {
-                if (localStorage.getItem("wop_game_rated_v1") === "1") {
-                    const t = translations[currentLang] || translations.de;
-                    alert(t.rateGameAlready || "Du hast das Spiel bereits bewertet.");
-                    return;
-                }
-            } catch (_) {}
+            const t = translations[currentLang] || translations.de;
+            await loadRatingSummary();
+            if (await hasAccountRated()) {
+                alert(t.rateGameAlready || "Du hast das Spiel bereits bewertet.");
+                return;
+            }
             selectedGameRating = 0;
             setGameRatingStars(0);
             const note = document.getElementById("rate-game-note");
@@ -5793,10 +5859,12 @@
             if (modal) modal.classList.remove("hidden");
         }
         window.openRateGameModal = openRateGameModal;
+
         function closeRateGameModal() {
             document.getElementById("rate-game-modal")?.classList.add("hidden");
         }
         window.closeRateGameModal = closeRateGameModal;
+
         async function submitGameRating() {
             const t = translations[currentLang] || translations.de;
             if (!myEmail) {
@@ -5807,13 +5875,11 @@
                 alert(t.rateGameNeedStars || "Bitte wähle 1 bis 5 Sterne.");
                 return;
             }
-            try {
-                if (localStorage.getItem("wop_game_rated_v1") === "1") {
-                    alert(t.rateGameAlready || "Bereits bewertet.");
-                    closeRateGameModal();
-                    return;
-                }
-            } catch (_) {}
+            if (await hasAccountRated()) {
+                alert(t.rateGameAlready || "Bereits bewertet.");
+                closeRateGameModal();
+                return;
+            }
             const note = (document.getElementById("rate-game-note")?.value || "").trim();
             const text = "Sterne: " + selectedGameRating + "/5" + (note ? " — " + note : "");
             try {
@@ -5822,22 +5888,25 @@
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
                         email: myEmail,
-                        name: myName,
-                        author: myName,
+                        name: (typeof myName !== "undefined" && myName) ? myName : "",
                         type: "rating",
                         text: text,
-                        errorCode: "",
                         analysis: "rating=" + selectedGameRating,
                         meta: { rating: selectedGameRating, note: note }
                     })
                 });
+                if (res.status === 409) {
+                    alert(t.rateGameAlready || "Bereits bewertet.");
+                    closeRateGameModal();
+                    return;
+                }
                 if (!res.ok) throw new Error("rating failed");
-                try { localStorage.setItem("wop_game_rated_v1", "1"); } catch (_) {}
                 closeRateGameModal();
                 alert(t.rateGameThanks || "Danke für deine Bewertung!");
+                await loadRatingSummary();
             } catch (e) {
                 console.warn(e);
-                alert(currentLang === "de" ? "Senden fehlgeschlagen." : "Could not send rating.");
+                alert(msg("msgErrorGeneric", "Fehler beim Senden.", "Could not send."));
             }
         }
         window.submitGameRating = submitGameRating;
@@ -6157,15 +6226,32 @@
                         + "</span>";
                     return;
                 }
+                const canDeleteRating = (typeof isAdminOrMaster === "function" && isAdminOrMaster())
+                    || myRole === "master" || myRole === "admin";
+                const deleteBtnText = currentLang === "de" ? "Löschen" : (currentLang === "nl" ? "Verwijderen" : "Delete");
                 parsed.forEach(r => {
                     const card = document.createElement("div");
                     card.className = "admin-rating-card";
                     const stars = "★".repeat(r.stars) + "☆".repeat(5 - r.stars);
-                    card.innerHTML =
-                        "<div style='font-weight:600;color:#fef3c7;'>" + escapeHtml(r.name) + "</div>"
-                        + "<div class='admin-rating-stars'>" + stars + " <span style='font-size:12px;color:#fde68a;'>" + r.stars + "/5</span></div>"
-                        + (r.note ? "<div style='font-size:12px;color:#e2e8f0;margin:4px 0;'>" + escapeHtml(r.note) + "</div>" : "")
-                        + "<div class='admin-rating-meta'>" + escapeHtml(String(r.createdAt || "")) + "</div>";
+                    const rid = String(r.id || "").replace(/'/g, "");
+                    let html = "";
+                    html += "<div style='display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;'>";
+                    html += "<div style='font-weight:600;color:#fef3c7;'>" + escapeHtml(r.name) + "</div>";
+                    if (canDeleteRating && rid) {
+                        html += "<button type='button' class='btn-danger' style='padding:2px 8px;font-size:10px;margin:0;width:auto;flex-shrink:0;' data-fb-id='" + rid + "'>" + deleteBtnText + "</button>";
+                    }
+                    html += "</div>";
+                    html += "<div class='admin-rating-stars'>" + stars + " <span style='font-size:12px;color:#fde68a;'>" + r.stars + "/5</span></div>";
+                    if (r.note) html += "<div style='font-size:12px;color:#e2e8f0;margin:4px 0;'>" + escapeHtml(r.note) + "</div>";
+                    html += "<div class='admin-rating-meta'>" + escapeHtml(String(r.createdAt || "")) + "</div>";
+                    card.innerHTML = html;
+                    const delBtn = card.querySelector("button.btn-danger[data-fb-id]");
+                    if (delBtn) {
+                        delBtn.addEventListener("click", function (ev) {
+                            ev.stopPropagation();
+                            deleteFeedback(delBtn.getAttribute("data-fb-id"));
+                        });
+                    }
                     list.appendChild(card);
                 });
             } catch (e) {
@@ -6435,16 +6521,29 @@
                 if (useCache && Array.isArray(adminFeedbackCache)) {
                     items = adminFeedbackCache;
                 } else {
-                    const snapshot = await db.collection("feedback").get();
                     items = [];
-                    snapshot.forEach(doc => {
-                        items.push({ id: doc.id, ...(doc.data() || {}) });
-                    });
-                    // Neueste zuerst, falls timestamp vorhanden
+                    // Primär REST/SQLite
+                    try {
+                        const res = await fetch("/api/admin/feedback?requester=" + encodeURIComponent(myEmail || ""));
+                        if (res.ok) {
+                            const data = await res.json();
+                            items = Array.isArray(data) ? data : (data.feedback || data.items || []);
+                        }
+                    } catch (_) {}
+                    // Fallback: Firebase-Shim
+                    if (!items.length) {
+                        try {
+                            const snapshot = await db.collection("feedback").get();
+                            snapshot.forEach(doc => {
+                                items.push({ id: doc.id, ...(doc.data() || {}) });
+                            });
+                        } catch (_) {}
+                    }
+                    // Neueste zuerst
                     items.sort((a, b) => {
                         const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : (a.createdAt || 0);
                         const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : (b.createdAt || 0);
-                        return (tb || 0) - (ta || 0);
+                        return String(tb || 0).localeCompare(String(ta || 0));
                     });
                     adminFeedbackCache = items;
                 }
@@ -6778,9 +6877,26 @@
         }
 
         async function deleteFeedback(docId) {
-            await db.collection("feedback").doc(docId).delete();
+            try {
+                // REST (SQLite) – Firebase-Shim löscht ebenfalls über /api/admin/feedback/:id
+                await db.collection("feedback").doc(docId).delete();
+            } catch (e) {
+                console.warn("deleteFeedback:", e);
+                try {
+                    const res = await fetch(
+                        "/api/admin/feedback/" + encodeURIComponent(docId)
+                        + "?requester=" + encodeURIComponent(myEmail || ""),
+                        { method: "DELETE" }
+                    );
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                } catch (e2) {
+                    alert(currentLang === "de" ? "Löschen fehlgeschlagen." : "Could not delete.");
+                    return;
+                }
+            }
             adminFeedbackCache = null;
-            renderAdminFeedbackList();
+            try { renderAdminFeedbackList(false); } catch (_) {}
+            try { renderAdminRatingsList(); } catch (_) {}
         }
 
         

@@ -20,10 +20,11 @@
                 upgrade: true,
                 reconnection: true,
                 reconnectionAttempts: Infinity,
-                reconnectionDelay: 800,
-                reconnectionDelayMax: 12000,
-                randomizationFactor: 0.4,
-                timeout: 20000,
+                reconnectionDelay: 1000,
+                reconnectionDelayMax: 20000,
+                randomizationFactor: 0.5,
+                // Längere Timeouts: mobile Netze (Android/5G) droppen sonst oft mit "timeout"
+                timeout: 45000,
                 forceNew: false,
                 // Bei HTTPS immer wss nutzen
                 secure: (typeof location !== "undefined" && location.protocol === "https:")
