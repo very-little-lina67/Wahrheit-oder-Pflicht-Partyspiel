@@ -49,6 +49,8 @@ import {
     saveFeedback,
     getAllFeedback,
     deleteFeedback,
+    getRatingSummary,
+    hasUserRated,
     saveLobbyState,
     getLobbyState,
     deleteLobbyState,
@@ -442,10 +444,12 @@ const io = new Server(server, {
         methods: ['GET', 'POST']
     },
     // Mobile-freundlich: Tab im Hintergrund / kurze Netzaussetzer nicht sofort als tot werten
-    // (vorher: pingInterval 8s / pingTimeout 5s → häufige Timeouts auf Android)
-    pingInterval: 25000,
-    pingTimeout: 20000,
-    connectTimeout: 20000
+    // Längere Intervalle reduzieren "timeout" / "websocket error" auf Android/5G spürbar
+    pingInterval: 30000,
+    pingTimeout: 60000,
+    connectTimeout: 45000,
+    allowUpgrades: true,
+    perMessageDeflate: false
 });
 
 // ==============================================================================
@@ -514,7 +518,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.0.0',
+        version: '2.0.67',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -1440,6 +1444,9 @@ app.post('/api/feedback', async (req, res) => {
         );
         res.json(result);
     } catch (err) {
+        if (err && (err.code === 'ALREADY_RATED' || err.message === 'ALREADY_RATED')) {
+            return res.status(409).json({ error: 'ALREADY_RATED', message: 'Pro Account ist nur eine Bewertung erlaubt.' });
+        }
         recordServerError({
             path: '/api/feedback',
             method: 'POST',
@@ -1780,6 +1787,27 @@ app.get('/api/admin/ip/:ip', async (req, res) => {
     }
 });
 
+
+// Sterne-Bewertungen: Durchschnitt (öffentlich) + „bereits bewertet?“ pro Account
+app.get('/api/ratings/summary', async (req, res) => {
+    try {
+        const summary = await getRatingSummary();
+        res.json(summary);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/ratings/me', async (req, res) => {
+    try {
+        const email = String(req.query.email || '').trim().toLowerCase();
+        if (!email) return res.status(400).json({ error: 'email required' });
+        const rated = await hasUserRated(email);
+        res.json({ rated, email });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
 
 app.get('/api/admin/feedback', async (req, res) => {
     try {

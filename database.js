@@ -751,13 +751,29 @@ export async function saveFeedback(email, name, type, text, extra = {}) {
     const errorCode = extra.errorCode || '';
     const analysis = extra.analysis || '';
     const meta = typeof extra.meta === 'string' ? extra.meta : JSON.stringify(extra.meta || {});
+    const cleanEmail = String(email).trim().toLowerCase();
+    const cleanType = type || 'general';
+
+    // Eine Sterne-Bewertung pro Account (E-Mail), nicht pro Gerät
+    if (String(cleanType).toLowerCase() === 'rating') {
+        const existing = await dbGet(
+            `SELECT id FROM feedback WHERE lower(email) = ? AND lower(type) = 'rating' LIMIT 1`,
+            [cleanEmail]
+        );
+        if (existing) {
+            const err = new Error('ALREADY_RATED');
+            err.code = 'ALREADY_RATED';
+            throw err;
+        }
+    }
+
     const res = await dbRun(
         `INSERT INTO feedback (email, name, type, text, errorCode, analysis, meta)
          VALUES (?, ?, ?, ?, ?, ?, ?)`,
         [
-            String(email).trim().toLowerCase(),
+            cleanEmail,
             name || '',
-            type || 'general',
+            cleanType,
             text,
             errorCode,
             analysis,
@@ -773,6 +789,47 @@ export async function getAllFeedback() {
 
 export async function deleteFeedback(id) {
     await dbRun('DELETE FROM feedback WHERE id = ?', [id]);
+}
+
+/** Öffentliche Sterne-Zusammenfassung (Durchschnitt + Anzahl). */
+export async function getRatingSummary() {
+    const rows = await dbAll(
+        `SELECT analysis, meta, text FROM feedback WHERE lower(type) = 'rating'`
+    );
+    let sum = 0;
+    let count = 0;
+    for (const row of rows) {
+        let stars = 0;
+        try {
+            const meta = typeof row.meta === 'string' ? JSON.parse(row.meta || '{}') : (row.meta || {});
+            stars = Number(meta.rating) || 0;
+        } catch (_) {}
+        if (!stars && row.analysis && String(row.analysis).startsWith('rating=')) {
+            stars = Number(String(row.analysis).replace('rating=', '')) || 0;
+        }
+        if (!stars && row.text) {
+            const m = String(row.text).match(/(\d)\s*\/\s*5/);
+            if (m) stars = Number(m[1]) || 0;
+        }
+        stars = Math.max(0, Math.min(5, stars));
+        if (stars > 0) {
+            sum += stars;
+            count += 1;
+        }
+    }
+    const average = count ? Math.round((sum / count) * 100) / 100 : 0;
+    return { average, count, sum };
+}
+
+/** Prüft, ob diese E-Mail bereits eine Sterne-Bewertung abgegeben hat. */
+export async function hasUserRated(email) {
+    const clean = String(email || '').trim().toLowerCase();
+    if (!clean) return false;
+    const row = await dbGet(
+        `SELECT id FROM feedback WHERE lower(email) = ? AND lower(type) = 'rating' LIMIT 1`,
+        [clean]
+    );
+    return !!row;
 }
 
 // ==============================================================================

@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.65"></script>
+    <script src="js/wop-socket-client.js?v=2.0.67"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.65">
+    <link rel="stylesheet" href="css/style.css?v=2.0.67">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.65">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.67">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -702,7 +702,8 @@
     <div id="rate-game-modal" class="modal-overlay hidden">
         <div class="modal-content" style="max-width:400px;">
             <h2 id="ui-rate-title" style="color:var(--accent-color);margin-top:0;font-size:1.2rem;">⭐ Spiel bewerten</h2>
-            <p id="ui-rate-desc" style="font-size:13px;color:#ccc;margin:0 0 12px 0;">Wie gefällt dir Wahrheit oder Pflicht? (1–5 Sterne)</p>
+            <p id="ui-rate-desc" style="font-size:13px;color:#ccc;margin:0 0 8px 0;">Wie gefällt dir Wahrheit oder Pflicht? (1–5 Sterne)</p>
+            <p id="ui-rate-avg" style="font-size:13px;color:#fbbf24;margin:0 0 12px 0;text-align:center;font-weight:600;">—</p>
             <div id="rate-stars" class="rate-stars" role="group" aria-label="Sterne">
                 <button type="button" id="rate-star-1" class="rate-star-btn" onclick="setGameRatingStars(1)" aria-label="1 Stern">★</button>
                 <button type="button" id="rate-star-2" class="rate-star-btn" onclick="setGameRatingStars(2)" aria-label="2 Sterne">★</button>
@@ -867,7 +868,7 @@
                 <button id="btn-admin-panel" class="hud-btn hud-btn-danger hidden" onclick="window.openAdminModal&&openAdminModal()">🛡️ <span id="ui-btn-admin-label">Admin</span></button>
                 <button id="ui-btn-leaderboard" class="hud-btn hud-btn-green" onclick="openLeaderboard()">🏆 <span id="ui-btn-lb-label">Rangliste</span></button>
                 <button id="ui-btn-feedback" class="hud-btn hud-btn-teal" onclick="openFeedbackModal()">📝 <span id="ui-btn-fb-label">Feedback</span></button>
-                <button id="ui-btn-rate-game" class="hud-btn hud-btn-gold" onclick="openRateGameModal()">⭐ <span id="ui-btn-rate-label">Bewerten</span></button>
+                <button id="ui-btn-rate-game" class="hud-btn hud-btn-gold" onclick="openRateGameModal()">⭐ <span id="ui-btn-rate-label">Bewerten</span> <span id="ui-btn-rate-avg" style="opacity:0.9;font-weight:700;"></span></button>
             </div>
         </div>
 
@@ -1140,11 +1141,11 @@
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.0.65"></script>
+    <script src="js/cookie-consent.js?v=2.0.67"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.65"></script>
+    <script src="js/sileo-bundle.js?v=2.0.67"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.65"></script>
+    <script src="js/app.js?v=2.0.67"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
