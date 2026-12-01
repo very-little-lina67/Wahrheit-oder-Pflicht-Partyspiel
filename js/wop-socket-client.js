@@ -16,7 +16,7 @@
         if (typeof io !== "undefined") {
             socket = io({
                 path: "/socket.io/",
-                transports: ["websocket", "polling"],
+                transports: ["polling", "websocket"],
                 upgrade: true,
                 reconnection: true,
                 reconnectionAttempts: Infinity,

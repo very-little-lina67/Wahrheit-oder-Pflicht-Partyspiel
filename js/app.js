@@ -5056,6 +5056,11 @@
                 }
 
                 if (regData.needsVerification) {
+                    if (regData.mailSent === false) {
+                        alert(currentLang === "de"
+                            ? "Konto angelegt, aber die E-Mail mit dem Code konnte nicht gesendet werden. Bitte „Code erneut senden“ tippen oder später erneut versuchen."
+                            : "Account created, but the verification email could not be sent. Please tap resend code or try again later.");
+                    }
                     showEmailVerifyModal(email);
                     return;
                 }
@@ -5085,6 +5090,8 @@
                 alert((currentLang === "de" ? "Fehler bei der Registrierung: " : "Registration error: ") + e.message);
             }
         }
+
+        window.registerUser = registerUser;
 
         function showEmailVerifyModal(email) {
             const de = currentLang === "de";
@@ -5341,84 +5348,66 @@
         async function loginUser() {
             const email = document.getElementById("auth-email").value.trim().toLowerCase();
             const password = document.getElementById("auth-password").value.trim();
-            
-            if (!email || !password) { 
-                alert(translations[currentLang]?.alertEmailNamePass || "Bitte E-Mail und Passwort eingeben!"); 
-                return; 
+
+            if (!email || !password) {
+                alert(translations[currentLang]?.alertEmailNamePass || "Bitte E-Mail und Passwort eingeben!");
+                return;
             }
 
             try {
-                let docRef = db.collection("users").doc(email);
-                let doc = await docRef.get();
-                if (doc.exists) {
-                    let data = doc.data();
-                    let hashedInputPass = await hashPassword(password);
+                const hashedInputPass = await hashPassword(password);
+                const res = await fetch("/api/auth/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, passHash: hashedInputPass })
+                });
+                const data = await res.json().catch(() => ({}));
 
-                    const passwordMatches = (data.passHash && data.passHash === hashedInputPass) ||
-                                            (data.pass && data.pass === password);
-
-                    if (passwordMatches) {
-                        // Unbestätigte E-Mail: Login blockieren, Verifizierung anzeigen
-                        const verified = data.emailVerified === undefined || data.emailVerified === null || data.emailVerified === 1 || data.emailVerified === true;
-                        if (!verified && !isMasterAccount(email)) {
-                            myEmail = email;
-                            myName = getUserDisplayName(data, localStorage.getItem("wop_user_name_v6") || "Spieler");
-                            showEmailVerifyModal(email);
-                            return;
-                        }
-
-                        // Migration: Falls noch ein altes Klartext-Passwort existiert, sofort hashen und Klartext löschen!
-                        if (data.pass) {
-                            try {
-                                await docRef.update({
-                                    passHash: hashedInputPass,
-                                    pass: firebase.firestore.FieldValue.delete()
-                                });
-                            } catch (migErr) {
-                                console.warn("Passwort-Migration zu Hash fehlgeschlagen:", migErr);
-                            }
-                        }
-
-                        myEmail = email;
-                        myName = getUserDisplayName(data, localStorage.getItem("wop_user_name_v6") || "Spieler");
-                        myRole = resolveRole(email, data.role);
-                        if (data.presenceStatus) {
-                            myPresenceStatus = normalizePresenceClient(data.presenceStatus);
-                        }
-
-                        // Master-Rolle in der Cloud absichern, falls sie jemals überschrieben wurde
-                        if (isMasterAccount(email) && data.role !== "master") {
-                            try {
-                                await docRef.set({ role: "master" }, { merge: true });
-                            } catch (e) {}
-                        }
-
-                        localStorage.setItem("wop_user_email_v6", myEmail);
-                        localStorage.setItem("wop_user_name_v6", myName);
-                        if (window.wopIdentify) {
-                            window.wopIdentify(myEmail, myName);
-                    try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
-                    try { if (typeof checkAdventReward === "function") checkAdventReward(); } catch (_) {}
-                        }
-                        await loadUserDataFromCloud();
-                        showLoggedInState();
-                        startOnlineHeartbeat();
-                        listenForInvitations();
-                        listenForDirectMessages();
-                        refreshDmUnreadCount();
-                        loadFriendsData();
-                        listenForFriendRequests();
-                    } else {
-                        alert(translations[currentLang]?.alertNoAccount || "Falsche Anmeldedaten oder Konto nicht gefunden!");
-                    }
-                } else {
-                    alert(translations[currentLang]?.alertNoAccount || "Falsche Anmeldedaten oder Konto nicht gefunden!");
+                if (res.status === 403 && data.needsVerification) {
+                    myEmail = email;
+                    myName = (data.user && data.user.name) || localStorage.getItem("wop_user_name_v6") || "Spieler";
+                    showEmailVerifyModal(email);
+                    return;
                 }
+
+                if (!res.ok || !data.success) {
+                    alert(data.error || (translations[currentLang]?.alertNoAccount || "Falsche Anmeldedaten oder Konto nicht gefunden!"));
+                    return;
+                }
+
+                const user = data.user || {};
+                myEmail = email;
+                myName = getUserDisplayName(user, localStorage.getItem("wop_user_name_v6") || "Spieler");
+                myRole = resolveRole(email, user.role);
+                if (user.presenceStatus) {
+                    myPresenceStatus = normalizePresenceClient(user.presenceStatus);
+                }
+
+                try {
+                    localStorage.setItem("wop_user_email_v6", myEmail);
+                    localStorage.setItem("wop_user_name_v6", myName);
+                } catch (_) {}
+
+                if (window.wopIdentify) {
+                    window.wopIdentify(myEmail, myName);
+                }
+                try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
+                try { if (typeof checkAdventReward === "function") checkAdventReward(); } catch (_) {}
+
+                await loadUserDataFromCloud();
+                showLoggedInState();
+                startOnlineHeartbeat();
+                listenForInvitations();
+                listenForDirectMessages();
+                refreshDmUnreadCount();
+                loadFriendsData();
+                listenForFriendRequests();
             } catch (e) {
                 console.error("Login-Fehler:", e);
-                alert((currentLang === "de" ? "Fehler beim Login: " : "Login error: ") + e.message);
+                alert((currentLang === "de" ? "Fehler beim Login: " : "Login error: ") + (e && e.message ? e.message : e));
             }
         }
+        window.loginUser = loginUser;
 
         async function logoutUser() {
             stopOnlineHeartbeat();
