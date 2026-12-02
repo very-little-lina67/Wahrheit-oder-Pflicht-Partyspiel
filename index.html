@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.71"></script>
+    <script src="js/wop-socket-client.js?v=2.0.72"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.71">
+    <link rel="stylesheet" href="css/style.css?v=2.0.72">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.71">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.72">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -94,10 +94,10 @@
             <input type="email" id="auth-email" placeholder="name@example.com">
             
             <label id="ui-label-username" style="font-size: 12px; color: #ccc; margin-top: 6px; display: block;">Username:</label>
-            <input type="text" id="auth-username" placeholder="Your Player Name">
+            <input type="text" id="auth-username" placeholder="Dein Spielername">
 
             <label id="ui-label-pass" style="font-size: 12px; color: #ccc; margin-top: 6px; display: block;">Password:</label>
-            <input type="password" id="auth-password" placeholder="Your secure password">
+            <input type="password" id="auth-password" placeholder="Dein Passwort">
             
             <div style="display: flex; gap: 8px; margin-top: 12px;">
                 <button id="ui-btn-register" onclick="registerUser()" style="padding: 10px; font-size: 14px;">Register</button>
@@ -966,7 +966,11 @@
 
         <!-- LOBBY WARTESAAL -->
         <div id="lobby-wait-box" class="hidden box-section" style="text-align: center;">
-            <h3 id="ui-lobby-code-title" style="font-size: 14px;">Lobby Code: <span id="display-code" style="color: #ffcc00; font-size: 18px;"></span></h3>
+            <h3 id="ui-lobby-code-title" style="font-size: 14px; margin-bottom: 6px;">Lobby-Code:</h3>
+            <div class="lobby-code-row" style="display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; margin: 4px 0 10px;">
+                <span id="display-code" style="color:#ffcc00; font-size:28px; font-weight:800; letter-spacing:0.12em; font-variant-numeric:tabular-nums;">————</span>
+                <button type="button" id="ui-copy-code-btn" class="btn-blue" onclick="copyLobbyCode()" style="width:auto; padding:8px 14px; font-size:13px; margin:0; border-radius:10px;">📋 Code kopieren</button>
+            </div>
             <p id="ui-share-code" style="font-size: 12px;">Teile diesen Code mit deinen Mitspielern!</p>
             <ul id="player-list" style="list-style: none; padding: 0; text-align: left; font-size: 13px;"></ul>
 
@@ -993,16 +997,16 @@
 
         <!-- WAHRHEIT ODER PFLICHT PHASE -->
         <div id="woP-phase" class="hidden">
-            <h2 id="wop-turn-title" style="font-size: 1.2rem;">Current Turn: </h2>
+            <h2 id="wop-turn-title" style="font-size: 1.2rem;">Am Zug: </h2>
             
             <div class="box-section" id="wop-choice-area">
-                <label id="ui-choice-label" style="font-size: 13px;">What do you choose?</label>
+                <label id="ui-choice-label" style="font-size: 13px;">Wähle deine Kategorie:</label>
                 <select id="wop-choice" style="font-size: 13px; padding: 8px;">
-                    <option value="truth" id="ui-opt-truth">Truth (+XP / +4 Coins)</option>
-                    <option value="dare" id="ui-opt-dare">Dare (+XP / +8 Coins)</option>
+                    <option value="truth" id="ui-opt-truth">Wahrheit (+XP / +4 Coins)</option>
+                    <option value="dare" id="ui-opt-dare">Pflicht (+XP / +8 Coins)</option>
                 </select>
                 <div>
-                    <button onclick="submitWopChoice()" id="ui-select-btn" style="width: 100%; font-size: 14px; padding: 10px;">Select 🎲</button>
+                    <button onclick="submitWopChoice()" id="ui-select-btn" style="width: 100%; font-size: 14px; padding: 10px;">Auswählen 🎲</button>
                 </div>
             </div>
 
@@ -1010,7 +1014,7 @@
                 <h3 id="creator-instruction-title" style="color: #ffcc00; font-size: 14px; margin-top:0;"></h3>
                 <p id="creator-target-info" style="font-size: 12px; color: #ccc;"></p>
                 <input type="text" id="custom-task-input" placeholder="Type your question or dare here..." style="font-size: 13px; padding: 8px;">
-                <button class="btn-blue" onclick="sendCustomTask()" id="ui-send-task-btn" style="font-size: 13px; padding: 8px;">Send to player 🚀</button>
+                <button class="btn-blue" onclick="sendCustomTask()" id="ui-send-task-btn" style="font-size: 13px; padding: 8px;">An Spieler senden 🚀</button>
                 <div id="creator-joker-force-box" class="hidden" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(255,121,94,0.4);">
                     <button type="button" class="btn-joker-force" onclick="useForceSkipJoker()" id="ui-creator-joker-force-btn" style="width:100%; font-size: 12px; padding: 8px;">
                         🚫 <span id="ui-creator-joker-force-text">Spieler vorab aussetzen</span> (<span id="creator-joker-force-count">0</span>)
@@ -1026,11 +1030,11 @@
                 <div id="answer-box" class="hidden" style="margin-top: 8px;">
                     <label id="ui-answer-label" style="font-size: 12px;">Your Answer:</label>
                     <textarea id="player-answer-input" rows="2" placeholder="Type your answer here..." style="font-size: 13px;"></textarea>
-                    <button class="btn-green" onclick="submitAnswer()" style="margin-top: 6px; font-size: 13px; padding: 8px;" id="ui-submit-answer-btn">✅ Submit Answer</button>
+                    <button class="btn-green" onclick="submitAnswer()" style="margin-top: 6px; font-size: 13px; padding: 8px;" id="ui-submit-answer-btn">✅ Antwort abschicken</button>
                 </div>
 
                 <div id="dare-box" class="hidden" style="margin-top: 8px;">
-                    <button class="btn-green" onclick="submitDareDone()" style="margin-top: 6px; font-size: 13px; padding: 8px;" id="ui-dare-done-btn">✅ Dare completed & confirm!</button>
+                    <button class="btn-green" onclick="submitDareDone()" style="margin-top: 6px; font-size: 13px; padding: 8px;" id="ui-dare-done-btn">✅ Pflicht erfüllt & bestätigen!</button>
                 </div>
 
                 <!-- Skip-Joker: eigene Aufgabe überspringen -->
@@ -1066,19 +1070,19 @@
 
         <!-- GLÜCKSRAD -->
         <div id="wheel-phase" class="hidden">
-            <h2 id="ui-wheel-head" style="color: var(--accent-color); font-size: 1.2rem;">🎡 WHEEL MODE: Everyone acts!</h2>
-            <p id="ui-wheel-desc" style="font-size: 12px;">Everyone played truth or dare. Now the wheel spins for everyone!</p>
+            <h2 id="ui-wheel-head" style="color: var(--accent-color); font-size: 1.2rem;">🎡 RAD-MODUS: Alle sind dran!</h2>
+            <p id="ui-wheel-desc" style="font-size: 12px;">Alle haben Wahrheit oder Pflicht gespielt. Jetzt dreht sich das Rad für alle!</p>
             
             <div class="pointer"></div>
-            <div id="wheel-container">Wheel ready!</div>
+            <div id="wheel-container">Rad bereit!</div>
             
-            <button onclick="spinWheel()" id="spin-btn" class="btn-blue" style="font-size: 14px; padding: 10px;">Spin the wheel now 🎡</button>
+            <button onclick="spinWheel()" id="spin-btn" class="btn-blue" style="font-size: 14px; padding: 10px;">Jetzt das Rad drehen 🎡</button>
             
             <div id="wheel-result-box" class="box-section hidden" style="border-left-color: var(--accent-color); text-align: center;">
                 <h3 id="wheel-action-title" style="color: #ffcc00; font-size: 14px; margin-top:0;"></h3>
                 <p id="wheel-action-desc" style="font-size: 12px;"></p>
                 
-                <button id="next-round-btn" onclick="voteNextRound()" class="btn-blue" style="margin-top: 8px; font-size: 13px; padding: 8px;">➡️ Next Round!</button>
+                <button id="next-round-btn" onclick="voteNextRound()" class="btn-blue" style="margin-top: 8px; font-size: 13px; padding: 8px;">➡ Weiter zur nächsten Runde!</button>
                 <p id="waiting-round-msg" style="color: var(--accent-color); font-size: 12px; margin-top: 6px;"><span id="ui-waiting-other-round">Warte auf die Bestätigungen der anderen Spieler...</span> (<span id="round-votes-count">0</span>/<span id="round-votes-total">0</span>)</p>
             </div>
         </div>
@@ -1097,7 +1101,7 @@
                     </select>
                 </div>
                 <div style="display: flex; gap: 6px;">
-                    <input type="text" id="chat-input" placeholder="Type a message..." style="margin:0; font-size: 14px; padding: 10px;" onkeydown="if(event.key === 'Enter') sendChatMessage()">
+                    <input type="text" id="chat-input" placeholder="Nachricht eingeben…" style="margin:0; font-size: 14px; padding: 10px;" onkeydown="if(event.key === 'Enter') sendChatMessage()">
                     <button class="btn-blue" style="width: 80px; margin:0; padding:10px; font-size: 13px; font-weight:600;" onclick="sendChatMessage()" id="ui-chat-send">Send</button>
                 </div>
             </div>
@@ -1185,16 +1189,18 @@
             <a id="ui-footer-changelog" class="legal-version" href="changelog.html">Changelog</a>
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
+            <span class="legal-sep">·</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.0.72</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.0.71"></script>
+    <script src="js/cookie-consent.js?v=2.0.72"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.71"></script>
+    <script src="js/sileo-bundle.js?v=2.0.72"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.71"></script>
+    <script src="js/app.js?v=2.0.72"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
