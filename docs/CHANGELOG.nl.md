@@ -4,6 +4,28 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.72] - 2026-12-02
+
+### Improvements
+- **Consistente UI-taal (`index.html`, `js/app.js`):**
+  - Standaard-HTML-teksten voor beurtfase en rad waren deels Engels (“Current Turn”, “Submit Answer”, “Send to player”, “WHEEL MODE”, enz.) en flitsten vóór i18n.
+  - Defaults in `index.html` op **Duits** gezet; EN/NL blijven via de bestaande vertaalsleutels.
+  - Auth- en chat-placeholders ook op Duitse defaults gezet.
+- **Lobbycode kopiëren (`index.html`, `js/app.js`):**
+  - Lobbycode groter en duidelijker (groter lettertype, letter-spacing).
+  - Nieuwe knop **“📋 Code kopiëren”** naast de code (DE/EN/NL: `copyCodeBtn` / `copyCodeDone` / `copyCodeFail`).
+  - Kopieert naar klembord (`navigator.clipboard`, fallback `document.execCommand`) met korte succesfeedback op de knop.
+- **Dubbelklik-bescherming bij Waarheid/Opdracht (`js/app.js`):**
+  - `submitWopChoice()` blokkeert de keuze ~1,2 s (`_wopChoiceLockUntil`), schakelt de knop uit en zet `pointer-events`/`opacity`.
+  - Bij opnieuw tonen van de keuze-UI wordt de knop betrouwbaar weer vrijgegeven.
+- **Versie in de footer (`index.html`):**
+  - Toont **`v2.0.72`** in de legal footer (`#ui-footer-version`) naast Regels, Colofon, Privacy, Changelog en Cookies.
+
+### Misc
+- Versie **2.0.72**; `?v=2.0.72`; SW **`wop-party-v48`**.
+
+---
+
 ## [2.0.71] - 2026-12-02
 
 ### New Features

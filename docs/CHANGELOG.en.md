@@ -4,6 +4,28 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.72] - 2026-12-02
+
+### Improvements
+- **Consistent UI language (`index.html`, `js/app.js`):**
+  - Default HTML strings for the turn phase and wheel were partly English (“Current Turn”, “Submit Answer”, “Send to player”, “WHEEL MODE”, etc.) and flashed before i18n ran.
+  - Defaults in `index.html` set to **German**; EN/NL still via existing translation keys.
+  - Auth and chat placeholders unified to German defaults.
+- **Copy lobby code (`index.html`, `js/app.js`):**
+  - Lobby code shown larger and clearer (bigger type, letter-spacing).
+  - New **“📋 Copy code”** button next to the code (DE/EN/NL: `copyCodeBtn` / `copyCodeDone` / `copyCodeFail`).
+  - Copies to clipboard (`navigator.clipboard`, fallback `document.execCommand`) with brief success feedback on the button.
+- **Double-click guard on Truth/Dare (`js/app.js`):**
+  - `submitWopChoice()` locks selection for ~1.2 s (`_wopChoiceLockUntil`), disables the button and sets `pointer-events`/`opacity`.
+  - When the choice UI is shown again, the button is reliably re-enabled.
+- **Version in footer (`index.html`):**
+  - Shows **`v2.0.72`** in the legal footer (`#ui-footer-version`) next to Rules, Legal notice, Privacy, Changelog and Cookies.
+
+### Misc
+- Version **2.0.72**; `?v=2.0.72`; SW **`wop-party-v48`**.
+
+---
+
 ## [2.0.71] - 2026-12-02
 
 ### New Features

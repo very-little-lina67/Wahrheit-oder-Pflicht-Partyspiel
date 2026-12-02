@@ -4,6 +4,28 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.72] - 2026-12-02
+
+### Improvements
+- **Einheitliche UI-Sprache (`index.html`, `js/app.js`):**
+  - HTML-Standardtexte der Spielphase und des Rads waren teils Englisch („Current Turn“, „Submit Answer“, „Send to player“, „WHEEL MODE“ usw.) und blitzten vor dem i18n-Lauf auf.
+  - Defaults in `index.html` auf **Deutsch** gestellt; EN/NL weiterhin über die bestehenden Übersetzungskeys.
+  - Auth- und Chat-Platzhalter ebenfalls auf Deutsch vereinheitlicht.
+- **Lobby-Code kopieren (`index.html`, `js/app.js`):**
+  - Lobby-Code größer und klarer dargestellt (größere Schrift, Letter-Spacing).
+  - Neuer Button **„📋 Code kopieren“** neben dem Code (DE/EN/NL: `copyCodeBtn` / `copyCodeDone` / `copyCodeFail`).
+  - Kopiert in die Zwischenablage (`navigator.clipboard`, Fallback `document.execCommand`); kurzes Erfolgs-Feedback am Button.
+- **Doppelklick-Schutz bei Wahrheit/Pflicht (`js/app.js`):**
+  - `submitWopChoice()` sperrt die Auswahl ~1,2 s (`_wopChoiceLockUntil`), deaktiviert den Button und setzt `pointer-events`/`opacity`.
+  - Beim erneuten Anzeigen der Auswahl wird der Button zuverlässig wieder freigegeben.
+- **Version im Footer (`index.html`):**
+  - Anzeige **`v2.0.72`** im Legal-Footer (`#ui-footer-version`) neben Regelwerk, Impressum, Datenschutz, Changelog und Cookies.
+
+### Misc
+- Version **2.0.72**; `?v=2.0.72`; SW **`wop-party-v48`**.
+
+---
+
 ## [2.0.71] - 2026-12-02
 
 ### New Features
