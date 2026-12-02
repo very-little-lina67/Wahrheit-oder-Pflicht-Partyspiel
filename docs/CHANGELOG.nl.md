@@ -4,6 +4,25 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en te
 
 ---
 
+## [2.0.71] - 2026-12-02
+
+### New Features
+- **Level-rangsysteem (`js/app.js`, `css/style.css`, `index.html`, `database.js`):**
+  - Elk account krijgt een **rang** op basis van level (uit XP): 🌱 Beginner (1–4) → 🎉 Feestganger (5–9) → 🔥 Stamgast (10–19) → ⭐ Pro (20–34) → 💎 Veteraan (35–49) → 👑 Legende (50–74) → 🌟 Mythisch (75–99) → 🏆 Onsterfelijk (100+).
+  - De rang staat **naast de naam** en is voor iedereen zichtbaar (lobby-spelerslijst, vrienden, online gebruikers, ranglijst, profiel, statuspaneel) – ook zonder lopende ronde.
+  - Gekleurde rang-badges (`.wop-rank-badge`) met tooltip (rang + level).
+  - Speler-sync (`normalizePlayerEntry` / `serializePlayersForSync`) stuurt `xp` en `level` mee zodat anderen rangen zien.
+- **Beste maandresultaat in het profiel:**
+  - Nieuwe velden `bestMonthlyCoins` en `bestMonthlyMonth` in SQLite (`users`).
+  - Bij maandwissel wordt de huidige maandmunten vergeleken met het persoonlijke record en zo nodig opgeslagen.
+  - Profiel toont “Beste maandresultaat” (munten + maand, bijv. `420 (2026-11)`).
+
+### Misc
+- Versie **2.0.71**; `?v=2.0.71`; SW **`wop-party-v47`**.
+- Reglement aangevuld met een kort stuk over rangen.
+
+---
+
 ## [2.0.70] - 2026-12-01
 
 ### Nieuwe functies

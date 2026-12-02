@@ -4,6 +4,25 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.71] - 2026-12-02
+
+### New Features
+- **Level rank system (`js/app.js`, `css/style.css`, `index.html`, `database.js`):**
+  - Every account gets a **rank** based on level (from XP): 🌱 Newbie (1–4) → 🎉 Partygoer (5–9) → 🔥 Regular (10–19) → ⭐ Pro (20–34) → 💎 Veteran (35–49) → 👑 Legend (50–74) → 🌟 Mythic (75–99) → 🏆 Immortal (100+).
+  - Rank is shown **next to the name** and is visible to everyone (lobby player list, friends, online users, leaderboard, profile, status panel) – even when not in a round.
+  - Coloured rank badges (`.wop-rank-badge`) with tooltip (rank + level).
+  - Player sync (`normalizePlayerEntry` / `serializePlayersForSync`) includes `xp` and `level` so others can see ranks.
+- **Best monthly result in profile:**
+  - New fields `bestMonthlyCoins` and `bestMonthlyMonth` in SQLite (`users`).
+  - On month change, current monthly coins are compared to the personal record and stored if better.
+  - Profile shows “Best monthly result” (coins + month, e.g. `420 (2026-11)`).
+
+### Misc
+- Version **2.0.71**; `?v=2.0.71`; SW **`wop-party-v47`**.
+- Rules updated with a short section on ranks.
+
+---
+
 ## [2.0.70] - 2026-12-01
 
 ### New Features
