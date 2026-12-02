@@ -508,6 +508,9 @@
                 joinBtn: "🚀 Lobby beitreten",
                 lobbyCodeTitle: "Lobby-Code: ",
                 shareCode: "Teile diesen Code mit deinen Mitspielern!",
+                copyCodeBtn: "📋 Code kopieren",
+                copyCodeDone: "✅ Kopiert!",
+                copyCodeFail: "Kopieren fehlgeschlagen",
                 startBtn: "Spiel starten! 🔥",
                 clientWaitMsg: "Mit Lobby verbunden! Warte auf den Host...",
                 leaveBtn: "🚪 Lobby verlassen",
@@ -933,6 +936,9 @@
                 joinBtn: "🚀 Join lobby",
                 lobbyCodeTitle: "Lobby Code: ",
                 shareCode: "Share this code with your friends!",
+                copyCodeBtn: "📋 Copy code",
+                copyCodeDone: "✅ Copied!",
+                copyCodeFail: "Copy failed",
                 startBtn: "Start Game! 🔥",
                 clientWaitMsg: "Connected to lobby! Waiting for host...",
                 leaveBtn: "🚪 Leave Lobby",
@@ -1364,6 +1370,9 @@
                 joinBtn: "🚀 Lobby meedoen",
                 lobbyCodeTitle: "Lobbycode: ",
                 shareCode: "Deel deze code met je vrienden!",
+                copyCodeBtn: "📋 Code kopiëren",
+                copyCodeDone: "✅ Gekopieerd!",
+                copyCodeFail: "Kopiëren mislukt",
                 startBtn: "Start het spel! 🔥",
                 clientWaitMsg: "Verbonden met lobby! Wachten op de host...",
                 leaveBtn: "🚪 Lobby verlaten",
@@ -2048,12 +2057,16 @@
             if (lookingLbl) lookingLbl.innerText = t.lookingToggleLabel || (currentLang === "de" ? "🔍 Mitspieler gesucht (öffentlich sichtbar)" : currentLang === "nl" ? "🔍 Spelers gezocht (openbaar zichtbaar)" : "🔍 Looking for players (publicly visible)");
 
             // Lobby Wartesaal
-            const lobbyCodeTitle = document.getElementById("ui-lobby-code-title");
+                        const lobbyCodeTitle = document.getElementById("ui-lobby-code-title");
             if (lobbyCodeTitle) {
-                const dispCode = (activeLobbyCode || "").toUpperCase();
-                lobbyCodeTitle.innerHTML = t.lobbyCodeTitle + `<span id="display-code" style="color: #ffcc00; font-size: 18px;">${dispCode}</span>`;
+                lobbyCodeTitle.textContent = (t.lobbyCodeTitle || "Lobby-Code:").replace(/\s*$/, "");
             }
+            const dispEl = document.getElementById("display-code");
+            if (dispEl && activeLobbyCode) dispEl.textContent = String(activeLobbyCode).toUpperCase();
+            const copyBtn = document.getElementById("ui-copy-code-btn");
+            if (copyBtn) copyBtn.textContent = t.copyCodeBtn || (currentLang === "de" ? "📋 Code kopieren" : currentLang === "nl" ? "📋 Code kopiëren" : "📋 Copy code");
             const shareCode = document.getElementById("ui-share-code"); if (shareCode) shareCode.innerText = t.shareCode;
+
             const startBtn = document.getElementById("start-btn"); if (startBtn) startBtn.innerText = t.startBtn;
             const localDesc = document.getElementById("ui-local-players-desc");
             if (localDesc) localDesc.innerText = currentLang === "de"
@@ -10637,7 +10650,7 @@
                 updateForceJokerUI(currentPlayerName);
             } else if (canControlPlayer(currentPlayerName)) {
                 const selectBtn = document.getElementById("ui-select-btn");
-                if (selectBtn) selectBtn.disabled = false;
+                if (selectBtn) { selectBtn.disabled = false; selectBtn.style.opacity = ""; selectBtn.style.pointerEvents = ""; }
                 document.getElementById("wop-choice-area").classList.remove("hidden");
                 updateForceJokerUI(currentPlayerName);
             } else {
@@ -10647,8 +10660,48 @@
             }
         }
 
+        
+        async function copyLobbyCode() {
+            const code = String(activeLobbyCode || document.getElementById("display-code")?.textContent || "").trim().toUpperCase();
+            const btn = document.getElementById("ui-copy-code-btn");
+            const t = (translations[currentLang] || translations.de);
+            if (!code || code === "————" || code.indexOf("—") >= 0) return;
+            let ok = false;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(code);
+                    ok = true;
+                }
+            } catch (e) {}
+            if (!ok) {
+                try {
+                    const ta = document.createElement("textarea");
+                    ta.value = code;
+                    ta.setAttribute("readonly", "");
+                    ta.style.position = "fixed";
+                    ta.style.left = "-9999px";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    ok = document.execCommand("copy");
+                    document.body.removeChild(ta);
+                } catch (e2) { ok = false; }
+            }
+            if (btn) {
+                const prev = btn.textContent;
+                btn.textContent = ok ? (t.copyCodeDone || "✅ Kopiert!") : (t.copyCodeFail || "Kopieren fehlgeschlagen");
+                btn.disabled = true;
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.textContent = t.copyCodeBtn || prev;
+                }, 1500);
+            }
+        }
+        window.copyLobbyCode = copyLobbyCode;
+
+        let _wopChoiceLockUntil = 0;
         function submitWopChoice() {
             if (isSpectator) return;
+            if (Date.now() < _wopChoiceLockUntil) return;
             const currentP = players[currentPlayerIndex];
             if (!currentP || !canControlPlayer(getUserDisplayName(currentP))) return;
 
@@ -10658,8 +10711,14 @@
             const choice = document.getElementById("wop-choice").value;
             if (choice !== "truth" && choice !== "dare") return;
 
+            // Doppelklick-Schutz: 1,2s sperren + Button disable
+            _wopChoiceLockUntil = Date.now() + 1200;
             pendingChoice = choice;
-            if (button) button.disabled = true;
+            if (button) {
+                button.disabled = true;
+                button.style.opacity = "0.6";
+                button.style.pointerEvents = "none";
+            }
             // Sofort lokal warten, damit kein Doppelklick / kein erneutes Anzeigen der Auswahl
             document.getElementById("wop-choice-area")?.classList.add("hidden");
             document.getElementById("waiting-for-player-box")?.classList.remove("hidden"); updateMinigameVisibility();
@@ -11162,7 +11221,7 @@
                 nextBtn.innerText = currentLang === 'de' ? "Weiter" : "Next";
             }
             const selectBtn = document.getElementById("ui-select-btn");
-            if (selectBtn) selectBtn.disabled = false;
+            if (selectBtn) { selectBtn.disabled = false; selectBtn.style.opacity = ""; selectBtn.style.pointerEvents = ""; }
             nextTurnVotedPlayers = [];
             currentPlayerIndex++;
             updateWopTurn();
@@ -11297,7 +11356,7 @@
             document.getElementById("joker-force-box")?.classList.add("hidden");
             document.getElementById("creator-joker-force-box")?.classList.add("hidden");
             const selectBtn = document.getElementById("ui-select-btn");
-            if (selectBtn) selectBtn.disabled = false;
+            if (selectBtn) { selectBtn.disabled = false; selectBtn.style.opacity = ""; selectBtn.style.pointerEvents = ""; }
             updateWopTurn();
             if (isHost) scheduleSaveGameState();
         }
