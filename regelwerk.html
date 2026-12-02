@@ -173,7 +173,7 @@
 
         <header>
             <h1>📜 Regelwerk</h1>
-            <p>Wahrheit oder Pflicht – Multiplayer-Partyspiel · Stand v2.0.70</p>
+            <p>Wahrheit oder Pflicht – Multiplayer-Partyspiel · Stand v2.0.71</p>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setRulesLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setRulesLang('en')">🇬🇧 English</button>
@@ -299,7 +299,7 @@
             <div class="card">
                 <h2>8. Fortschritt &amp; Shop</h2>
                 <ul>
-                    <li><strong>XP &amp; Level:</strong> Durch Züge und Rad. Höhere Level brauchen progressiv mehr XP.</li>
+                    <li><strong>XP &amp; Level:</strong> Durch Züge und Rad. Höhere Level brauchen progressiv mehr XP. Aus dem Level folgt dein <strong>Rang</strong> (siehe unten), der neben dem Namen für alle sichtbar ist.</li>
                     <li><strong>Coins:</strong> Für Shop-Items (Emojis, Accessoires, Themes, Joker).</li>
                     <li><strong>Spiel-Streak (HUD):</strong> +1 pro erfolgreiche Runde ohne Leak. Bei Leak/Ausscheiden auf 0. Ab 5er-Serie erhöhter Coin-Bonus.</li>
                     <li><strong>Tages-Streak (Profil):</strong> +1 pro Kalendertag mit Login. Bleibt bei Leak erhalten; bricht nur bei einem verpassten Tag ab.</li>
@@ -309,6 +309,35 @@
                     <li><strong>Runden-Statistik:</strong> Beim Verlassen der Lobby oder nach einem Leak: Aufgaben, XP, Coins, Streaks, Joker, Spielzeit.</li>
                     <li><strong>Kein Minispiel:</strong> Es gibt kein separates Minispiel mehr im Ablauf.</li>
                 </ul>
+                
+                <h3>Ränge (Level)</h3>
+                <p>
+                    Jeder Spieler hat ein <strong>Level</strong>, das aus gesammelten XP berechnet wird.
+                    Daraus ergibt sich ein <strong>Rang</strong>, der <strong>neben dem Namen</strong> für alle sichtbar ist
+                    (Lobby, Freundesliste, Rangliste, Profil) – auch wenn gerade keine Runde läuft.
+                </p>
+                <table class="table">
+                    <thead>
+                        <tr><th>Level</th><th>Rang</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1–4</td><td>🌱 Anfänger</td></tr>
+                        <tr><td>5–9</td><td>🎉 Partygänger</td></tr>
+                        <tr><td>10–19</td><td>🔥 Stammspieler</td></tr>
+                        <tr><td>20–34</td><td>⭐ Profi</td></tr>
+                        <tr><td>35–49</td><td>💎 Veteran</td></tr>
+                        <tr><td>50–74</td><td>👑 Legende</td></tr>
+                        <tr><td>75–99</td><td>🌟 Mythos</td></tr>
+                        <tr><td>100+</td><td>🏆 Unsterblich</td></tr>
+                    </tbody>
+                </table>
+                <p>
+                    Im Profil siehst du zusätzlich dein <strong>bestes Monatsergebnis</strong>
+                    (höchste in einem Kalendermonat gesammelte Coin-Anzahl). Beim Monatswechsel wird
+                    der aktuelle Monatsstand mit diesem Rekord verglichen und bei Bedarf aktualisiert.
+                    Die Monats-Rangliste (Coins) startet jeden Monat neu; dein persönliches Best-Ergebnis bleibt gespeichert.
+                </p>
+
                 <h3>Erfolge (wie im Profil)</h3>
                 <table class="table">
                     <thead>
@@ -498,7 +527,7 @@
             <div class="card">
                 <h2>8. Progress &amp; shop</h2>
                 <ul>
-                    <li><strong>XP &amp; level:</strong> From turns and the wheel. Higher levels need progressively more XP.</li>
+                    <li><strong>XP &amp; level:</strong> From turns and the wheel. Higher levels need progressively more XP. Your <strong>rank</strong> is derived from level (see below) and shown next to your name for everyone.</li>
                     <li><strong>Coins:</strong> For shop items (emotes, accessories, themes, jokers).</li>
                     <li><strong>Game streak (HUD):</strong> +1 per successful round without leak. Resets to 0 on leak/elimination. Coin bonus from a streak of 5+.</li>
                     <li><strong>Daily streak (profile):</strong> +1 per calendar day you log in. Survives leaks; only breaks if you miss a day.</li>
@@ -508,6 +537,35 @@
                     <li><strong>Round summary:</strong> When you leave the lobby or after a leak: tasks, XP, coins, streaks, jokers, play time.</li>
                     <li><strong>No minigame:</strong> There is no separate minigame in the flow anymore.</li>
                 </ul>
+                
+                <h3>Ranks (Level)</h3>
+                <p>
+                    Every player has a <strong>level</strong> derived from XP.
+                    From that level comes a <strong>rank</strong> shown <strong>next to the name</strong> for everyone
+                    (lobby, friends list, leaderboard, profile) – even when no round is running.
+                </p>
+                <table class="table">
+                    <thead>
+                        <tr><th>Level</th><th>Rank</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1–4</td><td>🌱 Newbie</td></tr>
+                        <tr><td>5–9</td><td>🎉 Partygoer</td></tr>
+                        <tr><td>10–19</td><td>🔥 Regular</td></tr>
+                        <tr><td>20–34</td><td>⭐ Pro</td></tr>
+                        <tr><td>35–49</td><td>💎 Veteran</td></tr>
+                        <tr><td>50–74</td><td>👑 Legend</td></tr>
+                        <tr><td>75–99</td><td>🌟 Mythic</td></tr>
+                        <tr><td>100+</td><td>🏆 Immortal</td></tr>
+                    </tbody>
+                </table>
+                <p>
+                    Your profile also shows your <strong>best monthly result</strong>
+                    (highest coins earned in a single calendar month). At month change the current
+                    monthly total is compared to this record and updated if better.
+                    The monthly coin leaderboard resets each month; your personal best stays saved.
+                </p>
+
                 <h3>Achievements (as in profile)</h3>
                 <table class="table">
                     <thead>
@@ -674,7 +732,7 @@
             <div class="card">
                 <h2>8. Voortgang &amp; shop</h2>
                 <ul>
-                    <li><strong>XP &amp; level:</strong> Door beurten en het rad. Hogere levels vragen progressief meer XP.</li>
+                    <li><strong>XP &amp; level:</strong> Door beurten en het rad. Hogere levels vragen progressief meer XP. Uit je level volgt je <strong>rang</strong> (zie hieronder), die naast je naam voor iedereen zichtbaar is.</li>
                     <li><strong>Munten:</strong> Voor shop-items (emoji’s, accessoires, thema’s, jokers).</li>
                     <li><strong>Speelreeks (HUD):</strong> +1 per succesvolle ronde zonder lek. Bij lek/uitsluiting op 0. Vanaf een 5-reeks hogere muntenbonus.</li>
                     <li><strong>Dagelijkse reeks:</strong> Dagelijks inloggen/spelen; telt voor badges.</li>
@@ -719,6 +777,33 @@
                     Ontgrendeling gebeurt automatisch. Voortgang wordt in de cloud (per account) en extra lokaal opgeslagen.
                     Bestandsupdates zouden bestaande accounts niet moeten resetten.
                     Bij vragen: Discord-link in het spel (status online/afwezig/niet storen/offline, indien beschikbaar).
+                </p>
+                <h3>Rangen (Level)</h3>
+                <p>
+                    Elke speler heeft een <strong>level</strong> op basis van XP.
+                    Daaruit volgt een <strong>rang</strong> die <strong>naast de naam</strong> voor iedereen zichtbaar is
+                    (lobby, vriendenlijst, ranglijst, profiel) – ook zonder lopende ronde.
+                </p>
+                <table class="table">
+                    <thead>
+                        <tr><th>Level</th><th>Rang</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1–4</td><td>🌱 Beginner</td></tr>
+                        <tr><td>5–9</td><td>🎉 Feestganger</td></tr>
+                        <tr><td>10–19</td><td>🔥 Stamgast</td></tr>
+                        <tr><td>20–34</td><td>⭐ Pro</td></tr>
+                        <tr><td>35–49</td><td>💎 Veteraan</td></tr>
+                        <tr><td>50–74</td><td>👑 Legende</td></tr>
+                        <tr><td>75–99</td><td>🌟 Mythisch</td></tr>
+                        <tr><td>100+</td><td>🏆 Onsterfelijk</td></tr>
+                    </tbody>
+                </table>
+                <p>
+                    In je profiel zie je ook je <strong>beste maandresultaat</strong>
+                    (hoogste aantal munten in één kalendermaand). Bij maandwissel wordt de huidige
+                    maandstand met dit record vergeleken en zo nodig bijgewerkt.
+                    De maandelijkse muntenranglijst reset elke maand; je persoonlijke record blijft bewaard.
                 </p>
             </div>
 

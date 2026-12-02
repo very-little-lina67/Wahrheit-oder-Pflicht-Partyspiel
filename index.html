@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.70"></script>
+    <script src="js/wop-socket-client.js?v=2.0.71"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.70">
+    <link rel="stylesheet" href="css/style.css?v=2.0.71">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.70">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.71">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -524,6 +524,7 @@
                 <strong id="profile-display-name" style="color: #ffcc00; font-size: 16px;"></strong>
                 <span id="profile-display-role" style="background:#666; padding:2px 5px; border-radius:4px; font-size:10px; font-weight:bold; margin-left:4px;"></span>
                 <div id="profile-display-level" style="font-size: 12px; color: #00bfff; margin-top: 4px;"></div>
+                <div id="profile-display-rank" class="profile-rank-line" aria-label="Rang"></div>
                 <div class="xp-progress-wrap" id="profile-xp-progress-wrap">
                     <div class="xp-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
                         <div class="xp-progress-fill" id="profile-xp-bar-fill" style="width:0%;"></div>
@@ -540,6 +541,7 @@
                     <div class="stat-card"><span class="stat-label" id="ui-stat-xp-label">XP</span><span class="stat-value" id="stat-xp">0</span></div>
                     <div class="stat-card"><span class="stat-label" id="ui-stat-coins-label">Coins</span><span class="stat-value" id="stat-coins">0</span></div>
                     <div class="stat-card"><span class="stat-label" id="ui-stat-monthly-label">Diesen Monat</span><span class="stat-value" id="stat-monthly">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-monthly-label">Bestes Monatsergebnis</span><span class="stat-value" id="stat-best-monthly">—</span></div>
                     <div class="stat-card"><span class="stat-label" id="ui-stat-streak-label">Tages-Streak</span><span class="stat-value" id="stat-streak">0</span></div>
                     <div class="stat-card"><span class="stat-label" id="ui-stat-truth-label">Wahrheiten</span><span class="stat-value" id="stat-truth">0</span></div>
                     <div class="stat-card"><span class="stat-label" id="ui-stat-dare-label">Pflichten</span><span class="stat-value" id="stat-dare">0</span></div>
@@ -1188,11 +1190,11 @@
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.0.70"></script>
+    <script src="js/cookie-consent.js?v=2.0.71"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.70"></script>
+    <script src="js/sileo-bundle.js?v=2.0.71"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.70"></script>
+    <script src="js/app.js?v=2.0.71"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {

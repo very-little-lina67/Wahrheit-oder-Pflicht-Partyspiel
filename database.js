@@ -203,6 +203,9 @@ export async function initializeDatabase() {
                 }
             });
 
+            db.run(`ALTER TABLE users ADD COLUMN bestMonthlyCoins INTEGER DEFAULT 0`, (err) => {});
+            db.run(`ALTER TABLE users ADD COLUMN bestMonthlyMonth TEXT DEFAULT ''`, (err) => {});
+
             // Migration: E-Mail-Verifizierung (bestehende Accounts = bereits verifiziert)
             db.run(`ALTER TABLE users ADD COLUMN emailVerified INTEGER DEFAULT 1`, (err) => {
                 if (err && !String(err.message || '').includes('duplicate column')) {
@@ -395,6 +398,8 @@ export async function updateUserProfile(email, data) {
     const coins = data.coins !== undefined ? Number(data.coins) : existing.coins;
     const monthlyCoins = data.monthlyCoins !== undefined ? Number(data.monthlyCoins) : existing.monthlyCoins;
     const monthlyCoinsMonth = data.monthlyCoinsMonth !== undefined ? data.monthlyCoinsMonth : existing.monthlyCoinsMonth;
+    const bestMonthlyCoins = data.bestMonthlyCoins !== undefined ? Number(data.bestMonthlyCoins) : (Number(existing.bestMonthlyCoins) || 0);
+    const bestMonthlyMonth = data.bestMonthlyMonth !== undefined ? String(data.bestMonthlyMonth || '') : (existing.bestMonthlyMonth || '');
     const streak = data.streak !== undefined ? Number(data.streak) : existing.streak;
     const gameStreak = data.gameStreak !== undefined ? Number(data.gameStreak) : existing.gameStreak;
     const accessory = data.accessory !== undefined ? data.accessory : existing.accessory;
@@ -421,13 +426,14 @@ export async function updateUserProfile(email, data) {
     await dbRun(
         `UPDATE users SET
             name = ?, passHash = ?, role = ?, xp = ?, coins = ?, monthlyCoins = ?, monthlyCoinsMonth = ?,
+            bestMonthlyCoins = ?, bestMonthlyMonth = ?,
             streak = ?, gameStreak = ?, accessory = ?, avatarEmote = ?, items = ?, themes = ?,
             badges = ?, emotes = ?, truthCount = ?, dareCount = ?, jokerSkip = ?, jokerForce = ?,
             jokersUsedSkip = ?, jokersUsedForce = ?, lastLoginDate = ?, theme = ?, isOnline = ?,
             currentLobby = ?, lastActive = ?, updatedAt = ?, presenceStatus = ?
          WHERE email = ?`,
         [
-            name, passHash, role, xp, coins, monthlyCoins, monthlyCoinsMonth, streak, gameStreak,
+            name, passHash, role, xp, coins, monthlyCoins, monthlyCoinsMonth, bestMonthlyCoins, bestMonthlyMonth, streak, gameStreak,
             accessory, avatarEmote, items, themes, badges, emotes, truthCount, dareCount,
             jokerSkip, jokerForce, jokersUsedSkip, jokersUsedForce, lastLoginDate, theme,
             isOnline, currentLobby, now, now, presenceStatus, cleanEmail
@@ -540,6 +546,7 @@ export async function getAllUsers() {
 export async function getLeaderboardUsers() {
     const rows = await dbAll(`
         SELECT email, name, xp, coins, monthlyCoins, monthlyCoinsMonth,
+               bestMonthlyCoins, bestMonthlyMonth,
                streak, accessory, avatarEmote
         FROM users
     `);
@@ -550,6 +557,8 @@ export async function getLeaderboardUsers() {
         coins: Number(r.coins) || 0,
         monthlyCoins: Number(r.monthlyCoins) || 0,
         monthlyCoinsMonth: r.monthlyCoinsMonth || '',
+        bestMonthlyCoins: Number(r.bestMonthlyCoins) || 0,
+        bestMonthlyMonth: r.bestMonthlyMonth || '',
         streak: Number(r.streak) || 0,
         accessory: r.accessory || '',
         avatarEmote: r.avatarEmote || '😊'
