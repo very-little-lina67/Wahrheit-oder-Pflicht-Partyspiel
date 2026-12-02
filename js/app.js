@@ -2210,6 +2210,8 @@
         let userCoins = 50;
         let monthlyCoins = 0;
         let monthlyCoinsMonth = "";
+        let bestMonthlyCoins = 0;
+        let bestMonthlyMonth = "";
         let userStreak = 0;       // Tages-Streak (Login pro Tag) – Profil
         let gameStreak = 0;       // Spiel-Streak (Runden ohne Leak) – HUD
         let lastLoginDate = ""; // YYYY-MM-DD – für tägliche Login-Streak
@@ -2590,6 +2592,8 @@
                     coins: userCoins,
                     monthlyCoins: monthlyCoins,
                     monthlyCoinsMonth: monthlyCoinsMonth || "",
+                    bestMonthlyCoins: Number(bestMonthlyCoins) || 0,
+                    bestMonthlyMonth: bestMonthlyMonth || "",
                     streak: userStreak,
                     gameStreak: gameStreak,
                     accessory: equippedAccessory || "",
@@ -2662,6 +2666,8 @@
                 d.coins = backup.coins;
                 d.monthlyCoins = backup.monthlyCoins;
                 d.monthlyCoinsMonth = backup.monthlyCoinsMonth;
+                if (backup.bestMonthlyCoins != null) d.bestMonthlyCoins = backup.bestMonthlyCoins;
+                if (backup.bestMonthlyMonth != null) d.bestMonthlyMonth = backup.bestMonthlyMonth;
                 d.streak = backup.streak;
                 if (backup.gameStreak != null) d.gameStreak = backup.gameStreak;;
                 d.accessory = backup.accessory;
@@ -2769,6 +2775,8 @@
                         : numOr(data.coins, 0);
                     monthlyCoins = numOr(data.monthlyCoins, 0);
                     monthlyCoinsMonth = data.monthlyCoinsMonth || getCurrentMonthKey();
+                    bestMonthlyCoins = numOr(data.bestMonthlyCoins, 0);
+                    bestMonthlyMonth = data.bestMonthlyMonth || "";
                     userStreak = numOr(data.streak, 0);
                     gameStreak = numOr(data.gameStreak, 0);
                     equippedAccessory = data.accessory || "";
@@ -2827,6 +2835,11 @@
         function ensureMonthlyCoinReset() {
             const current = getCurrentMonthKey();
             if (monthlyCoinsMonth !== current) {
+                const prevCoins = Math.max(0, Number(monthlyCoins) || 0);
+                if (prevCoins > 0 && prevCoins > (Number(bestMonthlyCoins) || 0)) {
+                    bestMonthlyCoins = prevCoins;
+                    bestMonthlyMonth = monthlyCoinsMonth || "";
+                }
                 monthlyCoins = 0;
                 monthlyCoinsMonth = current;
                 return true;
@@ -2901,6 +2914,8 @@
                     coins: userCoins,
                     monthlyCoins: monthlyCoins,
                     monthlyCoinsMonth: monthlyCoinsMonth || getCurrentMonthKey(),
+                    bestMonthlyCoins: Number(bestMonthlyCoins) || 0,
+                    bestMonthlyMonth: bestMonthlyMonth || "",
                     streak: userStreak,
                     gameStreak: gameStreak,
                     accessory: equippedAccessory,
@@ -3112,7 +3127,9 @@
                         row.style.cssText = "display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);padding:8px;border-radius:6px;margin-bottom:5px;font-size:13px;";
                         const isMe = data.email === myEmail;
                         const name = document.createElement("b");
-                        name.textContent = `${i+1}. ${i===0?'👑 ':i===1?'🥈 ':i===2?'🥉 ':''}${data.name}${isMe ? (currentLang === "de" ? " (Du)" : currentLang === "nl" ? " (Jij)" : " (You)") : ""}`;
+                        const lvl = Number(data.level) || (typeof levelFromXp === "function" ? levelFromXp(data.xp) : 0);
+                        const rankPart = (lvl > 0 && typeof rankBadgeHtml === "function") ? (" " + rankBadgeHtml(lvl, currentLang)) : "";
+                        name.innerHTML = `${i+1}. ${i===0?'👑 ':i===1?'🥈 ':i===2?'🥉 ':''}${String(data.name||"").replace(/</g,"&lt;")}${rankPart}${isMe ? (currentLang === "de" ? " (Du)" : currentLang === "nl" ? " (Jij)" : " (You)") : ""}`;
                         if (isMe) name.style.color = "var(--primary-color)";
                         const left = document.createElement("div");
                         left.appendChild(name);
@@ -3404,6 +3421,72 @@
             return { into, need, remaining, pct, level: userLevel };
         }
 
+
+        /** Rang-Stufen nach Level (v2.0.71) */
+        const RANK_TIERS = [
+            { minLevel: 1,   id: "newbie",    emoji: "🌱", de: "Anfänger",     en: "Newbie",      nl: "Beginner" },
+            { minLevel: 5,   id: "partygoer", emoji: "🎉", de: "Partygänger",  en: "Partygoer",   nl: "Feestganger" },
+            { minLevel: 10,  id: "regular",   emoji: "🔥", de: "Stammspieler", en: "Regular",     nl: "Stamgast" },
+            { minLevel: 20,  id: "pro",       emoji: "⭐", de: "Profi",        en: "Pro",         nl: "Pro" },
+            { minLevel: 35,  id: "veteran",   emoji: "💎", de: "Veteran",      en: "Veteran",     nl: "Veteraan" },
+            { minLevel: 50,  id: "legend",    emoji: "👑", de: "Legende",      en: "Legend",      nl: "Legende" },
+            { minLevel: 75,  id: "mythic",    emoji: "🌟", de: "Mythos",       en: "Mythic",      nl: "Mythisch" },
+            { minLevel: 100, id: "immortal",  emoji: "🏆", de: "Unsterblich",  en: "Immortal",    nl: "Onsterfelijk" }
+        ];
+
+        function getRankForLevel(level) {
+            const L = Math.max(1, Number(level) || 1);
+            let found = RANK_TIERS[0];
+            for (let i = 0; i < RANK_TIERS.length; i++) {
+                if (L >= RANK_TIERS[i].minLevel) found = RANK_TIERS[i];
+                else break;
+            }
+            return found;
+        }
+
+        function getRankLabel(level, lang) {
+            const r = getRankForLevel(level);
+            const name = (lang === "en") ? r.en : (lang === "nl") ? r.nl : r.de;
+            return r.emoji + " " + name;
+        }
+
+        function rankBadgeHtml(level, lang) {
+            const L = Math.max(1, Number(level) || 1);
+            const r = getRankForLevel(L);
+            const name = (lang === "en") ? r.en : (lang === "nl") ? r.nl : r.de;
+            const title = name + " (Level " + L + ")";
+            return `<span class="wop-rank-badge rank-${r.id}" title="${title.replace(/"/g, "&quot;")}">${r.emoji}&nbsp;${name}</span>`;
+        }
+
+        function formatNameWithRank(name, level, lang) {
+            const n = String(name || "").trim() || "Spieler";
+            const L = Number(level) || 0;
+            if (L < 1) return n.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            return rankBadgeHtml(L, lang || currentLang) + " " + n.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function updateRankAndMonthlyBestUI() {
+            if (typeof calculateLevel === "function") calculateLevel();
+            const rankEl = document.getElementById("profile-display-rank");
+            if (rankEl) rankEl.innerHTML = rankBadgeHtml(userLevel, currentLang);
+            const rankHud = document.getElementById("hud-rank-badge");
+            if (rankHud) rankHud.innerHTML = rankBadgeHtml(userLevel, currentLang);
+            const bestEl = document.getElementById("stat-best-monthly");
+            if (bestEl) {
+                const coins = Number(bestMonthlyCoins) || 0;
+                const month = bestMonthlyMonth || "—";
+                bestEl.textContent = coins > 0 ? (coins + " (" + month + ")") : "—";
+            }
+            const bestLabel = document.getElementById("ui-stat-best-monthly-label");
+            if (bestLabel) {
+                bestLabel.textContent = currentLang === "de"
+                    ? "Bestes Monatsergebnis"
+                    : currentLang === "nl"
+                    ? "Beste maandresultaat"
+                    : "Best monthly result";
+            }
+        }
+
         function updateProfileXpBar() {
             const prog = getLevelXpProgress();
             const fill = document.getElementById("profile-xp-bar-fill");
@@ -3487,6 +3570,7 @@
             setStat("stat-xp", userXP);
             setStat("stat-coins", userCoins);
             setStat("stat-monthly", monthlyCoins);
+            if (typeof updateRankAndMonthlyBestUI === "function") updateRankAndMonthlyBestUI();
             setStat("stat-streak", userStreak);
             setStat("stat-truth", truthCount);
             setStat("stat-dare", dareCount);
@@ -5123,6 +5207,10 @@
                         coins: 50,
                         monthlyCoins: 0,
                         monthlyCoinsMonth: getCurrentMonthKey(),
+                        bestMonthlyCoins: 0,
+                        bestMonthlyMonth: "",
+                    bestMonthlyCoins: Number(bestMonthlyCoins) || 0,
+                    bestMonthlyMonth: bestMonthlyMonth || "",
                         streak: 0,
                         accessory: "",
                         items: [],
@@ -10034,7 +10122,9 @@
                     const safe = String(playerName).replace(/\\/g, "\\").replace(/'/g, "\\'");
                     removeBtn = ` <button type="button" onclick="removeLocalPlayer('${safe}')" style="padding:1px 6px;font-size:10px;margin-left:4px;cursor:pointer;">✕</button>`;
                 }
-                list.innerHTML += `<li><b>${index + 1}.</b> ${accessory} ${playerName} ${p.eliminated ? '❌' : ''}${specBadge}${localBadge}${removeBtn}</li>`;
+                const pLevel = Number(p.level) || (typeof namesEqual === "function" && namesEqual(p, myName) ? userLevel : 0);
+                const nameWithRank = (typeof formatNameWithRank === "function") ? formatNameWithRank(playerName, pLevel, currentLang) : playerName;
+                list.innerHTML += `<li><b>${index + 1}.</b> ${accessory} ${nameWithRank} ${p.eliminated ? '❌' : ''}${specBadge}${localBadge}${removeBtn}</li>`;
             });
             const localBox = document.getElementById("local-players-box");
             if (localBox) {
@@ -10304,6 +10394,10 @@
             const prevMatch = prev || null;
             const owner = (p && p.localOwner) || (prevMatch && prevMatch.localOwner) || "";
             const ownerEmail = (p && p.localOwnerEmail) || (prevMatch && prevMatch.localOwnerEmail) || "";
+            const xp = (p && p.xp != null) ? Number(p.xp) : (prevMatch && prevMatch.xp != null ? Number(prevMatch.xp) : 0);
+            let level = (p && p.level != null) ? Number(p.level) : 0;
+            if (!level && xp > 0 && typeof levelFromXp === "function") level = levelFromXp(xp);
+            else if (!level && prevMatch && prevMatch.level) level = Number(prevMatch.level) || 0;
             return {
                 name: (p && p.name) != null ? p.name : (prevMatch && prevMatch.name) || "",
                 accessory: (p && p.accessory) || (prevMatch && prevMatch.accessory) || "",
@@ -10311,7 +10405,9 @@
                 isSpectator: !!(p && p.isSpectator) || !!(prevMatch && prevMatch.isSpectator),
                 isLocal: !!(p && p.isLocal) || !!(prevMatch && prevMatch.isLocal),
                 localOwner: owner,
-                localOwnerEmail: ownerEmail
+                localOwnerEmail: ownerEmail,
+                xp: xp || 0,
+                level: level || 0
             };
         }
 
@@ -10355,15 +10451,23 @@
         }
 
         function serializePlayersForSync() {
-            return (players || []).map(p => ({
-                name: getUserDisplayName(p),
-                accessory: p.accessory || "",
-                eliminated: !!p.eliminated,
-                isSpectator: !!p.isSpectator,
-                isLocal: !!p.isLocal,
-                localOwner: p.localOwner || "",
-                localOwnerEmail: p.localOwnerEmail || ""
-            }));
+            return (players || []).map(p => {
+                const isMe = typeof namesEqual === "function" && namesEqual(p, myName);
+                const xp = isMe ? (Number(userXP) || 0) : (Number(p.xp) || 0);
+                let level = isMe ? (Number(userLevel) || 0) : (Number(p.level) || 0);
+                if (!level && xp > 0 && typeof levelFromXp === "function") level = levelFromXp(xp);
+                return {
+                    name: getUserDisplayName(p),
+                    accessory: p.accessory || "",
+                    eliminated: !!p.eliminated,
+                    isSpectator: !!p.isSpectator,
+                    isLocal: !!p.isLocal,
+                    localOwner: p.localOwner || "",
+                    localOwnerEmail: p.localOwnerEmail || "",
+                    xp,
+                    level
+                };
+            });
         }
 
         function addLocalPlayer() {
