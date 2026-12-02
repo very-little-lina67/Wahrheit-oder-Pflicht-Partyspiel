@@ -3523,3 +3523,68 @@ body.wop-modal-scroll-lock {
   font-size: 12px !important;
   margin: 0 !important;
 }
+/* =============================================================================
+   css/style.css – am Ende anhängen (v2.0.71 Rang-Badges)
+   ============================================================================= */
+
+/* Rang-Badge neben Namen (Lobby, Freunde, Leaderboard, Chat, …) */
+.wop-rank-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    vertical-align: middle;
+    white-space: nowrap;
+    line-height: 1.4;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    margin-right: 4px;
+}
+
+.wop-rank-badge.rank-newbie    { background: rgba(74, 222, 128, 0.15);  color: #86efac; border-color: rgba(74, 222, 128, 0.35); }
+.wop-rank-badge.rank-partygoer { background: rgba(251, 191, 36, 0.15);  color: #fcd34d; border-color: rgba(251, 191, 36, 0.35); }
+.wop-rank-badge.rank-regular   { background: rgba(249, 115, 22, 0.18);  color: #fdba74; border-color: rgba(249, 115, 22, 0.4); }
+.wop-rank-badge.rank-pro       { background: rgba(96, 165, 250, 0.18);  color: #93c5fd; border-color: rgba(96, 165, 250, 0.4); }
+.wop-rank-badge.rank-veteran   { background: rgba(167, 139, 250, 0.2);  color: #c4b5fd; border-color: rgba(167, 139, 250, 0.45); }
+.wop-rank-badge.rank-legend    { background: rgba(250, 204, 21, 0.2);   color: #fde047; border-color: rgba(250, 204, 21, 0.5); }
+.wop-rank-badge.rank-mythic    { background: rgba(244, 114, 182, 0.2);  color: #f9a8d4; border-color: rgba(244, 114, 182, 0.45); }
+.wop-rank-badge.rank-immortal  {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(244, 114, 182, 0.25));
+    color: #fef3c7;
+    border-color: rgba(253, 224, 71, 0.55);
+    box-shadow: 0 0 8px rgba(250, 204, 21, 0.25);
+}
+
+/* Profil-Rang-Zeile */
+.profile-rank-line {
+    text-align: center;
+    margin: 4px 0 8px;
+    font-size: 13px;
+}
+
+.profile-rank-line .wop-rank-badge {
+    font-size: 13px;
+    padding: 3px 12px;
+}
+
+/* HUD-Rang (kompakt) */
+.hud-rank-badge {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 4px;
+}
+
+.hud-rank-badge .wop-rank-badge {
+    font-size: 10px;
+    padding: 1px 6px;
+}
+
+/* Leaderboard: Rang neben Platzierung */
+#leaderboard-list .wop-rank-badge {
+    font-size: 10px;
+    margin-left: 4px;
+}
