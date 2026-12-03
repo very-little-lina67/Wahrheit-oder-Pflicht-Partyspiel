@@ -4,6 +4,23 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.75] - 2026-12-03
+
+### New Features
+- **Twitch neben dem Spiel (`server.js`, `database.js`, `js/app.js`, `index.html`, `css/style.css`):**
+  - Twitch-OAuth-Login (Account verknüpfen) über `/api/twitch/login` + Callback.
+  - **Following Live**: gefolgte Kanäle, die gerade live sind (Helix `streams/followed`).
+  - **Top Live** und **Suche** (auch ohne Twitch-Login, App-Access-Token).
+  - Klick öffnet offiziellen **Twitch-Embed-Player** im Panel (stumm startend).
+  - Unterer Nav-Button **Twitch**; Panel einklappbar, Spiel läuft weiter.
+  - Tokens in SQLite `twitch_links` (Refresh, Logout).
+  - Benötigt Env: `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, optional `TWITCH_REDIRECT_URI`.
+
+### Misc
+- Version **2.0.75**; `?v=2.0.75`; SW **`wop-party-v51`**.
+
+---
+
 ## [2.0.74] - 2026-12-03
 
 ### Improvements
