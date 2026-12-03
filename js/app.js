@@ -658,7 +658,28 @@
                     { title: "🦵 Einbein-Stand 20 Sek.", desc: "Jeder steht 20 Sekunden auf einem Bein (Seite frei wählbar). Bei Verlust des Gleichgewichts: 1 Schluck (TRINKEN)." },
                     { title: "🔄 Plätze tauschen", desc: "Alle stehen kurz auf und setzen sich auf einen anderen Platz / tauschen die Sitzposition." },
                     { title: "🎯 Zeigefinger-Stirn 15 Sek.", desc: "15 Sekunden lang den Zeigefinger an die Stirn halten und dabei nicht lachen – wer lacht: 1 Schluck (TRINKEN)." }
-                ]
+                ],
+                xmasWheelSectors: [
+                    { title: "🎄 [TRINKEN] Glühwein-Schluck", desc: "TRINKEN: Alle nehmen einen großen Schluck – wer keinen Glühwein hat, nimmt sein eigenes Getränk." },
+                    { title: "🎅 Ho-Ho-Ho Runde", desc: "Alle sagen laut und übertrieben „Ho-Ho-Ho!“ und trinken danach einen Schluck (TRINKEN)." },
+                    { title: "🦌 Rentier-Hüpfen 20 Sek.", desc: "Alle hüpfen 20 Sekunden wie Rentiere (Hände als Geweih am Kopf). Wer aufhört: 1 Schluck (TRINKEN)." },
+                    { title: "🎁 Wichtel-Tausch", desc: "Jeder zeigt auf eine andere Person und „verschenkt“ virtuell einen Schluck – die Person trinkt (TRINKEN)." },
+                    { title: "🍪 Plätzchen-Pantomime", desc: "Alle machen 15 Sekunden die Geste „Plätzchen essen“ – wer lacht: 1 Schluck (TRINKEN)." },
+                    { title: "❄️ Schneeball-Geste", desc: "Alle werfen 10 Sekunden imaginäre Schneebälle aufeinander. Danach gemeinsamer Prosit-Schluck." },
+                    { title: "🔔 Glocken-Klingeln", desc: "Alle klatschen 15 Sekunden im Glocken-Rhythmus. Wer falsch klatscht: 1 Schluck (TRINKEN)." },
+                    { title: "🌟 Stern-Stand 15 Sek.", desc: "Alle stehen 15 Sekunden mit ausgestreckten Armen (Stern-Pose). Wer absinkt: 1 Schluck (TRINKEN)." },
+                    { title: "🎄 Tannenbaum-Pose", desc: "Alle stehen 20 Sekunden steif wie ein Tannenbaum (Arme eng am Körper). Wer zuckt: 1 Schluck." },
+                    { title: "🎅 Weihnachtsmann-Bauch", desc: "Alle streicheln 15 Sekunden den eigenen Bauch und sagen „Ho-Ho-Ho“. Wer lacht: 1 Schluck." },
+                    { title: "🦌 Geweih-Halt 20 Sek.", desc: "Hände als Geweih am Kopf 20 Sekunden halten – nicht runternehmen. Wer abbricht: 1 Schluck (TRINKEN)." },
+                    { title: "🎁 Stille Wichtel 2 Züge", desc: "Niemand darf die nächsten 2 Spieler-Züge sprechen. Nur Nicken und Wichtel-Gesten." },
+                    { title: "❄️ Schneesturm-Schweigen", desc: "2 Runden lang möglichst leise und „eingefroren“ – keine lauten Geräusche." },
+                    { title: "🍻 [TRINKEN] Weihnachts-Prosit", desc: "TRINKEN: Alle stoßen an und trinken gemeinsam einen normalen Schluck – „Frohe Weihnachten!“." },
+                    { title: "🍻 [TRINKEN] Doppel-Glühwein", desc: "TRINKEN: Jeder vergibt 2 Schlucke an eine andere Person – die muss trinken." },
+                    { title: "💧 [TRINKEN] Wasser-Ersatz Xmas", desc: "TRINKEN: Wer kein alkoholisches Getränk hat, trinkt ein Glas Wasser auf Ex." },
+                    { title: "⏱️ 12 Kniebeugen (Advent)", desc: "Alle machen sofort 12 Kniebeugen (wie die 12 Tage Weihnachten)." },
+                    { title: "🦵 Einbein-Engel 15 Sek.", desc: "15 Sekunden auf einem Bein stehen (Engel-Pose). Gleichgewicht verloren: 1 Schluck (TRINKEN)." }
+                ],
+
             },
             en: {
                 authTitle: "User Account & Vibe",
@@ -1082,7 +1103,28 @@
                     { title: "🦵 One-leg stand 20 sec", desc: "Everyone stands on one leg for 20 seconds (side of choice). Lose balance: 1 sip (DRINK)." },
                     { title: "🔄 Swap seats", desc: "Everyone stands up briefly and switches to a different seat/position." },
                     { title: "🎯 Finger-to-forehead 15 sec", desc: "Hold your index finger to your forehead for 15 seconds without laughing – if you laugh: 1 sip (DRINK)." }
-                ]
+                ],
+                xmasWheelSectors: [
+                    { title: "🎄 [DRINK] Mulled-wine sip", desc: "DRINK: Everyone takes a big sip – if you have no mulled wine, use your own drink." },
+                    { title: "🎅 Ho-Ho-Ho round", desc: "Everyone says a loud, exaggerated “Ho-Ho-Ho!” then takes one sip (DRINK)." },
+                    { title: "🦌 Reindeer hop 20 sec", desc: "Everyone hops like reindeer for 20 seconds (hands as antlers). Stop early: 1 sip (DRINK)." },
+                    { title: "🎁 Secret-Santa gift", desc: "Everyone points at someone else and “gifts” them a sip – that person drinks (DRINK)." },
+                    { title: "🍪 Cookie pantomime", desc: "Everyone mimes eating cookies for 15 seconds – if you laugh: 1 sip (DRINK)." },
+                    { title: "❄️ Snowball gesture", desc: "Everyone throws imaginary snowballs for 10 seconds. Then a shared cheers sip." },
+                    { title: "🔔 Bell clapping", desc: "Everyone claps in a bell rhythm for 15 seconds. Wrong rhythm: 1 sip (DRINK)." },
+                    { title: "🌟 Star pose 15 sec", desc: "Everyone stands 15 seconds with arms out (star pose). Drop arms: 1 sip (DRINK)." },
+                    { title: "🎄 Christmas-tree pose", desc: "Everyone stands stiff like a tree for 20 seconds (arms tight). Move: 1 sip." },
+                    { title: "🎅 Santa belly", desc: "Everyone rubs their belly 15 seconds and says “Ho-Ho-Ho”. Laugh: 1 sip." },
+                    { title: "🦌 Antlers 20 sec", desc: "Hands as antlers on your head for 20 seconds – don’t lower them. Stop early: 1 sip (DRINK)." },
+                    { title: "🎁 Silent elves 2 turns", desc: "No speaking for the next 2 player turns. Nodding and elf gestures only." },
+                    { title: "❄️ Snowstorm silence", desc: "Stay as quiet and “frozen” as possible for 2 turns – no loud sounds." },
+                    { title: "🍻 [DRINK] Christmas cheers", desc: "DRINK: Everyone clinks and takes one normal sip together – “Merry Christmas!”." },
+                    { title: "🍻 [DRINK] Double mulled", desc: "DRINK: Everyone gives 2 sips to another person – they must drink." },
+                    { title: "💧 [DRINK] Water substitute Xmas", desc: "DRINK: Anyone without an alcoholic drink chugs a glass of water." },
+                    { title: "⏱️ 12 squats (Advent)", desc: "Everyone immediately does 12 squats (like the 12 days of Christmas)." },
+                    { title: "🦵 One-leg angel 15 sec", desc: "Stand on one leg 15 seconds (angel pose). Lose balance: 1 sip (DRINK)." }
+                ],
+
             },
             nl: {
                 authTitle: "Gebruikersaccount & Vibe",
@@ -1498,6 +1540,27 @@
                 thirstShort: "Dorst",
                 energyShort: "Moe",
                 wheelSectors: [{"title":"🍻 [DRINKEN] 500 ml in één teug","desc":"DRINKEN: Iedereen drinkt meteen ca. 500 ml (een halve liter) van zijn drankje – bij voorkeur in één teug."},{"title":"🍻 [DRINKEN] Grote slok","desc":"DRINKEN: Iedereen neemt meteen één duidelijk grote slok (minstens 3 seconden aan het glas)."},{"title":"🍻 [DRINKEN] 2 slokken geven","desc":"DRINKEN: Iedereen kiest iemand anders en geeft 2 slokken – die persoon moet drinken."},{"title":"💧 [DRINKEN] Glas water leeg","desc":"DRINKEN: Iedereen drinkt een vol glas water (of non-alcoholisch) zo zonder pauze mogelijk leeg."},{"title":"💧 [DRINKEN] Water-vervanging","desc":"DRINKEN: Wie geen alcoholisch drankje heeft, drinkt in plaats daarvan een glas water leeg."},{"title":"🍻 [DRINKEN] Proost-ronde","desc":"DRINKEN: Iedereen stoot aan en neemt samen één normale slok."},{"title":"🍻 [DRINKEN] Zwakke-hand-slok","desc":"DRINKEN: Iedereen neemt een slok alleen met de niet-dominante hand."},{"title":"🚫 Toiletverbod 3 rondes","desc":"Niemand mag de komende 3 radrondes / beurten naar het toilet. (Blijf fair – bij echte nood de lek-knop.)"},{"title":"🤫 2 beurten stilte","desc":"Niemand mag de komende 2 spelersbeurten praten. Alleen knikken/gebaren."},{"title":"🤫 2 beurten stil","desc":"Geen harde geluiden, geen hard lachen – blijf zo stil mogelijk 2 beurten."},{"title":"⚡ Blaasdruk 30 sec.","desc":"Iedereen legt 30 seconden de platte hand op de onderbuik en drukt licht – blijf stil staan of zitten."},{"title":"⚡ Blaasdruk 45 sec.","desc":"Zelfde als blaasdruk, maar 45 seconden. Stop je eerder: neem één slok (DRINKEN)."},{"title":"⏱️ Huppelen 30 seconden","desc":"Iedereen huppelt 30 seconden op de plaats (kleine huppels zijn oké)."},{"title":"🏋️ 15 squats","desc":"Iedereen doet meteen 15 langzame, nette squats."},{"title":"⏱️ 30 sec plank","desc":"Iedereen houdt 30 seconden een onderarmplank. Stop je eerder: 1 slok (DRINKEN)."},{"title":"🦵 Eénbeenstand 20 sec.","desc":"Iedereen staat 20 seconden op één been (kant naar keuze). Evenwicht verliezen: 1 slok (DRINKEN)."},{"title":"🔄 Plaatsen wisselen","desc":"Iedereen staat kort op en wisselt van stoel/positie."},{"title":"🎯 Vinger-op-voorhoofd 15 sec.","desc":"Houd 15 seconden je wijsvinger op je voorhoofd zonder te lachen – wie lacht: 1 slok (DRINKEN)."}],
+                xmasWheelSectors: [
+                    {"title":"🎄 [DRINKEN] Glühwein-slok","desc":"DRINKEN: Iedereen neemt een grote slok – wie geen glühwein heeft, neemt zijn eigen drankje."},
+                    {"title":"🎅 Ho-Ho-Ho ronde","desc":"Iedereen zegt luid en overdreven „Ho-Ho-Ho!“ en neemt daarna één slok (DRINKEN)."},
+                    {"title":"🦌 Rendier-huppel 20 sec.","desc":"Iedereen huppelt 20 seconden als rendieren (handen als gewei). Stop je eerder: 1 slok (DRINKEN)."},
+                    {"title":"🎁 Cadeau-wissel","desc":"Iedereen wijst iemand anders aan en „geeft“ een slok cadeau – die persoon drinkt (DRINKEN)."},
+                    {"title":"🍪 Koekje-pantomime","desc":"Iedereen mimt 15 seconden koekjes eten – wie lacht: 1 slok (DRINKEN)."},
+                    {"title":"❄️ Sneeuwbal-gebaar","desc":"Iedereen gooit 10 seconden denkbeeldige sneeuwballen. Daarna samen een proost-slok."},
+                    {"title":"🔔 Bel-klappen","desc":"Iedereen klapt 15 seconden in belritme. Verkeerd ritme: 1 slok (DRINKEN)."},
+                    {"title":"🌟 Ster-houding 15 sec.","desc":"Iedereen staat 15 seconden met gespreide armen (ster). Armen zakken: 1 slok (DRINKEN)."},
+                    {"title":"🎄 Kerstboom-houding","desc":"Iedereen staat 20 seconden stijf als een boom (armen strak). Bewegen: 1 slok."},
+                    {"title":"🎅 Kerstman-buik","desc":"Iedereen aait 15 seconden de eigen buik en zegt „Ho-Ho-Ho“. Lachen: 1 slok."},
+                    {"title":"🦌 Gewei 20 sec.","desc":"Handen als gewei op het hoofd 20 seconden vasthouden. Stop je eerder: 1 slok (DRINKEN)."},
+                    {"title":"🎁 Stille elfjes 2 beurten","desc":"Niemand mag de komende 2 spelersbeurten praten. Alleen knikken en elf-gebaren."},
+                    {"title":"❄️ Sneeuwstorm-stilte","desc":"Blijf 2 beurten zo stil en „bevroren“ mogelijk – geen harde geluiden."},
+                    {"title":"🍻 [DRINKEN] Kerst-proost","desc":"DRINKEN: Iedereen stoot aan en neemt samen één normale slok – „Vrolijk kerstfeest!“."},
+                    {"title":"🍻 [DRINKEN] Dubbele glühwein","desc":"DRINKEN: Iedereen geeft 2 slokken aan iemand anders – die moet drinken."},
+                    {"title":"💧 [DRINKEN] Water-vervanging Xmas","desc":"DRINKEN: Wie geen alcoholisch drankje heeft, drinkt een glas water leeg."},
+                    {"title":"⏱️ 12 squats (Advent)","desc":"Iedereen doet meteen 12 squats (zoals de 12 dagen van Kerst)."},
+                    {"title":"🦵 Éénbeen-engel 15 sec.","desc":"15 seconden op één been staan (engel-houding). Evenwicht verliezen: 1 slok (DRINKEN)."}
+                ],
+
                 footerDiscordHint: "Vragen? Stuur me een bericht op Discord.",
                 buyBtn: "Kopen",
                 accessoriesDesc: "Koop accessoires en rust ze uit op je avatar.",
@@ -11231,6 +11294,18 @@
 // ==============================================================================
 // 15. GLÜCKSRAD-PHASE (ANIMATION & ABSTIMMUNG)
 // ==============================================================================
+
+        function getActiveWheelSectors() {
+            const t = translations[currentLang] || translations.de;
+            const base = Array.isArray(t.wheelSectors) ? t.wheelSectors.slice() : (translations.de.wheelSectors || []).slice();
+            // Weihnachts-Sektoren zusätzlich nur bis 28.12.2026 (Europe/Berlin)
+            if (typeof isChristmasDefaultSeason === "function" && isChristmasDefaultSeason()) {
+                const x = t.xmasWheelSectors;
+                if (Array.isArray(x) && x.length > 0) return base.concat(x);
+            }
+            return base;
+        }
+
         function spinWheel() {
             if (isSpectator) return;
             const button = document.getElementById("spin-btn");
@@ -11239,7 +11314,7 @@
                 button.innerText = currentLang === 'de' ? "🎡 Glücksrad dreht sich automatisch..." : "🎡 Wheel spinning automatically...";
             }
 
-            let sectors = translations[currentLang].wheelSectors;
+            let sectors = getActiveWheelSectors();
             let idx = Math.floor(Math.random() * sectors.length);
             currentRotation += 1800 + (idx * (360 / sectors.length));
             sendData({ type: 'SPIN_WHEEL', sector: idx, rotation: currentRotation });
@@ -11258,7 +11333,7 @@
                     spinBtn.disabled = true;
                     spinBtn.innerText = currentLang === 'de' ? "🎡 Runde beendet" : "🎡 Round finished";
                 }
-                let selected = translations[currentLang].wheelSectors[sectorIndex];
+                let selected = getActiveWheelSectors()[sectorIndex];
                 wheel.innerText = (currentLang === 'de' ? "ERGEBNIS!" : "RESULT!");
                 document.getElementById("wheel-action-title").innerText = selected.title;
                 document.getElementById("wheel-action-desc").innerText = selected.desc;
