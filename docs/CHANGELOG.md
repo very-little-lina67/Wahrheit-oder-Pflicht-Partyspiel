@@ -4,6 +4,35 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.74] - 2026-12-03
+
+### Improvements
+- **Weihnachts-Glücksrad: bisherige Sektoren bleiben drin (`js/app.js`):**
+  - In der Weihnachts-Saison (`isChristmasDefaultSeason`, bis einschl. **28.12.2026**, Europe/Berlin) werden die **normalen Rad-Sektoren und die Weihnachts-Sektoren kombiniert** (`wheelSectors` + `xmasWheelSectors`).
+  - Weihnachts-Sektoren erscheinen **nur** in diesem Zeitraum; danach nur noch die Standard-Sektoren.
+  - Wahrheit-/Pflicht-Aufgaben weiterhin unverändert.
+  - `getActiveWheelSectors()` liefert die gemischte Liste bzw. nur die Basis-Liste.
+
+### Misc
+- Version **2.0.74**; `?v=2.0.74`; SW **`wop-party-v50`**.
+
+---
+
+## [2.0.73] - 2026-12-03
+
+### New Features
+- **Weihnachts-Glücksrad bis 28.12.2026 (`js/app.js`):**
+  - Während der Weihnachts-Saison (`isChristmasDefaultSeason`, Europe/Berlin, bis einschl. 28.12.2026) nutzt das Rad **eigene Weihnachts-Sektoren** (`xmasWheelSectors`).
+  - **Wahrheit-/Pflicht-Aufgaben bleiben unverändert** – nur die Rad-Inhalte sind weihnachtlich.
+  - 18 neue Sektoren (DE / EN / NL): Glühwein-Schlucke, Ho-Ho-Ho-Runde, Rentier-Hüpfen, Wichtel-Tausch, Plätzchen-Pantomime, Schneeball-Gesten, Stern-/Tannenbaum-Posen, stille Elfen, Advents-Kniebeugen u. a.
+  - Auswahl über `getActiveWheelSectors()` in `spinWheel()` und `runWheelAnimation()`.
+  - Nach dem 28.12.2026 greifen wieder automatisch die normalen Rad-Sektoren.
+
+### Misc
+- Version **2.0.73**; `?v=2.0.73`; SW **`wop-party-v49`**.
+
+---
+
 ## [2.0.72] - 2026-12-02
 
 ### Improvements

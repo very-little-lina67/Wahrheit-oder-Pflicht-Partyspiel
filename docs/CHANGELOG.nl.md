@@ -1,6 +1,35 @@
-# Changelog: Waarheid of Opdracht
+# Changelog: Waarheid of Durven Partyspel
 
-Alle belangrijke wijzigingen aan dit project worden in dit bestand precies en technisch gedocumenteerd.
+Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
+
+---
+
+## [2.0.74] - 2026-12-03
+
+### Verbeteringen
+- **Kerst-rad behoudt bestaande sectoren (`js/app.js`):**
+  - Tijdens het kerstseizoen (`isChristmasDefaultSeason`, t/m **28-12-2026**, Europe/Berlin) gebruikt het rad **normale sectoren plus kerstsectoren** (`wheelSectors` + `xmasWheelSectors`).
+  - Kerstsectoren alleen in die periode; daarna weer alleen de standaardsectoren.
+  - Waarheid-/opdracht-taken ongewijzigd.
+  - `getActiveWheelSectors()` levert de gemengde of alleen de basislijst.
+
+### Overig
+- Versie **2.0.74**; `?v=2.0.74`; SW **`wop-party-v50`**.
+
+---
+
+## [2.0.73] - 2026-12-03
+
+### Nieuwe functies
+- **Kerst-rad tot 28-12-2026 (`js/app.js`):**
+  - Tijdens het kerstseizoen (`isChristmasDefaultSeason`, Europe/Berlin, t/m 28-12-2026) gebruikt het rad speciale **kerstsectoren** (`xmasWheelSectors`).
+  - **Waarheid-/opdracht-taken blijven ongewijzigd** – alleen de rad-inhoud is seizoensgebonden.
+  - 18 nieuwe sectoren (DE / EN / NL): glühwein-slokken, Ho-Ho-Ho-ronde, rendier-huppelen, cadeau-wissel, koekje-pantomime, sneeuwbal-gebaren, ster-/boomhoudingen, stille elfjes, Advent-squats e.a.
+  - Selectie via `getActiveWheelSectors()` in `spinWheel()` en `runWheelAnimation()`.
+  - Na 28-12-2026 gelden weer automatisch de normale radsectoren.
+
+### Overig
+- Versie **2.0.73**; `?v=2.0.73`; SW **`wop-party-v49`**.
 
 ---
 

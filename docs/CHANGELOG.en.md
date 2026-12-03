@@ -4,6 +4,35 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.74] - 2026-12-03
+
+### Improvements
+- **Christmas wheel keeps existing sectors (`js/app.js`):**
+  - During the Christmas season (`isChristmasDefaultSeason`, through **28 Dec 2026**, Europe/Berlin) the wheel uses **normal sectors plus Christmas sectors** (`wheelSectors` + `xmasWheelSectors`).
+  - Christmas sectors appear **only** in that window; afterwards only the standard sectors.
+  - Truth/Dare tasks remain unchanged.
+  - `getActiveWheelSectors()` returns the merged list or the base list only.
+
+### Misc
+- Version **2.0.74**; `?v=2.0.74`; SW **`wop-party-v50`**.
+
+---
+
+## [2.0.73] - 2026-12-03
+
+### New Features
+- **Christmas wheel until 28 Dec 2026 (`js/app.js`):**
+  - During the Christmas season (`isChristmasDefaultSeason`, Europe/Berlin, through 28 Dec 2026) the wheel uses dedicated **Christmas sectors** (`xmasWheelSectors`).
+  - **Truth/Dare tasks are unchanged** – only the wheel content is seasonal.
+  - 18 new sectors (DE / EN / NL): mulled-wine sips, Ho-Ho-Ho round, reindeer hops, secret-Santa gift sips, cookie pantomime, snowball gestures, star/tree poses, silent elves, Advent squats, and more.
+  - Selection via `getActiveWheelSectors()` in `spinWheel()` and `runWheelAnimation()`.
+  - After 28 Dec 2026 the normal wheel sectors apply again automatically.
+
+### Misc
+- Version **2.0.73**; `?v=2.0.73`; SW **`wop-party-v49`**.
+
+---
+
 ## [2.0.72] - 2026-12-02
 
 ### Improvements
