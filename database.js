@@ -187,22 +187,6 @@ export async function initializeDatabase() {
                 )
             `);
 
-
-            // 10. Twitch OAuth links (Nebenbei-Stream)
-            db.run(`
-                CREATE TABLE IF NOT EXISTS twitch_links (
-                    email TEXT PRIMARY KEY,
-                    twitchUserId TEXT NOT NULL,
-                    twitchLogin TEXT NOT NULL,
-                    twitchDisplayName TEXT DEFAULT '',
-                    accessToken TEXT NOT NULL,
-                    refreshToken TEXT DEFAULT '',
-                    expiresAt INTEGER DEFAULT 0,
-                    scopes TEXT DEFAULT '',
-                    updatedAt TEXT
-                )
-            `);
-
             // Indizes für schnelle Abfragen
             db.run(`CREATE INDEX IF NOT EXISTS idx_dm_emails ON direct_messages(fromEmail, toEmail)`);
             db.run(`CREATE INDEX IF NOT EXISTS idx_dm_unread ON direct_messages(toEmail, read)`);
@@ -655,7 +639,6 @@ export async function deleteUser(email) {
     await dbRun('DELETE FROM invites WHERE fromEmail = ? OR toEmail = ?', [cleanEmail, cleanEmail]);
     await dbRun('DELETE FROM feedback WHERE email = ?', [cleanEmail]);
     await dbRun('DELETE FROM push_subscriptions WHERE email = ?', [cleanEmail]);
-    await dbRun('DELETE FROM twitch_links WHERE email = ?', [cleanEmail]).catch(() => {});
     await dbRun('DELETE FROM lobbies WHERE hostEmail = ?', [cleanEmail]);
     await dbRun('DELETE FROM user_ip_history WHERE email = ?', [cleanEmail]).catch(() => {});
 }
@@ -1222,46 +1205,3 @@ export async function claimAdventReward(email, dayKey) {
     const updated = await getUserByEmail(cleanEmail);
     return { ok: true, xpGain, xp: Number(updated.xp) || newXp, adventClaimDate: key };
 }
-
-export async function upsertTwitchLink(email, data) {
-    const cleanEmail = String(email || '').trim().toLowerCase();
-    if (!cleanEmail) throw new Error('email required');
-    const now = new Date().toISOString();
-    await dbRun(
-        `INSERT INTO twitch_links (email, twitchUserId, twitchLogin, twitchDisplayName, accessToken, refreshToken, expiresAt, scopes, updatedAt)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-         ON CONFLICT(email) DO UPDATE SET
-           twitchUserId = excluded.twitchUserId,
-           twitchLogin = excluded.twitchLogin,
-           twitchDisplayName = excluded.twitchDisplayName,
-           accessToken = excluded.accessToken,
-           refreshToken = excluded.refreshToken,
-           expiresAt = excluded.expiresAt,
-           scopes = excluded.scopes,
-           updatedAt = excluded.updatedAt`,
-        [
-            cleanEmail,
-            String(data.twitchUserId || ''),
-            String(data.twitchLogin || ''),
-            String(data.twitchDisplayName || ''),
-            String(data.accessToken || ''),
-            String(data.refreshToken || ''),
-            Number(data.expiresAt || 0),
-            String(data.scopes || ''),
-            now
-        ]
-    );
-}
-
-export async function getTwitchLink(email) {
-    const cleanEmail = String(email || '').trim().toLowerCase();
-    if (!cleanEmail) return null;
-    return dbGet('SELECT * FROM twitch_links WHERE email = ?', [cleanEmail]);
-}
-
-export async function deleteTwitchLink(email) {
-    const cleanEmail = String(email || '').trim().toLowerCase();
-    if (!cleanEmail) return;
-    await dbRun('DELETE FROM twitch_links WHERE email = ?', [cleanEmail]);
-}
-
