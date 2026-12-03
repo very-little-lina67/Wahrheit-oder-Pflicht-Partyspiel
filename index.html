@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.74"></script>
+    <script src="js/wop-socket-client.js?v=2.0.75"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.74">
+    <link rel="stylesheet" href="css/style.css?v=2.0.75">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.74">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.75">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -1190,17 +1190,17 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.0.74</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.0.75</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.0.74"></script>
+    <script src="js/cookie-consent.js?v=2.0.75"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.74"></script>
+    <script src="js/sileo-bundle.js?v=2.0.75"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.74"></script>
+    <script src="js/app.js?v=2.0.75"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
@@ -1215,6 +1215,43 @@
         });
       }
     </script>
+
+    
+    <!-- Twitch Nebenbei-Panel -->
+    <div id="twitch-panel" class="twitch-panel hidden" aria-hidden="true">
+        <div class="twitch-panel-inner">
+            <div class="twitch-panel-header">
+                <div class="twitch-panel-title-wrap">
+                    <strong id="ui-twitch-title">📺 Twitch</strong>
+                    <span id="ui-twitch-sub" class="twitch-panel-sub">Streams neben dem Spiel</span>
+                </div>
+                <button type="button" class="twitch-icon-btn" id="ui-twitch-close" onclick="closeTwitchPanel()" title="Schließen">✕</button>
+            </div>
+            <div id="twitch-auth-row" class="twitch-auth-row">
+                <button type="button" class="btn-blue" id="ui-twitch-login" onclick="twitchLogin()">Mit Twitch einloggen</button>
+                <button type="button" class="btn-red hidden" id="ui-twitch-logout" onclick="twitchLogout()">Trennen</button>
+                <span id="ui-twitch-user" class="twitch-user-label"></span>
+            </div>
+            <div class="twitch-tabs">
+                <button type="button" class="twitch-tab active" data-tab="following" id="ui-twitch-tab-following" onclick="setTwitchTab('following')">Following</button>
+                <button type="button" class="twitch-tab" data-tab="top" id="ui-twitch-tab-top" onclick="setTwitchTab('top')">Top Live</button>
+                <button type="button" class="twitch-tab" data-tab="search" id="ui-twitch-tab-search" onclick="setTwitchTab('search')">Suche</button>
+            </div>
+            <div id="twitch-search-row" class="twitch-search-row hidden">
+                <input type="search" id="twitch-search-input" placeholder="Kanal suchen…" autocomplete="off" />
+                <button type="button" class="btn-blue" id="ui-twitch-search-btn" onclick="twitchSearch()">Suchen</button>
+            </div>
+            <div id="twitch-status" class="twitch-status"></div>
+            <div id="twitch-stream-list" class="twitch-stream-list"></div>
+            <div id="twitch-player-wrap" class="twitch-player-wrap hidden">
+                <div class="twitch-player-bar">
+                    <span id="twitch-now-playing"></span>
+                    <button type="button" class="twitch-icon-btn" onclick="stopTwitchPlayer()" title="Stop">⏹</button>
+                </div>
+                <div id="twitch-player" class="twitch-player"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- Untere Navigation (eigene Seiten) -->
     <nav id="app-bottom-nav" class="app-bottom-nav" aria-label="Hauptmenü">
@@ -1234,6 +1271,10 @@
         <button type="button" class="app-nav-btn" id="ui-btn-profile" onclick="openProfileModal()">
             <span class="app-nav-icon">👤</span>
             <span class="app-nav-label" id="ui-btn-profile-label">Profil</span>
+        </button>
+        <button type="button" class="app-nav-btn" id="ui-btn-twitch" onclick="openTwitchPanel()">
+            <span class="app-nav-icon">📺</span>
+            <span class="app-nav-label" id="ui-btn-twitch-label">Twitch</span>
         </button>
         <button type="button" class="app-nav-btn" id="ui-btn-shop" onclick="openAccountModal()">
             <span class="app-nav-icon">🛒</span>
