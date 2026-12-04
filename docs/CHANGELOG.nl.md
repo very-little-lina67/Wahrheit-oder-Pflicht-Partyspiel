@@ -4,6 +4,19 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 
 ---
 
+## [2.0.79] - 2026-12-04
+
+### Nieuwe functies
+- **Spelers melden:** Ingelogde gebruikers kunnen anderen melden via Vrienden/Online. Adminpaneel → tab **Meldingen**.
+- **Ban-bezwaar:** Login met geblokkeerd account opent bezwaardialoog voor Admin/Master.
+- **Stemming over bezwaren:** Admin/Master stemmen **Deblokkeren** / **Gebanned houden**. Master-stem telt dubbel; beslissing bij gewicht 2.
+- **Taalafhankelijke UI:** Teksten volgen de huidige speltal (DE/EN/NL).
+
+### Overig
+- Versie **2.0.79**; `?v=2.0.79`; SW **`wop-party-v55`**.
+
+---
+
 ## [2.0.78] - 2026-12-04
 
 ### Verbeteringen

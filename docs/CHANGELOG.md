@@ -4,6 +4,19 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.79] - 2026-12-04
+
+### New Features
+- **Spieler melden:** Im Freunde-/Online-Bereich können eingeloggte Nutzer andere Accounts melden (Grund + Details). Admin-Panel → Tab **Meldungen**.
+- **Bann-Einspruch:** Bei Login mit gesperrtem Konto erscheint ein Einspruchs-Dialog. Begründung wird an Admin/Master gesendet.
+- **Abstimmung über Einsprüche:** Admin/Master stimmen im Tab **Einsprüche** ab (**Entsperren** / **Gebannt lassen**). Master-Stimme zählt doppelt; ab Gewicht 2 wird entschieden (bei Entsperren automatisches Unban).
+- **Sprachabhängige Umfrage:** Alle Texte der Meldungs- und Einspruchs-Oberfläche folgen der aktuellen Spielsprache (DE/EN/NL).
+
+### Misc
+- Version **2.0.79**; `?v=2.0.79`; SW **`wop-party-v55`**.
+
+---
+
 ## [2.0.78] - 2026-12-04
 
 ### Improvements

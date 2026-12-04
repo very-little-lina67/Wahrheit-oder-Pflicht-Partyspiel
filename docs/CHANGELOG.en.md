@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.79] - 2026-12-04
+
+### New Features
+- **Report players:** Logged-in users can report others from Friends/Online (reason + details). Admin panel → **Reports** tab.
+- **Ban appeal:** Logging in with a banned account opens an appeal dialog for Admins/Masters.
+- **Appeal votes:** Admins/Masters vote **Unban** / **Keep banned**. Master vote counts double; decision at weight 2 (unban auto-unbans).
+- **Language-aware UI:** Report/appeal/vote texts follow the current game language (DE/EN/NL).
+
+### Misc
+- Version **2.0.79**; `?v=2.0.79`; SW **`wop-party-v55`**.
+
+---
+
 ## [2.0.78] - 2026-12-04
 
 ### Improvements
