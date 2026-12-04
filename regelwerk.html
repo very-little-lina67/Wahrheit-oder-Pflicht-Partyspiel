@@ -173,7 +173,7 @@
 
         <header>
             <h1>📜 Regelwerk</h1>
-            <p>Wahrheit oder Pflicht – Multiplayer-Partyspiel · Stand v2.0.71</p>
+            <p>Wahrheit oder Pflicht – Multiplayer-Partyspiel · Stand v2.0.78</p>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setRulesLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setRulesLang('en')">🇬🇧 English</button>
@@ -403,7 +403,8 @@
                         <tr><td>Spieler</td><td>Spielen, chatten, Status, Joker, Shop</td></tr>
                         <tr><td>Host</td><td>Lobby erstellen, Spiel starten, Sync führen</td></tr>
                         <tr><td>Moderator</td><td>Erweiterte Rechte je nach Vergabe durch Admin/Master</td></tr>
-                        <tr><td>Admin / Master</td><td>Kick, unsichtbarer Zuschauer-Modus, Admin-Panel, Chatfilter, Verwarnen, Bannen/Entbannen, Rollen vergeben, Feedback einsehen; Netzwerk-Hinweise bei gleichen Verbindungen</td></tr>
+                        <tr><td>Admin</td><td>Kick, invisible spectator mode, admin panel, chat filter, warn, ban/unban, assign roles (except Master), view feedback/ratings</td></tr>
+                        <tr><td>Master</td><td>All Admin rights plus assign Master roles, fixed Master accounts, <strong>grant/remove XP</strong> for players in the admin panel</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -534,7 +535,9 @@
                     <li><strong>Joker stats:</strong> Your profile shows how many skip/force jokers you have used in total.</li>
                     <li><strong>Badges / Achievements:</strong> Trophies in the profile (“Achievements”, e.g. 26/26). Unlocked automatically when targets are reached. Tiers: <span class="badge">Bronze</span> → <span class="badge">Silver</span> → <span class="badge">Gold</span> → <span class="badge ok">Platinum</span> where a series allows it. One-off achievements without further steps stay <span class="badge">Bronze</span>.</li>
                     <li><strong>Play time:</strong> HUD timer for the whole session (not per wheel round). Stops on leave/leak; time appears in the round summary.</li>
+                    <li><strong>Avg play time (profile):</strong> In profile stats you see your <strong>average play time</strong> across saved sessions (sessions under 15&nbsp;seconds are ignored). Total duration and session count are stored on your account.</li>
                     <li><strong>Round summary:</strong> When you leave the lobby or after a leak: tasks, XP, coins, streaks, jokers, play time.</li>
+                    <li><strong>Profile layout:</strong> Avatar &amp; name at the top, then <strong>online status</strong>, then <strong>Settings</strong> (own window: snow, notifications, password), then statistics and badges.</li>
                     <li><strong>No minigame:</strong> There is no separate minigame in the flow anymore.</li>
                 </ul>
                 
@@ -737,6 +740,9 @@
                     <li><strong>Speelreeks (HUD):</strong> +1 per succesvolle ronde zonder lek. Bij lek/uitsluiting op 0. Vanaf een 5-reeks hogere muntenbonus.</li>
                     <li><strong>Dagelijkse reeks:</strong> Dagelijks inloggen/spelen; telt voor badges.</li>
                     <li><strong>Badges &amp; trofeeën:</strong> Worden automatisch ontgrendeld bij mijlpalen.</li>
+                    <li><strong>Speeltijd:</strong> In de HUD loopt een timer voor de hele sessie. Stopt bij verlaten/lek; tijd verschijnt in de rondestatistiek.</li>
+                    <li><strong>Gem. speeltijd (profiel):</strong> In de profielstatistieken zie je je <strong>gemiddelde speeltijd</strong> over opgeslagen sessies (onder 15&nbsp;seconden telt niet). Totale duur en sessieaantal worden op je account bewaard.</li>
+                    <li><strong>Profiellayout:</strong> Boven avatar &amp; naam, daarna <strong>online-status</strong>, dan <strong>Instellingen</strong> (eigen venster: sneeuw, meldingen, wachtwoord), daaronder statistieken en badges.</li>
                 </ul>
                 <table class="table">
                     <thead>
@@ -829,7 +835,8 @@
                         <tr><td>Speler</td><td>Spelen, chatten, status, jokers, shop</td></tr>
                         <tr><td>Host</td><td>Lobby maken, spel starten, sync leiden</td></tr>
                         <tr><td>Moderator</td><td>Uitgebreide rechten zoals toegekend door Admin/Master</td></tr>
-                        <tr><td>Admin / Master</td><td>Kick, onzichtbare toeschouwermodus, adminpaneel, chatfilter, waarschuwen, bannen/opheffen, rollen toekennen, feedback inzien; netwerkhints bij gedeelde verbindingen</td></tr>
+                        <tr><td>Admin</td><td>Kick, onzichtbare toeschouwermodus, adminpaneel, chatfilter, waarschuwen, bannen/opheffen, rollen toekennen (zonder Master), feedback/beoordelingen inzien</td></tr>
+                        <tr><td>Master</td><td>Alle Admin-rechten plus Master-rollen toekennen, vaste Master-accounts, <strong>XP geven/afnemen</strong> aan spelers in het adminpaneel</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -849,7 +856,7 @@
         </footer>
     </div>
 
-    <script src="js/cookie-consent.js?v=2.0.70"></script>
+    <script src="js/cookie-consent.js?v=2.0.78"></script>
     <script>
         function setRulesLang(lang) {
             var de = document.getElementById("rules-de");

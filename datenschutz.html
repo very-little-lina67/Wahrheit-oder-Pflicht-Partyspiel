@@ -201,7 +201,7 @@
 
         <header>
             <h1 id="page-title">🔒 Datenschutzerklärung</h1>
-            <p id="page-sub">Wahrheit oder Pflicht – Multiplayer-Partyspiel (www.wop.omoflow.de) · Stand v2.0.70 (01.12.2026)</p>
+            <p id="page-sub">Wahrheit oder Pflicht – Multiplayer-Partyspiel (www.wop.omoflow.de) · Stand v2.0.78 (04.12.2026)</p>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
@@ -234,7 +234,7 @@
                 </p>
                 <ul>
                     <li><strong>Kontodaten:</strong> E-Mail-Adresse, Benutzername, Passwort-Hash (ausschließlich client- und serverseitig mit SHA-256 gehasht, niemals im Klartext), Benutzerrolle (`user`, `moderator`, `admin`, `master`), Verifizierungsstatus.</li>
-                    <li><strong>Spielstatistiken &amp; Inventar:</strong> Level, Erfahrungspunkte (XP), Coins, monatliche Coins, Login-Streak, Spiel-Streak, Advents-Claim-Datum, Errungenschaften (Badges), freigeschaltete Items/Themes/Emotes/Joker, Zähler für Wahrheiten und Pflichten.</li>
+                    <li><strong>Spielstatistiken &amp; Inventar:</strong> Level, Erfahrungspunkte (XP), Coins, monatliche Coins, bestes Monatsergebnis, Login-Streak, Spiel-Streak, Advents-Claim-Datum, Errungenschaften (Badges), freigeschaltete Items/Themes/Emotes/Joker, Zähler für Wahrheiten und Pflichten, <strong>Gesamt-Spielzeit</strong> und <strong>Anzahl gespeicherter Spielsessions</strong> (für die Anzeige der durchschnittlichen Spielzeit im Profil).</li>
                     <li><strong>Echtzeit- &amp; Sitzungsdaten:</strong> Online-Präsenz (`online`, `away`, `dnd`, `offline` über WebSocket), aktuelle Lobby-ID, temporäre Spielaktionen und Runden-Nachrichten.</li>
                     <li><strong>Freundesliste, Einladungen &amp; Direktnachrichten (DMs):</strong> Verknüpfungen befreundeter Spieler, offene Freundschaftsanfragen, Lobby-Einladungen sowie Chatverläufe zwischen zwei Nutzern.</li>
                     <li><strong>Feedback, Bewertungen &amp; Fehlerdiagnose:</strong> Freiwillig gesendetes Feedback und Sterne-Bewertungen. Bei Meldung eines technischen Fehlers (`bug`) werden automatisch Diagnose-Daten (erfasste Browser-Konsolenfehler, fehlgeschlagene HTTP-/Serverantworten, Laufzeitfehler, Browser-User-Agent, URL und aktueller Lobby-Code) ausschließlich zur Fehleranalyse an die Administratoren übermittelt.</li>
@@ -336,7 +336,7 @@
                                 <td><code>wop_progress_backup_v1</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-opt">Optional / Komfort</span></td>
-                                <td>Lokales Komfort-Backup von XP, Coins und Badges für schnellere Profilanzeige.</td>
+                                <td>Lokales Komfort-Backup von XP, Coins, Badges und Spielzeit-Kennzahlen für schnellere Profilanzeige.</td>
                                 <td>Bis Einwilligungs-Widerruf</td>
                             </tr>
                             <tr>
@@ -380,7 +380,7 @@
                 <h2>5. Externe Dienste, E-Mail-Verifizierung &amp; Web-Push</h2>
                 <ul>
                     <li><strong>Discord Support &amp; Live-Status:</strong> Sofern du im Cookie-Banner „Alle akzeptieren“ wählst, ruft die App alle 30 Sekunden den Online-Status über <code>api.lanyard.rest</code> ab (Übertragung deiner IP-Adresse an den API-Betreiber). Bei „Nur notwendige Cookies“ findet kein Abruf statt. Beim aktiven Anklicken des Support-Links („Profil öffnen“) verlässt du unsere Seite in Richtung Discord (Discord Inc., USA).</li>
-                    <li><strong>Web-Push-Benachrichtigungen (VAPID):</strong> Aktivierst du Benachrichtigungen freiwillig in den Profileinstellungen, werden ein Push-Endpunkt und kryptografische Schlüssel (VAPID) auf unserem Server gespeichert. Die Zustellung erfolgt über den Push-Dienst deines Browsers (z. B. Google FCM, Mozilla Push, Apple APNs). Du kannst Push-Benachrichtigungen jederzeit im Profil oder in den Browsereinstellungen widerrufen.</li>
+                    <li><strong>Web-Push-Benachrichtigungen (VAPID):</strong> Aktivierst du Benachrichtigungen freiwillig in den Einstellungen (Profil → Einstellungen), werden ein Push-Endpunkt und kryptografische Schlüssel (VAPID) auf unserem Server gespeichert. Die Zustellung erfolgt über den Push-Dienst deines Browsers (z. B. Google FCM, Mozilla Push, Apple APNs). Du kannst Push-Benachrichtigungen jederzeit unter Profil → Einstellungen oder in den Browsereinstellungen widerrufen.</li>
                     <li><strong>E-Mail-Verifizierung &amp; Passwort-Reset (SMTP &amp; DNS/MX-Prüfung):</strong> Bei der Registrierung prüfen wir die E-Mail-Domain per DNS/MX-Abfrage (Blockierung von Wegwerf-Adressen) und senden einen 6-stelligen Bestätigungscode über unseren Mailserver (SMTP) an deine Adresse. Bei Nutzung der Funktion „Passwort vergessen?“ senden wir auf Wunsch einen 6-stelligen Einmal-Code per SMTP (15 Minuten gültig, auf dem Server ausschließlich als SHA-256-Hash gespeichert).</li>
                 </ul>
             </div>
@@ -464,7 +464,7 @@
                 </p>
                 <ul>
                     <li><strong>Account data:</strong> Email address, username, password hash (strictly SHA-256 hashed on client &amp; server, never in plain text), role (`user`, `moderator`, `admin`, `master`), verification status.</li>
-                    <li><strong>Game statistics &amp; inventory:</strong> Level, experience points (XP), coins, monthly coins, login streaks, game streaks, Advent claim date, badges, unlocked items/themes/emotes/jokers, truth and dare counters.</li>
+                    <li><strong>Game statistics &amp; inventory:</strong> Level, experience points (XP), coins, monthly coins, best monthly result, login streaks, game streaks, Advent claim date, badges, unlocked items/themes/emotes/jokers, truth and dare counters, <strong>total play time</strong> and <strong>number of saved play sessions</strong> (for average play time in the profile).</li>
                     <li><strong>Real-time &amp; session data:</strong> Online presence (`online`, `away`, `dnd`, `offline` via WebSocket), active lobby ID, temporary in-game actions and round messages.</li>
                     <li><strong>Friends list, invites &amp; direct messages:</strong> Friend connections, pending friend requests, lobby invitations, and 1-on-1 chats.</li>
                     <li><strong>Feedback, ratings &amp; bug diagnostics:</strong> Voluntary feedback and star ratings. When reporting a technical bug (`bug`), diagnostic telemetry (recent browser console errors, failed HTTP/server responses, runtime errors, user-agent, URL, and active lobby code) is attached exclusively for administrators to troubleshoot issues.</li>
@@ -566,7 +566,7 @@
                                 <td><code>wop_progress_backup_v1</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-opt">Optional / Comfort</span></td>
-                                <td>Local comfort cache of XP, coins, and badges for faster profile rendering.</td>
+                                <td>Local comfort cache of XP, coins, badges and play-time metrics for faster profile rendering.</td>
                                 <td>Until consent withdrawn</td>
                             </tr>
                             <tr>
@@ -676,7 +676,7 @@
                 <p>Voor het gebruik van het partyspel verwerken wij de volgende gegevens:</p>
                 <ul>
                     <li><strong>Accountgegevens:</strong> e-mailadres, gebruikersnaam, wachtwoord-hash (uitsluitend met SHA-256 gehasht, nooit als leesbare tekst), gebruikersrol (`user`, `moderator`, `admin`, `master`), verificatiestatus.</li>
-                    <li><strong>Spelvoortgang &amp; inventaris:</strong> XP, level, munten, maandelijkse munten, reeksen, adventsdatum, badges, jokers, shop-items, thema's, waarheid-/opdracht-tellers.</li>
+                    <li><strong>Spelvoortgang &amp; inventaris:</strong> XP, level, munten, maandelijkse munten, beste maandresultaat, reeksen, adventsdatum, badges, jokers, shop-items, thema's, waarheid-/opdracht-tellers, <strong>totale speeltijd</strong> en <strong>aantal opgeslagen sessies</strong> (voor de gemiddelde speeltijd in het profiel).</li>
                     <li><strong>Realtime &amp; communicatie:</strong> online-status (`online`, `away`, `dnd`, `offline`), actieve lobby, chatberichten (openbaar/privé), uitnodigingen en vriendschapsverzoeken.</li>
                     <li><strong>Feedback, beoordelingen &amp; foutdiagnose:</strong> vrijwillig verstuurde feedback en sterrenbeoordelingen. Bij het melden van een bug (`bug`) worden automatisch technische diagnosegegevens (consolefouten, mislukte HTTP-/serverantwoorden, runtimefouten, User-Agent, URL en lobbycode) meegestuurd zodat beheerders fouten kunnen oplossen.</li>
                     <li><strong>Technische gegevens &amp; serverlogs:</strong> IP-adres, tijdstip, browser-user-agent en opgevraagde URL in Nginx-serverlogs voor beveiliging en foutanalyse.</li>
@@ -773,7 +773,7 @@
                                 <td><code>wop_progress_backup_v1</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-opt">Optioneel / Comfort</span></td>
-                                <td>Lokale comfort-back-up van XP, munten en badges voor snellere weergave.</td>
+                                <td>Lokale comfort-back-up van XP, munten, badges en speeltijd-gegevens voor snellere weergave.</td>
                                 <td>Tot intrekking toestemming</td>
                             </tr>
                             <tr>
@@ -865,7 +865,7 @@
         </footer>
     </div>
 
-    <script src="js/cookie-consent.js?v=2.0.70"></script>
+    <script src="js/cookie-consent.js?v=2.0.78"></script>
     <script>
         function setLang(lang) {
             const de = document.getElementById('content-de');

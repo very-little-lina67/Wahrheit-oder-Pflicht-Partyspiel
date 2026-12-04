@@ -205,6 +205,8 @@ export async function initializeDatabase() {
 
             db.run(`ALTER TABLE users ADD COLUMN bestMonthlyCoins INTEGER DEFAULT 0`, (err) => {});
             db.run(`ALTER TABLE users ADD COLUMN bestMonthlyMonth TEXT DEFAULT ''`, (err) => {});
+            db.run(`ALTER TABLE users ADD COLUMN totalPlaySeconds INTEGER DEFAULT 0`, (err) => {});
+            db.run(`ALTER TABLE users ADD COLUMN playSessionCount INTEGER DEFAULT 0`, (err) => {});
 
             // Migration: E-Mail-Verifizierung (bestehende Accounts = bereits verifiziert)
             db.run(`ALTER TABLE users ADD COLUMN emailVerified INTEGER DEFAULT 1`, (err) => {
@@ -421,6 +423,12 @@ export async function updateUserProfile(email, data) {
     const presenceStatus = data.presenceStatus !== undefined
         ? normalizePresenceStatus(data.presenceStatus)
         : normalizePresenceStatus(existing.presenceStatus);
+    const totalPlaySeconds = data.totalPlaySeconds !== undefined
+        ? Math.max(0, Number(data.totalPlaySeconds) || 0)
+        : Math.max(0, Number(existing.totalPlaySeconds) || 0);
+    const playSessionCount = data.playSessionCount !== undefined
+        ? Math.max(0, Number(data.playSessionCount) || 0)
+        : Math.max(0, Number(existing.playSessionCount) || 0);
     const now = new Date().toISOString();
 
     await dbRun(
@@ -430,13 +438,14 @@ export async function updateUserProfile(email, data) {
             streak = ?, gameStreak = ?, accessory = ?, avatarEmote = ?, items = ?, themes = ?,
             badges = ?, emotes = ?, truthCount = ?, dareCount = ?, jokerSkip = ?, jokerForce = ?,
             jokersUsedSkip = ?, jokersUsedForce = ?, lastLoginDate = ?, theme = ?, isOnline = ?,
-            currentLobby = ?, lastActive = ?, updatedAt = ?, presenceStatus = ?
+            currentLobby = ?, lastActive = ?, updatedAt = ?, presenceStatus = ?,
+            totalPlaySeconds = ?, playSessionCount = ?
          WHERE email = ?`,
         [
             name, passHash, role, xp, coins, monthlyCoins, monthlyCoinsMonth, bestMonthlyCoins, bestMonthlyMonth, streak, gameStreak,
             accessory, avatarEmote, items, themes, badges, emotes, truthCount, dareCount,
             jokerSkip, jokerForce, jokersUsedSkip, jokersUsedForce, lastLoginDate, theme,
-            isOnline, currentLobby, now, now, presenceStatus, cleanEmail
+            isOnline, currentLobby, now, now, presenceStatus, totalPlaySeconds, playSessionCount, cleanEmail
         ]
     );
 

@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.75"></script>
+    <script src="js/wop-socket-client.js?v=2.0.78"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.75">
+    <link rel="stylesheet" href="css/style.css?v=2.0.78">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.75">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.78">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -534,39 +534,8 @@
                 <div style="font-size: 13px; margin-top: 4px;">💰 <span id="profile-display-coins" style="color: #ffcc00; font-weight: bold;">0</span> <span id="ui-profile-coins-text">Coins</span></div>
             </div>
 
-            <div class="box-section" style="padding:8px; margin-top:0;">
-                <h4 id="ui-profile-stats-head" style="margin: 0 0 8px 0; color: var(--accent-color); font-size: 13px;">📊 Statistiken</h4>
-                <div class="profile-stats-grid" id="profile-stats-grid">
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-level-label">Level</span><span class="stat-value" id="stat-level">1</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-xp-label">XP</span><span class="stat-value" id="stat-xp">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-coins-label">Coins</span><span class="stat-value" id="stat-coins">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-monthly-label">Diesen Monat</span><span class="stat-value" id="stat-monthly">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-monthly-label">Bestes Monatsergebnis</span><span class="stat-value" id="stat-best-monthly">—</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-streak-label">Tages-Streak</span><span class="stat-value" id="stat-streak">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-truth-label">Wahrheiten</span><span class="stat-value" id="stat-truth">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-dare-label">Pflichten</span><span class="stat-value" id="stat-dare">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-total-label">Aufgaben gesamt</span><span class="stat-value" id="stat-total">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-jokers-used-label">Joker verwendet</span><span class="stat-value" id="stat-jokers-used">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-jokers-skip-used-label">Skip-Joker genutzt</span><span class="stat-value" id="stat-jokers-skip-used">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-jokers-force-used-label">Force-Joker genutzt</span><span class="stat-value" id="stat-jokers-force-used">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-badges-label">Badges</span><span class="stat-value" id="stat-badges">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-items-label">Items</span><span class="stat-value" id="stat-items">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-themes-label">Themes</span><span class="stat-value" id="stat-themes">0</span></div>
-                </div>
-            </div>
 
-            <div class="box-section badge-showcase-section" style="padding:8px;">
-                <button type="button" id="badge-showcase-toggle" class="badge-showcase-toggle" onclick="toggleBadgeShowcase()" aria-expanded="false">
-                    <span class="badge-showcase-toggle-left">
-                        <span id="ui-profile-badges-head">🏆 Badges & Trophäen</span>
-                        <span id="profile-badge-total" class="badge-showcase-total">0 / 0</span>
-                    </span>
-                    <span id="badge-showcase-chevron" class="badge-showcase-chevron">▾</span>
-                </button>
-                <div id="profile-badge-container" class="badge-showcase badge-showcase-collapsed"></div>
-            </div>
-
-            <div class="box-section" id="presence-settings-box" style="padding:10px; margin-top:10px;">
+            <div class="box-section" id="presence-settings-box" style="padding:10px; margin-top:0; margin-bottom:10px;">
                 <h4 id="ui-presence-head" style="margin:0 0 6px 0; color:#34d399; font-size:13px;">🟢 Online-Status</h4>
                 <p id="ui-presence-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Dein Status wird live angezeigt. Bei „Bitte nicht stören“ können dir keine Spieleinladungen gesendet werden. Offline erscheint sofort, sobald du die App schließt.</p>
                 <div class="presence-pill-wrap" id="presence-status-grid" role="group" aria-label="Online-Status">
@@ -597,49 +566,45 @@
                 <p id="ui-presence-hint" style="font-size:11px;color:#94a3b8;margin:8px 0 0 0;"></p>
             </div>
 
-            <div class="box-section" id="profile-settings-box" style="padding:10px; margin-top:10px;">
-                <button type="button" id="ui-settings-open-btn" class="btn-blue settings-open-btn" onclick="toggleProfileSettingsPanel()" aria-expanded="false">
+            <div class="box-section" id="profile-settings-entry" style="padding:10px; margin-top:10px;">
+                <button type="button" id="ui-settings-open-btn" class="btn-blue settings-open-btn" onclick="openSettingsModal()" aria-expanded="false" style="width:100%;">
                     <span id="ui-settings-head">⚙️ Einstellungen</span>
-                    <span id="ui-settings-chevron" class="settings-chevron" aria-hidden="true">▾</span>
+                    <span id="ui-settings-chevron" class="settings-chevron" aria-hidden="true">›</span>
                 </button>
-                <div id="profile-settings-panel" class="profile-settings-panel hidden">
-                    <p id="ui-settings-desc" style="font-size:11px;color:#aaa;margin:8px 0;">Darstellung, Schnee &amp; Passwort</p>
-                    <div class="profile-settings-row">
-                        <button type="button" id="ui-snow-toggle" class="btn-blue settings-toggle-btn" onclick="toggleSnowEnabled()" aria-pressed="true">❄ Schnee an</button>
-                    </div>
-                    <p id="ui-settings-xmas-hint" style="font-size:11px;color:#94a3b8;margin:8px 0 0 0;">Schnee nur während der Weihnachtszeit (Hintergrund bis 28.12.).</p>
+            </div>
 
-                    <div class="pw-change-section">
-                        <h4 id="ui-pw-change-head" style="margin:0 0 8px 0;color:#fde68a;font-size:13px;">🔑 Passwort ändern</h4>
-                        <form id="change-password-form" class="pw-change-form" onsubmit="event.preventDefault(); changeUserPassword();" novalidate>
-                            <input type="email" id="pw-change-email" name="username" autocomplete="username" class="hidden" readonly tabindex="-1">
-                            <label for="pw-current" id="ui-pw-current-label" class="pw-change-label">Aktuelles Passwort:</label>
-                            <input type="password" id="pw-current" name="current-password" autocomplete="current-password" placeholder="Aktuelles Passwort" required enterkeyhint="next">
-                            <label for="pw-new" id="ui-pw-new-label" class="pw-change-label">Neues Passwort (mind. 6 Zeichen):</label>
-                            <input type="password" id="pw-new" name="new-password" autocomplete="new-password" placeholder="Neues Passwort" minlength="6" required enterkeyhint="next">
-                            <label for="pw-confirm" id="ui-pw-confirm-label" class="pw-change-label">Neues Passwort bestätigen:</label>
-                            <input type="password" id="pw-confirm" name="confirm-password" autocomplete="new-password" placeholder="Neues Passwort wiederholen" minlength="6" required enterkeyhint="done">
-                            <label class="pw-show-toggle">
-                                <input type="checkbox" id="pw-show-toggle" onchange="togglePasswordChangeVisibility(this.checked)">
-                                <span id="ui-pw-show-label">Passwörter anzeigen</span>
-                            </label>
-                            <p id="pw-change-status" class="pw-change-status" aria-live="polite"></p>
-                            <button type="submit" id="ui-pw-save-btn" class="btn-green" style="width:100%;padding:8px;font-size:12px;">Passwort speichern</button>
-                        </form>
-                    </div>
+
+            <div class="box-section" style="padding:8px; margin-top:0;">
+                <h4 id="ui-profile-stats-head" style="margin: 0 0 8px 0; color: var(--accent-color); font-size: 13px;">📊 Statistiken</h4>
+                <div class="profile-stats-grid" id="profile-stats-grid">
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-level-label">Level</span><span class="stat-value" id="stat-level">1</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-xp-label">XP</span><span class="stat-value" id="stat-xp">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-coins-label">Coins</span><span class="stat-value" id="stat-coins">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-monthly-label">Diesen Monat</span><span class="stat-value" id="stat-monthly">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-monthly-label">Bestes Monatsergebnis</span><span class="stat-value" id="stat-best-monthly">—</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-streak-label">Tages-Streak</span><span class="stat-value" id="stat-streak">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-truth-label">Wahrheiten</span><span class="stat-value" id="stat-truth">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-dare-label">Pflichten</span><span class="stat-value" id="stat-dare">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-total-label">Aufgaben gesamt</span><span class="stat-value" id="stat-total">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-jokers-used-label">Joker verwendet</span><span class="stat-value" id="stat-jokers-used">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-jokers-skip-used-label">Skip-Joker genutzt</span><span class="stat-value" id="stat-jokers-skip-used">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-jokers-force-used-label">Force-Joker genutzt</span><span class="stat-value" id="stat-jokers-force-used">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-badges-label">Badges</span><span class="stat-value" id="stat-badges">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-items-label">Items</span><span class="stat-value" id="stat-items">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-themes-label">Themes</span><span class="stat-value" id="stat-themes">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-play-label">Ø Spielzeit</span><span class="stat-value" id="stat-avg-play">—</span></div>
                 </div>
             </div>
-
-            <div class="box-section" id="notif-settings-box" style="padding:10px; margin-top:10px;">
-                <h4 id="ui-notif-head" style="margin:0 0 6px 0; color:#a78bfa; font-size:13px;">🔔 Benachrichtigungen</h4>
-                <p id="ui-notif-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Auch bei geschlossener / im Hintergrund laufender App (wenn erlaubt und als PWA installiert): z. B. neue Privatnachrichten. Bitte „Zum Startbildschirm hinzufügen“ / installieren und Benachrichtigungen erlauben.</p>
-                <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
-                    <input type="checkbox" id="notif-enable-toggle" onchange="setAppNotificationsEnabled(this.checked)">
-                    <span id="ui-notif-toggle-label">Benachrichtigungen aktivieren</span>
-                </label>
-                <p id="ui-notif-status" style="font-size:11px;color:#94a3b8;margin:6px 0 0 0;"></p>
+            <div class="box-section badge-showcase-section" style="padding:8px;">
+                <button type="button" id="badge-showcase-toggle" class="badge-showcase-toggle" onclick="toggleBadgeShowcase()" aria-expanded="false">
+                    <span class="badge-showcase-toggle-left">
+                        <span id="ui-profile-badges-head">🏆 Badges & Trophäen</span>
+                        <span id="profile-badge-total" class="badge-showcase-total">0 / 0</span>
+                    </span>
+                    <span id="badge-showcase-chevron" class="badge-showcase-chevron">▾</span>
+                </button>
+                <div id="profile-badge-container" class="badge-showcase badge-showcase-collapsed"></div>
             </div>
-
             <div style="display: flex; gap: 8px; margin-top: 12px; justify-content: space-between;">
                 <button id="ui-btn-logout" class="btn-danger" onclick="logoutUser()" style="flex: 1; padding: 8px; font-size: 13px;">Logout</button>
                 <button id="ui-profile-close-btn" class="btn-blue" onclick="closeProfileModal()" style="flex: 1; padding: 8px; font-size: 13px;">Schließen</button>
@@ -650,6 +615,56 @@
                 </p>
                 <button id="ui-btn-delete-account" class="btn-danger btn-delete-account" onclick="deleteOwnAccount()">Konto löschen</button>
             </div>
+        </div>
+    </div>
+
+
+    <!-- SETTINGS MODAL (eigenes Fenster) -->
+    <div id="settings-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeSettingsModal()">
+        <div class="modal-content settings-modal-content" style="max-width:420px;" role="dialog" aria-modal="true" aria-labelledby="ui-settings-modal-title">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                <h2 id="ui-settings-modal-title" style="color:var(--accent-color);margin:0;font-size:1.15rem;">⚙️ Einstellungen</h2>
+                <button type="button" class="btn-danger" onclick="closeSettingsModal()" style="padding:4px 10px;font-size:12px;width:auto;margin:0;" aria-label="Schließen">✕</button>
+            </div>
+            <p id="ui-settings-desc" style="font-size:11px;color:#aaa;margin:0 0 12px 0;">Darstellung, Benachrichtigungen &amp; Passwort</p>
+
+            <div class="box-section" style="padding:10px;margin:0 0 10px 0;">
+                <div class="profile-settings-row">
+                    <button type="button" id="ui-snow-toggle" class="btn-blue settings-toggle-btn" onclick="toggleSnowEnabled()" aria-pressed="true">❄ Schnee an</button>
+                </div>
+                <p id="ui-settings-xmas-hint" style="font-size:11px;color:#94a3b8;margin:8px 0 0 0;">Schnee nur während der Weihnachtszeit (Hintergrund bis 28.12.).</p>
+            </div>
+
+            <div class="box-section" id="notif-settings-box" style="padding:10px;margin:0 0 10px 0;">
+                <h4 id="ui-notif-head" style="margin:0 0 6px 0; color:#a78bfa; font-size:13px;">🔔 Benachrichtigungen</h4>
+                <p id="ui-notif-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Auch bei geschlossener / im Hintergrund laufender App (wenn erlaubt und als PWA installiert): z. B. neue Privatnachrichten. Bitte „Zum Startbildschirm hinzufügen“ / installieren und Benachrichtigungen erlauben.</p>
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+                    <input type="checkbox" id="notif-enable-toggle" onchange="setAppNotificationsEnabled(this.checked)">
+                    <span id="ui-notif-toggle-label">Benachrichtigungen aktivieren</span>
+                </label>
+                <p id="ui-notif-status" style="font-size:11px;color:#94a3b8;margin:6px 0 0 0;"></p>
+            </div>
+
+            <div class="box-section" style="padding:10px;margin:0 0 10px 0;">
+                <h4 id="ui-pw-change-head" style="margin:0 0 8px 0;color:#fde68a;font-size:13px;">🔑 Passwort ändern</h4>
+                <form id="change-password-form" class="pw-change-form" onsubmit="event.preventDefault(); changeUserPassword();" novalidate>
+                    <input type="email" id="pw-change-email" name="username" autocomplete="username" class="hidden" readonly tabindex="-1">
+                    <label for="pw-current" id="ui-pw-current-label" class="pw-change-label">Aktuelles Passwort:</label>
+                    <input type="password" id="pw-current" name="current-password" autocomplete="current-password" placeholder="Aktuelles Passwort" required enterkeyhint="next">
+                    <label for="pw-new" id="ui-pw-new-label" class="pw-change-label">Neues Passwort (mind. 6 Zeichen):</label>
+                    <input type="password" id="pw-new" name="new-password" autocomplete="new-password" placeholder="Neues Passwort" minlength="6" required enterkeyhint="next">
+                    <label for="pw-confirm" id="ui-pw-confirm-label" class="pw-change-label">Neues Passwort bestätigen:</label>
+                    <input type="password" id="pw-confirm" name="confirm-password" autocomplete="new-password" placeholder="Neues Passwort wiederholen" minlength="6" required enterkeyhint="done">
+                    <label class="pw-show-toggle">
+                        <input type="checkbox" id="pw-show-toggle" onchange="togglePasswordChangeVisibility(this.checked)">
+                        <span id="ui-pw-show-label">Passwörter anzeigen</span>
+                    </label>
+                    <p id="pw-change-status" class="pw-change-status" aria-live="polite"></p>
+                    <button type="submit" id="ui-pw-save-btn" class="btn-green" style="width:100%;padding:8px;font-size:12px;">Passwort speichern</button>
+                </form>
+            </div>
+
+            <button type="button" id="ui-settings-close-btn" class="btn-blue" onclick="closeSettingsModal()" style="width:100%;padding:10px;font-size:13px;">Schließen</button>
         </div>
     </div>
 
@@ -1190,17 +1205,17 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.0.75</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.0.78</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.0.75"></script>
+    <script src="js/cookie-consent.js?v=2.0.78"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.75"></script>
+    <script src="js/sileo-bundle.js?v=2.0.78"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.75"></script>
+    <script src="js/app.js?v=2.0.78"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
