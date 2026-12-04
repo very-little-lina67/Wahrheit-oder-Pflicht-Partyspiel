@@ -31,9 +31,13 @@
             });
 
             let pendingIdentify = null;
+            let blockedByAuthKick = false;
+            let transportErrorTimes = [];
+            let pollingFallbackActive = false;
 
             socket.on("connect", () => {
-                console.log("✅ WebSocket verbunden mit WOP-Server [ID:", socket.id + "]");
+                const transportName = (socket.io && socket.io.engine && socket.io.engine.transport && socket.io.engine.transport.name) || "?";
+                console.log("✅ WebSocket verbunden mit WOP-Server [ID:", socket.id, "| Transport:", transportName + "]");
                 const email = (pendingIdentify && pendingIdentify.email) || localStorage.getItem("wop_user_email_v6");
                 const name = (pendingIdentify && pendingIdentify.name) || localStorage.getItem("wop_user_name_v6");
                 const currentLobby = (pendingIdentify && pendingIdentify.currentLobby) || window.activeLobbyCode || "";
@@ -74,9 +78,12 @@
 
             // Sichtbarkeitsstatus an Server übermitteln (unterdrückt System-Push wenn App im Vordergrund ist)
             const reportVisibility = () => {
-                if (socket) {
+                if (socket && !blockedByAuthKick) {
                     if (!socket.connected) {
-                        socket.connect();
+                        // Nur verbinden, wenn Socket.IO nicht ohnehin bereits verbindet / reconnected
+                        if (!socket.active) {
+                            socket.connect();
+                        }
                     } else {
                         socket.emit("user:visibility", {
                             isVisible: document.visibilityState === "visible"
@@ -121,18 +128,33 @@
 
             socket.on("disconnect", (reason) => {
                 console.warn("⚠️ WebSocket getrennt:", reason);
-                // ping timeout / transport close / server disconnect → zügig reconnecten
-                if (
-                    reason === "io server disconnect" ||
-                    reason === "transport close" ||
-                    reason === "ping timeout" ||
-                    reason === "transport error"
-                ) {
+
+                // Bei wiederholtem transport error (z. B. instabiler WebSocket-Upgrade über Proxy/Mobilfunk)
+                // für diese Sitzung sauber auf HTTP Long-Polling zurückfallen, damit keine Endlosschleife entsteht.
+                if (reason === "transport error" && !pollingFallbackActive) {
+                    const now = Date.now();
+                    transportErrorTimes.push(now);
+                    transportErrorTimes = transportErrorTimes.filter(ts => (now - ts) < 25000);
+                    if (transportErrorTimes.length >= 2) {
+                        pollingFallbackActive = true;
+                        if (socket && socket.io && socket.io.opts) {
+                            socket.io.opts.transports = ["polling"];
+                            socket.io.opts.upgrade = false;
+                        }
+                        console.warn("⚠️ WebSocket-Upgrade instabil (transport error) – wechsle für diese Sitzung stabil auf HTTP Long-Polling.");
+                    }
+                }
+
+                // Bei "io server disconnect" stoppt Socket.IO den Auto-Reconnect absichtlich ->
+                // nur dann einmalig neu verbinden, wenn kein Account-Bann/Löschung vorliegt.
+                // Bei "transport close", "ping timeout" und "transport error" übernimmt Socket.IO
+                // den automatischen Backoff-Reconnect selbst (kein zusätzlicher manueller socket.connect()!).
+                if (reason === "io server disconnect" && !blockedByAuthKick) {
                     setTimeout(() => {
-                        if (socket && !socket.connected) {
+                        if (socket && !socket.connected && !socket.active && !blockedByAuthKick) {
                             socket.connect();
                         }
-                    }, 500);
+                    }, 1500);
                 }
             });
 
@@ -337,6 +359,7 @@
         });
 
         socket.on("auth:banned", (data) => {
+            try { blockedByAuthKick = true; } catch (_) {}
             const msg = (data && data.message) || "Dein Konto wurde gesperrt.";
             try { alert(msg); } catch (_) {}
             try {
@@ -350,6 +373,7 @@
         });
 
         socket.on("auth:deleted", (data) => {
+            try { blockedByAuthKick = true; } catch (_) {}
             try {
                 localStorage.removeItem("wop_user_email_v6");
                 localStorage.removeItem("wop_user_name_v6");

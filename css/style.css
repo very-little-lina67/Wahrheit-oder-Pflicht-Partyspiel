@@ -2489,6 +2489,16 @@ textarea:focus {
 #admin-modal.modal-overlay:not(.hidden) {
     display: flex !important;
 }
+#forgot-password-modal.modal-overlay,
+#ban-appeal-modal.modal-overlay {
+    z-index: 10070 !important;
+}
+#badge-detail-overlay {
+    z-index: 10080 !important;
+}
+#email-verify-overlay {
+    z-index: 10090 !important;
+}
 
 
 /* Untere Icon-Navigation (ähnlich App-Tab-Bar) */

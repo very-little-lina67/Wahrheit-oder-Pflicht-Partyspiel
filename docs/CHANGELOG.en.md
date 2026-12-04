@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.82] - 2026-12-05
+
+### Bug Fixes
+- **Email verification modal (`#email-verify-overlay`) now visible above Christmas/Auth modals:** `body.theme-christmas-default .modal-overlay` enforced `z-index: 10040 !important` with an opaque background, hiding `#email-verify-overlay` (`z-index: 10000`) behind `#auth-modal`. Raised `#email-verify-overlay` to `z-index: 10090 !important` (above `#wop-snow-layer` `10055`), added a Cancel button, auto-focus & Enter submission, and full DE/EN/NL translations. Also raised `#badge-detail-overlay` (`10080 !important`) and `#forgot-password-modal` / `#ban-appeal-modal` (`10070 !important`).
+- **Fixed WebSocket `transport error` reconnect loop:**
+  - Removed conflicting manual `socket.connect()` calls on `transport error`, `transport close`, and `ping timeout` (reserved manual reconnect for `io server disconnect` when not banned/deleted) and guarded `reportVisibility()` with `!socket.active`.
+  - Added automatic session downgrade to stable HTTP long-polling after repeated `transport error` disconnects within 25s.
+  - Added server-side `io.engine` `connection_error` diagnostic logging and `map $http_upgrade $connection_upgrade` (`proxy_set_header Connection $connection_upgrade;`) in `nginx-wop.conf`.
+
+### Misc
+- Version **2.0.82**; `?v=2.0.82`; SW **`wop-party-v58`**.
+
+---
+
 ## [2.0.81] - 2026-12-05
 
 ### Bug Fixes

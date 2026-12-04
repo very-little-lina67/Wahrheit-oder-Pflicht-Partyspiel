@@ -4,6 +4,20 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.82] - 2026-12-05
+
+### Bug Fixes
+- **E-Mail-Bestätigungsfenster (`#email-verify-overlay`) über Weihnachts-/Auth-Modal sichtbar:** `body.theme-christmas-default .modal-overlay` setzte `z-index: 10040 !important` mit deckendem Hintergrund, sodass `#email-verify-overlay` (`z-index: 10000`) unsichtbar hinter `#auth-modal` lag. `#email-verify-overlay` nutzt nun `z-index: 10090 !important` (über `#wop-snow-layer` `10055`), besitzt einen Abbrechen-Button, Auto-Fokus + Enter-Absenden und vollständige DE/EN/NL-Texte. Ebenfalls angehoben: `#badge-detail-overlay` (`10080 !important`) sowie `#forgot-password-modal` / `#ban-appeal-modal` (`10070 !important`).
+- **WebSocket `transport error`-Reconnect-Schleife behoben:**
+  - Doppelte manuelle `socket.connect()`-Aufrufe bei `transport error`, `transport close` und `ping timeout` aus [wop-socket-client.js](file:///Users/christianheinrich/Projekts/Wahrheit-oder-Pflicht-Partyspiel/js/wop-socket-client.js) entfernt (manueller Reconnect nur noch bei `io server disconnect`, wenn kein Bann/Löschung vorliegt); `reportVisibility()` prüft zusätzlich `!socket.active` gegen parallele Reconnect-Kollisionen.
+  - Automatischer Sitzungs-Fallback auf stabiles HTTP Long-Polling bei wiederholtem `transport error` innerhalb von 25 Sekunden.
+  - Serverseitige `io.engine` `connection_error`-Diagnose in [server.js](file:///Users/christianheinrich/Projekts/Wahrheit-oder-Pflicht-Partyspiel/server.js) sowie `map $http_upgrade $connection_upgrade` (`proxy_set_header Connection $connection_upgrade;`) in [nginx-wop.conf](file:///Users/christianheinrich/Projekts/Wahrheit-oder-Pflicht-Partyspiel/nginx-wop.conf) ergänzt.
+
+### Misc
+- Version **2.0.82**; `?v=2.0.82`; SW **`wop-party-v58`**.
+
+---
+
 ## [2.0.81] - 2026-12-05
 
 ### Bug Fixes

@@ -548,6 +548,12 @@ const io = new Server(server, {
     perMessageDeflate: false
 });
 
+io.engine.on('connection_error', (err) => {
+    try {
+        console.warn('[WS connection_error]', err.code, err.message, err.req ? err.req.url : '');
+    } catch (_) {}
+});
+
 // ==============================================================================
 // IN-MEMORY REGISTRIES
 // ==============================================================================
@@ -627,7 +633,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.0.81',
+        version: '2.0.82',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,

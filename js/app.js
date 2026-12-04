@@ -4294,7 +4294,7 @@ let truthCount = 0;
             if (!overlay) {
                 overlay = document.createElement("div");
                 overlay.id = "badge-detail-overlay";
-                overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;";
+                overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:10080;display:flex;align-items:center;justify-content:center;padding:16px;";
                 overlay.innerHTML = `<div id="badge-detail-card" style="background:#0f172a;border:1px solid rgba(255,255,255,0.12);border-radius:16px;max-width:360px;width:100%;padding:20px;color:#e2e8f0;box-shadow:0 20px 40px rgba(0,0,0,0.5)"></div>`;
                 overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.remove(); });
                 document.body.appendChild(overlay);
@@ -5539,37 +5539,91 @@ let truthCount = 0;
         window.registerUser = registerUser;
 
         function showEmailVerifyModal(email) {
-            const de = currentLang === "de";
+            const lang = currentLang === "de" || currentLang === "nl" ? currentLang : "en";
+            const copy = {
+                de: {
+                    title: "E-Mail bestätigen",
+                    hint: (safe) => `Wir haben einen 6-stelligen Code an <strong>${safe}</strong> gesendet. Bitte prüfe dein Postfach (auch Spam).`,
+                    confirm: "Bestätigen",
+                    resend: "Code erneut senden",
+                    cancel: "Abbrechen / E-Mail ändern",
+                    invalidLen: "Bitte 6-stelligen Code eingeben.",
+                    invalidCode: "Ungültiger Code.",
+                    verifiedOk: "E-Mail bestätigt – willkommen!",
+                    resentOk: "Neuer Code wurde an deine E-Mail gesendet."
+                },
+                nl: {
+                    title: "E-mail bevestigen",
+                    hint: (safe) => `We hebben een 6-cijferige code gestuurd naar <strong>${safe}</strong>. Controleer je inbox (ook spam).`,
+                    confirm: "Bevestigen",
+                    resend: "Code opnieuw verzenden",
+                    cancel: "Annuleren / E-mail wijzigen",
+                    invalidLen: "Voer de 6-cijferige code in.",
+                    invalidCode: "Ongeldige code.",
+                    verifiedOk: "E-mail bevestigd – welkom!",
+                    resentOk: "Er is een nieuwe code naar je e-mail gestuurd."
+                },
+                en: {
+                    title: "Confirm email",
+                    hint: (safe) => `We sent a 6-digit code to <strong>${safe}</strong>. Please check your inbox (and spam).`,
+                    confirm: "Confirm",
+                    resend: "Resend code",
+                    cancel: "Cancel / change email",
+                    invalidLen: "Enter the 6-digit code.",
+                    invalidCode: "Invalid code.",
+                    verifiedOk: "Email confirmed – welcome!",
+                    resentOk: "A new code was sent to your email."
+                }
+            }[lang];
+
+            const safeEmail = String(email || "").replace(/[<>&"]/g, "");
             let overlay = document.getElementById("email-verify-overlay");
             if (overlay) overlay.remove();
             overlay = document.createElement("div");
             overlay.id = "email-verify-overlay";
-            overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;";
-            const hint = de
-                ? `<p style="font-size:12px;color:#94a3b8;margin:8px 0">Wir haben einen 6-stelligen Code an <strong>${email}</strong> gesendet. Bitte prüfe dein Postfach (auch Spam).</p>`
-                : `<p style="font-size:12px;color:#94a3b8;margin:8px 0">We sent a 6-digit code to <strong>${email}</strong>. Please check your inbox (and spam).</p>`;
+            overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(4px);z-index:10090;display:flex;align-items:center;justify-content:center;padding:16px;";
             overlay.innerHTML = `
-                <div style="background:#0f172a;border:1px solid rgba(255,255,255,0.12);border-radius:16px;max-width:360px;width:100%;padding:20px;color:#e2e8f0;box-shadow:0 20px 40px rgba(0,0,0,0.5)">
-                    <h3 style="margin:0 0 8px;font-size:16px">${de ? "E-Mail bestätigen" : "Confirm email"}</h3>
-                    ${hint}
+                <div style="background:#0f172a;border:1px solid rgba(255,255,255,0.14);border-radius:16px;max-width:360px;width:100%;padding:20px;color:#e2e8f0;box-shadow:0 20px 40px rgba(0,0,0,0.55)">
+                    <h3 style="margin:0 0 8px;font-size:16px">${copy.title}</h3>
+                    <p style="font-size:12px;color:#94a3b8;margin:8px 0">${copy.hint(safeEmail)}</p>
                     <input id="email-verify-code" type="text" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code"
                         style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:#1e293b;color:#fff;font-size:18px;letter-spacing:4px;text-align:center;box-sizing:border-box;margin:8px 0" />
                     <button type="button" id="email-verify-submit" style="width:100%;padding:12px;border:none;border-radius:10px;background:#34d399;color:#0f172a;font-weight:700;cursor:pointer;margin-top:8px">
-                        ${de ? "Bestätigen" : "Confirm"}
+                        ${copy.confirm}
                     </button>
                     <button type="button" id="email-verify-resend" style="width:100%;padding:10px;border:none;border-radius:10px;background:transparent;color:#94a3b8;cursor:pointer;margin-top:6px;font-size:13px">
-                        ${de ? "Code erneut senden" : "Resend code"}
+                        ${copy.resend}
+                    </button>
+                    <button type="button" id="email-verify-close" style="width:100%;padding:8px;border:none;border-radius:10px;background:transparent;color:#64748b;cursor:pointer;margin-top:2px;font-size:12px">
+                        ${copy.cancel}
                     </button>
                     <p id="email-verify-msg" style="font-size:12px;color:#f87171;margin:8px 0 0;min-height:16px"></p>
                 </div>`;
             document.body.appendChild(overlay);
             const codeInput = document.getElementById("email-verify-code");
             const msgEl = document.getElementById("email-verify-msg");
-            document.getElementById("email-verify-submit").onclick = async () => {
+            const submitBtn = document.getElementById("email-verify-submit");
+            const resendBtn = document.getElementById("email-verify-resend");
+            const closeBtn = document.getElementById("email-verify-close");
+            if (closeBtn) {
+                closeBtn.onclick = () => {
+                    overlay.remove();
+                };
+            }
+            if (codeInput) {
+                codeInput.addEventListener("keydown", (ev) => {
+                    if (ev.key === "Enter") {
+                        ev.preventDefault();
+                        submitBtn && submitBtn.click();
+                    }
+                });
+                setTimeout(() => { try { codeInput.focus(); } catch (_) {} }, 50);
+            }
+            submitBtn.onclick = async () => {
                 const code = (codeInput.value || "").trim();
                 if (!/^\d{6}$/.test(code)) {
                     msgEl.style.color = "#f87171";
-                    msgEl.textContent = de ? "Bitte 6-stelligen Code eingeben." : "Enter the 6-digit code.";
+                    msgEl.textContent = copy.invalidLen;
                     return;
                 }
                 try {
@@ -5581,7 +5635,7 @@ let truthCount = 0;
                     const data = await res.json().catch(() => ({}));
                     if (!res.ok) {
                         msgEl.style.color = "#f87171";
-                        msgEl.textContent = data.error || (de ? "Ungültiger Code." : "Invalid code.");
+                        msgEl.textContent = data.error || copy.invalidCode;
                         return;
                     }
                     overlay.remove();
@@ -5591,7 +5645,7 @@ let truthCount = 0;
                     userDataHydrated = true;
                     saveProgressBackup();
                     await loadUserDataFromCloud();
-                    alert(de ? "E-Mail bestätigt – willkommen!" : "Email confirmed – welcome!");
+                    alert(copy.verifiedOk);
                     showLoggedInState();
                     startOnlineHeartbeat();
                     listenForInvitations();
@@ -5605,7 +5659,7 @@ let truthCount = 0;
                     msgEl.textContent = e.message || "Error";
                 }
             };
-            document.getElementById("email-verify-resend").onclick = async () => {
+            resendBtn.onclick = async () => {
                 try {
                     const res = await fetch("/api/auth/resend-code", {
                         method: "POST",
@@ -5619,7 +5673,7 @@ let truthCount = 0;
                         return;
                     }
                     msgEl.style.color = "#34d399";
-                    msgEl.textContent = de ? "Neuer Code wurde an deine E-Mail gesendet." : "A new code was sent to your email.";
+                    msgEl.textContent = copy.resentOk;
                 } catch (e) {
                     msgEl.style.color = "#f87171";
                     msgEl.textContent = e.message || "Error";

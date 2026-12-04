@@ -4,6 +4,20 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 
 ---
 
+## [2.0.82] - 2026-12-05
+
+### Bugfixes
+- **E-mailverificatievenster (`#email-verify-overlay`) zichtbaar boven Kerst-/Auth-modals:** `body.theme-christmas-default .modal-overlay` zette `z-index: 10040 !important` met een dekkende achtergrond, waardoor `#email-verify-overlay` (`z-index: 10000`) verborgen bleef achter `#auth-modal`. Verhoogd naar `z-index: 10090 !important` (boven `#wop-snow-layer` `10055`), voorzien van een Annuleer-knop, autofocus & Enter-bevestiging en volledige DE/EN/NL-teksten. Ook verhoogd: `#badge-detail-overlay` (`10080 !important`) en `#forgot-password-modal` / `#ban-appeal-modal` (`10070 !important`).
+- **WebSocket `transport error`-herverbindingslus opgelost:**
+  - Conflicterende handmatige `socket.connect()`-aanroepen bij `transport error`, `transport close` en `ping timeout` verwijderd (handmatige reconnect alleen nog bij `io server disconnect` indien niet verbannen/verwijderd) en `reportVisibility()` beveiligd met `!socket.active`.
+  - Automatische sessie-fallback naar stabiele HTTP long-polling toegevoegd bij herhaalde `transport error`-meldingen binnen 25s.
+  - Server-side `io.engine` `connection_error`-logging en `map $http_upgrade $connection_upgrade` (`proxy_set_header Connection $connection_upgrade;`) in `nginx-wop.conf` toegevoegd.
+
+### Overig
+- Versie **2.0.82**; `?v=2.0.82`; SW **`wop-party-v58`**.
+
+---
+
 ## [2.0.81] - 2026-12-05
 
 ### Bugfixes
