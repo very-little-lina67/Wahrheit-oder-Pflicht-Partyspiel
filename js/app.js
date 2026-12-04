@@ -579,6 +579,43 @@
                 adminUnbanSuccess: "Bann wurde aufgehoben.",
                 adminActionError: "Aktion fehlgeschlagen.",
                 adminBanIpHint: "IP ebenfalls sperren (Standard: ja)",
+                reportBtn: "🚩 Melden",
+                reportTitle: "🚩 Spieler melden",
+                reportReasonLabel: "Grund",
+                reportDetailsLabel: "Details (optional)",
+                reportSubmit: "Melden",
+                reportCancel: "Abbrechen",
+                reportSuccess: "Meldung wurde gesendet. Danke!",
+                reportFail: "Meldung fehlgeschlagen.",
+                reportReasonHarassment: "Belästigung / Beleidigung",
+                reportReasonCheating: "Betrug / Manipulation",
+                reportReasonSpam: "Spam / Werbung",
+                reportReasonInappropriate: "Unangemessenes Verhalten",
+                reportReasonOther: "Sonstiges",
+                appealTitle: "⚖️ Einspruch einlegen",
+                appealDesc: "Dein Konto ist gesperrt. Du kannst einen Einspruch einreichen. Admins und Master stimmen ab.",
+                appealMsgLabel: "Deine Begründung",
+                appealSubmit: "Einspruch senden",
+                appealCancel: "Schließen",
+                appealSuccess: "Einspruch wurde eingereicht. Die Entscheidung folgt nach Abstimmung.",
+                appealFail: "Einspruch fehlgeschlagen.",
+                appealBanReason: "Bann-Grund:",
+                adminTabReports: "🚩 Meldungen",
+                adminTabAppeals: "⚖️ Einsprüche",
+                adminReportsHead: "🚩 Spieler-Meldungen",
+                adminReportsDesc: "Von Spielern gemeldete Accounts.",
+                adminAppealsHead: "⚖️ Bann-Einsprüche",
+                adminAppealsDesc: "Abstimmung: entsperren oder gebannt lassen (Master-Stimme zählt doppelt, ab Gewicht 2 Entscheidung).",
+                adminAppealVoteUnban: "✅ Entsperren",
+                adminAppealVoteKeep: "🚫 Gebannt lassen",
+                adminAppealOpen: "Offen",
+                adminAppealResolvedUnban: "Entsperrt",
+                adminAppealResolvedKeep: "Bann bleibt",
+                adminAppealVotes: "Stimmen",
+                adminAppealNoOpen: "Keine offenen Einsprüche.",
+                adminReportResolve: "Erledigt",
+                adminReportNoOpen: "Keine offenen Meldungen.",
+                adminAppealPollQuestion: "Soll dieses Konto entsperrt werden?",
                 adminCloseBtn: "Schließen",
                 footerDiscord: "Profil öffnen",
                 footerDiscordHint: "Questions? Message me on Discord.",
@@ -1045,6 +1082,43 @@
                 adminUnbanSuccess: "Ban has been lifted.",
                 adminActionError: "Action failed.",
                 adminBanIpHint: "Also block IP (default: yes)",
+                reportBtn: "🚩 Report",
+                reportTitle: "🚩 Report player",
+                reportReasonLabel: "Reason",
+                reportDetailsLabel: "Details (optional)",
+                reportSubmit: "Report",
+                reportCancel: "Cancel",
+                reportSuccess: "Report sent. Thank you!",
+                reportFail: "Report failed.",
+                reportReasonHarassment: "Harassment / insults",
+                reportReasonCheating: "Cheating / manipulation",
+                reportReasonSpam: "Spam / ads",
+                reportReasonInappropriate: "Inappropriate behavior",
+                reportReasonOther: "Other",
+                appealTitle: "⚖️ File an appeal",
+                appealDesc: "Your account is banned. You can file an appeal. Admins and Masters will vote.",
+                appealMsgLabel: "Your statement",
+                appealSubmit: "Submit appeal",
+                appealCancel: "Close",
+                appealSuccess: "Appeal submitted. A decision will follow after voting.",
+                appealFail: "Appeal failed.",
+                appealBanReason: "Ban reason:",
+                adminTabReports: "🚩 Reports",
+                adminTabAppeals: "⚖️ Appeals",
+                adminReportsHead: "🚩 Player reports",
+                adminReportsDesc: "Accounts reported by players.",
+                adminAppealsHead: "⚖️ Ban appeals",
+                adminAppealsDesc: "Vote: unban or keep banned (Master vote counts double; decision at weight 2).",
+                adminAppealVoteUnban: "✅ Unban",
+                adminAppealVoteKeep: "🚫 Keep banned",
+                adminAppealOpen: "Open",
+                adminAppealResolvedUnban: "Unbanned",
+                adminAppealResolvedKeep: "Ban kept",
+                adminAppealVotes: "Votes",
+                adminAppealNoOpen: "No open appeals.",
+                adminReportResolve: "Done",
+                adminReportNoOpen: "No open reports.",
+                adminAppealPollQuestion: "Should this account be unbanned?",
                 adminCloseBtn: "Close",
                 footerRules: "Rules",
                 footerImprint: "Imprint",
@@ -1500,6 +1574,43 @@
                 adminUnbanSuccess: "Ban is opgeheven.",
                 adminActionError: "Actie mislukt.",
                 adminBanIpHint: "IP ook blokkeren (standaard: ja)",
+                reportBtn: "🚩 Melden",
+                reportTitle: "🚩 Speler melden",
+                reportReasonLabel: "Reden",
+                reportDetailsLabel: "Details (optioneel)",
+                reportSubmit: "Melden",
+                reportCancel: "Annuleren",
+                reportSuccess: "Melding verzonden. Bedankt!",
+                reportFail: "Melding mislukt.",
+                reportReasonHarassment: "Intimidatie / belediging",
+                reportReasonCheating: "Valsspelen / manipulatie",
+                reportReasonSpam: "Spam / reclame",
+                reportReasonInappropriate: "Ongepast gedrag",
+                reportReasonOther: "Overig",
+                appealTitle: "⚖️ Bezwaar indienen",
+                appealDesc: "Je account is geblokkeerd. Je kunt bezwaar indienen. Admins en Masters stemmen.",
+                appealMsgLabel: "Jouw toelichting",
+                appealSubmit: "Bezwaar verzenden",
+                appealCancel: "Sluiten",
+                appealSuccess: "Bezwaar ingediend. Beslissing volgt na stemming.",
+                appealFail: "Bezwaar mislukt.",
+                appealBanReason: "Ban-reden:",
+                adminTabReports: "🚩 Meldingen",
+                adminTabAppeals: "⚖️ Bezwaren",
+                adminReportsHead: "🚩 Spelersmeldingen",
+                adminReportsDesc: "Accounts gemeld door spelers.",
+                adminAppealsHead: "⚖️ Ban-bezwaren",
+                adminAppealsDesc: "Stemming: deblokkeren of gebanned houden (Master-stem telt dubbel; beslissing bij gewicht 2).",
+                adminAppealVoteUnban: "✅ Deblokkeren",
+                adminAppealVoteKeep: "🚫 Gebanned houden",
+                adminAppealOpen: "Open",
+                adminAppealResolvedUnban: "Gedeblokkeerd",
+                adminAppealResolvedKeep: "Ban blijft",
+                adminAppealVotes: "Stemmen",
+                adminAppealNoOpen: "Geen open bezwaren.",
+                adminReportResolve: "Afgehandeld",
+                adminReportNoOpen: "Geen open meldingen.",
+                adminAppealPollQuestion: "Moet dit account gedeblokkeerd worden?",
                 adminCloseBtn: "Sluiten",
                 footerRules: "Regels",
                 footerImprint: "Colofon",
@@ -1968,6 +2079,9 @@
             const admDesc = document.getElementById("ui-admin-desc"); if (admDesc) admDesc.innerText = t.adminDesc;
             const admUsers = document.getElementById("ui-admin-users-head"); if (admUsers) admUsers.innerText = t.adminUsersHead;
             const admFb = document.getElementById("ui-admin-fb-head"); if (admFb) admFb.innerText = t.adminFbHead;
+
+            const admRep = document.getElementById("ui-admin-tab-reports"); if (admRep) admRep.innerText = t.adminTabReports || admRep.innerText;
+            const admApp = document.getElementById("ui-admin-tab-appeals"); if (admApp) admApp.innerText = t.adminTabAppeals || admApp.innerText;
             try { updateAdminFeedbackFilterLabels(); } catch (e) {}
             const admClose = document.getElementById("ui-admin-close-btn"); if (admClose) admClose.innerText = t.adminCloseBtn;
 
@@ -3315,6 +3429,7 @@ let truthCount = 0;
                             <div style="display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;">
                                 ${spectateBtnHtml}
                                 <button class="btn-blue" style="padding:4px 8px; font-size:11px; margin:0; width:auto;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                            <button class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openReportUserModal('${safeEmail}', '${safeName}')">${(translations[currentLang]||{}).reportBtn || "🚩"}</button>
                                 <button class="btn-blue" style="padding:4px 6px; font-size:10px; margin:0; width:auto;" onclick="sendFriendRequest('${safeEmail}', '${safeName}')">👥</button>
                                 <button class="btn-green" style="padding:4px 8px; font-size:11px; margin:0; width:auto;" onclick="sendGameInvite('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Einladen 📨" : "Invite 📨"}</button>
                             </div>
@@ -5861,6 +5976,15 @@ let truthCount = 0;
                     return;
                 }
 
+                if (res.status === 403 && data.banned) {
+                    openBanAppealModal({
+                        email: data.email || email,
+                        banReason: data.banReason || "",
+                        passHash: hashedInputPass
+                    });
+                    return;
+                }
+
                 if (!res.ok || !data.success) {
                     alert(data.error || (translations[currentLang]?.alertNoAccount || "Falsche Anmeldedaten oder Konto nicht gefunden!"));
                     return;
@@ -6613,8 +6737,308 @@ let truthCount = 0;
             if (adminActiveTab === "feedback") {
                 try { renderAdminFeedbackList(false); } catch (e) { console.warn(e); }
             }
+            if (adminActiveTab === "reports") {
+                try { renderAdminReportsList(); } catch (e) { console.warn(e); }
+            }
+            if (adminActiveTab === "appeals") {
+                try { renderAdminAppealsList(); } catch (e) { console.warn(e); }
+            }
         }
         window.switchAdminTab = switchAdminTab;
+
+
+        function reportReasonLabel(key) {
+            const t = translations[currentLang] || translations.de || {};
+            const map = {
+                harassment: t.reportReasonHarassment,
+                cheating: t.reportReasonCheating,
+                spam: t.reportReasonSpam,
+                inappropriate: t.reportReasonInappropriate,
+                other: t.reportReasonOther
+            };
+            return map[key] || key;
+        }
+
+        function applyReportModalI18n() {
+            const t = translations[currentLang] || translations.de || {};
+            const set = (id, val) => { const el = document.getElementById(id); if (el && val) el.innerText = val; };
+            set("ui-report-title", t.reportTitle);
+            set("ui-report-reason-label", t.reportReasonLabel);
+            set("ui-report-details-label", t.reportDetailsLabel);
+            set("ui-report-submit", t.reportSubmit);
+            set("ui-report-cancel", t.reportCancel);
+            const sel = document.getElementById("report-reason");
+            if (sel) {
+                const opts = [
+                    ["harassment", t.reportReasonHarassment],
+                    ["cheating", t.reportReasonCheating],
+                    ["spam", t.reportReasonSpam],
+                    ["inappropriate", t.reportReasonInappropriate],
+                    ["other", t.reportReasonOther]
+                ];
+                const cur = sel.value;
+                sel.innerHTML = opts.map(([v, lab]) => `<option value="${v}">${lab || v}</option>`).join("");
+                sel.value = cur || "harassment";
+            }
+        }
+
+        function openReportUserModal(email, name) {
+            if (!myEmail) {
+                alert(currentLang === "de" ? "Bitte einloggen." : "Please log in.");
+                return;
+            }
+            const clean = String(email || "").trim().toLowerCase();
+            if (!clean || clean === String(myEmail).toLowerCase()) return;
+            applyReportModalI18n();
+            const em = document.getElementById("report-target-email");
+            const nm = document.getElementById("report-target-name");
+            const target = document.getElementById("ui-report-target");
+            if (em) em.value = clean;
+            if (nm) nm.value = name || "";
+            if (target) {
+                target.textContent = (name || clean) + " (" + clean + ")";
+            }
+            const det = document.getElementById("report-details");
+            if (det) det.value = "";
+            const modal = document.getElementById("report-user-modal");
+            if (modal) modal.classList.remove("hidden");
+        }
+        function closeReportUserModal() {
+            const modal = document.getElementById("report-user-modal");
+            if (modal) modal.classList.add("hidden");
+        }
+        window.openReportUserModal = openReportUserModal;
+        window.closeReportUserModal = closeReportUserModal;
+
+        async function submitUserReport() {
+            const t = translations[currentLang] || translations.de || {};
+            const email = (document.getElementById("report-target-email") || {}).value || "";
+            const name = (document.getElementById("report-target-name") || {}).value || "";
+            const reasonKey = (document.getElementById("report-reason") || {}).value || "other";
+            const details = (document.getElementById("report-details") || {}).value || "";
+            const reason = reportReasonLabel(reasonKey);
+            try {
+                const res = await fetch("/api/report", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        reporter: myEmail,
+                        targetEmail: email,
+                        targetName: name,
+                        reason,
+                        details
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    alert(data.error || t.reportFail || "Report failed.");
+                    return;
+                }
+                alert(t.reportSuccess || "OK");
+                closeReportUserModal();
+            } catch (e) {
+                alert(t.reportFail || "Report failed.");
+            }
+        }
+        window.submitUserReport = submitUserReport;
+
+        function applyAppealModalI18n() {
+            const t = translations[currentLang] || translations.de || {};
+            const set = (id, val) => { const el = document.getElementById(id); if (el && val) el.innerText = val; };
+            set("ui-appeal-title", t.appealTitle);
+            set("ui-appeal-desc", t.appealDesc);
+            set("ui-appeal-msg-label", t.appealMsgLabel);
+            set("ui-appeal-submit", t.appealSubmit);
+            set("ui-appeal-cancel", t.appealCancel);
+        }
+
+        function openBanAppealModal({ email, banReason, passHash }) {
+            applyAppealModalI18n();
+            const t = translations[currentLang] || translations.de || {};
+            const em = document.getElementById("appeal-email");
+            const ph = document.getElementById("appeal-password-hash");
+            const br = document.getElementById("ui-appeal-ban-reason");
+            const st = document.getElementById("ui-appeal-status");
+            const msg = document.getElementById("appeal-message");
+            if (em) em.value = email || "";
+            if (ph) ph.value = passHash || "";
+            if (br) br.textContent = (t.appealBanReason || "Ban reason:") + " " + (banReason || "—");
+            if (st) st.textContent = "";
+            if (msg) msg.value = "";
+            const modal = document.getElementById("ban-appeal-modal");
+            if (modal) modal.classList.remove("hidden");
+        }
+        function closeBanAppealModal() {
+            const modal = document.getElementById("ban-appeal-modal");
+            if (modal) modal.classList.add("hidden");
+        }
+        window.openBanAppealModal = openBanAppealModal;
+        window.closeBanAppealModal = closeBanAppealModal;
+
+        async function submitBanAppeal() {
+            const t = translations[currentLang] || translations.de || {};
+            const email = (document.getElementById("appeal-email") || {}).value || "";
+            const passHash = (document.getElementById("appeal-password-hash") || {}).value || "";
+            const message = ((document.getElementById("appeal-message") || {}).value || "").trim();
+            const st = document.getElementById("ui-appeal-status");
+            if (message.length < 10) {
+                if (st) st.textContent = currentLang === "de" ? "Bitte mind. 10 Zeichen schreiben." : currentLang === "nl" ? "Minimaal 10 tekens." : "Please write at least 10 characters.";
+                return;
+            }
+            try {
+                const res = await fetch("/api/ban-appeal", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, passHash, message })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    if (st) st.textContent = data.error || t.appealFail || "Failed";
+                    else alert(data.error || t.appealFail);
+                    return;
+                }
+                if (st) st.textContent = t.appealSuccess || "OK";
+                else alert(t.appealSuccess || "OK");
+            } catch (e) {
+                if (st) st.textContent = t.appealFail || "Failed";
+            }
+        }
+        window.submitBanAppeal = submitBanAppeal;
+
+        async function renderAdminReportsList() {
+            const container = document.getElementById("admin-reports-list");
+            if (!container) return;
+            const t = translations[currentLang] || translations.de || {};
+            const head = document.getElementById("ui-admin-reports-head");
+            const desc = document.getElementById("ui-admin-reports-desc");
+            const tab = document.getElementById("ui-admin-tab-reports");
+            if (head) head.innerText = t.adminReportsHead || head.innerText;
+            if (desc) desc.innerText = t.adminReportsDesc || desc.innerText;
+            if (tab) tab.innerText = t.adminTabReports || tab.innerText;
+            container.innerHTML = currentLang === "de" ? "Lade…" : "Loading…";
+            try {
+                const res = await fetch("/api/admin/reports?requester=" + encodeURIComponent(myEmail || "") + "&status=open");
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const list = await res.json();
+                if (!Array.isArray(list) || !list.length) {
+                    container.innerHTML = `<span style="font-size:12px;color:#888;">${t.adminReportNoOpen || "—"}</span>`;
+                    return;
+                }
+                container.innerHTML = "";
+                list.forEach(r => {
+                    const id = r.id;
+                    const html = `<div style="background:rgba(255,255,255,0.05);padding:8px;border-radius:8px;margin-bottom:8px;font-size:12px;">
+                        <div><b>${(r.targetName || "—").replace(/</g,"")}</b> <span style="color:#94a3b8;">(${String(r.targetEmail||"").replace(/</g,"")})</span></div>
+                        <div style="color:#f87171;margin:4px 0;">${String(r.reason||"").replace(/</g,"")}</div>
+                        <div style="color:#ccc;white-space:pre-wrap;">${String(r.details||"").replace(/</g,"")}</div>
+                        <div style="color:#64748b;margin-top:4px;font-size:11px;">${currentLang==="de"?"Von":"By"}: ${(r.reporterName||r.reporterEmail||"").replace(/</g,"")} · ${String(r.createdAt||"").slice(0,19)}</div>
+                        <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;margin-top:6px;" onclick="adminResolveReport(${id})">${t.adminReportResolve || "Done"}</button>
+                    </div>`;
+                    container.innerHTML += html;
+                });
+            } catch (e) {
+                container.innerHTML = `<span style="color:#f87171;">${e.message || "Error"}</span>`;
+            }
+        }
+        window.renderAdminReportsList = renderAdminReportsList;
+
+        async function adminResolveReport(id) {
+            try {
+                const res = await fetch("/api/admin/reports/resolve", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ requester: myEmail, id, status: "resolved" })
+                });
+                if (!res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    alert(data.error || "Error");
+                    return;
+                }
+                renderAdminReportsList();
+            } catch (e) {
+                alert("Error");
+            }
+        }
+        window.adminResolveReport = adminResolveReport;
+
+        async function renderAdminAppealsList() {
+            const container = document.getElementById("admin-appeals-list");
+            if (!container) return;
+            const t = translations[currentLang] || translations.de || {};
+            const head = document.getElementById("ui-admin-appeals-head");
+            const desc = document.getElementById("ui-admin-appeals-desc");
+            const tab = document.getElementById("ui-admin-tab-appeals");
+            if (head) head.innerText = t.adminAppealsHead || head.innerText;
+            if (desc) desc.innerText = t.adminAppealsDesc || desc.innerText;
+            if (tab) tab.innerText = t.adminTabAppeals || tab.innerText;
+            container.innerHTML = currentLang === "de" ? "Lade…" : "Loading…";
+            try {
+                const res = await fetch("/api/admin/appeals?requester=" + encodeURIComponent(myEmail || "") + "&status=open");
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const list = await res.json();
+                if (!Array.isArray(list) || !list.length) {
+                    container.innerHTML = `<span style="font-size:12px;color:#888;">${t.adminAppealNoOpen || "—"}</span>`;
+                    return;
+                }
+                container.innerHTML = "";
+                list.forEach(a => {
+                    const id = a.id;
+                    const votes = Array.isArray(a.votes) ? a.votes : [];
+                    let unbanW = 0, keepW = 0;
+                    const voteLines = votes.map(v => {
+                        const w = String(v.voterRole||"").toLowerCase() === "master" ? 2 : 1;
+                        if (v.vote === "unban") unbanW += w; else keepW += w;
+                        const lab = v.vote === "unban" ? (t.adminAppealVoteUnban || "Unban") : (t.adminAppealVoteKeep || "Keep");
+                        return `<div style="font-size:11px;color:#94a3b8;">${String(v.voterEmail||"").replace(/</g,"")} (${v.voterRole||"?"}, ×${w}): ${lab}</div>`;
+                    }).join("");
+                    const pollQ = t.adminAppealPollQuestion || "Should this account be unbanned?";
+                    const html = `<div style="background:rgba(255,255,255,0.05);padding:10px;border-radius:8px;margin-bottom:10px;font-size:12px;">
+                        <div><b>${(a.name || "—").replace(/</g,"")}</b> <span style="color:#94a3b8;">(${String(a.email||"").replace(/</g,"")})</span></div>
+                        <div style="color:#f87171;margin:4px 0;">${(t.appealBanReason||"Ban:")} ${String(a.banReason||"—").replace(/</g,"")}</div>
+                        <div style="color:#e2e8f0;white-space:pre-wrap;margin:6px 0;padding:6px;background:rgba(0,0,0,0.25);border-radius:6px;">${String(a.message||"").replace(/</g,"")}</div>
+                        <div style="font-weight:600;color:#fbbf24;margin:8px 0 4px 0;">${pollQ}</div>
+                        <div style="font-size:11px;color:#a78bfa;margin-bottom:6px;">${t.adminAppealVotes || "Votes"}: ✅ ${unbanW} · 🚫 ${keepW}</div>
+                        ${voteLines}
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+                            <button type="button" class="btn-green" style="padding:6px 10px;font-size:11px;" onclick="adminVoteAppeal(${id}, 'unban')">${t.adminAppealVoteUnban || "✅ Unban"}</button>
+                            <button type="button" class="btn-danger" style="padding:6px 10px;font-size:11px;" onclick="adminVoteAppeal(${id}, 'keep')">${t.adminAppealVoteKeep || "🚫 Keep"}</button>
+                        </div>
+                        <div style="color:#64748b;margin-top:6px;font-size:10px;">${String(a.createdAt||"").slice(0,19)}</div>
+                    </div>`;
+                    container.innerHTML += html;
+                });
+            } catch (e) {
+                container.innerHTML = `<span style="color:#f87171;">${e.message || "Error"}</span>`;
+            }
+        }
+        window.renderAdminAppealsList = renderAdminAppealsList;
+
+        async function adminVoteAppeal(appealId, vote) {
+            const t = translations[currentLang] || translations.de || {};
+            try {
+                const res = await fetch("/api/admin/appeals/vote", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ requester: myEmail, appealId, vote })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    alert(data.error || "Error");
+                    return;
+                }
+                if (data.resolved === "unban") {
+                    alert(t.adminAppealResolvedUnban || "Unbanned");
+                } else if (data.resolved === "keep") {
+                    alert(t.adminAppealResolvedKeep || "Ban kept");
+                }
+                renderAdminAppealsList();
+                try { renderAdminUserList(); } catch (_) {}
+            } catch (e) {
+                alert("Error");
+            }
+        }
+        window.adminVoteAppeal = adminVoteAppeal;
+
 
         async function loadAdminServerStatus() {
             const timeEl = document.getElementById("admin-restart-time");
@@ -8406,6 +8830,7 @@ let truthCount = 0;
                         <div style="display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;">
                             ${spectateBtnHtml}
                             <button class="btn-blue" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                            <button class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openReportUserModal('${safeEmail}', '${safeName}')">${(translations[currentLang]||{}).reportBtn || "🚩"}</button>
                             <button class="btn-blue" style="padding:4px 6px;font-size:10px;margin:0;width:auto;" onclick="sendFriendRequest('${safeEmail}', '${safeName}')">👥</button>
                             ${inviteBtn}
                         </div>
@@ -8489,6 +8914,7 @@ let truthCount = 0;
                         </div>
                         <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
                             <button class="btn-blue" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                            <button class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openReportUserModal('${safeEmail}', '${safeName}')">${(translations[currentLang]||{}).reportBtn || "🚩"}</button>
                             ${spectateBtn}
                             ${inviteBtn}
                             <button class="btn-danger" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" onclick="removeFriend('${safeEmail}')">✕</button>
@@ -8549,6 +8975,7 @@ let truthCount = 0;
                             <div><b>${displayName.replace(/</g,"&lt;")}</b><br><span style="font-size:10px;color:#888;">${maskEmail(email)}</span></div>
                             <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
                                 <button class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                            <button class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openReportUserModal('${safeEmail}', '${safeName}')">${(translations[currentLang]||{}).reportBtn || "🚩"}</button>
                                 ${alreadyFriend
                                     ? `<span style="color:#28a745;font-size:11px;align-self:center;">${currentLang === "de" ? "✓ Freund" : "✓ Friend"}</span>`
                                     : `<button class="btn-green" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="sendFriendRequest('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Anfrage" : "Request"}</button>`}
@@ -8574,6 +9001,7 @@ let truthCount = 0;
                                 <div><b>${displayName.replace(/</g,"&lt;")}</b><br><span style="font-size:10px;color:#888;">${maskEmail(email)}</span></div>
                                 <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
                                     <button class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                            <button class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openReportUserModal('${safeEmail}', '${safeName}')">${(translations[currentLang]||{}).reportBtn || "🚩"}</button>
                                     ${alreadyFriend
                                         ? `<span style="color:#28a745;font-size:11px;align-self:center;">${currentLang === "de" ? "✓ Freund" : "✓ Friend"}</span>`
                                         : `<button class="btn-green" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="sendFriendRequest('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Anfrage" : "Request"}</button>`}
