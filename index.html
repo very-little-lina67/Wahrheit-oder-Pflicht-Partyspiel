@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.78"></script>
+    <script src="js/wop-socket-client.js?v=2.0.79"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.78">
+    <link rel="stylesheet" href="css/style.css?v=2.0.79">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.78">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.79">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -786,6 +786,49 @@
     </div>
 
     <!-- ADMIN PANEL MODAL -->
+
+    <!-- REPORT USER MODAL -->
+    <div id="report-user-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeReportUserModal()">
+        <div class="modal-content" style="max-width:400px;" role="dialog" aria-modal="true">
+            <h2 id="ui-report-title" style="color:#f87171;margin-top:0;font-size:1.15rem;">🚩 Spieler melden</h2>
+            <p id="ui-report-target" style="font-size:13px;color:#ccc;margin:0 0 10px 0;"></p>
+            <label for="report-reason" id="ui-report-reason-label" style="font-size:12px;display:block;margin-bottom:4px;">Grund</label>
+            <select id="report-reason" style="width:100%;padding:8px;margin-bottom:10px;font-size:13px;">
+                <option value="harassment">Belästigung / Beleidigung</option>
+                <option value="cheating">Betrug / Manipulation</option>
+                <option value="spam">Spam / Werbung</option>
+                <option value="inappropriate">Unangemessenes Verhalten</option>
+                <option value="other">Sonstiges</option>
+            </select>
+            <label for="report-details" id="ui-report-details-label" style="font-size:12px;display:block;margin-bottom:4px;">Details (optional)</label>
+            <textarea id="report-details" rows="3" style="width:100%;padding:8px;font-size:13px;resize:vertical;margin-bottom:12px;" placeholder="Was ist passiert?"></textarea>
+            <input type="hidden" id="report-target-email" value="">
+            <input type="hidden" id="report-target-name" value="">
+            <div style="display:flex;gap:8px;">
+                <button type="button" class="btn-danger" id="ui-report-submit" onclick="submitUserReport()" style="flex:1;padding:10px;">Melden</button>
+                <button type="button" class="btn-blue" id="ui-report-cancel" onclick="closeReportUserModal()" style="flex:1;padding:10px;">Abbrechen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BAN APPEAL MODAL -->
+    <div id="ban-appeal-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeBanAppealModal()">
+        <div class="modal-content" style="max-width:400px;" role="dialog" aria-modal="true">
+            <h2 id="ui-appeal-title" style="color:#fbbf24;margin-top:0;font-size:1.15rem;">⚖️ Einspruch einlegen</h2>
+            <p id="ui-appeal-desc" style="font-size:12px;color:#ccc;margin:0 0 8px 0;">Dein Konto ist gesperrt. Du kannst einen Einspruch einreichen. Admins und Master stimmen ab.</p>
+            <p id="ui-appeal-ban-reason" style="font-size:12px;color:#f87171;margin:0 0 10px 0;"></p>
+            <label for="appeal-message" id="ui-appeal-msg-label" style="font-size:12px;display:block;margin-bottom:4px;">Deine Begründung</label>
+            <textarea id="appeal-message" rows="4" style="width:100%;padding:8px;font-size:13px;resize:vertical;margin-bottom:12px;" placeholder="Warum sollte der Bann aufgehoben werden? (mind. 10 Zeichen)"></textarea>
+            <input type="hidden" id="appeal-email" value="">
+            <input type="hidden" id="appeal-password-hash" value="">
+            <div style="display:flex;gap:8px;">
+                <button type="button" class="btn-green" id="ui-appeal-submit" onclick="submitBanAppeal()" style="flex:1;padding:10px;">Einspruch senden</button>
+                <button type="button" class="btn-blue" id="ui-appeal-cancel" onclick="closeBanAppealModal()" style="flex:1;padding:10px;">Schließen</button>
+            </div>
+            <p id="ui-appeal-status" style="font-size:12px;color:#94a3b8;margin:10px 0 0 0;"></p>
+        </div>
+    </div>
+
     <div id="admin-modal" class="modal-overlay hidden">
         <div class="modal-content admin-modal-content">
             <h2 id="ui-admin-title" style="color: #ff3300; margin-top:0; font-size: 1.35rem;">🛡️ Admin Panel</h2>
@@ -798,6 +841,8 @@
             <div class="admin-tabs" role="tablist">
                 <button type="button" class="admin-tab active" data-admin-tab="users" onclick="switchAdminTab('users')" id="ui-admin-tab-users">👥 Benutzer</button>
                 <button type="button" class="admin-tab" data-admin-tab="ratings" onclick="switchAdminTab('ratings')" id="ui-admin-tab-ratings">⭐ Bewertungen</button>
+                <button type="button" class="admin-tab" data-admin-tab="reports" onclick="switchAdminTab('reports')" id="ui-admin-tab-reports">🚩 Meldungen</button>
+                <button type="button" class="admin-tab" data-admin-tab="appeals" onclick="switchAdminTab('appeals')" id="ui-admin-tab-appeals">⚖️ Einsprüche</button>
                 <button type="button" class="admin-tab" data-admin-tab="feedback" onclick="switchAdminTab('feedback')" id="ui-admin-tab-feedback">📥 Feedback</button>
                 <button type="button" class="admin-tab" data-admin-tab="tools" onclick="switchAdminTab('tools')" id="ui-admin-tab-tools">🛠️ Tools</button>
             </div>
@@ -805,6 +850,18 @@
             <div class="box-section admin-users-box admin-panel" data-admin-panel="users">
                 <h4 id="ui-admin-users-head" style="margin:0 0 8px 0; color:var(--accent-color); font-size: 13px;">👥 Benutzer:</h4>
                 <div id="admin-user-list"></div>
+            </div>
+
+            <div class="box-section admin-panel hidden" data-admin-panel="reports" id="admin-reports-box">
+                <h4 id="ui-admin-reports-head" style="margin:0 0 8px 0; color:#f87171; font-size: 13px;">🚩 Spieler-Meldungen</h4>
+                <p id="ui-admin-reports-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Von Spielern gemeldete Accounts.</p>
+                <div id="admin-reports-list" class="admin-list"></div>
+            </div>
+
+            <div class="box-section admin-panel hidden" data-admin-panel="appeals" id="admin-appeals-box">
+                <h4 id="ui-admin-appeals-head" style="margin:0 0 8px 0; color:#fbbf24; font-size: 13px;">⚖️ Bann-Einsprüche</h4>
+                <p id="ui-admin-appeals-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Abstimmung: entsperren oder gebannt lassen (Master-Stimme zählt doppelt, ab Gewicht 2 Entscheidung).</p>
+                <div id="admin-appeals-list" class="admin-list"></div>
             </div>
 
             <div class="box-section admin-panel hidden" data-admin-panel="ratings" id="admin-ratings-box">
@@ -1205,17 +1262,17 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.0.78</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.0.79</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.0.78"></script>
+    <script src="js/cookie-consent.js?v=2.0.79"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.78"></script>
+    <script src="js/sileo-bundle.js?v=2.0.79"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.78"></script>
+    <script src="js/app.js?v=2.0.79"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {

@@ -75,7 +75,14 @@ import {
     getUsersByIp,
     getIpBanList,
     claimAdventReward,
-    grantUserXp
+    grantUserXp,
+    createUserReport,
+    listUserReports,
+    resolveUserReport,
+    createBanAppeal,
+    listBanAppeals,
+    getBanAppeal,
+    voteOnBanAppeal
 } from './database.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -791,7 +798,10 @@ app.post('/api/auth/login', async (req, res) => {
             return res.status(403).json({
                 error: 'Dieses Konto ist gesperrt.' + (user.banReason ? ' Grund: ' + user.banReason : ''),
                 banned: true,
-                banReason: user.banReason || ''
+                banReason: user.banReason || '',
+                canAppeal: true,
+                email: cleanEmail,
+                name: user.name || ''
             });
         }
 
@@ -2013,6 +2023,156 @@ app.post('/api/admin/user/grant-xp', async (req, res) => {
             xp: result.xp,
             previousXp: result.previousXp
         });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+
+// --- User report ---
+app.post('/api/report', async (req, res) => {
+    try {
+        const { reporter, targetEmail, targetName, reason, details } = req.body || {};
+        const cleanReporter = String(reporter || '').trim().toLowerCase();
+        const cleanTarget = String(targetEmail || '').trim().toLowerCase();
+        if (!cleanReporter || !cleanTarget || !reason) {
+            return res.status(400).json({ error: 'Reporter, Ziel und Grund erforderlich.' });
+        }
+        const reporterUser = await getUserByEmail(cleanReporter);
+        if (!reporterUser) return res.status(403).json({ error: 'Nicht angemeldet.' });
+        if (reporterUser.banned) return res.status(403).json({ error: 'Gesperrte Konten können nicht melden.' });
+        const targetUser = await getUserByEmail(cleanTarget);
+        if (!targetUser) return res.status(404).json({ error: 'Ziel-Benutzer nicht gefunden.' });
+        if (isMasterEmail(cleanTarget) || String(targetUser.role || '').toLowerCase() === 'master') {
+            return res.status(403).json({ error: 'Master-Accounts können nicht gemeldet werden.' });
+        }
+        const result = await createUserReport({
+            reporterEmail: cleanReporter,
+            reporterName: reporterUser.name || '',
+            targetEmail: cleanTarget,
+            targetName: targetName || targetUser.name || '',
+            reason: String(reason).slice(0, 120),
+            details: String(details || '').slice(0, 1000)
+        });
+        if (!result.ok) {
+            const map = {
+                self: 'Du kannst dich nicht selbst melden.',
+                limit: 'Zu viele offene Meldungen (max. 5).',
+                duplicate: 'Du hast diese Person bereits gemeldet.'
+            };
+            return res.status(400).json({ error: map[result.error] || 'Meldung fehlgeschlagen.' });
+        }
+        res.json({ success: true, id: result.id });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// --- Ban appeal (auch ohne Session, mit E-Mail+Passwort) ---
+app.post('/api/ban-appeal', async (req, res) => {
+    try {
+        const { email, password, passHash, message } = req.body || {};
+        const cleanEmail = String(email || '').trim().toLowerCase();
+        if (!cleanEmail || !message) {
+            return res.status(400).json({ error: 'E-Mail und Begründung erforderlich.' });
+        }
+        const user = await getUserByEmail(cleanEmail);
+        if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        if (!user.banned) return res.status(400).json({ error: 'Konto ist nicht gesperrt.' });
+        const inputHash = passHash || password;
+        const matches = (user.passHash && user.passHash === inputHash) ||
+                        (user.passHash && user.passHash === password);
+        if (!matches) return res.status(401).json({ error: 'Ungültiges Passwort.' });
+        const result = await createBanAppeal({
+            email: cleanEmail,
+            name: user.name || '',
+            banReason: user.banReason || '',
+            message: String(message).trim()
+        });
+        if (!result.ok) {
+            const map = {
+                already_open: 'Es liegt bereits ein offener Einspruch vor.',
+                not_banned: 'Konto ist nicht gesperrt.',
+                invalid: 'Begründung zu kurz (mind. 10 Zeichen).'
+            };
+            return res.status(400).json({ error: map[result.error] || 'Einspruch fehlgeschlagen.', id: result.id });
+        }
+        res.json({ success: true, id: result.id });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/admin/reports', async (req, res) => {
+    try {
+        const requester = String(req.query.requester || '').trim().toLowerCase();
+        const u = await getUserByEmail(requester);
+        if (!u || !isAdminOrMaster(u.role, requester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        const status = req.query.status || 'open';
+        const list = await listUserReports(status);
+        res.json(list);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/admin/reports/resolve', async (req, res) => {
+    try {
+        const { requester, id, status } = req.body || {};
+        const cleanRequester = String(requester || '').trim().toLowerCase();
+        const u = await getUserByEmail(cleanRequester);
+        if (!u || !isAdminOrMaster(u.role, cleanRequester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        await resolveUserReport(id, cleanRequester, status || 'resolved');
+        res.json({ success: true });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/admin/appeals', async (req, res) => {
+    try {
+        const requester = String(req.query.requester || '').trim().toLowerCase();
+        const u = await getUserByEmail(requester);
+        if (!u || !isAdminOrMaster(u.role, requester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        const status = req.query.status || 'open';
+        const list = await listBanAppeals(status);
+        res.json(list);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/admin/appeals/vote', async (req, res) => {
+    try {
+        const { requester, appealId, vote } = req.body || {};
+        const cleanRequester = String(requester || '').trim().toLowerCase();
+        const u = await getUserByEmail(cleanRequester);
+        if (!u || !isAdminOrMaster(u.role, cleanRequester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        const role = isMasterEmail(cleanRequester) || String(u.role || '').toLowerCase() === 'master'
+            ? 'master' : 'admin';
+        const result = await voteOnBanAppeal({
+            appealId,
+            voterEmail: cleanRequester,
+            vote,
+            voterRole: role
+        });
+        if (!result.ok) {
+            const map = {
+                closed: 'Einspruch ist bereits entschieden.',
+                not_found: 'Einspruch nicht gefunden.',
+                invalid: 'Ungültige Stimme.'
+            };
+            return res.status(400).json({ error: map[result.error] || 'Abstimmung fehlgeschlagen.', appeal: result.appeal });
+        }
+        res.json(result);
     } catch (err) {
         res.status(500).json({ error: err.message });
     }

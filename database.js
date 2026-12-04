@@ -263,6 +263,51 @@ export async function initializeDatabase() {
             });
 
 
+            // User-Meldungen
+            db.run(`
+                CREATE TABLE IF NOT EXISTS user_reports (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    reporterEmail TEXT NOT NULL,
+                    reporterName TEXT DEFAULT '',
+                    targetEmail TEXT NOT NULL,
+                    targetName TEXT DEFAULT '',
+                    reason TEXT NOT NULL,
+                    details TEXT DEFAULT '',
+                    status TEXT DEFAULT 'open',
+                    createdAt TEXT DEFAULT '',
+                    resolvedAt TEXT DEFAULT '',
+                    resolvedBy TEXT DEFAULT ''
+                )
+            `);
+
+            // Bann-Einsprüche
+            db.run(`
+                CREATE TABLE IF NOT EXISTS ban_appeals (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    email TEXT NOT NULL,
+                    name TEXT DEFAULT '',
+                    banReason TEXT DEFAULT '',
+                    message TEXT NOT NULL,
+                    status TEXT DEFAULT 'open',
+                    createdAt TEXT DEFAULT '',
+                    resolvedAt TEXT DEFAULT '',
+                    resolvedBy TEXT DEFAULT '',
+                    resolution TEXT DEFAULT ''
+                )
+            `);
+
+            // Stimmen zu Einsprüchen (Admin/Master)
+            db.run(`
+                CREATE TABLE IF NOT EXISTS appeal_votes (
+                    appealId INTEGER NOT NULL,
+                    voterEmail TEXT NOT NULL,
+                    vote TEXT NOT NULL,
+                    voterRole TEXT DEFAULT '',
+                    createdAt TEXT DEFAULT '',
+                    PRIMARY KEY (appealId, voterEmail)
+                )
+            `);
+
             // IP-Bans (verhindert neue Accounts von derselben IP)
             db.run(`
                 CREATE TABLE IF NOT EXISTS ip_bans (
@@ -1247,3 +1292,143 @@ export async function grantUserXp(email, amount) {
         previousXp: prevXp
     };
 }
+
+
+// --- User reports ---
+export async function createUserReport({ reporterEmail, reporterName, targetEmail, targetName, reason, details }) {
+    const reporter = String(reporterEmail || '').trim().toLowerCase();
+    const target = String(targetEmail || '').trim().toLowerCase();
+    if (!reporter || !target || !reason) return { ok: false, error: 'invalid' };
+    if (reporter === target) return { ok: false, error: 'self' };
+    // Rate limit: max 5 open reports per reporter
+    const openCount = await dbGet(
+        `SELECT COUNT(*) AS c FROM user_reports WHERE reporterEmail = ? AND status = 'open'`,
+        [reporter]
+    );
+    if ((Number(openCount?.c) || 0) >= 5) return { ok: false, error: 'limit' };
+    // Duplicate open report same target
+    const dup = await dbGet(
+        `SELECT id FROM user_reports WHERE reporterEmail = ? AND targetEmail = ? AND status = 'open'`,
+        [reporter, target]
+    );
+    if (dup) return { ok: false, error: 'duplicate' };
+    const now = new Date().toISOString();
+    const r = await dbRun(
+        `INSERT INTO user_reports (reporterEmail, reporterName, targetEmail, targetName, reason, details, status, createdAt)
+         VALUES (?, ?, ?, ?, ?, ?, 'open', ?)`,
+        [reporter, String(reporterName || '').slice(0, 80), target, String(targetName || '').slice(0, 80),
+         String(reason).slice(0, 120), String(details || '').slice(0, 1000), now]
+    );
+    return { ok: true, id: r?.lastID };
+}
+
+export async function listUserReports(status = 'open') {
+    const st = String(status || 'open').toLowerCase();
+    if (st === 'all') {
+        return dbAll(`SELECT * FROM user_reports ORDER BY createdAt DESC LIMIT 200`) || [];
+    }
+    return dbAll(`SELECT * FROM user_reports WHERE status = ? ORDER BY createdAt DESC LIMIT 200`, [st]) || [];
+}
+
+export async function resolveUserReport(id, resolvedBy, status = 'resolved') {
+    const now = new Date().toISOString();
+    await dbRun(
+        `UPDATE user_reports SET status = ?, resolvedAt = ?, resolvedBy = ? WHERE id = ?`,
+        [status, now, String(resolvedBy || '').toLowerCase(), Number(id)]
+    );
+    return true;
+}
+
+// --- Ban appeals ---
+export async function createBanAppeal({ email, name, banReason, message }) {
+    const clean = String(email || '').trim().toLowerCase();
+    const msg = String(message || '').trim();
+    if (!clean || msg.length < 10) return { ok: false, error: 'invalid' };
+    const user = await getUserByEmail(clean);
+    if (!user) return { ok: false, error: 'not_found' };
+    if (!user.banned) return { ok: false, error: 'not_banned' };
+    const existing = await dbGet(
+        `SELECT id, status FROM ban_appeals WHERE email = ? AND status = 'open'`,
+        [clean]
+    );
+    if (existing) return { ok: false, error: 'already_open', id: existing.id };
+    const now = new Date().toISOString();
+    const r = await dbRun(
+        `INSERT INTO ban_appeals (email, name, banReason, message, status, createdAt)
+         VALUES (?, ?, ?, ?, 'open', ?)`,
+        [clean, String(name || user.name || '').slice(0, 80), String(banReason || user.banReason || '').slice(0, 300), msg.slice(0, 1500), now]
+    );
+    return { ok: true, id: r?.lastID };
+}
+
+export async function listBanAppeals(status = 'open') {
+    const st = String(status || 'open').toLowerCase();
+    let appeals;
+    if (st === 'all') {
+        appeals = await dbAll(`SELECT * FROM ban_appeals ORDER BY createdAt DESC LIMIT 100`) || [];
+    } else {
+        appeals = await dbAll(`SELECT * FROM ban_appeals WHERE status = ? ORDER BY createdAt DESC LIMIT 100`, [st]) || [];
+    }
+    const out = [];
+    for (const a of appeals) {
+        const votes = await dbAll(`SELECT * FROM appeal_votes WHERE appealId = ?`, [a.id]) || [];
+        out.push({ ...a, votes });
+    }
+    return out;
+}
+
+export async function getBanAppeal(id) {
+    const a = await dbGet(`SELECT * FROM ban_appeals WHERE id = ?`, [Number(id)]);
+    if (!a) return null;
+    const votes = await dbAll(`SELECT * FROM appeal_votes WHERE appealId = ?`, [a.id]) || [];
+    return { ...a, votes };
+}
+
+export async function voteOnBanAppeal({ appealId, voterEmail, vote, voterRole }) {
+    const id = Number(appealId);
+    const voter = String(voterEmail || '').trim().toLowerCase();
+    const v = String(vote || '').trim().toLowerCase();
+    if (!id || !voter || !['unban', 'keep'].includes(v)) return { ok: false, error: 'invalid' };
+    const appeal = await getBanAppeal(id);
+    if (!appeal) return { ok: false, error: 'not_found' };
+    if (appeal.status !== 'open') return { ok: false, error: 'closed', appeal };
+    // upsert vote
+    const now = new Date().toISOString();
+    const existing = await dbGet(`SELECT vote FROM appeal_votes WHERE appealId = ? AND voterEmail = ?`, [id, voter]);
+    if (existing) {
+        await dbRun(`UPDATE appeal_votes SET vote = ?, voterRole = ?, createdAt = ? WHERE appealId = ? AND voterEmail = ?`,
+            [v, String(voterRole || ''), now, id, voter]);
+    } else {
+        await dbRun(`INSERT INTO appeal_votes (appealId, voterEmail, vote, voterRole, createdAt) VALUES (?, ?, ?, ?, ?)`,
+            [id, voter, v, String(voterRole || ''), now]);
+    }
+    const updated = await getBanAppeal(id);
+    // Weight: master = 2, admin = 1
+    let unbanW = 0, keepW = 0;
+    for (const vo of (updated.votes || [])) {
+        const w = String(vo.voterRole || '').toLowerCase() === 'master' ? 2 : 1;
+        if (vo.vote === 'unban') unbanW += w;
+        else if (vo.vote === 'keep') keepW += w;
+    }
+    let resolved = null;
+    if (unbanW >= 2 && unbanW > keepW) resolved = 'unban';
+    else if (keepW >= 2 && keepW >= unbanW) resolved = 'keep';
+
+    if (resolved === 'unban') {
+        await dbRun(
+            `UPDATE ban_appeals SET status = 'resolved_unban', resolvedAt = ?, resolvedBy = ?, resolution = 'unban' WHERE id = ?`,
+            [now, voter, id]
+        );
+        await unbanUser(appeal.email, true);
+        return { ok: true, resolved: 'unban', appeal: await getBanAppeal(id) };
+    }
+    if (resolved === 'keep') {
+        await dbRun(
+            `UPDATE ban_appeals SET status = 'resolved_keep', resolvedAt = ?, resolvedBy = ?, resolution = 'keep' WHERE id = ?`,
+            [now, voter, id]
+        );
+        return { ok: true, resolved: 'keep', appeal: await getBanAppeal(id) };
+    }
+    return { ok: true, resolved: null, appeal: updated, weights: { unban: unbanW, keep: keepW } };
+}
+
