@@ -4,6 +4,22 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.75] - 2026-12-04
+
+### New Features
+- **Master: XP an Spieler vergeben (`js/app.js`, `server.js`, `database.js`):**
+  - Im Admin-Panel (Benutzerliste) können **Master-Accounts** einzelnen Spielern XP gutschreiben oder abziehen.
+  - Pro Benutzer: Eingabefeld + Button **„XP +“**; Bestätigung vor der Vergabe.
+  - Serverseitig: `POST /api/admin/user/grant-xp` (nur Master; max. ±100 000 XP pro Aktion; XP fällt nie unter 0).
+  - Neue DB-Hilfsfunktion `grantUserXp()`.
+  - Aktueller XP-Stand wird in der Benutzerliste angezeigt.
+  - Admins und Moderatoren haben **keinen** Zugriff auf diese Aktion.
+
+### Misc
+- Version **2.0.75**; `?v=2.0.75`; SW **`wop-party-v51`**.
+
+---
+
 ## [2.0.74] - 2026-12-03
 
 ### Improvements

@@ -4,6 +4,22 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.75] - 2026-12-04
+
+### New Features
+- **Master: grant XP to players (`js/app.js`, `server.js`, `database.js`):**
+  - In the Admin panel (user list), **Master accounts** can grant or remove XP for individual players.
+  - Per user: input field + **“XP +”** button; confirmation before applying.
+  - Server: `POST /api/admin/user/grant-xp` (Master only; max ±100,000 XP per action; XP never goes below 0).
+  - New DB helper `grantUserXp()`.
+  - Current XP is shown in the user list.
+  - Admins and moderators **cannot** use this action.
+
+### Misc
+- Version **2.0.75**; `?v=2.0.75`; SW **`wop-party-v51`**.
+
+---
+
 ## [2.0.74] - 2026-12-03
 
 ### Improvements
