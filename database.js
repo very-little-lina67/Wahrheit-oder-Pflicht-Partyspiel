@@ -296,6 +296,8 @@ export async function initializeDatabase() {
                 )
             `);
 
+            db.run(`ALTER TABLE ban_appeals ADD COLUMN expiresAt TEXT DEFAULT ''`, () => {});
+
             // Stimmen zu Einsprüchen (Admin/Master)
             db.run(`
                 CREATE TABLE IF NOT EXISTS appeal_votes (
@@ -1352,16 +1354,56 @@ export async function createBanAppeal({ email, name, banReason, message }) {
         [clean]
     );
     if (existing) return { ok: false, error: 'already_open', id: existing.id };
-    const now = new Date().toISOString();
+    const nowMs = Date.now();
+    const now = new Date(nowMs).toISOString();
+    const expiresAt = new Date(nowMs + 24 * 60 * 60 * 1000).toISOString();
     const r = await dbRun(
-        `INSERT INTO ban_appeals (email, name, banReason, message, status, createdAt)
-         VALUES (?, ?, ?, ?, 'open', ?)`,
-        [clean, String(name || user.name || '').slice(0, 80), String(banReason || user.banReason || '').slice(0, 300), msg.slice(0, 1500), now]
+        `INSERT INTO ban_appeals (email, name, banReason, message, status, createdAt, expiresAt)
+         VALUES (?, ?, ?, ?, 'open', ?, ?)`,
+        [clean, String(name || user.name || '').slice(0, 80), String(banReason || user.banReason || '').slice(0, 300), msg.slice(0, 1500), now, expiresAt]
     );
-    return { ok: true, id: r?.lastID };
+    return { ok: true, id: r?.lastID, expiresAt };
+}
+
+
+/** Einsprüche älter als 24h (oder expiresAt) als abgelaufen schließen → Bann bleibt */
+export async function expireOpenAppeals() {
+    const now = Date.now();
+    const open = await dbAll(`SELECT id, createdAt, expiresAt FROM ban_appeals WHERE status = 'open'`) || [];
+    let n = 0;
+    for (const a of open) {
+        let expMs = a.expiresAt ? Date.parse(a.expiresAt) : NaN;
+        if (!Number.isFinite(expMs) && a.createdAt) {
+            expMs = Date.parse(a.createdAt) + 24 * 60 * 60 * 1000;
+        }
+        if (Number.isFinite(expMs) && now >= expMs) {
+            await dbRun(
+                `UPDATE ban_appeals SET status = 'expired', resolvedAt = ?, resolvedBy = 'system', resolution = 'expired' WHERE id = ? AND status = 'open'`,
+                [new Date().toISOString(), a.id]
+            );
+            n++;
+        }
+    }
+    return n;
+}
+
+export function getAppealExpiryInfo(appeal) {
+    if (!appeal) return { expired: true, expiresAt: null, remainingMs: 0 };
+    let expMs = appeal.expiresAt ? Date.parse(appeal.expiresAt) : NaN;
+    if (!Number.isFinite(expMs) && appeal.createdAt) {
+        expMs = Date.parse(appeal.createdAt) + 24 * 60 * 60 * 1000;
+    }
+    if (!Number.isFinite(expMs)) return { expired: false, expiresAt: null, remainingMs: null };
+    const remainingMs = Math.max(0, expMs - Date.now());
+    return {
+        expired: remainingMs <= 0,
+        expiresAt: new Date(expMs).toISOString(),
+        remainingMs
+    };
 }
 
 export async function listBanAppeals(status = 'open') {
+    try { await expireOpenAppeals(); } catch (_) {}
     const st = String(status || 'open').toLowerCase();
     let appeals;
     if (st === 'all') {
@@ -1372,7 +1414,8 @@ export async function listBanAppeals(status = 'open') {
     const out = [];
     for (const a of appeals) {
         const votes = await dbAll(`SELECT * FROM appeal_votes WHERE appealId = ?`, [a.id]) || [];
-        out.push({ ...a, votes });
+        const exp = getAppealExpiryInfo(a);
+        out.push({ ...a, votes, expiresAt: exp.expiresAt || a.expiresAt || '', remainingMs: exp.remainingMs });
     }
     return out;
 }
@@ -1384,14 +1427,50 @@ export async function getBanAppeal(id) {
     return { ...a, votes };
 }
 
+
+/** Offene Einsprüche, bei denen der Admin/Master noch nicht abgestimmt hat */
+export async function listPendingAppealsForVoter(voterEmail) {
+    try { await expireOpenAppeals(); } catch (_) {}
+    const voter = String(voterEmail || '').trim().toLowerCase();
+    if (!voter) return [];
+    const open = await dbAll(`SELECT * FROM ban_appeals WHERE status = 'open' ORDER BY createdAt ASC`) || [];
+    const out = [];
+    for (const a of open) {
+        const exp = getAppealExpiryInfo(a);
+        if (exp.expired) continue;
+        const myVote = await dbGet(
+            `SELECT vote FROM appeal_votes WHERE appealId = ? AND voterEmail = ?`,
+            [a.id, voter]
+        );
+        if (myVote) continue;
+        const votes = await dbAll(`SELECT * FROM appeal_votes WHERE appealId = ?`, [a.id]) || [];
+        out.push({
+            ...a,
+            votes,
+            expiresAt: exp.expiresAt || a.expiresAt || '',
+            remainingMs: exp.remainingMs
+        });
+    }
+    return out;
+}
+
 export async function voteOnBanAppeal({ appealId, voterEmail, vote, voterRole }) {
     const id = Number(appealId);
     const voter = String(voterEmail || '').trim().toLowerCase();
     const v = String(vote || '').trim().toLowerCase();
     if (!id || !voter || !['unban', 'keep'].includes(v)) return { ok: false, error: 'invalid' };
+    try { await expireOpenAppeals(); } catch (_) {}
     const appeal = await getBanAppeal(id);
     if (!appeal) return { ok: false, error: 'not_found' };
     if (appeal.status !== 'open') return { ok: false, error: 'closed', appeal };
+    const exp = getAppealExpiryInfo(appeal);
+    if (exp.expired) {
+        await dbRun(
+            `UPDATE ban_appeals SET status = 'expired', resolvedAt = ?, resolvedBy = 'system', resolution = 'expired' WHERE id = ? AND status = 'open'`,
+            [new Date().toISOString(), id]
+        );
+        return { ok: false, error: 'expired', appeal: await getBanAppeal(id) };
+    }
     // upsert vote
     const now = new Date().toISOString();
     const existing = await dbGet(`SELECT vote FROM appeal_votes WHERE appealId = ? AND voterEmail = ?`, [id, voter]);

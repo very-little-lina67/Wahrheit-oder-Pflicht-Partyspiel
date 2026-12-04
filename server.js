@@ -82,7 +82,9 @@ import {
     createBanAppeal,
     listBanAppeals,
     getBanAppeal,
-    voteOnBanAppeal
+    voteOnBanAppeal,
+    listPendingAppealsForVoter,
+    expireOpenAppeals
 } from './database.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -2148,6 +2150,26 @@ app.get('/api/admin/appeals', async (req, res) => {
     }
 });
 
+
+app.get('/api/admin/appeals/pending', async (req, res) => {
+    try {
+        const requester = String(req.query.requester || '').trim().toLowerCase();
+        const u = await getUserByEmail(requester);
+        if (!u || !isAdminOrMaster(u.role, requester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        try { await expireOpenAppeals(); } catch (_) {}
+        const list = await listPendingAppealsForVoter(requester);
+        res.json({
+            count: list.length,
+            appeals: list,
+            voteWindowHours: 24
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 app.post('/api/admin/appeals/vote', async (req, res) => {
     try {
         const { requester, appealId, vote } = req.body || {};
@@ -2168,7 +2190,8 @@ app.post('/api/admin/appeals/vote', async (req, res) => {
             const map = {
                 closed: 'Einspruch ist bereits entschieden.',
                 not_found: 'Einspruch nicht gefunden.',
-                invalid: 'Ungültige Stimme.'
+                invalid: 'Ungültige Stimme.',
+                expired: 'Die Abstimmungsfrist (1 Tag) ist abgelaufen – der Bann bleibt bestehen.'
             };
             return res.status(400).json({ error: map[result.error] || 'Abstimmung fehlgeschlagen.', appeal: result.appeal });
         }
