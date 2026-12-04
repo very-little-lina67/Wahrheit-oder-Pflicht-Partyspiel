@@ -4,6 +4,46 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.78] - 2026-12-04
+
+### Improvements
+- **Profil-Reihenfolge:** Online-Status → **Einstellungen** → Statistiken → Badges (Einstellungen **über** den Statistiken).
+- **Regelwerk & Datenschutz** auf Stand **v2.0.78** gebracht (Ø Spielzeit, Master-XP-Vergabe, Einstellungsfenster, gespeicherte Spielsessions).
+
+### Misc
+- Version **2.0.78**; `?v=2.0.78`; SW **`wop-party-v54`**.
+
+---
+
+## [2.0.77] - 2026-12-04
+
+### Improvements
+- **Online-Status im Profil oben:** Der Block **„🟢 Online-Status“** steht jetzt **über den Statistiken** (direkt unter Avatar/Name).
+
+### Misc
+- Version **2.0.77**; `?v=2.0.77`; SW **`wop-party-v53`**.
+
+---
+
+## [2.0.76] - 2026-12-04
+
+### New Features
+- **Ø Spielzeit im Profil (`js/app.js`, `database.js`, `index.html`):**
+  - Neue Statistik **„Ø Spielzeit“** in den Profil-Statistiken.
+  - Pro beendeter Spielsession (≥ 15 s) werden Dauer und Session-Zähler gespeichert (`totalPlaySeconds`, `playSessionCount`).
+  - Anzeige als Durchschnitt (mm:ss bzw. h:mm).
+
+### Improvements
+- **Einstellungen als eigenes Fenster:**
+  - Button **„⚙️ Einstellungen“** direkt unter den Statistiken.
+  - Öffnet ein **eigenes Modal** (nicht mehr als aufklappbares Panel im Profil).
+  - **Benachrichtigungen an/aus** sind in die Einstellungen verschoben (zusammen mit Schnee & Passwort ändern).
+
+### Misc
+- Version **2.0.76**; `?v=2.0.76`; SW **`wop-party-v52`**.
+
+---
+
 ## [2.0.75] - 2026-12-04
 
 ### New Features

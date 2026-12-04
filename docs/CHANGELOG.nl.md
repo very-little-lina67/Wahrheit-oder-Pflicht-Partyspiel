@@ -4,6 +4,46 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 
 ---
 
+## [2.0.78] - 2026-12-04
+
+### Verbeteringen
+- **Profiellayout:** Online-status → **Instellingen** → Statistieken → Badges (Instellingen **boven** de statistieken).
+- **Regels & Privacy** bijgewerkt naar **v2.0.78** (gem. speeltijd, Master-XP, instellingenvenster, opgeslagen sessies).
+
+### Overig
+- Versie **2.0.78**; `?v=2.0.78`; SW **`wop-party-v54`**.
+
+---
+
+## [2.0.77] - 2026-12-04
+
+### Verbeteringen
+- **Online-status bovenaan in profiel:** Het blok **„🟢 Online-status“** staat nu **boven de statistieken** (direct onder avatar/naam).
+
+### Overig
+- Versie **2.0.77**; `?v=2.0.77`; SW **`wop-party-v53`**.
+
+---
+
+## [2.0.76] - 2026-12-04
+
+### Nieuwe functies
+- **Gemiddelde speeltijd in profiel (`js/app.js`, `database.js`, `index.html`):**
+  - Nieuwe statistiek **„Gem. speeltijd“** in de profielstatistieken.
+  - Per afgeronde sessie (≥ 15 s) worden duur en sessieteller opgeslagen (`totalPlaySeconds`, `playSessionCount`).
+  - Weergave als gemiddelde (mm:ss of h:mm).
+
+### Verbeteringen
+- **Instellingen als eigen venster:**
+  - Knop **„⚙️ Instellingen“** direct onder de statistieken.
+  - Opent een **eigen modal** (niet meer als inklapbaar paneel in het profiel).
+  - **Meldingen aan/uit** verplaatst naar Instellingen (samen met sneeuw & wachtwoord wijzigen).
+
+### Overig
+- Versie **2.0.76**; `?v=2.0.76`; SW **`wop-party-v52`**.
+
+---
+
 ## [2.0.75] - 2026-12-04
 
 ### Nieuwe functies

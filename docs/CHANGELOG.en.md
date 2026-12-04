@@ -4,6 +4,46 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.78] - 2026-12-04
+
+### Improvements
+- **Profile order:** Online status → **Settings** → Statistics → Badges (Settings **above** the statistics).
+- **Rules & Privacy** updated to **v2.0.78** (avg play time, Master XP grants, settings window, stored play sessions).
+
+### Misc
+- Version **2.0.78**; `?v=2.0.78`; SW **`wop-party-v54`**.
+
+---
+
+## [2.0.77] - 2026-12-04
+
+### Improvements
+- **Online status at top of profile:** The **“🟢 Online status”** block is now **above the statistics** (directly under avatar/name).
+
+### Misc
+- Version **2.0.77**; `?v=2.0.77`; SW **`wop-party-v53`**.
+
+---
+
+## [2.0.76] - 2026-12-04
+
+### New Features
+- **Average play time in profile (`js/app.js`, `database.js`, `index.html`):**
+  - New stat **“Avg play time”** in the profile statistics.
+  - Each finished session (≥ 15 s) stores duration and a session counter (`totalPlaySeconds`, `playSessionCount`).
+  - Shown as average (mm:ss or h:mm).
+
+### Improvements
+- **Settings as its own window:**
+  - **“⚙️ Settings”** button placed directly under the statistics.
+  - Opens a **dedicated modal** (no longer an inline expandable panel).
+  - **Notifications on/off** moved into Settings (with snow toggle & password change).
+
+### Misc
+- Version **2.0.76**; `?v=2.0.76`; SW **`wop-party-v52`**.
+
+---
+
 ## [2.0.75] - 2026-12-04
 
 ### New Features
