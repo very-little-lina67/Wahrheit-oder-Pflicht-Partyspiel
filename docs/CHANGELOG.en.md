@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.80] - 2026-12-04
+
+### Improvements
+- **Appeal voting window 1 day:** Each ban appeal can be voted on for **24 hours** after submission; then it expires and the **ban stays**.
+- **Login prompt for Admin/Master:** On login (and session restore), Admins/Masters who still need to vote see a **voting dialog** (DE/EN/NL).
+- **Remaining time** shown in the appeals list and prompt.
+
+### Misc
+- Version **2.0.80**; `?v=2.0.80`; SW **`wop-party-v56`**.
+
+---
+
 ## [2.0.79] - 2026-12-04
 
 ### New Features

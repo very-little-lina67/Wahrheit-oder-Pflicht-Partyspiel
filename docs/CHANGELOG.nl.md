@@ -4,6 +4,18 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 
 ---
 
+## [2.0.80] - 2026-12-04
+
+### Verbeteringen
+- **Bezwaar-stemming 1 dag:** Elk ban-bezwaar is **24 uur** stembaar na indiening; daarna verloopt het en **blijft de ban**.
+- **Login-prompt Admin/Master:** Bij login (en sessie-herstel) zien Admin/Master met openstaande stemmen een **stemdialog** (DE/EN/NL).
+- **Resterende tijd** in de lijst en prompt.
+
+### Overig
+- Versie **2.0.80**; `?v=2.0.80`; SW **`wop-party-v56`**.
+
+---
+
 ## [2.0.79] - 2026-12-04
 
 ### Nieuwe functies

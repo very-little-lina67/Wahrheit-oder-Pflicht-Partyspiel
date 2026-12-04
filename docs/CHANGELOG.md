@@ -4,6 +4,18 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.80] - 2026-12-04
+
+### Improvements
+- **Einspruch-Abstimmung 1 Tag:** Jeder Bann-Einspruch ist **24 Stunden** ab Einreichung abstimmbar; danach läuft er ab und der **Bann bleibt**.
+- **Login-Aufforderung Admin/Master:** Beim Login (und Session-Restore) werden Admin/Master bei offenen Einsprüchen, bei denen sie noch nicht abgestimmt haben, mit einem **Abstimmungs-Dialog** aufgefordert (Texte in DE/EN/NL).
+- Anzeige der **verbleibenden Zeit** in der Einspruchs-Liste und im Prompt.
+
+### Misc
+- Version **2.0.80**; `?v=2.0.80`; SW **`wop-party-v56`**.
+
+---
+
 ## [2.0.79] - 2026-12-04
 
 ### New Features
