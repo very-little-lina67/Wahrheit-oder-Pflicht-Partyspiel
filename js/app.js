@@ -616,6 +616,13 @@
                 adminReportResolve: "Erledigt",
                 adminReportNoOpen: "Keine offenen Meldungen.",
                 adminAppealPollQuestion: "Soll dieses Konto entsperrt werden?",
+                adminAppealDeadline: "Frist: 1 Tag",
+                adminAppealRemaining: "Verbleibend",
+                adminAppealExpired: "Abgelaufen – Bann bleibt",
+                adminAppealVotePromptTitle: "⚖️ Einspruch – bitte abstimmen",
+                adminAppealVotePromptDesc: "Offene Bann-Einsprüche warten auf deine Stimme. Die Abstimmung läuft 1 Tag ab Einreichung.",
+                adminAppealVoteLater: "Später",
+                adminAppealVoteNeeded: "Du hast noch nicht abgestimmt.",
                 adminCloseBtn: "Schließen",
                 footerDiscord: "Profil öffnen",
                 footerDiscordHint: "Questions? Message me on Discord.",
@@ -1119,6 +1126,13 @@
                 adminReportResolve: "Done",
                 adminReportNoOpen: "No open reports.",
                 adminAppealPollQuestion: "Should this account be unbanned?",
+                adminAppealDeadline: "Deadline: 1 day",
+                adminAppealRemaining: "Remaining",
+                adminAppealExpired: "Expired – ban stays",
+                adminAppealVotePromptTitle: "⚖️ Appeal – please vote",
+                adminAppealVotePromptDesc: "Open ban appeals need your vote. Voting is open for 1 day after submission.",
+                adminAppealVoteLater: "Later",
+                adminAppealVoteNeeded: "You have not voted yet.",
                 adminCloseBtn: "Close",
                 footerRules: "Rules",
                 footerImprint: "Imprint",
@@ -1611,6 +1625,13 @@
                 adminReportResolve: "Afgehandeld",
                 adminReportNoOpen: "Geen open meldingen.",
                 adminAppealPollQuestion: "Moet dit account gedeblokkeerd worden?",
+                adminAppealDeadline: "Termijn: 1 dag",
+                adminAppealRemaining: "Resterend",
+                adminAppealExpired: "Verlopen – ban blijft",
+                adminAppealVotePromptTitle: "⚖️ Bezwaar – graag stemmen",
+                adminAppealVotePromptDesc: "Open ban-bezwaren wachten op jouw stem. Stemming loopt 1 dag na indiening.",
+                adminAppealVoteLater: "Later",
+                adminAppealVoteNeeded: "Je hebt nog niet gestemd.",
                 adminCloseBtn: "Sluiten",
                 footerRules: "Regels",
                 footerImprint: "Colofon",
@@ -6011,6 +6032,11 @@ let truthCount = 0;
 
                 await loadUserDataFromCloud();
                 showLoggedInState();
+                try {
+                    if (myRole === "admin" || myRole === "master") {
+                        setTimeout(() => { try { checkPendingAppealVotes(); } catch (_) {} }, 600);
+                    }
+                } catch (_) {}
                 startOnlineHeartbeat();
                 listenForInvitations();
                 listenForDirectMessages();
@@ -6055,6 +6081,11 @@ let truthCount = 0;
                     window.wopSocket.emit("auth:identify", { email: myEmail, name: myName });
                 } catch (e) {}
             }
+            try {
+                if ((myRole === "admin" || myRole === "master") && typeof checkPendingAppealVotes === "function") {
+                    setTimeout(() => { try { checkPendingAppealVotes(); } catch (_) {} }, 800);
+                }
+            } catch (_) {}
             if (typeof registerPushSubscription === "function" && typeof Notification !== "undefined" && Notification.permission === "granted") {
                 registerPushSubscription();
             }
@@ -6961,6 +6992,88 @@ let truthCount = 0;
         }
         window.adminResolveReport = adminResolveReport;
 
+
+        function formatAppealRemaining(remainingMs, expiresAt) {
+            const t = translations[currentLang] || translations.de || {};
+            let ms = Number(remainingMs);
+            if (!Number.isFinite(ms) && expiresAt) {
+                ms = Math.max(0, Date.parse(expiresAt) - Date.now());
+            }
+            if (!Number.isFinite(ms)) return t.adminAppealDeadline || "1 day";
+            if (ms <= 0) return t.adminAppealExpired || "Expired";
+            const h = Math.floor(ms / 3600000);
+            const m = Math.floor((ms % 3600000) / 60000);
+            if (currentLang === "de") return (t.adminAppealRemaining || "Verbleibend") + ": " + h + "h " + m + "m";
+            if (currentLang === "nl") return (t.adminAppealRemaining || "Resterend") + ": " + h + "u " + m + "m";
+            return (t.adminAppealRemaining || "Remaining") + ": " + h + "h " + m + "m";
+        }
+
+        async function checkPendingAppealVotes() {
+            if (!myEmail) return;
+            if (myRole !== "admin" && myRole !== "master") return;
+            try {
+                const res = await fetch("/api/admin/appeals/pending?requester=" + encodeURIComponent(myEmail));
+                if (!res.ok) return;
+                const data = await res.json();
+                const list = (data && data.appeals) || [];
+                if (!list.length) return;
+                openAppealVotePrompt(list);
+            } catch (_) {}
+        }
+        window.checkPendingAppealVotes = checkPendingAppealVotes;
+
+        function openAppealVotePrompt(appeals) {
+            const t = translations[currentLang] || translations.de || {};
+            const modal = document.getElementById("appeal-vote-prompt-modal");
+            const listEl = document.getElementById("appeal-vote-prompt-list");
+            const title = document.getElementById("ui-appeal-vote-prompt-title");
+            const desc = document.getElementById("ui-appeal-vote-prompt-desc");
+            const closeBtn = document.getElementById("ui-appeal-vote-prompt-close");
+            if (title) title.innerText = t.adminAppealVotePromptTitle || title.innerText;
+            if (desc) desc.innerText = t.adminAppealVotePromptDesc || desc.innerText;
+            if (closeBtn) closeBtn.innerText = t.adminAppealVoteLater || "Later";
+            if (!listEl || !modal) return;
+            listEl.innerHTML = "";
+            (appeals || []).forEach(a => {
+                const id = a.id;
+                const pollQ = t.adminAppealPollQuestion || "Should this account be unbanned?";
+                const remain = formatAppealRemaining(a.remainingMs, a.expiresAt);
+                const box = document.createElement("div");
+                box.style.cssText = "background:rgba(255,255,255,0.06);padding:10px;border-radius:8px;margin-bottom:10px;font-size:12px;";
+                box.innerHTML = `
+                    <div><b>${String(a.name||"—").replace(/</g,"")}</b> <span style="color:#94a3b8;">(${String(a.email||"").replace(/</g,"")})</span></div>
+                    <div style="color:#fbbf24;font-size:11px;margin:4px 0;">⏱ ${remain}</div>
+                    <div style="color:#f87171;margin:4px 0;">${(t.appealBanReason||"Ban:")} ${String(a.banReason||"—").replace(/</g,"")}</div>
+                    <div style="color:#e2e8f0;white-space:pre-wrap;margin:6px 0;padding:6px;background:rgba(0,0,0,0.25);border-radius:6px;">${String(a.message||"").replace(/</g,"")}</div>
+                    <div style="font-weight:600;color:#fbbf24;margin:8px 0 6px 0;">${pollQ}</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                        <button type="button" class="btn-green" style="padding:6px 10px;font-size:11px;" data-vote="unban">${t.adminAppealVoteUnban || "✅ Unban"}</button>
+                        <button type="button" class="btn-danger" style="padding:6px 10px;font-size:11px;" data-vote="keep">${t.adminAppealVoteKeep || "🚫 Keep"}</button>
+                    </div>`;
+                box.querySelectorAll("button[data-vote]").forEach(btn => {
+                    btn.addEventListener("click", async () => {
+                        const vote = btn.getAttribute("data-vote");
+                        btn.disabled = true;
+                        try {
+                            await adminVoteAppeal(id, vote);
+                            box.remove();
+                            if (!listEl.children.length) closeAppealVotePrompt();
+                        } catch (_) {
+                            btn.disabled = false;
+                        }
+                    });
+                });
+                listEl.appendChild(box);
+            });
+            modal.classList.remove("hidden");
+        }
+        function closeAppealVotePrompt() {
+            const modal = document.getElementById("appeal-vote-prompt-modal");
+            if (modal) modal.classList.add("hidden");
+        }
+        window.openAppealVotePrompt = openAppealVotePrompt;
+        window.closeAppealVotePrompt = closeAppealVotePrompt;
+
         async function renderAdminAppealsList() {
             const container = document.getElementById("admin-appeals-list");
             if (!container) return;
@@ -6992,8 +7105,10 @@ let truthCount = 0;
                         return `<div style="font-size:11px;color:#94a3b8;">${String(v.voterEmail||"").replace(/</g,"")} (${v.voterRole||"?"}, ×${w}): ${lab}</div>`;
                     }).join("");
                     const pollQ = t.adminAppealPollQuestion || "Should this account be unbanned?";
+                    const remainLabel = formatAppealRemaining(a.remainingMs, a.expiresAt);
                     const html = `<div style="background:rgba(255,255,255,0.05);padding:10px;border-radius:8px;margin-bottom:10px;font-size:12px;">
                         <div><b>${(a.name || "—").replace(/</g,"")}</b> <span style="color:#94a3b8;">(${String(a.email||"").replace(/</g,"")})</span></div>
+                        <div style="color:#fbbf24;font-size:11px;margin:2px 0;">⏱ ${t.adminAppealDeadline || "1 day"} · ${remainLabel}</div>
                         <div style="color:#f87171;margin:4px 0;">${(t.appealBanReason||"Ban:")} ${String(a.banReason||"—").replace(/</g,"")}</div>
                         <div style="color:#e2e8f0;white-space:pre-wrap;margin:6px 0;padding:6px;background:rgba(0,0,0,0.25);border-radius:6px;">${String(a.message||"").replace(/</g,"")}</div>
                         <div style="font-weight:600;color:#fbbf24;margin:8px 0 4px 0;">${pollQ}</div>
@@ -7033,6 +7148,13 @@ let truthCount = 0;
                 }
                 renderAdminAppealsList();
                 try { renderAdminUserList(); } catch (_) {}
+                try {
+                    // Prompt-Liste aktualisieren falls noch offen
+                    const prompt = document.getElementById("appeal-vote-prompt-modal");
+                    if (prompt && !prompt.classList.contains("hidden")) {
+                        checkPendingAppealVotes();
+                    }
+                } catch (_) {}
             } catch (e) {
                 alert("Error");
             }
