@@ -4,6 +4,22 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 
 ---
 
+## [2.0.81] - 2026-12-05
+
+### Bugfixes
+- **Admin Delete / Ban HTTP 500 opgelost (`broadcastPresence`):** Ontbrekende helper `broadcastPresence(email, isOnline, presenceStatus)` toegevoegd in `server.js`, zodat `DELETE /api/admin/user` en `POST /api/admin/user/ban` het `social:presence`-event zonder `ReferenceError` verzenden en HTTP 200 teruggeven.
+- **Registratie-lus (`HTTP 409`) & dubbel verzenden opgelost:**
+  - Niet-geverifieerde accounts (`emailVerified = 0`, niet verbannen) blokkeren `POST /api/auth/register` niet langer permanent met HTTP 409, maar hervatten de registratie (`resumed: true`, HTTP 200) met bijgewerkte gegevens en een nieuwe verificatiecode.
+  - In-flight vergrendeling (`_registerInFlight`) en uitgeschakelde knoppen (`#ui-btn-register`, `#ui-btn-login`) toegevoegd aan `registerUser()` (`js/app.js`), en de overbodige `PUT /api/user/profile`-aanroep na registratie verwijderd.
+  - Expliciete SMTP-timeouts (8s connect/greeting, 10s socket) toegevoegd aan `nodemailer` en `sendRawTlsEmail`.
+- **Herrijzenis van verwijderde accounts voorkomen:** `PUT /api/user/profile` geeft nu HTTP 404 terug als een account niet bestaat (geen automatische aanmaak van placeholder-accounts meer) en verwijdert gevoelige velden uit het antwoord.
+- **Admin-gebruikerslijst gestabiliseerd:** `renderAdminUserList()` gebruikt een monotone request-sequence-guard tegen race-conditions, schrijft de DOM in één keer en toont een badge `Niet geverifieerd` bij `emailVerified === false`.
+
+### Overig
+- Versie **2.0.81**; `?v=2.0.81`; SW **`wop-party-v57`**.
+
+---
+
 ## [2.0.80] - 2026-12-04
 
 ### Verbeteringen

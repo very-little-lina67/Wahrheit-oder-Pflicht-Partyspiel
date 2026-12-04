@@ -26,6 +26,7 @@ import {
     generateVerificationCode,
     setVerificationCode,
     markEmailVerified,
+    updateUnverifiedRegistration,
     searchUsers,
     getAllUsers,
     getLeaderboardUsers,
@@ -217,19 +218,36 @@ function verificationExpiryIso() {
 /** Direct-TLS Fallback: Versendet E-Mails über reines Node.js tls ohne npm-Abhängigkeiten */
 function sendRawTlsEmail({ host, port, user, pass, from, to, subject, html, text }) {
     return new Promise((resolve, reject) => {
+        let settled = false;
         let timer = null;
-        const socket = tls.connect({
+        let socket = null;
+
+        const finish = (err, result) => {
+            if (settled) return;
+            settled = true;
+            if (timer) {
+                clearTimeout(timer);
+                timer = null;
+            }
+            if (err) {
+                try { if (socket) socket.destroy(); } catch (_) {}
+                reject(err);
+            } else {
+                resolve(result);
+            }
+        };
+
+        timer = setTimeout(() => {
+            finish(new Error('SMTP Timeout (10s)'));
+        }, 10000);
+
+        socket = tls.connect({
             host,
             port,
             rejectUnauthorized: false
         }, () => {
             let step = 0;
             let buffer = '';
-
-            timer = setTimeout(() => {
-                try { socket.destroy(); } catch (_) {}
-                reject(new Error('SMTP Timeout (15s)'));
-            }, 15000);
 
             socket.on('data', (chunk) => {
                 buffer += chunk.toString();
@@ -282,20 +300,16 @@ function sendRawTlsEmail({ host, port, user, pass, from, to, subject, html, text
                     socket.write(mailData);
                 } else if (step === 8 && code === 250) {
                     step = 9;
-                    socket.write('QUIT\r\n');
-                    clearTimeout(timer);
-                    resolve({ sent: true, response: lastLine });
+                    try { socket.write('QUIT\r\n'); } catch (_) {}
+                    finish(null, { sent: true, response: lastLine });
                 } else if (code >= 400) {
-                    clearTimeout(timer);
-                    try { socket.destroy(); } catch (_) {}
-                    reject(new Error(`SMTP Fehler (${code}): ${lastLine}`));
+                    finish(new Error(`SMTP Fehler (${code}): ${lastLine}`));
                 }
             });
+        });
 
-            socket.on('error', (err) => {
-                clearTimeout(timer);
-                reject(err);
-            });
+        socket.on('error', (err) => {
+            finish(err);
         });
     });
 }
@@ -332,7 +346,10 @@ async function sendAppEmail({ toEmail, subject, text, html, logTag = '[MAIL]' })
             port,
             secure,
             auth: { user, pass },
-            tls: { rejectUnauthorized: false }
+            tls: { rejectUnauthorized: false },
+            connectionTimeout: 8000,
+            greetingTimeout: 8000,
+            socketTimeout: 10000
         });
         await transporter.sendMail({ from, to: toEmail, subject, text, html });
         console.log(`${logTag} E-Mail via nodemailer an ${toEmail} gesendet.`);
@@ -569,6 +586,19 @@ function emitToUser(email, event, data) {
     });
 }
 
+/** Sendet Präsenz-Updates (Online/Offline/Status) an alle verbundenen Clients */
+function broadcastPresence(email, isOnline, presenceStatus = 'offline') {
+    if (!email) return;
+    const cleanEmail = String(email).trim().toLowerCase();
+    const normalized = normalizePresenceStatus(presenceStatus);
+    const online = Boolean(isOnline) && normalized !== 'offline';
+    io.emit('social:presence', {
+        email: cleanEmail,
+        isOnline: online,
+        presenceStatus: online ? normalized : 'offline'
+    });
+}
+
 function isUserActiveInApp(email) {
     if (!email) return false;
     const cleanEmail = String(email).trim().toLowerCase();
@@ -597,7 +627,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.0.70',
+        version: '2.0.81',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -646,12 +676,6 @@ app.post('/api/auth/register', async (req, res) => {
             return res.status(400).json({ error: validation.error });
         }
         const cleanEmail = validation.email;
-
-        const existing = await getUserByEmail(cleanEmail);
-        if (existing) {
-            return res.status(409).json({ error: 'Ein Account mit dieser E-Mail existiert bereits.' });
-        }
-
         const clientIp = getClientIp(req);
         const ipBan = await isIpBanned(clientIp);
         if (ipBan && !isMasterEmail(cleanEmail)) {
@@ -660,8 +684,52 @@ app.post('/api/auth/register', async (req, res) => {
             });
         }
 
-        const role = isMasterEmail(cleanEmail) ? 'master' : 'user';
         const finalHash = passHash || password;
+        const existing = await getUserByEmail(cleanEmail);
+        if (existing) {
+            if (existing.banned) {
+                return res.status(403).json({
+                    error: 'Dieses Konto wurde gesperrt.' + (existing.banReason ? ' Grund: ' + existing.banReason : '')
+                });
+            }
+            if (existing.emailVerified) {
+                return res.status(409).json({ error: 'Ein Account mit dieser E-Mail existiert bereits.' });
+            }
+
+            // Unverifiziertes Konto: Registrierung fortsetzen & frischen Code senden
+            const code = generateVerificationCode();
+            const expires = verificationExpiryIso();
+            const resumedUser = await updateUnverifiedRegistration(cleanEmail, {
+                name: username.trim(),
+                passHash: finalHash,
+                verificationCode: code,
+                verificationExpires: expires
+            });
+            if (clientIp) {
+                try { await updateUserLastIp(cleanEmail, clientIp); } catch (_) {}
+            }
+            const mailResult = await sendVerificationEmail(cleanEmail, code);
+            const mailSent = !!(mailResult && mailResult.sent);
+            const mailError = !mailSent
+                ? ((mailResult && (mailResult.reason || mailResult.error || mailResult.message)) || 'SMTP send failed')
+                : undefined;
+            if (!mailSent) {
+                console.warn('[VERIFY] Mail-Versand bei Fortsetzung fehlgeschlagen:', mailError);
+            }
+            return res.status(200).json({
+                success: true,
+                resumed: true,
+                needsVerification: true,
+                mailSent,
+                mailError,
+                message: mailSent
+                    ? 'Unbestätigte Registrierung fortgesetzt. Ein neuer Bestätigungscode wurde an deine E-Mail gesendet.'
+                    : 'Unbestätigte Registrierung aktualisiert, aber E-Mail konnte nicht gesendet werden. Bitte Code erneut anfordern.',
+                user: stripSensitiveUserFields(resumedUser)
+            });
+        }
+
+        const role = isMasterEmail(cleanEmail) ? 'master' : 'user';
         const code = generateVerificationCode();
         const expires = verificationExpiryIso();
         // Master-Accounts sofort verifiziert
@@ -688,7 +756,7 @@ app.post('/api/auth/register', async (req, res) => {
             if (!mailSent) {
                 // Account behalten – Nutzer kann „Code erneut senden“.
                 // Früher: Rollback → Registrierung wirkte dauerhaft kaputt bei SMTP-Problemen.
-                mailError = (mailResult && (mailResult.error || mailResult.message)) || 'SMTP send failed';
+                mailError = (mailResult && (mailResult.reason || mailResult.error || mailResult.message)) || 'SMTP send failed';
                 console.warn('[VERIFY] Mail-Versand fehlgeschlagen, Account bleibt bestehen:', mailError);
             }
         }
@@ -1226,32 +1294,12 @@ app.put('/api/user/profile', async (req, res) => {
         const { email, ...data } = req.body;
         if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
         const cleanEmail = String(email).trim().toLowerCase();
-        let user = await getUserByEmail(cleanEmail);
+        const user = await getUserByEmail(cleanEmail);
         if (!user) {
-            // Neuanlage nur mit echter E-Mail (Format + Domain + kein Wegwerf)
-            const validation = await validateRealEmail(cleanEmail);
-            if (!validation.ok) {
-                return res.status(400).json({ error: validation.error });
-            }
-            const role = isMasterEmail(cleanEmail) ? 'master' : (data.role || 'user');
-            const emailVerified = isMasterEmail(cleanEmail) ? 1 : 0;
-            const code = emailVerified ? '' : generateVerificationCode();
-            const expires = emailVerified ? '' : verificationExpiryIso();
-            user = await createUser({
-                email: cleanEmail,
-                name: data.name || 'Spieler',
-                passHash: data.passHash || 'auth_pass_placeholder',
-                role,
-                emailVerified,
-                verificationCode: code,
-                verificationExpires: expires
-            });
-            if (!emailVerified && code) {
-                await sendVerificationEmail(cleanEmail, code);
-            }
+            return res.status(404).json({ error: 'Benutzerkonto nicht gefunden.' });
         }
         const updated = await updateUserProfile(cleanEmail, data);
-        res.json({ success: true, user: updated, needsVerification: updated && !updated.emailVerified });
+        res.json({ success: true, user: stripSensitiveUserFields(updated), needsVerification: updated && !updated.emailVerified });
     } catch (err) {
         console.error('Update-Fehler:', err);
         res.status(500).json({ error: err.message });
@@ -1730,6 +1778,7 @@ app.get('/api/admin/users', async (req, res) => {
             return {
                 ...user,
                 email,
+                emailVerified: Boolean(user.emailVerified),
                 isOnline: effective !== 'offline',
                 presenceStatus: effective,
                 currentLobby: liveLobby || (liveOnline ? (user.currentLobby || '') : ''),

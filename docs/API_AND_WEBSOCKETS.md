@@ -78,8 +78,8 @@ Alle REST-Endpunkte laufen unter dem Präfix `/api`.
 
 ### 3.1 Authentifizierung & Benutzer
 - **`POST /api/auth/register`**
-  - Body: `{ email, username, password }`
-  - Legt neuen Account an (Passwort-Hash via SHA-256 / PBKDF2).
+  - Body: `{ email, username, password }` (bzw. `{ email, username, passHash }`)
+  - Legt neuen Account an (Passwort-Hash via SHA-256 / PBKDF2, HTTP `201`). Existiert bereits ein **unverifiziertes**, nicht gesperrtes Konto (`emailVerified = 0`), wird die Registrierung mit HTTP `200` (`resumed: true, needsVerification: true`) fortgesetzt und ein frischer Bestätigungscode per E-Mail versendet. Bereits verifizierte Konten liefern HTTP `409`, gesperrte Konten HTTP `403`.
 - **`POST /api/auth/login`**
   - Body: `{ email, password }`
   - Validiert Zugangsdaten, migriert ggf. alte Klartext-Passwörter.
@@ -95,7 +95,7 @@ Alle REST-Endpunkte laufen unter dem Präfix `/api`.
 - **`GET /api/user/profile?email=:email`**
   - Liefert Profildaten (XP, Coins, Badges, Items, Themes, Stats).
 - **`PUT /api/user/profile`**
-  - Aktualisiert Nutzerdaten (Fortschritt, gekaufte Items, etc.).
+  - Aktualisiert Nutzerdaten (Fortschritt, gekaufte Items, etc.) eines bestehenden Kontos und gibt das bereinigte Benutzerobjekt zurück. Existiert das Konto nicht (z. B. nach Admin-Löschung), antwortet der Endpunkt mit HTTP `404` ohne automatische Neuanlage.
 - **`GET /api/users/online`**
   - Liefert Liste der aktuell via WebSocket verbundenen Nutzer.
 - **`GET /api/users/search?q=:query`**
@@ -121,7 +121,7 @@ Alle REST-Endpunkte laufen unter dem Präfix `/api`.
   - **Payload:** `{ email, name, type, text, errorCode, analysis, meta, author }`
   - **Meta-Objekt:** Enthält automatisch erfasste Konsolenfehler (`consoleErrors`), HTTP-/Netzwerkfehler (`clientServerErrors`), Laufzeitfehler (`runtimeErrors`) sowie serverseitig korrelierte 4xx/5xx-Fehler (`serverErrors`).
 - **`GET /api/admin/users`** (Nur Admin / Master)
-  - Ruft vollständige Nutzerliste ab. Gibt aus Datenschutzgründen **keine** IP-Adressen oder IP-Hashes (`lastIp` / `ipHistory` werden nicht zurückgegeben) zurück, sondern ausschließlich `hasIp` sowie Hinweise auf Konten mit identischer IP (`sameIpAccounts`, `sameIpCount`, `sameIpLabel`).
+  - Ruft vollständige Nutzerliste inkl. Verifizierungsstatus (`emailVerified`) ab. Gibt aus Datenschutzgründen **keine** IP-Adressen oder IP-Hashes (`lastIp` / `ipHistory` werden nicht zurückgegeben) zurück, sondern ausschließlich `hasIp` sowie Hinweise auf Konten mit identischer IP (`sameIpAccounts`, `sameIpCount`, `sameIpLabel`).
 - **`PUT /api/admin/user/role`** (Nur Admin / Master)
   - Ändert die Rolle eines Nutzers.
 - **`DELETE /api/admin/user`** (Admin / Master / Eigenes Konto)

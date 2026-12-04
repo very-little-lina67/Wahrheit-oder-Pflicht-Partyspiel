@@ -4,6 +4,22 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+## [2.0.81] - 2026-12-05
+
+### Bug Fixes
+- **Admin Delete / Ban HTTP 500 behoben (`broadcastPresence`):** Fehlende Helper-Funktion `broadcastPresence(email, isOnline, presenceStatus)` in `server.js` ergänzt. `DELETE /api/admin/user` und `POST /api/admin/user/ban` senden das `social:presence`-Event nun sauber ohne `ReferenceError` und antworten zuverlässig mit HTTP 200 statt HTTP 500 nach der SQLite-Mutation.
+- **Registrierungs-Schleife (`HTTP 409`) & Double-Submit behoben:**
+  - Unbestätigte Konten (`emailVerified = 0`, nicht gebannt) blockieren erneute Registrierungsversuche auf `POST /api/auth/register` nicht mehr mit HTTP 409, sondern aktualisieren Name, Passwort-Hash sowie einen frischen 6-stelligen Verifizierungscode (`resumed: true`, HTTP 200) und versenden diesen erneut.
+  - `registerUser()` im Frontend (`js/app.js`) besitzt nun einen In-Flight-Lock (`_registerInFlight`), deaktiviert die Auth-Buttons (`#ui-btn-register`, `#ui-btn-login`) während der Anfrage und entfernt den redundanten `PUT /api/user/profile`-Aufruf nach der Registrierung.
+  - Explizite SMTP-Timeouts (8s Connect/Greeting, 10s Socket) in `nodemailer` und `sendRawTlsEmail` verhindern hängende Registrierungs-Requests.
+- **Wiederauferstehung gelöschter Konten verhindert:** `PUT /api/user/profile` legt bei fehlendem Benutzer (`!user`) keine Platzhalter-Konten (`auth_pass_placeholder`) mehr an, sondern liefert HTTP 404 und bereinigt sensible Felder aus der Antwort.
+- **Admin-Benutzerliste stabilisiert:** `renderAdminUserList()` nutzt nun einen monotonen Request-Sequence-Guard gegen Race Conditions, rendert per einmaligem `innerHTML` und zeigt ein `Unverifiziert`-Badge (`emailVerified === false`) an.
+
+### Misc
+- Version **2.0.81**; `?v=2.0.81`; SW **`wop-party-v57`**.
+
+---
+
 ## [2.0.80] - 2026-12-04
 
 ### Improvements

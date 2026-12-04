@@ -5427,7 +5427,9 @@ let truthCount = 0;
 // ==============================================================================
 // 9. BENUTZER-AUTHENTIFIZIERUNG (REGISTER / LOGIN / LOGOUT)
 // ==============================================================================
+        let _registerInFlight = false;
         async function registerUser() {
+            if (_registerInFlight) return;
             const email = document.getElementById("auth-email").value.trim().toLowerCase();
             const username = document.getElementById("auth-username").value.trim();
             const password = document.getElementById("auth-password").value.trim();
@@ -5440,9 +5442,21 @@ let truthCount = 0;
             if (!emailOk) {
                 alert(currentLang === "de"
                     ? "Bitte eine echte E-Mail-Adresse eingeben (z. B. name@domain.de)."
+                    : currentLang === "nl"
+                    ? "Voer een geldig e-mailadres in (bijv. naam@domein.nl)."
                     : "Please enter a real email address (e.g. name@domain.com).");
                 return;
             }
+
+            _registerInFlight = true;
+            const btnReg = document.getElementById("ui-btn-register");
+            const btnLog = document.getElementById("ui-btn-login");
+            const prevRegText = btnReg ? btnReg.innerText : null;
+            if (btnReg) {
+                btnReg.disabled = true;
+                btnReg.innerText = currentLang === "de" ? "Registriere..." : currentLang === "nl" ? "Registreren..." : "Registering...";
+            }
+            if (btnLog) btnLog.disabled = true;
 
             try {
                 let hashedPass = await hashPassword(password);
@@ -5455,7 +5469,21 @@ let truthCount = 0;
                 });
                 const regData = await regRes.json().catch(() => ({}));
                 if (!regRes.ok) {
-                    alert(regData.error || (currentLang === "de" ? "Registrierung fehlgeschlagen." : "Registration failed."));
+                    if (regRes.status === 409) {
+                        const baseErr = regData.error || (currentLang === "de"
+                            ? "Ein Account mit dieser E-Mail existiert bereits."
+                            : currentLang === "nl"
+                            ? "Er bestaat al een account met dit e-mailadres."
+                            : "An account with this email already exists.");
+                        const hint = currentLang === "de"
+                            ? "\nBitte logge dich ein oder nutze „Passwort vergessen?“."
+                            : currentLang === "nl"
+                            ? "\nLog in of gebruik „Wachtwoord vergeten?“."
+                            : "\nPlease log in or use \"Forgot password?\".";
+                        alert(baseErr + hint);
+                    } else {
+                        alert(regData.error || (currentLang === "de" ? "Registrierung fehlgeschlagen." : currentLang === "nl" ? "Registratie mislukt." : "Registration failed."));
+                    }
                     return;
                 }
 
@@ -5463,40 +5491,12 @@ let truthCount = 0;
                 myName = username;
                 myRole = resolveRole(email, "user");
 
-                // Profil-Daten auch über Adapter speichern (bestehender Flow)
-                try {
-                    let docRef = db.collection("users").doc(email);
-                    await docRef.set({
-                        name: username,
-                        passHash: hashedPass,
-                        role: myRole,
-                        xp: 0,
-                        coins: 50,
-                        monthlyCoins: 0,
-                        monthlyCoinsMonth: getCurrentMonthKey(),
-                        bestMonthlyCoins: 0,
-                        bestMonthlyMonth: "",
-                    bestMonthlyCoins: Number(bestMonthlyCoins) || 0,
-                    bestMonthlyMonth: bestMonthlyMonth || "",
-                        streak: 0,
-                        accessory: "",
-                        items: [],
-                        badges: [],
-                        friends: [],
-                        truthCount: 0,
-                        dareCount: 0,
-                        theme: "theme-default",
-                        isOnline: true,
-                        currentLobby: ""
-                    }, { merge: true });
-                } catch (syncErr) {
-                    console.warn("Profil-Sync nach Register:", syncErr);
-                }
-
                 if (regData.needsVerification) {
                     if (regData.mailSent === false) {
                         alert(currentLang === "de"
                             ? "Konto angelegt, aber die E-Mail mit dem Code konnte nicht gesendet werden. Bitte „Code erneut senden“ tippen oder später erneut versuchen."
+                            : currentLang === "nl"
+                            ? "Account aangemaakt, maar de verificatiemail kon niet worden verzonden. Tik op code opnieuw verzenden of probeer het later opnieuw."
                             : "Account created, but the verification email could not be sent. Please tap resend code or try again later.");
                     }
                     showEmailVerifyModal(email);
@@ -5525,7 +5525,14 @@ let truthCount = 0;
                 listenForFriendRequests();
             } catch (e) {
                 console.error("Registrierungsfehler:", e);
-                alert((currentLang === "de" ? "Fehler bei der Registrierung: " : "Registration error: ") + e.message);
+                alert((currentLang === "de" ? "Fehler bei der Registrierung: " : currentLang === "nl" ? "Registratiefout: " : "Registration error: ") + e.message);
+            } finally {
+                _registerInFlight = false;
+                if (btnReg) {
+                    btnReg.disabled = false;
+                    if (prevRegText !== null) btnReg.innerText = prevRegText;
+                }
+                if (btnLog) btnLog.disabled = false;
             }
         }
 
@@ -7490,7 +7497,9 @@ let truthCount = 0;
 
 
 
+        let _adminUserListSeq = 0;
         async function renderAdminUserList() {
+            const renderSeq = ++_adminUserListSeq;
             let container = document.getElementById("admin-user-list");
             if (!container) return;
             if (!container.children.length && !container.innerHTML.trim()) {
@@ -7523,7 +7532,8 @@ let truthCount = 0;
                     adminUserListCacheTime = Date.now();
                 }
 
-                container.innerHTML = "";
+                if (renderSeq !== _adminUserListSeq) return;
+                const rows = [];
                 users.forEach(u => {
                     let email = String(u.id || u.email || "").trim().toLowerCase();
                     let isMaster = isMasterAccount(email) || String(u.role || "").toLowerCase() === "master";
@@ -7543,6 +7553,9 @@ let truthCount = 0;
                     }
 
                     const tAdm = translations[currentLang] || translations.de || {};
+                    const unverifiedBadge = (u.emailVerified === false)
+                        ? ` <span style="background:#475569;color:#e2e8f0;padding:1px 6px;border-radius:4px;font-size:10px;">${currentLang === "de" ? "Unverifiziert" : currentLang === "nl" ? "Niet geverifieerd" : "Unverified"}</span>`
+                        : "";
                     const bannedBadge = u.banned
                         ? ` <span style="background:#dc2626;color:#fff;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:bold;">${tAdm.adminBannedLabel || "GESPERRT"}</span>`
                         : "";
@@ -7563,7 +7576,7 @@ let truthCount = 0;
                         : ` · <span style="color:#a78bfa;">⭐ ${userXpVal} XP</span>`;
                     let html = `<div style="background:rgba(255,255,255,0.05); padding:6px; border-radius:6px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:flex-start; font-size:12px; gap:8px;">
                         <div style="flex:1;min-width:0;">
-                            <b>${u.name || 'Spieler'}</b> (${maskedMail}) ${bannedBadge}${warnBadge} ${spectateBtnHtml}<br>
+                            <b>${u.name || 'Spieler'}</b> (${maskedMail}) ${unverifiedBadge}${bannedBadge}${warnBadge} ${spectateBtnHtml}<br>
                             <span style="color:#00bfff;">${roleLabel}${displayRole}</span>${xpLine} · ${statusHtml}${sameIpHtml}
                         </div>`;
                     
@@ -7632,8 +7645,9 @@ let truthCount = 0;
                     }
 
                     html += `</div>`;
-                    container.innerHTML += html;
+                    rows.push(html);
                 });
+                container.innerHTML = rows.join("");
             } catch (e) {
                 console.error("Fehler beim Abrufen der Benutzer:", e);
             }

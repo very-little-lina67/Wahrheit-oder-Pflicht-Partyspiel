@@ -4,6 +4,22 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [2.0.81] - 2026-12-05
+
+### Bug Fixes
+- **Fixed Admin Delete / Ban HTTP 500 (`broadcastPresence`):** Added missing `broadcastPresence(email, isOnline, presenceStatus)` helper in `server.js` so `DELETE /api/admin/user` and `POST /api/admin/user/ban` emit `social:presence` cleanly and return HTTP 200 instead of failing with `ReferenceError` after SQLite mutations.
+- **Fixed registration `HTTP 409` loop & double-submit:**
+  - Unverified non-banned accounts (`emailVerified = 0`) no longer cause permanent `HTTP 409` responses on `POST /api/auth/register`; instead registration resumes cleanly (`resumed: true`, HTTP 200), updating `name`, `passHash`, and issuing/sending a fresh verification code.
+  - Added an in-flight lock (`_registerInFlight`) and button disable state (`#ui-btn-register`, `#ui-btn-login`) in `registerUser()` (`js/app.js`) and removed the redundant post-register `PUT /api/user/profile` call.
+  - Added explicit SMTP timeouts (8s connect/greeting, 10s socket) in `nodemailer` and `sendRawTlsEmail` so slow SMTP never hangs registration requests.
+- **Prevented resurrection of deleted accounts:** `PUT /api/user/profile` now returns `HTTP 404` when an account does not exist instead of auto-creating placeholder users (`auth_pass_placeholder`), and strips sensitive fields from the response.
+- **Hardened Admin User List:** `renderAdminUserList()` now uses a monotonic request-sequence guard against race conditions, performs a single `innerHTML` write, and renders an `Unverified` badge when `emailVerified === false`.
+
+### Misc
+- Version **2.0.81**; `?v=2.0.81`; SW **`wop-party-v57`**.
+
+---
+
 ## [2.0.80] - 2026-12-04
 
 ### Improvements

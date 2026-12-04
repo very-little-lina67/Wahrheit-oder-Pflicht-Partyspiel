@@ -424,6 +424,19 @@ export async function markEmailVerified(email) {
     return getUserByEmail(cleanEmail);
 }
 
+/** Aktualisiert eine unbestätigte Registrierung (Name, Passwort-Hash, neuer Code), ohne verifizierte Konten zu überschreiben */
+export async function updateUnverifiedRegistration(email, { name, passHash, verificationCode = '', verificationExpires = '' }) {
+    const cleanEmail = String(email).trim().toLowerCase();
+    const now = new Date().toISOString();
+    await dbRun(
+        `UPDATE users
+         SET name = ?, passHash = ?, verificationCode = ?, verificationExpires = ?, updatedAt = ?
+         WHERE email = ? AND emailVerified = 0`,
+        [String(name || '').trim(), passHash, verificationCode || '', verificationExpires || '', now, cleanEmail]
+    );
+    return getUserByEmail(cleanEmail);
+}
+
 export async function updateUserProfile(email, data) {
     const cleanEmail = String(email).trim().toLowerCase();
     const existing = await getUserByEmail(cleanEmail);
@@ -585,7 +598,7 @@ export async function searchUsers(query, limit = 40) {
 
 export async function getAllUsers() {
     const rows = await dbAll(`
-        SELECT email, name, role, xp, coins, monthlyCoins, monthlyCoinsMonth,
+        SELECT email, name, role, emailVerified, xp, coins, monthlyCoins, monthlyCoinsMonth,
                streak, truthCount, dareCount, accessory, avatarEmote,
                isOnline, currentLobby, lastActive, createdAt, presenceStatus,
                lastIp, banned, banReason, bannedAt, bannedBy, warnCount, warnNotes
@@ -593,6 +606,7 @@ export async function getAllUsers() {
     `);
     return rows.map(r => ({
         ...r,
+        emailVerified: Boolean(r.emailVerified),
         isOnline: Boolean(r.isOnline),
         presenceStatus: normalizePresenceStatus(r.presenceStatus)
     }));
