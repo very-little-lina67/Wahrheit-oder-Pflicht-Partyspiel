@@ -1779,7 +1779,8 @@
                 "ui-stat-jokers-force-used-label": t.statJokersForceUsed || (currentLang === "de" ? "Force-Joker genutzt" : currentLang === "nl" ? "Force-jokers gebruikt" : "Force jokers used"),
                 "ui-stat-badges-label": t.statBadges || "Badges",
                 "ui-stat-items-label": t.statItems || "Items",
-                "ui-stat-themes-label": t.statThemes || "Themes"
+                "ui-stat-themes-label": t.statThemes || "Themes",
+                "ui-stat-avg-play-label": t.statAvgPlay || (currentLang === "de" ? "Ø Spielzeit" : currentLang === "nl" ? "Gem. speeltijd" : "Avg play time")
             };
             Object.entries(statLabels).forEach(([id, label]) => {
                 const el = document.getElementById(id);
@@ -2309,7 +2310,9 @@
         let unlockedBadges = [];
         /** Freigeschaltete Profil-Emojis (Shop) – speichern das Emoji-Zeichen selbst */
         let unlockedEmotes = [];
-        let truthCount = 0;
+                let totalPlaySeconds = 0;
+        let playSessionCount = 0;
+let truthCount = 0;
         let dareCount = 0;
         /** Verbrauchbare Joker (müssen im Shop gekauft werden) */
         let jokerSkipCount = 0;   // eigene Aufgabe überspringen
@@ -2678,6 +2681,8 @@
                     themes: Array.isArray(unlockedThemes) ? unlockedThemes : [],
                     badges: Array.isArray(unlockedBadges) ? unlockedBadges : [],
                     emotes: Array.isArray(unlockedEmotes) ? unlockedEmotes : [],
+                    totalPlaySeconds: totalPlaySeconds,
+                    playSessionCount: playSessionCount,
                     truthCount: truthCount,
                     dareCount: dareCount,
                     jokerSkip: jokerSkipCount,
@@ -2753,6 +2758,8 @@
                 d.badges = backup.badges;
                 d.emotes = backup.emotes;
                 d.truthCount = backup.truthCount;
+                if (backup.totalPlaySeconds != null) d.totalPlaySeconds = backup.totalPlaySeconds;
+                if (backup.playSessionCount != null) d.playSessionCount = backup.playSessionCount;
                 d.dareCount = backup.dareCount;
                 d.jokerSkip = backup.jokerSkip;
                 d.jokerForce = backup.jokerForce;
@@ -2862,6 +2869,8 @@
                     unlockedBadges = Array.isArray(data.badges) ? data.badges : [];
                     unlockedEmotes = Array.isArray(data.emotes) ? data.emotes.filter(Boolean) : [];
                     truthCount = numOr(data.truthCount, 0);
+                    totalPlaySeconds = numOr(data.totalPlaySeconds, 0);
+                    playSessionCount = numOr(data.playSessionCount, 0);
                     dareCount = numOr(data.dareCount, 0);
                     jokerSkipCount = numOr(data.jokerSkip, 0);
                     jokerForceCount = numOr(data.jokerForce, 0);
@@ -2969,6 +2978,8 @@
                         unlockedEmotes = union(unlockedEmotes, remote.emotes);
                         truthCount = Math.max(numOr(truthCount, 0), numOr(remote.truthCount, 0));
                         dareCount = Math.max(numOr(dareCount, 0), numOr(remote.dareCount, 0));
+                        totalPlaySeconds = Math.max(numOr(totalPlaySeconds, 0), numOr(remote.totalPlaySeconds, 0));
+                        playSessionCount = Math.max(numOr(playSessionCount, 0), numOr(remote.playSessionCount, 0));
                         jokersUsedSkip = Math.max(numOr(jokersUsedSkip, 0), numOr(remote.jokersUsedSkip, 0));
                         jokersUsedForce = Math.max(numOr(jokersUsedForce, 0), numOr(remote.jokersUsedForce, 0));
                         // Login-Streak: nur mergen wenn gleicher Login-Tag, sonst neuerer Stand gewinnt
@@ -3002,6 +3013,8 @@
                     emotes: unlockedEmotes,
                     truthCount: truthCount,
                     dareCount: dareCount,
+                    totalPlaySeconds: totalPlaySeconds,
+                    playSessionCount: playSessionCount,
                     jokerSkip: jokerSkipCount,
                     jokerForce: jokerForceCount,
                     jokersUsedSkip: jokersUsedSkip,
@@ -3657,6 +3670,22 @@
             setStat("stat-badges", (unlockedBadges || []).length);
             setStat("stat-items", (unlockedItems || []).length);
             setStat("stat-themes", (unlockedThemes || []).length);
+            // Ø Spielzeit
+            const avgEl = document.getElementById("stat-avg-play");
+            if (avgEl) {
+                const sessions = Math.max(0, Number(playSessionCount) || 0);
+                const totalSec = Math.max(0, Number(totalPlaySeconds) || 0);
+                if (sessions > 0 && totalSec > 0) {
+                    const avg = Math.floor(totalSec / sessions);
+                    avgEl.innerText = (typeof formatPlayDuration === "function" ? formatPlayDuration(avg) : formatTimer(avg));
+                } else {
+                    avgEl.innerText = "—";
+                }
+            }
+            const avgLabel = document.getElementById("ui-stat-avg-play-label");
+            if (avgLabel) {
+                avgLabel.innerText = currentLang === "de" ? "Ø Spielzeit" : currentLang === "nl" ? "Gem. speeltijd" : "Avg play time";
+            }
 
             const nameEl = document.getElementById("profile-display-name");
             if (nameEl) nameEl.innerText = myName || "";
@@ -3968,7 +3997,7 @@
         function closeProfileModal() {
             const modal = document.getElementById("profile-modal");
             if (modal) modal.classList.add("hidden");
-            try { toggleProfileSettingsPanel(false); } catch (_) {}
+            try { closeSettingsModal(); } catch (_) {}
             setBottomNavActive(null);
             clearActivePage();
         }
@@ -4883,28 +4912,54 @@
         }
         window.changeUserPassword = changeUserPassword;
 
-        function toggleProfileSettingsPanel(forceOpen) {
-            const panel = document.getElementById("profile-settings-panel");
+        function openSettingsModal() {
+            const modal = document.getElementById("settings-modal");
             const btn = document.getElementById("ui-settings-open-btn");
-            const chev = document.getElementById("ui-settings-chevron");
-            if (!panel) return;
+            if (!modal) return;
+            modal.classList.remove("hidden");
+            if (btn) {
+                btn.setAttribute("aria-expanded", "true");
+                btn.classList.add("settings-open");
+            }
+            try { updateSnowToggleUI(); } catch (_) {}
+            try { updateNotifSettingsUI(); } catch (_) {}
+            const mailInp = document.getElementById("pw-change-email");
+            if (mailInp) mailInp.value = myEmail || "";
+            // i18n titles
+            try {
+                const de = currentLang === "de";
+                const nl = currentLang === "nl";
+                const title = document.getElementById("ui-settings-modal-title");
+                if (title) title.innerText = de ? "⚙️ Einstellungen" : nl ? "⚙️ Instellingen" : "⚙️ Settings";
+                const desc = document.getElementById("ui-settings-desc");
+                if (desc) desc.innerText = de ? "Darstellung, Benachrichtigungen & Passwort" : nl ? "Weergave, meldingen & wachtwoord" : "Appearance, notifications & password";
+                const closeBtn = document.getElementById("ui-settings-close-btn");
+                if (closeBtn) closeBtn.innerText = de ? "Schließen" : nl ? "Sluiten" : "Close";
+                const head = document.getElementById("ui-settings-head");
+                if (head) head.innerText = de ? "⚙️ Einstellungen" : nl ? "⚙️ Instellingen" : "⚙️ Settings";
+            } catch (_) {}
+        }
+        function closeSettingsModal() {
+            const modal = document.getElementById("settings-modal");
+            const btn = document.getElementById("ui-settings-open-btn");
+            if (modal) modal.classList.add("hidden");
+            if (btn) {
+                btn.setAttribute("aria-expanded", "false");
+                btn.classList.remove("settings-open");
+            }
+            try { resetPasswordChangeForm(); } catch (_) {}
+        }
+        /** Rückwärtskompatibel: Panel-Toggle öffnet/schließt jetzt das Einstellungs-Fenster */
+        function toggleProfileSettingsPanel(forceOpen) {
+            const modal = document.getElementById("settings-modal");
             let open;
             if (typeof forceOpen === "boolean") open = forceOpen;
-            else open = panel.classList.contains("hidden");
-            panel.classList.toggle("hidden", !open);
-            if (btn) {
-                btn.setAttribute("aria-expanded", open ? "true" : "false");
-                btn.classList.toggle("settings-open", open);
-            }
-            if (chev) chev.textContent = open ? "▴" : "▾";
-            if (open) {
-                try { updateSnowToggleUI(); } catch (_) {}
-                const mailInp = document.getElementById("pw-change-email");
-                if (mailInp) mailInp.value = myEmail || "";
-            } else {
-                try { resetPasswordChangeForm(); } catch (_) {}
-            }
+            else open = !(modal && !modal.classList.contains("hidden"));
+            if (open) openSettingsModal();
+            else closeSettingsModal();
         }
+        window.openSettingsModal = openSettingsModal;
+        window.closeSettingsModal = closeSettingsModal;
         window.toggleProfileSettingsPanel = toggleProfileSettingsPanel;
         function updateSnowToggleUI() {
             const btn = document.getElementById("ui-snow-toggle");
@@ -7382,6 +7437,8 @@
                 unlockedThemes = [];
                 unlockedBadges = [];
                 unlockedEmotes = [];
+                totalPlaySeconds = 0;
+                playSessionCount = 0;
                 truthCount = 0;
                 dareCount = 0;
                 jokerSkipCount = 0;
@@ -9761,6 +9818,19 @@
             return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
         }
 
+        /** Lesbare Spieldauer: mm:ss oder h:mm */
+        function formatPlayDuration(sec) {
+            sec = Math.max(0, Math.floor(Number(sec) || 0));
+            if (sec < 3600) {
+                const m = Math.floor(sec / 60);
+                const s = sec % 60;
+                return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+            }
+            const h = Math.floor(sec / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            return h + ":" + String(m).padStart(2, "0") + "h";
+        }
+
         function getRoundElapsedSeconds() {
             if (!roundTimerStart) return 0;
             return Math.max(0, Math.floor((Date.now() - roundTimerStart) / 1000));
@@ -9799,7 +9869,26 @@
             updateRoundTimerDisplay();
         }
 
-        function resetSessionStats() {
+        
+        /** Session-Spielzeit in Profil-Durchschnitt übernehmen (einmal pro Session) */
+        let _sessionPlayRecorded = false;
+        async function recordSessionPlayTime() {
+            if (_sessionPlayRecorded) return;
+            const elapsed = Math.max(0, (Number(sessionPlaySeconds) || 0) + (typeof getRoundElapsedSeconds === "function" ? getRoundElapsedSeconds() : 0));
+            if (elapsed < 15) return; // unter 15s ignorieren (kurz reingehüpft)
+            _sessionPlayRecorded = true;
+            totalPlaySeconds = Math.max(0, Number(totalPlaySeconds) || 0) + elapsed;
+            playSessionCount = Math.max(0, Number(playSessionCount) || 0) + 1;
+            try {
+                if (typeof saveUserDataToCloud === "function") await saveUserDataToCloud();
+                else if (typeof saveProgressBackup === "function") saveProgressBackup();
+            } catch (e) {}
+            try {
+                if (typeof fillProfileStats === "function") fillProfileStats();
+            } catch (e) {}
+        }
+
+function resetSessionStats() {
             sessionTruth = 0;
             sessionDare = 0;
             sessionXp = 0;
@@ -9807,6 +9896,7 @@
             sessionJokers = 0;
             sessionPeakStreak = 0;
             sessionPlaySeconds = 0;
+            _sessionPlayRecorded = false;
             stopRoundTimer(false);
             const el = document.getElementById("hud-round-timer");
             if (el) el.innerText = "00:00";
@@ -9881,6 +9971,7 @@
             const closeBtn = document.getElementById("ui-round-stats-close");
             if (closeBtn) closeBtn.innerText = "OK";
 
+            try { recordSessionPlayTime(); } catch (e) {}
             modal.classList.remove("hidden");
             return true;
         }
@@ -9912,6 +10003,7 @@
         }
 
         function _doLeaveLobbyCleanup() {
+            try { recordSessionPlayTime(); } catch (e) {}
             stopRoundTimer(true);
             leavingLobbyManually = true;
             stopReconnectTimer();
