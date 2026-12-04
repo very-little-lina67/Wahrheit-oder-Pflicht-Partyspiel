@@ -6810,6 +6810,84 @@
         window.adminBanUser = adminBanUser;
         window.adminUnbanUser = adminUnbanUser;
 
+        async function adminGrantXp(email) {
+            if (myRole !== "master") {
+                alert(currentLang === "de" ? "Nur Master dürfen XP vergeben." : currentLang === "nl" ? "Alleen Master mogen XP geven." : "Only Master accounts can grant XP.");
+                return;
+            }
+            const clean = String(email || "").trim().toLowerCase();
+            if (!clean) return;
+            const safeId = clean.replace(/[^a-z0-9]/gi, "_");
+            const input = document.getElementById("xp-grant-" + safeId);
+            let amount = input ? Number(input.value) : NaN;
+            if (!Number.isFinite(amount) || amount === 0) {
+                const promptMsg = currentLang === "de"
+                    ? "XP-Betrag eingeben (positiv = geben, negativ = abziehen):"
+                    : currentLang === "nl"
+                    ? "XP-bedrag invoeren (positief = geven, negatief = aftrekken):"
+                    : "Enter XP amount (positive = grant, negative = remove):";
+                const raw = prompt(promptMsg, "50");
+                if (raw === null) return;
+                amount = Number(raw);
+            }
+            amount = Math.trunc(amount);
+            if (!Number.isFinite(amount) || amount === 0) {
+                alert(currentLang === "de" ? "Ungültiger XP-Betrag." : currentLang === "nl" ? "Ongeldig XP-bedrag." : "Invalid XP amount.");
+                return;
+            }
+            if (Math.abs(amount) > 100000) {
+                alert(currentLang === "de" ? "Maximal ±100000 XP pro Aktion." : "Max ±100000 XP per action.");
+                return;
+            }
+            const confirmMsg = currentLang === "de"
+                ? `Wirklich ${amount > 0 ? "+" : ""}${amount} XP an ${clean} vergeben?`
+                : currentLang === "nl"
+                ? `Echt ${amount > 0 ? "+" : ""}${amount} XP aan ${clean} geven?`
+                : `Really grant ${amount > 0 ? "+" : ""}${amount} XP to ${clean}?`;
+            if (!await customConfirm(confirmMsg)) return;
+            try {
+                const requester = String(myEmail || localStorage.getItem("wop_user_email_v6") || "").trim().toLowerCase();
+                const res = await fetch("/api/admin/user/grant-xp", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ requester, email: clean, amount })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    alert((data && data.error) || (currentLang === "de" ? "XP-Vergabe fehlgeschlagen." : "XP grant failed."));
+                    return;
+                }
+                adminUserListCache = null;
+                adminUserListCacheTime = 0;
+                if (typeof showAppNotification === "function") {
+                    try {
+                        showAppNotification(
+                            currentLang === "de" ? "XP vergeben" : currentLang === "nl" ? "XP gegeven" : "XP granted",
+                            `${clean}: ${data.xpGain > 0 ? "+" : ""}${data.xpGain} → ${data.xp} XP`
+                        );
+                    } catch (e) {}
+                } else {
+                    alert(`${clean}: ${data.xpGain > 0 ? "+" : ""}${data.xpGain} XP → total ${data.xp}`);
+                }
+                // Wenn Master sich selbst XP gibt, lokalen Stand anpassen
+                if (clean === String(myEmail || "").trim().toLowerCase()) {
+                    userXP = Number(data.xp) || userXP;
+                    if (typeof updateHUD === "function") updateHUD();
+                    if (typeof updateProfileStats === "function") updateProfileStats();
+                    else if (typeof refreshProfileUI === "function") refreshProfileUI();
+                    if (typeof saveUserDataToCloud === "function") {
+                        try { await saveUserDataToCloud(); } catch (e) {}
+                    }
+                }
+                if (input) input.value = "";
+                renderAdminUserList();
+            } catch (e) {
+                alert(currentLang === "de" ? "Netzwerkfehler bei XP-Vergabe." : "Network error while granting XP.");
+            }
+        }
+        window.adminGrantXp = adminGrantXp;
+
+
 
         async function renderAdminUserList() {
             let container = document.getElementById("admin-user-list");
@@ -6876,10 +6954,16 @@
                     const sameIpHtml = sameIp.length
                         ? `<br><span style="color:#fbbf24;font-size:10px;">${tAdm.adminSameIpAs || sameIpDefault}: ${String(sameLabel).replace(/</g,"")}${sameIp.some(a => a.banned) ? " 🚫" : ""}</span>`
                         : "";
+                    const userXpVal = Number(u.xp) || 0;
+                    const xpLine = currentLang === "de"
+                        ? ` · <span style="color:#a78bfa;">⭐ ${userXpVal} XP</span>`
+                        : currentLang === "nl"
+                        ? ` · <span style="color:#a78bfa;">⭐ ${userXpVal} XP</span>`
+                        : ` · <span style="color:#a78bfa;">⭐ ${userXpVal} XP</span>`;
                     let html = `<div style="background:rgba(255,255,255,0.05); padding:6px; border-radius:6px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:flex-start; font-size:12px; gap:8px;">
                         <div style="flex:1;min-width:0;">
                             <b>${u.name || 'Spieler'}</b> (${maskedMail}) ${bannedBadge}${warnBadge} ${spectateBtnHtml}<br>
-                            <span style="color:#00bfff;">${roleLabel}${displayRole}</span> · ${statusHtml}${sameIpHtml}
+                            <span style="color:#00bfff;">${roleLabel}${displayRole}</span>${xpLine} · ${statusHtml}${sameIpHtml}
                         </div>`;
                     
                     // Feste Master-E-Mails sind unveränderlich.
@@ -6909,6 +6993,12 @@
                         const masterOption = (myRole === "master")
                             ? `<option value="master" ${displayRole==='master'?'selected':''}>Master</option>`
                             : "";
+                        const xpGrantHtml = (myRole === "master")
+                            ? `<div style="display:flex;gap:4px;align-items:center;margin-top:2px;">
+                                <input type="number" id="xp-grant-${email.replace(/[^a-z0-9]/gi,'_')}" placeholder="XP" style="width:64px;padding:2px 4px;font-size:10px;border-radius:4px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.35);color:#fff;" title="${currentLang==='de'?'XP vergeben (positiv/negativ)':currentLang==='nl'?'XP geven (positief/negatief)':'Grant XP (pos/neg)'}">
+                                <button type="button" style="padding:2px 6px;font-size:10px;background:#7c3aed;color:#fff;border:none;border-radius:4px;cursor:pointer;" onclick="adminGrantXp('${email}')">${currentLang==='de'?'XP +':currentLang==='nl'?'XP +':'XP +'}</button>
+                               </div>`
+                            : "";
                         html += `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
                             <div style="display:flex;gap:4px;align-items:center;">
                                 <select onchange="changeUserRole('${email}', this.value)" style="padding:3px; font-size:11px; width:auto; margin:0;">
@@ -6919,7 +7009,18 @@
                                 </select>
                                 <button class="btn-danger" style="padding:3px 6px; font-size:10px; margin:0;" onclick="deleteUser('${email}')">X</button>
                             </div>
+                            ${xpGrantHtml}
                             <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;">${modBtns}</div>
+                        </div>`;
+                    } else if (myRole === "master") {
+                        // Master darf auch bei nicht-modifizierbaren Einträgen (z. B. festem Master) XP an andere vergeben – außer an sich selbst über canModify-Pfad
+                        const safeId = email.replace(/[^a-z0-9]/gi,'_');
+                        html += `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                            <div style="display:flex;gap:4px;align-items:center;">
+                                <input type="number" id="xp-grant-${safeId}" placeholder="XP" style="width:64px;padding:2px 4px;font-size:10px;border-radius:4px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.35);color:#fff;">
+                                <button type="button" style="padding:2px 6px;font-size:10px;background:#7c3aed;color:#fff;border:none;border-radius:4px;cursor:pointer;" onclick="adminGrantXp('${email}')">XP +</button>
+                            </div>
+                            ${modBtns ? `<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;">${modBtns}</div>` : (isMaster ? `<span style="color:#ff0055; font-weight:bold;">👑</span>` : "")}
                         </div>`;
                     } else if (isMaster) {
                         html += `<span style="color:#ff0055; font-weight:bold;">👑</span>`;
