@@ -74,7 +74,8 @@ import {
     warnUser,
     getUsersByIp,
     getIpBanList,
-    claimAdventReward
+    claimAdventReward,
+    grantUserXp
 } from './database.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -1972,6 +1973,46 @@ app.post('/api/admin/user/unban', async (req, res) => {
         const updated = await unbanUser(cleanEmail, alsoIp);
         if (!updated) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
         res.json({ success: true, user: { email: updated.email, banned: false } });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Master-only: XP an einen Benutzer vergeben (positiv oder negativ)
+app.post('/api/admin/user/grant-xp', async (req, res) => {
+    try {
+        const { requester, email, amount } = req.body || {};
+        const cleanRequester = String(requester || '').trim().toLowerCase();
+        const cleanEmail = String(email || '').trim().toLowerCase();
+        const delta = Math.trunc(Number(amount));
+        if (!cleanRequester || !cleanEmail) {
+            return res.status(400).json({ error: 'Requester und E-Mail erforderlich.' });
+        }
+        if (!Number.isFinite(delta) || delta === 0) {
+            return res.status(400).json({ error: 'Gültiger XP-Betrag (ungleich 0) erforderlich.' });
+        }
+        if (Math.abs(delta) > 100000) {
+            return res.status(400).json({ error: 'XP-Betrag zu groß (max. ±100000 pro Aktion).' });
+        }
+        const u = await getUserByEmail(cleanRequester);
+        const reqIsMaster = isMasterEmail(cleanRequester) || String(u?.role || '').toLowerCase() === 'master';
+        if (!u || !reqIsMaster) {
+            return res.status(403).json({ error: 'Nur Master-Accounts dürfen XP vergeben.' });
+        }
+        const result = await grantUserXp(cleanEmail, delta);
+        if (!result.ok) {
+            if (result.error === 'not_found') {
+                return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+            }
+            return res.status(400).json({ error: result.error || 'XP-Vergabe fehlgeschlagen.' });
+        }
+        res.json({
+            success: true,
+            email: result.email,
+            xpGain: result.xpGain,
+            xp: result.xp,
+            previousXp: result.previousXp
+        });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }

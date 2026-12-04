@@ -1205,3 +1205,36 @@ export async function claimAdventReward(email, dayKey) {
     const updated = await getUserByEmail(cleanEmail);
     return { ok: true, xpGain, xp: Number(updated.xp) || newXp, adventClaimDate: key };
 }
+
+/**
+ * Master-only: XP an einen Account vergeben (oder abziehen).
+ * amount kann positiv oder negativ sein; XP fällt nie unter 0.
+ */
+export async function grantUserXp(email, amount) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const delta = Math.trunc(Number(amount));
+    if (!cleanEmail || !Number.isFinite(delta) || delta === 0) {
+        return { ok: false, error: 'invalid' };
+    }
+    // Sicherheit: einzelne Vergabe begrenzen
+    if (Math.abs(delta) > 100000) {
+        return { ok: false, error: 'amount_too_large' };
+    }
+    const user = await getUserByEmail(cleanEmail);
+    if (!user) return { ok: false, error: 'not_found' };
+    const prevXp = Math.max(0, Number(user.xp) || 0);
+    const newXp = Math.max(0, prevXp + delta);
+    const now = new Date().toISOString();
+    await dbRun(
+        `UPDATE users SET xp = ?, updatedAt = ? WHERE email = ?`,
+        [newXp, now, cleanEmail]
+    );
+    const updated = await getUserByEmail(cleanEmail);
+    return {
+        ok: true,
+        email: cleanEmail,
+        xpGain: newXp - prevXp,
+        xp: Number(updated?.xp) || newXp,
+        previousXp: prevXp
+    };
+}
