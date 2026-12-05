@@ -1,6 +1,27 @@
-# Changelog: Truth or Dare Party Game
+# Changelog: Truth or Dare
 
-All notable changes to this project are documented in this file.
+
+## [2.0.84] - 2026-12-05
+
+### Bug Fixes
+- **Player status reachable:** Status panel moved **above** the live chat; settings modal higher z-index and scrollable (bladder/pipi, energy, etc. selectable again on mobile).
+- **Duplicate lobby chat messages:** With WebSocket connected, host no longer re-processes lobby messages via the legacy Firebase/shim path; host `sendData` skips second `handleIncomingData` for chat already shown locally.
+
+### Misc
+- Version **2.0.84**; SW **`wop-party-v60`**.
+
+---
+
+## [2.0.83] - 2026-12-05
+
+### Bug Fixes
+- **Feedback submit fixed:** `submitFeedback()` still used Firebase; switched to `POST /api/feedback` (SQLite). Removed Firebase fallbacks in admin feedback list/delete.
+
+### New Features
+- **Admin application process:** Users can apply for Admin with a multi-question form. Existing Admins/Masters vote (Master vote weight 2). Poll runs **3 days** or until **all** staff have voted. On approval the applicant role is set to `admin`. New DB tables and API endpoints; Admin panel tab **Applications**.
+
+### Misc
+- Version **2.0.83**; SW **wop-party-v59**.
 
 ---
 

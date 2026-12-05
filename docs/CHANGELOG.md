@@ -4,6 +4,39 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 
 ---
 
+
+## [2.0.84] - 2026-12-05
+
+### Bug Fixes
+- **Spieler-Status erreichbar (`index.html`, `css/style.css`):** Das Panel **📊 Spieler-Status** (Pipi/Blase, Horny, Alkohol, Durst, Energie) lag unter dem Chat und war auf dem Handy kaum erreichbar. Panel steht jetzt **über dem Live-Chat**. Status-Einstellungs-Modal mit höherem `z-index` (10085), Scrollbarkeit und besserer Positionierung.
+- **Doppelte Chat-Nachrichten in Lobbies (`js/app.js`):** Bei aktivem WebSocket verarbeitet der Host Lobby-Messages nicht mehr zusätzlich über den alten Firebase-/Shim-Pfad. Host-`sendData` ruft für `CHAT_MSG`/`PRIVATE_MSG` kein zweites `handleIncomingData` mehr auf (Nachricht wurde schon lokal gerendert). Deduplizierung über `chatSeenIds` gehärtet.
+
+### Misc
+- Version **2.0.84**; `?v=2.0.84`; SW **`wop-party-v60`**.
+
+---
+
+## [2.0.83] - 2026-12-05
+
+### Bug Fixes
+- **Feedback-Senden repariert (`js/app.js`):** `submitFeedback()` nutzte noch den alten Firebase-Pfad (`db.collection("feedback").add`). Umgestellt auf `POST /api/feedback` (SQLite). Firebase-Fallback in `renderAdminFeedbackList` und `deleteFeedback` entfernt – nur noch REST/SQLite.
+
+### New Features
+- **Admin-Bewerbungsverfahren:**
+  - Eingeloggte Nutzer (nicht Admin/Master, nicht gebannt) können sich über ein Formular mit mehreren Fragen als **Admin** bewerben.
+  - Fragen (DE/EN/NL): Motivation, Spielerfahrung, Moderationserfahrung, Umgang mit toxischen Spielern, Verfügbarkeit, Regelakzeptanz.
+  - Neue DB-Tabellen: `admin_applications`, `application_votes`.
+  - API: `POST /api/admin/applications`, `GET /api/admin/applications`, `GET /api/admin/applications/pending`, `POST /api/admin/applications/vote`.
+  - **Abstimmung** durch bestehende Admins und Masters (Master-Stimme Gewicht 2, Admin Gewicht 1).
+  - Umfrage läuft **3 Tage** oder **bis alle** Admins/Masters abgestimmt haben – danach automatische Entscheidung (Mehrheit; bei Gleichstand Ablehnung).
+  - Bei Annahme wird die Rolle des Bewerbers automatisch auf `admin` gesetzt.
+  - Admin-Panel: neuer Tab **Bewerbungen**; Prompt für offene Stimmen analog zu Einsprüchen.
+
+### Misc
+- Version **2.0.83**; `?v=2.0.83`; SW **`wop-party-v59`**.
+
+---
+
 ## [2.0.82] - 2026-12-05
 
 ### Bug Fixes

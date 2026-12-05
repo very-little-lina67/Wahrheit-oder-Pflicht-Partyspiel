@@ -4,6 +4,39 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 
 ---
 
+
+## [2.0.84] - 2026-12-05
+
+### Bugfixes
+- **Spelerstatus bereikbaar:** Statuspaneel verplaatst **boven** de live-chat; instellingen-modal met hoger z-index en scrollbaar (pipi/blaas, energie enz. weer selecteerbaar op mobiel).
+- **Dubbele chatberichten in lobbies:** Met actieve WebSocket verwerkt de host lobby-berichten niet meer via het oude Firebase/shim-pad; host-`sendData` slaat tweede `handleIncomingData` over voor lokaal al getoonde chat.
+
+### Overig
+- Versie **2.0.84**; SW **`wop-party-v60`**.
+
+---
+
+## [2.0.83] - 2026-12-05
+
+### Bugfixes
+- **Feedback verzenden gerepareerd (`js/app.js`):** `submitFeedback()` gebruikte nog het oude Firebase-pad (`db.collection("feedback").add`). Omgezet naar `POST /api/feedback` (SQLite). Firebase-fallback in `renderAdminFeedbackList` en `deleteFeedback` verwijderd – alleen nog REST/SQLite.
+
+### Nieuwe functies
+- **Admin-sollicitatieprocedure:**
+  - Ingelogde gebruikers (geen Admin/Master, niet verbannen) kunnen via een formulier met meerdere vragen solliciteren als **Admin**.
+  - Vragen (DE/EN/NL): motivatie, speelervaring, moderatie-ervaring, omgaan met toxische spelers, beschikbaarheid, regels accepteren.
+  - Nieuwe DB-tabellen: `admin_applications`, `application_votes`.
+  - API: `POST /api/admin/applications`, `GET /api/admin/applications`, `GET /api/admin/applications/pending`, `POST /api/admin/applications/vote`.
+  - **Stemming** door bestaande Admins en Masters (Master-stem gewicht 2, Admin gewicht 1).
+  - Peiling loopt **3 dagen** of **tot alle** Admins/Masters hebben gestemd – daarna automatische beslissing (meerderheid; bij gelijke stand afwijzing).
+  - Bij goedkeuring wordt de rol van de sollicitant automatisch op `admin` gezet.
+  - Admin-panel: nieuw tabblad **Sollicitaties**; prompt voor openstaande stemmen vergelijkbaar met bezwaarschriften.
+
+### Overig
+- Versie **2.0.83**; `?v=2.0.83`; SW **`wop-party-v59`**.
+
+---
+
 ## [2.0.82] - 2026-12-05
 
 ### Bugfixes
