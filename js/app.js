@@ -592,7 +592,28 @@
                 reportReasonSpam: "Spam / Werbung",
                 reportReasonInappropriate: "Unangemessenes Verhalten",
                 reportReasonOther: "Sonstiges",
-                appealTitle: "⚖️ Einspruch einlegen",
+                
+                adminTabApplications: "📋 Bewerbungen",
+                adminApplicationsHead: "📋 Admin-Bewerbungen",
+                adminApplicationsDesc: "Abstimmung läuft 3 Tage oder bis alle Admins/Masters abgestimmt haben. Master-Stimme zählt doppelt.",
+                adminAppApprove: "Annehmen",
+                adminAppReject: "Ablehnen",
+                adminAppNoOpen: "Keine offenen Bewerbungen.",
+                adminAppVotePromptTitle: "📋 Admin-Bewerbung – bitte abstimmen",
+                adminAppVotePromptDesc: "Offene Bewerbungen brauchen deine Stimme. Frist: 3 Tage oder bis alle abgestimmt haben.",
+                adminApplyBtn: "📋 Als Admin bewerben",
+                adminApplyTitle: "📋 Als Admin bewerben",
+                adminApplyDesc: "Beantworte die Fragen. Admins und Masters stimmen ab (max. 3 Tage).",
+                adminApplySuccess: "Bewerbung eingereicht. Entscheidung folgt nach der Abstimmung.",
+                adminApplyFail: "Bewerbung fehlgeschlagen.",
+                adminApplyNeedAnswers: "Bitte alle Fragen beantworten und die Regeln akzeptieren.",
+                aaQ1: "1. Warum möchtest du Admin werden?",
+                aaQ2: "2. Seit wann spielst du aktiv / wie viele Spiele?",
+                aaQ3: "3. Erfahrung mit Moderation oder Community-Management?",
+                aaQ4: "4. Wie würdest du mit einem toxischen Spieler umgehen?",
+                aaQ5: "5. Verfügbarkeit (Stunden pro Woche)?",
+                aaQ6: "Ich akzeptiere die Regeln und behandle Moderationsdaten vertraulich.",
+appealTitle: "⚖️ Einspruch einlegen",
                 appealDesc: "Dein Konto ist gesperrt. Du kannst einen Einspruch einreichen. Admins und Master stimmen ab.",
                 appealMsgLabel: "Deine Begründung",
                 appealSubmit: "Einspruch senden",
@@ -1102,7 +1123,28 @@
                 reportReasonSpam: "Spam / ads",
                 reportReasonInappropriate: "Inappropriate behavior",
                 reportReasonOther: "Other",
-                appealTitle: "⚖️ File an appeal",
+                
+                adminTabApplications: "📋 Applications",
+                adminApplicationsHead: "📋 Admin applications",
+                adminApplicationsDesc: "Voting lasts 3 days or until all Admins/Masters have voted. Master vote counts double.",
+                adminAppApprove: "Approve",
+                adminAppReject: "Reject",
+                adminAppNoOpen: "No open applications.",
+                adminAppVotePromptTitle: "📋 Admin application – please vote",
+                adminAppVotePromptDesc: "Open applications need your vote. Deadline: 3 days or until everyone has voted.",
+                adminApplyBtn: "📋 Apply as Admin",
+                adminApplyTitle: "📋 Apply as Admin",
+                adminApplyDesc: "Answer the questions. Admins and Masters will vote (max. 3 days).",
+                adminApplySuccess: "Application submitted. Decision follows after voting.",
+                adminApplyFail: "Application failed.",
+                adminApplyNeedAnswers: "Please answer all questions and accept the rules.",
+                aaQ1: "1. Why do you want to become an Admin?",
+                aaQ2: "2. How long have you been playing / how many games?",
+                aaQ3: "3. Experience with moderation or community management?",
+                aaQ4: "4. How would you handle a toxic player?",
+                aaQ5: "5. Availability (hours per week)?",
+                aaQ6: "I accept the rules and will treat moderation data confidentially.",
+appealTitle: "⚖️ File an appeal",
                 appealDesc: "Your account is banned. You can file an appeal. Admins and Masters will vote.",
                 appealMsgLabel: "Your statement",
                 appealSubmit: "Submit appeal",
@@ -1601,7 +1643,28 @@
                 reportReasonSpam: "Spam / reclame",
                 reportReasonInappropriate: "Ongepast gedrag",
                 reportReasonOther: "Overig",
-                appealTitle: "⚖️ Bezwaar indienen",
+                
+                adminTabApplications: "📋 Sollicitaties",
+                adminApplicationsHead: "📋 Admin-sollicitaties",
+                adminApplicationsDesc: "Stemming duurt 3 dagen of tot alle Admins/Masters gestemd hebben. Master-stem telt dubbel.",
+                adminAppApprove: "Goedkeuren",
+                adminAppReject: "Afwijzen",
+                adminAppNoOpen: "Geen open sollicitaties.",
+                adminAppVotePromptTitle: "📋 Admin-sollicitatie – graag stemmen",
+                adminAppVotePromptDesc: "Open sollicitaties hebben jouw stem nodig. Termijn: 3 dagen of tot iedereen gestemd heeft.",
+                adminApplyBtn: "📋 Solliciteer als Admin",
+                adminApplyTitle: "📋 Solliciteer als Admin",
+                adminApplyDesc: "Beantwoord de vragen. Admins en Masters stemmen (max. 3 dagen).",
+                adminApplySuccess: "Sollicitatie ingediend. Beslissing volgt na stemming.",
+                adminApplyFail: "Sollicitatie mislukt.",
+                adminApplyNeedAnswers: "Beantwoord alle vragen en accepteer de regels.",
+                aaQ1: "1. Waarom wil je Admin worden?",
+                aaQ2: "2. Hoe lang speel je actief / hoeveel spellen?",
+                aaQ3: "3. Ervaring met moderatie of community management?",
+                aaQ4: "4. Hoe zou je met een toxische speler omgaan?",
+                aaQ5: "5. Beschikbaarheid (uren per week)?",
+                aaQ6: "Ik accepteer de regels en behandel moderatiegegevens vertrouwelijk.",
+appealTitle: "⚖️ Bezwaar indienen",
                 appealDesc: "Je account is geblokkeerd. Je kunt bezwaar indienen. Admins en Masters stemmen.",
                 appealMsgLabel: "Jouw toelichting",
                 appealSubmit: "Bezwaar verzenden",
@@ -3833,6 +3896,10 @@ let truthCount = 0;
                 else if (myRole === "moderator") roleEl.style.background = "#00bfff";
                 else roleEl.style.background = "#666";
             }
+            try {
+                window.currentUserRole = myRole;
+                if (typeof updateAdminApplyButtonVisibility === "function") updateAdminApplyButtonVisibility();
+            } catch (_) {}
             const levelEl = document.getElementById("profile-display-level");
             if (levelEl) {
                 levelEl.innerText = currentLang === "de"
@@ -6656,26 +6723,33 @@ let truthCount = 0;
             }
 
             try {
-                await db.collection("feedback").add({
-                    email: myEmail,
-                    name: myName,
-                    author: myName,
-                    emailMasked: maskEmail(myEmail),
-                    type: type,
-                    text: text,
-                    errorCode: errorCode,
-                    analysis: analysis,
-                    meta: meta,
-                    date: formatGermanDateTime(new Date(), { withDate: true, withSeconds: true })
+                const res = await fetch("/api/feedback", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        email: myEmail,
+                        name: myName || "",
+                        author: myName || "",
+                        type: type,
+                        text: text,
+                        errorCode: errorCode,
+                        analysis: analysis,
+                        meta: meta
+                    })
                 });
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errData.error || "feedback failed");
+                }
                 document.getElementById("feedback-modal").classList.add("hidden");
+                clearActivePage();
                 if (errorCode) {
                     alert(
                         (translations[currentLang].alertFeedbackSuccess || "Feedback gesendet.") +
                         "\n\n" + (currentLang === "de" ? "Fehlercode: " : "Error code: ") + errorCode
                     );
                 } else {
-                    alert(translations[currentLang].alertFeedbackSuccess);
+                    alert(translations[currentLang].alertFeedbackSuccess || "Feedback gesendet. Danke!");
                 }
             } catch (e) {
                 console.error("Fehler beim Senden des Feedbacks:", e);
@@ -6834,6 +6908,9 @@ let truthCount = 0;
             }
             if (adminActiveTab === "appeals") {
                 try { renderAdminAppealsList(); } catch (e) { console.warn(e); }
+            }
+            if (adminActiveTab === "applications") {
+                try { renderAdminApplicationsList(); } catch (e) { console.warn(e); }
             }
         }
         window.switchAdminTab = switchAdminTab;
@@ -7725,15 +7802,7 @@ let truthCount = 0;
                             items = Array.isArray(data) ? data : (data.feedback || data.items || []);
                         }
                     } catch (_) {}
-                    // Fallback: Firebase-Shim
-                    if (!items.length) {
-                        try {
-                            const snapshot = await db.collection("feedback").get();
-                            snapshot.forEach(doc => {
-                                items.push({ id: doc.id, ...(doc.data() || {}) });
-                            });
-                        } catch (_) {}
-                    }
+                    // (Firebase-Fallback entfernt – nur noch SQLite/REST)
                     // Neueste zuerst
                     items.sort((a, b) => {
                         const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : (a.createdAt || 0);
@@ -8075,21 +8144,16 @@ let truthCount = 0;
 
         async function deleteFeedback(docId) {
             try {
-                // REST (SQLite) – Firebase-Shim löscht ebenfalls über /api/admin/feedback/:id
-                await db.collection("feedback").doc(docId).delete();
+                const res = await fetch(
+                    "/api/admin/feedback/" + encodeURIComponent(docId)
+                    + "?requester=" + encodeURIComponent(myEmail || ""),
+                    { method: "DELETE" }
+                );
+                if (!res.ok) throw new Error("HTTP " + res.status);
             } catch (e) {
                 console.warn("deleteFeedback:", e);
-                try {
-                    const res = await fetch(
-                        "/api/admin/feedback/" + encodeURIComponent(docId)
-                        + "?requester=" + encodeURIComponent(myEmail || ""),
-                        { method: "DELETE" }
-                    );
-                    if (!res.ok) throw new Error("HTTP " + res.status);
-                } catch (e2) {
-                    alert(currentLang === "de" ? "Löschen fehlgeschlagen." : "Could not delete.");
-                    return;
-                }
+                alert(currentLang === "de" ? "Löschen fehlgeschlagen." : "Could not delete.");
+                return;
             }
             adminFeedbackCache = null;
             try { renderAdminFeedbackList(false); } catch (_) {}
@@ -8098,7 +8162,197 @@ let truthCount = 0;
 
         
 // ==============================================================================
-// 11. FREUNDESLISTE & FREUNDSCHAFTSANFRAGEN
+
+        // ==============================================================================
+        // Admin-Bewerbungen (Bewerbungsverfahren)
+        // ==============================================================================
+        
+        function updateAdminApplyButtonVisibility() {
+            const btn = document.getElementById("ui-btn-admin-apply");
+            if (!btn) return;
+            const loggedIn = !!myEmail;
+            const role = String((typeof myRole !== "undefined" ? myRole : window.currentUserRole) || "").toLowerCase();
+            const isStaff = role === "admin" || role === "master" || (typeof isMasterAccount === "function" && isMasterAccount(myEmail));
+            btn.style.display = (loggedIn && !isStaff) ? "" : "none";
+            const lbl = document.getElementById("ui-btn-admin-apply-label");
+            const t = translations[currentLang] || translations.de;
+            if (lbl) lbl.textContent = (t.adminApplyBtn || "Als Admin bewerben").replace(/^📋\s*/, "");
+            const tab = document.getElementById("ui-admin-tab-applications");
+            if (tab) tab.innerText = t.adminTabApplications || tab.innerText;
+        }
+        window.updateAdminApplyButtonVisibility = updateAdminApplyButtonVisibility;
+
+function openAdminApplyModal() {
+            if (!myEmail) {
+                alert(msg("msgLoginFirst", "Bitte zuerst einloggen.", "Please log in first."));
+                return;
+            }
+            const role = String((window.currentUserRole || "") || "").toLowerCase();
+            if (role === "admin" || role === "master" || isMasterAccount(myEmail)) {
+                alert(currentLang === "de" ? "Du bist bereits Admin/Master." : "You are already Admin/Master.");
+                return;
+            }
+            ["aa-q1","aa-q2","aa-q3","aa-q4","aa-q5"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            const cb = document.getElementById("aa-q6");
+            if (cb) cb.checked = false;
+            // i18n labels
+            const t = translations[currentLang] || translations.de;
+            const set = (id, key, fallback) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = t[key] || fallback;
+            };
+            set("ui-admin-apply-title", "adminApplyTitle", "📋 Als Admin bewerben");
+            set("ui-admin-apply-desc", "adminApplyDesc", "Beantworte die Fragen.");
+            set("ui-aa-q1", "aaQ1", "1. Warum möchtest du Admin werden?");
+            set("ui-aa-q2", "aaQ2", "2. Seit wann spielst du aktiv?");
+            set("ui-aa-q3", "aaQ3", "3. Moderationserfahrung?");
+            set("ui-aa-q4", "aaQ4", "4. Umgang mit toxischen Spielern?");
+            set("ui-aa-q5", "aaQ5", "5. Verfügbarkeit?");
+            set("ui-aa-q6", "aaQ6", "Regeln akzeptieren");
+            const sub = document.getElementById("ui-admin-apply-submit");
+            if (sub) sub.textContent = t.adminApplyBtn || "Bewerbung absenden";
+            const can = document.getElementById("ui-admin-apply-cancel");
+            if (can) can.textContent = currentLang === "de" ? "Abbrechen" : (currentLang === "nl" ? "Annuleren" : "Cancel");
+            document.getElementById("admin-apply-modal")?.classList.remove("hidden");
+        }
+        window.openAdminApplyModal = openAdminApplyModal;
+
+        function closeAdminApplyModal() {
+            document.getElementById("admin-apply-modal")?.classList.add("hidden");
+        }
+        window.closeAdminApplyModal = closeAdminApplyModal;
+
+        async function submitAdminApplication() {
+            const t = translations[currentLang] || translations.de;
+            const q1 = (document.getElementById("aa-q1")?.value || "").trim();
+            const q2 = (document.getElementById("aa-q2")?.value || "").trim();
+            const q3 = (document.getElementById("aa-q3")?.value || "").trim();
+            const q4 = (document.getElementById("aa-q4")?.value || "").trim();
+            const q5 = (document.getElementById("aa-q5")?.value || "").trim();
+            const q6 = !!document.getElementById("aa-q6")?.checked;
+            if (!q1 || !q2 || !q3 || !q4 || !q5 || !q6) {
+                alert(t.adminApplyNeedAnswers || "Bitte alle Fragen beantworten und die Regeln akzeptieren.");
+                return;
+            }
+            if (!myEmail) {
+                alert(msg("msgLoginFirst", "Bitte zuerst einloggen.", "Please log in first."));
+                return;
+            }
+            try {
+                const res = await fetch("/api/admin/applications", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        email: myEmail,
+                        name: myName || "",
+                        answers: {
+                            motivation: q1,
+                            experience: q2,
+                            moderation: q3,
+                            toxicHandling: q4,
+                            availability: q5,
+                            rulesAccepted: true
+                        }
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    alert(data.error || t.adminApplyFail || "Bewerbung fehlgeschlagen.");
+                    return;
+                }
+                closeAdminApplyModal();
+                alert(t.adminApplySuccess || "Bewerbung eingereicht.");
+            } catch (e) {
+                console.warn(e);
+                alert(t.adminApplyFail || "Bewerbung fehlgeschlagen.");
+            }
+        }
+        window.submitAdminApplication = submitAdminApplication;
+
+        async function renderAdminApplicationsList() {
+            const container = document.getElementById("admin-applications-list");
+            if (!container) return;
+            const t = translations[currentLang] || translations.de;
+            container.innerHTML = msg("msgLoadingFeedback", "Lade…", "Loading…");
+            try {
+                const res = await fetch("/api/admin/applications?requester=" + encodeURIComponent(myEmail || "") + "&status=open");
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const data = await res.json();
+                const items = data.applications || [];
+                if (!items.length) {
+                    container.innerHTML = `<span style="font-size:11px;color:#888;">${t.adminAppNoOpen || "Keine offenen Bewerbungen."}</span>`;
+                    return;
+                }
+                const rows = items.map(app => {
+                    const answers = app.answers || {};
+                    const votes = app.votes || [];
+                    const remaining = app.remainingMs != null
+                        ? Math.ceil(app.remainingMs / (60 * 60 * 1000)) + "h"
+                        : "?";
+                    const myVoted = votes.some(v => String(v.voterEmail || "").toLowerCase() === String(myEmail || "").toLowerCase());
+                    const voteHtml = myVoted
+                        ? `<span style="color:#8f8;">✓ ${currentLang === "de" ? "Abgestimmt" : "Voted"}</span>`
+                        : `<button type="button" class="btn-primary" style="font-size:11px;padding:4px 8px;" onclick="voteAdminApplication(${app.id},'approve')">${t.adminAppApprove || "Annehmen"}</button>
+                           <button type="button" class="btn-secondary" style="font-size:11px;padding:4px 8px;" onclick="voteAdminApplication(${app.id},'reject')">${t.adminAppReject || "Ablehnen"}</button>`;
+                    const ansLines = [
+                        ["Motivation", answers.motivation],
+                        ["Erfahrung", answers.experience],
+                        ["Moderation", answers.moderation],
+                        ["Toxisch", answers.toxicHandling],
+                        ["Verfügbarkeit", answers.availability]
+                    ].map(([k, v]) => v ? `<div style="margin:2px 0;"><b>${k}:</b> ${String(v).replace(/</g,"&lt;")}</div>` : "").join("");
+                    return `<div class="admin-list-item" style="border:1px solid #444;border-radius:8px;padding:10px;margin-bottom:8px;">
+                        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                            <strong>${String(app.name || app.email || "").replace(/</g,"&lt;")}</strong>
+                            <span style="font-size:11px;color:#aaa;">⏱ ${remaining} · ${votes.length} Stimme(n)</span>
+                        </div>
+                        <div style="font-size:11px;color:#888;margin:4px 0;">${String(app.email || "").replace(/</g,"&lt;")}</div>
+                        <div style="font-size:12px;margin:6px 0;">${ansLines}</div>
+                        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${voteHtml}</div>
+                    </div>`;
+                });
+                container.innerHTML = rows.join("");
+            } catch (e) {
+                console.warn(e);
+                container.innerHTML = `<span style="color:#f88;">Fehler beim Laden</span>`;
+            }
+        }
+        window.renderAdminApplicationsList = renderAdminApplicationsList;
+
+        async function voteAdminApplication(applicationId, vote) {
+            try {
+                const res = await fetch("/api/admin/applications/vote", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        requester: myEmail,
+                        applicationId,
+                        vote
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    alert(data.error || "Abstimmung fehlgeschlagen.");
+                    return;
+                }
+                if (data.resolved === "approve") {
+                    alert(currentLang === "de" ? "Bewerbung angenommen – Rolle Admin vergeben." : "Application approved – Admin role granted.");
+                } else if (data.resolved === "reject") {
+                    alert(currentLang === "de" ? "Bewerbung abgelehnt." : "Application rejected.");
+                }
+                try { renderAdminApplicationsList(); } catch (_) {}
+            } catch (e) {
+                console.warn(e);
+                alert("Abstimmung fehlgeschlagen.");
+            }
+        }
+        window.voteAdminApplication = voteAdminApplication;
+
+
+        // 11. FREUNDESLISTE & FREUNDSCHAFTSANFRAGEN
 // ==============================================================================
         let myFriends = [];          // Array of friend emails
         let myFriendRequests = [];   // Incoming: [{fromEmail, fromName, id}]
@@ -9480,10 +9734,16 @@ let truthCount = 0;
                                         queue.push(msg.data);
                                     }
 
-                                    queue.forEach(itemData => {
-                                        handleIncomingData(itemData);
-                                        broadcastLobbyData(itemData);
-                                    });
+                                    // Bei aktivem WebSocket kommen Events bereits über lobby:data –
+                                    // Firebase-Pfad hier überspringen, sonst doppelte Chat-Nachrichten.
+                                    if (window.wopSocket && window.wopSocket.connected) {
+                                        // nur Seq merken, keine zweite Verarbeitung
+                                    } else {
+                                        queue.forEach(itemData => {
+                                            handleIncomingData(itemData);
+                                            broadcastLobbyData(itemData);
+                                        });
+                                    }
                                 }
                             }
                         }
@@ -9579,6 +9839,8 @@ let truthCount = 0;
                             queue.push(msg.data);
                         }
 
+                        // Wenn WebSocket aktiv ist, Firebase-Lobby-Messages ignorieren (verhindert Doppel-Events)
+                        if (window.wopSocket && window.wopSocket.connected) return;
                         queue.forEach(itemData => {
                             handleIncomingData(itemData);
                         });
@@ -10739,7 +11001,11 @@ function resetSessionStats() {
             if (!data) return;
 
             if (isHost) {
-                handleIncomingData(data);
+                // CHAT/PRIVATE: bereits lokal gerendert + in chatSeenIds – kein zweites handleIncomingData
+                const t = data && data.type;
+                if (t !== "CHAT_MSG" && t !== "PRIVATE_MSG") {
+                    handleIncomingData(data);
+                }
                 broadcastLobbyData(data);
             } else {
                 sendClientLobbyData(data);
@@ -10946,14 +11212,16 @@ function resetSessionStats() {
                     if (isHost) scheduleSaveGameState();
                 }
             } else if (data.type === 'CHAT_MSG') {
-                const msgId = data.id || `${data.sender}_${data.text}_${data.timestamp || ""}`;
-                if (chatSeenIds.has(msgId)) return;
-                chatSeenIds.add(msgId);
-                // Eigene Nachricht wird beim Absenden sofort lokal angezeigt.
-                // Nur anzeigen, wenn sie nicht von mir stammt (case-insensitive check)
-                if (!namesEqual(data.sender, myName)) {
-                    appendChat(data.sender, data.text);
+                const msgId = data.id || (`${data.sender}_${data.text}_${data.timestamp || ""}`);
+                const dedupeKey = "c:" + String(data.sender || "") + "|" + String(data.text || "");
+                // Harte Deduplizierung: ID und Inhalt (Socket + ggf. alter Firebase-Pfad)
+                if (typeof chatSeenIds !== "undefined" && (chatSeenIds.has(msgId) || chatSeenIds.has(dedupeKey))) return;
+                if (typeof chatSeenIds !== "undefined") {
+                    chatSeenIds.add(msgId);
+                    chatSeenIds.add(dedupeKey);
                 }
+                // appendChat dedupt selbst nochmals; isRestoring=false
+                appendChat(data.sender, data.text);
             } else if (data.type === 'ADMIN_END_ROUND') {
                 if (gameStarted || (gamePhase && gamePhase !== "lobby")) {
                     const reason = data.reason || (currentLang === "de"
@@ -12775,7 +13043,7 @@ function resetSessionStats() {
             box.scrollTop = box.scrollHeight;
         }
 
-        const chatSeenIds = new Set();
+        const chatSeenIds = (window.__wopChatSeenIds = window.__wopChatSeenIds || new Set());
 
         function sendChatMessage() {
             if (!activeLobbyCode) return;
@@ -12795,9 +13063,11 @@ function resetSessionStats() {
             const recipient = sel ? (sel.value || "all") : "all";
 
             if (recipient === "all") {
-                // Öffentlicher Chat
+                // Öffentlicher Chat – ID + Inhalts-Key sofort markieren (kein Doppel-Render bei Host-sendData)
                 const msgId = "chat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+                const dedupeKey = "c:" + String(myName || "") + "|" + String(text || "");
                 chatSeenIds.add(msgId);
+                chatSeenIds.add(dedupeKey);
                 appendChat(myName, text);
                 sendData({ id: msgId, type: "CHAT_MSG", sender: myName, text: text, timestamp: Date.now() });
             } else {
