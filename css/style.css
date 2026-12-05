@@ -3436,13 +3436,36 @@ body.wop-modal-scroll-lock {
   left: 0;
   right: 0;
 }
-#status-settings-modal:not(.hidden) {
-  overscroll-behavior: contain;
-}
-#status-settings-modal .modal-content {
-  max-height: min(90vh, 640px);
+#status-settings-modal.modal-overlay {
+  z-index: 10085 !important;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+}
+#status-settings-modal:not(.hidden) {
+  overscroll-behavior: contain;
+  display: flex !important;
+}
+#status-settings-modal .modal-content {
+  max-height: min(85vh, 620px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 8vh auto 24px auto;
+  width: min(100%, 420px);
+  position: relative;
+}
+/* Spieler-Status-Panel: gut sichtbar, nicht unter dem Chat versteckt */
+#player-status-panel {
+  position: relative;
+  z-index: 5;
+  margin-top: 8px !important;
+  margin-bottom: 10px !important;
+  order: -1;
+}
+#player-status-panel #ui-btn-status-settings {
+  flex-shrink: 0;
 }
 
 /* Passwort ändern in den Profileinstellungen */
