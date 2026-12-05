@@ -1588,23 +1588,40 @@ export async function createAdminApplication({ email, name, answers }) {
     return { ok: true, id: r?.lastID, expiresAt };
 }
 
-/** Offene Bewerbungen ablaufen lassen (3 Tage) → abgelehnt */
+/** Offene Bewerbungen ablaufen lassen (3 Tage): nach Stimmen entscheiden, sonst ablehnen */
 export async function expireOpenApplications() {
-    const now = Date.now();
-    const open = await dbAll(`SELECT id, createdAt, expiresAt FROM admin_applications WHERE status = 'open'`) || [];
+    const nowMs = Date.now();
+    const nowIso = new Date(nowMs).toISOString();
+    const open = await dbAll(`SELECT id, email, createdAt, expiresAt FROM admin_applications WHERE status = 'open'`) || [];
     let n = 0;
     for (const a of open) {
         let expMs = a.expiresAt ? Date.parse(a.expiresAt) : NaN;
         if (!Number.isFinite(expMs) && a.createdAt) {
             expMs = Date.parse(a.createdAt) + ADMIN_APP_DURATION_MS;
         }
-        if (Number.isFinite(expMs) && now >= expMs) {
+        if (!(Number.isFinite(expMs) && nowMs >= expMs)) continue;
+
+        const votes = await dbAll(`SELECT * FROM application_votes WHERE applicationId = ?`, [a.id]) || [];
+        let approveW = 0, rejectW = 0;
+        for (const vo of votes) {
+            const w = String(vo.voterRole || '').toLowerCase() === 'master' ? 2 : 1;
+            if (vo.vote === 'approve') approveW += w;
+            else if (vo.vote === 'reject') rejectW += w;
+        }
+        // Nach Frist: Mehrheit der Gewichtungen; bei Gleichstand oder ohne Stimmen → ablehnen
+        if (approveW > rejectW) {
+            await dbRun(
+                `UPDATE admin_applications SET status = 'resolved_approve', resolvedAt = ?, resolvedBy = 'system', resolution = 'approve' WHERE id = ? AND status = 'open'`,
+                [nowIso, a.id]
+            );
+            try { await updateUserRole(a.email, 'admin'); } catch (_) {}
+        } else {
             await dbRun(
                 `UPDATE admin_applications SET status = 'expired', resolvedAt = ?, resolvedBy = 'system', resolution = 'reject' WHERE id = ? AND status = 'open'`,
-                [new Date().toISOString(), a.id]
+                [nowIso, a.id]
             );
-            n++;
         }
+        n++;
     }
     return n;
 }
@@ -1637,7 +1654,7 @@ export async function getAdminApplication(id) {
     return { ...a, answers, votes };
 }
 
-export async function listAdminApplications(status = 'open') {
+export async function listAdminApplications(status = 'open', viewerEmail = '') {
     try { await expireOpenApplications(); } catch (_) {}
     const st = String(status || 'open').toLowerCase();
     let apps;
@@ -1646,6 +1663,7 @@ export async function listAdminApplications(status = 'open') {
     } else {
         apps = await dbAll(`SELECT * FROM admin_applications WHERE status = ? ORDER BY createdAt DESC LIMIT 100`, [st]) || [];
     }
+    const staffCount = await countStaffVoters();
     const out = [];
     for (const a of apps) {
         const votes = await dbAll(`SELECT * FROM application_votes WHERE applicationId = ?`, [a.id]) || [];
@@ -1656,13 +1674,22 @@ export async function listAdminApplications(status = 'open') {
         } catch (_) {
             answers = {};
         }
-        out.push({
+        let approveW = 0, rejectW = 0;
+        for (const vo of votes) {
+            const w = String(vo.voterRole || '').toLowerCase() === 'master' ? 2 : 1;
+            if (vo.vote === 'approve') approveW += w;
+            else if (vo.vote === 'reject') rejectW += w;
+        }
+        const full = {
             ...a,
             answers,
             votes,
             expiresAt: exp.expiresAt || a.expiresAt || '',
-            remainingMs: exp.remainingMs
-        });
+            remainingMs: exp.remainingMs,
+            staffCount,
+            weights: { approve: approveW, reject: rejectW }
+        };
+        out.push(sanitizeApplicationForClient(full, viewerEmail));
     }
     return out;
 }
@@ -1673,6 +1700,7 @@ export async function listPendingApplicationsForVoter(voterEmail) {
     const voter = String(voterEmail || '').trim().toLowerCase();
     if (!voter) return [];
     const open = await dbAll(`SELECT * FROM admin_applications WHERE status = 'open' ORDER BY createdAt ASC`) || [];
+    const staffCount = await countStaffVoters();
     const out = [];
     for (const a of open) {
         const exp = getApplicationExpiryInfo(a);
@@ -1689,13 +1717,22 @@ export async function listPendingApplicationsForVoter(voterEmail) {
         } catch (_) {
             answers = {};
         }
-        out.push({
+        let approveW = 0, rejectW = 0;
+        for (const vo of votes) {
+            const w = String(vo.voterRole || '').toLowerCase() === 'master' ? 2 : 1;
+            if (vo.vote === 'approve') approveW += w;
+            else if (vo.vote === 'reject') rejectW += w;
+        }
+        const full = {
             ...a,
             answers,
             votes,
             expiresAt: exp.expiresAt || a.expiresAt || '',
-            remainingMs: exp.remainingMs
-        });
+            remainingMs: exp.remainingMs,
+            staffCount,
+            weights: { approve: approveW, reject: rejectW }
+        };
+        out.push(sanitizeApplicationForClient(full, voter));
     }
     return out;
 }
@@ -1750,15 +1787,13 @@ export async function voteOnAdminApplication({ applicationId, voterEmail, vote, 
 
     const staffCount = await countStaffVoters();
     const uniqueVoters = (updated.votes || []).length;
+    // Entscheidung erst, wenn ALLE Admins/Masters abgestimmt haben (oder nach Frist in expireOpenApplications)
     const allVoted = staffCount > 0 && uniqueVoters >= staffCount;
 
     let resolved = null;
-    // Sofort entscheiden bei ausreichend Gewicht ODER wenn alle abgestimmt haben
-    if (approveW >= 2 && approveW > rejectW) resolved = 'approve';
-    else if (rejectW >= 2 && rejectW >= approveW) resolved = 'reject';
-    else if (allVoted) {
+    if (allVoted) {
         if (approveW > rejectW) resolved = 'approve';
-        else resolved = 'reject'; // bei Gleichstand oder mehr Reject → ablehnen
+        else resolved = 'reject'; // Gleichstand oder mehr Reject → ablehnen
     }
 
     if (resolved === 'approve') {
@@ -1768,21 +1803,52 @@ export async function voteOnAdminApplication({ applicationId, voterEmail, vote, 
         );
         // Rolle auf admin setzen
         await updateUserRole(app.email, 'admin');
-        return { ok: true, resolved: 'approve', application: await getAdminApplication(id) };
+        return { ok: true, resolved: 'approve', application: sanitizeApplicationForClient(await getAdminApplication(id), voter), weights: { approve: approveW, reject: rejectW }, staffCount, allVoted: true };
     }
     if (resolved === 'reject') {
         await dbRun(
             `UPDATE admin_applications SET status = 'resolved_reject', resolvedAt = ?, resolvedBy = ?, resolution = 'reject' WHERE id = ?`,
             [now, voter, id]
         );
-        return { ok: true, resolved: 'reject', application: await getAdminApplication(id) };
+        return { ok: true, resolved: 'reject', application: sanitizeApplicationForClient(await getAdminApplication(id), voter), weights: { approve: approveW, reject: rejectW }, staffCount, allVoted: true };
     }
     return {
         ok: true,
         resolved: null,
-        application: updated,
+        application: sanitizeApplicationForClient(updated, voter),
         weights: { approve: approveW, reject: rejectW },
         allVoted,
         staffCount
+    };
+}
+
+/** Bewerber-E-Mail und Voter-E-Mails für Client-Antworten entfernen */
+export function sanitizeApplicationForClient(app, viewerEmail = '') {
+    if (!app) return app;
+    const viewer = String(viewerEmail || '').trim().toLowerCase();
+    const rawVotes = app.votes || [];
+    let iVoted = false;
+    let myVote = null;
+    for (const v of rawVotes) {
+        if (viewer && String(v.voterEmail || '').toLowerCase() === viewer) {
+            iVoted = true;
+            myVote = v.vote || null;
+        }
+    }
+    // Keine E-Mails an den Client – nur aggregierte Infos
+    const votesPublic = rawVotes.map((v) => ({
+        vote: v.vote,
+        voterRole: v.voterRole,
+        createdAt: v.createdAt || null
+    }));
+    const { email, ...rest } = app;
+    return {
+        ...rest,
+        email: undefined,
+        name: app.name || '',
+        votes: votesPublic,
+        iVoted,
+        myVote,
+        voteCount: rawVotes.length
     };
 }

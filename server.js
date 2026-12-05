@@ -2301,7 +2301,7 @@ app.get('/api/admin/applications', async (req, res) => {
             return res.status(403).json({ error: 'Zugriff verweigert.' });
         }
         try { await expireOpenApplications(); } catch (_) {}
-        const list = await listAdminApplications(status);
+        const list = await listAdminApplications(status, requester);
         res.json({ applications: list, voteWindowDays: 3 });
     } catch (err) {
         res.status(500).json({ error: err.message });
