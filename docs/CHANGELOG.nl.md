@@ -5,6 +5,27 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.0.86] - 2026-12-05
+
+### Bugfixes
+- **Admin-sollicitatie meervoudige stemming (`database.js`, `js/app.js`):** Beslissing pas als **alle** Admins/Masters gestemd hebben (of na de 3-dagen-termijn). Vroege beslissing bij gewicht ≥ 2 (één Master) verwijderd. Na termijn: meerderheid op gewicht, anders afwijzing.
+- **E-mail sollicitant verborgen:** API stuurt geen sollicitant-/stemmer-e-mails meer naar clients; UI toont alleen naam en voortgang (x/y gestemd).
+
+### Overig
+- Versie **2.0.86**; `?v=2.0.86`; SW **`wop-party-v62`**.
+
+---
+
+## [2.0.85] - 2026-12-05
+
+### Bugfixes
+- **Regelwerk DE – rollentabel (`regelwerk.html`):** Admin- en Master-rechten in het Duitse taalblok stonden nog in het Engels (“invisible spectator mode”, “grant/remove XP” enz.). Volledig naar het Duits vertaald; Engelse rollentabel parallel aangevuld (Admin en Master gescheiden, inclusief melden/bezwaar).
+
+### Overig
+- Versie **2.0.85**; `?v=2.0.85`; SW **`wop-party-v61`**.
+
+---
+
 ## [2.0.84] - 2026-12-05
 
 ### Bugfixes

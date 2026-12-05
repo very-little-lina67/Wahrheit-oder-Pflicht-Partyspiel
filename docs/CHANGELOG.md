@@ -5,6 +5,27 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.0.86] - 2026-12-05
+
+### Bug Fixes
+- **Admin-Bewerbung: Mehrfach-Abstimmung (`database.js`, `js/app.js`):** Entscheidung erst, wenn **alle** Admins/Masters abgestimmt haben (oder nach 3-Tage-Frist). Frühere Sofort-Entscheidung bei Gewicht ≥ 2 (ein Master allein) entfernt. Nach Frist: Mehrheit der Gewichtungen, sonst Ablehnung.
+- **Bewerber-E-Mail ausgeblendet:** API liefert keine Bewerber-/Voter-E-Mails mehr an Clients; UI zeigt nur den Namen und Fortschritt (x/y abgestimmt).
+
+### Misc
+- Version **2.0.86**; `?v=2.0.86`; SW **`wop-party-v62`**.
+
+---
+
+## [2.0.85] - 2026-12-05
+
+### Bug Fixes
+- **Regelwerk DE – Rollen-Tabelle (`regelwerk.html`):** Die Rechte von Admin und Master standen im deutschen Sprachblock noch auf Englisch („invisible spectator mode“, „grant/remove XP“ usw.). Vollständig ins Deutsche übersetzt; englische Rollen-Tabelle parallel vervollständigt (Admin und Master getrennt, inkl. Melden/Einspruch).
+
+### Misc
+- Version **2.0.85**; `?v=2.0.85`; SW **`wop-party-v61`**.
+
+---
+
 ## [2.0.84] - 2026-12-05
 
 ### Bug Fixes

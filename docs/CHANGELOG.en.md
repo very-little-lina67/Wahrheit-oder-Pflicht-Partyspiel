@@ -1,6 +1,27 @@
 # Changelog: Truth or Dare
 
 
+## [2.0.86] - 2026-12-05
+
+### Bug Fixes
+- **Admin application multi-vote (`database.js`, `js/app.js`):** Decision only when **all** Admins/Masters have voted (or after the 3-day deadline). Removed early resolve at weight ≥ 2 (single Master). On deadline: majority by weights, else reject.
+- **Applicant email hidden:** API no longer returns applicant/voter emails to clients; UI shows name and progress (x/y voted) only.
+
+### Misc
+- Version **2.0.86**; `?v=2.0.86`; SW **`wop-party-v62`**.
+
+---
+
+## [2.0.85] - 2026-12-05
+
+### Bug Fixes
+- **Rules DE – roles table (`regelwerk.html`):** Admin and Master rights in the German language block were still in English (“invisible spectator mode”, “grant/remove XP”, etc.). Fully translated into German; English roles table completed in parallel (Admin and Master separated, including report/appeal).
+
+### Misc
+- Version **2.0.85**; `?v=2.0.85`; SW **`wop-party-v61`**.
+
+---
+
 ## [2.0.84] - 2026-12-05
 
 ### Bug Fixes
