@@ -85,7 +85,13 @@ import {
     getBanAppeal,
     voteOnBanAppeal,
     listPendingAppealsForVoter,
-    expireOpenAppeals
+    expireOpenAppeals,
+    createAdminApplication,
+    listAdminApplications,
+    getAdminApplication,
+    voteOnAdminApplication,
+    listPendingApplicationsForVoter,
+    expireOpenApplications
 } from './database.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -2249,6 +2255,102 @@ app.post('/api/admin/appeals/vote', async (req, res) => {
                 expired: 'Die Abstimmungsfrist (1 Tag) ist abgelaufen – der Bann bleibt bestehen.'
             };
             return res.status(400).json({ error: map[result.error] || 'Abstimmung fehlgeschlagen.', appeal: result.appeal });
+        }
+        res.json(result);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+
+// --- Admin-Bewerbungen ---
+app.post('/api/admin/applications', async (req, res) => {
+    try {
+        const { email, name, answers } = req.body || {};
+        const clean = String(email || '').trim().toLowerCase();
+        if (!clean || !answers) {
+            return res.status(400).json({ error: 'E-Mail und Antworten erforderlich.' });
+        }
+        const result = await createAdminApplication({
+            email: clean,
+            name: name || '',
+            answers
+        });
+        if (!result.ok) {
+            const map = {
+                already_open: 'Du hast bereits eine offene Bewerbung.',
+                already_staff: 'Du bist bereits Admin oder Master.',
+                banned: 'Gesperrte Konten können sich nicht bewerben.',
+                not_found: 'Benutzer nicht gefunden.',
+                invalid: 'Ungültige Anfrage.'
+            };
+            return res.status(400).json({ error: map[result.error] || 'Bewerbung fehlgeschlagen.', id: result.id });
+        }
+        res.json(result);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/admin/applications', async (req, res) => {
+    try {
+        const requester = String(req.query.requester || '').trim().toLowerCase();
+        const status = req.query.status || 'open';
+        const u = await getUserByEmail(requester);
+        if (!u || !isAdminOrMaster(u.role, requester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        try { await expireOpenApplications(); } catch (_) {}
+        const list = await listAdminApplications(status);
+        res.json({ applications: list, voteWindowDays: 3 });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/admin/applications/pending', async (req, res) => {
+    try {
+        const requester = String(req.query.requester || '').trim().toLowerCase();
+        const u = await getUserByEmail(requester);
+        if (!u || !isAdminOrMaster(u.role, requester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        try { await expireOpenApplications(); } catch (_) {}
+        const list = await listPendingApplicationsForVoter(requester);
+        res.json({
+            count: list.length,
+            applications: list,
+            voteWindowDays: 3
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/admin/applications/vote', async (req, res) => {
+    try {
+        const { requester, applicationId, vote } = req.body || {};
+        const cleanRequester = String(requester || '').trim().toLowerCase();
+        const u = await getUserByEmail(cleanRequester);
+        if (!u || !isAdminOrMaster(u.role, cleanRequester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        const role = isMasterEmail(cleanRequester) || String(u.role || '').toLowerCase() === 'master'
+            ? 'master' : 'admin';
+        const result = await voteOnAdminApplication({
+            applicationId,
+            voterEmail: cleanRequester,
+            vote,
+            voterRole: role
+        });
+        if (!result.ok) {
+            const map = {
+                closed: 'Bewerbung ist bereits entschieden.',
+                not_found: 'Bewerbung nicht gefunden.',
+                invalid: 'Ungültige Stimme.',
+                expired: 'Die Abstimmungsfrist (3 Tage) ist abgelaufen – Bewerbung abgelehnt.'
+            };
+            return res.status(400).json({ error: map[result.error] || 'Abstimmung fehlgeschlagen.', application: result.application });
         }
         res.json(result);
     } catch (err) {

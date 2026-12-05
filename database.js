@@ -310,6 +310,34 @@ export async function initializeDatabase() {
                 )
             `);
 
+            // Admin-Bewerbungen (Bewerbungsverfahren)
+            db.run(`
+                CREATE TABLE IF NOT EXISTS admin_applications (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    email TEXT NOT NULL,
+                    name TEXT DEFAULT '',
+                    answers TEXT DEFAULT '',
+                    status TEXT DEFAULT 'open',
+                    createdAt TEXT DEFAULT '',
+                    expiresAt TEXT DEFAULT '',
+                    resolvedAt TEXT DEFAULT '',
+                    resolvedBy TEXT DEFAULT '',
+                    resolution TEXT DEFAULT ''
+                )
+            `);
+
+            // Stimmen zu Admin-Bewerbungen (Admin/Master)
+            db.run(`
+                CREATE TABLE IF NOT EXISTS application_votes (
+                    applicationId INTEGER NOT NULL,
+                    voterEmail TEXT NOT NULL,
+                    vote TEXT NOT NULL,
+                    voterRole TEXT DEFAULT '',
+                    createdAt TEXT DEFAULT '',
+                    PRIMARY KEY (applicationId, voterEmail)
+                )
+            `);
+
             // IP-Bans (verhindert neue Accounts von derselben IP)
             db.run(`
                 CREATE TABLE IF NOT EXISTS ip_bans (
@@ -1525,3 +1553,236 @@ export async function voteOnBanAppeal({ appealId, voterEmail, vote, voterRole })
     return { ok: true, resolved: null, appeal: updated, weights: { unban: unbanW, keep: keepW } };
 }
 
+
+// ==============================================================================
+// Admin Applications (Bewerbungsverfahren)
+// ==============================================================================
+
+const ADMIN_APP_DURATION_MS = 3 * 24 * 60 * 60 * 1000; // 3 Tage
+
+export async function createAdminApplication({ email, name, answers }) {
+    const clean = String(email || '').trim().toLowerCase();
+    if (!clean) return { ok: false, error: 'invalid' };
+    const user = await getUserByEmail(clean);
+    if (!user) return { ok: false, error: 'not_found' };
+    const role = String(user.role || 'user').toLowerCase();
+    if (role === 'admin' || role === 'master') return { ok: false, error: 'already_staff' };
+    if (user.banned) return { ok: false, error: 'banned' };
+
+    // Nur eine offene Bewerbung pro Account
+    const existing = await dbGet(
+        `SELECT id FROM admin_applications WHERE lower(email) = ? AND status = 'open' LIMIT 1`,
+        [clean]
+    );
+    if (existing) return { ok: false, error: 'already_open', id: existing.id };
+
+    const nowMs = Date.now();
+    const now = new Date(nowMs).toISOString();
+    const expiresAt = new Date(nowMs + ADMIN_APP_DURATION_MS).toISOString();
+    const answersJson = typeof answers === 'string' ? answers : JSON.stringify(answers || {});
+    const r = await dbRun(
+        `INSERT INTO admin_applications (email, name, answers, status, createdAt, expiresAt)
+         VALUES (?, ?, ?, 'open', ?, ?)`,
+        [clean, String(name || user.name || '').slice(0, 80), answersJson.slice(0, 8000), now, expiresAt]
+    );
+    return { ok: true, id: r?.lastID, expiresAt };
+}
+
+/** Offene Bewerbungen ablaufen lassen (3 Tage) → abgelehnt */
+export async function expireOpenApplications() {
+    const now = Date.now();
+    const open = await dbAll(`SELECT id, createdAt, expiresAt FROM admin_applications WHERE status = 'open'`) || [];
+    let n = 0;
+    for (const a of open) {
+        let expMs = a.expiresAt ? Date.parse(a.expiresAt) : NaN;
+        if (!Number.isFinite(expMs) && a.createdAt) {
+            expMs = Date.parse(a.createdAt) + ADMIN_APP_DURATION_MS;
+        }
+        if (Number.isFinite(expMs) && now >= expMs) {
+            await dbRun(
+                `UPDATE admin_applications SET status = 'expired', resolvedAt = ?, resolvedBy = 'system', resolution = 'reject' WHERE id = ? AND status = 'open'`,
+                [new Date().toISOString(), a.id]
+            );
+            n++;
+        }
+    }
+    return n;
+}
+
+export function getApplicationExpiryInfo(app) {
+    if (!app) return { expired: true, expiresAt: null, remainingMs: 0 };
+    let expMs = app.expiresAt ? Date.parse(app.expiresAt) : NaN;
+    if (!Number.isFinite(expMs) && app.createdAt) {
+        expMs = Date.parse(app.createdAt) + ADMIN_APP_DURATION_MS;
+    }
+    if (!Number.isFinite(expMs)) return { expired: false, expiresAt: null, remainingMs: null };
+    const remainingMs = Math.max(0, expMs - Date.now());
+    return {
+        expired: remainingMs <= 0,
+        expiresAt: new Date(expMs).toISOString(),
+        remainingMs
+    };
+}
+
+export async function getAdminApplication(id) {
+    const a = await dbGet(`SELECT * FROM admin_applications WHERE id = ?`, [Number(id)]);
+    if (!a) return null;
+    const votes = await dbAll(`SELECT * FROM application_votes WHERE applicationId = ?`, [a.id]) || [];
+    let answers = a.answers;
+    try {
+        if (typeof answers === 'string') answers = JSON.parse(answers || '{}');
+    } catch (_) {
+        answers = {};
+    }
+    return { ...a, answers, votes };
+}
+
+export async function listAdminApplications(status = 'open') {
+    try { await expireOpenApplications(); } catch (_) {}
+    const st = String(status || 'open').toLowerCase();
+    let apps;
+    if (st === 'all') {
+        apps = await dbAll(`SELECT * FROM admin_applications ORDER BY createdAt DESC LIMIT 100`) || [];
+    } else {
+        apps = await dbAll(`SELECT * FROM admin_applications WHERE status = ? ORDER BY createdAt DESC LIMIT 100`, [st]) || [];
+    }
+    const out = [];
+    for (const a of apps) {
+        const votes = await dbAll(`SELECT * FROM application_votes WHERE applicationId = ?`, [a.id]) || [];
+        const exp = getApplicationExpiryInfo(a);
+        let answers = a.answers;
+        try {
+            if (typeof answers === 'string') answers = JSON.parse(answers || '{}');
+        } catch (_) {
+            answers = {};
+        }
+        out.push({
+            ...a,
+            answers,
+            votes,
+            expiresAt: exp.expiresAt || a.expiresAt || '',
+            remainingMs: exp.remainingMs
+        });
+    }
+    return out;
+}
+
+/** Offene Bewerbungen, bei denen der Admin/Master noch nicht abgestimmt hat */
+export async function listPendingApplicationsForVoter(voterEmail) {
+    try { await expireOpenApplications(); } catch (_) {}
+    const voter = String(voterEmail || '').trim().toLowerCase();
+    if (!voter) return [];
+    const open = await dbAll(`SELECT * FROM admin_applications WHERE status = 'open' ORDER BY createdAt ASC`) || [];
+    const out = [];
+    for (const a of open) {
+        const exp = getApplicationExpiryInfo(a);
+        if (exp.expired) continue;
+        const myVote = await dbGet(
+            `SELECT vote FROM application_votes WHERE applicationId = ? AND voterEmail = ?`,
+            [a.id, voter]
+        );
+        if (myVote) continue;
+        const votes = await dbAll(`SELECT * FROM application_votes WHERE applicationId = ?`, [a.id]) || [];
+        let answers = a.answers;
+        try {
+            if (typeof answers === 'string') answers = JSON.parse(answers || '{}');
+        } catch (_) {
+            answers = {};
+        }
+        out.push({
+            ...a,
+            answers,
+            votes,
+            expiresAt: exp.expiresAt || a.expiresAt || '',
+            remainingMs: exp.remainingMs
+        });
+    }
+    return out;
+}
+
+/** Anzahl aktueller Admins + Masters (für „alle haben abgestimmt“) */
+export async function countStaffVoters() {
+    const rows = await dbAll(
+        `SELECT email, role FROM users WHERE lower(role) IN ('admin', 'master') AND (banned IS NULL OR banned = 0 OR banned = '0')`
+    ) || [];
+    return rows.length;
+}
+
+export async function voteOnAdminApplication({ applicationId, voterEmail, vote, voterRole }) {
+    const id = Number(applicationId);
+    const voter = String(voterEmail || '').trim().toLowerCase();
+    const v = String(vote || '').trim().toLowerCase();
+    if (!id || !voter || !['approve', 'reject'].includes(v)) return { ok: false, error: 'invalid' };
+    try { await expireOpenApplications(); } catch (_) {}
+    const app = await getAdminApplication(id);
+    if (!app) return { ok: false, error: 'not_found' };
+    if (app.status !== 'open') return { ok: false, error: 'closed', application: app };
+    const exp = getApplicationExpiryInfo(app);
+    if (exp.expired) {
+        await dbRun(
+            `UPDATE admin_applications SET status = 'expired', resolvedAt = ?, resolvedBy = 'system', resolution = 'reject' WHERE id = ? AND status = 'open'`,
+            [new Date().toISOString(), id]
+        );
+        return { ok: false, error: 'expired', application: await getAdminApplication(id) };
+    }
+    // upsert vote
+    const now = new Date().toISOString();
+    const existing = await dbGet(`SELECT vote FROM application_votes WHERE applicationId = ? AND voterEmail = ?`, [id, voter]);
+    if (existing) {
+        await dbRun(
+            `UPDATE application_votes SET vote = ?, voterRole = ?, createdAt = ? WHERE applicationId = ? AND voterEmail = ?`,
+            [v, String(voterRole || ''), now, id, voter]
+        );
+    } else {
+        await dbRun(
+            `INSERT INTO application_votes (applicationId, voterEmail, vote, voterRole, createdAt) VALUES (?, ?, ?, ?, ?)`,
+            [id, voter, v, String(voterRole || ''), now]
+        );
+    }
+    const updated = await getAdminApplication(id);
+    // Weight: master = 2, admin = 1
+    let approveW = 0, rejectW = 0;
+    for (const vo of (updated.votes || [])) {
+        const w = String(vo.voterRole || '').toLowerCase() === 'master' ? 2 : 1;
+        if (vo.vote === 'approve') approveW += w;
+        else if (vo.vote === 'reject') rejectW += w;
+    }
+
+    const staffCount = await countStaffVoters();
+    const uniqueVoters = (updated.votes || []).length;
+    const allVoted = staffCount > 0 && uniqueVoters >= staffCount;
+
+    let resolved = null;
+    // Sofort entscheiden bei ausreichend Gewicht ODER wenn alle abgestimmt haben
+    if (approveW >= 2 && approveW > rejectW) resolved = 'approve';
+    else if (rejectW >= 2 && rejectW >= approveW) resolved = 'reject';
+    else if (allVoted) {
+        if (approveW > rejectW) resolved = 'approve';
+        else resolved = 'reject'; // bei Gleichstand oder mehr Reject → ablehnen
+    }
+
+    if (resolved === 'approve') {
+        await dbRun(
+            `UPDATE admin_applications SET status = 'resolved_approve', resolvedAt = ?, resolvedBy = ?, resolution = 'approve' WHERE id = ?`,
+            [now, voter, id]
+        );
+        // Rolle auf admin setzen
+        await updateUserRole(app.email, 'admin');
+        return { ok: true, resolved: 'approve', application: await getAdminApplication(id) };
+    }
+    if (resolved === 'reject') {
+        await dbRun(
+            `UPDATE admin_applications SET status = 'resolved_reject', resolvedAt = ?, resolvedBy = ?, resolution = 'reject' WHERE id = ?`,
+            [now, voter, id]
+        );
+        return { ok: true, resolved: 'reject', application: await getAdminApplication(id) };
+    }
+    return {
+        ok: true,
+        resolved: null,
+        application: updated,
+        weights: { approve: approveW, reject: rejectW },
+        allVoted,
+        staffCount
+    };
+}

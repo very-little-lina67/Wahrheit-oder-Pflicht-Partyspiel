@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.82"></script>
+    <script src="js/wop-socket-client.js?v=2.0.84"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.82">
+    <link rel="stylesheet" href="css/style.css?v=2.0.84">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.82">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.84">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -823,7 +823,41 @@
         </div>
     </div>
 
-    <div id="ban-appeal-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeBanAppealModal()">
+    
+    <!-- Admin Application Modal -->
+    <div id="admin-apply-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeAdminApplyModal()" style="z-index:10070;">
+        <div class="modal-box" style="max-width:480px;max-height:90vh;overflow-y:auto;" onclick="event.stopPropagation()">
+            <h3 id="ui-admin-apply-title">📋 Als Admin bewerben</h3>
+            <p id="ui-admin-apply-desc" style="font-size:12px;color:#aaa;margin:0 0 12px 0;">Beantworte die Fragen. Admins und Masters stimmen ab (max. 3 Tage).</p>
+            <div id="admin-apply-form" style="display:flex;flex-direction:column;gap:10px;">
+                <label style="font-size:12px;"><span id="ui-aa-q1">1. Warum möchtest du Admin werden?</span>
+                    <textarea id="aa-q1" rows="2" style="width:100%;margin-top:4px;" maxlength="500"></textarea>
+                </label>
+                <label style="font-size:12px;"><span id="ui-aa-q2">2. Seit wann spielst du aktiv / wie viele Spiele?</span>
+                    <textarea id="aa-q2" rows="2" style="width:100%;margin-top:4px;" maxlength="300"></textarea>
+                </label>
+                <label style="font-size:12px;"><span id="ui-aa-q3">3. Erfahrung mit Moderation oder Community-Management?</span>
+                    <textarea id="aa-q3" rows="2" style="width:100%;margin-top:4px;" maxlength="400"></textarea>
+                </label>
+                <label style="font-size:12px;"><span id="ui-aa-q4">4. Wie würdest du mit einem toxischen Spieler umgehen?</span>
+                    <textarea id="aa-q4" rows="2" style="width:100%;margin-top:4px;" maxlength="400"></textarea>
+                </label>
+                <label style="font-size:12px;"><span id="ui-aa-q5">5. Verfügbarkeit (Stunden pro Woche)?</span>
+                    <input id="aa-q5" type="text" style="width:100%;margin-top:4px;" maxlength="100">
+                </label>
+                <label style="font-size:12px;display:flex;align-items:flex-start;gap:8px;">
+                    <input type="checkbox" id="aa-q6" style="margin-top:3px;">
+                    <span id="ui-aa-q6">Ich akzeptiere die Regeln und behandle Moderationsdaten vertraulich.</span>
+                </label>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end;">
+                <button type="button" class="btn-secondary" onclick="closeAdminApplyModal()" id="ui-admin-apply-cancel">Abbrechen</button>
+                <button type="button" class="btn-primary" onclick="submitAdminApplication()" id="ui-admin-apply-submit">Bewerbung absenden</button>
+            </div>
+        </div>
+    </div>
+
+<div id="ban-appeal-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeBanAppealModal()">
         <div class="modal-content" style="max-width:400px;" role="dialog" aria-modal="true">
             <h2 id="ui-appeal-title" style="color:#fbbf24;margin-top:0;font-size:1.15rem;">⚖️ Einspruch einlegen</h2>
             <p id="ui-appeal-desc" style="font-size:12px;color:#ccc;margin:0 0 8px 0;">Dein Konto ist gesperrt. Du kannst einen Einspruch einreichen. Admins und Master stimmen ab.</p>
@@ -854,6 +888,7 @@
                 <button type="button" class="admin-tab" data-admin-tab="ratings" onclick="switchAdminTab('ratings')" id="ui-admin-tab-ratings">⭐ Bewertungen</button>
                 <button type="button" class="admin-tab" data-admin-tab="reports" onclick="switchAdminTab('reports')" id="ui-admin-tab-reports">🚩 Meldungen</button>
                 <button type="button" class="admin-tab" data-admin-tab="appeals" onclick="switchAdminTab('appeals')" id="ui-admin-tab-appeals">⚖️ Einsprüche</button>
+                <button type="button" class="admin-tab" data-admin-tab="applications" onclick="switchAdminTab('applications')" id="ui-admin-tab-applications">📋 Bewerbungen</button>
                 <button type="button" class="admin-tab" data-admin-tab="feedback" onclick="switchAdminTab('feedback')" id="ui-admin-tab-feedback">📥 Feedback</button>
                 <button type="button" class="admin-tab" data-admin-tab="tools" onclick="switchAdminTab('tools')" id="ui-admin-tab-tools">🛠️ Tools</button>
             </div>
@@ -875,7 +910,14 @@
                 <div id="admin-appeals-list" class="admin-list"></div>
             </div>
 
-            <div class="box-section admin-panel hidden" data-admin-panel="ratings" id="admin-ratings-box">
+            
+            <div class="box-section admin-panel hidden" data-admin-panel="applications" id="admin-applications-box">
+                <h4 id="ui-admin-applications-head" style="margin:0 0 8px 0; color:#a78bfa; font-size: 13px;">📋 Admin-Bewerbungen</h4>
+                <p id="ui-admin-applications-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Abstimmung läuft 3 Tage oder bis alle Admins/Masters abgestimmt haben. Master-Stimme zählt doppelt.</p>
+                <div id="admin-applications-list" class="admin-list"></div>
+            </div>
+
+<div class="box-section admin-panel hidden" data-admin-panel="ratings" id="admin-ratings-box">
                 <h4 id="ui-admin-ratings-head" style="margin:0 0 8px 0; color:#fbbf24; font-size: 13px;">⭐ Spiel-Bewertungen</h4>
                 <p id="ui-admin-ratings-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Sterne-Bewertungen der Spieler (eigene Kategorie, nicht unter Feedback).</p>
                 <div id="admin-ratings-summary" class="admin-ratings-summary"></div>
@@ -1000,6 +1042,7 @@
                 <button id="btn-admin-panel" class="hud-btn hud-btn-danger hidden" onclick="window.openAdminModal&&openAdminModal()">🛡️ <span id="ui-btn-admin-label">Admin</span></button>
                 <button id="ui-btn-leaderboard" class="hud-btn hud-btn-green" onclick="openLeaderboard()">🏆 <span id="ui-btn-lb-label">Rangliste</span></button>
                 <button id="ui-btn-feedback" class="hud-btn hud-btn-teal" onclick="openFeedbackModal()">📝 <span id="ui-btn-fb-label">Feedback</span></button>
+                <button id="ui-btn-admin-apply" class="hud-btn hud-btn-purple" onclick="openAdminApplyModal()" style="display:none;">📋 <span id="ui-btn-admin-apply-label">Admin bewerben</span></button>
                 <button id="ui-btn-rate-game" class="hud-btn hud-btn-gold" onclick="openRateGameModal()">⭐ <span id="ui-btn-rate-label">Bewerten</span> <span id="ui-btn-rate-avg" style="opacity:0.9;font-weight:700;"></span></button>
             </div>
         </div>
@@ -1171,6 +1214,15 @@
         </div>
 
         <!-- LIVE CHAT BEREICH -->
+        <!-- SPIELER-STATUS (über dem Chat / gut erreichbar) – nur Anzeige, Einstellen per Button -->
+        <div id="player-status-panel" class="box-section hidden" style="margin-top:12px;padding:10px;text-align:left;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+                <h4 id="status-panel-title" style="margin:0; font-size:14px;">📊 Spieler-Status</h4>
+                <button id="ui-btn-status-settings" class="btn-blue" onclick="openStatusSettingsModal()" style="padding:5px 10px; font-size:12px; width:auto; margin:0;">⚙️ Status einstellen</button>
+            </div>
+            <div id="player-status-list" style="display:grid;gap:8px;"></div>
+        </div>
+
         <div id="chat-box-container" class="hidden">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <h4 id="ui-chat-head" style="margin:0; font-size:14px; color:var(--accent-color);">💬 Live-Chat</h4>
@@ -1188,15 +1240,6 @@
                     <button class="btn-blue" style="width: 80px; margin:0; padding:10px; font-size: 13px; font-weight:600;" onclick="sendChatMessage()" id="ui-chat-send">Send</button>
                 </div>
             </div>
-        </div>
-
-        <!-- SPIELER-STATUS (unter dem Chat) – nur Anzeige, Einstellen per Button -->
-        <div id="player-status-panel" class="box-section hidden" style="margin-top:12px;padding:10px;text-align:left;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
-                <h4 id="status-panel-title" style="margin:0; font-size:14px;">📊 Spieler-Status</h4>
-                <button id="ui-btn-status-settings" class="btn-blue" onclick="openStatusSettingsModal()" style="padding:5px 10px; font-size:12px; width:auto; margin:0;">⚙️ Status einstellen</button>
-            </div>
-            <div id="player-status-list" style="display:grid;gap:8px;"></div>
         </div>
 
     <!-- STATUS-EINSTELLUNGEN MODAL (eigene Slider) -->
@@ -1273,17 +1316,17 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.0.82</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.0.84</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.0.82"></script>
+    <script src="js/cookie-consent.js?v=2.0.84"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.82"></script>
+    <script src="js/sileo-bundle.js?v=2.0.84"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.82"></script>
+    <script src="js/app.js?v=2.0.84"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
