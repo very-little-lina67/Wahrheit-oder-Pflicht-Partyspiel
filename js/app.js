@@ -8292,9 +8292,11 @@ function openAdminApplyModal() {
                     const remaining = app.remainingMs != null
                         ? Math.ceil(app.remainingMs / (60 * 60 * 1000)) + "h"
                         : "?";
-                    const myVoted = votes.some(v => String(v.voterEmail || "").toLowerCase() === String(myEmail || "").toLowerCase());
+                    const staffCount = app.staffCount != null ? app.staffCount : "?";
+                    const voteCount = app.voteCount != null ? app.voteCount : votes.length;
+                    const myVoted = app.iVoted === true || votes.some(v => String(v.voterEmail || "").toLowerCase() === String(myEmail || "").toLowerCase());
                     const voteHtml = myVoted
-                        ? `<span style="color:#8f8;">✓ ${currentLang === "de" ? "Abgestimmt" : "Voted"}</span>`
+                        ? `<span style="color:#8f8;">✓ ${currentLang === "de" ? "Du hast abgestimmt" : "You voted"}${app.myVote ? " (" + String(app.myVote).replace(/</g,"") + ")" : ""}</span>`
                         : `<button type="button" class="btn-primary" style="font-size:11px;padding:4px 8px;" onclick="voteAdminApplication(${app.id},'approve')">${t.adminAppApprove || "Annehmen"}</button>
                            <button type="button" class="btn-secondary" style="font-size:11px;padding:4px 8px;" onclick="voteAdminApplication(${app.id},'reject')">${t.adminAppReject || "Ablehnen"}</button>`;
                     const ansLines = [
@@ -8304,12 +8306,15 @@ function openAdminApplyModal() {
                         ["Toxisch", answers.toxicHandling],
                         ["Verfügbarkeit", answers.availability]
                     ].map(([k, v]) => v ? `<div style="margin:2px 0;"><b>${k}:</b> ${String(v).replace(/</g,"&lt;")}</div>` : "").join("");
+                    const progressHint = currentLang === "de"
+                        ? `${voteCount}/${staffCount} abgestimmt · Entscheidung wenn alle gestimmt haben oder Frist abläuft`
+                        : `${voteCount}/${staffCount} voted · resolves when all voted or deadline ends`;
                     return `<div class="admin-list-item" style="border:1px solid #444;border-radius:8px;padding:10px;margin-bottom:8px;">
                         <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                            <strong>${String(app.name || app.email || "").replace(/</g,"&lt;")}</strong>
-                            <span style="font-size:11px;color:#aaa;">⏱ ${remaining} · ${votes.length} Stimme(n)</span>
+                            <strong>${String(app.name || "—").replace(/</g,"&lt;")}</strong>
+                            <span style="font-size:11px;color:#aaa;">⏱ ${remaining}</span>
                         </div>
-                        <div style="font-size:11px;color:#888;margin:4px 0;">${String(app.email || "").replace(/</g,"&lt;")}</div>
+                        <div style="font-size:11px;color:#aaa;margin:4px 0;">${progressHint}</div>
                         <div style="font-size:12px;margin:6px 0;">${ansLines}</div>
                         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${voteHtml}</div>
                     </div>`;
@@ -8342,6 +8347,12 @@ function openAdminApplyModal() {
                     alert(currentLang === "de" ? "Bewerbung angenommen – Rolle Admin vergeben." : "Application approved – Admin role granted.");
                 } else if (data.resolved === "reject") {
                     alert(currentLang === "de" ? "Bewerbung abgelehnt." : "Application rejected.");
+                } else {
+                    const sc = data.staffCount != null ? data.staffCount : "?";
+                    const vc = (data.application && data.application.voteCount) != null ? data.application.voteCount : "?";
+                    alert(currentLang === "de"
+                        ? ("Stimme gespeichert. Entscheidung erst wenn alle Admins/Masters abgestimmt haben (" + vc + "/" + sc + ") oder die 3-Tage-Frist abläuft.")
+                        : ("Vote saved. Decision when all Admins/Masters have voted (" + vc + "/" + sc + ") or the 3-day deadline ends."));
                 }
                 try { renderAdminApplicationsList(); } catch (_) {}
             } catch (e) {
