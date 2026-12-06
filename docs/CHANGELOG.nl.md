@@ -18,8 +18,6 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ### Bugfixes & verbeteringen
 - **Gemiddelde speeltijd (`Ø Speeltijd`) voor alle deelnemers opgelost (`server.js`, `database.js`, `js/wop-socket-client.js`, `js/app.js`):**
   - Atomaire opslag via `/api/user/record-playtime` (`keepalive: true`) en noodopslag via `wop_pending_playtime_v1` bij `pagehide`, zodat sessieduur betrouwbaar wordt bijgehouden voor **alle** actieve deelnemers (host én spelers) bij verlaten, lek/kick, sluiten van de lobby, terugkeer naar de lobby, herstart van een ronde, herladen en sluiten van het tabblad.
-- **Enkel ontwikkel-testaccount (`database.js`):**
-  - Teruggebracht naar één enkel testaccount voor de ontwikkelomgeving (`spieler@wop.test` / `TestSpieler`).
 - **Privacyverklaring & Spelregels bijgewerkt (`datenschutz.html`, `regelwerk.html`):**
   - Alle taalversies (DE/EN/NL) bijgewerkt met de kerstavond-special, feedbackstatus & -meldingen, speeltijd-tracking en `wop_heiligabend_claimed` / `wop_pending_playtime_v1`.
 

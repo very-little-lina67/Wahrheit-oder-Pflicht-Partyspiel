@@ -18,8 +18,6 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ### Bug Fixes & Improvements
 - **Durchschnittliche Spielzeit (`Ø Spielzeit`) für alle Runden-Teilnehmer korrigiert (`server.js`, `database.js`, `js/wop-socket-client.js`, `js/app.js`):**
   - Einheitliches atomares Speichern über `/api/user/record-playtime` (`keepalive: true`) und Zwischensicherung in `wop_pending_playtime_v1` beim plötzlichen Schließen (`pagehide`), sodass die gespielte Dauer zuverlässig bei **allen** aktiven Teilnehmern (Host und Clients) beim Verlassen, Leak/Kick, Schließen der Lobby, Rundenende zurück zur Lobby, Neustart einer Runde sowie nach Browser-Reload gezählt wird.
-- **Entwicklungs-Testkonto bereinigt (`database.js`):**
-  - Auf genau einen einzigen Entwicklungs-Testaccount (`spieler@wop.test` / `TestSpieler`) reduziert.
 - **Datenschutz & Regelwerk aktualisiert (`datenschutz.html`, `regelwerk.html`):**
   - Alle Sprachversionen (DE/EN/NL) auf den aktuellen Stand inkl. Heiligabend-Special, Feedback-Bearbeitungsstatus & -Benachrichtigungen sowie Spielzeit-Tracking (`wop_heiligabend_claimed`, `wop_pending_playtime_v1`) angepasst.
 

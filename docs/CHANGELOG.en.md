@@ -14,8 +14,6 @@
 ### Bug Fixes & Improvements
 - **Fixed average play time (`Ø Play time`) tracking for all round participants (`server.js`, `database.js`, `js/wop-socket-client.js`, `js/app.js`):**
   - Added atomic `/api/user/record-playtime` persistence (`keepalive: true`) and `wop_pending_playtime_v1` `pagehide` recovery so session play time is reliably tracked for **every** active participant (host and non-host clients) across manual leave, leak/kick, host closing lobby, returning to lobby, starting a new round, reload recovery, and tab closure.
-- **Single dev test account (`database.js`):**
-  - Consolidated seeded dev account to a single test account (`spieler@wop.test` / `TestSpieler`).
 - **Privacy Policy & Rules updated (`datenschutz.html`, `regelwerk.html`):**
   - Updated DE/EN/NL sections to cover the Christmas Eve special, feedback status workflow & notifications, average play-time tracking, and `wop_heiligabend_claimed` / `wop_pending_playtime_v1`.
 
