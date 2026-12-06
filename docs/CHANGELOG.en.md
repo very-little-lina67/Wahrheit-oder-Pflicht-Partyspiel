@@ -5,7 +5,7 @@
 
 ### Features & Seasonal Events
 - **Christmas Eve (Heiligabend) Special exclusively on 24 Dec 2026 (`database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
-  - **24 Dec 2026 one-day event (Europe/Berlin):** Unlocks a one-time Christmas Eve gift (`+150 XP`, `+100 Coins`, `+1 Skip Joker`, `+1 Force Joker`, exclusive `🎄 Heiligabend 2026` badge), festive `.heiligabend-mode` banner button and modal, plus day-long gameplay bonuses (**2x XP** and **+5 bonus coins** per task in `addRewards()`, **+50 XP** instead of +25 XP on wheel spins in `runWheelAnimation()`). Automatically deactivates on `25 Dec 2026`.
+  - **24 Dec 2026 one-day event (Europe/Berlin):** Unlocks a one-time Christmas Eve gift, festive `.heiligabend-mode` banner button and modal, plus day-long gameplay bonuses (**2x XP** and **+5 bonus coins** per task in `addRewards()`, **+50 XP** instead of +25 XP on wheel spins in `runWheelAnimation()`). Automatically deactivates on `25 Dec 2026`.
 - **Feedback "In Progress" Status & User Notifications (`database.js`, `server.js`, `js/wop-socket-client.js`, `index.html`, `css/style.css`, `js/app.js`):**
   - Admins and Masters can update feedback tickets between **Open (`open`)**, **🛠️ In Progress (`in_progress`)**, and **✅ Resolved (`resolved`)** and filter by status in the admin panel.
   - Setting feedback to `in_progress` immediately notifies the submitting user (live WebSocket toast, background Web Push, and offline pending queue delivered on next sign-in/connect).
