@@ -1,6 +1,19 @@
 # Changelog: Truth or Dare
 
 
+## [2.0.91] - 2026-12-06
+
+### Bug Fixes
+- **Restored persistent SQLite database backend (`wop.sqlite`, WAL mode) (`database.js`, `package.json`):**
+  - Replaced the ephemeral in-memory `Map` store introduced in commit `a4bdb83` back with the persistent `sqlite3` WAL database implementation in `database.js` and restored `"sqlite3": "^6.0.1"` in `package.json`, restoring access to Master, Admin, and all existing user accounts stored in `wop.sqlite`.
+  - Loaded `dotenv` prior to opening the SQLite handle and resolved relative `DATABASE_PATH` values against the project directory (`__dirname`).
+- **Preserved email/username login in SQLite (`database.js`):** Integrated `getUserByEmailOrName()` using parameterized SQLite lookups (`LOWER(TRIM(name)) = ?`).
+
+### Misc
+- Version **2.0.91** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.91`; SW **`wop-party-v68`**.
+
+---
+
 ## [2.0.90] - 2026-12-06
 
 ### Bug Fixes

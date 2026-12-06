@@ -5,6 +5,20 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.0.91] - 2026-12-06
+
+### Bugfixes
+- **SQLite-databaseverbinding (`wop.sqlite`, WAL-modus) hersteld (`database.js`, `package.json`):**
+  - De tijdelijke in-memory opslag uit commit `a4bdb83` in `database.js` is weer vervangen door de persistente SQLite-verbinding (`sqlite3`, WAL-modus) en `"sqlite3": "^6.0.1"` is hersteld in `package.json`, zodat het Master-account, Admins en alle bestaande gebruikersaccounts weer uit `wop.sqlite` worden geladen.
+  - `DATABASE_PATH` wordt nu vóór het openen van de database via `dotenv` geladen en relatieve paden worden t.o.v. de projectmap (`__dirname`) opgelost.
+- **Inloggen met e-mail of gebruikersnaam in SQLite behouden (`database.js`):** `getUserByEmailOrName()` geïntegreerd met geparametriseerde SQLite-query (`LOWER(TRIM(name)) = ?`).
+
+### Overig
+- Versie **2.0.91** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.91`; SW **`wop-party-v68`**.
+
+---
+
+
 ## [2.0.90] - 2026-12-06
 
 ### Bugfixes
