@@ -384,6 +384,20 @@
                 msgFbFilterAll: "Alle",
                 msgFbFilterBug: "Bugs",
                 msgFbFilterIdea: "Vorschläge",
+                msgFbFilterOpen: "Offen",
+                msgFbFilterInProgress: "🛠️ In Bearbeitung",
+                msgFbFilterResolved: "✅ Erledigt",
+                fbStatusOpen: "Offen",
+                fbStatusInProgress: "🛠️ In Bearbeitung",
+                fbStatusResolved: "✅ Erledigt",
+                fbMarkOpen: "Offen",
+                fbMarkInProgress: "🛠️ In Bearbeitung",
+                fbMarkResolved: "✅ Erledigt",
+                myFbHead: "📬 Mein Feedback & Status",
+                myFbEmpty: "Du hast noch kein Feedback eingereicht.",
+                fbNotifTitle: "🛠️ Feedback in Bearbeitung",
+                fbNotifBody: "Wir kümmern uns jetzt um dein Feedback:",
+                fbStatusUpdatedToast: "Feedback-Status aktualisiert.",
                 msgNoFeedback: "Kein Feedback vorhanden.",
                 msgNoFeedbackFilter: "Kein Feedback in diesem Filter.",
                 msgLoadingFeedback: "Lade Feedback…",
@@ -460,6 +474,17 @@
                 xmasSubtitle: "Spielt nacheinander Wahrheit oder Pflicht – mit etwas Weihnachtszauber. Nach jeder Runde dreht sich das Rad!",
                 xmasLobbyHint: "🔑 Erstelle eine private Weihnachts-Lobby und teile den Code mit deinen Freunden – oder tritt mit einem Code bei.",
                 xmasSetupHead: "🎄 Weihnachts-Lobby",
+                heiligabendGreeting: "🎄 Frohen Heiligabend! Heute aktiv: 2x XP, +5 Bonus-Coins & Spezial-Geschenk!",
+                heiligabendBarBtn: "🎁 Heiligabend-Special ansehen",
+                heiligabendEyebrow: "🎄 NUR HEUTE · 24.12.2026",
+                heiligabendTitle: "Frohen Heiligabend! ✨",
+                heiligabendDesc: "Nur heute am Heiligabend wartet ein festliches Spezial-Paket auf dich – plus doppelte XP und +5 Bonus-Coins pro Aufgabe den ganzen Tag!",
+                heiligabendBadgeLabel: "Exklusives Badge: Heiligabend 2026",
+                heiligabendBonusHint: "⚡ Heiligabend-Aktivbonus: Heute gibt es 2x XP & +5 Bonus-Coins pro Aufgabe sowie +50 XP am Glücksrad!",
+                heiligabendConfirmBtn: "Heiligabend-Geschenk einlösen 🎁",
+                heiligabendClaimedBtn: "✅ Heiligabend-Geschenk bereits eingelöst",
+                heiligabendCloseBtn: "Später",
+                heiligabendSuccessToast: "🎄 +150 XP, +100 Coins, +2 Joker & Heiligabend-Badge erhalten!",
                 silvesterCountdownLabel: "Bis Neujahr 2027",
                 silvesterCountdownNewYearLabel: "Neujahr 2027",
                 silvesterCountdownToday: "Frohes neues Jahr 2027! 🎆🥂",
@@ -925,6 +950,20 @@ appealTitle: "⚖️ Einspruch einlegen",
                 msgFbFilterAll: "All",
                 msgFbFilterBug: "Bugs",
                 msgFbFilterIdea: "Suggestions",
+                msgFbFilterOpen: "Open",
+                msgFbFilterInProgress: "🛠️ In Progress",
+                msgFbFilterResolved: "✅ Resolved",
+                fbStatusOpen: "Open",
+                fbStatusInProgress: "🛠️ In Progress",
+                fbStatusResolved: "✅ Resolved",
+                fbMarkOpen: "Open",
+                fbMarkInProgress: "🛠️ In Progress",
+                fbMarkResolved: "✅ Resolved",
+                myFbHead: "📬 My Feedback & Status",
+                myFbEmpty: "You haven't submitted any feedback yet.",
+                fbNotifTitle: "🛠️ Feedback in progress",
+                fbNotifBody: "We are now working on your feedback:",
+                fbStatusUpdatedToast: "Feedback status updated.",
                 msgNoFeedback: "No feedback yet.",
                 msgNoFeedbackFilter: "No feedback in this filter.",
                 msgLoadingFeedback: "Loading feedback…",
@@ -1001,6 +1040,17 @@ appealTitle: "⚖️ Einspruch einlegen",
                 xmasSubtitle: "Take turns with Truth or Dare – with a little Christmas magic. After each round the wheel spins!",
                 xmasLobbyHint: "🔑 Create a private Christmas lobby and share the code with friends – or join with a code.",
                 xmasSetupHead: "🎄 Christmas Lobby",
+                heiligabendGreeting: "🎄 Merry Christmas Eve! Active today: 2x XP, +5 bonus coins & special gift!",
+                heiligabendBarBtn: "🎁 View Christmas Eve Special",
+                heiligabendEyebrow: "🎄 TODAY ONLY · 24 DEC 2026",
+                heiligabendTitle: "Merry Christmas Eve! ✨",
+                heiligabendDesc: "Only today on Christmas Eve, a festive special bundle awaits you – plus double XP and +5 bonus coins per task all day!",
+                heiligabendBadgeLabel: "Exclusive Badge: Christmas Eve 2026",
+                heiligabendBonusHint: "⚡ Christmas Eve Bonus: Today you earn 2x XP & +5 bonus coins per task plus +50 XP on the wheel!",
+                heiligabendConfirmBtn: "Claim Christmas Eve Gift 🎁",
+                heiligabendClaimedBtn: "✅ Christmas Eve gift already claimed",
+                heiligabendCloseBtn: "Later",
+                heiligabendSuccessToast: "🎄 +150 XP, +100 Coins, +2 Jokers & Christmas Eve Badge unlocked!",
                 silvesterCountdownLabel: "Until New Year 2027",
                 silvesterCountdownNewYearLabel: "New Year 2027",
                 silvesterCountdownToday: "Happy New Year 2027! 🎆🥂",
@@ -1472,6 +1522,20 @@ appealTitle: "⚖️ File an appeal",
                 msgFbFilterAll: "Alles",
                 msgFbFilterBug: "Bugs",
                 msgFbFilterIdea: "Suggesties",
+                msgFbFilterOpen: "Open",
+                msgFbFilterInProgress: "🛠️ In behandeling",
+                msgFbFilterResolved: "✅ Afgehandeld",
+                fbStatusOpen: "Open",
+                fbStatusInProgress: "🛠️ In behandeling",
+                fbStatusResolved: "✅ Afgehandeld",
+                fbMarkOpen: "Open",
+                fbMarkInProgress: "🛠️ In behandeling",
+                fbMarkResolved: "✅ Afgehandeld",
+                myFbHead: "📬 Mijn feedback & status",
+                myFbEmpty: "Je hebt nog geen feedback verstuurd.",
+                fbNotifTitle: "🛠️ Feedback in behandeling",
+                fbNotifBody: "We gaan nu aan de slag met jouw feedback:",
+                fbStatusUpdatedToast: "Feedbackstatus bijgewerkt.",
                 msgNoFeedback: "Nog geen feedback.",
                 msgNoFeedbackFilter: "Geen feedback in dit filter.",
                 msgLoadingFeedback: "Feedback laden…",
@@ -1548,6 +1612,17 @@ appealTitle: "⚖️ File an appeal",
                 xmasSubtitle: "Speel om de beurt Waarheid of Durven – met een beetje kerstsfeer. Na elke ronde draait het rad!",
                 xmasLobbyHint: "🔑 Maak een privé kerstlobby en deel de code met vrienden – of doe mee met een code.",
                 xmasSetupHead: "🎄 Kerstlobby",
+                heiligabendGreeting: "🎄 Vrolijke Kerstavond! Vandaag actief: 2x XP, +5 bonusmunten & speciaal cadeau!",
+                heiligabendBarBtn: "🎁 Kerstavond-special bekijken",
+                heiligabendEyebrow: "🎄 ALLEEN VANDAAG · 24-12-2026",
+                heiligabendTitle: "Vrolijke Kerstavond! ✨",
+                heiligabendDesc: "Alleen vandaag op kerstavond wacht er een feestelijk pakket op je – plus dubbele XP en +5 bonusmunten per opdracht de hele dag!",
+                heiligabendBadgeLabel: "Exclusieve badge: Kerstavond 2026",
+                heiligabendBonusHint: "⚡ Kerstavond-bonus: Vandaag krijg je 2x XP & +5 bonusmunten per opdracht plus +50 XP bij het rad!",
+                heiligabendConfirmBtn: "Kerstavond-cadeau ophalen 🎁",
+                heiligabendClaimedBtn: "✅ Kerstavond-cadeau al opgehaald",
+                heiligabendCloseBtn: "Later",
+                heiligabendSuccessToast: "🎄 +150 XP, +100 Munten, +2 Jokers & Kerstavond-badge ontvangen!",
                 silvesterCountdownLabel: "Tot Nieuwjaar 2027",
                 silvesterCountdownNewYearLabel: "Nieuwjaar 2027",
                 silvesterCountdownToday: "Gelukkig nieuwjaar 2027! 🎆🥂",
@@ -2218,6 +2293,8 @@ appealTitle: "⚖️ Bezwaar indienen",
             const fbDiagHint = document.getElementById("ui-fb-diag-hint-text"); if (fbDiagHint) fbDiagHint.innerText = t.fbDiagHint || (currentLang === "de" ? "Fehler- und Systemberichte werden zur schnellen Analyse automatisch mitgesendet." : currentLang === "nl" ? "Fout- en systeemrapporten worden automatisch meegestuurd voor snelle analyse." : "Error and system reports are automatically attached for fast analysis.");
             const fbSendBtn = document.getElementById("ui-fb-send-btn"); if (fbSendBtn) fbSendBtn.innerText = t.fbSendBtn;
             const fbCloseBtn = document.getElementById("ui-fb-close-btn"); if (fbCloseBtn) fbCloseBtn.innerText = t.fbCloseBtn;
+            const myFbHead = document.getElementById("ui-my-fb-head"); if (myFbHead && t.myFbHead) myFbHead.innerText = t.myFbHead;
+            try { if (typeof updateHeiligabendLanguageUI === "function") updateHeiligabendLanguageUI(); } catch (e) {}
 
             // Leaderboard Modal
             const lbTitle = document.getElementById("ui-lb-title"); if (lbTitle) lbTitle.innerText = t.lbTitle;
@@ -2671,6 +2748,10 @@ let truthCount = 0;
         function isChristmasShopSeason(d = new Date()) {
             const key = getBerlinDateKey(d);
             return key >= "2026-11-30" && key <= "2026-12-28";
+        }
+        /** Heiligabend-Special: exklusiv nur am 24.12.2026 (Europe/Berlin) */
+        function isHeiligabendSpecial(d = new Date()) {
+            return getBerlinDateKey(d) === "2026-12-24";
         }
         /** Silvester-Edition: 29.12.2026 bis 01.01.2027 (ab 02.01.2027 00:00 Berlin wieder normal) */
         function isSilvesterSeason(d = new Date()) {
@@ -4257,8 +4338,54 @@ let truthCount = 0;
             }
         }
 
+        function showAppToast(title, body, onClick, actionLabel, icon) {
+            const safeTitle = String(title || "Wahrheit oder Pflicht");
+            const safeBody = String(body || "");
+            if (typeof window.showSileoToast === "function" && safeBody) {
+                try {
+                    window.showSileoToast(safeTitle, safeBody, onClick || null, actionLabel || "", icon || "🔔");
+                    return;
+                } catch (_) {}
+            }
+            try {
+                let container = document.getElementById("wop-app-toast-container");
+                if (!container) {
+                    container = document.createElement("div");
+                    container.id = "wop-app-toast-container";
+                    container.className = "wop-app-toast-container";
+                    document.body.appendChild(container);
+                }
+                const el = document.createElement("div");
+                el.className = "wop-app-toast";
+                const strong = document.createElement("strong");
+                strong.textContent = (icon ? icon + " " : "") + safeTitle;
+                el.appendChild(strong);
+                if (safeBody) {
+                    const desc = document.createElement("div");
+                    desc.textContent = safeBody;
+                    el.appendChild(desc);
+                }
+                el.addEventListener("click", () => {
+                    try { el.remove(); } catch (_) {}
+                    if (typeof onClick === "function") {
+                        try { onClick(); } catch (_) {}
+                    }
+                });
+                container.appendChild(el);
+                setTimeout(() => { try { el.remove(); } catch (_) {} }, 6500);
+            } catch (_) {}
+        }
+
+        function showToast(msg) {
+            const text = String(msg || "").trim();
+            if (!text) return;
+            showAppToast("Wahrheit oder Pflicht", text, null, "", "✨");
+        }
+
         window.setAppNotificationsEnabled = setAppNotificationsEnabled;
         window.showAppNotification = showAppNotification;
+        window.showAppToast = showAppToast;
+        window.showToast = showToast;
 
         if (navigator.serviceWorker) {
             navigator.serviceWorker.addEventListener("message", (event) => {
@@ -4362,7 +4489,10 @@ let truthCount = 0;
                         { id: "💰 Coin-König", name: de ? "Coin-König" : "Coin King", current: coins, target: 500, tier: "silver" },
                         { id: "💰 Coin-Tycoon", name: de ? "Coin-Tycoon" : "Coin Tycoon", current: coins, target: 1000, tier: "gold" },
                         { id: "💰 Coin-Imperator", name: de ? "Coin-Imperator" : "Coin Emperor", current: coins, target: 2500, tier: "platinum" },
-                        { id: "🍻 Party-Animal", name: "Party-Animal", current: (totalTasks >= 30 && bestStreak >= 10) ? 1 : 0, target: 1, tier: "platinum" }
+                        { id: "🍻 Party-Animal", name: "Party-Animal", current: (totalTasks >= 30 && bestStreak >= 10) ? 1 : 0, target: 1, tier: "platinum" },
+                        ...((isHeiligabendSpecial() || (unlockedBadges || []).includes("🎄 Heiligabend 2026"))
+                            ? [{ id: "🎄 Heiligabend 2026", name: currentLang === "nl" ? "Kerstavond 2026" : currentLang === "en" ? "Christmas Eve 2026" : "Heiligabend 2026", current: (unlockedBadges || []).includes("🎄 Heiligabend 2026") ? 1 : 0, target: 1, tier: "gold" }]
+                            : [])
                     ]
                 }
             ];
@@ -4520,9 +4650,13 @@ let truthCount = 0;
                     "⏱️ Sitzungs-König": "⏱️ Session King",
                     "💪 Ausdauer-Meister": "💪 Endurance Master",
                     "🦸 Challenge-Hero": "🦸 Challenge Hero",
-                    "🏅 Last One Standing": "🏅 Last One Standing"
+                    "🏅 Last One Standing": "🏅 Last One Standing",
+                    "🎄 Heiligabend 2026": "🎄 Christmas Eve 2026"
                 };
                 return map[badge] || badge;
+            }
+            if (currentLang === "nl") {
+                if (badge === "🎄 Heiligabend 2026") return "🎄 Kerstavond 2026";
             }
             return badge;
         }
@@ -4532,11 +4666,15 @@ let truthCount = 0;
 // ==============================================================================
         function addRewards(isDare) {
             // Spiel-Streak: +1 pro erfolgreiche Runde (ohne Leak)
-            // Coins fest: Wahrheit +4, Pflicht +8 (kein Multiplikator)
+            // Coins fest: Wahrheit +4, Pflicht +8 (+5 Bonus-Coins & 2x XP am Heiligabend 24.12.2026)
             gameStreak = (Number(gameStreak) || 0) + 1;
             let mult = gameStreak >= 5 ? 2 : 1;
             let xpGain = (isDare ? 20 : 10) * mult;
             let coinGain = isDare ? 8 : 4;
+            if (isHeiligabendSpecial()) {
+                xpGain *= 2;
+                coinGain += 5;
+            }
 
             userXP += xpGain;
             userCoins += coinGain;
@@ -5395,14 +5533,18 @@ let truthCount = 0;
             const valueEl = document.getElementById("xmas-countdown-value");
             const tzEl = document.getElementById("xmas-countdown-tz");
             const greetEl = document.getElementById("xmas-greeting");
+            const hbBarBtn = document.getElementById("heiligabend-bar-btn");
             const t = (translations[currentLang] || translations.de || {});
             const isXmasUI = isChristmasSeasonUI();
             const isSilvCountdown = isSilvesterCountdownUI();
+            const isHbToday = isHeiligabendSpecial();
             if (!isXmasUI && !isSilvCountdown) {
                 if (wrap) {
                     wrap.classList.add("hidden");
                     wrap.classList.remove("silvester-mode");
+                    wrap.classList.remove("heiligabend-mode");
                 }
+                if (hbBarBtn) hbBarBtn.classList.add("hidden");
                 if (box) box.classList.add("hidden");
                 if (greetEl) greetEl.classList.add("hidden");
                 return;
@@ -5410,6 +5552,11 @@ let truthCount = 0;
             if (wrap) {
                 wrap.classList.remove("hidden");
                 wrap.classList.toggle("silvester-mode", isSilvCountdown);
+                wrap.classList.toggle("heiligabend-mode", isHbToday && !isSilvCountdown);
+            }
+            if (hbBarBtn) {
+                hbBarBtn.classList.toggle("hidden", !isHbToday);
+                if (t.heiligabendBarBtn) hbBarBtn.innerText = t.heiligabendBarBtn;
             }
             const parts = isSilvCountdown ? getTimeUntilNewYear() : getTimeUntilChristmasEve();
             if (greetEl) {
@@ -5422,6 +5569,8 @@ let truthCount = 0;
                     } else {
                         greetEl.innerText = t.silvesterCountdownGreeting || "Countdown ins neue Jahr 2027! 🎆";
                     }
+                } else if (isHbToday) {
+                    greetEl.innerText = t.heiligabendGreeting || "🎄 Frohen Heiligabend! Heute aktiv: 2x XP, +5 Bonus-Coins & Spezial-Geschenk!";
                 } else {
                     greetEl.innerText = t.xmasGreeting || "Frohe Weihnachten!";
                 }
@@ -5608,6 +5757,13 @@ let truthCount = 0;
                     if (isDefaultThemeName(cur)) setTheme("theme-default");
                     try { applyChristmasSeasonTexts(); } catch (_) {}
                     try { updateShopEmoteButtons(); } catch (_) {}
+                    try {
+                        if (isHeiligabendSpecial()) {
+                            checkHeiligabendReward();
+                        } else {
+                            closeHeiligabendModal();
+                        }
+                    } catch (_) {}
                 } catch (_) {}
             }, 15000);
         })();
@@ -5682,10 +5838,22 @@ let truthCount = 0;
                     listenForFriendRequests();
 
                     if (savedLobby && savedLobby.code) {
+                        try {
+                            const pending = readPendingPlayTime();
+                            const restoredSec = Math.max(
+                                Number(savedLobby.sessionPlaySeconds) || 0,
+                                (pending && String(pending.code || "").toLowerCase() === String(activeLobbyCode || "").toLowerCase()) ? (Number(pending.elapsed) || 0) : 0
+                            );
+                            if (restoredSec > 0) sessionPlaySeconds = restoredSec;
+                            clearPendingPlayTime();
+                        } catch (_) {}
                         try { restoreLobbyChat(activeLobbyCode); } catch (_) {}
                         setTimeout(() => reconnectLobby(), 250);
+                    } else {
+                        try { flushPendingPlayTime(); } catch (_) {}
                     }
 
+                    try { checkPendingFeedbackNotifications(); } catch (_) {}
                     try {
                         restoreActivePage();
                     } catch (e) {
@@ -6332,6 +6500,154 @@ let truthCount = 0;
         setTimeout(function () { try { checkAdventReward(); } catch (_) {} }, 2000);
         setTimeout(function () { try { checkAdventReward(); } catch (_) {} }, 6000);
 
+        // ===== Heiligabend Special: exklusiv nur am 24.12.2026 (Europe/Berlin) =====
+        let _heiligabendClaimedDate = "";
+        let _heiligabendDismissedInSession = false;
+
+        function updateHeiligabendLanguageUI() {
+            const t = (translations[currentLang] || translations.de || {});
+            const barBtn = document.getElementById("heiligabend-bar-btn");
+            if (barBtn && t.heiligabendBarBtn) barBtn.innerText = t.heiligabendBarBtn;
+
+            const eyebrow = document.getElementById("heiligabend-eyebrow");
+            const title = document.getElementById("heiligabend-title");
+            const desc = document.getElementById("heiligabend-desc");
+            const badgeLbl = document.getElementById("heiligabend-badge-label");
+            const bonusHint = document.getElementById("heiligabend-bonus-hint");
+            const confirmBtn = document.getElementById("heiligabend-confirm-btn");
+            const closeBtn = document.getElementById("heiligabend-close-btn");
+
+            if (eyebrow && t.heiligabendEyebrow) eyebrow.textContent = t.heiligabendEyebrow;
+            if (title && t.heiligabendTitle) title.textContent = t.heiligabendTitle;
+            if (desc && t.heiligabendDesc) desc.textContent = t.heiligabendDesc;
+            if (badgeLbl && t.heiligabendBadgeLabel) badgeLbl.textContent = t.heiligabendBadgeLabel;
+            if (bonusHint && t.heiligabendBonusHint) bonusHint.textContent = t.heiligabendBonusHint;
+            if (closeBtn && t.heiligabendCloseBtn) closeBtn.textContent = t.heiligabendCloseBtn;
+
+            let claimedToday = _heiligabendClaimedDate === "2026-12-24";
+            try {
+                if (localStorage.getItem("wop_heiligabend_claimed") === "2026-12-24") claimedToday = true;
+            } catch (_) {}
+            if (Array.isArray(unlockedBadges) && unlockedBadges.includes("🎄 Heiligabend 2026")) {
+                claimedToday = true;
+            }
+            if (confirmBtn) {
+                confirmBtn.disabled = claimedToday;
+                confirmBtn.textContent = claimedToday
+                    ? (t.heiligabendClaimedBtn || "✅ Heiligabend-Geschenk bereits eingelöst")
+                    : (t.heiligabendConfirmBtn || "Heiligabend-Geschenk einlösen 🎁");
+            }
+        }
+        window.updateHeiligabendLanguageUI = updateHeiligabendLanguageUI;
+
+        function showHeiligabendModal() {
+            if (!isHeiligabendSpecial()) return;
+            const modal = document.getElementById("heiligabend-modal");
+            if (!modal) return;
+            updateHeiligabendLanguageUI();
+            modal.classList.remove("hidden");
+        }
+        window.showHeiligabendModal = showHeiligabendModal;
+
+        function closeHeiligabendModal() {
+            _heiligabendDismissedInSession = true;
+            document.getElementById("heiligabend-modal")?.classList.add("hidden");
+        }
+        window.closeHeiligabendModal = closeHeiligabendModal;
+
+        async function checkHeiligabendReward() {
+            try {
+                if (!isHeiligabendSpecial()) {
+                    document.getElementById("heiligabend-modal")?.classList.add("hidden");
+                    return;
+                }
+                const email = (typeof myEmail !== "undefined" && myEmail) || localStorage.getItem("wop_user_email_v6") || "";
+                if (!email) return;
+                const res = await fetch("/api/user/heiligabend-status?email=" + encodeURIComponent(String(email).trim().toLowerCase()));
+                if (!res.ok) return;
+                const data = await res.json();
+                if (!data || !data.active) {
+                    document.getElementById("heiligabend-modal")?.classList.add("hidden");
+                    return;
+                }
+                if (data.claimed) {
+                    _heiligabendClaimedDate = "2026-12-24";
+                    try { localStorage.setItem("wop_heiligabend_claimed", "2026-12-24"); } catch (_) {}
+                    updateHeiligabendLanguageUI();
+                    return;
+                }
+                updateHeiligabendLanguageUI();
+                if (!_heiligabendDismissedInSession) {
+                    showHeiligabendModal();
+                }
+            } catch (e) {
+                console.warn("heiligabend-status", e);
+            }
+        }
+
+        async function claimHeiligabendReward() {
+            if (!isHeiligabendSpecial()) {
+                closeHeiligabendModal();
+                return;
+            }
+            const email = (typeof myEmail !== "undefined" && myEmail) || localStorage.getItem("wop_user_email_v6") || "";
+            if (!email) return;
+            const btn = document.getElementById("heiligabend-confirm-btn");
+            if (btn) btn.disabled = true;
+            try {
+                const res = await fetch("/api/user/heiligabend-claim", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: String(email).trim().toLowerCase() })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success) {
+                    _heiligabendClaimedDate = "2026-12-24";
+                    try { localStorage.setItem("wop_heiligabend_claimed", "2026-12-24"); } catch (_) {}
+                    if (typeof data.xp === "number") userXP = Math.max(userXP, data.xp);
+                    if (typeof data.coins === "number") userCoins = data.coins;
+                    if (typeof data.monthlyCoins === "number") monthlyCoins = data.monthlyCoins;
+                    if (data.monthlyCoinsMonth) monthlyCoinsMonth = data.monthlyCoinsMonth;
+                    if (typeof data.jokerSkip === "number") jokerSkipCount = data.jokerSkip;
+                    if (typeof data.jokerForce === "number") jokerForceCount = data.jokerForce;
+                    if (Array.isArray(data.badges)) {
+                        unlockedBadges = [...new Set([...(unlockedBadges || []), ...data.badges])];
+                    } else if (!(unlockedBadges || []).includes("🎄 Heiligabend 2026")) {
+                        unlockedBadges.push("🎄 Heiligabend 2026");
+                    }
+                    calculateLevel();
+                    checkBadges();
+                    updateHUD();
+                    updateProfileModal();
+                    saveProgressBackup();
+                    updateHeiligabendLanguageUI();
+                    closeHeiligabendModal();
+                    const t = (translations[currentLang] || translations.de || {});
+                    showAppToast(
+                        t.heiligabendTitle || "Frohen Heiligabend! ✨",
+                        t.heiligabendSuccessToast || "🎄 +150 XP, +100 Coins, +2 Joker & Heiligabend-Badge erhalten!",
+                        null,
+                        "",
+                        "🎄"
+                    );
+                } else if (data.alreadyClaimed) {
+                    _heiligabendClaimedDate = "2026-12-24";
+                    try { localStorage.setItem("wop_heiligabend_claimed", "2026-12-24"); } catch (_) {}
+                    updateHeiligabendLanguageUI();
+                    closeHeiligabendModal();
+                } else {
+                    if (btn) btn.disabled = false;
+                    alert(data.error || "Fehler");
+                }
+            } catch (e) {
+                if (btn) btn.disabled = false;
+                console.warn("heiligabend-claim:", e);
+            }
+        }
+        window.checkHeiligabendReward = checkHeiligabendReward;
+        window.claimHeiligabendReward = claimHeiligabendReward;
+        setTimeout(function () { try { checkHeiligabendReward(); } catch (_) {} }, 2400);
+
 
 
         let _loginInFlight = false;
@@ -6415,15 +6731,18 @@ let truthCount = 0;
                 }
                 try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
                 try { if (typeof checkAdventReward === "function") checkAdventReward(); } catch (_) {}
+                try { if (typeof checkHeiligabendReward === "function") checkHeiligabendReward(); } catch (_) {}
 
                 const loaded = await loadUserDataFromCloud();
                 if (!loaded) return;
+                try { if (typeof flushPendingPlayTime === "function") flushPendingPlayTime(); } catch (_) {}
                 showLoggedInState();
                 try {
                     if (myRole === "admin" || myRole === "master") {
                         setTimeout(() => { try { checkPendingAppealVotes(); } catch (_) {} }, 600);
                     }
                 } catch (_) {}
+                try { if (typeof checkPendingFeedbackNotifications === "function") checkPendingFeedbackNotifications(); } catch (_) {}
                 listenForInvitations();
                 listenForDirectMessages();
                 refreshDmUnreadCount();
@@ -6945,11 +7264,162 @@ let truthCount = 0;
         }
         window.submitGameRating = submitGameRating;
 
+        const _seenFeedbackNotifKeys = new Set();
+
+        function getFeedbackStatusLabel(status) {
+            const s = String(status || "open").toLowerCase();
+            if (s === "in_progress") return msg("fbStatusInProgress", "🛠️ In Bearbeitung", "🛠️ In Progress");
+            if (s === "resolved") return msg("fbStatusResolved", "✅ Erledigt", "✅ Resolved");
+            return msg("fbStatusOpen", "Offen", "Open");
+        }
+
+        function updateFeedbackNotifBadge(count) {
+            const el = document.getElementById("hud-fb-badge");
+            if (!el) return;
+            const n = Math.max(0, Number(count) || 0);
+            el.innerText = String(n);
+            el.style.display = n > 0 ? "inline-flex" : "none";
+        }
+
+        async function ackFeedbackNotifications(ids) {
+            if (!myEmail) return;
+            try {
+                await fetch("/api/feedback/notifications/ack", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: myEmail, ids: Array.isArray(ids) ? ids : undefined })
+                });
+                updateFeedbackNotifBadge(0);
+            } catch (_) {}
+        }
+
+        function notifyFeedbackInProgress(item) {
+            if (!item || !item.id) return;
+            const key = String(item.id) + "|" + String(item.statusUpdatedAt || "");
+            if (_seenFeedbackNotifKeys.has(key)) return;
+            _seenFeedbackNotifKeys.add(key);
+
+            const t = (translations[currentLang] || translations.de || {});
+            const title = t.fbNotifTitle || "🛠️ Feedback in Bearbeitung";
+            const snippet = String(item.text || "").trim().slice(0, 75);
+            const prefix = t.fbNotifBody || "Wir kümmern uns jetzt um dein Feedback:";
+            const body = snippet ? `${prefix} „${snippet}“` : prefix;
+            const actionLabel = currentLang === "nl" ? "Bekijken" : currentLang === "en" ? "View" : "Ansehen";
+
+            showAppToast(title, body, () => openFeedbackModal(), actionLabel, "🛠️");
+            if (document.hidden && typeof showAppNotification === "function") {
+                try {
+                    showAppNotification(title, body, {
+                        tag: "wop-fb-" + item.id,
+                        type: "feedback_status",
+                        feedbackId: item.id
+                    });
+                } catch (_) {}
+            }
+        }
+
+        async function checkPendingFeedbackNotifications() {
+            if (!myEmail) return;
+            try {
+                const res = await fetch("/api/feedback/notifications?email=" + encodeURIComponent(String(myEmail).trim().toLowerCase()));
+                if (!res.ok) return;
+                const data = await res.json().catch(() => ({}));
+                const items = Array.isArray(data.items) ? data.items : [];
+                updateFeedbackNotifBadge(items.length);
+                items.forEach(item => notifyFeedbackInProgress(item));
+            } catch (_) {}
+        }
+        window.checkPendingFeedbackNotifications = checkPendingFeedbackNotifications;
+
+        async function loadMyFeedbackList() {
+            const section = document.getElementById("my-feedback-section");
+            const listEl = document.getElementById("my-feedback-list");
+            const headEl = document.getElementById("ui-my-fb-head");
+            if (!section || !listEl) return;
+            if (!myEmail) {
+                section.classList.add("hidden");
+                return;
+            }
+            const t = (translations[currentLang] || translations.de || {});
+            if (headEl && t.myFbHead) headEl.innerText = t.myFbHead;
+            try {
+                const res = await fetch("/api/feedback/my?email=" + encodeURIComponent(String(myEmail).trim().toLowerCase()));
+                if (!res.ok) {
+                    section.classList.add("hidden");
+                    return;
+                }
+                const items = await res.json().catch(() => []);
+                if (!Array.isArray(items) || !items.length) {
+                    section.classList.remove("hidden");
+                    listEl.innerHTML = `<div style="font-size:11px;color:#94a3b8;text-align:center;padding:6px 0;">${t.myFbEmpty || "Du hast noch kein Feedback eingereicht."}</div>`;
+                    return;
+                }
+                section.classList.remove("hidden");
+                listEl.innerHTML = items.map(fb => {
+                    const status = ["open", "in_progress", "resolved"].includes(String(fb.status || "").toLowerCase())
+                        ? String(fb.status).toLowerCase()
+                        : "open";
+                    const badgeLabel = getFeedbackStatusLabel(status);
+                    const safeText = String(fb.text || "").replace(/</g, "&lt;");
+                    const typeLbl = String(fb.type || "").toLowerCase() === "bug"
+                        ? (t.fbOptBug || "🐛 Bug")
+                        : (t.fbOptImp || "💡 Idee");
+                    const dateStr = fb.statusUpdatedAt || fb.createdAt
+                        ? new Date(fb.statusUpdatedAt || fb.createdAt).toLocaleString(currentLang === "en" ? "en-GB" : currentLang === "nl" ? "nl-NL" : "de-DE")
+                        : "";
+                    return `<div class="my-feedback-item ${status === "in_progress" ? "is-in-progress" : ""}">
+                        <div class="my-feedback-top">
+                            <span style="font-size:11px;color:#cbd5e1;font-weight:600;">${typeLbl}${fb.errorCode ? " · " + String(fb.errorCode).replace(/</g, "&lt;") : ""}</span>
+                            <span class="fb-status-badge fb-status-${status}">${badgeLabel}</span>
+                        </div>
+                        <div class="my-feedback-text">${safeText}</div>
+                        ${dateStr ? `<div class="my-feedback-meta">${dateStr}</div>` : ""}
+                    </div>`;
+                }).join("");
+            } catch (_) {
+                section.classList.add("hidden");
+            }
+        }
+
+        window.addEventListener("wop:feedback_status", (ev) => {
+            const detail = ev && ev.detail ? ev.detail : null;
+            if (!detail) return;
+            const modalOpen = !document.getElementById("feedback-modal")?.classList.contains("hidden");
+            if (detail.notify || detail.status === "in_progress") {
+                notifyFeedbackInProgress(detail);
+                if (modalOpen) {
+                    ackFeedbackNotifications([detail.id]);
+                } else {
+                    const cur = Number(document.getElementById("hud-fb-badge")?.innerText) || 0;
+                    updateFeedbackNotifBadge(cur + 1);
+                }
+            }
+            if (modalOpen) {
+                loadMyFeedbackList();
+            }
+        });
+
+        window.addEventListener("wop:feedback_pending", (ev) => {
+            const items = (ev && ev.detail && Array.isArray(ev.detail.items)) ? ev.detail.items : [];
+            if (!items.length) return;
+            updateFeedbackNotifBadge(items.length);
+            items.forEach(item => notifyFeedbackInProgress(item));
+            const modalOpen = !document.getElementById("feedback-modal")?.classList.contains("hidden");
+            if (modalOpen) {
+                loadMyFeedbackList();
+                ackFeedbackNotifications();
+            }
+        });
+
         function openFeedbackModal() {
-            document.getElementById("feedback-text-input").value = "";
+            const inp = document.getElementById("feedback-text-input");
+            if (inp) inp.value = "";
             document.getElementById("feedback-modal").classList.remove("hidden");
             saveActivePage({ page: "feedback" });
+            loadMyFeedbackList();
+            ackFeedbackNotifications();
         }
+        window.openFeedbackModal = openFeedbackModal;
 
         function closeFeedbackModal() {
             document.getElementById("feedback-modal")?.classList.add("hidden");
@@ -7045,13 +7515,13 @@ let truthCount = 0;
 // ==============================================================================
 // 10. ADMIN-BEREICH (USER-VERWALTUNG & FEEDBACK)
 // ==============================================================================
-        let adminFeedbackFilter = "all"; // all | bug | improvement
+        let adminFeedbackFilter = "all"; // all | bug | improvement | open | in_progress | resolved
         let adminFeedbackCache = null;
 
         function setAdminFeedbackFilter(filter) {
-            const allowed = ["all", "bug", "improvement"];
+            const allowed = ["all", "bug", "improvement", "open", "in_progress", "resolved"];
             adminFeedbackFilter = allowed.includes(filter) ? filter : "all";
-            ["all", "bug", "improvement"].forEach(f => {
+            allowed.forEach(f => {
                 const el = document.getElementById("admin-fb-filter-" + f);
                 if (el) el.classList.toggle("active", adminFeedbackFilter === f);
             });
@@ -7062,7 +7532,10 @@ let truthCount = 0;
             const map = {
                 all: msg("msgFbFilterAll", "Alle", "All"),
                 bug: msg("msgFbFilterBug", "Bugs", "Bugs"),
-                improvement: msg("msgFbFilterIdea", "Vorschläge", "Suggestions")
+                improvement: msg("msgFbFilterIdea", "Vorschläge", "Suggestions"),
+                open: msg("msgFbFilterOpen", "Offen", "Open"),
+                in_progress: msg("msgFbFilterInProgress", "🛠️ In Bearbeitung", "🛠️ In Progress"),
+                resolved: msg("msgFbFilterResolved", "✅ Erledigt", "✅ Resolved")
             };
             Object.keys(map).forEach(f => {
                 const el = document.getElementById("admin-fb-filter-" + f);
@@ -7117,7 +7590,10 @@ let truthCount = 0;
         }
 
         function endRoundToLobby(reasonText) {
-            try { stopRoundTimer(true); } catch (e) {}
+            try { recordSessionPlayTime(); } catch (e) {}
+            try { stopRoundTimer(false); } catch (e) {}
+            sessionPlaySeconds = 0;
+            roundTimerStart = 0;
             gameStarted = false;
             gamePhase = "lobby";
             pendingChoice = "";
@@ -8086,9 +8562,14 @@ let truthCount = 0;
                 const filtered = items.filter(fb => {
                     const t = String(fb.type || "improvement").toLowerCase();
                     if (t === "rating") return false; // eigene Admin-Seite
+                    const st = String(fb.status || "open").toLowerCase();
                     if (adminFeedbackFilter === "all") return true;
                     if (adminFeedbackFilter === "bug") return t === "bug";
-                    return t !== "bug";
+                    if (adminFeedbackFilter === "improvement") return t !== "bug";
+                    if (adminFeedbackFilter === "open" || adminFeedbackFilter === "in_progress" || adminFeedbackFilter === "resolved") {
+                        return st === adminFeedbackFilter;
+                    }
+                    return true;
                 });
 
                 container.innerHTML = "";
@@ -8102,6 +8583,7 @@ let truthCount = 0;
                 }
 
                 const deleteBtnText = currentLang === "de" ? "Löschen" : "Delete";
+                const canManageStatus = myRole === "master" || myRole === "admin";
                 filtered.forEach(fb => {
                     const docId = String(fb.id);
                     const isBug = String(fb.type || "").toLowerCase() === "bug";
@@ -8109,10 +8591,14 @@ let truthCount = 0;
                     const typeLabel = isBug
                         ? "Bug"
                         : (currentLang === "de" ? "Vorschlag / Verbesserung" : "Suggestion / Improvement");
+                    const statusVal = ["open", "in_progress", "resolved"].includes(String(fb.status || "").toLowerCase())
+                        ? String(fb.status).toLowerCase()
+                        : "open";
+                    const statusLabel = getFeedbackStatusLabel(statusVal);
                     const displayMail = fb.emailMasked || maskEmail(fb.email || "");
                     const safeAuthor = String(fb.author || fb.name || "—").replace(/</g, "&lt;");
                     const safeText = String(fb.text || "").replace(/</g, "&lt;");
-                    const canDelete = myRole === "master" || myRole === "admin";
+                    const canDelete = canManageStatus;
                     const errorCode = String(fb.errorCode || "").replace(/</g, "&lt;");
                     let analysis = String(fb.analysis || "").replace(/</g, "&lt;");
                     let metaObj = {};
@@ -8182,10 +8668,19 @@ let truthCount = 0;
                            </div>`
                         : "";
 
+                    const statusActionsHtml = canManageStatus
+                        ? `<div class="fb-status-actions">
+                                <button type="button" class="fb-status-btn ${statusVal === "open" ? "active-open" : ""}" onclick="event.stopPropagation();setAdminFeedbackStatus('${docId}','open')">${msg("fbMarkOpen", "Offen", "Open")}</button>
+                                <button type="button" class="fb-status-btn ${statusVal === "in_progress" ? "active-in_progress" : ""}" onclick="event.stopPropagation();setAdminFeedbackStatus('${docId}','in_progress')">${msg("fbMarkInProgress", "🛠️ In Bearbeitung", "🛠️ In Progress")}</button>
+                                <button type="button" class="fb-status-btn ${statusVal === "resolved" ? "active-resolved" : ""}" onclick="event.stopPropagation();setAdminFeedbackStatus('${docId}','resolved')">${msg("fbMarkResolved", "✅ Erledigt", "✅ Resolved")}</button>
+                           </div>`
+                        : "";
+
                     container.innerHTML += `<div style="background:rgba(255,255,255,0.05); padding:8px; border-radius:8px; margin-bottom:6px; font-size:12px; border-left:4px solid ${typeColor}; cursor:${isBug ? "pointer" : "default"};" ${isBug ? `onclick="if(event.target.closest('button'))return;toggleFeedbackDetail('${docId}')"` : ""}>
                         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap;">
                             <div>
                                 <b>${safeAuthor}</b> (${displayMail}) – <span style="color:${typeColor}; font-weight:bold;">${typeLabel}</span>
+                                <span class="fb-status-badge fb-status-${statusVal}" style="margin-left:6px;">${statusLabel}</span>
                                 ${isBug && safeCode ? `<span style="display:inline-block;margin-left:6px;padding:2px 6px;border-radius:6px;background:rgba(255,80,80,0.2);color:#ff8a80;font-size:10px;font-weight:700;">${safeCode}</span>` : ""}
                             </div>
                             <div style="display:flex;gap:4px;flex-wrap:wrap;">
@@ -8194,6 +8689,7 @@ let truthCount = 0;
                             </div>
                         </div>
                         <div style="margin-top:4px; color:#fff;">${safeText}</div>
+                        ${statusActionsHtml}
                         ${isBug ? `<div id="fb-detail-${docId}" class="hidden" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);">${metaHtml}</div>` : ""}
                     </div>`;
                 });
@@ -8202,6 +8698,35 @@ let truthCount = 0;
                 container.innerHTML = `<span style="font-size:11px; color:#f87171;">${msg("msgErrorLoad", "Laden fehlgeschlagen.", "Could not load.")}</span>`;
             }
         }
+
+        async function setAdminFeedbackStatus(id, nextStatus) {
+            if (!isAdminOrMaster()) {
+                alert(msg("msgNoPermission", "Keine Berechtigung.", "No permission."));
+                return;
+            }
+            try {
+                const res = await fetch("/api/admin/feedback/" + encodeURIComponent(String(id)) + "/status", {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ requester: myEmail, status: nextStatus })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) {
+                    alert(data.error || msg("adminActionError", "Aktion fehlgeschlagen.", "Action failed."));
+                    return;
+                }
+                if (Array.isArray(adminFeedbackCache) && data.item) {
+                    const idx = adminFeedbackCache.findIndex(x => String(x.id) === String(id));
+                    if (idx >= 0) adminFeedbackCache[idx] = { ...adminFeedbackCache[idx], ...data.item };
+                }
+                renderAdminFeedbackList(true);
+                showToast(msg("fbStatusUpdatedToast", "Feedback-Status aktualisiert.", "Feedback status updated."));
+            } catch (e) {
+                console.warn("setAdminFeedbackStatus:", e);
+                alert(msg("adminActionError", "Aktion fehlgeschlagen.", "Action failed."));
+            }
+        }
+        window.setAdminFeedbackStatus = setAdminFeedbackStatus;
 
         async function changeUserRole(email, newRole) {
             if (myRole !== "master" && myRole !== "admin") {
@@ -10223,6 +10748,7 @@ function openAdminApplyModal() {
 
         function saveLobbySession() {
             if (!activeLobbyCode || leavingLobbyManually) return;
+            const accruedSec = Math.max(0, (Number(sessionPlaySeconds) || 0) + (typeof getRoundElapsedSeconds === "function" ? getRoundElapsedSeconds() : 0));
             const payload = {
                 code: activeLobbyCode,
                 role: isHost ? "host" : (isSpectator ? "spectator" : "client"),
@@ -10230,6 +10756,7 @@ function openAdminApplyModal() {
                 name: myName,
                 gameStarted: !!gameStarted,
                 phase: gamePhase || (gameStarted ? "wop" : "lobby"),
+                sessionPlaySeconds: accruedSec,
                 savedAt: Date.now()
             };
             try {
@@ -10896,6 +11423,7 @@ function openAdminApplyModal() {
                     // Session & Reconnect stoppen – sonst Endlos-404 / WebSocket-Reconnect auf tote Lobby
                     try { clearSavedLobbySession(); } catch (_) {}
                     try { stopReconnectTimer(); } catch (_) {}
+                    try { flushPendingPlayTime(); } catch (_) {}
                     activeLobbyCode = "";
                     window.activeLobbyCode = "";
                     lobbyHostEmail = "";
@@ -11000,7 +11528,8 @@ function openAdminApplyModal() {
 
         function updateRoundTimerDisplay() {
             const el = document.getElementById("hud-round-timer");
-            if (el) el.innerText = formatTimer(getRoundElapsedSeconds());
+            const total = Math.max(0, (Number(sessionPlaySeconds) || 0) + getRoundElapsedSeconds());
+            if (el) el.innerText = formatTimer(total);
         }
 
         function startRoundTimer() {
@@ -11031,23 +11560,109 @@ function openAdminApplyModal() {
             updateRoundTimerDisplay();
         }
 
-        
+        const PENDING_PLAYTIME_KEY = "wop_pending_playtime_v1";
+
+        function readPendingPlayTime() {
+            try {
+                const raw = localStorage.getItem(PENDING_PLAYTIME_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !parsed.email || !parsed.elapsed) return null;
+                if (parsed.savedAt && (Date.now() - parsed.savedAt > 12 * 60 * 60 * 1000)) {
+                    localStorage.removeItem(PENDING_PLAYTIME_KEY);
+                    return null;
+                }
+                return parsed;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function clearPendingPlayTime() {
+            try { localStorage.removeItem(PENDING_PLAYTIME_KEY); } catch (_) {}
+        }
+
+        function markPendingPlayTimeOnPageHide() {
+            if (isSpectator || leavingLobbyManually || !activeLobbyCode || !myEmail) return;
+            const elapsed = Math.max(0, (Number(sessionPlaySeconds) || 0) + (typeof getRoundElapsedSeconds === "function" ? getRoundElapsedSeconds() : 0));
+            const hadActivity = (Number(sessionTruth) || 0) + (Number(sessionDare) || 0) + (Number(sessionXp) || 0) + (Number(sessionJokers) || 0) > 0;
+            if (elapsed < 15 && !(hadActivity && elapsed >= 1)) return;
+            try {
+                localStorage.setItem(PENDING_PLAYTIME_KEY, JSON.stringify({
+                    email: String(myEmail).trim().toLowerCase(),
+                    code: String(activeLobbyCode || "").trim().toLowerCase(),
+                    elapsed: Math.floor(elapsed),
+                    savedAt: Date.now()
+                }));
+            } catch (_) {}
+        }
+        window.markPendingPlayTimeOnPageHide = markPendingPlayTimeOnPageHide;
+
+        async function flushPendingPlayTime() {
+            if (!myEmail) return;
+            const pending = readPendingPlayTime();
+            if (!pending) return;
+            const cleanMe = String(myEmail).trim().toLowerCase();
+            if (String(pending.email || "").trim().toLowerCase() !== cleanMe) return;
+            const sec = Math.max(0, Math.floor(Number(pending.elapsed) || 0));
+            clearPendingPlayTime();
+            if (sec < 1) return;
+            try {
+                const res = await fetch("/api/user/record-playtime", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: cleanMe, elapsedSeconds: sec })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success) {
+                    if (typeof data.totalPlaySeconds === "number") totalPlaySeconds = Math.max(Number(totalPlaySeconds) || 0, data.totalPlaySeconds);
+                    if (typeof data.playSessionCount === "number") playSessionCount = Math.max(Number(playSessionCount) || 0, data.playSessionCount);
+                    if (typeof saveProgressBackup === "function") saveProgressBackup();
+                    if (typeof fillProfileStats === "function") fillProfileStats();
+                }
+            } catch (_) {}
+        }
+        window.flushPendingPlayTime = flushPendingPlayTime;
+
         /** Session-Spielzeit in Profil-Durchschnitt übernehmen (einmal pro Session) */
         let _sessionPlayRecorded = false;
         async function recordSessionPlayTime() {
-            if (_sessionPlayRecorded) return;
-            const elapsed = Math.max(0, (Number(sessionPlaySeconds) || 0) + (typeof getRoundElapsedSeconds === "function" ? getRoundElapsedSeconds() : 0));
-            if (elapsed < 15) return; // unter 15s ignorieren (kurz reingehüpft)
+            if (_sessionPlayRecorded || isSpectator || !myEmail) return;
+            const elapsed = Math.max(0, Math.floor((Number(sessionPlaySeconds) || 0) + (typeof getRoundElapsedSeconds === "function" ? getRoundElapsedSeconds() : 0)));
+            const hadActivity = (Number(sessionTruth) || 0) + (Number(sessionDare) || 0) + (Number(sessionXp) || 0) + (Number(sessionJokers) || 0) > 0;
+            if (elapsed < 15 && !(hadActivity && elapsed >= 1)) return; // unter 15s ohne Aktivität ignorieren
             _sessionPlayRecorded = true;
+            const recordedEmail = String(myEmail).trim().toLowerCase();
+            clearPendingPlayTime();
             totalPlaySeconds = Math.max(0, Number(totalPlaySeconds) || 0) + elapsed;
             playSessionCount = Math.max(0, Number(playSessionCount) || 0) + 1;
             try {
-                if (typeof saveUserDataToCloud === "function") await saveUserDataToCloud();
-                else if (typeof saveProgressBackup === "function") saveProgressBackup();
-            } catch (e) {}
-            try {
+                if (typeof saveProgressBackup === "function") saveProgressBackup();
                 if (typeof fillProfileStats === "function") fillProfileStats();
             } catch (e) {}
+            try {
+                const res = await fetch("/api/user/record-playtime", {
+                    method: "POST",
+                    keepalive: true,
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: recordedEmail, elapsedSeconds: elapsed })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success && myEmail && String(myEmail).trim().toLowerCase() === recordedEmail) {
+                    if (typeof data.totalPlaySeconds === "number") {
+                        totalPlaySeconds = Math.max(Number(totalPlaySeconds) || 0, data.totalPlaySeconds);
+                    }
+                    if (typeof data.playSessionCount === "number") {
+                        playSessionCount = Math.max(Number(playSessionCount) || 0, data.playSessionCount);
+                    }
+                    if (typeof saveProgressBackup === "function") saveProgressBackup();
+                    if (typeof fillProfileStats === "function") fillProfileStats();
+                }
+            } catch (e) {
+                try {
+                    if (typeof saveUserDataToCloud === "function") await saveUserDataToCloud();
+                } catch (_) {}
+            }
         }
 
 function resetSessionStats() {
@@ -11186,9 +11801,12 @@ function resetSessionStats() {
 
         function handleLobbyClosed(data) {
             if (activeLobbyCode && !isHost) {
+                try { recordSessionPlayTime(); } catch (e) {}
+                try { stopRoundTimer(false); } catch (e) {}
                 const msgText = (data && data.message) || (currentLang === "de" ? "Der Host hat die Lobby verlassen. Die Lobby wurde beendet." : "The host has left the lobby. The lobby has been closed.");
                 alert(msgText);
                 cleanupAndResetLobby(true);
+                resetSessionStats();
                 document.getElementById("setup")?.classList.remove("hidden");
                 document.getElementById("lobby-wait-box")?.classList.add("hidden");
                 document.getElementById("leave-lobby-btn")?.classList.add("hidden");
@@ -11202,6 +11820,9 @@ function resetSessionStats() {
         window.handleLobbyClosed = handleLobbyClosed;
 
         function cleanupAndResetLobby(manual = false) {
+            if (!_sessionPlayRecorded) {
+                try { recordSessionPlayTime(); } catch (e) {}
+            }
             clearTimeout(window.__autoNextTurnTimer);
             window.__autoNextTurnTimer = null;
             if (manual) leavingLobbyManually = true;
@@ -11801,6 +12422,7 @@ function resetSessionStats() {
         }
 
         function startGameUI() {
+            try { recordSessionPlayTime(); } catch (e) {}
             resetSessionStats();
             gameStarted = true;
             gamePhase = gamePhase === "wheel" ? "wheel" : "wop";
@@ -11988,6 +12610,9 @@ function resetSessionStats() {
         }
 
         function updateWopTurn() {
+            if (gameStarted && !roundTimerInterval && !roundTimerStart) {
+                try { startRoundTimer(); } catch (_) {}
+            }
             if (currentSharedResult) {
                 showFeedbackScreen(
                     currentSharedResult.targetPlayer,
@@ -12721,7 +13346,7 @@ function resetSessionStats() {
                 if (totalEl) totalEl.innerText = String(activeCount);
                 if (!isSpectator) {
                     // Nur XP fürs Rad – keine Coins mehr (Coins nur noch über Wahrheit/Pflicht)
-                    userXP += 25;
+                    userXP += isHeiligabendSpecial() ? 50 : 25;
                     calculateLevel();
                     updateHUD();
                     updateProfileModal();
@@ -12949,6 +13574,8 @@ function resetSessionStats() {
         /** Nach Leak/Klo: eigenen Client aus der Lobby werfen und Setup-Screen zeigen */
         function kickEliminatedPlayerToSetup() {
             try {
+                try { recordSessionPlayTime(); } catch (e) {}
+                try { stopRoundTimer(false); } catch (e) {}
                 // Mitspieler informieren, dass wir die Lobby verlassen
                 try {
                     sendData({ type: "LEAVE_LOBBY", playerName: myName });

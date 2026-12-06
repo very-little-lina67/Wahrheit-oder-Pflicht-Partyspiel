@@ -5,6 +5,30 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.0.93] - 2026-12-06
+
+### Nieuwe functies & seizoensevents
+- **Kerstavond-special exclusief op 24-12-2026 (`database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **Ééndags-event (24-12-2026, Europe/Berlin):** Eenmalig kerstavondcadeau (`+150 XP`, `+100 munten`, `+1 Skip-Joker`, `+1 Force-Joker`, exclusieve badge `🎄 Heiligabend 2026`), feestelijke `.heiligabend-mode`-bannerknop en -modal, plus spelbonussen gedurende de hele dag (**2× XP** en **+5 bonusmunten** per opdracht in `addRewards()`, **+50 XP** i.p.v. +25 XP bij het rad van fortuin in `runWheelAnimation()`). Schakelt op `25-12-2026` automatisch weer uit.
+- **Feedbackstatus „In behandeling“ & gebruikersmeldingen (`database.js`, `server.js`, `js/wop-socket-client.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - Admins en Masters kunnen feedback zetten op **Open (`open`)**, **🛠️ In behandeling (`in_progress`)** of **✅ Afgerond (`resolved`)** en in het adminpaneel op status filteren.
+  - Zodra feedback op `in_progress` wordt gezet, ontvangt de speler direct een melding (live WebSocket-toast, Web Push op de achtergrond en offline wachtrij bij het eerstvolgende inloggen).
+  - Spelers zien in het feedbackvenster onder **„Mijn feedback & status“** live de status van hun eigen inzendingen met een meldingsbadge (`#hud-fb-badge`).
+
+### Bugfixes & verbeteringen
+- **Gemiddelde speeltijd (`Ø Speeltijd`) voor alle deelnemers opgelost (`server.js`, `database.js`, `js/wop-socket-client.js`, `js/app.js`):**
+  - Atomaire opslag via `/api/user/record-playtime` (`keepalive: true`) en noodopslag via `wop_pending_playtime_v1` bij `pagehide`, zodat sessieduur betrouwbaar wordt bijgehouden voor **alle** actieve deelnemers (host én spelers) bij verlaten, lek/kick, sluiten van de lobby, terugkeer naar de lobby, herstart van een ronde, herladen en sluiten van het tabblad.
+- **Enkel ontwikkel-testaccount (`database.js`):**
+  - Teruggebracht naar één enkel testaccount voor de ontwikkelomgeving (`spieler@wop.test` / `TestSpieler`).
+- **Privacyverklaring & Spelregels bijgewerkt (`datenschutz.html`, `regelwerk.html`):**
+  - Alle taalversies (DE/EN/NL) bijgewerkt met de kerstavond-special, feedbackstatus & -meldingen, speeltijd-tracking en `wop_heiligabend_claimed` / `wop_pending_playtime_v1`.
+
+### Overig
+- Versie **2.0.93** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.93`; SW **`wop-party-v70`**.
+
+---
+
+
 ## [2.0.92] - 2026-12-06
 
 ### Nieuwe functies & seizoensevents

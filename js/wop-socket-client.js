@@ -153,7 +153,12 @@
                 }
                 const currentLobby = window.activeLobbyCode || "";
                 if (currentLobby) {
-                    // Spieler ist in einer aktiven Spielrunde! Kein hartes Offline-Signal senden
+                    // Spieler ist in einer aktiven Spielrunde! Spielzeit lokal vormerken (für Tab-Schließen), kein hartes Offline-Signal senden
+                    try {
+                        if (typeof window.markPendingPlayTimeOnPageHide === "function") {
+                            window.markPendingPlayTimeOnPageHide();
+                        }
+                    } catch (_) {}
                     return;
                 }
                 const email = (typeof myEmail !== "undefined" && myEmail) || (typeof window !== "undefined" && window.myEmail) || localStorage.getItem("wop_user_email_v6");
@@ -466,6 +471,18 @@
                     alert((data && data.message) || "Dein Konto wurde gelöscht.");
                     location.reload();
                 }
+            } catch (_) {}
+        });
+
+        socket.on("feedback:status_updated", (data) => {
+            try {
+                window.dispatchEvent(new CustomEvent("wop:feedback_status", { detail: data || {} }));
+            } catch (_) {}
+        });
+
+        socket.on("feedback:pending_notifications", (data) => {
+            try {
+                window.dispatchEvent(new CustomEvent("wop:feedback_pending", { detail: data || {} }));
             } catch (_) {}
         });
     }

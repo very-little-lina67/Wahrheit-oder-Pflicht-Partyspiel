@@ -239,6 +239,7 @@ export async function initializeDatabase() {
             warnCount INTEGER DEFAULT 0,
             warnNotes TEXT DEFAULT '[]',
             adventClaimDate TEXT DEFAULT '',
+            heiligabendClaimDate TEXT DEFAULT '',
             resetCode TEXT DEFAULT '',
             resetExpires TEXT DEFAULT '',
             resetAttempts INTEGER DEFAULT 0,
@@ -289,6 +290,10 @@ export async function initializeDatabase() {
             errorCode TEXT DEFAULT '',
             analysis TEXT DEFAULT '',
             meta TEXT DEFAULT '',
+            status TEXT DEFAULT 'open',
+            statusUpdatedAt TEXT DEFAULT '',
+            statusUpdatedBy TEXT DEFAULT '',
+            statusPendingNotify INTEGER DEFAULT 0,
             createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
         );
 
@@ -412,6 +417,7 @@ export async function initializeDatabase() {
         ['warnCount', 'INTEGER DEFAULT 0'],
         ['warnNotes', "TEXT DEFAULT '[]'"],
         ['adventClaimDate', "TEXT DEFAULT ''"],
+        ['heiligabendClaimDate', "TEXT DEFAULT ''"],
         ['resetCode', "TEXT DEFAULT ''"],
         ['resetExpires', "TEXT DEFAULT ''"],
         ['resetAttempts', 'INTEGER DEFAULT 0'],
@@ -421,7 +427,11 @@ export async function initializeDatabase() {
     await ensureColumns('feedback', [
         ['errorCode', "TEXT DEFAULT ''"],
         ['analysis', "TEXT DEFAULT ''"],
-        ['meta', "TEXT DEFAULT ''"]
+        ['meta', "TEXT DEFAULT ''"],
+        ['status', "TEXT DEFAULT 'open'"],
+        ['statusUpdatedAt', "TEXT DEFAULT ''"],
+        ['statusUpdatedBy', "TEXT DEFAULT ''"],
+        ['statusPendingNotify', 'INTEGER DEFAULT 0']
     ]);
 
     await ensureColumns('ban_appeals', [
@@ -431,54 +441,32 @@ export async function initializeDatabase() {
     // Veraltete Online-/Lobby-Flags beim Serverstart bereinigen
     await dbRun("UPDATE users SET isOnline = 0, currentLobby = ''");
 
-    // Nur bei komplett leerer Datenbank (Erststart) Standard-Testkonten anlegen — bestehende Konten niemals überschreiben
+    // Nur in Entwicklungsumgebung & bei komplett leerer Datenbank ein einziges Testkonto anlegen
+    const isProductionEnv = String(process.env.NODE_ENV || '').trim().toLowerCase() === 'production';
     const countRow = await dbGet('SELECT COUNT(*) AS cnt FROM users');
     const existingCount = Number(countRow?.cnt || 0);
-    if (existingCount === 0) {
+    if (!isProductionEnv && existingCount === 0) {
         const sha256 = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
-        const testAccounts = [
-            {
-                email: 'spieler@wop.test',
-                name: 'TestSpieler',
-                passHash: sha256('TestPassword123!'),
-                role: 'user',
-                coins: 500,
-                xp: 120,
-                avatarEmote: '😎'
-            },
-            {
-                email: 'spieler2@wop.test',
-                name: 'TestSpieler2',
-                passHash: sha256('TestPassword123!'),
-                role: 'user',
-                coins: 500,
-                xp: 80,
-                avatarEmote: '🥳'
-            },
-            {
-                email: 'master@vibe.party',
-                name: 'MasterAdmin',
-                passHash: sha256('MasterPassword123!'),
-                role: 'master',
-                coins: 1000,
-                xp: 500,
-                avatarEmote: '👑'
-            }
-        ];
-        for (const acc of testAccounts) {
-            await createUser({
-                email: acc.email,
-                name: acc.name,
-                passHash: acc.passHash,
-                role: acc.role,
-                emailVerified: 1
-            });
-            await dbRun(
-                'UPDATE users SET coins = ?, xp = ?, avatarEmote = ? WHERE email = ?',
-                [acc.coins, acc.xp, acc.avatarEmote, acc.email]
-            );
-        }
-        await addFriendPair('spieler@wop.test', 'spieler2@wop.test');
+        const devTestAccount = {
+            email: 'spieler@wop.test',
+            name: 'TestSpieler',
+            passHash: sha256('TestPassword123!'),
+            role: 'user',
+            coins: 500,
+            xp: 120,
+            avatarEmote: '😎'
+        };
+        await createUser({
+            email: devTestAccount.email,
+            name: devTestAccount.name,
+            passHash: devTestAccount.passHash,
+            role: devTestAccount.role,
+            emailVerified: 1
+        });
+        await dbRun(
+            'UPDATE users SET coins = ?, xp = ?, avatarEmote = ? WHERE email = ?',
+            [devTestAccount.coins, devTestAccount.xp, devTestAccount.avatarEmote, devTestAccount.email]
+        );
     }
 
     const totalUsers = await dbGet('SELECT COUNT(*) AS cnt FROM users');
@@ -565,8 +553,8 @@ export async function createUser({ email, name, passHash, role = 'user', emailVe
             jokersUsedSkip, jokersUsedForce, lastLoginDate, theme, isOnline, currentLobby,
             presenceStatus, totalPlaySeconds, playSessionCount, emailVerified, verificationCode,
             verificationExpires, lastIp, banned, banReason, bannedAt, bannedBy, warnCount, warnNotes,
-            adventClaimDate, resetCode, resetExpires, resetAttempts, lastActive, createdAt, updatedAt
-        ) VALUES (?, ?, ?, ?, 0, 50, 0, '', 0, '', 0, 0, '', '😊', '[]', '[]', '[]', '[]', 0, 0, 0, 0, 0, 0, '', 'theme-default', 0, '', 'online', 0, 0, ?, ?, ?, '', 0, '', '', '', 0, '[]', '', '', '', 0, ?, ?, ?)`,
+            adventClaimDate, heiligabendClaimDate, resetCode, resetExpires, resetAttempts, lastActive, createdAt, updatedAt
+        ) VALUES (?, ?, ?, ?, 0, 50, 0, '', 0, '', 0, 0, '', '😊', '[]', '[]', '[]', '[]', 0, 0, 0, 0, 0, 0, '', 'theme-default', 0, '', 'online', 0, 0, ?, ?, ?, '', 0, '', '', '', 0, '[]', '', '', '', '', 0, ?, ?, ?)`,
         [
             cleanEmail,
             String(name || '').trim(),
@@ -663,12 +651,14 @@ export async function updateUserProfile(email, data) {
     const presenceStatus = data.presenceStatus !== undefined
         ? normalizePresenceStatus(data.presenceStatus)
         : normalizePresenceStatus(existing.presenceStatus);
+    const existingPlaySec = Math.max(0, Number(existing.totalPlaySeconds) || 0);
+    const existingSessions = Math.max(0, Number(existing.playSessionCount) || 0);
     const totalPlaySeconds = data.totalPlaySeconds !== undefined
-        ? Math.max(0, Number(data.totalPlaySeconds) || 0)
-        : Math.max(0, Number(existing.totalPlaySeconds) || 0);
+        ? Math.max(existingPlaySec, Math.max(0, Number(data.totalPlaySeconds) || 0))
+        : existingPlaySec;
     const playSessionCount = data.playSessionCount !== undefined
-        ? Math.max(0, Number(data.playSessionCount) || 0)
-        : Math.max(0, Number(existing.playSessionCount) || 0);
+        ? Math.max(existingSessions, Math.max(0, Number(data.playSessionCount) || 0))
+        : existingSessions;
 
     await dbRun(
         `UPDATE users SET
@@ -688,6 +678,27 @@ export async function updateUserProfile(email, data) {
     );
 
     return getUserByEmail(cleanEmail);
+}
+
+export async function recordUserPlayTime(email, elapsedSeconds) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const sec = Math.min(43200, Math.max(0, Math.floor(Number(elapsedSeconds) || 0)));
+    if (!cleanEmail || sec < 1) return { ok: false, error: 'invalid' };
+    const existing = await dbGet('SELECT totalPlaySeconds, playSessionCount FROM users WHERE email = ?', [cleanEmail]);
+    if (!existing) return { ok: false, error: 'not_found' };
+    const newTotal = Math.max(0, Number(existing.totalPlaySeconds) || 0) + sec;
+    const newCount = Math.max(0, Number(existing.playSessionCount) || 0) + 1;
+    const now = new Date().toISOString();
+    await dbRun(
+        'UPDATE users SET totalPlaySeconds = ?, playSessionCount = ?, lastActive = ?, updatedAt = ? WHERE email = ?',
+        [newTotal, newCount, now, now, cleanEmail]
+    );
+    return {
+        ok: true,
+        addedSeconds: sec,
+        totalPlaySeconds: newTotal,
+        playSessionCount: newCount
+    };
 }
 
 export async function setOnlineStatus(email, isOnline, currentLobby = null, presenceStatus = null) {
@@ -1092,14 +1103,75 @@ export async function saveFeedback(email, name, type, text, extra = {}) {
 
     const now = new Date().toISOString();
     const res = await dbRun(
-        'INSERT INTO feedback (email, name, type, text, errorCode, analysis, meta, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-        [cleanEmail, name || '', cleanType, text, errorCode, analysis, meta, now]
+        'INSERT INTO feedback (email, name, type, text, errorCode, analysis, meta, status, statusUpdatedAt, statusUpdatedBy, statusPendingNotify, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        [cleanEmail, name || '', cleanType, text, errorCode, analysis, meta, 'open', '', '', 0, now]
     );
-    return { id: res.lastID, success: true, errorCode };
+    return { id: res.lastID, success: true, errorCode, status: 'open' };
 }
 
 export async function getAllFeedback() {
     return dbAll('SELECT * FROM feedback ORDER BY createdAt DESC');
+}
+
+export async function getFeedbackById(id) {
+    const numId = Number(id);
+    if (!Number.isFinite(numId) || numId <= 0) return null;
+    return dbGet('SELECT * FROM feedback WHERE id = ?', [numId]);
+}
+
+export async function updateFeedbackStatus(id, status, updatedBy = '') {
+    const numId = Number(id);
+    const normalized = ['open', 'in_progress', 'resolved'].includes(String(status || '').trim().toLowerCase())
+        ? String(status).trim().toLowerCase()
+        : null;
+    if (!Number.isFinite(numId) || numId <= 0 || !normalized) return null;
+    const existing = await getFeedbackById(numId);
+    if (!existing) return null;
+    const now = new Date().toISOString();
+    const cleanUpdater = String(updatedBy || '').trim().toLowerCase();
+    const pendingNotify = (normalized === 'in_progress' && String(existing.status || 'open').toLowerCase() !== 'in_progress') ? 1 : (normalized === 'in_progress' ? Number(existing.statusPendingNotify || 0) : 0);
+    await dbRun(
+        'UPDATE feedback SET status = ?, statusUpdatedAt = ?, statusUpdatedBy = ?, statusPendingNotify = ? WHERE id = ?',
+        [normalized, now, cleanUpdater, pendingNotify, numId]
+    );
+    return getFeedbackById(numId);
+}
+
+export async function getUserFeedback(email) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return [];
+    return dbAll(
+        "SELECT id, email, name, type, text, errorCode, status, statusUpdatedAt, statusUpdatedBy, statusPendingNotify, createdAt FROM feedback WHERE LOWER(email) = ? AND LOWER(type) != 'rating' ORDER BY createdAt DESC",
+        [cleanEmail]
+    );
+}
+
+export async function getPendingFeedbackNotifications(email) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return [];
+    return dbAll(
+        "SELECT id, type, text, errorCode, status, statusUpdatedAt, statusUpdatedBy, createdAt FROM feedback WHERE LOWER(email) = ? AND status = 'in_progress' AND statusPendingNotify = 1 ORDER BY statusUpdatedAt DESC",
+        [cleanEmail]
+    );
+}
+
+export async function ackFeedbackNotifications(email, ids = null) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return;
+    if (Array.isArray(ids) && ids.length > 0) {
+        const cleanIds = ids.map(n => Number(n)).filter(n => Number.isFinite(n) && n > 0);
+        if (!cleanIds.length) return;
+        const placeholders = cleanIds.map(() => '?').join(',');
+        await dbRun(
+            `UPDATE feedback SET statusPendingNotify = 0 WHERE LOWER(email) = ? AND id IN (${placeholders})`,
+            [cleanEmail, ...cleanIds]
+        );
+    } else {
+        await dbRun(
+            'UPDATE feedback SET statusPendingNotify = 0 WHERE LOWER(email) = ?',
+            [cleanEmail]
+        );
+    }
 }
 
 export async function deleteFeedback(id) {
@@ -1441,6 +1513,88 @@ export async function claimAdventReward(email, dayKey) {
         [newXp, key, now, cleanEmail]
     );
     return { ok: true, xpGain, xp: newXp, adventClaimDate: key };
+}
+
+export async function claimHeiligabendReward(email, dayKey) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const key = String(dayKey || '').trim();
+    if (!cleanEmail || key !== '2026-12-24') return { ok: false, error: 'invalid' };
+    const u = await dbGet(
+        'SELECT xp, coins, monthlyCoins, monthlyCoinsMonth, bestMonthlyCoins, bestMonthlyMonth, jokerSkip, jokerForce, badges, banned, heiligabendClaimDate FROM users WHERE email = ?',
+        [cleanEmail]
+    );
+    if (!u) return { ok: false, error: 'not_found' };
+    if (u.banned) return { ok: false, error: 'banned' };
+    const already = String(u.heiligabendClaimDate || '').trim();
+    if (already === key) {
+        return {
+            ok: false,
+            error: 'already_claimed',
+            xp: Number(u.xp) || 0,
+            coins: Number(u.coins) || 0,
+            jokerSkip: Number(u.jokerSkip) || 0,
+            jokerForce: Number(u.jokerForce) || 0,
+            heiligabendClaimDate: already
+        };
+    }
+    const xpGain = 150;
+    const coinGain = 100;
+    const jokerSkipGain = 1;
+    const jokerForceGain = 1;
+    const badgeId = '🎄 Heiligabend 2026';
+
+    const newXp = (Number(u.xp) || 0) + xpGain;
+    const newCoins = (Number(u.coins) || 0) + coinGain;
+    const currentMonth = key.slice(0, 7); // 2026-12
+    let monthlyCoins = Number(u.monthlyCoins) || 0;
+    let monthlyCoinsMonth = String(u.monthlyCoinsMonth || '').trim();
+    let bestMonthlyCoins = Number(u.bestMonthlyCoins) || 0;
+    let bestMonthlyMonth = String(u.bestMonthlyMonth || '').trim();
+    if (monthlyCoinsMonth !== currentMonth) {
+        if (monthlyCoins > bestMonthlyCoins) {
+            bestMonthlyCoins = monthlyCoins;
+            bestMonthlyMonth = monthlyCoinsMonth;
+        }
+        monthlyCoins = 0;
+        monthlyCoinsMonth = currentMonth;
+    }
+    monthlyCoins += coinGain;
+    const newJokerSkip = (Number(u.jokerSkip) || 0) + jokerSkipGain;
+    const newJokerForce = (Number(u.jokerForce) || 0) + jokerForceGain;
+    const badges = parseJsonArray(u.badges);
+    if (!badges.includes(badgeId)) badges.push(badgeId);
+
+    const now = new Date().toISOString();
+    await dbRun(
+        `UPDATE users SET
+            xp = ?, coins = ?, monthlyCoins = ?, monthlyCoinsMonth = ?,
+            bestMonthlyCoins = ?, bestMonthlyMonth = ?,
+            jokerSkip = ?, jokerForce = ?, badges = ?,
+            heiligabendClaimDate = ?, updatedAt = ?
+        WHERE email = ?`,
+        [
+            newXp, newCoins, monthlyCoins, monthlyCoinsMonth,
+            bestMonthlyCoins, bestMonthlyMonth,
+            newJokerSkip, newJokerForce, JSON.stringify(badges),
+            key, now, cleanEmail
+        ]
+    );
+    return {
+        ok: true,
+        xpGain,
+        coinGain,
+        jokerSkipGain,
+        jokerForceGain,
+        badge: badgeId,
+        xp: newXp,
+        coins: newCoins,
+        monthlyCoins,
+        monthlyCoinsMonth,
+        jokerSkip: newJokerSkip,
+        jokerForce: newJokerForce,
+        badges,
+        heiligabendClaimDate: key
+    };
 }
 
 export async function grantUserXp(email, amount) {

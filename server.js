@@ -55,6 +55,11 @@ import {
     deleteInvite,
     saveFeedback,
     getAllFeedback,
+    getFeedbackById,
+    updateFeedbackStatus,
+    getUserFeedback,
+    getPendingFeedbackNotifications,
+    ackFeedbackNotifications,
     deleteFeedback,
     getRatingSummary,
     hasUserRated,
@@ -78,6 +83,8 @@ import {
     getUsersByIp,
     getIpBanList,
     claimAdventReward,
+    claimHeiligabendReward,
+    recordUserPlayTime,
     grantUserXp,
     createUserReport,
     listUserReports,
@@ -479,6 +486,7 @@ app.use(cors({
 }));
 
 app.use(express.json({ limit: '10mb' }));
+app.use(express.text({ type: 'text/plain', limit: '64kb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Serverfehler-Ringpuffer für Diagnostik & Feedback (max. 50 Einträge)
@@ -656,7 +664,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.0.92',
+        version: '2.0.93',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -1256,6 +1264,80 @@ app.post('/api/user/advent-claim', async (req, res) => {
     }
 });
 
+// --- Heiligabend Special (strikt nur am 24.12.2026 Europe/Berlin) ---
+function isHeiligabendSpecial(dayKey) {
+    return String(dayKey || '').trim() === '2026-12-24';
+}
+
+app.get('/api/user/heiligabend-status', async (req, res) => {
+    try {
+        const email = String(req.query.email || '').trim().toLowerCase();
+        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const user = await getUserByEmail(email);
+        if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        const dayKey = getAdventDayKey();
+        const active = isHeiligabendSpecial(dayKey);
+        const claimed = String(user.heiligabendClaimDate || '').trim() === '2026-12-24';
+        res.json({
+            active,
+            dayKey,
+            claimed,
+            xpReward: 150,
+            coinReward: 100,
+            jokerSkipReward: 1,
+            jokerForceReward: 1,
+            badge: '🎄 Heiligabend 2026',
+            heiligabendClaimDate: user.heiligabendClaimDate || ''
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/user/heiligabend-claim', async (req, res) => {
+    try {
+        const email = String((req.body && req.body.email) || '').trim().toLowerCase();
+        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const dayKey = getAdventDayKey();
+        if (!isHeiligabendSpecial(dayKey)) {
+            return res.status(400).json({ error: 'Nur am 24.12.2026 verfügbar.', active: false });
+        }
+        const result = await claimHeiligabendReward(email, dayKey);
+        if (!result.ok) {
+            if (result.error === 'already_claimed') {
+                return res.json({
+                    success: false,
+                    alreadyClaimed: true,
+                    xp: result.xp,
+                    coins: result.coins,
+                    jokerSkip: result.jokerSkip,
+                    jokerForce: result.jokerForce,
+                    dayKey
+                });
+            }
+            return res.status(400).json({ error: result.error || 'Claim fehlgeschlagen.' });
+        }
+        res.json({
+            success: true,
+            xpGain: result.xpGain,
+            coinGain: result.coinGain,
+            jokerSkipGain: result.jokerSkipGain,
+            jokerForceGain: result.jokerForceGain,
+            badge: result.badge,
+            xp: result.xp,
+            coins: result.coins,
+            monthlyCoins: result.monthlyCoins,
+            monthlyCoinsMonth: result.monthlyCoinsMonth,
+            jokerSkip: result.jokerSkip,
+            jokerForce: result.jokerForce,
+            badges: result.badges,
+            dayKey
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 app.post('/api/user/track-ip', async (req, res) => {
     try {
         const email = String((req.body && req.body.email) || '').trim().toLowerCase();
@@ -1296,6 +1378,34 @@ app.get('/api/user/profile', async (req, res) => {
         user.isOnline = liveOnline && effectiveStatus !== 'offline';
         user.presenceStatus = effectiveStatus;
         res.json(stripSensitiveUserFields(user));
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Atomares Tracking der Runden-/Lobby-Spielzeit (inkl. sendBeacon/keepalive)
+app.post('/api/user/record-playtime', async (req, res) => {
+    try {
+        let body = req.body;
+        if (typeof body === 'string') {
+            try { body = JSON.parse(body); } catch (_) { body = {}; }
+        }
+        const email = String((body && body.email) || '').trim().toLowerCase();
+        const elapsedSeconds = Number(body && body.elapsedSeconds);
+        if (!email || !Number.isFinite(elapsedSeconds) || elapsedSeconds < 1) {
+            return res.status(400).json({ error: 'Ungültige Spielzeitdaten.' });
+        }
+        const result = await recordUserPlayTime(email, elapsedSeconds);
+        if (!result.ok) {
+            const status = result.error === 'not_found' ? 404 : 400;
+            return res.status(status).json({ error: result.error || 'Speichern fehlgeschlagen.' });
+        }
+        res.json({
+            success: true,
+            addedSeconds: result.addedSeconds,
+            totalPlaySeconds: result.totalPlaySeconds,
+            playSessionCount: result.playSessionCount
+        });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
@@ -2493,6 +2603,40 @@ app.get('/api/ratings/me', async (req, res) => {
     }
 });
 
+app.get('/api/feedback/my', async (req, res) => {
+    try {
+        const email = String(req.query.email || '').trim().toLowerCase();
+        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const list = await getUserFeedback(email);
+        res.json(list);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/feedback/notifications', async (req, res) => {
+    try {
+        const email = String(req.query.email || '').trim().toLowerCase();
+        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const items = await getPendingFeedbackNotifications(email);
+        res.json({ items });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/feedback/notifications/ack', async (req, res) => {
+    try {
+        const email = String((req.body && req.body.email) || '').trim().toLowerCase();
+        const ids = Array.isArray(req.body && req.body.ids) ? req.body.ids : null;
+        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        await ackFeedbackNotifications(email, ids);
+        res.json({ success: true });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 app.get('/api/admin/feedback', async (req, res) => {
     try {
         const requester = req.query.requester;
@@ -2506,6 +2650,60 @@ app.get('/api/admin/feedback', async (req, res) => {
         res.status(500).json({ error: err.message });
     }
 });
+
+async function handleAdminFeedbackStatusUpdate(req, res) {
+    try {
+        const requester = (req.body && req.body.requester) || req.query.requester;
+        const u = await getUserByEmail(requester);
+        if (!u || !isAdminOrMaster(u.role, requester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        const nextStatus = String((req.body && req.body.status) || '').trim().toLowerCase();
+        if (!['open', 'in_progress', 'resolved'].includes(nextStatus)) {
+            return res.status(400).json({ error: 'Ungültiger Status.' });
+        }
+        const prev = await getFeedbackById(req.params.id);
+        if (!prev) {
+            return res.status(404).json({ error: 'Feedback nicht gefunden.' });
+        }
+        const updated = await updateFeedbackStatus(req.params.id, nextStatus, requester);
+        if (!updated) {
+            return res.status(400).json({ error: 'Status konnte nicht aktualisiert werden.' });
+        }
+
+        const becameInProgress = nextStatus === 'in_progress' && String(prev.status || 'open').toLowerCase() !== 'in_progress';
+        if (updated.email) {
+            const targetEmail = String(updated.email).trim().toLowerCase();
+            emitToUser(targetEmail, 'feedback:status_updated', {
+                id: updated.id,
+                type: updated.type,
+                text: updated.text,
+                errorCode: updated.errorCode || '',
+                status: updated.status,
+                statusUpdatedAt: updated.statusUpdatedAt,
+                notify: becameInProgress
+            });
+            if (becameInProgress && !isUserActiveInApp(targetEmail)) {
+                const snippet = String(updated.text || '').trim().slice(0, 70);
+                sendWebPushNotification(targetEmail, {
+                    title: '🛠️ Feedback in Bearbeitung',
+                    body: snippet
+                        ? `Wir kümmern uns um dein Feedback: „${snippet}“`
+                        : 'Wir kümmern uns jetzt um dein Feedback!',
+                    tag: `wop-fb-${updated.id}`,
+                    data: { url: './', type: 'feedback_status', feedbackId: updated.id }
+                }).catch(() => {});
+            }
+        }
+
+        res.json({ success: true, item: updated });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}
+
+app.patch('/api/admin/feedback/:id/status', handleAdminFeedbackStatusUpdate);
+app.post('/api/admin/feedback/:id/status', handleAdminFeedbackStatusUpdate);
 
 app.delete('/api/admin/feedback/:id', async (req, res) => {
     try {
@@ -2561,6 +2759,13 @@ io.on('connection', (socket) => {
             presenceStatus: status,
             currentLobby
         });
+
+        try {
+            const pendingFb = await getPendingFeedbackNotifications(email);
+            if (Array.isArray(pendingFb) && pendingFb.length > 0) {
+                socket.emit('feedback:pending_notifications', { items: pendingFb });
+            }
+        } catch (_) {}
     });
 
     // Sauberer Logout auf bestehendem Socket (ohne Socket-Disconnect zu erzwingen)

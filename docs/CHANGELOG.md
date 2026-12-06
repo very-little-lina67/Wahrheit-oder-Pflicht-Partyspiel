@@ -5,6 +5,30 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.0.93] - 2026-12-06
+
+### Features & Seasonal Events
+- **Heiligabend-Special ausschließlich am 24.12.2026 (`database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **Exklusives Tages-Special (24.12.2026, Europe/Berlin):** Einmaliges Heiligabend-Geschenk (`+150 XP`, `+100 Coins`, `+1 Skip-Joker`, `+1 Force-Joker`, exklusives Badge `🎄 Heiligabend 2026`), spezieller Heiligabend-Modal & Banner-Button im Saisonbalken (`#xmas-season-bar.heiligabend-mode`), sowie ganztägige Spielboni (**2× XP** und **+5 Bonus-Coins** pro Aufgabe in `addRewards()`, **+50 XP** statt +25 XP beim Glücksrad-Dreh in `runWheelAnimation()`). Ab dem `25.12.2026` deaktiviert sich das Special automatisch wieder.
+- **Feedback-Status „In Bearbeitung“ & Nutzer-Benachrichtigungen (`database.js`, `server.js`, `js/wop-socket-client.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - Admins und Master können Feedback-Einträge nun gezielt auf **Offen (`open`)**, **🛠️ In Bearbeitung (`in_progress`)** oder **✅ Erledigt (`resolved`)** setzen und im Admin-Panel nach Status filtern.
+  - Sobald Feedback auf `in_progress` gesetzt wird, erhält der Einsender sofort eine Benachrichtigung (Live-Toast über WebSocket, Hintergrund-WebPush über VAPID und serverseitig gespeicherte Benachrichtigung bei Offline-Status für den nächsten Login).
+  - Im Feedback-Dialog sehen Spieler nun unter **„Mein Feedback & Status“** jederzeit den aktuellen Bearbeitungsstand ihrer eigenen Einsendungen inklusive Badge-Zähler (`#hud-fb-badge`).
+
+### Bug Fixes & Improvements
+- **Durchschnittliche Spielzeit (`Ø Spielzeit`) für alle Runden-Teilnehmer korrigiert (`server.js`, `database.js`, `js/wop-socket-client.js`, `js/app.js`):**
+  - Einheitliches atomares Speichern über `/api/user/record-playtime` (`keepalive: true`) und Zwischensicherung in `wop_pending_playtime_v1` beim plötzlichen Schließen (`pagehide`), sodass die gespielte Dauer zuverlässig bei **allen** aktiven Teilnehmern (Host und Clients) beim Verlassen, Leak/Kick, Schließen der Lobby, Rundenende zurück zur Lobby, Neustart einer Runde sowie nach Browser-Reload gezählt wird.
+- **Entwicklungs-Testkonto bereinigt (`database.js`):**
+  - Auf genau einen einzigen Entwicklungs-Testaccount (`spieler@wop.test` / `TestSpieler`) reduziert.
+- **Datenschutz & Regelwerk aktualisiert (`datenschutz.html`, `regelwerk.html`):**
+  - Alle Sprachversionen (DE/EN/NL) auf den aktuellen Stand inkl. Heiligabend-Special, Feedback-Bearbeitungsstatus & -Benachrichtigungen sowie Spielzeit-Tracking (`wop_heiligabend_claimed`, `wop_pending_playtime_v1`) angepasst.
+
+### Misc
+- Version **2.0.93** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.93`; SW **`wop-party-v70`**.
+
+---
+
+
 ## [2.0.92] - 2026-12-06
 
 ### Features & Seasonal Events

@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.92"></script>
+    <script src="js/wop-socket-client.js?v=2.0.93"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.92">
+    <link rel="stylesheet" href="css/style.css?v=2.0.93">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.92">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.93">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -763,6 +763,11 @@
                 <button class="btn-green" onclick="submitFeedback()" id="ui-fb-send-btn" style="flex:1; padding: 8px; font-size: 13px;">Absenden</button>
                 <button class="btn-blue" onclick="closeFeedbackModal()" id="ui-fb-close-btn" style="flex:1; padding: 8px; font-size: 13px;">Schließen</button>
             </div>
+
+            <div id="my-feedback-section" class="my-feedback-section hidden">
+                <h4 id="ui-my-fb-head" style="margin: 14px 0 8px 0; color: #a78bfa; font-size: 13px;">📬 Mein Feedback &amp; Status</h4>
+                <div id="my-feedback-list" class="my-feedback-list"></div>
+            </div>
         </div>
     </div>
 
@@ -931,10 +936,12 @@
             <div class="box-section admin-feedback-box admin-panel hidden" data-admin-panel="feedback" id="admin-feedback-box">
                 <h4 id="ui-admin-fb-head" style="margin:0 0 8px 0; color:var(--primary-color); font-size: 13px;">📥 Feedback:</h4>
                 <div class="admin-fb-filters" id="admin-fb-filters">
-                    <button type="button" id="admin-fb-filter-all" class="admin-fb-filter active" onclick="setAdminFeedbackFilter('all')">Alle</button>
-                    <button type="button" id="admin-fb-filter-bug" class="admin-fb-filter" onclick="setAdminFeedbackFilter('bug')">Bugs</button>
-                    <button type="button" id="admin-fb-filter-improvement" class="admin-fb-filter" onclick="setAdminFeedbackFilter('improvement')">Vorschläge</button>
-                    
+                    <button type="button" id="admin-fb-filter-all" class="admin-fb-filter active" data-filter="all" onclick="setAdminFeedbackFilter('all')">Alle</button>
+                    <button type="button" id="admin-fb-filter-bug" class="admin-fb-filter" data-filter="bug" onclick="setAdminFeedbackFilter('bug')">Bugs</button>
+                    <button type="button" id="admin-fb-filter-improvement" class="admin-fb-filter" data-filter="improvement" onclick="setAdminFeedbackFilter('improvement')">Vorschläge</button>
+                    <button type="button" id="admin-fb-filter-open" class="admin-fb-filter" data-filter="open" onclick="setAdminFeedbackFilter('open')">Offen</button>
+                    <button type="button" id="admin-fb-filter-in_progress" class="admin-fb-filter" data-filter="in_progress" onclick="setAdminFeedbackFilter('in_progress')">🛠️ In Bearbeitung</button>
+                    <button type="button" id="admin-fb-filter-resolved" class="admin-fb-filter" data-filter="resolved" onclick="setAdminFeedbackFilter('resolved')">✅ Erledigt</button>
                 </div>
                 <div id="admin-feedback-list"></div>
             </div>
@@ -1045,7 +1052,7 @@
             <div class="hud-actions-row hud-actions-top">
                 <button id="btn-admin-panel" class="hud-btn hud-btn-danger hidden" onclick="window.openAdminModal&&openAdminModal()">🛡️ <span id="ui-btn-admin-label">Admin</span></button>
                 <button id="ui-btn-leaderboard" class="hud-btn hud-btn-green" onclick="openLeaderboard()">🏆 <span id="ui-btn-lb-label">Rangliste</span></button>
-                <button id="ui-btn-feedback" class="hud-btn hud-btn-teal" onclick="openFeedbackModal()">📝 <span id="ui-btn-fb-label">Feedback</span></button>
+                <button id="ui-btn-feedback" class="hud-btn hud-btn-teal" onclick="openFeedbackModal()">📝 <span id="ui-btn-fb-label">Feedback</span> <span id="hud-fb-badge" class="hud-badge-count" style="display:none;">0</span></button>
                 <button id="ui-btn-admin-apply" class="hud-btn hud-btn-purple" onclick="openAdminApplyModal()" style="display:none;">📋 <span id="ui-btn-admin-apply-label">Admin bewerben</span></button>
                 <button id="ui-btn-rate-game" class="hud-btn hud-btn-gold" onclick="openRateGameModal()">⭐ <span id="ui-btn-rate-label">Bewerten</span> <span id="ui-btn-rate-avg" style="opacity:0.9;font-weight:700;"></span></button>
             </div>
@@ -1078,6 +1085,7 @@
                     <span id="xmas-countdown-tz" class="xmas-countdown-tz">Nach deutscher Zeit (Europe/Berlin)</span>
                 </div>
             </div>
+            <button type="button" id="heiligabend-bar-btn" class="heiligabend-bar-btn hidden" onclick="window.showHeiligabendModal && showHeiligabendModal()">🎁 Heiligabend-Special ansehen</button>
         </div>
 
         <!-- SETUP (LOBBY) – nur private Lobbys -->
@@ -1320,17 +1328,17 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.0.92</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.0.93</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.0.92"></script>
+    <script src="js/cookie-consent.js?v=2.0.93"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.92"></script>
+    <script src="js/sileo-bundle.js?v=2.0.93"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.92"></script>
+    <script src="js/app.js?v=2.0.93"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
@@ -1459,6 +1467,28 @@
                 <p class="advent-quote" id="advent-quote">„Es ist Zeit, dem Licht entgegenzugehen."</p>
                 <p class="advent-reward" id="advent-reward">+20 XP als kleines Geschenk</p>
                 <button type="button" class="advent-confirm-btn" id="advent-confirm-btn" onclick="window.claimAdventReward && claimAdventReward()">Geschenk annehmen 🎁</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Heiligabend Special: exklusiv nur am 24.12.2026 -->
+    <div id="heiligabend-modal" class="modal-overlay hidden" style="z-index: 99999;" onclick="if(event.target===this)window.closeHeiligabendModal&&closeHeiligabendModal()">
+        <div class="heiligabend-modal-card" role="dialog" aria-labelledby="heiligabend-title">
+            <div class="heiligabend-glow" aria-hidden="true"></div>
+            <div class="heiligabend-modal-inner">
+                <p class="heiligabend-eyebrow" id="heiligabend-eyebrow">🎄 NUR HEUTE · 24.12.2026</p>
+                <h2 id="heiligabend-title">Frohen Heiligabend! ✨</h2>
+                <p class="heiligabend-desc" id="heiligabend-desc">Nur heute am Heiligabend wartet ein festliches Spezial-Paket auf dich – plus doppelte XP und +5 Bonus-Coins pro Aufgabe den ganzen Tag!</p>
+                <div class="heiligabend-rewards-grid" id="heiligabend-rewards-list">
+                    <div class="hb-reward-pill">✨ <strong>+150 XP</strong></div>
+                    <div class="hb-reward-pill">💰 <strong>+100 Coins</strong></div>
+                    <div class="hb-reward-pill">🃏 <strong>+1 Skip-Joker</strong></div>
+                    <div class="hb-reward-pill">🚫 <strong>+1 Force-Joker</strong></div>
+                    <div class="hb-reward-pill hb-reward-wide">🎄 <strong id="heiligabend-badge-label">Exklusives Badge: Heiligabend 2026</strong></div>
+                </div>
+                <p class="heiligabend-bonus-hint" id="heiligabend-bonus-hint">⚡ Heiligabend-Aktivbonus: Heute gibt es 2x XP &amp; +5 Bonus-Coins pro Aufgabe sowie +50 XP am Glücksrad!</p>
+                <button type="button" class="heiligabend-confirm-btn" id="heiligabend-confirm-btn" onclick="window.claimHeiligabendReward && claimHeiligabendReward()">Heiligabend-Geschenk einlösen 🎁</button>
+                <button type="button" class="heiligabend-close-btn" id="heiligabend-close-btn" onclick="window.closeHeiligabendModal && closeHeiligabendModal()">Später</button>
             </div>
         </div>
     </div>

@@ -1,6 +1,29 @@
 # Changelog: Truth or Dare
 
 
+## [2.0.93] - 2026-12-06
+
+### Features & Seasonal Events
+- **Christmas Eve (Heiligabend) Special exclusively on 24 Dec 2026 (`database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **24 Dec 2026 one-day event (Europe/Berlin):** Unlocks a one-time Christmas Eve gift (`+150 XP`, `+100 Coins`, `+1 Skip Joker`, `+1 Force Joker`, exclusive `🎄 Heiligabend 2026` badge), festive `.heiligabend-mode` banner button and modal, plus day-long gameplay bonuses (**2x XP** and **+5 bonus coins** per task in `addRewards()`, **+50 XP** instead of +25 XP on wheel spins in `runWheelAnimation()`). Automatically deactivates on `25 Dec 2026`.
+- **Feedback "In Progress" Status & User Notifications (`database.js`, `server.js`, `js/wop-socket-client.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - Admins and Masters can update feedback tickets between **Open (`open`)**, **🛠️ In Progress (`in_progress`)**, and **✅ Resolved (`resolved`)** and filter by status in the admin panel.
+  - Setting feedback to `in_progress` immediately notifies the submitting user (live WebSocket toast, background Web Push, and offline pending queue delivered on next sign-in/connect).
+  - Players can view their own submissions and live status inside the feedback modal under **"My Feedback & Status"** with an unread badge (`#hud-fb-badge`).
+
+### Bug Fixes & Improvements
+- **Fixed average play time (`Ø Play time`) tracking for all round participants (`server.js`, `database.js`, `js/wop-socket-client.js`, `js/app.js`):**
+  - Added atomic `/api/user/record-playtime` persistence (`keepalive: true`) and `wop_pending_playtime_v1` `pagehide` recovery so session play time is reliably tracked for **every** active participant (host and non-host clients) across manual leave, leak/kick, host closing lobby, returning to lobby, starting a new round, reload recovery, and tab closure.
+- **Single dev test account (`database.js`):**
+  - Consolidated seeded dev account to a single test account (`spieler@wop.test` / `TestSpieler`).
+- **Privacy Policy & Rules updated (`datenschutz.html`, `regelwerk.html`):**
+  - Updated DE/EN/NL sections to cover the Christmas Eve special, feedback status workflow & notifications, average play-time tracking, and `wop_heiligabend_claimed` / `wop_pending_playtime_v1`.
+
+### Misc
+- Version **2.0.93** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.93`; SW **`wop-party-v70`**.
+
+---
+
 ## [2.0.92] - 2026-12-06
 
 ### Features & Seasonal Events

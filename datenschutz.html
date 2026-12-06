@@ -201,7 +201,7 @@
 
         <header>
             <h1 id="page-title">🔒 Datenschutzerklärung</h1>
-            <p id="page-sub">Wahrheit oder Pflicht – Multiplayer-Partyspiel (www.wop.omoflow.de) · Stand v2.0.92 (06.12.2026)</p>
+            <p id="page-sub">Wahrheit oder Pflicht – Multiplayer-Partyspiel (www.wop.omoflow.de) · Stand v2.0.93 (06.12.2026)</p>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
@@ -234,10 +234,10 @@
                 </p>
                 <ul>
                     <li><strong>Kontodaten:</strong> E-Mail-Adresse, Benutzername (Anmeldung per E-Mail oder Benutzername möglich), Passwort-Hash (ausschließlich client- und serverseitig mit SHA-256 gehasht, niemals im Klartext), Benutzerrolle (`user`, `moderator`, `admin`, `master`), Verifizierungsstatus.</li>
-                    <li><strong>Spielstatistiken &amp; Inventar:</strong> Level, Erfahrungspunkte (XP), Coins, monatliche Coins, bestes Monatsergebnis, Login-Streak, Spiel-Streak, Advents-Claim-Datum, Errungenschaften (Badges), freigeschaltete Items/Themes/Emotes/Joker, Zähler für Wahrheiten und Pflichten, <strong>Gesamt-Spielzeit</strong> und <strong>Anzahl gespeicherter Spielsessions</strong> (für die Anzeige der durchschnittlichen Spielzeit im Profil); bei Bedarf <strong>Spieler-Meldungen</strong> (Melder, Ziel, Grund, Details), <strong>Bann-Einsprüche</strong> (Begründung, Abstimmungsergebnis von Admin/Master) sowie <strong>Admin-Bewerbungen</strong> (Bewerbungsantworten und Abstimmungsergebnis ohne Offenlegung von Wähler-E-Mails).</li>
+                    <li><strong>Spielstatistiken &amp; Inventar:</strong> Level, Erfahrungspunkte (XP), Coins, monatliche Coins, bestes Monatsergebnis, Login-Streak, Spiel-Streak, Advents- und Heiligabend-Claim-Datum (24.12.2026), Errungenschaften (Badges), freigeschaltete Items/Themes/Emotes/Joker, Zähler für Wahrheiten und Pflichten, <strong>Gesamt-Spielzeit</strong> und <strong>Anzahl gespeicherter Spielsessions</strong> (für alle teilnehmenden Spieler zur Berechnung der durchschnittlichen Spielzeit im Profil); bei Bedarf <strong>Spieler-Meldungen</strong> (Melder, Ziel, Grund, Details), <strong>Bann-Einsprüche</strong> (Begründung, Abstimmungsergebnis von Admin/Master) sowie <strong>Admin-Bewerbungen</strong> (Bewerbungsantworten und Abstimmungsergebnis ohne Offenlegung von Wähler-E-Mails).</li>
                     <li><strong>Echtzeit- &amp; Sitzungsdaten:</strong> Online-Präsenz (`online`, `away`, `dnd`, `offline` über WebSocket), aktuelle Lobby-ID, temporäre Spielaktionen und Runden-Nachrichten.</li>
                     <li><strong>Freundesliste, Einladungen &amp; Direktnachrichten (DMs):</strong> Verknüpfungen befreundeter Spieler, offene Freundschaftsanfragen, Lobby-Einladungen sowie Chatverläufe zwischen zwei Nutzern.</li>
-                    <li><strong>Feedback, Bewertungen &amp; Fehlerdiagnose:</strong> Freiwillig gesendetes Feedback und Sterne-Bewertungen. Bei Meldung eines technischen Fehlers (`bug`) werden automatisch Diagnose-Daten (erfasste Browser-Konsolenfehler, fehlgeschlagene HTTP-/Serverantworten, Laufzeitfehler, Browser-User-Agent, URL und aktueller Lobby-Code) ausschließlich zur Fehleranalyse an die Administratoren übermittelt.</li>
+                    <li><strong>Feedback, Status-Benachrichtigungen, Bewertungen &amp; Fehlerdiagnose:</strong> Freiwillig gesendetes Feedback, Sterne-Bewertungen sowie der vom Admin/Master gesetzte Bearbeitungsstatus (`open`, `in_progress`, `resolved`, inkl. Zeitstempel, bearbeitender Rolle und Auslieferungsflag für die einmalige Status-Benachrichtigung an den Einsender per In-App-Hinweis oder Web-Push). Bei Meldung eines technischen Fehlers (`bug`) werden automatisch Diagnose-Daten (erfasste Browser-Konsolenfehler, fehlgeschlagene HTTP-/Serverantworten, Laufzeitfehler, Browser-User-Agent, URL und aktueller Lobby-Code) ausschließlich zur Fehleranalyse an die Administratoren übermittelt.</li>
                     <li><strong>Server-Logdaten:</strong> Beim Aufruf der Website erfasst der Webserver (Nginx) technisch notwendige Zugriffsdaten (IP-Adresse, Datum/Uhrzeit, Browser-User-Agent, aufgerufene URL) zur Fehleranalyse und Gewährleistung der Serversicherheit.</li>
                     <li><strong>Moderation, IP-Historie &amp; Missbrauchsschutz:</strong>
                         Zur Durchsetzung der Spielregeln und Verhinderung von Umgehungs-Accounts speichern wir bei Login, Registrierung und App-Start die genutzte <strong>Netzwerk-Adresse (IP)</strong> am Benutzerkonto sowie in einer rollierenden 14-Tage-IP-Historie.
@@ -347,17 +347,24 @@
                                 <td>Bis Einwilligungs-Widerruf</td>
                             </tr>
                             <tr>
-                                <td><code>wop_advent_claimed</code>, <code>wop_game_rated_v1</code></td>
+                                <td><code>wop_advent_claimed</code>, <code>wop_heiligabend_claimed</code>, <code>wop_game_rated_v1</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-ess">Technisch notwendig</span></td>
-                                <td>Verhindert doppeltes Anzeigen bereits beanspruchter Advents-Geschenke bzw. bereits abgegebener Bewertungen.</td>
+                                <td>Verhindert doppeltes Anzeigen bereits beanspruchter Advents-/Heiligabend-Geschenke bzw. bereits abgegebener Bewertungen.</td>
                                 <td>Dauerhaft (lokal)</td>
+                            </tr>
+                            <tr>
+                                <td><code>wop_pending_playtime_v1</code></td>
+                                <td>LocalStorage</td>
+                                <td><span class="badge-ess">Technisch notwendig</span></td>
+                                <td>Sichert begonnene Runden-Spielzeit beim plötzlichen Schließen des Tabs zwischen, bis die Synchronisation ins Profil abgeschlossen ist.</td>
+                                <td>Bis Sync / Session-Ende</td>
                             </tr>
                             <tr>
                                 <td><code>wop_notifications_v1</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-opt">Optional / Einwilligung</span></td>
-                                <td>Merkt sich deinen Wunsch zum Empfang von Web-Push-Benachrichtigungen (zusätzlich zur Browser-Berechtigung).</td>
+                                <td>Merkt sich deinen Wunsch zum Empfang von Web-Push-Benachrichtigungen (u.&nbsp;a. für Spielzüge, DMs und Feedback-Status-Updates).</td>
                                 <td>Bis Deaktivierung</td>
                             </tr>
                             <tr>
@@ -464,10 +471,10 @@
                 </p>
                 <ul>
                     <li><strong>Account data:</strong> Email address, username (login via email or username supported), password hash (strictly SHA-256 hashed on client &amp; server, never in plain text), role (`user`, `moderator`, `admin`, `master`), verification status.</li>
-                    <li><strong>Game statistics &amp; inventory:</strong> Level, experience points (XP), coins, monthly coins, best monthly result, login streaks, game streaks, Advent claim date, badges, unlocked items/themes/emotes/jokers, truth and dare counters, <strong>total play time</strong> and <strong>number of saved play sessions</strong> (for average play time in the profile); where applicable, <strong>player reports</strong> (reporter, target, reason, details), <strong>ban appeals</strong> (statement, Admin/Master vote outcome) and <strong>admin applications</strong> (application answers and vote outcome without exposing voter emails).</li>
+                    <li><strong>Game statistics &amp; inventory:</strong> Level, experience points (XP), coins, monthly coins, best monthly result, login streaks, game streaks, Advent and Christmas Eve (24 Dec 2026) claim dates, badges, unlocked items/themes/emotes/jokers, truth and dare counters, <strong>total play time</strong> and <strong>number of saved play sessions</strong> (recorded for all participating players to compute average play time in the profile); where applicable, <strong>player reports</strong> (reporter, target, reason, details), <strong>ban appeals</strong> (statement, Admin/Master vote outcome) and <strong>admin applications</strong> (application answers and vote outcome without exposing voter emails).</li>
                     <li><strong>Real-time &amp; session data:</strong> Online presence (`online`, `away`, `dnd`, `offline` via WebSocket), active lobby ID, temporary in-game actions and round messages.</li>
                     <li><strong>Friends list, invites &amp; direct messages:</strong> Friend connections, pending friend requests, lobby invitations, and 1-on-1 chats.</li>
-                    <li><strong>Feedback, ratings &amp; bug diagnostics:</strong> Voluntary feedback and star ratings. When reporting a technical bug (`bug`), diagnostic telemetry (recent browser console errors, failed HTTP/server responses, runtime errors, user-agent, URL, and active lobby code) is attached exclusively for administrators to troubleshoot issues.</li>
+                    <li><strong>Feedback, status notifications, ratings &amp; bug diagnostics:</strong> Voluntary feedback, star ratings, and the processing status set by admins/masters (`open`, `in_progress`, `resolved`, including update timestamp, updating user, and notification delivery flag for alerting the submitter via in-app toast or Web Push once set to `in_progress`). When reporting a technical bug (`bug`), diagnostic telemetry (recent browser console errors, failed HTTP/server responses, runtime errors, user-agent, URL, and active lobby code) is attached exclusively for administrators to troubleshoot issues.</li>
                     <li><strong>Server log data:</strong> Standard web server logs (IP address, timestamp, browser user-agent, requested URL) collected by Nginx for security and troubleshooting purposes.</li>
                     <li><strong>Moderation, IP history &amp; abuse prevention:</strong>
                         To enforce the rules and prevent ban evasion, we store the last used <strong>network address (IP)</strong> on the user account and in a rolling 14-day IP history at login, registration, and app launch.
@@ -577,17 +584,24 @@
                                 <td>Until consent withdrawn</td>
                             </tr>
                             <tr>
-                                <td><code>wop_advent_claimed</code>, <code>wop_game_rated_v1</code></td>
+                                <td><code>wop_advent_claimed</code>, <code>wop_heiligabend_claimed</code>, <code>wop_game_rated_v1</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-ess">Strictly necessary</span></td>
-                                <td>Prevents duplicate display of already claimed Advent rewards or submitted ratings.</td>
+                                <td>Prevents duplicate display of already claimed Advent/Christmas Eve rewards or submitted ratings.</td>
                                 <td>Persistent (local)</td>
+                            </tr>
+                            <tr>
+                                <td><code>wop_pending_playtime_v1</code></td>
+                                <td>LocalStorage</td>
+                                <td><span class="badge-ess">Strictly necessary</span></td>
+                                <td>Temporarily buffers unfinished round play time on sudden tab closure until synced to your account profile.</td>
+                                <td>Until synced / session end</td>
                             </tr>
                             <tr>
                                 <td><code>wop_notifications_v1</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-opt">Optional / Consent</span></td>
-                                <td>Stores your preference for receiving Web Push notifications (in addition to browser permission).</td>
+                                <td>Stores your preference for receiving Web Push notifications (including turns, DMs, and feedback status updates).</td>
                                 <td>Until disabled</td>
                             </tr>
                             <tr>
@@ -676,9 +690,9 @@
                 <p>Voor het gebruik van het partyspel verwerken wij de volgende gegevens:</p>
                 <ul>
                     <li><strong>Accountgegevens:</strong> e-mailadres, gebruikersnaam (inloggen via e-mail of gebruikersnaam mogelijk), wachtwoord-hash (uitsluitend met SHA-256 gehasht, nooit als leesbare tekst), gebruikersrol (`user`, `moderator`, `admin`, `master`), verificatiestatus.</li>
-                    <li><strong>Spelvoortgang &amp; inventaris:</strong> XP, level, munten, maandelijkse munten, beste maandresultaat, reeksen, adventsdatum, badges, jokers, shop-items, thema's, waarheid-/opdracht-tellers, <strong>totale speeltijd</strong> en <strong>aantal opgeslagen sessies</strong> (voor de gemiddelde speeltijd in het profiel); indien van toepassing <strong>spelersmeldingen</strong> (melder, doelwit, reden, details), <strong>banbezwaren</strong> (motivatie, stemuitslag van Admin/Master) en <strong>admin-sollicitaties</strong> (antwoorden en stemuitslag zonder stemmer-e-mailadres).</li>
+                    <li><strong>Spelvoortgang &amp; inventaris:</strong> XP, level, munten, maandelijkse munten, beste maandresultaat, reeksen, advents- en kerstavonddatum (24-12-2026), badges, jokers, shop-items, thema's, waarheid-/opdracht-tellers, <strong>totale speeltijd</strong> en <strong>aantal opgeslagen sessies</strong> (bijgehouden voor alle deelnemende spelers voor de gemiddelde speeltijd in het profiel); indien van toepassing <strong>spelersmeldingen</strong> (melder, doelwit, reden, details), <strong>banbezwaren</strong> (motivatie, stemuitslag van Admin/Master) en <strong>admin-sollicitaties</strong> (antwoorden en stemuitslag zonder stemmer-e-mailadres).</li>
                     <li><strong>Realtime &amp; communicatie:</strong> online-status (`online`, `away`, `dnd`, `offline`), actieve lobby, chatberichten (openbaar/privé), uitnodigingen en vriendschapsverzoeken.</li>
-                    <li><strong>Feedback, beoordelingen &amp; foutdiagnose:</strong> vrijwillig verstuurde feedback en sterrenbeoordelingen. Bij het melden van een bug (`bug`) worden automatisch technische diagnosegegevens (consolefouten, mislukte HTTP-/serverantwoorden, runtimefouten, User-Agent, URL en lobbycode) meegestuurd zodat beheerders fouten kunnen oplossen.</li>
+                    <li><strong>Feedback, statusmeldingen, beoordelingen &amp; foutdiagnose:</strong> vrijwillig verstuurde feedback, sterrenbeoordelingen en de door admins/masters ingestelde verwerkingsstatus (`open`, `in_progress`, `resolved`, inclusief tijdstempel, behandelaar en een eenmalige meldingsmarkering voor in-app- of Web Push-notificaties zodra feedback in behandeling wordt genomen). Bij het melden van een bug (`bug`) worden automatisch technische diagnosegegevens (consolefouten, mislukte HTTP-/serverantwoorden, runtimefouten, User-Agent, URL en lobbycode) meegestuurd zodat beheerders fouten kunnen oplossen.</li>
                     <li><strong>Technische gegevens &amp; serverlogs:</strong> IP-adres, tijdstip, browser-user-agent en opgevraagde URL in Nginx-serverlogs voor beveiliging en foutanalyse.</li>
                     <li><strong>Moderatie, 14-dagen-IP-historie &amp; misbruikpreventie:</strong>
                         Bij login, registratie en app-start slaan we het laatst gebruikte <strong>netwerkadres (IP)</strong> bij het account en in een 14-dagen-IP-historie op; oudere vermeldingen worden automatisch gewist.
@@ -784,17 +798,24 @@
                                 <td>Tot intrekking toestemming</td>
                             </tr>
                             <tr>
-                                <td><code>wop_advent_claimed</code>, <code>wop_game_rated_v1</code></td>
+                                <td><code>wop_advent_claimed</code>, <code>wop_heiligabend_claimed</code>, <code>wop_game_rated_v1</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-ess">Technisch noodzakelijk</span></td>
-                                <td>Voorkomt dubbele weergave van geclaimde adventscadeaus of verzonden beoordelingen.</td>
+                                <td>Voorkomt dubbele weergave van geclaimde advents-/kerstavondcadeaus of verzonden beoordelingen.</td>
                                 <td>Permanent (lokaal)</td>
+                            </tr>
+                            <tr>
+                                <td><code>wop_pending_playtime_v1</code></td>
+                                <td>LocalStorage</td>
+                                <td><span class="badge-ess">Technisch noodzakelijk</span></td>
+                                <td>Bewaart tijdelijk lopende rondespeeltijd bij het plotseling sluiten van het tabblad tot de synchronisatie naar je profiel is voltooid.</td>
+                                <td>Tot synchronisatie / einde sessie</td>
                             </tr>
                             <tr>
                                 <td><code>wop_notifications_v1</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-opt">Optioneel / Toestemming</span></td>
-                                <td>Slaat je voorkeur voor web-pushmeldingen op.</td>
+                                <td>Slaat je voorkeur voor web-pushmeldingen op (o.&nbsp;a. voor beurten, privéberichten en feedbackstatus-updates).</td>
                                 <td>Tot uitschakeling</td>
                             </tr>
                             <tr>
@@ -865,7 +886,7 @@
         </footer>
     </div>
 
-    <script src="js/cookie-consent.js?v=2.0.92"></script>
+    <script src="js/cookie-consent.js?v=2.0.93"></script>
     <script>
         function setLang(lang) {
             const de = document.getElementById('content-de');

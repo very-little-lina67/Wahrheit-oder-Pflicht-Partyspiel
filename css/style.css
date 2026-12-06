@@ -2237,6 +2237,130 @@ textarea:focus {
     background: rgba(0, 180, 255, 0.3);
     border-color: rgba(0, 180, 255, 0.5);
 }
+.admin-fb-filter[data-filter="open"].active,
+#admin-fb-filter-open.active {
+    background: rgba(148, 163, 184, 0.35);
+    border-color: rgba(148, 163, 184, 0.55);
+}
+.admin-fb-filter[data-filter="in_progress"].active,
+#admin-fb-filter-in_progress.active {
+    background: rgba(245, 158, 11, 0.35);
+    border-color: rgba(251, 191, 36, 0.65);
+    color: #fef3c7;
+}
+.admin-fb-filter[data-filter="resolved"].active,
+#admin-fb-filter-resolved.active {
+    background: rgba(16, 185, 129, 0.35);
+    border-color: rgba(52, 211, 153, 0.65);
+    color: #d1fae5;
+}
+
+.fb-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+}
+.fb-status-open {
+    background: rgba(148, 163, 184, 0.2);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+}
+.fb-status-in_progress {
+    background: rgba(245, 158, 11, 0.22);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.55);
+}
+.fb-status-resolved {
+    background: rgba(16, 185, 129, 0.22);
+    color: #86efac;
+    border: 1px solid rgba(52, 211, 153, 0.5);
+}
+.fb-status-actions {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+.fb-status-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    width: auto !important;
+    margin: 0 !important;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+.fb-status-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+.fb-status-btn.active-in_progress {
+    background: rgba(245, 158, 11, 0.35);
+    border-color: rgba(251, 191, 36, 0.7);
+    color: #fef3c7;
+}
+.fb-status-btn.active-resolved {
+    background: rgba(16, 185, 129, 0.35);
+    border-color: rgba(52, 211, 153, 0.7);
+    color: #d1fae5;
+}
+.fb-status-btn.active-open {
+    background: rgba(148, 163, 184, 0.3);
+    border-color: rgba(148, 163, 184, 0.6);
+}
+
+.my-feedback-section {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.my-feedback-list {
+    max-height: 200px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.my-feedback-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    text-align: left;
+}
+.my-feedback-item.is-in-progress {
+    border-color: rgba(251, 191, 36, 0.48);
+    background: rgba(245, 158, 11, 0.09);
+}
+.my-feedback-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+.my-feedback-text {
+    color: #f1f5f9;
+    word-break: break-word;
+    line-height: 1.35;
+}
+.my-feedback-meta {
+    margin-top: 4px;
+    font-size: 10px;
+    color: #94a3b8;
+}
 
 
 /* Admin Panel – größer, Feedback-Bereich hervorgehoben */
@@ -3220,6 +3344,170 @@ body:not(.wop-authed) #app-bottom-nav {
     border-color: rgba(253, 224, 71, 0.42);
     box-shadow: 0 0 18px rgba(168, 85, 247, 0.16);
 }
+.xmas-season-bar.heiligabend-mode {
+    background: linear-gradient(135deg, rgba(180, 83, 9, 0.32), rgba(22, 101, 52, 0.34), rgba(185, 28, 28, 0.28));
+    border: 1px solid rgba(253, 224, 71, 0.65);
+    box-shadow: 0 0 24px rgba(251, 191, 36, 0.22);
+}
+.heiligabend-bar-btn {
+    appearance: none;
+    border: 1px solid rgba(253, 224, 71, 0.55);
+    background: linear-gradient(135deg, #f59e0b, #dc2626);
+    color: #fffbeb;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    width: auto !important;
+    margin: 2px auto 0 !important;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+.heiligabend-bar-btn:hover {
+    filter: brightness(1.08);
+}
+.heiligabend-bar-btn.hidden { display: none !important; }
+
+/* ===== Heiligabend 24.12.2026 Special Modal ===== */
+#heiligabend-modal.modal-overlay {
+    background: radial-gradient(ellipse at center, rgba(120, 53, 15, 0.5) 0%, rgba(5, 15, 12, 0.94) 75%);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+.heiligabend-modal-card {
+    position: relative;
+    width: min(440px, 93vw);
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1.5px solid rgba(253, 224, 71, 0.65);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68), 0 0 50px rgba(251, 191, 36, 0.25);
+    background: linear-gradient(160deg, rgba(127, 29, 29, 0.96) 0%, rgba(20, 83, 45, 0.96) 52%, rgba(23, 37, 84, 0.98) 100%);
+    color: #fffbeb;
+}
+.heiligabend-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(253, 224, 71, 0.22), transparent 55%);
+    pointer-events: none;
+}
+.heiligabend-modal-inner {
+    position: relative;
+    z-index: 1;
+    padding: 24px 20px 20px;
+    text-align: center;
+}
+.heiligabend-eyebrow {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #fde047;
+}
+.heiligabend-modal-inner h2 {
+    margin: 0 0 10px;
+    font-size: 1.55rem;
+    color: #fef08a;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+.heiligabend-desc {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #fef3c7;
+}
+.heiligabend-rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.hb-reward-pill {
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.32);
+    border: 1px solid rgba(253, 224, 71, 0.35);
+    font-size: 13px;
+    color: #fef08a;
+}
+.hb-reward-wide {
+    grid-column: 1 / -1;
+    color: #86efac;
+    border-color: rgba(134, 239, 172, 0.4);
+}
+.heiligabend-bonus-hint {
+    margin: 0 0 16px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.32);
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: #fde68a;
+}
+.heiligabend-confirm-btn {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #1c1917;
+    background: linear-gradient(135deg, #fef08a, #f59e0b 55%, #ef4444);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+}
+.heiligabend-confirm-btn:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+.heiligabend-close-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Fallback App Toast Notification */
+.wop-app-toast-container {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top, 16px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100060;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(380px, 92vw);
+    pointer-events: none;
+}
+.wop-app-toast {
+    pointer-events: auto;
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    color: #f8fafc;
+    border-radius: 14px;
+    padding: 11px 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    font-size: 13px;
+    line-height: 1.35;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+}
+.wop-app-toast strong {
+    display: block;
+    color: #fde68a;
+    margin-bottom: 2px;
+}
+
 .xmas-season-bar.hidden { display: none !important; }
 .xmas-greeting {
     width: 100%;
