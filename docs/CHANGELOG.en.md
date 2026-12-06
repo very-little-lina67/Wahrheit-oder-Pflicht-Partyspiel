@@ -10,11 +10,11 @@
   - **Automatic reset on 2 Jan 2027:** As soon as `2 Jan 2027` starts, both the early-boot script in `index.html` and the live day-transition check automatically revert the app to the standard pre-Christmas version.
 
 ### Bug Fixes & Improvements
-- **Persistent database recovery & username login (`database.js`, `server.js`, `js/app.js`, `.gitignore`):**
-  - Added disk-backed JSON store persistence (`.data/wop-store.json` via `loadStoreFromDisk()`, `persistStoreSync()`, and `schedulePersist()`) so accounts and game progress survive server restarts.
+- **Restored original SQLite database connection (`database.js`, `package.json`):**
+  - `database.js` connects directly to the original **SQLite database (`wop.sqlite` / `DATABASE_PATH`)** in WAL mode across all 16 tables with automatic schema column migrations (using `sqlite3` primarily with a seamless `node:sqlite` fallback).
   - Improved username sign-in (`getUsersByEmailOrName()`): disambiguates duplicate usernames by matching password hash (or returns a targeted email-prompt conflict when ambiguous).
 - **Privacy Policy & Rules updated (`datenschutz.html`, `regelwerk.html`):**
-  - Updated across DE/EN/NL to reflect the persistent server database, email/username login, player reports, ban appeals, admin applications, and Christmas/Silvester seasonal editions & visual effect toggle.
+  - Updated across DE/EN/NL to reflect the SQLite database, email/username login, player reports, ban appeals, admin applications, and Christmas/Silvester seasonal editions & visual effect toggle.
 
 ### Misc
 - Version **2.0.92** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.92`; SW **`wop-party-v69`**.

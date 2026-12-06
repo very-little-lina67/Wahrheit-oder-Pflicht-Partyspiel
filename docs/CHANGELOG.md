@@ -14,11 +14,11 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
   - **Automatische Rückkehr ab 02.01.2027:** Mit Start des `02.01.2027` schaltet die App (inkl. Pre-Boot-Script in `index.html` und laufendem Tageswechsel-Check) automatisch wieder auf die reguläre Standard-Version vor der Weihnachts-Edition zurück.
 
 ### Bug Fixes & Improvements
-- **Persistente Datenbank-Wiederherstellung & Benutzername-Login (`database.js`, `server.js`, `js/app.js`, `.gitignore`):**
-  - Dauerhafte JSON-Dateisicherung (`.data/wop-store.json` via `loadStoreFromDisk()`, `persistStoreSync()` und `schedulePersist()`), damit Konten und Spielfortschritt über Server-Neustarts hinweg erhalten bleiben.
+- **Ursprüngliche SQLite-Datenbankverbindung wiederhergestellt (`database.js`, `package.json`):**
+  - `database.js` nutzt wieder direkt die ursprüngliche **SQLite-Datenbank (`wop.sqlite` / `DATABASE_PATH`)** im WAL-Modus (alle 16 Tabellen inkl. automatischer Spalten-Migrationen für bestehende Datenbanken, primär über `sqlite3` mit nahtlosem `node:sqlite`-Fallback).
   - Verbesserte Benutzername-Anmeldung (`getUsersByEmailOrName()`): Löst auch bei gleichnamigen Accounts über den passenden Passwort-Hash eindeutig auf (oder meldet bei Mehrdeutigkeit gezielt den Hinweis auf die E-Mail-Adresse).
 - **Datenschutz & Regelwerk aktualisiert (`datenschutz.html`, `regelwerk.html`):**
-  - Auf den aktuellen Stand angepasst (persistente Server-Datenbank, Anmeldung per E-Mail oder Benutzername, Spieler-Meldungen, Bann-Einsprüche, Admin-Bewerbungen sowie saisonale Weihnachts-/Silvester-Editionen und Effekt-Schalter in DE/EN/NL).
+  - Auf den aktuellen Stand angepasst (SQLite-Datenbank, Anmeldung per E-Mail oder Benutzername, Spieler-Meldungen, Bann-Einsprüche, Admin-Bewerbungen sowie saisonale Weihnachts-/Silvester-Editionen und Effekt-Schalter in DE/EN/NL).
 
 ### Misc
 - Version **2.0.92** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.92`; SW **`wop-party-v69`**.

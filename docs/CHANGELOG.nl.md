@@ -14,11 +14,11 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
   - **Automatische terugkeer vanaf 02-01-2027:** Zodra `02-01-2027` aanbreekt, schakelt de app (zowel bij opstarten in `index.html` als live bij datumwissel) automatisch terug naar de normale standaardversie.
 
 ### Bugfixes & verbeteringen
-- **Blijvend databaseherstel & inloggen met gebruikersnaam (`database.js`, `server.js`, `js/app.js`, `.gitignore`):**
-  - Persistente JSON-opslag op schijf (`.data/wop-store.json` via `loadStoreFromDisk()`, `persistStoreSync()` en `schedulePersist()`), zodat accounts en spelvoortgang behouden blijven na herstarts.
+- **Oorspronkelijke SQLite-databaseverbinding hersteld (`database.js`, `package.json`):**
+  - `database.js` maakt weer rechtstreeks verbinding met de oorspronkelijke **SQLite-database (`wop.sqlite` / `DATABASE_PATH`)** in WAL-modus voor alle 16 tabellen met automatische kolom-migraties (primair via `sqlite3` met een naadloze `node:sqlite`-fallback).
   - Verbeterde login via gebruikersnaam (`getUsersByEmailOrName()`): herkent bij meerdere accounts met dezelfde naam het bijpassende wachtwoord (of vraagt gericht om het e-mailadres bij gelijke combinaties).
 - **Privacy & Regels bijgewerkt (`datenschutz.html`, `regelwerk.html`):**
-  - Bijgewerkt naar de actuele stand in DE/EN/NL (persistente serverdatabase, inloggen met e-mail of gebruikersnaam, meldingen, banbezwaren, admin-sollicitaties en de kerst-/oudejaarsedities inclusief effectenschakelaar).
+  - Bijgewerkt naar de actuele stand in DE/EN/NL (SQLite-database, inloggen met e-mail of gebruikersnaam, meldingen, banbezwaren, admin-sollicitaties en de kerst-/oudejaarsedities inclusief effectenschakelaar).
 
 ### Overig
 - Versie **2.0.92** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.92`; SW **`wop-party-v69`**.
