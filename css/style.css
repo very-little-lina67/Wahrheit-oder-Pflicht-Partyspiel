@@ -96,7 +96,23 @@
             --bg-gradient: linear-gradient(155deg, #1a0a0c, #2d1218, #0f1f14);
         }
 
-        /* Fallende Schneeflocken – über allen Seiten sichtbar (nur Weihnachts-Standard) */
+        /* Saisonaler Standard-Hintergrund (Silvester: 29.12.2026–01.01.2027) – nur statt theme-default, nicht Shop */
+        body.theme-silvester-default {
+            background-color: #070517;
+            background-image:
+                radial-gradient(circle at 18% 18%, rgba(251, 191, 36, 0.34), transparent 36%),
+                radial-gradient(circle at 82% 22%, rgba(168, 85, 247, 0.34), transparent 40%),
+                radial-gradient(circle at 50% 82%, rgba(56, 189, 248, 0.22), transparent 42%),
+                radial-gradient(circle at 30% 62%, rgba(244, 114, 182, 0.16), transparent 34%),
+                linear-gradient(155deg, #070517 0%, #140c30 38%, #1f103d 70%, #090d24 100%);
+            background-attachment: fixed;
+            --primary-color: #f59e0b;
+            --primary-hover: #d97706;
+            --accent-color: #fde047;
+            --bg-gradient: linear-gradient(155deg, #070517, #140c30, #1f103d);
+        }
+
+        /* Fallende Schneeflocken / Silvester-Funken – über allen Seiten sichtbar (nur saisonaler Standard) */
         #wop-snow-layer {
             display: none;
             pointer-events: none;
@@ -105,13 +121,16 @@
             z-index: 0;
             overflow: hidden;
         }
-        body.theme-christmas-default #wop-snow-layer {
+        body.theme-christmas-default #wop-snow-layer,
+        body.theme-silvester-default #wop-snow-layer {
             display: block;
             z-index: 10055;
         }
         /* Inhalt über dem Body-Hintergrund */
         body.theme-christmas-default .wrap,
-        body.theme-christmas-default .container {
+        body.theme-christmas-default .container,
+        body.theme-silvester-default .wrap,
+        body.theme-silvester-default .container {
             position: relative;
             z-index: 1;
         }
@@ -128,9 +147,26 @@
                 linear-gradient(155deg, #1a0a0c 0%, #2d1218 35%, #0f1f14 70%, #1a1520 100%) !important;
             background-attachment: fixed !important;
         }
+        /* Überall derselbe Silvester-Hintergrund (Freunde, Chat, Shop, Profil, Modals…) */
+        body.theme-silvester-default .app-page,
+        body.theme-silvester-default .dm-page,
+        body.theme-silvester-default .modal-overlay {
+            z-index: 10040 !important;
+            background-color: #070517 !important;
+            background-image:
+                radial-gradient(circle at 18% 18%, rgba(251, 191, 36, 0.34), transparent 36%),
+                radial-gradient(circle at 82% 22%, rgba(168, 85, 247, 0.34), transparent 40%),
+                radial-gradient(circle at 50% 82%, rgba(56, 189, 248, 0.22), transparent 42%),
+                radial-gradient(circle at 30% 62%, rgba(244, 114, 182, 0.16), transparent 34%),
+                linear-gradient(155deg, #070517 0%, #140c30 38%, #1f103d 70%, #090d24 100%) !important;
+            background-attachment: fixed !important;
+        }
         body.theme-christmas-default .app-page > .modal-content,
         body.theme-christmas-default .dm-page-inner,
-        body.theme-christmas-default .modal-overlay > .modal-content {
+        body.theme-christmas-default .modal-overlay > .modal-content,
+        body.theme-silvester-default .app-page > .modal-content,
+        body.theme-silvester-default .dm-page-inner,
+        body.theme-silvester-default .modal-overlay > .modal-content {
             background: rgba(0, 0, 0, 0.35) !important;
         }
         .wop-snowflake {
@@ -145,11 +181,30 @@
             animation-iteration-count: infinite;
             filter: drop-shadow(0 0 1px rgba(255,255,255,0.4));
         }
+        .wop-sparkle {
+            position: absolute;
+            top: -14px;
+            color: #fde68a;
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.85), 0 0 4px rgba(192, 132, 252, 0.75);
+            user-select: none;
+            will-change: transform;
+            animation-name: wop-sparkle-fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.5));
+        }
         @keyframes wop-snow-fall {
             0%   { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
             8%   { opacity: 0.9; }
             90%  { opacity: 0.75; }
             100% { transform: translate3d(var(--wop-drift, 20px), 105vh, 0) rotate(360deg); opacity: 0.15; }
+        }
+        @keyframes wop-sparkle-fall {
+            0%   { transform: translate3d(0, -5vh, 0) scale(0.85) rotate(0deg); opacity: 0; }
+            12%  { opacity: 0.95; }
+            50%  { opacity: 0.75; }
+            88%  { opacity: 0.85; }
+            100% { transform: translate3d(var(--wop-drift, 24px), 105vh, 0) scale(1.1) rotate(360deg); opacity: 0.1; }
         }
         @media (prefers-reduced-motion: reduce) {
             #wop-snow-layer { display: none !important; }
@@ -3159,6 +3214,11 @@ body:not(.wop-authed) #app-bottom-nav {
     border-radius: 12px;
     background: linear-gradient(135deg, rgba(220, 38, 38, 0.18), rgba(22, 101, 52, 0.16));
     border: 1px solid rgba(251, 191, 36, 0.28);
+}
+.xmas-season-bar.silvester-mode {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(245, 158, 11, 0.22));
+    border-color: rgba(253, 224, 71, 0.42);
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.16);
 }
 .xmas-season-bar.hidden { display: none !important; }
 .xmas-greeting {

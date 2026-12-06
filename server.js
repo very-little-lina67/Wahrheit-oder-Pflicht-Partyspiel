@@ -17,6 +17,7 @@ import {
     dbAll,
     getUserByEmail,
     getUserByEmailOrName,
+    getUsersByEmailOrName,
     createUser,
     updateUserProfile,
     setOnlineStatus,
@@ -655,7 +656,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.0.91',
+        version: '2.0.92',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -897,23 +898,45 @@ app.post('/api/auth/resend-code', async (req, res) => {
 
 app.post('/api/auth/login', async (req, res) => {
     try {
-        const { email, password, passHash } = req.body;
-        if (!email || (!password && !passHash)) {
-            return res.status(400).json({ error: 'E-Mail und Passwort erforderlich.' });
+        const { email, username, password, passHash } = req.body || {};
+        const primaryIdentifier = String(email || username || '').trim();
+        if (!primaryIdentifier || (!password && !passHash)) {
+            return res.status(400).json({ error: 'E-Mail/Benutzername und Passwort erforderlich.' });
         }
-        const user = await getUserByEmailOrName(email);
-        if (!user) {
+        let candidates = await getUsersByEmailOrName(primaryIdentifier);
+        if (!candidates.length && username && String(username).trim() && String(username).trim().toLowerCase() !== primaryIdentifier.toLowerCase()) {
+            const byName = await getUsersByEmailOrName(username);
+            if (byName.length) {
+                candidates = byName;
+            }
+        }
+        if (!candidates.length) {
             return res.status(404).json({ error: 'Benutzerkonto nicht gefunden.' });
         }
-        const cleanEmail = String(user.email).trim().toLowerCase();
-
         const inputHash = passHash || password;
-        const matches = (user.passHash && user.passHash === inputHash) ||
-                        (user.passHash && user.passHash === password);
-
-        if (!matches) {
-            return res.status(401).json({ error: 'Ungültiges Passwort.' });
+        const hashMatches = (u) => Boolean(
+            (u.passHash && u.passHash === inputHash) ||
+            (u.passHash && password && u.passHash === password)
+        );
+        let user = null;
+        if (candidates.length === 1) {
+            user = candidates[0];
+            if (!hashMatches(user)) {
+                return res.status(401).json({ error: 'Ungültiges Passwort.' });
+            }
+        } else {
+            const matching = candidates.filter(hashMatches);
+            if (matching.length === 0) {
+                return res.status(401).json({ error: 'Ungültiges Passwort.' });
+            }
+            if (matching.length > 1) {
+                return res.status(409).json({
+                    error: 'Mehrere Konten mit diesem Benutzernamen gefunden. Bitte mit E-Mail-Adresse einloggen.'
+                });
+            }
+            user = matching[0];
         }
+        const cleanEmail = String(user.email).trim().toLowerCase();
 
         if (user.banned && !isMasterEmail(cleanEmail)) {
             return res.status(403).json({

@@ -5,16 +5,23 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
-## [2.0.91] - 2026-12-06
+## [2.0.92] - 2026-12-06
 
-### Bug Fixes
-- **SQLite-Datenbankverbindung (`wop.sqlite`, WAL-Modus) wiederhergestellt (`database.js`, `package.json`):**
-  - Das in Commit `a4bdb83` eingeführte flüchtige In-Memory-Store in `database.js` wurde wieder vollständig durch die persistente SQLite-Anbindung (`sqlite3`, WAL-Modus) ersetzt und `"sqlite3": "^6.0.1"` in `package.json` wiederhergestellt, sodass Master-, Admin- und alle bestehenden Benutzerkonten wieder zuverlässig aus `wop.sqlite` geladen werden.
-  - `DATABASE_PATH` wird nun bereits vor dem Öffnen der Datenbank über `dotenv` geladen; relative Pfade werden sauber gegen das Projektverzeichnis (`__dirname`) aufgelöst.
-- **Login per E-Mail oder Benutzername in SQLite erhalten (`database.js`):** `getUserByEmailOrName()` wurde mit parametrisierter SQLite-Abfrage (`LOWER(TRIM(name)) = ?`) in die SQLite-Schicht integriert.
+### Features & Seasonal Events
+- **Silvester-Countdown, Silvester-Edition & Silvester-Hintergrund (`index.html`, `css/style.css`, `js/app.js`):**
+  - **Silvester-Countdown (25.12.2026–01.01.2027):** Sobald der **25.12.2026** (Europe/Berlin) beginnt, startet exakt an der Stelle des Weihnachts-Countdowns (`#xmas-season-bar`) der Silvester-Countdown bis zum `01.01.2027 00:00:00` (inkl. Neujahrsgruß am `01.01.2027`).
+  - **Silvester-Edition & Silvester-Hintergrund (29.12.2026–01.01.2027):** Aktiviert den eigenen Mitternachts-/Feuerwerks-Hintergrund (`theme-silvester-default`), animierte Feuerwerk-Funken (`.wop-sparkle`), angepasste DE/EN/NL-Titel-/Lobby-Texte, 12 Silvester-Glücksrad-Sektoren sowie 10 Silvester-Shop-Emojis (`🎆`–`🎈`).
+  - **Automatische Rückkehr ab 02.01.2027:** Mit Start des `02.01.2027` schaltet die App (inkl. Pre-Boot-Script in `index.html` und laufendem Tageswechsel-Check) automatisch wieder auf die reguläre Standard-Version vor der Weihnachts-Edition zurück.
+
+### Bug Fixes & Improvements
+- **Persistente Datenbank-Wiederherstellung & Benutzername-Login (`database.js`, `server.js`, `js/app.js`, `.gitignore`):**
+  - Dauerhafte JSON-Dateisicherung (`.data/wop-store.json` via `loadStoreFromDisk()`, `persistStoreSync()` und `schedulePersist()`), damit Konten und Spielfortschritt über Server-Neustarts hinweg erhalten bleiben.
+  - Verbesserte Benutzername-Anmeldung (`getUsersByEmailOrName()`): Löst auch bei gleichnamigen Accounts über den passenden Passwort-Hash eindeutig auf (oder meldet bei Mehrdeutigkeit gezielt den Hinweis auf die E-Mail-Adresse).
+- **Datenschutz & Regelwerk aktualisiert (`datenschutz.html`, `regelwerk.html`):**
+  - Auf den aktuellen Stand angepasst (persistente Server-Datenbank, Anmeldung per E-Mail oder Benutzername, Spieler-Meldungen, Bann-Einsprüche, Admin-Bewerbungen sowie saisonale Weihnachts-/Silvester-Editionen und Effekt-Schalter in DE/EN/NL).
 
 ### Misc
-- Version **2.0.91** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.91`; SW **`wop-party-v68`**.
+- Version **2.0.92** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.92`; SW **`wop-party-v69`**.
 
 ---
 

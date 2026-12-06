@@ -460,11 +460,23 @@
                 xmasSubtitle: "Spielt nacheinander Wahrheit oder Pflicht – mit etwas Weihnachtszauber. Nach jeder Runde dreht sich das Rad!",
                 xmasLobbyHint: "🔑 Erstelle eine private Weihnachts-Lobby und teile den Code mit deinen Freunden – oder tritt mit einem Code bei.",
                 xmasSetupHead: "🎄 Weihnachts-Lobby",
+                silvesterCountdownLabel: "Bis Neujahr 2027",
+                silvesterCountdownNewYearLabel: "Neujahr 2027",
+                silvesterCountdownToday: "Frohes neues Jahr 2027! 🎆🥂",
+                silvesterCountdownGreeting: "Countdown ins neue Jahr 2027! 🎆",
+                silvesterGreeting: "Silvester-Edition – bereit für den Jahreswechsel! 🥂",
+                silvesterTitle: "Wahrheit oder Pflicht – Silvester-Edition 🎆",
+                silvesterSubtitle: "Spielt nacheinander Wahrheit oder Pflicht – mit Silvester-Countdown & Party-Vibes. Nach jeder Runde dreht sich das Rad!",
+                silvesterLobbyHint: "🥂 Erstelle eine private Silvester-Lobby und teile den Code mit deinen Freunden – oder tritt mit einem Code bei.",
+                silvesterSetupHead: "🎆 Silvester-Lobby",
                 snowToggleOn: "❄ Schnee an",
                 snowToggleOff: "❄ Schnee aus",
+                silvesterToggleOn: "🎆 Feuerwerk an",
+                silvesterToggleOff: "🎆 Feuerwerk aus",
                 settingsHead: "⚙️ Einstellungen",
-                settingsDesc: "Darstellung, Schnee & Passwort",
+                settingsDesc: "Darstellung, Schnee/Feuerwerk & Passwort",
                 settingsXmasHint: "Schnee nur in der Weihnachtszeit (Hintergrund bis 28.12.).",
+                settingsSilvesterHint: "Silvester-Effekte vom 29.12.2026 bis 01.01.2027 (ab 02.01.2027 wieder Standard).",
                 pwChangeHead: "🔑 Passwort ändern",
                 pwCurrentLabel: "Aktuelles Passwort:",
                 pwCurrentPlaceholder: "Aktuelles Passwort",
@@ -493,6 +505,7 @@
                 rateGameAvgLine: "Community: {avg} ★ ({n})",
                 xmasShopBanner: "🎄 Weihnachts-Emojis – nur bis 28.12.2026 im Shop!",
                 xmasShopEnded: "Weihnachts-Aktion beendet",
+                silvesterShopBanner: "🎆 Silvester-Emojis – nur vom 29.12.2026 bis 01.01.2027 im Shop!",
                 fbOptRating: "⭐ Spiel bewerten",
                 title: "Wahrheit oder Pflicht Partyspiel 🍻🚻",
                 subtitle: "Spielt nacheinander Wahrheit oder Pflicht. Nach jeder Runde dreht sich das Rad!",
@@ -744,6 +757,20 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "⏱️ 12 Kniebeugen (Advent)", desc: "Alle machen sofort 12 Kniebeugen (wie die 12 Tage Weihnachten)." },
                     { title: "🦵 Einbein-Engel 15 Sek.", desc: "15 Sekunden auf einem Bein stehen (Engel-Pose). Gleichgewicht verloren: 1 Schluck (TRINKEN)." }
                 ],
+                silvesterWheelSectors: [
+                    { title: "🥂 [TRINKEN] Silvester-Anstoßen", desc: "TRINKEN: Alle stoßen gemeinsam auf das neue Jahr an und nehmen einen großen Schluck!" },
+                    { title: "🎆 Countdown 10-0", desc: "Alle zählen zusammen laut von 10 bis 0 herunter und rufen „Frohes Neues!“ – danach 1 Schluck (TRINKEN)." },
+                    { title: "🍾 Korken-Knall-Geste", desc: "Alle machen 10 Sekunden lang den „Korken knallen“-Sound nach – wer lacht: 1 Schluck (TRINKEN)." },
+                    { title: "🎇 Wunderkerzen-Tanz 15 Sek.", desc: "Alle wedeln 15 Sekunden lang wie mit Wunderkerzen durch die Luft. Wer aufhört: 1 Schluck (TRINKEN)." },
+                    { title: "🎉 Konfetti-Regen-Hüpfen", desc: "Alle hüpfen 20 Sekunden lang wie bei einem Konfetti-Regen. Wer früher stoppt: 1 Schluck (TRINKEN)." },
+                    { title: "🕛 Mitternachts-Stille", desc: "2 Runden lang wie kurz vor Mitternacht – niemand darf sprechen, nur Gesten erlaubt." },
+                    { title: "🥂 [TRINKEN] Doppel-Prosit 2027", desc: "TRINKEN: Jeder vergibt 2 Schlucke an eine andere Person – die Person muss trinken." },
+                    { title: "💧 [TRINKEN] Mitternachts-Wasser", desc: "TRINKEN: Wer kein alkoholisches Getränk hat, trinkt ein Glas Wasser auf Ex." },
+                    { title: "🎊 Glücksbringer-Tausch", desc: "Alle tauschen die Sitzplätze oder drehen sich einmal im Kreis. Langsamster: 1 Schluck (TRINKEN)." },
+                    { title: "🧨 Raketen-Start 15 Sek.", desc: "Alle gehen in die Hocke und springen nach 5 Sekunden wie eine Rakete hoch. Spätzünder: 1 Schluck." },
+                    { title: "🍸 Party-Drink Schwache Hand", desc: "TRINKEN: Alle nehmen in dieser Runde ihren nächsten Schluck nur mit der schwächeren Hand." },
+                    { title: "🪩 Neujahrs-Pose 20 Sek.", desc: "Alle halten 20 Sekunden lang ihre beste Party-Pose eingefroren. Wer wackelt: 1 Schluck (TRINKEN)." }
+                ],
 
             },
             en: {
@@ -974,11 +1001,23 @@ appealTitle: "⚖️ Einspruch einlegen",
                 xmasSubtitle: "Take turns with Truth or Dare – with a little Christmas magic. After each round the wheel spins!",
                 xmasLobbyHint: "🔑 Create a private Christmas lobby and share the code with friends – or join with a code.",
                 xmasSetupHead: "🎄 Christmas Lobby",
+                silvesterCountdownLabel: "Until New Year 2027",
+                silvesterCountdownNewYearLabel: "New Year 2027",
+                silvesterCountdownToday: "Happy New Year 2027! 🎆🥂",
+                silvesterCountdownGreeting: "Countdown to New Year 2027! 🎆",
+                silvesterGreeting: "New Year's Eve Edition – ready for the countdown! 🥂",
+                silvesterTitle: "Truth or Dare – New Year's Eve Edition 🎆",
+                silvesterSubtitle: "Take turns with Truth or Dare – with New Year's Eve vibes & countdown. After each round the wheel spins!",
+                silvesterLobbyHint: "🥂 Create a private New Year's lobby and share the code with friends – or join with a code.",
+                silvesterSetupHead: "🎆 New Year's Lobby",
                 snowToggleOn: "❄ Snow on",
                 snowToggleOff: "❄ Snow off",
+                silvesterToggleOn: "🎆 Fireworks on",
+                silvesterToggleOff: "🎆 Fireworks off",
                 settingsHead: "⚙️ Settings",
-                settingsDesc: "Look, snow & password",
+                settingsDesc: "Look, snow/fireworks & password",
                 settingsXmasHint: "Snow only during the Christmas season (background until 28 Dec).",
+                settingsSilvesterHint: "New Year's Eve effects from 29 Dec 2026 to 1 Jan 2027 (back to default on 2 Jan 2027).",
                 pwChangeHead: "🔑 Change password",
                 pwCurrentLabel: "Current password:",
                 pwCurrentPlaceholder: "Current password",
@@ -1007,6 +1046,7 @@ appealTitle: "⚖️ Einspruch einlegen",
                 rateGameAvgLine: "Community: {avg} ★ ({n})",
                 xmasShopBanner: "🎄 Christmas emojis – only until 28 Dec 2026!",
                 xmasShopEnded: "Christmas offer ended",
+                silvesterShopBanner: "🎆 New Year's emojis – only from 29 Dec 2026 to 1 Jan 2027!",
                 fbOptRating: "⭐ Rate the game",
                 title: "Truth or Dare Party Game 🍻🚻",
                 subtitle: "Take turns playing truth or dare. After every full round, the wheel spins!",
@@ -1254,6 +1294,20 @@ appealTitle: "⚖️ File an appeal",
                     { title: "⏱️ 12 squats (Advent)", desc: "Everyone immediately does 12 squats (like the 12 days of Christmas)." },
                     { title: "🦵 One-leg angel 15 sec", desc: "Stand on one leg 15 seconds (angel pose). Lose balance: 1 sip (DRINK)." }
                 ],
+                silvesterWheelSectors: [
+                    { title: "🥂 [DRINK] New Year's cheers", desc: "DRINK: Everyone clinks glasses for the New Year and takes a big sip together!" },
+                    { title: "🎆 Countdown 10–0", desc: "Everyone counts down loudly from 10 to 0 and yells “Happy New Year!” – then 1 sip (DRINK)." },
+                    { title: "🍾 Champagne-pop mime", desc: "Everyone mimics popping champagne for 10 seconds – if you laugh: 1 sip (DRINK)." },
+                    { title: "🎇 Sparkler wave 15 sec", desc: "Everyone waves imaginary sparklers in the air for 15 seconds. Stop early: 1 sip (DRINK)." },
+                    { title: "🎉 Confetti hop 20 sec", desc: "Everyone hops for 20 seconds like under a confetti shower. Stop early: 1 sip (DRINK)." },
+                    { title: "🕛 Midnight silence", desc: "For 2 turns stay silent like the seconds before midnight – gestures only." },
+                    { title: "🥂 [DRINK] Double toast 2027", desc: "DRINK: Everyone picks another player and gives them 2 sips – they must drink." },
+                    { title: "💧 [DRINK] Midnight water", desc: "DRINK: Anyone without an alcoholic drink chugs a glass of water instead." },
+                    { title: "🎊 Lucky charm swap", desc: "Everyone switches seats or spins around once. Slowest person: 1 sip (DRINK)." },
+                    { title: "🧨 Rocket launch 15 sec", desc: "Everyone crouches and jumps up like a firework rocket after 5 seconds. Last to jump: 1 sip." },
+                    { title: "🍸 Weak-hand NYE sip", desc: "DRINK: Everyone takes their next sip this round using only their non-dominant hand." },
+                    { title: "🪩 New Year's freeze 20 sec", desc: "Everyone holds their best party pose frozen for 20 seconds. Move early: 1 sip (DRINK)." }
+                ],
 
             },
             nl: {
@@ -1494,11 +1548,23 @@ appealTitle: "⚖️ File an appeal",
                 xmasSubtitle: "Speel om de beurt Waarheid of Durven – met een beetje kerstsfeer. Na elke ronde draait het rad!",
                 xmasLobbyHint: "🔑 Maak een privé kerstlobby en deel de code met vrienden – of doe mee met een code.",
                 xmasSetupHead: "🎄 Kerstlobby",
+                silvesterCountdownLabel: "Tot Nieuwjaar 2027",
+                silvesterCountdownNewYearLabel: "Nieuwjaar 2027",
+                silvesterCountdownToday: "Gelukkig nieuwjaar 2027! 🎆🥂",
+                silvesterCountdownGreeting: "Aftellen naar Nieuwjaar 2027! 🎆",
+                silvesterGreeting: "Oud & Nieuw-editie – klaar voor de jaarwisseling! 🥂",
+                silvesterTitle: "Waarheid of Durven – Oud & Nieuw-editie 🎆",
+                silvesterSubtitle: "Speel om de beurt Waarheid of Durven – in Oud & Nieuw-sfeer met aftelklok. Na elke ronde draait het rad!",
+                silvesterLobbyHint: "🥂 Maak een privé Oud & Nieuw-lobby en deel de code met vrienden – of doe mee met een code.",
+                silvesterSetupHead: "🎆 Oud & Nieuw-lobby",
                 snowToggleOn: "❄ Sneeuw aan",
                 snowToggleOff: "❄ Sneeuw uit",
+                silvesterToggleOn: "🎆 Vuurwerk aan",
+                silvesterToggleOff: "🎆 Vuurwerk uit",
                 settingsHead: "⚙️ Instellingen",
-                settingsDesc: "Weergave, sneeuw & wachtwoord",
+                settingsDesc: "Weergave, sneeuw/vuurwerk & wachtwoord",
                 settingsXmasHint: "Sneeuw alleen in de kerstperiode (achtergrond tot 28-12).",
+                settingsSilvesterHint: "Oud & Nieuw-effecten van 29-12-2026 t/m 01-01-2027 (vanaf 02-01-2027 weer normaal).",
                 pwChangeHead: "🔑 Wachtwoord wijzigen",
                 pwCurrentLabel: "Huidig wachtwoord:",
                 pwCurrentPlaceholder: "Huidig wachtwoord",
@@ -1527,6 +1593,7 @@ appealTitle: "⚖️ File an appeal",
                 rateGameAvgLine: "Community: {avg} ★ ({n})",
                 xmasShopBanner: "🎄 Kerst-emoji's – alleen tot 28-12-2026!",
                 xmasShopEnded: "Kerstactie afgelopen",
+                silvesterShopBanner: "🎆 Oud & Nieuw-emoji's – van 29-12-2026 t/m 01-01-2027!",
                 fbOptRating: "⭐ Beoordeel het spel",
                 title: "Waarheid of Opdracht Partyspel 🍻🚻",
                 subtitle: "Speel om de beurt waarheid of opdracht. Na elke volle ronde draait het rad!",
@@ -1754,6 +1821,20 @@ appealTitle: "⚖️ Bezwaar indienen",
                     {"title":"💧 [DRINKEN] Water-vervanging Xmas","desc":"DRINKEN: Wie geen alcoholisch drankje heeft, drinkt een glas water leeg."},
                     {"title":"⏱️ 12 squats (Advent)","desc":"Iedereen doet meteen 12 squats (zoals de 12 dagen van Kerst)."},
                     {"title":"🦵 Éénbeen-engel 15 sec.","desc":"15 seconden op één been staan (engel-houding). Evenwicht verliezen: 1 slok (DRINKEN)."}
+                ],
+                silvesterWheelSectors: [
+                    {"title":"🥂 [DRINKEN] Oud & Nieuw-proost","desc":"DRINKEN: Iedereen proost samen op het nieuwe jaar en neemt één grote slok!"},
+                    {"title":"🎆 Aftellen 10–0","desc":"Iedereen telt samen luid af van 10 naar 0 en roept „Gelukkig nieuwjaar!“ – daarna 1 slok (DRINKEN)."},
+                    {"title":"🍾 Kurk-knal gebaar","desc":"Iedereen doet 10 seconden het geluid van een knallende kurk na – wie lacht: 1 slok (DRINKEN)."},
+                    {"title":"🎇 Sterretjes-zwaai 15 sec.","desc":"Iedereen zwaait 15 seconden als met sterretjes door de lucht. Eerder stoppen: 1 slok (DRINKEN)."},
+                    {"title":"🎉 Confetti-sprong 20 sec.","desc":"Iedereen huppelt 20 seconden als onder een confettiregen. Eerder stoppen: 1 slok (DRINKEN)."},
+                    {"title":"🕛 Middernacht-stilte","desc":"2 beurten lang stil zijn zoals vlak voor middernacht – alleen gebaren toegestaan."},
+                    {"title":"🥂 [DRINKEN] Dubbele toast 2027","desc":"DRINKEN: Iedereen geeft 2 slokken aan iemand anders – die persoon moet drinken."},
+                    {"title":"💧 [DRINKEN] Middernacht-water","desc":"DRINKEN: Wie geen alcoholisch drankje heeft, drinkt een glas water leeg."},
+                    {"title":"🎊 Geluksbrenger-wissel","desc":"Iedereen wisselt van plek of draait één rondje. Langzaamste persoon: 1 slok (DRINKEN)."},
+                    {"title":"🧨 Vuurpijl-start 15 sec.","desc":"Iedereen hurkt en springt na 5 seconden als een vuurpijl omhoog. Laatste: 1 slok."},
+                    {"title":"🍸 Zwakke-hand-slok","desc":"DRINKEN: Iedereen neemt de volgende slok deze ronde alleen met de niet-dominante hand."},
+                    {"title":"🪩 Nieuwjaars-pose 20 sec.","desc":"Iedereen houdt 20 seconden lang zijn beste feestpose stil vast. Bewegen: 1 slok (DRINKEN)."}
                 ],
 
                 footerDiscordHint: "Vragen? Stuur me een bericht op Discord.",
@@ -2417,7 +2498,12 @@ appealTitle: "⚖️ Bezwaar indienen",
             // Footer
             const setHead = document.getElementById("ui-settings-head"); if (setHead) setHead.innerText = t.settingsHead || setHead.innerText;
             const setDesc = document.getElementById("ui-settings-desc"); if (setDesc) setDesc.innerText = t.settingsDesc || setDesc.innerText;
-            const setHint = document.getElementById("ui-settings-xmas-hint"); if (setHint) setHint.innerText = t.settingsXmasHint || setHint.innerText;
+            const setHint = document.getElementById("ui-settings-xmas-hint");
+            if (setHint) {
+                setHint.innerText = isSilvesterSeason()
+                    ? (t.settingsSilvesterHint || setHint.innerText)
+                    : (t.settingsXmasHint || setHint.innerText);
+            }
             const pwHead = document.getElementById("ui-pw-change-head"); if (pwHead && t.pwChangeHead) pwHead.innerText = t.pwChangeHead;
             const pwCurLbl = document.getElementById("ui-pw-current-label"); if (pwCurLbl && t.pwCurrentLabel) pwCurLbl.innerText = t.pwCurrentLabel;
             const pwCurInp = document.getElementById("pw-current"); if (pwCurInp && t.pwCurrentPlaceholder) pwCurInp.placeholder = t.pwCurrentPlaceholder;
@@ -2562,19 +2648,42 @@ let truthCount = 0;
             { emoji: "❄️", key: "snowflakeE", cost: 80, de: "Schneeflocke", en: "Snowflake", nl: "Sneeuwvlok", seasonal: "xmas2026" },
             { emoji: "🌟", key: "xmasStar", cost: 110, de: "Weihnachtsstern", en: "Holiday star", nl: "Kerstster", seasonal: "xmas2026" }
         ];
-        function isChristmasShopSeason(d = new Date()) {
-            let key;
+        /** Silvester-Profil-Emojis: kaufbar nur 29.12.2026–01.01.2027 (Berlin); Besitz bleibt danach nutzbar */
+        const SILVESTER_SHOP_EMOTES = [
+            { emoji: "🎆", key: "fireworks", cost: 110, de: "Feuerwerk", en: "Fireworks", nl: "Vuurwerk", seasonal: "silvester2026" },
+            { emoji: "🎇", key: "sparkler", cost: 90, de: "Wunderkerze", en: "Sparkler", nl: "Sterretje", seasonal: "silvester2026" },
+            { emoji: "🥂", key: "clinking", cost: 100, de: "Anstoßen", en: "Clinking glasses", nl: "Proosten", seasonal: "silvester2026" },
+            { emoji: "🍾", key: "champagne", cost: 120, de: "Sektflasche", en: "Champagne", nl: "Champagne", seasonal: "silvester2026" },
+            { emoji: "🎉", key: "partyPopper", cost: 85, de: "Party-Popper", en: "Party popper", nl: "Feestknaller", seasonal: "silvester2026" },
+            { emoji: "🎊", key: "confetti", cost: 85, de: "Konfetti", en: "Confetti", nl: "Confetti", seasonal: "silvester2026" },
+            { emoji: "🕛", key: "midnightClock", cost: 95, de: "Mitternacht", en: "Midnight", nl: "Middernacht", seasonal: "silvester2026" },
+            { emoji: "🧨", key: "firecracker", cost: 105, de: "Knaller", en: "Firecracker", nl: "Rotje", seasonal: "silvester2026" },
+            { emoji: "🍸", key: "cocktail", cost: 90, de: "Cocktail", en: "Cocktail", nl: "Cocktail", seasonal: "silvester2026" },
+            { emoji: "🎈", key: "balloon", cost: 75, de: "Luftballon", en: "Balloon", nl: "Ballon", seasonal: "silvester2026" }
+        ];
+        function getBerlinDateKey(d = new Date()) {
             try {
-                key = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+                return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
             } catch (_) {
-                key = d.toISOString().slice(0, 10);
+                return d.toISOString().slice(0, 10);
             }
+        }
+        function isChristmasShopSeason(d = new Date()) {
+            const key = getBerlinDateKey(d);
             return key >= "2026-11-30" && key <= "2026-12-28";
+        }
+        /** Silvester-Edition: 29.12.2026 bis 01.01.2027 (ab 02.01.2027 00:00 Berlin wieder normal) */
+        function isSilvesterSeason(d = new Date()) {
+            const key = getBerlinDateKey(d);
+            return key >= "2026-12-29" && key <= "2027-01-01";
         }
         function getShopEmoteCatalog() {
             const list = PREMIUM_EMOTES.slice();
             if (isChristmasShopSeason()) {
                 XMAS_SHOP_EMOTES.forEach(x => list.push(x));
+            }
+            if (isSilvesterSeason()) {
+                SILVESTER_SHOP_EMOTES.forEach(x => list.push(x));
             }
             return list;
         }
@@ -4525,6 +4634,15 @@ let truthCount = 0;
                     : "This Christmas emoji is only available until 28 Dec 2026.");
                 return;
             }
+            const silvesterItem = SILVESTER_SHOP_EMOTES.find(x => x.emoji === emoji);
+            if (silvesterItem && !isSilvesterSeason()) {
+                alert(currentLang === "de"
+                    ? "Dieses Silvester-Emoji ist nur vom 29.12.2026 bis 01.01.2027 kaufbar."
+                    : currentLang === "nl"
+                    ? "Deze Oud & Nieuw-emoji is alleen van 29-12-2026 t/m 01-01-2027 te koop."
+                    : "This New Year's emoji is only available from 29 Dec 2026 to 1 Jan 2027.");
+                return;
+            }
             cost = Number(cost) || 0;
             if (userCoins < cost) {
                 alert(msg("msgNotEnoughCoins", "Nicht genug Coins.", "Not enough coins."));
@@ -4575,7 +4693,7 @@ let truthCount = 0;
                 "🔥": t.emoteFire || "Feuer"
             };
             const premiumLabels = {};
-            PREMIUM_EMOTES.concat(XMAS_SHOP_EMOTES).forEach(p => {
+            PREMIUM_EMOTES.concat(XMAS_SHOP_EMOTES, SILVESTER_SHOP_EMOTES).forEach(p => {
                 premiumLabels[p.emoji] = currentLang === "de" ? (p.de || p.emoji) : currentLang === "nl" ? (p.nl || p.en || p.emoji) : (p.en || p.emoji);
             });
 
@@ -4623,14 +4741,20 @@ let truthCount = 0;
             const selectLabel = currentLang === "de" ? "Auswählen" : currentLang === "nl" ? "Kiezen" : "Select";
             const banner = document.getElementById("ui-xmas-emote-banner");
             if (banner) {
-                banner.classList.toggle("hidden", !isChristmasShopSeason());
-                banner.innerText = t.xmasShopBanner || "🎄 Weihnachts-Emojis – nur bis 28.12.2026 im Shop!";
+                const showXmas = isChristmasShopSeason();
+                const showSilv = isSilvesterSeason();
+                banner.classList.toggle("hidden", !showXmas && !showSilv);
+                if (showSilv) {
+                    banner.innerText = t.silvesterShopBanner || "🎆 Silvester-Emojis – nur vom 29.12.2026 bis 01.01.2027 im Shop!";
+                } else {
+                    banner.innerText = t.xmasShopBanner || "🎄 Weihnachts-Emojis – nur bis 28.12.2026 im Shop!";
+                }
             }
             if (grid) {
                 grid.innerHTML = "";
                 getShopEmoteCatalog().forEach(p => {
                     const owned = unlockedEmotes.includes(p.emoji);
-                    const name = currentLang === "de" ? p.de : p.en;
+                    const name = currentLang === "de" ? p.de : currentLang === "nl" ? (p.nl || p.en) : p.en;
                     const item = document.createElement("div");
                     item.className = "shop-item shop-item-emote";
                     item.innerHTML =
@@ -5174,45 +5298,76 @@ let truthCount = 0;
             const btn = document.getElementById("ui-snow-toggle");
             const wrap = document.getElementById("xmas-season-bar");
             const t = (translations[currentLang] || translations.de || {});
-            // Countdown-Leiste sichtbar in Text-Saison (bis 24.12.)
-            if (wrap) wrap.classList.toggle("hidden", !isChristmasSeasonUI());
+            const showCountdownBar = isChristmasSeasonUI() || isSilvesterCountdownUI();
+            if (wrap) {
+                wrap.classList.toggle("hidden", !showCountdownBar);
+                wrap.classList.toggle("silvester-mode", isSilvesterCountdownUI());
+            }
             if (btn) {
-                const season = isChristmasDefaultSeason();
-                btn.classList.toggle("hidden", !season);
+                const xmasSeason = isChristmasDefaultSeason();
+                const silvSeason = isSilvesterSeason();
+                btn.classList.toggle("hidden", !xmasSeason && !silvSeason);
                 const on = isSnowEnabled();
-                btn.innerText = on ? (t.snowToggleOn || "❄ Schnee an") : (t.snowToggleOff || "❄ Schnee aus");
+                if (silvSeason) {
+                    btn.innerText = on ? (t.silvesterToggleOn || "🎆 Feuerwerk an") : (t.silvesterToggleOff || "🎆 Feuerwerk aus");
+                } else {
+                    btn.innerText = on ? (t.snowToggleOn || "❄ Schnee an") : (t.snowToggleOff || "❄ Schnee aus");
+                }
                 btn.setAttribute("aria-pressed", on ? "true" : "false");
                 btn.classList.toggle("snow-toggle-off", !on);
             }
-            // Countdown-Werte frisch setzen wenn Leiste sichtbar
+            const setHint = document.getElementById("ui-settings-xmas-hint");
+            if (setHint) {
+                setHint.innerText = isSilvesterSeason()
+                    ? (t.settingsSilvesterHint || setHint.innerText)
+                    : (t.settingsXmasHint || setHint.innerText);
+            }
             try {
-                if (isChristmasSeasonUI()) updateChristmasCountdown();
+                if (showCountdownBar) updateChristmasCountdown();
             } catch (_) {}
         }
 
         /** Weihnachts-Texte & Countdown nur bis 24.12.2026 (Berlin). Hintergrund/Schnee bis 28.12. separat. */
         function isChristmasSeasonUI(d = new Date()) {
-            let key;
-            try {
-                key = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
-            } catch (_) {
-                key = d.toISOString().slice(0, 10);
-            }
+            const key = getBerlinDateKey(d);
             return key >= "2026-11-29" && key <= "2026-12-24";
+        }
+        /** Silvester-Countdown startet ab 25.12.2026 und läuft bis einschließlich 01.01.2027 (ab 02.01.2027 beendet). */
+        function isSilvesterCountdownUI(d = new Date()) {
+            const key = getBerlinDateKey(d);
+            return key >= "2026-12-25" && key <= "2027-01-01";
         }
         /** Ziel: 24.12.2026 00:00:00 Europe/Berlin (CET = UTC+1) */
         function getTimeUntilChristmasEve() {
             try {
                 // 24.12.2026 fällt in MEZ (kein Sommerzeit) → 00:00 Berlin = 23:00 UTC am 23.12.
                 const TARGET_MS = Date.parse("2026-12-23T23:00:00.000Z");
-                let dayKey;
-                try {
-                    dayKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-                } catch (_) {
-                    dayKey = new Date().toISOString().slice(0, 10);
-                }
+                const dayKey = getBerlinDateKey(new Date());
                 if (dayKey > "2026-12-24") return null;
                 if (dayKey === "2026-12-24") {
+                    return { days: 0, hours: 0, minutes: 0, seconds: 0, today: true };
+                }
+                const diff = TARGET_MS - Date.now();
+                if (diff <= 0) {
+                    return { days: 0, hours: 0, minutes: 0, seconds: 0, today: true };
+                }
+                const totalSec = Math.floor(diff / 1000);
+                const days = Math.floor(totalSec / 86400);
+                const hours = Math.floor((totalSec % 86400) / 3600);
+                const minutes = Math.floor((totalSec % 3600) / 60);
+                const seconds = totalSec % 60;
+                return { days: days, hours: hours, minutes: minutes, seconds: seconds, today: false };
+            } catch (_) {
+                return null;
+            }
+        }
+        /** Ziel: 01.01.2027 00:00:00 Europe/Berlin (CET = UTC+1 → 31.12.2026 23:00:00Z) */
+        function getTimeUntilNewYear() {
+            try {
+                const TARGET_MS = Date.parse("2026-12-31T23:00:00.000Z");
+                const dayKey = getBerlinDateKey(new Date());
+                if (dayKey < "2026-12-25" || dayKey > "2027-01-01") return null;
+                if (dayKey === "2027-01-01") {
                     return { days: 0, hours: 0, minutes: 0, seconds: 0, today: true };
                 }
                 const diff = TARGET_MS - Date.now();
@@ -5233,33 +5388,66 @@ let truthCount = 0;
             return String(n < 10 ? "0" + n : n);
         }
         function updateChristmasCountdown() {
+            const wrap = document.getElementById("xmas-season-bar");
             const box = document.getElementById("xmas-countdown");
+            const iconEl = document.getElementById("xmas-countdown-icon");
             const labelEl = document.getElementById("xmas-countdown-label");
             const valueEl = document.getElementById("xmas-countdown-value");
             const tzEl = document.getElementById("xmas-countdown-tz");
             const greetEl = document.getElementById("xmas-greeting");
             const t = (translations[currentLang] || translations.de || {});
-            if (!isChristmasSeasonUI()) {
+            const isXmasUI = isChristmasSeasonUI();
+            const isSilvCountdown = isSilvesterCountdownUI();
+            if (!isXmasUI && !isSilvCountdown) {
+                if (wrap) {
+                    wrap.classList.add("hidden");
+                    wrap.classList.remove("silvester-mode");
+                }
                 if (box) box.classList.add("hidden");
                 if (greetEl) greetEl.classList.add("hidden");
                 return;
             }
+            if (wrap) {
+                wrap.classList.remove("hidden");
+                wrap.classList.toggle("silvester-mode", isSilvCountdown);
+            }
+            const parts = isSilvCountdown ? getTimeUntilNewYear() : getTimeUntilChristmasEve();
             if (greetEl) {
                 greetEl.classList.remove("hidden");
-                greetEl.innerText = t.xmasGreeting || "Frohe Weihnachten!";
+                if (isSilvCountdown) {
+                    if (parts && parts.today) {
+                        greetEl.innerText = t.silvesterCountdownToday || "Frohes neues Jahr 2027! 🎆🥂";
+                    } else if (isSilvesterSeason()) {
+                        greetEl.innerText = t.silvesterGreeting || "Silvester-Edition – bereit für den Jahreswechsel! 🥂";
+                    } else {
+                        greetEl.innerText = t.silvesterCountdownGreeting || "Countdown ins neue Jahr 2027! 🎆";
+                    }
+                } else {
+                    greetEl.innerText = t.xmasGreeting || "Frohe Weihnachten!";
+                }
             }
             if (!box || !valueEl) return;
-            const parts = getTimeUntilChristmasEve();
             if (!parts) {
                 box.classList.add("hidden");
                 return;
             }
             box.classList.remove("hidden");
-            if (labelEl) labelEl.innerText = t.xmasCountdownLabel || "Bis Heiligabend";
+            if (iconEl) iconEl.textContent = isSilvCountdown ? "🎆" : "🎄";
+            if (labelEl) {
+                if (isSilvCountdown) {
+                    labelEl.innerText = parts.today
+                        ? (t.silvesterCountdownNewYearLabel || "Neujahr 2027")
+                        : (t.silvesterCountdownLabel || "Bis Neujahr 2027");
+                } else {
+                    labelEl.innerText = t.xmasCountdownLabel || "Bis Heiligabend";
+                }
+            }
             if (tzEl) tzEl.innerText = t.xmasCountdownTz || "Nach deutscher Zeit (Europe/Berlin)";
             if (parts.today) {
                 valueEl.innerHTML = "";
-                valueEl.textContent = t.xmasCountdownToday || "Heute ist Heiligabend! 🎄";
+                valueEl.textContent = isSilvCountdown
+                    ? (t.silvesterCountdownToday || "Frohes neues Jahr 2027! 🎆🥂")
+                    : (t.xmasCountdownToday || "Heute ist Heiligabend! 🎄");
                 valueEl.classList.remove("xmas-countdown-units");
                 return;
             }
@@ -5289,8 +5477,13 @@ let truthCount = 0;
                 if (sub && t.xmasSubtitle) sub.innerText = t.xmasSubtitle;
                 if (setupHead && t.xmasSetupHead) setupHead.innerText = t.xmasSetupHead;
                 if (lobbyHint && t.xmasLobbyHint) lobbyHint.innerText = t.xmasLobbyHint;
+            } else if (isSilvesterSeason()) {
+                if (mainTitle && t.silvesterTitle) mainTitle.innerText = t.silvesterTitle;
+                if (sub && t.silvesterSubtitle) sub.innerText = t.silvesterSubtitle;
+                if (setupHead && t.silvesterSetupHead) setupHead.innerText = t.silvesterSetupHead;
+                if (lobbyHint && t.silvesterLobbyHint) lobbyHint.innerText = t.silvesterLobbyHint;
             } else {
-                // Ab 25.12.: keine Weihnachtstexte mehr
+                // Außerhalb Weihnachts-/Silvester-Text-Edition (25.–28.12. & ab 02.01.2027): normale Texte
                 if (mainTitle && t.title) mainTitle.innerText = t.title;
                 if (sub && t.subtitle) sub.innerText = t.subtitle;
                 if (setupHead && t.setupHead) setupHead.innerText = t.setupHead;
@@ -5298,32 +5491,28 @@ let truthCount = 0;
                     lobbyHint.innerText = t.privateLobbyHint || lobbyHint.innerText;
                 }
             }
-            // Schnee-Schalter: sichtbar solange Weihnachts-Hintergrund-Saison (bis 28.12.)
             updateChristmasCountdown();
             updateSnowToggleUI();
         }
         window.applyChristmasSeasonTexts = applyChristmasSeasonTexts;
 
-        /** Weihnachts-Standard-Hintergrund bis 28.12.2026 (Europe/Berlin), danach wieder theme-default */
+        /** Weihnachts-Standard-Hintergrund bis 28.12.2026 (Europe/Berlin), danach Silvester-Edition bis 01.01.2027, ab 02.01.2027 normal */
         function isChristmasDefaultSeason(d = new Date()) {
-            let key;
-            try {
-                key = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
-            } catch (_) {
-                key = d.toISOString().slice(0, 10);
-            }
+            const key = getBerlinDateKey(d);
             return key >= "2026-11-29" && key <= "2026-12-28";
         }
         function isDefaultThemeName(className) {
             const c = String(className || "").trim();
             if (!c) return true;
             if (/\btheme-(cyberpunk|retro|party|ocean|sunset|forest|galaxy|candy|midnight|gold|pikachu)/.test(c)) return false;
-            return /\btheme-default\b/.test(c) || /\btheme-christmas-default\b/.test(c) || !/\btheme-/.test(c);
+            return /\btheme-default\b/.test(c) || /\btheme-christmas-default\b/.test(c) || /\btheme-silvester-default\b/.test(c) || !/\btheme-/.test(c);
         }
         function resolveThemeClass(className) {
             const raw = String(className || "").trim();
             if (isDefaultThemeName(raw)) {
-                return isChristmasDefaultSeason() ? "theme-christmas-default" : "theme-default";
+                if (isChristmasDefaultSeason()) return "theme-christmas-default";
+                if (isSilvesterSeason()) return "theme-silvester-default";
+                return "theme-default";
             }
             const m = raw.match(/\btheme-[a-z0-9-]+/i);
             return m ? m[0] : raw;
@@ -5337,8 +5526,10 @@ let truthCount = 0;
                     layer.setAttribute("aria-hidden", "true");
                     document.body.insertBefore(layer, document.body.firstChild);
                 }
-                const want = /\btheme-christmas-default\b/.test(document.body.className || "") && isSnowEnabled();
-                if (!want) {
+                const cls = document.body.className || "";
+                const wantXmas = /\btheme-christmas-default\b/.test(cls) && isSnowEnabled();
+                const wantSilvester = /\btheme-silvester-default\b/.test(cls) && isSnowEnabled();
+                if (!wantXmas && !wantSilvester) {
                     layer.innerHTML = "";
                     return;
                 }
@@ -5348,11 +5539,13 @@ let truthCount = 0;
                 }
                 layer.innerHTML = "";
                 const count = Math.min(70, Math.max(36, Math.floor(window.innerWidth / 16)));
-                const glyphs = ["❄", "❅", "❆", "❄", "❅", "•"];
+                const glyphs = wantSilvester
+                    ? ["✨", "🎆", "🎇", "✦", "★", "•"]
+                    : ["❄", "❅", "❆", "❄", "❅", "•"];
                 const frag = document.createDocumentFragment();
                 for (let i = 0; i < count; i++) {
                     const s = document.createElement("span");
-                    s.className = "wop-snowflake";
+                    s.className = wantSilvester ? "wop-sparkle" : "wop-snowflake";
                     s.textContent = glyphs[i % glyphs.length];
                     const size = 10 + Math.random() * 18;
                     const left = Math.random() * 100;
@@ -5387,7 +5580,7 @@ let truthCount = 0;
             try {
                 if (typeof document === "undefined" || !document.body) return;
                 const cur = document.body.className || "";
-                if (isDefaultThemeName(cur) || /theme-default|theme-christmas-default/.test(cur) || !/theme-/.test(cur)) {
+                if (isDefaultThemeName(cur) || /theme-default|theme-christmas-default|theme-silvester-default/.test(cur) || !/theme-/.test(cur)) {
                     setTheme("theme-default");
                 }
                 try { ensureChristmasSnow(); } catch (_) {}
@@ -5400,21 +5593,23 @@ let truthCount = 0;
         setInterval(function () {
             try { updateChristmasCountdown(); } catch (_) {}
         }, 1000);
-        // Nach Mitternacht (Berlin): Standard ggf. von Weihnachten zurück auf normal
+        // Nach Mitternacht (Berlin): Standard, Texte & Shop ggf. automatisch zwischen Weihnachten / Silvester / Normal umschalten
         (function seasonalThemeDayCheck() {
             let lastKey = "";
             try {
-                lastKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+                lastKey = getBerlinDateKey(new Date());
             } catch (_) {}
             setInterval(function () {
                 try {
-                    const key = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+                    const key = getBerlinDateKey(new Date());
                     if (key === lastKey) return;
                     lastKey = key;
                     const cur = document.body.className || "";
                     if (isDefaultThemeName(cur)) setTheme("theme-default");
+                    try { applyChristmasSeasonTexts(); } catch (_) {}
+                    try { updateShopEmoteButtons(); } catch (_) {}
                 } catch (_) {}
-            }, 60000);
+            }, 15000);
         })();
 
 
@@ -5448,8 +5643,9 @@ let truthCount = 0;
                 authPassEl.addEventListener("keydown", (ev) => {
                     if (ev.key === "Enter") {
                         ev.preventDefault();
+                        const hasEmail = Boolean(authEmailEl && authEmailEl.value.trim());
                         const hasUsername = Boolean(authUserEl && authUserEl.value.trim());
-                        if (hasUsername) registerUser();
+                        if (hasEmail && hasUsername) registerUser();
                         else loginUser();
                     }
                 });
@@ -6141,11 +6337,17 @@ let truthCount = 0;
         let _loginInFlight = false;
         async function loginUser() {
             if (_loginInFlight) return;
-            const rawIdentifier = document.getElementById("auth-email").value.trim().toLowerCase();
-            const password = document.getElementById("auth-password").value.trim();
+            const emailField = (document.getElementById("auth-email")?.value || "").trim().toLowerCase();
+            const usernameField = (document.getElementById("auth-username")?.value || "").trim();
+            const rawIdentifier = emailField || usernameField.toLowerCase();
+            const password = (document.getElementById("auth-password")?.value || "").trim();
 
             if (!rawIdentifier || !password) {
-                alert(translations[currentLang]?.alertEmailNamePass || "Bitte E-Mail und Passwort eingeben!");
+                alert(currentLang === "de"
+                    ? "Bitte E-Mail oder Benutzername und Passwort eingeben!"
+                    : currentLang === "nl"
+                    ? "Vul e-mailadres of gebruikersnaam en wachtwoord in!"
+                    : "Please enter email or username and password!");
                 return;
             }
 
@@ -6164,7 +6366,11 @@ let truthCount = 0;
                 const res = await fetch("/api/auth/login", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ email: rawIdentifier, passHash: hashedInputPass })
+                    body: JSON.stringify({
+                        email: rawIdentifier,
+                        username: usernameField,
+                        passHash: hashedInputPass
+                    })
                 });
                 const data = await res.json().catch(() => ({}));
 
@@ -12457,6 +12663,11 @@ function resetSessionStats() {
             if (typeof isChristmasDefaultSeason === "function" && isChristmasDefaultSeason()) {
                 const x = t.xmasWheelSectors;
                 if (Array.isArray(x) && x.length > 0) return base.concat(x);
+            }
+            // Silvester-Sektoren zusätzlich 29.12.2026–01.01.2027 (ab 02.01.2027 wieder normal)
+            if (typeof isSilvesterSeason === "function" && isSilvesterSeason()) {
+                const s = t.silvesterWheelSectors;
+                if (Array.isArray(s) && s.length > 0) return base.concat(s);
             }
             return base;
         }

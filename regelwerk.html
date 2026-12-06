@@ -173,7 +173,7 @@
 
         <header>
             <h1>📜 Regelwerk</h1>
-            <p>Wahrheit oder Pflicht – Multiplayer-Partyspiel · Stand v2.0.91</p>
+            <p>Wahrheit oder Pflicht – Multiplayer-Partyspiel · Stand v2.0.92</p>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setRulesLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setRulesLang('en')">🇬🇧 English</button>
@@ -194,7 +194,7 @@
                     dreht sich das <strong>Glücksrad</strong> für alle.
                 </p>
                 <p class="note">
-                    Ein Konto (E-Mail + Benutzername + Passwort) speichert XP, Coins, Tages-Streak, Spiel-Streak, Badges, Joker-Statistiken und Shop-Items. Das Passwort kann in den Einstellungen geändert werden.
+                    Ein Konto (E-Mail + Benutzername + Passwort) speichert XP, Coins, Tages-Streak, Spiel-Streak, Badges, Joker-Statistiken und Shop-Items dauerhaft auf dem Server. Der Login ist sowohl per E-Mail-Adresse als auch per Benutzername möglich; das Passwort kann in den Einstellungen geändert werden.
                     Ohne Login ist der Fortschritt nicht cloud-gesichert.
                     Die Oberfläche ist in <strong>Deutsch</strong>, <strong>Englisch</strong> und <strong>Niederländisch</strong> verfügbar (Sprachwahl im Login und in der App).
                 </p>
@@ -247,6 +247,7 @@
                 <ul>
                     <li>Nach dem Ergebnis bestätigen alle aktiven Spieler für die nächste Runde.</li>
                     <li>Für das Rad gibt es zusätzliche XP/Coins.</li>
+                    <li><strong>Saisonale Editionen (Weihnachten &amp; Silvester):</strong> In der Weihnachtszeit (29.11.–28.12.) erscheinen Weihnachts-Design, Schnee und Weihnachts-Glücksrad. Ab dem <strong>25.12.2026</strong> startet an derselben Stelle der <strong>Silvester-Countdown</strong> bis zum 01.01.2027. Vom <strong>29.12.2026 bis zum 01.01.2027</strong> läuft die <strong>Silvester-Edition</strong> mit eigenem Silvester-Hintergrund, Feuerwerk/Funken, Silvester-Glücksrad und Silvester-Shop-Emojis. Mit Beginn des <strong>02.01.2027</strong> kehrt die App automatisch wieder zum normalen Design und Glücksrad zurück.</li>
                 </ul>
             </div>
 
@@ -305,8 +306,9 @@
                     <li><strong>Tages-Streak (Profil):</strong> +1 pro Kalendertag mit Login. Bleibt bei Leak erhalten; bricht nur bei einem verpassten Tag ab.</li>
                     <li><strong>Joker-Statistiken:</strong> Im Profil siehst du, wie viele Skip-/Force-Joker du insgesamt genutzt hast.</li>
                     <li><strong>Badges / Erfolge:</strong> Trophäen im Profil (Bereich „Erfolge“, z.&nbsp;B. 26/26). Freischaltung erfolgt automatisch beim Erreichen der Ziele. Stufen: <span class="badge">Bronze</span> → <span class="badge">Silber</span> → <span class="badge">Gold</span> → <span class="badge ok">Platin</span> (wo die Reihe es hergibt). Einzel-Erfolge ohne weitere Stufen bleiben <span class="badge">Bronze</span>.</li>
-                    <li><strong>Spielzeit:</strong> Im HUD läuft ein Timer für die gesamte Session (nicht pro Glücksrad-Runde). Stoppt beim Verlassen / Leak; Zeit erscheint in der Runden-Statistik.</li>
+                    <li><strong>Spielzeit &amp; Durchschn. Spielzeit (Profil):</strong> Im HUD läuft ein Timer für die gesamte Session (nicht pro Glücksrad-Runde). In den Profil-Statistiken siehst du deine durchschnittliche Spielzeit (Sessions unter 15&nbsp;Sekunden werden ignoriert).</li>
                     <li><strong>Runden-Statistik:</strong> Beim Verlassen der Lobby oder nach einem Leak: Aufgaben, XP, Coins, Streaks, Joker, Spielzeit.</li>
+                    <li><strong>Profil-Aufbau &amp; Einstellungen:</strong> Oben Avatar &amp; Name, danach Online-Status, anschließend <strong>Einstellungen</strong> (Saison-Effekte Schnee/Feuerwerk, Benachrichtigungen, Passwort), darunter Statistiken und Erfolge.</li>
                     <li><strong>Kein Minispiel:</strong> Es gibt kein separates Minispiel mehr im Ablauf.</li>
                 </ul>
                 
@@ -423,7 +425,7 @@
                     the <strong>wheel</strong> spins for everyone.
                 </p>
                 <p class="note">
-                    An account (email + username + password) stores XP, coins, daily streak, game streak, badges, joker stats and shop items. The password can be changed in the settings.
+                    An account (email + username + password) stores XP, coins, daily streak, game streak, badges, joker stats and shop items persistently on the server. Login works with either your email address or username; the password can be changed in settings.
                     Without login, progress is not cloud-saved.
                     The interface is available in <strong>German</strong>, <strong>English</strong> and <strong>Dutch</strong> (language selector on login and in the app).
                 </p>
@@ -476,6 +478,7 @@
                 <ul>
                     <li>After the result, all active players confirm to start the next round.</li>
                     <li>The wheel grants extra XP/coins.</li>
+                    <li><strong>Seasonal Editions (Christmas &amp; New Year's Eve):</strong> During the Christmas period (29 Nov–28 Dec), the Christmas theme, snow, and Christmas wheel are active. Starting <strong>25 Dec 2026</strong>, the <strong>New Year's Eve Countdown</strong> replaces the Christmas countdown until 1 Jan 2027. From <strong>29 Dec 2026 through 1 Jan 2027</strong>, the <strong>New Year's Eve Edition</strong> runs with a dedicated Silvester background, firework sparkles, Silvester wheel, and Silvester shop emotes. As soon as <strong>2 Jan 2027</strong> begins, the app automatically returns to the normal version and standard wheel.</li>
                 </ul>
             </div>
 
@@ -537,7 +540,7 @@
                     <li><strong>Play time:</strong> HUD timer for the whole session (not per wheel round). Stops on leave/leak; time appears in the round summary.</li>
                     <li><strong>Avg play time (profile):</strong> In profile stats you see your <strong>average play time</strong> across saved sessions (sessions under 15&nbsp;seconds are ignored). Total duration and session count are stored on your account.</li>
                     <li><strong>Round summary:</strong> When you leave the lobby or after a leak: tasks, XP, coins, streaks, jokers, play time.</li>
-                    <li><strong>Profile layout:</strong> Avatar &amp; name at the top, then <strong>online status</strong>, then <strong>Settings</strong> (own window: snow, notifications, password), then statistics and badges.</li>
+                    <li><strong>Profile layout:</strong> Avatar &amp; name at the top, then <strong>online status</strong>, then <strong>Settings</strong> (own window: seasonal snow/fireworks, notifications, password), then statistics and badges.</li>
                     <li><strong>No minigame:</strong> There is no separate minigame in the flow anymore.</li>
                 </ul>
                 
@@ -651,7 +654,7 @@
                     draait het <strong>rad van fortuin</strong> voor iedereen.
                 </p>
                 <p class="note">
-                    Een account (e-mail + gebruikersnaam + wachtwoord) slaat XP, munten, dagelijkse reeks, speelreeks, badges, joker-statistieken en shop-items op. Het wachtwoord kan in de instellingen worden gewijzigd.
+                    Een account (e-mail + gebruikersnaam + wachtwoord) slaat XP, munten, dagelijkse reeks, speelreeks, badges, joker-statistieken en shop-items blijvend op de server op. Inloggen kan zowel met je e-mailadres als met je gebruikersnaam; het wachtwoord kan in de instellingen worden gewijzigd.
                     Zonder login wordt de voortgang niet in de cloud bewaard.
                     De interface is beschikbaar in het <strong>Duits</strong>, <strong>Engels</strong> en <strong>Nederlands</strong> (taalkeuze bij login en in de app).
                 </p>
@@ -693,6 +696,7 @@
                 <ul>
                     <li>Iedereen is gebonden aan het resultaat van het rad (tenzij de sector iets anders zegt).</li>
                     <li>Bevestig na het rad opnieuw, zodat de volgende ronde kan starten.</li>
+                    <li><strong>Seizoensedities (Kerst &amp; Oud en Nieuw):</strong> Tijdens de kerstperiode (29-11 t/m 28-12) zijn het kerstthema, sneeuw en kerstrad actief. Vanaf <strong>25-12-2026</strong> start op dezelfde plek de <strong>Oudejaars-countdown</strong> tot 01-01-2027. Van <strong>29-12-2026 t/m 01-01-2027</strong> draait de <strong>Oudejaarseditie</strong> met een speciale oud-en-nieuw-achtergrond, vuurwerk/vonkjes, een nieuwjaarsrad en oudejaars-emoji’s. Zodra <strong>02-01-2027</strong> begint, keert het spel automatisch terug naar de normale versie.</li>
                 </ul>
             </div>
 
@@ -743,7 +747,7 @@
                     <li><strong>Badges &amp; trofeeën:</strong> Worden automatisch ontgrendeld bij mijlpalen.</li>
                     <li><strong>Speeltijd:</strong> In de HUD loopt een timer voor de hele sessie. Stopt bij verlaten/lek; tijd verschijnt in de rondestatistiek.</li>
                     <li><strong>Gem. speeltijd (profiel):</strong> In de profielstatistieken zie je je <strong>gemiddelde speeltijd</strong> over opgeslagen sessies (onder 15&nbsp;seconden telt niet). Totale duur en sessieaantal worden op je account bewaard.</li>
-                    <li><strong>Profiellayout:</strong> Boven avatar &amp; naam, daarna <strong>online-status</strong>, dan <strong>Instellingen</strong> (eigen venster: sneeuw, meldingen, wachtwoord), daaronder statistieken en badges.</li>
+                    <li><strong>Profiellayout:</strong> Boven avatar &amp; naam, daarna <strong>online-status</strong>, dan <strong>Instellingen</strong> (eigen venster: sneeuw/vuurwerk, meldingen, wachtwoord), daaronder statistieken en badges.</li>
                 </ul>
                 <table class="table">
                     <thead>
@@ -833,7 +837,7 @@
                         <tr><th>Rol</th><th>Rechten</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>Speler</td><td>Spelen, chatten, status, jokers, shop</td></tr>
+                        <tr><td>Speler</td><td>Spelen, chatten, status, jokers, shop, andere spelers melden; bij ban bezwaar indienen</td></tr>
                         <tr><td>Host</td><td>Lobby maken, spel starten, sync leiden</td></tr>
                         <tr><td>Moderator</td><td>Uitgebreide rechten zoals toegekend door Admin/Master</td></tr>
                         <tr><td>Admin</td><td>Kick, onzichtbare toeschouwermodus, adminpaneel, chatfilter, waarschuwen, bannen/opheffen, rollen toekennen (zonder Master), feedback/beoordelingen inzien</td></tr>
@@ -857,7 +861,7 @@
         </footer>
     </div>
 
-    <script src="js/cookie-consent.js?v=2.0.91"></script>
+    <script src="js/cookie-consent.js?v=2.0.92"></script>
     <script>
         function setRulesLang(lang) {
             var de = document.getElementById("rules-de");

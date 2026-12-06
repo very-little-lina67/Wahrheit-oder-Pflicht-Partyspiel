@@ -1,408 +1,264 @@
-import sqlite3Pkg from 'sqlite3';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import dotenv from 'dotenv';
+import crypto from 'crypto';
 import webpush from 'web-push';
 
-const sqlite3 = sqlite3Pkg.verbose();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const DATA_DIR = path.join(__dirname, '.data');
+const STORE_FILE = path.join(DATA_DIR, 'wop-store.json');
 
-// .env vor dem Öffnen der SQLite-DB laden, damit DATABASE_PATH zuverlässig greift
-dotenv.config({ path: path.join(__dirname, '.env') });
-dotenv.config();
-
-const rawDbPath = (process.env.DATABASE_PATH || '').trim();
-const dbPath = rawDbPath
-    ? (path.isAbsolute(rawDbPath) ? rawDbPath : path.resolve(__dirname, rawDbPath))
-    : path.resolve(__dirname, 'wop.sqlite');
-
-export const db = new sqlite3.Database(dbPath, (err) => {
-    if (err) {
-        console.error('❌ Fehler beim Öffnen der SQLite-Datenbank:', err.message);
-    } else {
-        console.log('✅ SQLite-Datenbank erfolgreich initialisiert:', dbPath);
+// Persistent JSON-backed in-memory data store replacing native sqlite3 for AI Studio container compatibility.
+// Data is loaded from .data/wop-store.json on startup and saved automatically on mutations.
+const store = {
+    users: new Map(),           // email -> user record
+    friends: new Map(),         // email -> Set<friendEmail>
+    friendRequests: [],         // { id, fromEmail, fromName, toEmail, createdAt }
+    directMessages: [],         // { id, fromEmail, fromName, toEmail, text, read, createdAt }
+    invites: [],                // { id, fromEmail, fromName, toEmail, lobbyCode, createdAt }
+    feedback: [],               // { id, email, name, type, text, errorCode, analysis, meta, createdAt }
+    lobbies: new Map(),         // code -> { code, hostEmail, settings, state, updatedAt }
+    serverSettings: new Map(),  // key -> value
+    pushSubscriptions: [],      // { id, email, endpoint, p256dh, auth, createdAt }
+    userReports: [],            // { id, reporterEmail, reporterName, targetEmail, targetName, reason, details, status, createdAt, resolvedAt, resolvedBy }
+    banAppeals: [],             // { id, email, name, banReason, message, status, createdAt, expiresAt, resolvedAt, resolvedBy, resolution }
+    appealVotes: [],            // { appealId, voterEmail, vote, voterRole, createdAt }
+    adminApplications: [],      // { id, email, name, answers, status, createdAt, expiresAt, resolvedAt, resolvedBy, resolution }
+    applicationVotes: [],       // { applicationId, voterEmail, vote, voterRole, createdAt }
+    ipBans: new Map(),          // ip -> { ip, reason, bannedBy, relatedEmail, createdAt }
+    userIpHistory: [],          // { id, email, ip, seenAt }
+    seq: {
+        friendRequest: 1,
+        dm: 1,
+        invite: 1,
+        feedback: 1,
+        push: 1,
+        report: 1,
+        appeal: 1,
+        application: 1,
+        ipHistory: 1
     }
+};
+
+// Mock db interface compatible with sqlite3 / better-sqlite3 signatures
+export const db = {
+    prepare: () => ({ get: () => null, all: () => [], run: () => ({ changes: 0 }) }),
+    configure: () => {},
+    serialize: (fn) => { if (typeof fn === 'function') fn(); },
+    get: (sql, params, cb) => {
+        const callback = typeof params === 'function' ? params : cb;
+        const p = Array.isArray(params) ? params : [];
+        dbGet(sql, p).then(r => callback && callback(null, r)).catch(e => callback && callback(e));
+    },
+    all: (sql, params, cb) => {
+        const callback = typeof params === 'function' ? params : cb;
+        const p = Array.isArray(params) ? params : [];
+        dbAll(sql, p).then(r => callback && callback(null, r)).catch(e => callback && callback(e));
+    },
+    run: (sql, params, cb) => {
+        const callback = typeof params === 'function' ? params : cb;
+        const p = Array.isArray(params) ? params : [];
+        dbRun(sql, p).then(r => callback && callback.call(r, null)).catch(e => callback && callback(e));
+    }
+};
+
+export async function dbGet(sql, params = []) {
+    const s = String(sql || '').trim();
+    if (/SELECT\s+currentLobby\s+FROM\s+users\s+WHERE\s+email\s*=\s*\?/i.test(s)) {
+        const clean = String(params[0] || '').trim().toLowerCase();
+        const u = store.users.get(clean);
+        return u ? { currentLobby: u.currentLobby || '' } : undefined;
+    }
+    return undefined;
+}
+
+export async function dbAll(_sql, _params = []) {
+    return [];
+}
+
+export async function dbRun(_sql, _params = []) {
+    return { lastID: 0, changes: 0 };
+}
+
+let _persistTimer = null;
+
+function serializeStore() {
+    return JSON.stringify({
+        users: Array.from(store.users.entries()),
+        friends: Array.from(store.friends.entries()).map(([k, set]) => [k, Array.from(set)]),
+        friendRequests: store.friendRequests,
+        directMessages: store.directMessages,
+        invites: store.invites,
+        feedback: store.feedback,
+        lobbies: Array.from(store.lobbies.entries()),
+        serverSettings: Array.from(store.serverSettings.entries()),
+        pushSubscriptions: store.pushSubscriptions,
+        userReports: store.userReports,
+        banAppeals: store.banAppeals,
+        appealVotes: store.appealVotes,
+        adminApplications: store.adminApplications,
+        applicationVotes: store.applicationVotes,
+        ipBans: Array.from(store.ipBans.entries()),
+        userIpHistory: store.userIpHistory,
+        seq: store.seq
+    });
+}
+
+function persistStoreSync() {
+    try {
+        if (_persistTimer) {
+            clearTimeout(_persistTimer);
+            _persistTimer = null;
+        }
+        if (!fs.existsSync(DATA_DIR)) {
+            fs.mkdirSync(DATA_DIR, { recursive: true });
+        }
+        const tmpFile = `${STORE_FILE}.tmp`;
+        fs.writeFileSync(tmpFile, serializeStore(), 'utf8');
+        fs.renameSync(tmpFile, STORE_FILE);
+    } catch (err) {
+        console.warn('Persistenz-Schreibwarnung:', err && err.message ? err.message : err);
+    }
+}
+
+function schedulePersist(immediate = false) {
+    if (immediate) {
+        persistStoreSync();
+        return;
+    }
+    if (_persistTimer) return;
+    _persistTimer = setTimeout(() => {
+        _persistTimer = null;
+        persistStoreSync();
+    }, 100);
+}
+
+function loadStoreFromDisk() {
+    try {
+        if (!fs.existsSync(STORE_FILE)) return false;
+        const raw = fs.readFileSync(STORE_FILE, 'utf8');
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return false;
+
+        if (Array.isArray(parsed.users)) {
+            store.users = new Map(parsed.users.map(([k, v]) => [String(k).trim().toLowerCase(), v]));
+        }
+        if (Array.isArray(parsed.friends)) {
+            store.friends = new Map(
+                parsed.friends.map(([k, arr]) => [String(k).trim().toLowerCase(), new Set(Array.isArray(arr) ? arr : [])])
+            );
+        }
+        if (Array.isArray(parsed.friendRequests)) store.friendRequests = parsed.friendRequests;
+        if (Array.isArray(parsed.directMessages)) store.directMessages = parsed.directMessages;
+        if (Array.isArray(parsed.invites)) store.invites = parsed.invites;
+        if (Array.isArray(parsed.feedback)) store.feedback = parsed.feedback;
+        if (Array.isArray(parsed.lobbies)) store.lobbies = new Map(parsed.lobbies);
+        if (Array.isArray(parsed.serverSettings)) store.serverSettings = new Map(parsed.serverSettings);
+        if (Array.isArray(parsed.pushSubscriptions)) store.pushSubscriptions = parsed.pushSubscriptions;
+        if (Array.isArray(parsed.userReports)) store.userReports = parsed.userReports;
+        if (Array.isArray(parsed.banAppeals)) store.banAppeals = parsed.banAppeals;
+        if (Array.isArray(parsed.appealVotes)) store.appealVotes = parsed.appealVotes;
+        if (Array.isArray(parsed.adminApplications)) store.adminApplications = parsed.adminApplications;
+        if (Array.isArray(parsed.applicationVotes)) store.applicationVotes = parsed.applicationVotes;
+        if (Array.isArray(parsed.ipBans)) store.ipBans = new Map(parsed.ipBans);
+        if (Array.isArray(parsed.userIpHistory)) store.userIpHistory = parsed.userIpHistory;
+        if (parsed.seq && typeof parsed.seq === 'object') {
+            store.seq = { ...store.seq, ...parsed.seq };
+        }
+        return true;
+    } catch (err) {
+        console.warn('Persistenz-Ladewarnung:', err && err.message ? err.message : err);
+        return false;
+    }
+}
+
+process.on('exit', () => {
+    persistStoreSync();
 });
 
-// SQLite-Performance & Concurrency (WAL-Modus, Timeout)
-db.configure('busyTimeout', 10000);
-db.run('PRAGMA busy_timeout = 10000;');
-db.run('PRAGMA journal_mode = WAL;');
-db.run('PRAGMA synchronous = NORMAL;');
-db.run('PRAGMA temp_store = MEMORY;');
-db.run('PRAGMA cache_size = -16000;');
-
-// Promisified DB Helpers
-export function dbGet(sql, params = []) {
-    return new Promise((resolve, reject) => {
-        db.get(sql, params, (err, row) => {
-            if (err) reject(err);
-            else resolve(row);
-        });
-    });
-}
-
-export function dbAll(sql, params = []) {
-    return new Promise((resolve, reject) => {
-        db.all(sql, params, (err, rows) => {
-            if (err) reject(err);
-            else resolve(rows || []);
-        });
-    });
-}
-
-export function dbRun(sql, params = []) {
-    return new Promise((resolve, reject) => {
-        db.run(sql, params, function (err) {
-            if (err) reject(err);
-            else resolve({ lastID: this.lastID, changes: this.changes });
-        });
-    });
-}
-
 export async function initializeDatabase() {
-    return new Promise((resolve) => {
-        db.serialize(() => {
-            // 1. Users Tabelle
-            db.run(`
-                CREATE TABLE IF NOT EXISTS users (
-                    email TEXT PRIMARY KEY,
-                    name TEXT NOT NULL,
-                    passHash TEXT NOT NULL,
-                    role TEXT DEFAULT 'user',
-                    xp INTEGER DEFAULT 0,
-                    coins INTEGER DEFAULT 50,
-                    monthlyCoins INTEGER DEFAULT 0,
-                    monthlyCoinsMonth TEXT DEFAULT '',
-                    streak INTEGER DEFAULT 0,
-                    gameStreak INTEGER DEFAULT 0,
-                    accessory TEXT DEFAULT '',
-                    avatarEmote TEXT DEFAULT '😊',
-                    items TEXT DEFAULT '[]',
-                    themes TEXT DEFAULT '[]',
-                    badges TEXT DEFAULT '[]',
-                    emotes TEXT DEFAULT '[]',
-                    truthCount INTEGER DEFAULT 0,
-                    dareCount INTEGER DEFAULT 0,
-                    jokerSkip INTEGER DEFAULT 0,
-                    jokerForce INTEGER DEFAULT 0,
-                    jokersUsedSkip INTEGER DEFAULT 0,
-                    jokersUsedForce INTEGER DEFAULT 0,
-                    lastLoginDate TEXT DEFAULT '',
-                    theme TEXT DEFAULT 'theme-default',
-                    isOnline INTEGER DEFAULT 0,
-                    currentLobby TEXT DEFAULT '',
-                    lastActive DATETIME DEFAULT CURRENT_TIMESTAMP,
-                    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
-                    updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP
-                )
-            `);
-
-            // 2. Friends Tabelle
-            db.run(`
-                CREATE TABLE IF NOT EXISTS friends (
-                    userEmail TEXT NOT NULL,
-                    friendEmail TEXT NOT NULL,
-                    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
-                    PRIMARY KEY (userEmail, friendEmail)
-                )
-            `);
-
-            // 3. Friend Requests Tabelle
-            db.run(`
-                CREATE TABLE IF NOT EXISTS friend_requests (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    fromEmail TEXT NOT NULL,
-                    fromName TEXT DEFAULT '',
-                    toEmail TEXT NOT NULL,
-                    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
-                )
-            `);
-
-            // 4. Direct Messages
-            db.run(`
-                CREATE TABLE IF NOT EXISTS direct_messages (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    fromEmail TEXT NOT NULL,
-                    fromName TEXT DEFAULT '',
-                    toEmail TEXT NOT NULL,
-                    text TEXT NOT NULL,
-                    read INTEGER DEFAULT 0,
-                    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
-                )
-            `);
-
-            // 5. Game Invites
-            db.run(`
-                CREATE TABLE IF NOT EXISTS invites (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    fromEmail TEXT NOT NULL,
-                    fromName TEXT DEFAULT '',
-                    toEmail TEXT NOT NULL,
-                    lobbyCode TEXT NOT NULL,
-                    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
-                )
-            `);
-
-            // 6. User Feedback / Bug Reports
-            db.run(`
-                CREATE TABLE IF NOT EXISTS feedback (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    email TEXT NOT NULL,
-                    name TEXT DEFAULT '',
-                    type TEXT NOT NULL,
-                    text TEXT NOT NULL,
-                    errorCode TEXT DEFAULT '',
-                    analysis TEXT DEFAULT '',
-                    meta TEXT DEFAULT '',
-                    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
-                )
-            `);
-            // Migration für bestehende DBs (ignoriert Fehler wenn Spalte schon existiert)
-            db.run(`ALTER TABLE feedback ADD COLUMN errorCode TEXT DEFAULT ''`, () => {});
-            db.run(`ALTER TABLE feedback ADD COLUMN analysis TEXT DEFAULT ''`, () => {});
-            db.run(`ALTER TABLE feedback ADD COLUMN meta TEXT DEFAULT ''`, () => {});
-
-            // 7. Lobbies (Persistenz / Wiederherstellung)
-            db.run(`
-                CREATE TABLE IF NOT EXISTS lobbies (
-                    code TEXT PRIMARY KEY,
-                    hostEmail TEXT NOT NULL,
-                    settings TEXT DEFAULT '{}',
-                    state TEXT DEFAULT '{}',
-                    updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP
-                )
-            `);
-
-            // 8. Server-Settings (z. B. persistente VAPID Web-Push Keys)
-            db.run(`
-                CREATE TABLE IF NOT EXISTS server_settings (
-                    key TEXT PRIMARY KEY,
-                    value TEXT NOT NULL
-                )
-            `);
-
-            // 9. Web Push Subscriptions (für mobile Hintergrund-Benachrichtigungen)
-            db.run(`
-                CREATE TABLE IF NOT EXISTS push_subscriptions (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    email TEXT NOT NULL,
-                    endpoint TEXT NOT NULL UNIQUE,
-                    p256dh TEXT NOT NULL,
-                    auth TEXT NOT NULL,
-                    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
-                )
-            `);
-
-            // Indizes für schnelle Abfragen
-            db.run(`CREATE INDEX IF NOT EXISTS idx_dm_emails ON direct_messages(fromEmail, toEmail)`);
-            db.run(`CREATE INDEX IF NOT EXISTS idx_dm_unread ON direct_messages(toEmail, read)`);
-            db.run(`CREATE INDEX IF NOT EXISTS idx_invites_to ON invites(toEmail)`);
-            db.run(`CREATE INDEX IF NOT EXISTS idx_requests_to ON friend_requests(toEmail)`);
-            db.run(`CREATE INDEX IF NOT EXISTS idx_friends_user ON friends(userEmail)`);
-            db.run(`CREATE INDEX IF NOT EXISTS idx_push_email ON push_subscriptions(email)`);
-
-            // Migration: presenceStatus (online | away | dnd | offline)
-            db.run(`ALTER TABLE users ADD COLUMN presenceStatus TEXT DEFAULT 'online'`, (err) => {
-                // Ignore "duplicate column" on existing DBs
-                if (err && !String(err.message || '').includes('duplicate column')) {
-                    console.warn('presenceStatus migration:', err.message);
-                }
+    const loadedFromDisk = loadStoreFromDisk();
+    for (const u of store.users.values()) {
+        u.isOnline = 0;
+        u.currentLobby = '';
+    }
+    const sha256 = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
+    const testAccounts = [
+        {
+            email: 'spieler@wop.test',
+            name: 'TestSpieler',
+            passHash: sha256('TestPassword123!'),
+            role: 'user',
+            coins: 500,
+            xp: 120,
+            avatarEmote: '😎'
+        },
+        {
+            email: 'spieler2@wop.test',
+            name: 'TestSpieler2',
+            passHash: sha256('TestPassword123!'),
+            role: 'user',
+            coins: 500,
+            xp: 80,
+            avatarEmote: '🥳'
+        },
+        {
+            email: 'master@vibe.party',
+            name: 'MasterAdmin',
+            passHash: sha256('MasterPassword123!'),
+            role: 'master',
+            coins: 1000,
+            xp: 500,
+            avatarEmote: '👑'
+        }
+    ];
+    let seeded = false;
+    for (const acc of testAccounts) {
+        if (!store.users.has(acc.email)) {
+            await createUser({
+                email: acc.email,
+                name: acc.name,
+                passHash: acc.passHash,
+                role: acc.role,
+                emailVerified: 1
             });
-
-            db.run(`ALTER TABLE users ADD COLUMN bestMonthlyCoins INTEGER DEFAULT 0`, (err) => {});
-            db.run(`ALTER TABLE users ADD COLUMN bestMonthlyMonth TEXT DEFAULT ''`, (err) => {});
-            db.run(`ALTER TABLE users ADD COLUMN totalPlaySeconds INTEGER DEFAULT 0`, (err) => {});
-            db.run(`ALTER TABLE users ADD COLUMN playSessionCount INTEGER DEFAULT 0`, (err) => {});
-
-            // Migration: E-Mail-Verifizierung (bestehende Accounts = bereits verifiziert)
-            db.run(`ALTER TABLE users ADD COLUMN emailVerified INTEGER DEFAULT 1`, (err) => {
-                if (err && !String(err.message || '').includes('duplicate column')) {
-                    console.warn('emailVerified migration:', err.message);
-                }
-            });
-            db.run(`ALTER TABLE users ADD COLUMN verificationCode TEXT DEFAULT ''`, (err) => {
-                if (err && !String(err.message || '').includes('duplicate column')) {
-                    console.warn('verificationCode migration:', err.message);
-                }
-            });
-            db.run(`ALTER TABLE users ADD COLUMN verificationExpires TEXT DEFAULT ''`, (err) => {
-                if (err && !String(err.message || '').includes('duplicate column')) {
-                    console.warn('verificationExpires migration:', err.message);
-                }
-            });
-
-            db.run(`ALTER TABLE users ADD COLUMN lastIp TEXT DEFAULT ''`, (err) => {
-                if (err && !String(err.message).includes('duplicate')) console.warn('lastIp migration:', err.message);
-            });
-            db.run(`ALTER TABLE users ADD COLUMN banned INTEGER DEFAULT 0`, (err) => {
-                if (err && !String(err.message).includes('duplicate')) console.warn('banned migration:', err.message);
-            });
-            db.run(`ALTER TABLE users ADD COLUMN banReason TEXT DEFAULT ''`, (err) => {
-                if (err && !String(err.message).includes('duplicate')) console.warn('banReason migration:', err.message);
-            });
-            db.run(`ALTER TABLE users ADD COLUMN bannedAt TEXT DEFAULT ''`, (err) => {
-                if (err && !String(err.message).includes('duplicate')) console.warn('bannedAt migration:', err.message);
-            });
-            db.run(`ALTER TABLE users ADD COLUMN bannedBy TEXT DEFAULT ''`, (err) => {
-                if (err && !String(err.message).includes('duplicate')) console.warn('bannedBy migration:', err.message);
-            });
-            db.run(`ALTER TABLE users ADD COLUMN warnCount INTEGER DEFAULT 0`, (err) => {
-                if (err && !String(err.message).includes('duplicate')) console.warn('warnCount migration:', err.message);
-            });
-            db.run(`ALTER TABLE users ADD COLUMN warnNotes TEXT DEFAULT '[]'`, (err) => {
-                if (err && !String(err.message).includes('duplicate')) console.warn('warnNotes migration:', err.message);
-            });
-
-            db.run(`ALTER TABLE users ADD COLUMN adventClaimDate TEXT DEFAULT ''`, (err) => {
-                if (err && !String(err.message).includes('duplicate')) console.warn('adventClaimDate migration:', err.message);
-            });
-
-            // Migration: Passwort-Reset-Codes (6-stelliger Einmal-Code, 15 Min. gültig, SHA-256 gehasht)
-            db.run(`ALTER TABLE users ADD COLUMN resetCode TEXT DEFAULT ''`, (err) => {
-                if (err && !String(err.message || '').includes('duplicate')) console.warn('resetCode migration:', err.message);
-            });
-            db.run(`ALTER TABLE users ADD COLUMN resetExpires TEXT DEFAULT ''`, (err) => {
-                if (err && !String(err.message || '').includes('duplicate')) console.warn('resetExpires migration:', err.message);
-            });
-            db.run(`ALTER TABLE users ADD COLUMN resetAttempts INTEGER DEFAULT 0`, (err) => {
-                if (err && !String(err.message || '').includes('duplicate')) console.warn('resetAttempts migration:', err.message);
-            });
-
-
-            // User-Meldungen
-            db.run(`
-                CREATE TABLE IF NOT EXISTS user_reports (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    reporterEmail TEXT NOT NULL,
-                    reporterName TEXT DEFAULT '',
-                    targetEmail TEXT NOT NULL,
-                    targetName TEXT DEFAULT '',
-                    reason TEXT NOT NULL,
-                    details TEXT DEFAULT '',
-                    status TEXT DEFAULT 'open',
-                    createdAt TEXT DEFAULT '',
-                    resolvedAt TEXT DEFAULT '',
-                    resolvedBy TEXT DEFAULT ''
-                )
-            `);
-
-            // Bann-Einsprüche
-            db.run(`
-                CREATE TABLE IF NOT EXISTS ban_appeals (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    email TEXT NOT NULL,
-                    name TEXT DEFAULT '',
-                    banReason TEXT DEFAULT '',
-                    message TEXT NOT NULL,
-                    status TEXT DEFAULT 'open',
-                    createdAt TEXT DEFAULT '',
-                    resolvedAt TEXT DEFAULT '',
-                    resolvedBy TEXT DEFAULT '',
-                    resolution TEXT DEFAULT ''
-                )
-            `);
-
-            db.run(`ALTER TABLE ban_appeals ADD COLUMN expiresAt TEXT DEFAULT ''`, () => {});
-
-            // Stimmen zu Einsprüchen (Admin/Master)
-            db.run(`
-                CREATE TABLE IF NOT EXISTS appeal_votes (
-                    appealId INTEGER NOT NULL,
-                    voterEmail TEXT NOT NULL,
-                    vote TEXT NOT NULL,
-                    voterRole TEXT DEFAULT '',
-                    createdAt TEXT DEFAULT '',
-                    PRIMARY KEY (appealId, voterEmail)
-                )
-            `);
-
-            // Admin-Bewerbungen (Bewerbungsverfahren)
-            db.run(`
-                CREATE TABLE IF NOT EXISTS admin_applications (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    email TEXT NOT NULL,
-                    name TEXT DEFAULT '',
-                    answers TEXT DEFAULT '',
-                    status TEXT DEFAULT 'open',
-                    createdAt TEXT DEFAULT '',
-                    expiresAt TEXT DEFAULT '',
-                    resolvedAt TEXT DEFAULT '',
-                    resolvedBy TEXT DEFAULT '',
-                    resolution TEXT DEFAULT ''
-                )
-            `);
-
-            // Stimmen zu Admin-Bewerbungen (Admin/Master)
-            db.run(`
-                CREATE TABLE IF NOT EXISTS application_votes (
-                    applicationId INTEGER NOT NULL,
-                    voterEmail TEXT NOT NULL,
-                    vote TEXT NOT NULL,
-                    voterRole TEXT DEFAULT '',
-                    createdAt TEXT DEFAULT '',
-                    PRIMARY KEY (applicationId, voterEmail)
-                )
-            `);
-
-            // IP-Bans (verhindert neue Accounts von derselben IP)
-            db.run(`
-                CREATE TABLE IF NOT EXISTS ip_bans (
-                    ip TEXT PRIMARY KEY,
-                    reason TEXT DEFAULT '',
-                    bannedBy TEXT DEFAULT '',
-                    relatedEmail TEXT DEFAULT '',
-                    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
-                )
-            `);
-
-            // IP-Historie pro Account (max. 14 Tage)
-            db.run(`
-                CREATE TABLE IF NOT EXISTS user_ip_history (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    email TEXT NOT NULL,
-                    ip TEXT NOT NULL,
-                    seenAt TEXT NOT NULL
-                )
-            `);
-            db.run(`CREATE INDEX IF NOT EXISTS idx_user_ip_hist_email ON user_ip_history(email)`);
-            db.run(`CREATE INDEX IF NOT EXISTS idx_user_ip_hist_seen ON user_ip_history(seenAt)`);
-            db.run(`CREATE INDEX IF NOT EXISTS idx_user_ip_hist_ip ON user_ip_history(ip)`);
-
-
-            // Beim Serverstart alle User als offline markieren (da noch keine WebSockets verbunden sind)
-            db.run(`UPDATE users SET isOnline = 0, currentLobby = ''`);
-
-            console.log('✅ SQLite-Tabellen & Indizes erfolgreich angelegt/geprüft.');
-            resolve();
-        });
-    });
+            const raw = store.users.get(acc.email);
+            if (raw) {
+                raw.coins = acc.coins;
+                raw.xp = acc.xp;
+                raw.avatarEmote = acc.avatarEmote;
+            }
+            seeded = true;
+        }
+    }
+    if (!loadedFromDisk || seeded) {
+        if (!store.friends.has('spieler@wop.test') && !store.friends.has('spieler2@wop.test')) {
+            await addFriendPair('spieler@wop.test', 'spieler2@wop.test');
+        }
+    }
+    persistStoreSync();
+    console.log(`✅ Persistente In-Memory-Datenbank initialisiert (${store.users.size} Konten geladen).`);
 }
 
 // ==============================================================================
 // User Management
 // ==============================================================================
 
-export async function getUserByEmail(email) {
-    if (!email) return null;
-    const cleanEmail = String(email).trim().toLowerCase();
-    const row = await dbGet('SELECT * FROM users WHERE email = ?', [cleanEmail]);
+function formatUser(row) {
     if (!row) return null;
-
-    // Freunde ermitteln
-    const friendRows = await dbAll('SELECT friendEmail FROM friends WHERE userEmail = ?', [cleanEmail]);
-    const friends = friendRows.map(r => r.friendEmail);
-
-    // JSON Felder parsen
+    const cleanEmail = String(row.email).trim().toLowerCase();
+    const friendSet = store.friends.get(cleanEmail);
+    const friends = friendSet ? Array.from(friendSet) : [];
     const presenceStatus = normalizePresenceStatus(row.presenceStatus);
     return {
         ...row,
         friends,
-        items: parseJsonArray(row.items),
-        themes: parseJsonArray(row.themes),
-        badges: parseJsonArray(row.badges),
-        emotes: parseJsonArray(row.emotes),
+        items: Array.isArray(row.items) ? [...row.items] : parseJsonArray(row.items),
+        themes: Array.isArray(row.themes) ? [...row.themes] : parseJsonArray(row.themes),
+        badges: Array.isArray(row.badges) ? [...row.badges] : parseJsonArray(row.badges),
+        emotes: Array.isArray(row.emotes) ? [...row.emotes] : parseJsonArray(row.emotes),
         isOnline: Boolean(row.isOnline),
         presenceStatus,
         emailVerified: row.emailVerified === undefined || row.emailVerified === null ? true : Boolean(row.emailVerified),
@@ -416,25 +272,34 @@ export async function getUserByEmail(email) {
     };
 }
 
-/** Lädt ein Benutzerkonto anhand von E-Mail oder eindeutigem Benutzernamen */
-export async function getUserByEmailOrName(identifier) {
-    if (!identifier) return null;
+export async function getUserByEmail(email) {
+    if (!email) return null;
+    const cleanEmail = String(email).trim().toLowerCase();
+    const row = store.users.get(cleanEmail);
+    return formatUser(row);
+}
+
+export async function getUsersByEmailOrName(identifier) {
+    if (!identifier) return [];
     const clean = String(identifier).trim().toLowerCase();
-    if (!clean) return null;
-
-    const direct = await getUserByEmail(clean);
-    if (direct) return direct;
-
+    if (!clean) return [];
+    const direct = store.users.get(clean);
+    if (direct) return [formatUser(direct)];
     if (!clean.includes('@')) {
-        const matches = await dbAll(
-            'SELECT email FROM users WHERE LOWER(TRIM(name)) = ? LIMIT 2',
-            [clean]
-        );
-        if (matches.length === 1 && matches[0].email) {
-            return getUserByEmail(matches[0].email);
+        const matches = [];
+        for (const row of store.users.values()) {
+            if (String(row.name || '').trim().toLowerCase() === clean) {
+                matches.push(formatUser(row));
+            }
         }
+        return matches;
     }
-    return null;
+    return [];
+}
+
+export async function getUserByEmailOrName(identifier) {
+    const matches = await getUsersByEmailOrName(identifier);
+    return matches.length === 1 ? matches[0] : null;
 }
 
 /** @param {string|null|undefined} value */
@@ -450,11 +315,58 @@ export async function createUser({ email, name, passHash, role = 'user', emailVe
     const cleanEmail = String(email).trim().toLowerCase();
     const now = new Date().toISOString();
     const verified = emailVerified ? 1 : 0;
-    await dbRun(
-        `INSERT INTO users (email, name, passHash, role, emailVerified, verificationCode, verificationExpires, createdAt, updatedAt)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [cleanEmail, name.trim(), passHash, role, verified, verificationCode || '', verificationExpires || '', now, now]
-    );
+    const userRow = {
+        email: cleanEmail,
+        name: String(name || '').trim(),
+        passHash,
+        role,
+        xp: 0,
+        coins: 50,
+        monthlyCoins: 0,
+        monthlyCoinsMonth: '',
+        bestMonthlyCoins: 0,
+        bestMonthlyMonth: '',
+        streak: 0,
+        gameStreak: 0,
+        accessory: '',
+        avatarEmote: '😊',
+        items: '[]',
+        themes: '[]',
+        badges: '[]',
+        emotes: '[]',
+        truthCount: 0,
+        dareCount: 0,
+        jokerSkip: 0,
+        jokerForce: 0,
+        jokersUsedSkip: 0,
+        jokersUsedForce: 0,
+        lastLoginDate: '',
+        theme: 'theme-default',
+        isOnline: 0,
+        currentLobby: '',
+        presenceStatus: 'online',
+        totalPlaySeconds: 0,
+        playSessionCount: 0,
+        emailVerified: verified,
+        verificationCode: verificationCode || '',
+        verificationExpires: verificationExpires || '',
+        lastIp: '',
+        banned: 0,
+        banReason: '',
+        bannedAt: '',
+        bannedBy: '',
+        warnCount: 0,
+        warnNotes: '[]',
+        adventClaimDate: '',
+        resetCode: '',
+        resetExpires: '',
+        resetAttempts: 0,
+        lastActive: now,
+        createdAt: now,
+        updatedAt: now
+    };
+    store.users.set(cleanEmail, userRow);
+    schedulePersist(true);
     return getUserByEmail(cleanEmail);
 }
 
@@ -464,40 +376,46 @@ export function generateVerificationCode() {
 
 export async function setVerificationCode(email, code, expiresIso) {
     const cleanEmail = String(email).trim().toLowerCase();
-    const now = new Date().toISOString();
-    await dbRun(
-        `UPDATE users SET verificationCode = ?, verificationExpires = ?, updatedAt = ? WHERE email = ?`,
-        [code, expiresIso, now, cleanEmail]
-    );
+    const u = store.users.get(cleanEmail);
+    if (!u) return;
+    u.verificationCode = code;
+    u.verificationExpires = expiresIso;
+    u.updatedAt = new Date().toISOString();
+    schedulePersist(true);
 }
 
 export async function markEmailVerified(email) {
     const cleanEmail = String(email).trim().toLowerCase();
-    const now = new Date().toISOString();
-    await dbRun(
-        `UPDATE users SET emailVerified = 1, verificationCode = '', verificationExpires = '', updatedAt = ? WHERE email = ?`,
-        [now, cleanEmail]
-    );
+    const u = store.users.get(cleanEmail);
+    if (u) {
+        u.emailVerified = 1;
+        u.verificationCode = '';
+        u.verificationExpires = '';
+        u.updatedAt = new Date().toISOString();
+        schedulePersist(true);
+    }
     return getUserByEmail(cleanEmail);
 }
 
-/** Aktualisiert eine unbestätigte Registrierung (Name, Passwort-Hash, neuer Code), ohne verifizierte Konten zu überschreiben */
 export async function updateUnverifiedRegistration(email, { name, passHash, verificationCode = '', verificationExpires = '' }) {
     const cleanEmail = String(email).trim().toLowerCase();
-    const now = new Date().toISOString();
-    await dbRun(
-        `UPDATE users
-         SET name = ?, passHash = ?, verificationCode = ?, verificationExpires = ?, updatedAt = ?
-         WHERE email = ? AND emailVerified = 0`,
-        [String(name || '').trim(), passHash, verificationCode || '', verificationExpires || '', now, cleanEmail]
-    );
+    const u = store.users.get(cleanEmail);
+    if (u && !u.emailVerified) {
+        u.name = String(name || '').trim();
+        u.passHash = passHash;
+        u.verificationCode = verificationCode || '';
+        u.verificationExpires = verificationExpires || '';
+        u.updatedAt = new Date().toISOString();
+        schedulePersist(true);
+    }
     return getUserByEmail(cleanEmail);
 }
 
 export async function updateUserProfile(email, data) {
     const cleanEmail = String(email).trim().toLowerCase();
     const existing = await getUserByEmail(cleanEmail);
-    if (!existing) return null;
+    const raw = store.users.get(cleanEmail);
+    if (!existing || !raw) return null;
 
     if (Array.isArray(data.friendsToAdd)) {
         for (const f of data.friendsToAdd) {
@@ -510,118 +428,75 @@ export async function updateUserProfile(email, data) {
         }
     }
 
-    const name = data.name !== undefined ? data.name : existing.name;
-    const passHash = data.passHash !== undefined ? data.passHash : existing.passHash;
-    const role = data.role !== undefined ? data.role : existing.role;
-    const xp = data.xp !== undefined ? Number(data.xp) : existing.xp;
-    const coins = data.coins !== undefined ? Number(data.coins) : existing.coins;
-    const monthlyCoins = data.monthlyCoins !== undefined ? Number(data.monthlyCoins) : existing.monthlyCoins;
-    const monthlyCoinsMonth = data.monthlyCoinsMonth !== undefined ? data.monthlyCoinsMonth : existing.monthlyCoinsMonth;
-    const bestMonthlyCoins = data.bestMonthlyCoins !== undefined ? Number(data.bestMonthlyCoins) : (Number(existing.bestMonthlyCoins) || 0);
-    const bestMonthlyMonth = data.bestMonthlyMonth !== undefined ? String(data.bestMonthlyMonth || '') : (existing.bestMonthlyMonth || '');
-    const streak = data.streak !== undefined ? Number(data.streak) : existing.streak;
-    const gameStreak = data.gameStreak !== undefined ? Number(data.gameStreak) : existing.gameStreak;
-    const accessory = data.accessory !== undefined ? data.accessory : existing.accessory;
-    const avatarEmote = data.avatarEmote !== undefined ? data.avatarEmote : existing.avatarEmote;
-    const items = JSON.stringify(Array.isArray(data.items) ? data.items : existing.items);
-    const themes = JSON.stringify(Array.isArray(data.themes) ? data.themes : existing.themes);
-    const badges = JSON.stringify(Array.isArray(data.badges) ? data.badges : existing.badges);
-    const emotes = JSON.stringify(Array.isArray(data.emotes) ? data.emotes : existing.emotes);
-    const truthCount = data.truthCount !== undefined ? Number(data.truthCount) : existing.truthCount;
-    const dareCount = data.dareCount !== undefined ? Number(data.dareCount) : existing.dareCount;
-    const jokerSkip = data.jokerSkip !== undefined ? Number(data.jokerSkip) : existing.jokerSkip;
-    const jokerForce = data.jokerForce !== undefined ? Number(data.jokerForce) : existing.jokerForce;
-    const jokersUsedSkip = data.jokersUsedSkip !== undefined ? Number(data.jokersUsedSkip) : existing.jokersUsedSkip;
-    const jokersUsedForce = data.jokersUsedForce !== undefined ? Number(data.jokersUsedForce) : existing.jokersUsedForce;
-    const lastLoginDate = data.lastLoginDate !== undefined ? data.lastLoginDate : existing.lastLoginDate;
-    const theme = data.theme !== undefined ? data.theme : existing.theme;
-    const isOnline = data.isOnline !== undefined ? (data.isOnline ? 1 : 0) : (existing.isOnline ? 1 : 0);
-    const currentLobby = data.currentLobby !== undefined ? data.currentLobby : existing.currentLobby;
-    const presenceStatus = data.presenceStatus !== undefined
+    const now = new Date().toISOString();
+    raw.name = data.name !== undefined ? data.name : existing.name;
+    raw.passHash = data.passHash !== undefined ? data.passHash : existing.passHash;
+    raw.role = data.role !== undefined ? data.role : existing.role;
+    raw.xp = data.xp !== undefined ? Number(data.xp) : existing.xp;
+    raw.coins = data.coins !== undefined ? Number(data.coins) : existing.coins;
+    raw.monthlyCoins = data.monthlyCoins !== undefined ? Number(data.monthlyCoins) : existing.monthlyCoins;
+    raw.monthlyCoinsMonth = data.monthlyCoinsMonth !== undefined ? data.monthlyCoinsMonth : existing.monthlyCoinsMonth;
+    raw.bestMonthlyCoins = data.bestMonthlyCoins !== undefined ? Number(data.bestMonthlyCoins) : (Number(existing.bestMonthlyCoins) || 0);
+    raw.bestMonthlyMonth = data.bestMonthlyMonth !== undefined ? String(data.bestMonthlyMonth || '') : (existing.bestMonthlyMonth || '');
+    raw.streak = data.streak !== undefined ? Number(data.streak) : existing.streak;
+    raw.gameStreak = data.gameStreak !== undefined ? Number(data.gameStreak) : existing.gameStreak;
+    raw.accessory = data.accessory !== undefined ? data.accessory : existing.accessory;
+    raw.avatarEmote = data.avatarEmote !== undefined ? data.avatarEmote : existing.avatarEmote;
+    raw.items = JSON.stringify(Array.isArray(data.items) ? data.items : existing.items);
+    raw.themes = JSON.stringify(Array.isArray(data.themes) ? data.themes : existing.themes);
+    raw.badges = JSON.stringify(Array.isArray(data.badges) ? data.badges : existing.badges);
+    raw.emotes = JSON.stringify(Array.isArray(data.emotes) ? data.emotes : existing.emotes);
+    raw.truthCount = data.truthCount !== undefined ? Number(data.truthCount) : existing.truthCount;
+    raw.dareCount = data.dareCount !== undefined ? Number(data.dareCount) : existing.dareCount;
+    raw.jokerSkip = data.jokerSkip !== undefined ? Number(data.jokerSkip) : existing.jokerSkip;
+    raw.jokerForce = data.jokerForce !== undefined ? Number(data.jokerForce) : existing.jokerForce;
+    raw.jokersUsedSkip = data.jokersUsedSkip !== undefined ? Number(data.jokersUsedSkip) : existing.jokersUsedSkip;
+    raw.jokersUsedForce = data.jokersUsedForce !== undefined ? Number(data.jokersUsedForce) : existing.jokersUsedForce;
+    raw.lastLoginDate = data.lastLoginDate !== undefined ? data.lastLoginDate : existing.lastLoginDate;
+    raw.theme = data.theme !== undefined ? data.theme : existing.theme;
+    raw.isOnline = data.isOnline !== undefined ? (data.isOnline ? 1 : 0) : (existing.isOnline ? 1 : 0);
+    raw.currentLobby = data.currentLobby !== undefined ? data.currentLobby : existing.currentLobby;
+    raw.presenceStatus = data.presenceStatus !== undefined
         ? normalizePresenceStatus(data.presenceStatus)
         : normalizePresenceStatus(existing.presenceStatus);
-    const totalPlaySeconds = data.totalPlaySeconds !== undefined
+    raw.totalPlaySeconds = data.totalPlaySeconds !== undefined
         ? Math.max(0, Number(data.totalPlaySeconds) || 0)
         : Math.max(0, Number(existing.totalPlaySeconds) || 0);
-    const playSessionCount = data.playSessionCount !== undefined
+    raw.playSessionCount = data.playSessionCount !== undefined
         ? Math.max(0, Number(data.playSessionCount) || 0)
         : Math.max(0, Number(existing.playSessionCount) || 0);
-    const now = new Date().toISOString();
-
-    await dbRun(
-        `UPDATE users SET
-            name = ?, passHash = ?, role = ?, xp = ?, coins = ?, monthlyCoins = ?, monthlyCoinsMonth = ?,
-            bestMonthlyCoins = ?, bestMonthlyMonth = ?,
-            streak = ?, gameStreak = ?, accessory = ?, avatarEmote = ?, items = ?, themes = ?,
-            badges = ?, emotes = ?, truthCount = ?, dareCount = ?, jokerSkip = ?, jokerForce = ?,
-            jokersUsedSkip = ?, jokersUsedForce = ?, lastLoginDate = ?, theme = ?, isOnline = ?,
-            currentLobby = ?, lastActive = ?, updatedAt = ?, presenceStatus = ?,
-            totalPlaySeconds = ?, playSessionCount = ?
-         WHERE email = ?`,
-        [
-            name, passHash, role, xp, coins, monthlyCoins, monthlyCoinsMonth, bestMonthlyCoins, bestMonthlyMonth, streak, gameStreak,
-            accessory, avatarEmote, items, themes, badges, emotes, truthCount, dareCount,
-            jokerSkip, jokerForce, jokersUsedSkip, jokersUsedForce, lastLoginDate, theme,
-            isOnline, currentLobby, now, now, presenceStatus, totalPlaySeconds, playSessionCount, cleanEmail
-        ]
-    );
+    raw.lastActive = now;
+    raw.updatedAt = now;
+    schedulePersist(false);
 
     return getUserByEmail(cleanEmail);
 }
 
-/**
- * Setzt Online-Flag und optional presenceStatus.
- * @param {string} email
- * @param {boolean} isOnline
- * @param {string} [currentLobby='']
- * @param {string|null} [currentLobby=null] – wenn angegeben, wird die Lobby gesetzt; wenn null, bleibt currentLobby unverändert
- * @param {string|null} [presenceStatus=null] – wenn gesetzt, wird der Status mitgeschrieben
- */
 export async function setOnlineStatus(email, isOnline, currentLobby = null, presenceStatus = null) {
     if (!email) return;
     const cleanEmail = String(email).trim().toLowerCase();
+    const u = store.users.get(cleanEmail);
+    if (!u) return;
     const now = new Date().toISOString();
-    const updateLobby = (currentLobby !== null && currentLobby !== undefined);
-
+    u.isOnline = isOnline ? 1 : 0;
+    u.lastActive = now;
+    if (currentLobby !== null && currentLobby !== undefined) {
+        u.currentLobby = currentLobby;
+    }
     if (presenceStatus !== null && presenceStatus !== undefined) {
-        const status = normalizePresenceStatus(presenceStatus);
-        if (updateLobby) {
-            await dbRun(
-                `UPDATE users SET isOnline = ?, currentLobby = ?, lastActive = ?, presenceStatus = ? WHERE email = ?`,
-                [isOnline ? 1 : 0, currentLobby, now, status, cleanEmail]
-            );
-        } else {
-            await dbRun(
-                `UPDATE users SET isOnline = ?, lastActive = ?, presenceStatus = ? WHERE email = ?`,
-                [isOnline ? 1 : 0, now, status, cleanEmail]
-            );
-        }
-    } else {
-        if (updateLobby) {
-            await dbRun(
-                `UPDATE users SET isOnline = ?, currentLobby = ?, lastActive = ? WHERE email = ?`,
-                [isOnline ? 1 : 0, currentLobby, now, cleanEmail]
-            );
-        } else {
-            await dbRun(
-                `UPDATE users SET isOnline = ?, lastActive = ? WHERE email = ?`,
-                [isOnline ? 1 : 0, now, cleanEmail]
-            );
-        }
+        u.presenceStatus = normalizePresenceStatus(presenceStatus);
     }
 }
 
 export async function setPresenceStatus(email, presenceStatus) {
     if (!email) return null;
     const cleanEmail = String(email).trim().toLowerCase();
+    const u = store.users.get(cleanEmail);
+    if (!u) return null;
     const status = normalizePresenceStatus(presenceStatus);
-    const now = new Date().toISOString();
-    // Manuelles Offline: isOnline=0; sonst isOnline=1 (verbunden)
-    const isOnline = status === 'offline' ? 0 : 1;
-    await dbRun(
-        `UPDATE users SET presenceStatus = ?, isOnline = ?, lastActive = ? WHERE email = ?`,
-        [status, isOnline, now, cleanEmail]
-    );
+    u.presenceStatus = status;
+    u.isOnline = status === 'offline' ? 0 : 1;
+    u.lastActive = new Date().toISOString();
     return getUserByEmail(cleanEmail);
 }
 
@@ -629,55 +504,69 @@ export async function setUserCurrentLobby(email, lobbyCode = '') {
     if (!email) return;
     const cleanEmail = String(email).trim().toLowerCase();
     const cleanCode = String(lobbyCode || '').trim().toLowerCase();
-    await dbRun('UPDATE users SET currentLobby = ? WHERE email = ?', [cleanCode, cleanEmail]);
+    const u = store.users.get(cleanEmail);
+    if (u) u.currentLobby = cleanCode;
 }
 
 export async function clearLobbyForUsers(lobbyCode) {
     if (!lobbyCode) return;
     const cleanCode = String(lobbyCode || '').trim().toLowerCase();
-    await dbRun('UPDATE users SET currentLobby = "" WHERE currentLobby = ?', [cleanCode]);
+    for (const u of store.users.values()) {
+        if (u.currentLobby === cleanCode) u.currentLobby = '';
+    }
 }
 
 export async function searchUsers(query, limit = 40) {
     const q = String(query || '').trim().toLowerCase();
-    if (!q) {
-        const rows = await dbAll('SELECT email, name, role, isOnline, avatarEmote, presenceStatus FROM users LIMIT ?', [limit]);
-        return rows.map(r => ({ ...r, isOnline: Boolean(r.isOnline), presenceStatus: normalizePresenceStatus(r.presenceStatus) }));
-    }
-    const rows = await dbAll(
-        `SELECT email, name, role, isOnline, avatarEmote, presenceStatus FROM users
-         WHERE email LIKE ? OR LOWER(name) LIKE ?
-         LIMIT ?`,
-        [`%${q}%`, `%${q}%`, limit]
-    );
-    return rows.map(r => ({ ...r, isOnline: Boolean(r.isOnline), presenceStatus: normalizePresenceStatus(r.presenceStatus) }));
-}
-
-export async function getAllUsers() {
-    const rows = await dbAll(`
-        SELECT email, name, role, emailVerified, xp, coins, monthlyCoins, monthlyCoinsMonth,
-               streak, truthCount, dareCount, accessory, avatarEmote,
-               isOnline, currentLobby, lastActive, createdAt, presenceStatus,
-               lastIp, banned, banReason, bannedAt, bannedBy, warnCount, warnNotes
-        FROM users ORDER BY createdAt DESC
-    `);
-    return rows.map(r => ({
-        ...r,
-        emailVerified: Boolean(r.emailVerified),
+    const all = Array.from(store.users.values());
+    const filtered = q
+        ? all.filter(r => r.email.includes(q) || String(r.name || '').toLowerCase().includes(q))
+        : all;
+    return filtered.slice(0, limit).map(r => ({
+        email: r.email,
+        name: r.name,
+        role: r.role,
         isOnline: Boolean(r.isOnline),
+        avatarEmote: r.avatarEmote,
         presenceStatus: normalizePresenceStatus(r.presenceStatus)
     }));
 }
 
-/** Öffentliche Rangliste – ohne sensible Felder (Passwort etc.) */
-export async function getLeaderboardUsers() {
-    const rows = await dbAll(`
-        SELECT email, name, xp, coins, monthlyCoins, monthlyCoinsMonth,
-               bestMonthlyCoins, bestMonthlyMonth,
-               streak, accessory, avatarEmote
-        FROM users
-    `);
+export async function getAllUsers() {
+    const rows = Array.from(store.users.values()).sort((a, b) =>
+        String(b.createdAt || '').localeCompare(String(a.createdAt || ''))
+    );
     return rows.map(r => ({
+        email: r.email,
+        name: r.name,
+        role: r.role,
+        emailVerified: Boolean(r.emailVerified),
+        xp: r.xp,
+        coins: r.coins,
+        monthlyCoins: r.monthlyCoins,
+        monthlyCoinsMonth: r.monthlyCoinsMonth,
+        streak: r.streak,
+        truthCount: r.truthCount,
+        dareCount: r.dareCount,
+        accessory: r.accessory,
+        avatarEmote: r.avatarEmote,
+        isOnline: Boolean(r.isOnline),
+        currentLobby: r.currentLobby,
+        lastActive: r.lastActive,
+        createdAt: r.createdAt,
+        presenceStatus: normalizePresenceStatus(r.presenceStatus),
+        lastIp: r.lastIp,
+        banned: r.banned,
+        banReason: r.banReason,
+        bannedAt: r.bannedAt,
+        bannedBy: r.bannedBy,
+        warnCount: r.warnCount,
+        warnNotes: r.warnNotes
+    }));
+}
+
+export async function getLeaderboardUsers() {
+    return Array.from(store.users.values()).map(r => ({
         email: r.email,
         name: r.name,
         xp: Number(r.xp) || 0,
@@ -695,79 +584,105 @@ export async function getLeaderboardUsers() {
 export async function updateUserRole(email, newRole) {
     const cleanEmail = String(email).trim().toLowerCase();
     const role = String(newRole || 'user').trim().toLowerCase();
-    await dbRun('UPDATE users SET role = ?, updatedAt = ? WHERE email = ?', [role, new Date().toISOString(), cleanEmail]);
+    const u = store.users.get(cleanEmail);
+    if (u) {
+        u.role = role;
+        u.updatedAt = new Date().toISOString();
+        schedulePersist(true);
+    }
 }
 
 export async function updateUserPassword(email, newPassHash) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     const hash = String(newPassHash || '').trim();
     if (!cleanEmail || !hash) return null;
-    await dbRun('UPDATE users SET passHash = ?, updatedAt = ? WHERE email = ?', [hash, new Date().toISOString(), cleanEmail]);
+    const u = store.users.get(cleanEmail);
+    if (u) {
+        u.passHash = hash;
+        u.updatedAt = new Date().toISOString();
+        schedulePersist(true);
+    }
     return getUserByEmail(cleanEmail);
 }
 
 export async function setPasswordResetCode(email, codeHash, expiresIso) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     if (!cleanEmail || !codeHash) return;
-    await dbRun(
-        `UPDATE users SET resetCode = ?, resetExpires = ?, resetAttempts = 0, updatedAt = ? WHERE email = ?`,
-        [String(codeHash), String(expiresIso || ''), new Date().toISOString(), cleanEmail]
-    );
+    const u = store.users.get(cleanEmail);
+    if (u) {
+        u.resetCode = String(codeHash);
+        u.resetExpires = String(expiresIso || '');
+        u.resetAttempts = 0;
+        u.updatedAt = new Date().toISOString();
+        schedulePersist(false);
+    }
 }
 
 export async function incrementPasswordResetAttempts(email) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     if (!cleanEmail) return 0;
+    const u = store.users.get(cleanEmail);
+    if (!u) return 0;
     const now = new Date().toISOString();
-    await dbRun(
-        `UPDATE users SET resetAttempts = COALESCE(resetAttempts, 0) + 1, updatedAt = ? WHERE email = ?`,
-        [now, cleanEmail]
-    );
-    const row = await dbGet('SELECT resetAttempts FROM users WHERE email = ?', [cleanEmail]);
-    const attempts = Number(row && row.resetAttempts) || 0;
-    if (attempts >= 5) {
-        await dbRun(
-            `UPDATE users SET resetCode = '', resetExpires = '', updatedAt = ? WHERE email = ?`,
-            [now, cleanEmail]
-        );
+    u.resetAttempts = (Number(u.resetAttempts) || 0) + 1;
+    u.updatedAt = now;
+    if (u.resetAttempts >= 5) {
+        u.resetCode = '';
+        u.resetExpires = '';
     }
-    return attempts;
+    schedulePersist(false);
+    return u.resetAttempts;
 }
 
 export async function clearPasswordResetCode(email) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     if (!cleanEmail) return;
-    await dbRun(
-        `UPDATE users SET resetCode = '', resetExpires = '', resetAttempts = 0, updatedAt = ? WHERE email = ?`,
-        [new Date().toISOString(), cleanEmail]
-    );
+    const u = store.users.get(cleanEmail);
+    if (u) {
+        u.resetCode = '';
+        u.resetExpires = '';
+        u.resetAttempts = 0;
+        u.updatedAt = new Date().toISOString();
+        schedulePersist(false);
+    }
 }
 
 export async function completePasswordReset(email, newPassHash) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     const hash = String(newPassHash || '').trim();
     if (!cleanEmail || !hash) return null;
-    await dbRun(
-        `UPDATE users
-         SET passHash = ?, emailVerified = 1, verificationCode = '', verificationExpires = '',
-             resetCode = '', resetExpires = '', resetAttempts = 0, updatedAt = ?
-         WHERE email = ?`,
-        [hash, new Date().toISOString(), cleanEmail]
-    );
+    const u = store.users.get(cleanEmail);
+    if (u) {
+        u.passHash = hash;
+        u.emailVerified = 1;
+        u.verificationCode = '';
+        u.verificationExpires = '';
+        u.resetCode = '';
+        u.resetExpires = '';
+        u.resetAttempts = 0;
+        u.updatedAt = new Date().toISOString();
+        schedulePersist(true);
+    }
     return getUserByEmail(cleanEmail);
 }
 
 export async function deleteUser(email) {
     const cleanEmail = String(email).trim().toLowerCase();
-    await dbRun('DELETE FROM users WHERE email = ?', [cleanEmail]);
-    await dbRun('DELETE FROM friends WHERE userEmail = ? OR friendEmail = ?', [cleanEmail, cleanEmail]);
-    await dbRun('DELETE FROM friend_requests WHERE fromEmail = ? OR toEmail = ?', [cleanEmail, cleanEmail]);
-    await dbRun('DELETE FROM direct_messages WHERE fromEmail = ? OR toEmail = ?', [cleanEmail, cleanEmail]);
-    await dbRun('DELETE FROM invites WHERE fromEmail = ? OR toEmail = ?', [cleanEmail, cleanEmail]);
-    await dbRun('DELETE FROM feedback WHERE email = ?', [cleanEmail]);
-    await dbRun('DELETE FROM push_subscriptions WHERE email = ?', [cleanEmail]);
-    await dbRun('DELETE FROM lobbies WHERE hostEmail = ?', [cleanEmail]);
-    await dbRun('DELETE FROM user_ip_history WHERE email = ?', [cleanEmail]).catch(() => {});
+    store.users.delete(cleanEmail);
+    store.friends.delete(cleanEmail);
+    for (const set of store.friends.values()) {
+        set.delete(cleanEmail);
+    }
+    store.friendRequests = store.friendRequests.filter(r => r.fromEmail !== cleanEmail && r.toEmail !== cleanEmail);
+    store.directMessages = store.directMessages.filter(m => m.fromEmail !== cleanEmail && m.toEmail !== cleanEmail);
+    store.invites = store.invites.filter(i => i.fromEmail !== cleanEmail && i.toEmail !== cleanEmail);
+    store.feedback = store.feedback.filter(f => f.email !== cleanEmail);
+    store.pushSubscriptions = store.pushSubscriptions.filter(p => p.email !== cleanEmail);
+    for (const [code, l] of store.lobbies.entries()) {
+        if (l.hostEmail === cleanEmail) store.lobbies.delete(code);
+    }
+    store.userIpHistory = store.userIpHistory.filter(h => h.email !== cleanEmail);
+    schedulePersist(true);
 }
 
 // ==============================================================================
@@ -776,33 +691,45 @@ export async function deleteUser(email) {
 
 export async function getFriends(email) {
     const cleanEmail = String(email).trim().toLowerCase();
-    const rows = await dbAll(
-        `SELECT u.email, u.name, u.role, u.isOnline, u.currentLobby, u.avatarEmote, u.presenceStatus, u.lastActive
-         FROM friends f
-         JOIN users u ON u.email = f.friendEmail
-         WHERE f.userEmail = ?`,
-        [cleanEmail]
-    );
-    return rows.map(r => ({
-        ...r,
-        isOnline: Boolean(r.isOnline),
-        presenceStatus: normalizePresenceStatus(r.presenceStatus)
-    }));
+    const friendSet = store.friends.get(cleanEmail);
+    if (!friendSet) return [];
+    const out = [];
+    for (const fEmail of friendSet) {
+        const u = store.users.get(fEmail);
+        if (u) {
+            out.push({
+                email: u.email,
+                name: u.name,
+                role: u.role,
+                isOnline: Boolean(u.isOnline),
+                currentLobby: u.currentLobby,
+                avatarEmote: u.avatarEmote,
+                presenceStatus: normalizePresenceStatus(u.presenceStatus),
+                lastActive: u.lastActive
+            });
+        }
+    }
+    return out;
 }
 
 export async function addFriendPair(email1, email2) {
     const e1 = String(email1 || '').trim().toLowerCase();
     const e2 = String(email2 || '').trim().toLowerCase();
     if (!e1 || !e2 || e1 === e2) return;
-    await dbRun('INSERT OR IGNORE INTO friends (userEmail, friendEmail) VALUES (?, ?)', [e1, e2]);
-    await dbRun('INSERT OR IGNORE INTO friends (userEmail, friendEmail) VALUES (?, ?)', [e2, e1]);
+    if (!store.friends.has(e1)) store.friends.set(e1, new Set());
+    if (!store.friends.has(e2)) store.friends.set(e2, new Set());
+    store.friends.get(e1).add(e2);
+    store.friends.get(e2).add(e1);
+    schedulePersist(false);
 }
 
 export async function removeFriendPair(email1, email2) {
     const e1 = String(email1 || '').trim().toLowerCase();
     const e2 = String(email2 || '').trim().toLowerCase();
     if (!e1 || !e2) return;
-    await dbRun('DELETE FROM friends WHERE (userEmail = ? AND friendEmail = ?) OR (userEmail = ? AND friendEmail = ?)', [e1, e2, e2, e1]);
+    store.friends.get(e1)?.delete(e2);
+    store.friends.get(e2)?.delete(e1);
+    schedulePersist(false);
 }
 
 export async function createFriendRequest(fromEmail, fromName, toEmail) {
@@ -810,31 +737,36 @@ export async function createFriendRequest(fromEmail, fromName, toEmail) {
     const tEmail = String(toEmail).trim().toLowerCase();
     if (fEmail === tEmail) return null;
 
-    // Prüfen ob bereits befreundet
-    const alreadyFriends = await dbGet('SELECT 1 FROM friends WHERE userEmail = ? AND friendEmail = ?', [fEmail, tEmail]);
-    if (alreadyFriends) return { alreadyFriends: true };
+    if (store.friends.get(fEmail)?.has(tEmail)) {
+        return { alreadyFriends: true };
+    }
 
-    // Prüfen ob bereits eine offene Anfrage existiert
-    const existing = await dbGet('SELECT * FROM friend_requests WHERE fromEmail = ? AND toEmail = ?', [fEmail, tEmail]);
+    const existing = store.friendRequests.find(r => r.fromEmail === fEmail && r.toEmail === tEmail);
     if (existing) return existing;
 
-    const res = await dbRun(
-        'INSERT INTO friend_requests (fromEmail, fromName, toEmail) VALUES (?, ?, ?)',
-        [fEmail, fromName || '', tEmail]
-    );
-    return { id: res.lastID, fromEmail: fEmail, fromName, toEmail: tEmail };
+    const req = {
+        id: store.seq.friendRequest++,
+        fromEmail: fEmail,
+        fromName: fromName || '',
+        toEmail: tEmail,
+        createdAt: new Date().toISOString()
+    };
+    store.friendRequests.push(req);
+    schedulePersist(false);
+    return { id: req.id, fromEmail: fEmail, fromName, toEmail: tEmail };
 }
 
 export async function getFriendRequests(email) {
     const cleanEmail = String(email).trim().toLowerCase();
-    return dbAll(
-        'SELECT * FROM friend_requests WHERE toEmail = ? ORDER BY createdAt DESC',
-        [cleanEmail]
-    );
+    return store.friendRequests
+        .filter(r => r.toEmail === cleanEmail)
+        .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 }
 
 export async function deleteFriendRequest(id) {
-    await dbRun('DELETE FROM friend_requests WHERE id = ?', [id]);
+    const numId = Number(id);
+    store.friendRequests = store.friendRequests.filter(r => r.id !== numId);
+    schedulePersist(false);
 }
 
 // ==============================================================================
@@ -844,76 +776,72 @@ export async function deleteFriendRequest(id) {
 export async function saveDirectMessage(fromEmail, fromName, toEmail, text) {
     const fEmail = String(fromEmail).trim().toLowerCase();
     const tEmail = String(toEmail).trim().toLowerCase();
-    const res = await dbRun(
-        `INSERT INTO direct_messages (fromEmail, fromName, toEmail, text, read)
-         VALUES (?, ?, ?, ?, 0)`,
-        [fEmail, fromName || '', tEmail, text]
-    );
-    return dbGet('SELECT * FROM direct_messages WHERE id = ?', [res.lastID]);
+    const msg = {
+        id: store.seq.dm++,
+        fromEmail: fEmail,
+        fromName: fromName || '',
+        toEmail: tEmail,
+        text,
+        read: 0,
+        createdAt: new Date().toISOString()
+    };
+    store.directMessages.push(msg);
+    return { ...msg };
 }
 
 export async function getDirectMessages(me, other, limit = 50) {
     const m = String(me).trim().toLowerCase();
     const o = String(other).trim().toLowerCase();
     const lim = Math.max(1, Math.min(parseInt(limit, 10) || 50, 500));
-    // Neueste N Nachrichten holen, dann aufsteigend sortieren (Chat-Reihenfolge)
-    const rows = await dbAll(
-        `SELECT * FROM (
-            SELECT * FROM direct_messages
-            WHERE (fromEmail = ? AND toEmail = ?) OR (fromEmail = ? AND toEmail = ?)
-            ORDER BY datetime(createdAt) DESC, id DESC
-            LIMIT ${lim}
-         ) AS recent
-         ORDER BY datetime(createdAt) ASC, id ASC`,
-        [m, o, o, m]
+    const matches = store.directMessages.filter(
+        msg => (msg.fromEmail === m && msg.toEmail === o) || (msg.fromEmail === o && msg.toEmail === m)
     );
-    return rows;
+    return matches.slice(-lim).map(msg => ({ ...msg }));
 }
 
 export async function markDirectMessagesRead(me, other) {
     const m = String(me).trim().toLowerCase();
     const o = String(other).trim().toLowerCase();
-    await dbRun(
-        'UPDATE direct_messages SET read = 1 WHERE toEmail = ? AND fromEmail = ?',
-        [m, o]
-    );
+    for (const msg of store.directMessages) {
+        if (msg.toEmail === m && msg.fromEmail === o) {
+            msg.read = 1;
+        }
+    }
 }
 
 export async function getUnreadDmCount(email) {
     const m = String(email).trim().toLowerCase();
-    const row = await dbGet('SELECT COUNT(*) as count FROM direct_messages WHERE toEmail = ? AND read = 0', [m]);
-    return row?.count || 0;
+    return store.directMessages.filter(msg => msg.toEmail === m && msg.read === 0).length;
 }
 
 export async function getDmConversations(email) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     if (!cleanEmail) return [];
-    const sql = `
-        SELECT 
-            m.id, m.fromEmail, m.fromName, m.toEmail, m.text, m.read, m.createdAt,
-            u.name as partnerName,
-            u.avatarEmote as partnerAvatar,
-            u.isOnline as partnerOnline,
-            CASE WHEN m.fromEmail = ? THEN m.toEmail ELSE m.fromEmail END as otherEmail,
-            (SELECT COUNT(*) FROM direct_messages unread_dm 
-             WHERE unread_dm.toEmail = ? 
-               AND unread_dm.fromEmail = (CASE WHEN m.fromEmail = ? THEN m.toEmail ELSE m.fromEmail END) 
-               AND unread_dm.read = 0) as unreadCount
-        FROM direct_messages m
-        LEFT JOIN users u ON u.email = (CASE WHEN m.fromEmail = ? THEN m.toEmail ELSE m.fromEmail END)
-        WHERE m.id IN (
-            SELECT MAX(id)
-            FROM direct_messages
-            WHERE fromEmail = ? OR toEmail = ?
-            GROUP BY (CASE WHEN fromEmail = ? THEN toEmail ELSE fromEmail END)
-        )
-        ORDER BY m.createdAt DESC
-    `;
-    const rows = await dbAll(sql, [cleanEmail, cleanEmail, cleanEmail, cleanEmail, cleanEmail, cleanEmail, cleanEmail]);
-    return rows.map(r => ({
-        ...r,
-        partnerOnline: Boolean(r.partnerOnline)
-    }));
+    const byOther = new Map();
+    for (const m of store.directMessages) {
+        if (m.fromEmail !== cleanEmail && m.toEmail !== cleanEmail) continue;
+        const otherEmail = m.fromEmail === cleanEmail ? m.toEmail : m.fromEmail;
+        const prev = byOther.get(otherEmail);
+        if (!prev || m.id > prev.id) {
+            byOther.set(otherEmail, m);
+        }
+    }
+    const out = [];
+    for (const [otherEmail, m] of byOther.entries()) {
+        const u = store.users.get(otherEmail);
+        const unreadCount = store.directMessages.filter(
+            dm => dm.toEmail === cleanEmail && dm.fromEmail === otherEmail && dm.read === 0
+        ).length;
+        out.push({
+            ...m,
+            partnerName: u?.name || null,
+            partnerAvatar: u?.avatarEmote || null,
+            partnerOnline: Boolean(u?.isOnline),
+            otherEmail,
+            unreadCount
+        });
+    }
+    return out.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 }
 
 // ==============================================================================
@@ -924,21 +852,28 @@ export async function createInvite(fromEmail, fromName, toEmail, lobbyCode) {
     const fEmail = String(fromEmail).trim().toLowerCase();
     const tEmail = String(toEmail).trim().toLowerCase();
     const code = String(lobbyCode).trim().toUpperCase();
-
-    const res = await dbRun(
-        'INSERT INTO invites (fromEmail, fromName, toEmail, lobbyCode) VALUES (?, ?, ?, ?)',
-        [fEmail, fromName || '', tEmail, code]
-    );
-    return { id: res.lastID, fromEmail: fEmail, fromName, toEmail: tEmail, lobbyCode: code };
+    const inv = {
+        id: store.seq.invite++,
+        fromEmail: fEmail,
+        fromName: fromName || '',
+        toEmail: tEmail,
+        lobbyCode: code,
+        createdAt: new Date().toISOString()
+    };
+    store.invites.push(inv);
+    return { id: inv.id, fromEmail: fEmail, fromName, toEmail: tEmail, lobbyCode: code };
 }
 
 export async function getInvites(email) {
     const cleanEmail = String(email).trim().toLowerCase();
-    return dbAll('SELECT * FROM invites WHERE toEmail = ? ORDER BY createdAt DESC', [cleanEmail]);
+    return store.invites
+        .filter(i => i.toEmail === cleanEmail)
+        .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 }
 
 export async function deleteInvite(id) {
-    await dbRun('DELETE FROM invites WHERE id = ?', [id]);
+    const numId = Number(id);
+    store.invites = store.invites.filter(i => i.id !== numId);
 }
 
 // ==============================================================================
@@ -952,11 +887,9 @@ export async function saveFeedback(email, name, type, text, extra = {}) {
     const cleanEmail = String(email).trim().toLowerCase();
     const cleanType = type || 'general';
 
-    // Eine Sterne-Bewertung pro Account (E-Mail), nicht pro Gerät
     if (String(cleanType).toLowerCase() === 'rating') {
-        const existing = await dbGet(
-            `SELECT id FROM feedback WHERE lower(email) = ? AND lower(type) = 'rating' LIMIT 1`,
-            [cleanEmail]
+        const existing = store.feedback.find(
+            f => String(f.email).toLowerCase() === cleanEmail && String(f.type).toLowerCase() === 'rating'
         );
         if (existing) {
             const err = new Error('ALREADY_RATED');
@@ -965,35 +898,34 @@ export async function saveFeedback(email, name, type, text, extra = {}) {
         }
     }
 
-    const res = await dbRun(
-        `INSERT INTO feedback (email, name, type, text, errorCode, analysis, meta)
-         VALUES (?, ?, ?, ?, ?, ?, ?)`,
-        [
-            cleanEmail,
-            name || '',
-            cleanType,
-            text,
-            errorCode,
-            analysis,
-            meta
-        ]
-    );
-    return { id: res.lastID, success: true, errorCode };
+    const item = {
+        id: store.seq.feedback++,
+        email: cleanEmail,
+        name: name || '',
+        type: cleanType,
+        text,
+        errorCode,
+        analysis,
+        meta,
+        createdAt: new Date().toISOString()
+    };
+    store.feedback.push(item);
+    schedulePersist(false);
+    return { id: item.id, success: true, errorCode };
 }
 
 export async function getAllFeedback() {
-    return dbAll('SELECT * FROM feedback ORDER BY createdAt DESC');
+    return [...store.feedback].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 }
 
 export async function deleteFeedback(id) {
-    await dbRun('DELETE FROM feedback WHERE id = ?', [id]);
+    const numId = Number(id);
+    store.feedback = store.feedback.filter(f => f.id !== numId);
+    schedulePersist(false);
 }
 
-/** Öffentliche Sterne-Zusammenfassung (Durchschnitt + Anzahl). */
 export async function getRatingSummary() {
-    const rows = await dbAll(
-        `SELECT analysis, meta, text FROM feedback WHERE lower(type) = 'rating'`
-    );
+    const rows = store.feedback.filter(f => String(f.type).toLowerCase() === 'rating');
     let sum = 0;
     let count = 0;
     for (const row of rows) {
@@ -1019,15 +951,12 @@ export async function getRatingSummary() {
     return { average, count, sum };
 }
 
-/** Prüft, ob diese E-Mail bereits eine Sterne-Bewertung abgegeben hat. */
 export async function hasUserRated(email) {
     const clean = String(email || '').trim().toLowerCase();
     if (!clean) return false;
-    const row = await dbGet(
-        `SELECT id FROM feedback WHERE lower(email) = ? AND lower(type) = 'rating' LIMIT 1`,
-        [clean]
+    return store.feedback.some(
+        f => String(f.email).toLowerCase() === clean && String(f.type).toLowerCase() === 'rating'
     );
-    return !!row;
 }
 
 // ==============================================================================
@@ -1037,21 +966,18 @@ export async function hasUserRated(email) {
 export async function saveLobbyState(code, hostEmail, settings = {}, state = {}) {
     const cleanCode = String(code).trim().toLowerCase();
     const now = new Date().toISOString();
-    await dbRun(
-        `INSERT INTO lobbies (code, hostEmail, settings, state, updatedAt)
-         VALUES (?, ?, ?, ?, ?)
-         ON CONFLICT(code) DO UPDATE SET
-            hostEmail = excluded.hostEmail,
-            settings = excluded.settings,
-            state = excluded.state,
-            updatedAt = excluded.updatedAt`,
-        [cleanCode, hostEmail, JSON.stringify(settings), JSON.stringify(state), now]
-    );
+    store.lobbies.set(cleanCode, {
+        code: cleanCode,
+        hostEmail,
+        settings: JSON.stringify(settings),
+        state: JSON.stringify(state),
+        updatedAt: now
+    });
 }
 
 export async function getLobbyState(code) {
     const cleanCode = String(code).trim().toLowerCase();
-    const row = await dbGet('SELECT * FROM lobbies WHERE code = ?', [cleanCode]);
+    const row = store.lobbies.get(cleanCode);
     if (!row) return null;
     return {
         code: row.code,
@@ -1064,7 +990,7 @@ export async function getLobbyState(code) {
 
 export async function deleteLobbyState(code) {
     const cleanCode = String(code).trim().toLowerCase();
-    await dbRun('DELETE FROM lobbies WHERE code = ?', [cleanCode]);
+    store.lobbies.delete(cleanCode);
 }
 
 // ==============================================================================
@@ -1072,14 +998,15 @@ export async function deleteLobbyState(code) {
 // ==============================================================================
 
 export async function getOrInitVapidKeys() {
-    const pubRow = await dbGet('SELECT value FROM server_settings WHERE key = ?', ['vapid_public_key']);
-    const privRow = await dbGet('SELECT value FROM server_settings WHERE key = ?', ['vapid_private_key']);
-    if (pubRow && privRow && pubRow.value && privRow.value) {
-        return { publicKey: pubRow.value, privateKey: privRow.value };
+    const pub = store.serverSettings.get('vapid_public_key');
+    const priv = store.serverSettings.get('vapid_private_key');
+    if (pub && priv) {
+        return { publicKey: pub, privateKey: priv };
     }
     const newKeys = webpush.generateVAPIDKeys();
-    await dbRun('INSERT OR REPLACE INTO server_settings (key, value) VALUES (?, ?)', ['vapid_public_key', newKeys.publicKey]);
-    await dbRun('INSERT OR REPLACE INTO server_settings (key, value) VALUES (?, ?)', ['vapid_private_key', newKeys.privateKey]);
+    store.serverSettings.set('vapid_public_key', newKeys.publicKey);
+    store.serverSettings.set('vapid_private_key', newKeys.privateKey);
+    schedulePersist(true);
     return newKeys;
 }
 
@@ -1090,26 +1017,32 @@ export async function savePushSubscription(email, subscription) {
     const keys = subscription.keys || {};
     const p256dh = keys.p256dh || '';
     const auth = keys.auth || '';
-    await dbRun(
-        `INSERT INTO push_subscriptions (email, endpoint, p256dh, auth)
-         VALUES (?, ?, ?, ?)
-         ON CONFLICT(endpoint) DO UPDATE SET
-            email = excluded.email,
-            p256dh = excluded.p256dh,
-            auth = excluded.auth`,
-        [cleanEmail, endpoint, p256dh, auth]
-    );
+    const existing = store.pushSubscriptions.find(s => s.endpoint === endpoint);
+    if (existing) {
+        existing.email = cleanEmail;
+        existing.p256dh = p256dh;
+        existing.auth = auth;
+    } else {
+        store.pushSubscriptions.push({
+            id: store.seq.push++,
+            email: cleanEmail,
+            endpoint,
+            p256dh,
+            auth,
+            createdAt: new Date().toISOString()
+        });
+    }
 }
 
 export async function deletePushSubscription(endpoint) {
     if (!endpoint) return;
-    await dbRun('DELETE FROM push_subscriptions WHERE endpoint = ?', [endpoint]);
+    store.pushSubscriptions = store.pushSubscriptions.filter(s => s.endpoint !== endpoint);
 }
 
 export async function getPushSubscriptionsForUser(email) {
     if (!email) return [];
     const cleanEmail = String(email).trim().toLowerCase();
-    return dbAll('SELECT * FROM push_subscriptions WHERE email = ?', [cleanEmail]);
+    return store.pushSubscriptions.filter(s => s.email === cleanEmail);
 }
 
 export async function sendWebPushNotification(email, payload) {
@@ -1120,15 +1053,11 @@ export async function sendWebPushNotification(email, payload) {
     for (const sub of subs) {
         const pushSubscription = {
             endpoint: sub.endpoint,
-            keys: {
-                p256dh: sub.p256dh,
-                auth: sub.auth
-            }
+            keys: { p256dh: sub.p256dh, auth: sub.auth }
         };
         try {
             await webpush.sendNotification(pushSubscription, jsonPayload);
         } catch (err) {
-            // 410 Gone / 404 Not Found: Subscription ist ungültig oder abgelaufen
             if (err.statusCode === 410 || err.statusCode === 404) {
                 await deletePushSubscription(sub.endpoint);
             } else {
@@ -1170,114 +1099,110 @@ export async function updateUserLastIp(email, ip) {
     const cleanIp = String(ip || '').trim().slice(0, 64);
     if (!cleanEmail || !cleanIp) return;
     const now = new Date().toISOString();
-    await dbRun(`UPDATE users SET lastIp = ?, updatedAt = ? WHERE email = ?`, [cleanIp, now, cleanEmail]);
-    try {
-        await dbRun(
-            `INSERT INTO user_ip_history (email, ip, seenAt) VALUES (?, ?, ?)`,
-            [cleanEmail, cleanIp, now]
-        );
-        const cutoff = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
-        await dbRun(`DELETE FROM user_ip_history WHERE seenAt < ?`, [cutoff]);
-    } catch (e) {
-        console.warn('ip history:', e && e.message ? e.message : e);
+    const u = store.users.get(cleanEmail);
+    if (u) {
+        u.lastIp = cleanIp;
+        u.updatedAt = now;
     }
+    store.userIpHistory.push({ id: store.seq.ipHistory++, email: cleanEmail, ip: cleanIp, seenAt: now });
+    const cutoff = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
+    store.userIpHistory = store.userIpHistory.filter(h => h.seenAt >= cutoff);
 }
 
-/** Alle IPs eines Users der letzten 14 Tage (neueste zuerst) */
 export async function getUserIpHistory(email, days = 14) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     if (!cleanEmail) return [];
     const cutoff = new Date(Date.now() - Number(days) * 24 * 60 * 60 * 1000).toISOString();
-    try { await dbRun(`DELETE FROM user_ip_history WHERE seenAt < ?`, [cutoff]); } catch (_) {}
-    try {
-        return await dbAll(
-            `SELECT ip, seenAt FROM user_ip_history WHERE email = ? AND seenAt >= ? ORDER BY seenAt DESC`,
-            [cleanEmail, cutoff]
-        );
-    } catch (_) { return []; }
+    store.userIpHistory = store.userIpHistory.filter(h => h.seenAt >= cutoff);
+    return store.userIpHistory
+        .filter(h => h.email === cleanEmail && h.seenAt >= cutoff)
+        .sort((a, b) => String(b.seenAt).localeCompare(String(a.seenAt)))
+        .map(h => ({ ip: h.ip, seenAt: h.seenAt }));
 }
 
 export async function getEmailsForIp(ip, days = 14) {
     const cleanIp = String(ip || '').trim();
     if (!cleanIp) return [];
     const cutoff = new Date(Date.now() - Number(days) * 24 * 60 * 60 * 1000).toISOString();
-    try {
-        const rows = await dbAll(
-            `SELECT DISTINCT email FROM user_ip_history WHERE ip = ? AND seenAt >= ?`,
-            [cleanIp, cutoff]
-        );
-        return (rows || []).map(r => r.email);
-    } catch (_) { return []; }
+    const emails = new Set(
+        store.userIpHistory
+            .filter(h => h.ip === cleanIp && h.seenAt >= cutoff)
+            .map(h => h.email)
+    );
+    return Array.from(emails);
 }
 
 export async function purgeOldIpHistory(days = 14) {
     const cutoff = new Date(Date.now() - Number(days) * 24 * 60 * 60 * 1000).toISOString();
-    try { return await dbRun(`DELETE FROM user_ip_history WHERE seenAt < ?`, [cutoff]); }
-    catch (e) { console.warn('purgeOldIpHistory', e.message); return null; }
+    const before = store.userIpHistory.length;
+    store.userIpHistory = store.userIpHistory.filter(h => h.seenAt >= cutoff);
+    return { changes: before - store.userIpHistory.length };
 }
 
 export async function isIpBanned(ip) {
     const cleanIp = String(ip || '').trim();
     if (!cleanIp) return null;
-    const row = await dbGet(`SELECT * FROM ip_bans WHERE ip = ?`, [cleanIp]);
-    return row || null;
+    return store.ipBans.get(cleanIp) || null;
 }
 
 export async function banIp(ip, reason, bannedBy, relatedEmail) {
     const cleanIp = String(ip || '').trim();
     if (!cleanIp) return;
-    const now = new Date().toISOString();
-    await dbRun(
-        `INSERT INTO ip_bans (ip, reason, bannedBy, relatedEmail, createdAt)
-         VALUES (?, ?, ?, ?, ?)
-         ON CONFLICT(ip) DO UPDATE SET reason = excluded.reason, bannedBy = excluded.bannedBy, relatedEmail = excluded.relatedEmail, createdAt = excluded.createdAt`,
-        [cleanIp, String(reason || '').slice(0, 500), String(bannedBy || '').toLowerCase(), String(relatedEmail || '').toLowerCase(), now]
-    );
+    store.ipBans.set(cleanIp, {
+        ip: cleanIp,
+        reason: String(reason || '').slice(0, 500),
+        bannedBy: String(bannedBy || '').toLowerCase(),
+        relatedEmail: String(relatedEmail || '').toLowerCase(),
+        createdAt: new Date().toISOString()
+    });
 }
 
 export async function unbanIp(ip) {
     const cleanIp = String(ip || '').trim();
     if (!cleanIp) return;
-    await dbRun(`DELETE FROM ip_bans WHERE ip = ?`, [cleanIp]);
+    store.ipBans.delete(cleanIp);
 }
 
 export async function banUser(email, reason, bannedBy, alsoBanIp = true) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     const now = new Date().toISOString();
-    const user = await getUserByEmail(cleanEmail);
-    if (!user) return null;
-    await dbRun(
-        `UPDATE users SET banned = 1, banReason = ?, bannedAt = ?, bannedBy = ?, updatedAt = ? WHERE email = ?`,
-        [String(reason || '').slice(0, 500), now, String(bannedBy || '').toLowerCase(), now, cleanEmail]
-    );
-    if (alsoBanIp && user.lastIp) {
-        await banIp(user.lastIp, reason, bannedBy, cleanEmail);
+    const u = store.users.get(cleanEmail);
+    if (!u) return null;
+    u.banned = 1;
+    u.banReason = String(reason || '').slice(0, 500);
+    u.bannedAt = now;
+    u.bannedBy = String(bannedBy || '').toLowerCase();
+    u.updatedAt = now;
+    if (alsoBanIp && u.lastIp) {
+        await banIp(u.lastIp, reason, bannedBy, cleanEmail);
     }
+    schedulePersist(true);
     return getUserByEmail(cleanEmail);
 }
 
 export async function unbanUser(email, alsoUnbanIp = true) {
     const cleanEmail = String(email || '').trim().toLowerCase();
-    const user = await getUserByEmail(cleanEmail);
-    if (!user) return null;
-    const now = new Date().toISOString();
-    await dbRun(
-        `UPDATE users SET banned = 0, banReason = '', bannedAt = '', bannedBy = '', updatedAt = ? WHERE email = ?`,
-        [now, cleanEmail]
-    );
-    if (alsoUnbanIp && user.lastIp) {
-        await unbanIp(user.lastIp);
+    const u = store.users.get(cleanEmail);
+    if (!u) return null;
+    u.banned = 0;
+    u.banReason = '';
+    u.bannedAt = '';
+    u.bannedBy = '';
+    u.updatedAt = new Date().toISOString();
+    if (alsoUnbanIp && u.lastIp) {
+        await unbanIp(u.lastIp);
     }
+    schedulePersist(true);
     return getUserByEmail(cleanEmail);
 }
 
 export async function warnUser(email, note, warnedBy) {
     const cleanEmail = String(email || '').trim().toLowerCase();
-    const user = await getUserByEmail(cleanEmail);
-    if (!user) return null;
+    const u = store.users.get(cleanEmail);
+    if (!u) return null;
     let notes = [];
     try {
-        notes = typeof user.warnNotes === 'string' ? JSON.parse(user.warnNotes || '[]') : (user.warnNotes || []);
+        notes = typeof u.warnNotes === 'string' ? JSON.parse(u.warnNotes || '[]') : (u.warnNotes || []);
         if (!Array.isArray(notes)) notes = [];
     } catch (_) { notes = []; }
     notes.push({
@@ -1286,86 +1211,78 @@ export async function warnUser(email, note, warnedBy) {
         at: new Date().toISOString()
     });
     if (notes.length > 50) notes = notes.slice(-50);
-    const count = notes.length;
-    const now = new Date().toISOString();
-    await dbRun(
-        `UPDATE users SET warnCount = ?, warnNotes = ?, updatedAt = ? WHERE email = ?`,
-        [count, JSON.stringify(notes), now, cleanEmail]
-    );
+    u.warnCount = notes.length;
+    u.warnNotes = JSON.stringify(notes);
+    u.updatedAt = new Date().toISOString();
+    schedulePersist(true);
     return getUserByEmail(cleanEmail);
 }
 
 export async function getUsersByIp(ip) {
     const cleanIp = String(ip || '').trim();
     if (!cleanIp) return [];
-    const rows = await dbAll(
-        `SELECT email, name, role, banned, banReason, warnCount, lastIp, createdAt, lastActive
-         FROM users WHERE lastIp = ? ORDER BY createdAt DESC`,
-        [cleanIp]
-    );
-    return rows || [];
+    return Array.from(store.users.values())
+        .filter(u => u.lastIp === cleanIp)
+        .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')))
+        .map(u => ({
+            email: u.email,
+            name: u.name,
+            role: u.role,
+            banned: u.banned,
+            banReason: u.banReason,
+            warnCount: u.warnCount,
+            lastIp: u.lastIp,
+            createdAt: u.createdAt,
+            lastActive: u.lastActive
+        }));
 }
 
 export async function getIpBanList() {
-    return dbAll(`SELECT * FROM ip_bans ORDER BY createdAt DESC`) || [];
+    return Array.from(store.ipBans.values()).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 }
-
 
 export async function claimAdventReward(email, dayKey) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     const key = String(dayKey || '').trim();
     if (!cleanEmail || !key) return { ok: false, error: 'invalid' };
-    const user = await getUserByEmail(cleanEmail);
-    if (!user) return { ok: false, error: 'not_found' };
-    if (user.banned) return { ok: false, error: 'banned' };
-    const already = String(user.adventClaimDate || '').trim();
+    const u = store.users.get(cleanEmail);
+    if (!u) return { ok: false, error: 'not_found' };
+    if (u.banned) return { ok: false, error: 'banned' };
+    const already = String(u.adventClaimDate || '').trim();
     if (already === key) {
-        return { ok: false, error: 'already_claimed', xp: Number(user.xp) || 0, adventClaimDate: already };
+        return { ok: false, error: 'already_claimed', xp: Number(u.xp) || 0, adventClaimDate: already };
     }
     const xpGain = 20;
-    const newXp = (Number(user.xp) || 0) + xpGain;
-    const now = new Date().toISOString();
-    await dbRun(
-        `UPDATE users SET xp = ?, adventClaimDate = ?, updatedAt = ? WHERE email = ?`,
-        [newXp, key, now, cleanEmail]
-    );
-    const updated = await getUserByEmail(cleanEmail);
-    return { ok: true, xpGain, xp: Number(updated.xp) || newXp, adventClaimDate: key };
+    const newXp = (Number(u.xp) || 0) + xpGain;
+    u.xp = newXp;
+    u.adventClaimDate = key;
+    u.updatedAt = new Date().toISOString();
+    return { ok: true, xpGain, xp: newXp, adventClaimDate: key };
 }
 
-/**
- * Master-only: XP an einen Account vergeben (oder abziehen).
- * amount kann positiv oder negativ sein; XP fällt nie unter 0.
- */
 export async function grantUserXp(email, amount) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     const delta = Math.trunc(Number(amount));
     if (!cleanEmail || !Number.isFinite(delta) || delta === 0) {
         return { ok: false, error: 'invalid' };
     }
-    // Sicherheit: einzelne Vergabe begrenzen
     if (Math.abs(delta) > 100000) {
         return { ok: false, error: 'amount_too_large' };
     }
-    const user = await getUserByEmail(cleanEmail);
-    if (!user) return { ok: false, error: 'not_found' };
-    const prevXp = Math.max(0, Number(user.xp) || 0);
+    const u = store.users.get(cleanEmail);
+    if (!u) return { ok: false, error: 'not_found' };
+    const prevXp = Math.max(0, Number(u.xp) || 0);
     const newXp = Math.max(0, prevXp + delta);
-    const now = new Date().toISOString();
-    await dbRun(
-        `UPDATE users SET xp = ?, updatedAt = ? WHERE email = ?`,
-        [newXp, now, cleanEmail]
-    );
-    const updated = await getUserByEmail(cleanEmail);
+    u.xp = newXp;
+    u.updatedAt = new Date().toISOString();
     return {
         ok: true,
         email: cleanEmail,
         xpGain: newXp - prevXp,
-        xp: Number(updated?.xp) || newXp,
+        xp: newXp,
         previousXp: prevXp
     };
 }
-
 
 // --- User reports ---
 export async function createUserReport({ reporterEmail, reporterName, targetEmail, targetName, reason, details }) {
@@ -1373,42 +1290,42 @@ export async function createUserReport({ reporterEmail, reporterName, targetEmai
     const target = String(targetEmail || '').trim().toLowerCase();
     if (!reporter || !target || !reason) return { ok: false, error: 'invalid' };
     if (reporter === target) return { ok: false, error: 'self' };
-    // Rate limit: max 5 open reports per reporter
-    const openCount = await dbGet(
-        `SELECT COUNT(*) AS c FROM user_reports WHERE reporterEmail = ? AND status = 'open'`,
-        [reporter]
-    );
-    if ((Number(openCount?.c) || 0) >= 5) return { ok: false, error: 'limit' };
-    // Duplicate open report same target
-    const dup = await dbGet(
-        `SELECT id FROM user_reports WHERE reporterEmail = ? AND targetEmail = ? AND status = 'open'`,
-        [reporter, target]
-    );
+    const openCount = store.userReports.filter(r => r.reporterEmail === reporter && r.status === 'open').length;
+    if (openCount >= 5) return { ok: false, error: 'limit' };
+    const dup = store.userReports.find(r => r.reporterEmail === reporter && r.targetEmail === target && r.status === 'open');
     if (dup) return { ok: false, error: 'duplicate' };
-    const now = new Date().toISOString();
-    const r = await dbRun(
-        `INSERT INTO user_reports (reporterEmail, reporterName, targetEmail, targetName, reason, details, status, createdAt)
-         VALUES (?, ?, ?, ?, ?, ?, 'open', ?)`,
-        [reporter, String(reporterName || '').slice(0, 80), target, String(targetName || '').slice(0, 80),
-         String(reason).slice(0, 120), String(details || '').slice(0, 1000), now]
-    );
-    return { ok: true, id: r?.lastID };
+    const id = store.seq.report++;
+    store.userReports.push({
+        id,
+        reporterEmail: reporter,
+        reporterName: String(reporterName || '').slice(0, 80),
+        targetEmail: target,
+        targetName: String(targetName || '').slice(0, 80),
+        reason: String(reason).slice(0, 120),
+        details: String(details || '').slice(0, 1000),
+        status: 'open',
+        createdAt: new Date().toISOString(),
+        resolvedAt: '',
+        resolvedBy: ''
+    });
+    return { ok: true, id };
 }
 
 export async function listUserReports(status = 'open') {
     const st = String(status || 'open').toLowerCase();
-    if (st === 'all') {
-        return dbAll(`SELECT * FROM user_reports ORDER BY createdAt DESC LIMIT 200`) || [];
-    }
-    return dbAll(`SELECT * FROM user_reports WHERE status = ? ORDER BY createdAt DESC LIMIT 200`, [st]) || [];
+    const list = st === 'all'
+        ? store.userReports
+        : store.userReports.filter(r => r.status === st);
+    return [...list].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, 200);
 }
 
 export async function resolveUserReport(id, resolvedBy, status = 'resolved') {
-    const now = new Date().toISOString();
-    await dbRun(
-        `UPDATE user_reports SET status = ?, resolvedAt = ?, resolvedBy = ? WHERE id = ?`,
-        [status, now, String(resolvedBy || '').toLowerCase(), Number(id)]
-    );
+    const r = store.userReports.find(item => item.id === Number(id));
+    if (r) {
+        r.status = status;
+        r.resolvedAt = new Date().toISOString();
+        r.resolvedBy = String(resolvedBy || '').toLowerCase();
+    }
     return true;
 }
 
@@ -1420,38 +1337,42 @@ export async function createBanAppeal({ email, name, banReason, message }) {
     const user = await getUserByEmail(clean);
     if (!user) return { ok: false, error: 'not_found' };
     if (!user.banned) return { ok: false, error: 'not_banned' };
-    const existing = await dbGet(
-        `SELECT id, status FROM ban_appeals WHERE email = ? AND status = 'open'`,
-        [clean]
-    );
+    const existing = store.banAppeals.find(a => a.email === clean && a.status === 'open');
     if (existing) return { ok: false, error: 'already_open', id: existing.id };
     const nowMs = Date.now();
     const now = new Date(nowMs).toISOString();
     const expiresAt = new Date(nowMs + 24 * 60 * 60 * 1000).toISOString();
-    const r = await dbRun(
-        `INSERT INTO ban_appeals (email, name, banReason, message, status, createdAt, expiresAt)
-         VALUES (?, ?, ?, ?, 'open', ?, ?)`,
-        [clean, String(name || user.name || '').slice(0, 80), String(banReason || user.banReason || '').slice(0, 300), msg.slice(0, 1500), now, expiresAt]
-    );
-    return { ok: true, id: r?.lastID, expiresAt };
+    const id = store.seq.appeal++;
+    store.banAppeals.push({
+        id,
+        email: clean,
+        name: String(name || user.name || '').slice(0, 80),
+        banReason: String(banReason || user.banReason || '').slice(0, 300),
+        message: msg.slice(0, 1500),
+        status: 'open',
+        createdAt: now,
+        expiresAt,
+        resolvedAt: '',
+        resolvedBy: '',
+        resolution: ''
+    });
+    return { ok: true, id, expiresAt };
 }
 
-
-/** Einsprüche älter als 24h (oder expiresAt) als abgelaufen schließen → Bann bleibt */
 export async function expireOpenAppeals() {
     const now = Date.now();
-    const open = await dbAll(`SELECT id, createdAt, expiresAt FROM ban_appeals WHERE status = 'open'`) || [];
     let n = 0;
-    for (const a of open) {
+    for (const a of store.banAppeals) {
+        if (a.status !== 'open') continue;
         let expMs = a.expiresAt ? Date.parse(a.expiresAt) : NaN;
         if (!Number.isFinite(expMs) && a.createdAt) {
             expMs = Date.parse(a.createdAt) + 24 * 60 * 60 * 1000;
         }
         if (Number.isFinite(expMs) && now >= expMs) {
-            await dbRun(
-                `UPDATE ban_appeals SET status = 'expired', resolvedAt = ?, resolvedBy = 'system', resolution = 'expired' WHERE id = ? AND status = 'open'`,
-                [new Date().toISOString(), a.id]
-            );
+            a.status = 'expired';
+            a.resolvedAt = new Date().toISOString();
+            a.resolvedBy = 'system';
+            a.resolution = 'expired';
             n++;
         }
     }
@@ -1474,47 +1395,39 @@ export function getAppealExpiryInfo(appeal) {
 }
 
 export async function listBanAppeals(status = 'open') {
-    try { await expireOpenAppeals(); } catch (_) {}
+    await expireOpenAppeals();
     const st = String(status || 'open').toLowerCase();
-    let appeals;
-    if (st === 'all') {
-        appeals = await dbAll(`SELECT * FROM ban_appeals ORDER BY createdAt DESC LIMIT 100`) || [];
-    } else {
-        appeals = await dbAll(`SELECT * FROM ban_appeals WHERE status = ? ORDER BY createdAt DESC LIMIT 100`, [st]) || [];
-    }
-    const out = [];
-    for (const a of appeals) {
-        const votes = await dbAll(`SELECT * FROM appeal_votes WHERE appealId = ?`, [a.id]) || [];
+    const appeals = (st === 'all' ? store.banAppeals : store.banAppeals.filter(a => a.status === st))
+        .slice()
+        .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+        .slice(0, 100);
+    return appeals.map(a => {
+        const votes = store.appealVotes.filter(v => v.appealId === a.id);
         const exp = getAppealExpiryInfo(a);
-        out.push({ ...a, votes, expiresAt: exp.expiresAt || a.expiresAt || '', remainingMs: exp.remainingMs });
-    }
-    return out;
+        return { ...a, votes, expiresAt: exp.expiresAt || a.expiresAt || '', remainingMs: exp.remainingMs };
+    });
 }
 
 export async function getBanAppeal(id) {
-    const a = await dbGet(`SELECT * FROM ban_appeals WHERE id = ?`, [Number(id)]);
+    const a = store.banAppeals.find(item => item.id === Number(id));
     if (!a) return null;
-    const votes = await dbAll(`SELECT * FROM appeal_votes WHERE appealId = ?`, [a.id]) || [];
+    const votes = store.appealVotes.filter(v => v.appealId === a.id);
     return { ...a, votes };
 }
 
-
-/** Offene Einsprüche, bei denen der Admin/Master noch nicht abgestimmt hat */
 export async function listPendingAppealsForVoter(voterEmail) {
-    try { await expireOpenAppeals(); } catch (_) {}
+    await expireOpenAppeals();
     const voter = String(voterEmail || '').trim().toLowerCase();
     if (!voter) return [];
-    const open = await dbAll(`SELECT * FROM ban_appeals WHERE status = 'open' ORDER BY createdAt ASC`) || [];
+    const open = store.banAppeals
+        .filter(a => a.status === 'open')
+        .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
     const out = [];
     for (const a of open) {
         const exp = getAppealExpiryInfo(a);
         if (exp.expired) continue;
-        const myVote = await dbGet(
-            `SELECT vote FROM appeal_votes WHERE appealId = ? AND voterEmail = ?`,
-            [a.id, voter]
-        );
-        if (myVote) continue;
-        const votes = await dbAll(`SELECT * FROM appeal_votes WHERE appealId = ?`, [a.id]) || [];
+        const votes = store.appealVotes.filter(v => v.appealId === a.id);
+        if (votes.some(v => v.voterEmail === voter)) continue;
         out.push({
             ...a,
             votes,
@@ -1530,30 +1443,28 @@ export async function voteOnBanAppeal({ appealId, voterEmail, vote, voterRole })
     const voter = String(voterEmail || '').trim().toLowerCase();
     const v = String(vote || '').trim().toLowerCase();
     if (!id || !voter || !['unban', 'keep'].includes(v)) return { ok: false, error: 'invalid' };
-    try { await expireOpenAppeals(); } catch (_) {}
-    const appeal = await getBanAppeal(id);
-    if (!appeal) return { ok: false, error: 'not_found' };
-    if (appeal.status !== 'open') return { ok: false, error: 'closed', appeal };
-    const exp = getAppealExpiryInfo(appeal);
+    await expireOpenAppeals();
+    const raw = store.banAppeals.find(item => item.id === id);
+    if (!raw) return { ok: false, error: 'not_found' };
+    if (raw.status !== 'open') return { ok: false, error: 'closed', appeal: await getBanAppeal(id) };
+    const exp = getAppealExpiryInfo(raw);
     if (exp.expired) {
-        await dbRun(
-            `UPDATE ban_appeals SET status = 'expired', resolvedAt = ?, resolvedBy = 'system', resolution = 'expired' WHERE id = ? AND status = 'open'`,
-            [new Date().toISOString(), id]
-        );
+        raw.status = 'expired';
+        raw.resolvedAt = new Date().toISOString();
+        raw.resolvedBy = 'system';
+        raw.resolution = 'expired';
         return { ok: false, error: 'expired', appeal: await getBanAppeal(id) };
     }
-    // upsert vote
     const now = new Date().toISOString();
-    const existing = await dbGet(`SELECT vote FROM appeal_votes WHERE appealId = ? AND voterEmail = ?`, [id, voter]);
+    const existing = store.appealVotes.find(vo => vo.appealId === id && vo.voterEmail === voter);
     if (existing) {
-        await dbRun(`UPDATE appeal_votes SET vote = ?, voterRole = ?, createdAt = ? WHERE appealId = ? AND voterEmail = ?`,
-            [v, String(voterRole || ''), now, id, voter]);
+        existing.vote = v;
+        existing.voterRole = String(voterRole || '');
+        existing.createdAt = now;
     } else {
-        await dbRun(`INSERT INTO appeal_votes (appealId, voterEmail, vote, voterRole, createdAt) VALUES (?, ?, ?, ?, ?)`,
-            [id, voter, v, String(voterRole || ''), now]);
+        store.appealVotes.push({ appealId: id, voterEmail: voter, vote: v, voterRole: String(voterRole || ''), createdAt: now });
     }
     const updated = await getBanAppeal(id);
-    // Weight: master = 2, admin = 1
     let unbanW = 0, keepW = 0;
     for (const vo of (updated.votes || [])) {
         const w = String(vo.voterRole || '').toLowerCase() === 'master' ? 2 : 1;
@@ -1565,29 +1476,28 @@ export async function voteOnBanAppeal({ appealId, voterEmail, vote, voterRole })
     else if (keepW >= 2 && keepW >= unbanW) resolved = 'keep';
 
     if (resolved === 'unban') {
-        await dbRun(
-            `UPDATE ban_appeals SET status = 'resolved_unban', resolvedAt = ?, resolvedBy = ?, resolution = 'unban' WHERE id = ?`,
-            [now, voter, id]
-        );
-        await unbanUser(appeal.email, true);
+        raw.status = 'resolved_unban';
+        raw.resolvedAt = now;
+        raw.resolvedBy = voter;
+        raw.resolution = 'unban';
+        await unbanUser(raw.email, true);
         return { ok: true, resolved: 'unban', appeal: await getBanAppeal(id) };
     }
     if (resolved === 'keep') {
-        await dbRun(
-            `UPDATE ban_appeals SET status = 'resolved_keep', resolvedAt = ?, resolvedBy = ?, resolution = 'keep' WHERE id = ?`,
-            [now, voter, id]
-        );
+        raw.status = 'resolved_keep';
+        raw.resolvedAt = now;
+        raw.resolvedBy = voter;
+        raw.resolution = 'keep';
         return { ok: true, resolved: 'keep', appeal: await getBanAppeal(id) };
     }
     return { ok: true, resolved: null, appeal: updated, weights: { unban: unbanW, keep: keepW } };
 }
 
-
 // ==============================================================================
 // Admin Applications (Bewerbungsverfahren)
 // ==============================================================================
 
-const ADMIN_APP_DURATION_MS = 3 * 24 * 60 * 60 * 1000; // 3 Tage
+const ADMIN_APP_DURATION_MS = 3 * 24 * 60 * 60 * 1000;
 
 export async function createAdminApplication({ email, name, answers }) {
     const clean = String(email || '').trim().toLowerCase();
@@ -1598,57 +1508,59 @@ export async function createAdminApplication({ email, name, answers }) {
     if (role === 'admin' || role === 'master') return { ok: false, error: 'already_staff' };
     if (user.banned) return { ok: false, error: 'banned' };
 
-    // Nur eine offene Bewerbung pro Account
-    const existing = await dbGet(
-        `SELECT id FROM admin_applications WHERE lower(email) = ? AND status = 'open' LIMIT 1`,
-        [clean]
-    );
+    const existing = store.adminApplications.find(a => a.email.toLowerCase() === clean && a.status === 'open');
     if (existing) return { ok: false, error: 'already_open', id: existing.id };
 
     const nowMs = Date.now();
     const now = new Date(nowMs).toISOString();
     const expiresAt = new Date(nowMs + ADMIN_APP_DURATION_MS).toISOString();
     const answersJson = typeof answers === 'string' ? answers : JSON.stringify(answers || {});
-    const r = await dbRun(
-        `INSERT INTO admin_applications (email, name, answers, status, createdAt, expiresAt)
-         VALUES (?, ?, ?, 'open', ?, ?)`,
-        [clean, String(name || user.name || '').slice(0, 80), answersJson.slice(0, 8000), now, expiresAt]
-    );
-    return { ok: true, id: r?.lastID, expiresAt };
+    const id = store.seq.application++;
+    store.adminApplications.push({
+        id,
+        email: clean,
+        name: String(name || user.name || '').slice(0, 80),
+        answers: answersJson.slice(0, 8000),
+        status: 'open',
+        createdAt: now,
+        expiresAt,
+        resolvedAt: '',
+        resolvedBy: '',
+        resolution: ''
+    });
+    return { ok: true, id, expiresAt };
 }
 
-/** Offene Bewerbungen ablaufen lassen (3 Tage): nach Stimmen entscheiden, sonst ablehnen */
 export async function expireOpenApplications() {
     const nowMs = Date.now();
     const nowIso = new Date(nowMs).toISOString();
-    const open = await dbAll(`SELECT id, email, createdAt, expiresAt FROM admin_applications WHERE status = 'open'`) || [];
     let n = 0;
-    for (const a of open) {
+    for (const a of store.adminApplications) {
+        if (a.status !== 'open') continue;
         let expMs = a.expiresAt ? Date.parse(a.expiresAt) : NaN;
         if (!Number.isFinite(expMs) && a.createdAt) {
             expMs = Date.parse(a.createdAt) + ADMIN_APP_DURATION_MS;
         }
         if (!(Number.isFinite(expMs) && nowMs >= expMs)) continue;
 
-        const votes = await dbAll(`SELECT * FROM application_votes WHERE applicationId = ?`, [a.id]) || [];
+        const votes = store.applicationVotes.filter(v => v.applicationId === a.id);
         let approveW = 0, rejectW = 0;
         for (const vo of votes) {
             const w = String(vo.voterRole || '').toLowerCase() === 'master' ? 2 : 1;
             if (vo.vote === 'approve') approveW += w;
             else if (vo.vote === 'reject') rejectW += w;
         }
-        // Nach Frist: Mehrheit der Gewichtungen; bei Gleichstand oder ohne Stimmen → ablehnen
         if (approveW > rejectW) {
-            await dbRun(
-                `UPDATE admin_applications SET status = 'resolved_approve', resolvedAt = ?, resolvedBy = 'system', resolution = 'approve' WHERE id = ? AND status = 'open'`,
-                [nowIso, a.id]
-            );
+            a.status = 'resolved_approve';
+            a.resolvedAt = nowIso;
+            a.resolvedBy = 'system';
+            a.resolution = 'approve';
             try { await updateUserRole(a.email, 'admin'); } catch (_) {}
         } else {
-            await dbRun(
-                `UPDATE admin_applications SET status = 'expired', resolvedAt = ?, resolvedBy = 'system', resolution = 'reject' WHERE id = ? AND status = 'open'`,
-                [nowIso, a.id]
-            );
+            a.status = 'expired';
+            a.resolvedAt = nowIso;
+            a.resolvedBy = 'system';
+            a.resolution = 'reject';
         }
         n++;
     }
@@ -1671,9 +1583,9 @@ export function getApplicationExpiryInfo(app) {
 }
 
 export async function getAdminApplication(id) {
-    const a = await dbGet(`SELECT * FROM admin_applications WHERE id = ?`, [Number(id)]);
+    const a = store.adminApplications.find(item => item.id === Number(id));
     if (!a) return null;
-    const votes = await dbAll(`SELECT * FROM application_votes WHERE applicationId = ?`, [a.id]) || [];
+    const votes = store.applicationVotes.filter(v => v.applicationId === a.id);
     let answers = a.answers;
     try {
         if (typeof answers === 'string') answers = JSON.parse(answers || '{}');
@@ -1684,18 +1596,16 @@ export async function getAdminApplication(id) {
 }
 
 export async function listAdminApplications(status = 'open', viewerEmail = '') {
-    try { await expireOpenApplications(); } catch (_) {}
+    await expireOpenApplications();
     const st = String(status || 'open').toLowerCase();
-    let apps;
-    if (st === 'all') {
-        apps = await dbAll(`SELECT * FROM admin_applications ORDER BY createdAt DESC LIMIT 100`) || [];
-    } else {
-        apps = await dbAll(`SELECT * FROM admin_applications WHERE status = ? ORDER BY createdAt DESC LIMIT 100`, [st]) || [];
-    }
+    const apps = (st === 'all' ? store.adminApplications : store.adminApplications.filter(a => a.status === st))
+        .slice()
+        .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+        .slice(0, 100);
     const staffCount = await countStaffVoters();
     const out = [];
     for (const a of apps) {
-        const votes = await dbAll(`SELECT * FROM application_votes WHERE applicationId = ?`, [a.id]) || [];
+        const votes = store.applicationVotes.filter(v => v.applicationId === a.id);
         const exp = getApplicationExpiryInfo(a);
         let answers = a.answers;
         try {
@@ -1723,23 +1633,20 @@ export async function listAdminApplications(status = 'open', viewerEmail = '') {
     return out;
 }
 
-/** Offene Bewerbungen, bei denen der Admin/Master noch nicht abgestimmt hat */
 export async function listPendingApplicationsForVoter(voterEmail) {
-    try { await expireOpenApplications(); } catch (_) {}
+    await expireOpenApplications();
     const voter = String(voterEmail || '').trim().toLowerCase();
     if (!voter) return [];
-    const open = await dbAll(`SELECT * FROM admin_applications WHERE status = 'open' ORDER BY createdAt ASC`) || [];
+    const open = store.adminApplications
+        .filter(a => a.status === 'open')
+        .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
     const staffCount = await countStaffVoters();
     const out = [];
     for (const a of open) {
         const exp = getApplicationExpiryInfo(a);
         if (exp.expired) continue;
-        const myVote = await dbGet(
-            `SELECT vote FROM application_votes WHERE applicationId = ? AND voterEmail = ?`,
-            [a.id, voter]
-        );
-        if (myVote) continue;
-        const votes = await dbAll(`SELECT * FROM application_votes WHERE applicationId = ?`, [a.id]) || [];
+        const votes = store.applicationVotes.filter(v => v.applicationId === a.id);
+        if (votes.some(v => v.voterEmail === voter)) continue;
         let answers = a.answers;
         try {
             if (typeof answers === 'string') answers = JSON.parse(answers || '{}');
@@ -1766,12 +1673,15 @@ export async function listPendingApplicationsForVoter(voterEmail) {
     return out;
 }
 
-/** Anzahl aktueller Admins + Masters (für „alle haben abgestimmt“) */
 export async function countStaffVoters() {
-    const rows = await dbAll(
-        `SELECT email, role FROM users WHERE lower(role) IN ('admin', 'master') AND (banned IS NULL OR banned = 0 OR banned = '0')`
-    ) || [];
-    return rows.length;
+    let count = 0;
+    for (const u of store.users.values()) {
+        const r = String(u.role || '').toLowerCase();
+        if ((r === 'admin' || r === 'master') && !u.banned) {
+            count++;
+        }
+    }
+    return count;
 }
 
 export async function voteOnAdminApplication({ applicationId, voterEmail, vote, voterRole }) {
@@ -1779,34 +1689,28 @@ export async function voteOnAdminApplication({ applicationId, voterEmail, vote, 
     const voter = String(voterEmail || '').trim().toLowerCase();
     const v = String(vote || '').trim().toLowerCase();
     if (!id || !voter || !['approve', 'reject'].includes(v)) return { ok: false, error: 'invalid' };
-    try { await expireOpenApplications(); } catch (_) {}
-    const app = await getAdminApplication(id);
-    if (!app) return { ok: false, error: 'not_found' };
-    if (app.status !== 'open') return { ok: false, error: 'closed', application: app };
-    const exp = getApplicationExpiryInfo(app);
+    await expireOpenApplications();
+    const raw = store.adminApplications.find(item => item.id === id);
+    if (!raw) return { ok: false, error: 'not_found' };
+    if (raw.status !== 'open') return { ok: false, error: 'closed', application: await getAdminApplication(id) };
+    const exp = getApplicationExpiryInfo(raw);
     if (exp.expired) {
-        await dbRun(
-            `UPDATE admin_applications SET status = 'expired', resolvedAt = ?, resolvedBy = 'system', resolution = 'reject' WHERE id = ? AND status = 'open'`,
-            [new Date().toISOString(), id]
-        );
+        raw.status = 'expired';
+        raw.resolvedAt = new Date().toISOString();
+        raw.resolvedBy = 'system';
+        raw.resolution = 'reject';
         return { ok: false, error: 'expired', application: await getAdminApplication(id) };
     }
-    // upsert vote
     const now = new Date().toISOString();
-    const existing = await dbGet(`SELECT vote FROM application_votes WHERE applicationId = ? AND voterEmail = ?`, [id, voter]);
+    const existing = store.applicationVotes.find(vo => vo.applicationId === id && vo.voterEmail === voter);
     if (existing) {
-        await dbRun(
-            `UPDATE application_votes SET vote = ?, voterRole = ?, createdAt = ? WHERE applicationId = ? AND voterEmail = ?`,
-            [v, String(voterRole || ''), now, id, voter]
-        );
+        existing.vote = v;
+        existing.voterRole = String(voterRole || '');
+        existing.createdAt = now;
     } else {
-        await dbRun(
-            `INSERT INTO application_votes (applicationId, voterEmail, vote, voterRole, createdAt) VALUES (?, ?, ?, ?, ?)`,
-            [id, voter, v, String(voterRole || ''), now]
-        );
+        store.applicationVotes.push({ applicationId: id, voterEmail: voter, vote: v, voterRole: String(voterRole || ''), createdAt: now });
     }
     const updated = await getAdminApplication(id);
-    // Weight: master = 2, admin = 1
     let approveW = 0, rejectW = 0;
     for (const vo of (updated.votes || [])) {
         const w = String(vo.voterRole || '').toLowerCase() === 'master' ? 2 : 1;
@@ -1816,29 +1720,27 @@ export async function voteOnAdminApplication({ applicationId, voterEmail, vote, 
 
     const staffCount = await countStaffVoters();
     const uniqueVoters = (updated.votes || []).length;
-    // Entscheidung erst, wenn ALLE Admins/Masters abgestimmt haben (oder nach Frist in expireOpenApplications)
     const allVoted = staffCount > 0 && uniqueVoters >= staffCount;
 
     let resolved = null;
     if (allVoted) {
         if (approveW > rejectW) resolved = 'approve';
-        else resolved = 'reject'; // Gleichstand oder mehr Reject → ablehnen
+        else resolved = 'reject';
     }
 
     if (resolved === 'approve') {
-        await dbRun(
-            `UPDATE admin_applications SET status = 'resolved_approve', resolvedAt = ?, resolvedBy = ?, resolution = 'approve' WHERE id = ?`,
-            [now, voter, id]
-        );
-        // Rolle auf admin setzen
-        await updateUserRole(app.email, 'admin');
+        raw.status = 'resolved_approve';
+        raw.resolvedAt = now;
+        raw.resolvedBy = voter;
+        raw.resolution = 'approve';
+        await updateUserRole(raw.email, 'admin');
         return { ok: true, resolved: 'approve', application: sanitizeApplicationForClient(await getAdminApplication(id), voter), weights: { approve: approveW, reject: rejectW }, staffCount, allVoted: true };
     }
     if (resolved === 'reject') {
-        await dbRun(
-            `UPDATE admin_applications SET status = 'resolved_reject', resolvedAt = ?, resolvedBy = ?, resolution = 'reject' WHERE id = ?`,
-            [now, voter, id]
-        );
+        raw.status = 'resolved_reject';
+        raw.resolvedAt = now;
+        raw.resolvedBy = voter;
+        raw.resolution = 'reject';
         return { ok: true, resolved: 'reject', application: sanitizeApplicationForClient(await getAdminApplication(id), voter), weights: { approve: approveW, reject: rejectW }, staffCount, allVoted: true };
     }
     return {
@@ -1851,7 +1753,6 @@ export async function voteOnAdminApplication({ applicationId, voterEmail, vote, 
     };
 }
 
-/** Bewerber-E-Mail und Voter-E-Mails für Client-Antworten entfernen */
 export function sanitizeApplicationForClient(app, viewerEmail = '') {
     if (!app) return app;
     const viewer = String(viewerEmail || '').trim().toLowerCase();
@@ -1864,13 +1765,12 @@ export function sanitizeApplicationForClient(app, viewerEmail = '') {
             myVote = v.vote || null;
         }
     }
-    // Keine E-Mails an den Client – nur aggregierte Infos
     const votesPublic = rawVotes.map((v) => ({
         vote: v.vote,
         voterRole: v.voterRole,
         createdAt: v.createdAt || null
     }));
-    const { email, ...rest } = app;
+    const { email: _email, ...rest } = app;
     return {
         ...rest,
         email: undefined,

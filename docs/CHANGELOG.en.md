@@ -1,16 +1,23 @@
 # Changelog: Truth or Dare
 
 
-## [2.0.91] - 2026-12-06
+## [2.0.92] - 2026-12-06
 
-### Bug Fixes
-- **Restored persistent SQLite database backend (`wop.sqlite`, WAL mode) (`database.js`, `package.json`):**
-  - Replaced the ephemeral in-memory `Map` store introduced in commit `a4bdb83` back with the persistent `sqlite3` WAL database implementation in `database.js` and restored `"sqlite3": "^6.0.1"` in `package.json`, restoring access to Master, Admin, and all existing user accounts stored in `wop.sqlite`.
-  - Loaded `dotenv` prior to opening the SQLite handle and resolved relative `DATABASE_PATH` values against the project directory (`__dirname`).
-- **Preserved email/username login in SQLite (`database.js`):** Integrated `getUserByEmailOrName()` using parameterized SQLite lookups (`LOWER(TRIM(name)) = ?`).
+### Features & Seasonal Events
+- **New Year's Eve Countdown, Silvester Edition & Silvester Background (`index.html`, `css/style.css`, `js/app.js`):**
+  - **Silvester Countdown (25 Dec 2026–1 Jan 2027):** Starting **25 Dec 2026** (Europe/Berlin), the countdown to `1 Jan 2027 00:00:00` replaces the Christmas countdown in `#xmas-season-bar` (with a New Year celebration state on `1 Jan 2027`).
+  - **Silvester Edition & Background (29 Dec 2026–1 Jan 2027):** Activates the dedicated midnight/fireworks background (`theme-silvester-default`), animated sparkle/firework particles (`.wop-sparkle`), Silvester UI/lobby copy in DE/EN/NL, 12 Silvester wheel sectors, and 10 Silvester shop emotes (`🎆`–`🎈`).
+  - **Automatic reset on 2 Jan 2027:** As soon as `2 Jan 2027` starts, both the early-boot script in `index.html` and the live day-transition check automatically revert the app to the standard pre-Christmas version.
+
+### Bug Fixes & Improvements
+- **Persistent database recovery & username login (`database.js`, `server.js`, `js/app.js`, `.gitignore`):**
+  - Added disk-backed JSON store persistence (`.data/wop-store.json` via `loadStoreFromDisk()`, `persistStoreSync()`, and `schedulePersist()`) so accounts and game progress survive server restarts.
+  - Improved username sign-in (`getUsersByEmailOrName()`): disambiguates duplicate usernames by matching password hash (or returns a targeted email-prompt conflict when ambiguous).
+- **Privacy Policy & Rules updated (`datenschutz.html`, `regelwerk.html`):**
+  - Updated across DE/EN/NL to reflect the persistent server database, email/username login, player reports, ban appeals, admin applications, and Christmas/Silvester seasonal editions & visual effect toggle.
 
 ### Misc
-- Version **2.0.91** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.91`; SW **`wop-party-v68`**.
+- Version **2.0.92** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.92`; SW **`wop-party-v69`**.
 
 ---
 

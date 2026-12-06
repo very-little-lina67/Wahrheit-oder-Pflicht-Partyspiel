@@ -5,16 +5,23 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
-## [2.0.91] - 2026-12-06
+## [2.0.92] - 2026-12-06
 
-### Bugfixes
-- **SQLite-databaseverbinding (`wop.sqlite`, WAL-modus) hersteld (`database.js`, `package.json`):**
-  - De tijdelijke in-memory opslag uit commit `a4bdb83` in `database.js` is weer vervangen door de persistente SQLite-verbinding (`sqlite3`, WAL-modus) en `"sqlite3": "^6.0.1"` is hersteld in `package.json`, zodat het Master-account, Admins en alle bestaande gebruikersaccounts weer uit `wop.sqlite` worden geladen.
-  - `DATABASE_PATH` wordt nu vóór het openen van de database via `dotenv` geladen en relatieve paden worden t.o.v. de projectmap (`__dirname`) opgelost.
-- **Inloggen met e-mail of gebruikersnaam in SQLite behouden (`database.js`):** `getUserByEmailOrName()` geïntegreerd met geparametriseerde SQLite-query (`LOWER(TRIM(name)) = ?`).
+### Nieuwe functies & seizoensevents
+- **Oudejaars-countdown, Oudejaarseditie & Oud-en-nieuw-achtergrond (`index.html`, `css/style.css`, `js/app.js`):**
+  - **Oudejaars-countdown (25-12-2026 t/m 01-01-2027):** Zodra **25-12-2026** (Europe/Berlin) begint, start precies op de plek van de kerstcountdown (`#xmas-season-bar`) de countdown tot `01-01-2027 00:00:00` (inclusief nieuwjaarsgroet op `01-01-2027`).
+  - **Oudejaarseditie & achtergrond (29-12-2026 t/m 01-01-2027):** Activeert de speciale middernacht-/vuurwerkachtergrond (`theme-silvester-default`), geanimeerde vonkjes (`.wop-sparkle`), oud-en-nieuwteksten in DE/EN/NL, 12 nieuwjaars-radsectoren en 10 oudejaars-emoji's (`🎆`–`🎈`).
+  - **Automatische terugkeer vanaf 02-01-2027:** Zodra `02-01-2027` aanbreekt, schakelt de app (zowel bij opstarten in `index.html` als live bij datumwissel) automatisch terug naar de normale standaardversie.
+
+### Bugfixes & verbeteringen
+- **Blijvend databaseherstel & inloggen met gebruikersnaam (`database.js`, `server.js`, `js/app.js`, `.gitignore`):**
+  - Persistente JSON-opslag op schijf (`.data/wop-store.json` via `loadStoreFromDisk()`, `persistStoreSync()` en `schedulePersist()`), zodat accounts en spelvoortgang behouden blijven na herstarts.
+  - Verbeterde login via gebruikersnaam (`getUsersByEmailOrName()`): herkent bij meerdere accounts met dezelfde naam het bijpassende wachtwoord (of vraagt gericht om het e-mailadres bij gelijke combinaties).
+- **Privacy & Regels bijgewerkt (`datenschutz.html`, `regelwerk.html`):**
+  - Bijgewerkt naar de actuele stand in DE/EN/NL (persistente serverdatabase, inloggen met e-mail of gebruikersnaam, meldingen, banbezwaren, admin-sollicitaties en de kerst-/oudejaarsedities inclusief effectenschakelaar).
 
 ### Overig
-- Versie **2.0.91** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.91`; SW **`wop-party-v68`**.
+- Versie **2.0.92** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.92`; SW **`wop-party-v69`**.
 
 ---
 

@@ -5,3 +5,5 @@ node_modules/
 *.sqlite-shm
 *.sqlite-wal
 .env
+.data/
+

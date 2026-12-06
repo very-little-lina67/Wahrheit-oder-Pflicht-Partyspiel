@@ -201,7 +201,7 @@
 
         <header>
             <h1 id="page-title">🔒 Datenschutzerklärung</h1>
-            <p id="page-sub">Wahrheit oder Pflicht – Multiplayer-Partyspiel (www.wop.omoflow.de) · Stand v2.0.91 (06.12.2026)</p>
+            <p id="page-sub">Wahrheit oder Pflicht – Multiplayer-Partyspiel (www.wop.omoflow.de) · Stand v2.0.92 (06.12.2026)</p>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
@@ -233,8 +233,8 @@
                     Diese Webanwendung ist ein Online-Partyspiel („Wahrheit oder Pflicht“). Zur Bereitstellung von Benutzerkonten, Multiplayer-Lobbys, Chat, Freundeslisten und Ranglisten verarbeiten wir:
                 </p>
                 <ul>
-                    <li><strong>Kontodaten:</strong> E-Mail-Adresse, Benutzername, Passwort-Hash (ausschließlich client- und serverseitig mit SHA-256 gehasht, niemals im Klartext), Benutzerrolle (`user`, `moderator`, `admin`, `master`), Verifizierungsstatus.</li>
-                    <li><strong>Spielstatistiken &amp; Inventar:</strong> Level, Erfahrungspunkte (XP), Coins, monatliche Coins, bestes Monatsergebnis, Login-Streak, Spiel-Streak, Advents-Claim-Datum, Errungenschaften (Badges), freigeschaltete Items/Themes/Emotes/Joker, Zähler für Wahrheiten und Pflichten, <strong>Gesamt-Spielzeit</strong> und <strong>Anzahl gespeicherter Spielsessions</strong>; bei Bedarf <strong>Spieler-Meldungen</strong> (Melder, Ziel, Grund, Details) und <strong>Bann-Einsprüche</strong> (Begründung, Abstimmungsergebnis von Admin/Master) (für die Anzeige der durchschnittlichen Spielzeit im Profil).</li>
+                    <li><strong>Kontodaten:</strong> E-Mail-Adresse, Benutzername (Anmeldung per E-Mail oder Benutzername möglich), Passwort-Hash (ausschließlich client- und serverseitig mit SHA-256 gehasht, niemals im Klartext), Benutzerrolle (`user`, `moderator`, `admin`, `master`), Verifizierungsstatus.</li>
+                    <li><strong>Spielstatistiken &amp; Inventar:</strong> Level, Erfahrungspunkte (XP), Coins, monatliche Coins, bestes Monatsergebnis, Login-Streak, Spiel-Streak, Advents-Claim-Datum, Errungenschaften (Badges), freigeschaltete Items/Themes/Emotes/Joker, Zähler für Wahrheiten und Pflichten, <strong>Gesamt-Spielzeit</strong> und <strong>Anzahl gespeicherter Spielsessions</strong> (für die Anzeige der durchschnittlichen Spielzeit im Profil); bei Bedarf <strong>Spieler-Meldungen</strong> (Melder, Ziel, Grund, Details), <strong>Bann-Einsprüche</strong> (Begründung, Abstimmungsergebnis von Admin/Master) sowie <strong>Admin-Bewerbungen</strong> (Bewerbungsantworten und Abstimmungsergebnis ohne Offenlegung von Wähler-E-Mails).</li>
                     <li><strong>Echtzeit- &amp; Sitzungsdaten:</strong> Online-Präsenz (`online`, `away`, `dnd`, `offline` über WebSocket), aktuelle Lobby-ID, temporäre Spielaktionen und Runden-Nachrichten.</li>
                     <li><strong>Freundesliste, Einladungen &amp; Direktnachrichten (DMs):</strong> Verknüpfungen befreundeter Spieler, offene Freundschaftsanfragen, Lobby-Einladungen sowie Chatverläufe zwischen zwei Nutzern.</li>
                     <li><strong>Feedback, Bewertungen &amp; Fehlerdiagnose:</strong> Freiwillig gesendetes Feedback und Sterne-Bewertungen. Bei Meldung eines technischen Fehlers (`bug`) werden automatisch Diagnose-Daten (erfasste Browser-Konsolenfehler, fehlgeschlagene HTTP-/Serverantworten, Laufzeitfehler, Browser-User-Agent, URL und aktueller Lobby-Code) ausschließlich zur Fehleranalyse an die Administratoren übermittelt.</li>
@@ -343,7 +343,7 @@
                                 <td><code>wop_snow_enabled_v1</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-opt">Optional / Komfort</span></td>
-                                <td>Speichert dauerhaft, ob saisonale Schneeflocken-Effekte ein- oder ausgeschaltet bleiben.</td>
+                                <td>Speichert dauerhaft, ob saisonale Schnee- und Silvester-Feuerwerkseffekte ein- oder ausgeschaltet bleiben.</td>
                                 <td>Bis Einwilligungs-Widerruf</td>
                             </tr>
                             <tr>
@@ -404,7 +404,7 @@
             <div class="card">
                 <h2>7. Hosting, Datensicherheit &amp; kein US-Cloud-Transfer</h2>
                 <p>
-                    Die gesamte Anwendung (Frontend, Backend, WebSockets und SQLite-Datenbank) wird auf einem <strong>eigenen Server in Deutschland</strong> betrieben. Die Übertragung erfolgt transportverschlüsselt über HTTPS/TLS bzw. WSS.
+                    Die gesamte Anwendung (Frontend, Backend, WebSockets und persistente Server-Datenbank) wird auf einem <strong>eigenen Server in Deutschland</strong> betrieben. Die Übertragung erfolgt transportverschlüsselt über HTTPS/TLS bzw. WSS.
                 </p>
                 <p>
                     Es findet <strong>keine Übertragung von Konto- oder Spieldaten an Drittanbieter-Cloud-Datenbanken (wie Google Firebase oder AWS)</strong> statt. Sämtliche Datenbank-Inhalte verbleiben unter unserer direkten Kontrolle in der Europäischen Union.
@@ -463,8 +463,8 @@
                     This web application is an online party game ("Truth or Dare"). To provide user accounts, multiplayer lobbies, chat, friends lists, and leaderboards, we process:
                 </p>
                 <ul>
-                    <li><strong>Account data:</strong> Email address, username, password hash (strictly SHA-256 hashed on client &amp; server, never in plain text), role (`user`, `moderator`, `admin`, `master`), verification status.</li>
-                    <li><strong>Game statistics &amp; inventory:</strong> Level, experience points (XP), coins, monthly coins, best monthly result, login streaks, game streaks, Advent claim date, badges, unlocked items/themes/emotes/jokers, truth and dare counters, <strong>total play time</strong> and <strong>number of saved play sessions</strong> (for average play time in the profile).</li>
+                    <li><strong>Account data:</strong> Email address, username (login via email or username supported), password hash (strictly SHA-256 hashed on client &amp; server, never in plain text), role (`user`, `moderator`, `admin`, `master`), verification status.</li>
+                    <li><strong>Game statistics &amp; inventory:</strong> Level, experience points (XP), coins, monthly coins, best monthly result, login streaks, game streaks, Advent claim date, badges, unlocked items/themes/emotes/jokers, truth and dare counters, <strong>total play time</strong> and <strong>number of saved play sessions</strong> (for average play time in the profile); where applicable, <strong>player reports</strong> (reporter, target, reason, details), <strong>ban appeals</strong> (statement, Admin/Master vote outcome) and <strong>admin applications</strong> (application answers and vote outcome without exposing voter emails).</li>
                     <li><strong>Real-time &amp; session data:</strong> Online presence (`online`, `away`, `dnd`, `offline` via WebSocket), active lobby ID, temporary in-game actions and round messages.</li>
                     <li><strong>Friends list, invites &amp; direct messages:</strong> Friend connections, pending friend requests, lobby invitations, and 1-on-1 chats.</li>
                     <li><strong>Feedback, ratings &amp; bug diagnostics:</strong> Voluntary feedback and star ratings. When reporting a technical bug (`bug`), diagnostic telemetry (recent browser console errors, failed HTTP/server responses, runtime errors, user-agent, URL, and active lobby code) is attached exclusively for administrators to troubleshoot issues.</li>
@@ -573,7 +573,7 @@
                                 <td><code>wop_snow_enabled_v1</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-opt">Optional / Comfort</span></td>
-                                <td>Persistently remembers whether seasonal snow animations are enabled or disabled.</td>
+                                <td>Persistently remembers whether seasonal snow and New Year's Eve firework animations are enabled or disabled.</td>
                                 <td>Until consent withdrawn</td>
                             </tr>
                             <tr>
@@ -632,7 +632,7 @@
             <div class="card">
                 <h2>7. Self-Hosted Server Infrastructure (No US Cloud Transfer)</h2>
                 <p>
-                    The entire service (frontend, backend, WebSockets, and SQLite database) is self-hosted on a <strong>dedicated server in Germany</strong> with TLS/HTTPS/WSS encryption. <strong>No account or game data is transferred to external US cloud databases (such as Google Firebase or AWS)</strong>.
+                    The entire service (frontend, backend, WebSockets, and persistent server database) is self-hosted on a <strong>dedicated server in Germany</strong> with TLS/HTTPS/WSS encryption. <strong>No account or game data is transferred to external US cloud databases (such as Google Firebase or AWS)</strong>.
                 </p>
             </div>
 
@@ -675,8 +675,8 @@
                 <h2>2. Welke gegevens worden verwerkt?</h2>
                 <p>Voor het gebruik van het partyspel verwerken wij de volgende gegevens:</p>
                 <ul>
-                    <li><strong>Accountgegevens:</strong> e-mailadres, gebruikersnaam, wachtwoord-hash (uitsluitend met SHA-256 gehasht, nooit als leesbare tekst), gebruikersrol (`user`, `moderator`, `admin`, `master`), verificatiestatus.</li>
-                    <li><strong>Spelvoortgang &amp; inventaris:</strong> XP, level, munten, maandelijkse munten, beste maandresultaat, reeksen, adventsdatum, badges, jokers, shop-items, thema's, waarheid-/opdracht-tellers, <strong>totale speeltijd</strong> en <strong>aantal opgeslagen sessies</strong> (voor de gemiddelde speeltijd in het profiel).</li>
+                    <li><strong>Accountgegevens:</strong> e-mailadres, gebruikersnaam (inloggen via e-mail of gebruikersnaam mogelijk), wachtwoord-hash (uitsluitend met SHA-256 gehasht, nooit als leesbare tekst), gebruikersrol (`user`, `moderator`, `admin`, `master`), verificatiestatus.</li>
+                    <li><strong>Spelvoortgang &amp; inventaris:</strong> XP, level, munten, maandelijkse munten, beste maandresultaat, reeksen, adventsdatum, badges, jokers, shop-items, thema's, waarheid-/opdracht-tellers, <strong>totale speeltijd</strong> en <strong>aantal opgeslagen sessies</strong> (voor de gemiddelde speeltijd in het profiel); indien van toepassing <strong>spelersmeldingen</strong> (melder, doelwit, reden, details), <strong>banbezwaren</strong> (motivatie, stemuitslag van Admin/Master) en <strong>admin-sollicitaties</strong> (antwoorden en stemuitslag zonder stemmer-e-mailadres).</li>
                     <li><strong>Realtime &amp; communicatie:</strong> online-status (`online`, `away`, `dnd`, `offline`), actieve lobby, chatberichten (openbaar/privé), uitnodigingen en vriendschapsverzoeken.</li>
                     <li><strong>Feedback, beoordelingen &amp; foutdiagnose:</strong> vrijwillig verstuurde feedback en sterrenbeoordelingen. Bij het melden van een bug (`bug`) worden automatisch technische diagnosegegevens (consolefouten, mislukte HTTP-/serverantwoorden, runtimefouten, User-Agent, URL en lobbycode) meegestuurd zodat beheerders fouten kunnen oplossen.</li>
                     <li><strong>Technische gegevens &amp; serverlogs:</strong> IP-adres, tijdstip, browser-user-agent en opgevraagde URL in Nginx-serverlogs voor beveiliging en foutanalyse.</li>
@@ -780,7 +780,7 @@
                                 <td><code>wop_snow_enabled_v1</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-opt">Optioneel / Comfort</span></td>
-                                <td>Onthoudt blijvend of seizoensgebonden sneeuweffecten zijn ingeschakeld.</td>
+                                <td>Onthoudt blijvend of seizoensgebonden sneeuw- en oudejaarsvuurwerkeffecten zijn ingeschakeld.</td>
                                 <td>Tot intrekking toestemming</td>
                             </tr>
                             <tr>
@@ -839,7 +839,7 @@
             <div class="card">
                 <h2>7. Hosting &amp; gegevensopslag op eigen server (geen US-cloudtransfer)</h2>
                 <p>
-                    De gehele applicatie, SQLite-database en WebSockets draaien met TLS/HTTPS/WSS-versleuteling op een <strong>eigen server in Duitsland</strong>. Er worden geen account- of spelgegevens overgedragen aan Amerikaanse cloudproviders (zoals Firebase of AWS).
+                    De gehele applicatie, persistente serverdatabase en WebSockets draaien met TLS/HTTPS/WSS-versleuteling op een <strong>eigen server in Duitsland</strong>. Er worden geen account- of spelgegevens overgedragen aan Amerikaanse cloudproviders (zoals Firebase of AWS).
                 </p>
             </div>
 
@@ -865,7 +865,7 @@
         </footer>
     </div>
 
-    <script src="js/cookie-consent.js?v=2.0.91"></script>
+    <script src="js/cookie-consent.js?v=2.0.92"></script>
     <script>
         function setLang(lang) {
             const de = document.getElementById('content-de');
