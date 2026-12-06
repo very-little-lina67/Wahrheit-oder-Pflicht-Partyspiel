@@ -9,7 +9,7 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 
 ### Nieuwe functies & seizoensevents
 - **Kerstavond-special exclusief op 24-12-2026 (`database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
-  - **Ééndags-event (24-12-2026, Europe/Berlin):** Eenmalig kerstavondcadeau (`+150 XP`, `+100 munten`, `+1 Skip-Joker`, `+1 Force-Joker`, exclusieve badge `🎄 Heiligabend 2026`), feestelijke `.heiligabend-mode`-bannerknop en -modal, plus spelbonussen gedurende de hele dag (**2× XP** en **+5 bonusmunten** per opdracht in `addRewards()`, **+50 XP** i.p.v. +25 XP bij het rad van fortuin in `runWheelAnimation()`). Schakelt op `25-12-2026` automatisch weer uit.
+  - **Ééndags-event (24-12-2026, Europe/Berlin):** Eenmalig kerstavondcadeau, feestelijke `.heiligabend-mode`-bannerknop en -modal, plus spelbonussen gedurende de hele dag (**2× XP** en **+5 bonusmunten** per opdracht in `addRewards()`, **+50 XP** i.p.v. +25 XP bij het rad van fortuin in `runWheelAnimation()`). Schakelt op `25-12-2026` automatisch weer uit.
 - **Feedbackstatus „In behandeling“ & gebruikersmeldingen (`database.js`, `server.js`, `js/wop-socket-client.js`, `index.html`, `css/style.css`, `js/app.js`):**
   - Admins en Masters kunnen feedback zetten op **Open (`open`)**, **🛠️ In behandeling (`in_progress`)** of **✅ Afgerond (`resolved`)** en in het adminpaneel op status filteren.
   - Zodra feedback op `in_progress` wordt gezet, ontvangt de speler direct een melding (live WebSocket-toast, Web Push op de achtergrond en offline wachtrij bij het eerstvolgende inloggen).
