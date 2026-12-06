@@ -101,7 +101,7 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.join(__dirname, '.env') });
 dotenv.config();
 
-const PORT = parseInt(process.env.PORT, 10) || 3002;
+const PORT = parseInt(process.env.WOP_PORT || process.env.DEFAULT_APP_PORT, 10) || 3000;
 /** Zeitpunkt des letzten Server-/App-Starts (Prozessstart) */
 const SERVER_STARTED_AT = new Date();
 const SERVER_STARTED_AT_ISO = SERVER_STARTED_AT.toISOString();
@@ -336,13 +336,16 @@ function stripSensitiveUserFields(user) {
 
 /** Generischer SMTP-Mailversand (nodemailer + Direct-TLS Port 465 Fallback) */
 async function sendAppEmail({ toEmail, subject, text, html, logTag = '[MAIL]' }) {
-    const host = process.env.SMTP_HOST || 'mxe8db.netcup.net';
-    const user = process.env.SMTP_USER || 'no-reply@omoflow.de';
-    let pass = process.env.SMTP_PASS || 'F44l$66ee';
-    if (pass === 'F44l6ee') pass = 'F44l$66ee'; // Auto-Fix falls bash $6 als Variable geschluckt hat
-    const from = process.env.SMTP_FROM || `"Wahrheit oder Pflicht" <${user}>`;
+    const host = process.env.SMTP_HOST || '';
+    const user = process.env.SMTP_USER || '';
+    const pass = process.env.SMTP_PASS || '';
+    const from = process.env.SMTP_FROM || (user ? `"Wahrheit oder Pflicht" <${user}>` : '');
     const port = parseInt(process.env.SMTP_PORT || '465', 10);
     const secure = process.env.SMTP_SECURE === '1' || process.env.SMTP_SECURE === 'true' || port === 465;
+
+    if (!host || !user || !pass) {
+        return { sent: false, reason: 'smtp_not_configured' };
+    }
 
     // 1. Zuerst nodemailer versuchen (falls installiert)
     try {
@@ -523,7 +526,6 @@ app.use((req, res, next) => {
 // Sicherheits- & Cache-Header für Frontend & PWA
 app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     next();
 });
@@ -532,8 +534,8 @@ app.use((req, res, next) => {
 app.use(express.static(__dirname, {
     maxAge: '1h',
     setHeaders: (res, filePath) => {
-        if (filePath.endsWith('.html') || filePath.endsWith('sw.js')) {
-            // HTML & Service Worker nicht lange cachen
+        if (filePath.endsWith('.html') || filePath.endsWith('sw.js') || filePath.endsWith('.js') || filePath.endsWith('.css')) {
+            // HTML, JS, CSS & Service Worker stets revalidieren (keine veralteten Clients)
             res.setHeader('Cache-Control', 'no-cache, must-revalidate');
         }
     }
@@ -542,15 +544,16 @@ app.use(express.static(__dirname, {
 const server = http.createServer(app);
 const io = new Server(server, {
     cors: {
-        origin: '*',
-        methods: ['GET', 'POST']
+        origin: true,
+        methods: ['GET', 'POST'],
+        credentials: true
     },
-    // Mobile-freundlich: Tab im Hintergrund / kurze Netzaussetzer nicht sofort als tot werten
-    // Längere Intervalle reduzieren "timeout" / "websocket error" auf Android/5G spürbar
-    pingInterval: 30000,
-    pingTimeout: 60000,
+    // Optimierte Intervalle: hält Cloud-Run/Nginx-Proxys & mobile NAT-Verbindungen zuverlässig wach
+    pingInterval: 20000,
+    pingTimeout: 45000,
     connectTimeout: 45000,
     allowUpgrades: true,
+    httpCompression: false,
     perMessageDeflate: false
 });
 
@@ -639,7 +642,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.0.82',
+        version: '2.0.88',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -744,8 +747,9 @@ app.post('/api/auth/register', async (req, res) => {
         const role = isMasterEmail(cleanEmail) ? 'master' : 'user';
         const code = generateVerificationCode();
         const expires = verificationExpiryIso();
-        // Master-Accounts sofort verifiziert
-        const emailVerified = isMasterEmail(cleanEmail) ? 1 : 0;
+        const smtpConfigured = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+        // Master-Accounts sofort verifiziert; in Testumgebungen ohne SMTP ebenfalls direkt freischalten
+        const emailVerified = (isMasterEmail(cleanEmail) || !smtpConfigured) ? 1 : 0;
 
         const user = await createUser({
             email: cleanEmail,
@@ -1236,13 +1240,48 @@ app.get('/api/user/profile', async (req, res) => {
 app.post('/api/user/offline', async (req, res) => {
     try {
         let email = '';
+        let socketId = '';
         if (typeof req.body === 'string') {
-            try { email = JSON.parse(req.body).email; } catch (_) {}
-        } else if (req.body && req.body.email) {
-            email = req.body.email;
+            try {
+                const parsed = JSON.parse(req.body);
+                email = parsed.email || '';
+                socketId = parsed.socketId || '';
+            } catch (_) {}
+        } else if (req.body && typeof req.body === 'object') {
+            email = req.body.email || '';
+            socketId = req.body.socketId || '';
         }
         if (email) {
             const clean = String(email).trim().toLowerCase();
+            const cleanSocketId = String(socketId || '').trim();
+            const sockets = userSockets.get(clean);
+
+            // Nur den explizit meldenden Socket (beim Schließen/Unload) entfernen, NIEMALS aktive Sockets anderer/neuer Tabs killen!
+            if (sockets) {
+                if (cleanSocketId && sockets.has(cleanSocketId)) {
+                    sockets.delete(cleanSocketId);
+                    socketUsers.delete(cleanSocketId);
+                    const closingSocket = io.sockets.sockets.get(cleanSocketId);
+                    if (closingSocket && closingSocket.connected) {
+                        closingSocket.disconnect(false);
+                    }
+                }
+                for (const sId of Array.from(sockets)) {
+                    const s = io.sockets.sockets.get(sId);
+                    if (!s || !s.connected) {
+                        sockets.delete(sId);
+                        socketUsers.delete(sId);
+                    }
+                }
+                if (sockets.size === 0) {
+                    userSockets.delete(clean);
+                }
+            }
+
+            // Wenn noch mindestens ein aktiver Socket existiert (z. B. Reload oder zweiter Tab), bleibt der User online!
+            if (userSockets.has(clean) && userSockets.get(clean).size > 0) {
+                return res.json({ success: true, stillOnline: true });
+            }
 
             // Prüfen, ob der Nutzer Mitglied einer aktiven Spielrunde/Lobby ist
             let inActiveLobby = false;
@@ -1268,7 +1307,6 @@ app.post('/api/user/offline', async (req, res) => {
             }
 
             if (inActiveLobby) {
-                // Nutzer ist in einer aktiven Spielrunde – Socket NICHT killen und Lobby NICHT löschen!
                 await setOnlineStatus(clean, false, currentLobbyCode);
                 io.emit('social:presence', {
                     email: clean,
@@ -1277,15 +1315,6 @@ app.post('/api/user/offline', async (req, res) => {
                     currentLobby: currentLobbyCode
                 });
             } else {
-                const sockets = userSockets.get(clean);
-                if (sockets) {
-                    for (const sId of sockets) {
-                        socketUsers.delete(sId);
-                        const s = io.sockets.sockets.get(sId);
-                        if (s) s.disconnect(false);
-                    }
-                    userSockets.delete(clean);
-                }
                 await setOnlineStatus(clean, false, '');
                 io.emit('social:presence', {
                     email: clean,
@@ -1329,7 +1358,7 @@ app.get('/api/users/online', async (req, res) => {
                 // Manuell offline: nicht in der Online-Liste
                 if (status === 'offline') continue;
                 users.push({
-                    ...u,
+                    ...stripSensitiveUserFields(u),
                     isOnline: true,
                     presenceStatus: status
                 });
@@ -2469,6 +2498,30 @@ io.on('connection', (socket) => {
         });
     });
 
+    // Sauberer Logout auf bestehendem Socket (ohne Socket-Disconnect zu erzwingen)
+    socket.on('auth:logout', async (data) => {
+        const userInfo = socketUsers.get(socket.id);
+        const email = String((data && data.email) || (userInfo && userInfo.email) || '').trim().toLowerCase();
+        socketUsers.delete(socket.id);
+        if (!email) return;
+        socket.leave(`user:${email}`);
+        const sockets = userSockets.get(email);
+        if (sockets) {
+            sockets.delete(socket.id);
+            if (sockets.size === 0) {
+                userSockets.delete(email);
+                const liveLobby = findLiveLobbyForUser(email);
+                await setOnlineStatus(email, false, liveLobby || '').catch(() => {});
+                io.emit('social:presence', {
+                    email,
+                    isOnline: false,
+                    presenceStatus: 'offline',
+                    currentLobby: liveLobby || ''
+                });
+            }
+        }
+    });
+
     // Client meldet Änderung der Sichtbarkeit (App im Vordergrund vs. Hintergrund/Minimiert)
     socket.on('user:visibility', (data) => {
         const user = socketUsers.get(socket.id);
@@ -2804,7 +2857,7 @@ initializeDatabase().then(async () => {
     // Periodischer Bereinigungs-Sweep für getrennte / zombifizierte Sockets (alle 15 Sek.)
     setInterval(() => {
         for (const [email, socketIds] of userSockets.entries()) {
-            for (const sId of socketIds) {
+            for (const sId of Array.from(socketIds)) {
                 const s = io.sockets.sockets.get(sId);
                 if (!s || !s.connected) {
                     socketIds.delete(sId);
@@ -2813,12 +2866,13 @@ initializeDatabase().then(async () => {
             }
             if (socketIds.size === 0) {
                 userSockets.delete(email);
-                setOnlineStatus(email, false).catch(() => {});
+                const liveLobby = findLiveLobbyForUser(email);
+                setOnlineStatus(email, false, liveLobby || null).catch(() => {});
                 io.emit('social:presence', {
                     email,
                     isOnline: false,
                     presenceStatus: 'offline',
-                    currentLobby: ''
+                    currentLobby: liveLobby || ''
                 });
             }
         }

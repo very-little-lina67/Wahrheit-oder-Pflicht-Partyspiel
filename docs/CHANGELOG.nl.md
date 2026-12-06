@@ -5,6 +5,35 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.0.88] - 2026-12-06
+
+### Bugfixes
+- **WebSocket-verbreking (`io server disconnect`) opgelost (`js/wop-socket-client.js`, `server.js`, `js/app.js`):**
+  - `pagehide`-offlinebeacon stuurt nu specifiek de eigen `socketId` mee en slaat `bfcache`-freeze (`event.persisted`) over, zodat herladen of extra tabbladen geen actieve verbindingen meer sluiten.
+  - `/api/user/offline` verwijdert alleen de gemelde socket en houdt de gebruiker online zolang er andere actieve sockets bestaan.
+  - `updateOnlineStatus(false)` meldt bij uitloggen netjes af via `auth:logout` in plaats van opnieuw `auth:identify` te sturen; de periodieke socket-opschoning behoudt lopende lobby's.
+- **WebSocket `transport error` & verbindingsstabiliteit (`js/wop-socket-client.js`, `server.js`):**
+  - Server gebruikt snellere keepalive (`pingInterval: 20000`, `pingTimeout: 45000`), `httpCompression: false` en CORS-credentials (`credentials: true`); `.js`/`.css`-bestanden worden met `Cache-Control: no-cache, must-revalidate` geserveerd.
+  - Client gebruikt `withCredentials: true`, vangt `upgradeError` en herhaalde `websocket`-verbindings-/transportfouten automatisch op met HTTP long-polling en voorkomt onnodige waarschuwingen bij automatisch opnieuw verbinden.
+- **Beveiliging (`/api/users/online`):** Gevoelige gebruikersvelden worden via `stripSensitiveUserFields()` verwijderd.
+
+### Overig
+- Versie **2.0.88** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.88`; SW **`wop-party-v65`**.
+
+---
+
+
+## [2.0.87] - 2026-12-06
+
+### Verbeteringen
+- **Taalkeuze-label geünificeerd (`index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`):** De Nederlandse taaloptie heet in alle taalselectors en taalknoppen nu overal **`🇳🇱 Netherlands`** (voorheen `🇳🇱 Nederlands`).
+
+### Overig
+- Versie **2.0.87** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.87`; SW **`wop-party-v63`**.
+
+---
+
+
 ## [2.0.86] - 2026-12-05
 
 ### Bugfixes

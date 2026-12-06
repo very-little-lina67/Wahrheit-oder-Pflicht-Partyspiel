@@ -5,6 +5,35 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.0.88] - 2026-12-06
+
+### Bug Fixes
+- **WebSocket-Trennung (`io server disconnect`) behoben (`js/wop-socket-client.js`, `server.js`, `js/app.js`):**
+  - `pagehide`-Offline-Beacon übermittelt nun gezielt die eigene `socketId` und überspringt `bfcache`-Freeze (`event.persisted`), sodass Reloads oder parallele Tabs keine aktiven Verbindungen mehr schließen.
+  - `/api/user/offline` entfernt ausschließlich den gemeldeten Socket und hält den Benutzer online, solange weitere aktive Sockets bestehen.
+  - `updateOnlineStatus(false)` meldet beim Ausloggen sauber über `auth:logout` ab statt erneut `auth:identify` auszulösen; der periodische Socket-Bereinigungs-Sweep behält laufende Lobbys bei.
+- **WebSocket `transport error` & Verbindungsstabilität (`js/wop-socket-client.js`, `server.js`):**
+  - Socket.IO-Server nutzt kürzeres Keepalive (`pingInterval: 20000`, `pingTimeout: 45000`), `httpCompression: false` sowie CORS-Credentials (`credentials: true`); `.js`/`.css`-Dateien werden mit `Cache-Control: no-cache, must-revalidate` ausgeliefert.
+  - Client aktiviert `withCredentials: true`, fängt `upgradeError` sowie wiederholte `websocket`-Verbindungs-/Transportfehler automatisch auf HTTP-Long-Polling auf und unterdrückt irreführende Warnungen bei automatischem Reconnect.
+- **Sicherheit (`/api/users/online`):** Sensible Benutzerfelder werden vor der Ausgabe über `stripSensitiveUserFields()` entfernt.
+
+### Misc
+- Version **2.0.88** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.88`; SW **`wop-party-v65`**.
+
+---
+
+
+## [2.0.87] - 2026-12-06
+
+### Improvements
+- **Sprachauswahl vereinheitlicht (`index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`):** Die niederländische Sprachoption heißt in allen Sprachauswahl-Menüs und -Buttons nun einheitlich **`🇳🇱 Netherlands`** (zuvor `🇳🇱 Nederlands`).
+
+### Misc
+- Version **2.0.87** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.87`; SW **`wop-party-v63`**.
+
+---
+
+
 ## [2.0.86] - 2026-12-05
 
 ### Bug Fixes

@@ -1,6 +1,33 @@
 # Changelog: Truth or Dare
 
 
+## [2.0.88] - 2026-12-06
+
+### Bug Fixes
+- **Fixed `io server disconnect` WebSocket drops (`js/wop-socket-client.js`, `server.js`, `js/app.js`):**
+  - `pagehide` offline beacon now sends the current `socketId` and skips `bfcache` freeze (`event.persisted`) so reloads and parallel tabs no longer kill active connections.
+  - `/api/user/offline` only closes the reporting socket and keeps the user online while other active sockets remain.
+  - `updateOnlineStatus(false)` cleanly signs off via `auth:logout` instead of re-emitting `auth:identify`; the periodic socket cleanup sweep preserves active lobbies.
+- **Fixed WebSocket `transport error` & connection stability (`js/wop-socket-client.js`, `server.js`):**
+  - Server configured with shorter keepalive (`pingInterval: 20000`, `pingTimeout: 45000`), `httpCompression: false`, and CORS credentials (`credentials: true`); `.js`/`.css` assets now use `Cache-Control: no-cache, must-revalidate`.
+  - Client sends `withCredentials: true`, handles `upgradeError` and repeated `websocket` transport/connect errors by falling back smoothly to HTTP long-polling, and avoids noisy warnings on automatic reconnects.
+- **Security (`/api/users/online`):** Sensitive user fields are stripped via `stripSensitiveUserFields()` before returning online users.
+
+### Misc
+- Version **2.0.88** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.88`; SW **`wop-party-v65`**.
+
+---
+
+## [2.0.87] - 2026-12-06
+
+### Improvements
+- **Unified language selector label (`index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`):** Renamed the Dutch language option across all language selectors and switches from `🇳🇱 Nederlands` to **`🇳🇱 Netherlands`**.
+
+### Misc
+- Version **2.0.87** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.87`; SW **`wop-party-v63`**.
+
+---
+
 ## [2.0.86] - 2026-12-05
 
 ### Bug Fixes

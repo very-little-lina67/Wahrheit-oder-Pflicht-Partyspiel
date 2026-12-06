@@ -3233,10 +3233,14 @@ let truthCount = 0;
         async function updateOnlineStatus(status) {
             if (!myEmail) return;
             try {
-                if (window.wopIdentify) {
-                    window.wopIdentify(myEmail, myName, activeLobbyCode || "");
-                    try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
-                    try { if (typeof checkAdventReward === "function") checkAdventReward(); } catch (_) {}
+                if (status) {
+                    if (window.wopIdentify) {
+                        window.wopIdentify(myEmail, myName, activeLobbyCode || "");
+                        try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
+                        try { if (typeof checkAdventReward === "function") checkAdventReward(); } catch (_) {}
+                    }
+                } else if (window.wopDeidentify) {
+                    window.wopDeidentify(myEmail);
                 }
                 // Manuelles Offline bleibt offline, auch bei Heartbeat
                 const effectiveOnline = myPresenceStatus === "offline" ? false : !!status;

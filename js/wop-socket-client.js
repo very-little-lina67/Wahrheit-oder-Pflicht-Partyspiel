@@ -18,12 +18,14 @@
                 path: "/socket.io/",
                 transports: ["polling", "websocket"],
                 upgrade: true,
+                rememberUpgrade: false,
+                withCredentials: true,
                 reconnection: true,
                 reconnectionAttempts: Infinity,
-                reconnectionDelay: 1000,
-                reconnectionDelayMax: 20000,
-                randomizationFactor: 0.5,
-                // Längere Timeouts: mobile Netze (Android/5G) droppen sonst oft mit "timeout"
+                reconnectionDelay: 800,
+                reconnectionDelayMax: 15000,
+                randomizationFactor: 0.4,
+                // Längere Timeouts: mobile Netze (Android/5G) & Cloud-Proxys droppen sonst oft mit "timeout"
                 timeout: 45000,
                 forceNew: false,
                 // Bei HTTPS immer wss nutzen
@@ -34,9 +36,47 @@
             let blockedByAuthKick = false;
             let transportErrorTimes = [];
             let pollingFallbackActive = false;
+            let lastTransport = "polling";
+            let consecutiveConnectErrors = 0;
+
+            const activatePollingFallback = (sourceLabel) => {
+                if (pollingFallbackActive) return;
+                pollingFallbackActive = true;
+                if (socket && socket.io && socket.io.opts) {
+                    socket.io.opts.transports = ["polling"];
+                    socket.io.opts.upgrade = false;
+                }
+                console.info("🔄 WebSocket-Upgrade nicht stabil (" + sourceLabel + ") – nutze stabil HTTP Long-Polling.");
+            };
+
+            const attachEngineListeners = () => {
+                try {
+                    const engine = socket && socket.io && socket.io.engine;
+                    if (!engine || engine.__wopBound) return;
+                    engine.__wopBound = true;
+                    lastTransport = (engine.transport && engine.transport.name) || lastTransport;
+                    engine.on("upgrade", (transport) => {
+                        lastTransport = (transport && transport.name) || "websocket";
+                    });
+                    engine.on("upgradeError", () => {
+                        // Upgrade fehlgeschlagen -> ruhig auf polling bleiben, kein harter Abbruch
+                        if (!document.hidden && navigator.onLine !== false) {
+                            const now = Date.now();
+                            transportErrorTimes.push(now);
+                            transportErrorTimes = transportErrorTimes.filter(ts => (now - ts) < 45000);
+                            if (transportErrorTimes.length >= 2) {
+                                activatePollingFallback("upgradeError");
+                            }
+                        }
+                    });
+                } catch (_) {}
+            };
 
             socket.on("connect", () => {
+                consecutiveConnectErrors = 0;
+                attachEngineListeners();
                 const transportName = (socket.io && socket.io.engine && socket.io.engine.transport && socket.io.engine.transport.name) || "?";
+                lastTransport = transportName;
                 console.log("✅ WebSocket verbunden mit WOP-Server [ID:", socket.id, "| Transport:", transportName + "]");
                 const email = (pendingIdentify && pendingIdentify.email) || localStorage.getItem("wop_user_email_v6");
                 const name = (pendingIdentify && pendingIdentify.name) || localStorage.getItem("wop_user_name_v6");
@@ -104,17 +144,23 @@
             window.addEventListener("focus", reportVisibility);
             window.addEventListener("pageshow", reportVisibility);
 
-            // Bei Schließen / Taskwechsel Offline-Beacon senden (NUR wenn nicht in einer aktiven Lobby)
-            window.addEventListener("pagehide", () => {
+            let serverDisconnectTimes = [];
+
+            // Bei Schließen / Taskwechsel Offline-Beacon senden (NUR wenn nicht in einer aktiven Lobby und kein bfcache)
+            window.addEventListener("pagehide", (event) => {
+                if (event && event.persisted) {
+                    return;
+                }
                 const currentLobby = window.activeLobbyCode || "";
                 if (currentLobby) {
                     // Spieler ist in einer aktiven Spielrunde! Kein hartes Offline-Signal senden
                     return;
                 }
-                const email = (typeof window !== "undefined" && window.myEmail) || localStorage.getItem("wop_user_email_v6");
+                const email = (typeof myEmail !== "undefined" && myEmail) || (typeof window !== "undefined" && window.myEmail) || localStorage.getItem("wop_user_email_v6");
+                const socketId = (socket && socket.id) ? socket.id : "";
                 if (email && navigator.sendBeacon) {
                     try {
-                        const blob = new Blob([JSON.stringify({ email })], { type: "application/json" });
+                        const blob = new Blob([JSON.stringify({ email, socketId })], { type: "application/json" });
                         navigator.sendBeacon("/api/user/offline", blob);
                     } catch (_) {}
                 }
@@ -127,54 +173,84 @@
             });
 
             socket.on("disconnect", (reason) => {
-                console.warn("⚠️ WebSocket getrennt:", reason);
-
                 // Bei wiederholtem transport error (z. B. instabiler WebSocket-Upgrade über Proxy/Mobilfunk)
                 // für diese Sitzung sauber auf HTTP Long-Polling zurückfallen, damit keine Endlosschleife entsteht.
-                if (reason === "transport error" && !pollingFallbackActive) {
-                    const now = Date.now();
-                    transportErrorTimes.push(now);
-                    transportErrorTimes = transportErrorTimes.filter(ts => (now - ts) < 25000);
-                    if (transportErrorTimes.length >= 2) {
-                        pollingFallbackActive = true;
-                        if (socket && socket.io && socket.io.opts) {
-                            socket.io.opts.transports = ["polling"];
-                            socket.io.opts.upgrade = false;
+                if (reason === "transport error") {
+                    const isActiveForeground = (typeof document === "undefined" || !document.hidden) && (typeof navigator === "undefined" || navigator.onLine !== false);
+                    if (!pollingFallbackActive && isActiveForeground && lastTransport === "websocket") {
+                        const now = Date.now();
+                        transportErrorTimes.push(now);
+                        transportErrorTimes = transportErrorTimes.filter(ts => (now - ts) < 45000);
+                        if (transportErrorTimes.length >= 2) {
+                            activatePollingFallback("transport error");
                         }
-                        console.warn("⚠️ WebSocket-Upgrade instabil (transport error) – wechsle für diese Sitzung stabil auf HTTP Long-Polling.");
                     }
+                    console.info("🔄 WebSocket-Verbindung nach Transport-Unterbrechung wird neu aufgebaut...");
+                    return;
                 }
 
                 // Bei "io server disconnect" stoppt Socket.IO den Auto-Reconnect absichtlich ->
-                // nur dann einmalig neu verbinden, wenn kein Account-Bann/Löschung vorliegt.
-                // Bei "transport close", "ping timeout" und "transport error" übernimmt Socket.IO
-                // den automatischen Backoff-Reconnect selbst (kein zusätzlicher manueller socket.connect()!).
-                if (reason === "io server disconnect" && !blockedByAuthKick) {
+                // sauber neu verbinden, wenn kein Account-Bann/Löschung vorliegt.
+                if (reason === "io server disconnect") {
+                    if (blockedByAuthKick) {
+                        console.warn("⚠️ WebSocket getrennt:", reason);
+                        return;
+                    }
+                    const now = Date.now();
+                    serverDisconnectTimes.push(now);
+                    serverDisconnectTimes = serverDisconnectTimes.filter(ts => (now - ts) < 20000);
+                    if (serverDisconnectTimes.length >= 2) {
+                        console.warn("⚠️ WebSocket getrennt:", reason);
+                    } else {
+                        console.info("🔄 WebSocket wird neu verbunden:", reason);
+                    }
+                    const retryDelay = Math.min(5000, 500 * serverDisconnectTimes.length);
                     setTimeout(() => {
                         if (socket && !socket.connected && !socket.active && !blockedByAuthKick) {
                             socket.connect();
                         }
-                    }, 1500);
+                    }, retryDelay);
+                    return;
+                }
+
+                if (reason !== "io client disconnect") {
+                    console.info("ℹ️ WebSocket getrennt:", reason);
                 }
             });
 
             let _lastWsErrLog = 0;
             socket.on("connect_error", (err) => {
-                console.warn("WebSocket Verbindungsfehler:", err.message);
-                const now = Date.now();
-                // Max. 1 Eintrag / 30s – kein Spam im Feedback
-                if (window.__wopServerErrors && (now - _lastWsErrLog > 30000)) {
-                    _lastWsErrLog = now;
-                    window.__wopServerErrors.push({
-                        url: (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/socket.io/",
-                        method: "WS",
-                        status: 0,
-                        statusText: "WebSocket Connect Error",
-                        error: err.message || "connect_error",
-                        at: new Date().toISOString(),
-                        timestamp: now
-                    });
-                    if (window.__wopServerErrors.length > 30) window.__wopServerErrors.shift();
+                consecutiveConnectErrors += 1;
+                const msg = (err && err.message) ? String(err.message) : "connect_error";
+                const isWsTransportErr = /websocket/i.test(msg);
+                const isActiveForeground = (typeof document === "undefined" || !document.hidden) && (typeof navigator === "undefined" || navigator.onLine !== false);
+                if (isWsTransportErr && !pollingFallbackActive && isActiveForeground) {
+                    const now = Date.now();
+                    transportErrorTimes.push(now);
+                    transportErrorTimes = transportErrorTimes.filter(ts => (now - ts) < 45000);
+                    if (transportErrorTimes.length >= 2) {
+                        activatePollingFallback("connect_error");
+                    }
+                }
+                if (consecutiveConnectErrors >= 2) {
+                    console.warn("WebSocket Verbindungsfehler:", msg);
+                    const now = Date.now();
+                    // Max. 1 Eintrag / 30s – kein Spam im Feedback
+                    if (window.__wopServerErrors && (now - _lastWsErrLog > 30000)) {
+                        _lastWsErrLog = now;
+                        window.__wopServerErrors.push({
+                            url: (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/socket.io/",
+                            method: "WS",
+                            status: 0,
+                            statusText: "WebSocket Connect Error",
+                            error: msg,
+                            at: new Date().toISOString(),
+                            timestamp: now
+                        });
+                        if (window.__wopServerErrors.length > 30) window.__wopServerErrors.shift();
+                    }
+                } else {
+                    console.info("🔄 WebSocket Neuverbindung läuft (" + msg + ")...");
                 }
             });
         } else {
@@ -201,10 +277,17 @@
         }
     };
 
+    window.wopDeidentify = function(email) {
+        pendingIdentify = null;
+        if (socket && socket.connected) {
+            socket.emit("auth:logout", { email: email || "" });
+        }
+    };
+
     // Periodischer Heartbeat hält Socket-Status und In-App-Aktivität auf dem Server synchron
     setInterval(() => {
         if (socket && socket.connected) {
-            const email = (typeof myEmail !== "undefined" && myEmail) || localStorage.getItem("wop_user_email_v6");
+            const email = (typeof myEmail !== "undefined" && myEmail) || (typeof window !== "undefined" && window.myEmail) || localStorage.getItem("wop_user_email_v6");
             if (email) {
                 socket.emit("user:heartbeat", {
                     email,

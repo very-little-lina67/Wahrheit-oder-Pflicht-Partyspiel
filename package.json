@@ -1,12 +1,14 @@
 {
   "name": "wahrheit-oder-pflicht-partyspiel",
-  "version": "2.0.86",
+  "version": "2.0.88",
   "description": "Wahrheit oder Pflicht Partyspiel mit Themes und Echtzeit-Multiplayer",
   "main": "server.js",
   "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
+    "start": "PORT=3000 node server.js",
+    "dev": "PORT=3000 node server.js",
+    "build": "node --check server.js && node --check database.js",
+    "lint": "node --check server.js && node --check database.js && node --check js/wop-socket-client.js && node --check js/app.js",
     "build:sileo": "esbuild src/sileo-entry.js --bundle --minify --format=iife --outfile=js/sileo-bundle.js",
     "migrate:firebase": "node scripts/migrate-from-firebase.js"
   },
@@ -26,7 +28,6 @@
     "express": "^4.21.2",
     "nodemailer": "^10.3.1",
     "socket.io": "^4.8.1",
-    "sqlite3": "^6.0.1",
     "web-push": "^3.6.7"
   }
 }
