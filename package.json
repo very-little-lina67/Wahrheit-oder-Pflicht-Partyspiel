@@ -5,8 +5,8 @@
   "main": "server.js",
   "type": "module",
   "scripts": {
-    "start": "PORT=3000 node server.js",
-    "dev": "PORT=3000 node server.js",
+    "start": "node server.js",
+    "dev": "node server.js",
     "build": "node --check server.js && node --check database.js",
     "lint": "node --check server.js && node --check database.js && node --check js/wop-socket-client.js && node --check js/app.js",
     "build:sileo": "esbuild src/sileo-entry.js --bundle --minify --format=iife --outfile=js/sileo-bundle.js",

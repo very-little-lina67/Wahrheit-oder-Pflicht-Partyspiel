@@ -11,7 +11,8 @@ module.exports = {
       node_args: '--max-old-space-size=512',
       env: {
         NODE_ENV: 'production',
-        PORT: 3002
+        PORT: 3002,
+        WOP_PORT: 3002
       }
     }
   ]

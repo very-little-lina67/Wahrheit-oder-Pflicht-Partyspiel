@@ -101,7 +101,16 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.join(__dirname, '.env') });
 dotenv.config();
 
-const PORT = parseInt(process.env.WOP_PORT || process.env.DEFAULT_APP_PORT, 10) || 3000;
+const isNginxProxyPortCollision = Boolean(
+    process.env.NGINX_PORT && process.env.PORT && process.env.PORT === process.env.NGINX_PORT
+);
+const PORT = parseInt(
+    process.env.WOP_PORT
+    || (isNginxProxyPortCollision ? process.env.DEFAULT_APP_PORT : process.env.PORT)
+    || process.env.DEFAULT_APP_PORT
+    || 3000,
+    10
+);
 /** Zeitpunkt des letzten Server-/App-Starts (Prozessstart) */
 const SERVER_STARTED_AT = new Date();
 const SERVER_STARTED_AT_ISO = SERVER_STARTED_AT.toISOString();
