@@ -5,6 +5,20 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.0.89] - 2026-12-06
+
+### Bug Fixes
+- **502 Bad Gateway unter Nginx/PM2 behoben (`server.js`, `package.json`, `ecosystem.config.cjs`):**
+  - `server.js` wertet `process.env.PORT` (z. B. `3002` im Produktivbetrieb hinter Nginx auf Ubuntu) nun wieder regulär aus und weicht nur noch bei direkter Port-Kollision mit `NGINX_PORT` auf `DEFAULT_APP_PORT` aus.
+  - Hartes `PORT=3000` aus den `start`-/`dev`-Skripten in `package.json` entfernt, sodass `.env` und PM2-Umgebungsvariablen korrekt greifen.
+  - `ecosystem.config.cjs` setzt für PM2 nun zusätzlich `WOP_PORT: 3002` neben `PORT: 3002`.
+
+### Misc
+- Version **2.0.89** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.89`; SW **`wop-party-v66`**.
+
+---
+
+
 ## [2.0.88] - 2026-12-06
 
 ### Bug Fixes

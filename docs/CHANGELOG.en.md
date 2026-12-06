@@ -1,6 +1,19 @@
 # Changelog: Truth or Dare
 
 
+## [2.0.89] - 2026-12-06
+
+### Bug Fixes
+- **Fixed Nginx/PM2 502 Bad Gateway (`server.js`, `package.json`, `ecosystem.config.cjs`):**
+  - `server.js` now respects `process.env.PORT` (e.g. `3002` behind Nginx on Ubuntu) and only falls back to `DEFAULT_APP_PORT` when `PORT` collides with `NGINX_PORT`.
+  - Removed hardcoded `PORT=3000` from `package.json` `start`/`dev` scripts so `.env` and PM2 port settings apply properly.
+  - Added `WOP_PORT: 3002` alongside `PORT: 3002` in `ecosystem.config.cjs`.
+
+### Misc
+- Version **2.0.89** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.89`; SW **`wop-party-v66`**.
+
+---
+
 ## [2.0.88] - 2026-12-06
 
 ### Bug Fixes
