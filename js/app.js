@@ -3015,7 +3015,7 @@ let truthCount = 0;
         }
 
         async function loadUserDataFromCloud() {
-            if (!myEmail) return;
+            if (!myEmail) return false;
             try {
                 let docRef = db.collection("users").doc(myEmail);
                 let doc = await docRef.get();
@@ -3083,8 +3083,8 @@ let truthCount = 0;
                     try { updateThemeShopButtons(); } catch (_) {}
                 } else {
                     console.warn("Benutzerdaten nicht gefunden - Logout.");
-                    logoutUser();
-                    return;
+                    await logoutUser();
+                    return false;
                 }
                 calculateLevel();
                 const badgesBefore = (unlockedBadges || []).slice().sort().join("|");
@@ -3105,8 +3105,10 @@ let truthCount = 0;
                 }
                 checkAdminPermissions();
                 startOnlineHeartbeat();
+                return true;
             } catch (e) {
                 console.error("Fehler beim Laden aus Cloud:", e);
+                return false;
             }
         }
 
@@ -5052,9 +5054,9 @@ let truthCount = 0;
             const confEl = document.getElementById("pw-confirm");
             const btn = document.getElementById("ui-pw-save-btn");
 
-            const currentPass = curEl ? curEl.value : "";
-            const newPass = newEl ? newEl.value : "";
-            const confirmPass = confEl ? confEl.value : "";
+            const currentPass = curEl ? curEl.value.trim() : "";
+            const newPass = newEl ? newEl.value.trim() : "";
+            const confirmPass = confEl ? confEl.value.trim() : "";
 
             if (!currentPass || !newPass || !confirmPass) {
                 setPasswordChangeStatus(t.pwErrEmpty || "Bitte alle drei Passwort-Felder ausfüllen.", "error");
@@ -5422,45 +5424,77 @@ let truthCount = 0;
             const savedEmail = localStorage.getItem("wop_user_email_v6");
             const savedName = localStorage.getItem("wop_user_name_v6");
 
+            // Enter-Taste in Login/Registrierung-Feldern unterstützen
+            const authEmailEl = document.getElementById("auth-email");
+            const authUserEl = document.getElementById("auth-username");
+            const authPassEl = document.getElementById("auth-password");
+            if (authEmailEl) {
+                authEmailEl.addEventListener("keydown", (ev) => {
+                    if (ev.key === "Enter") {
+                        ev.preventDefault();
+                        if (authPassEl) authPassEl.focus();
+                    }
+                });
+            }
+            if (authUserEl) {
+                authUserEl.addEventListener("keydown", (ev) => {
+                    if (ev.key === "Enter") {
+                        ev.preventDefault();
+                        if (authPassEl) authPassEl.focus();
+                    }
+                });
+            }
+            if (authPassEl) {
+                authPassEl.addEventListener("keydown", (ev) => {
+                    if (ev.key === "Enter") {
+                        ev.preventDefault();
+                        const hasUsername = Boolean(authUserEl && authUserEl.value.trim());
+                        if (hasUsername) registerUser();
+                        else loginUser();
+                    }
+                });
+            }
+
             if (savedEmail && savedName) {
                 myEmail = savedEmail;
                 myName = savedName;
-                await loadUserDataFromCloud();
-                // Lobby-Session VOR showLoggedInState prüfen – sonst blinkt „Lobby erstellen“
-                const savedLobby = getSavedLobbySession();
-                if (savedLobby && savedLobby.code) {
-                    activeLobbyCode = String(savedLobby.code).toLowerCase();
-                    window.activeLobbyCode = activeLobbyCode;
-                    isHost = savedLobby.role === "host";
-                    isSpectator = !!savedLobby.isSpectator || savedLobby.role === "spectator";
-                    restoringLobby = true;
-                    if (savedLobby.gameStarted) {
-                        gameStarted = true;
-                        gamePhase = savedLobby.phase || "wop";
+                const loaded = await loadUserDataFromCloud();
+                if (loaded) {
+                    // Lobby-Session VOR showLoggedInState prüfen – sonst blinkt „Lobby erstellen“
+                    const savedLobby = getSavedLobbySession();
+                    if (savedLobby && savedLobby.code) {
+                        activeLobbyCode = String(savedLobby.code).toLowerCase();
+                        window.activeLobbyCode = activeLobbyCode;
+                        isHost = savedLobby.role === "host";
+                        isSpectator = !!savedLobby.isSpectator || savedLobby.role === "spectator";
+                        restoringLobby = true;
+                        if (savedLobby.gameStarted) {
+                            gameStarted = true;
+                            gamePhase = savedLobby.phase || "wop";
+                        }
+                        try {
+                            document.getElementById("setup")?.classList.add("hidden");
+                            document.getElementById("auth-modal")?.classList.add("hidden");
+                        } catch (_) {}
                     }
+                    showLoggedInState();
+                    listenForInvitations();
+                    listenForDirectMessages();
+                    refreshDmUnreadCount();
+                    try { updateNotifSettingsUI(); } catch (e) {}
+                    loadFriendsData();
+                    listenForFriendRequests();
+
+                    if (savedLobby && savedLobby.code) {
+                        try { restoreLobbyChat(activeLobbyCode); } catch (_) {}
+                        setTimeout(() => reconnectLobby(), 250);
+                    }
+
                     try {
-                        document.getElementById("setup")?.classList.add("hidden");
-                        document.getElementById("auth-modal")?.classList.add("hidden");
-                    } catch (_) {}
-                }
-                showLoggedInState();
-                startOnlineHeartbeat();
-                listenForInvitations();
-                listenForDirectMessages();
-                refreshDmUnreadCount();
-                try { updateNotifSettingsUI(); } catch (e) {}
-                loadFriendsData();
-                listenForFriendRequests();
-
-                if (savedLobby && savedLobby.code) {
-                    try { restoreLobbyChat(activeLobbyCode); } catch (_) {}
-                    setTimeout(() => reconnectLobby(), 250);
-                }
-
-                try {
-                    restoreActivePage();
-                } catch (e) {
-                    console.warn("restoreActivePage Fehler:", e);
+                        restoreActivePage();
+                    } catch (e) {
+                        console.warn("restoreActivePage Fehler:", e);
+                    }
                 }
             }
 
@@ -5558,9 +5592,9 @@ let truthCount = 0;
                     return;
                 }
 
-                myEmail = email;
-                myName = username;
-                myRole = resolveRole(email, "user");
+                myEmail = (regData.user && regData.user.email) ? regData.user.email : email;
+                myName = (regData.user && regData.user.name) ? regData.user.name : username;
+                myRole = resolveRole(myEmail, (regData.user && regData.user.role) || "user");
 
                 if (regData.needsVerification) {
                     if (regData.mailSent === false) {
@@ -5570,7 +5604,7 @@ let truthCount = 0;
                             ? "Account aangemaakt, maar de verificatiemail kon niet worden verzonden. Tik op code opnieuw verzenden of probeer het later opnieuw."
                             : "Account created, but the verification email could not be sent. Please tap resend code or try again later.");
                     }
-                    showEmailVerifyModal(email);
+                    showEmailVerifyModal(myEmail);
                     return;
                 }
 
@@ -5584,10 +5618,10 @@ let truthCount = 0;
                 userDataHydrated = true;
                 saveProgressBackup();
 
-                await loadUserDataFromCloud();
+                const loaded = await loadUserDataFromCloud();
+                if (!loaded) return;
                 alert(translations[currentLang]?.alertRegistered || "Erfolgreich registriert!");
                 showLoggedInState();
-                startOnlineHeartbeat();
                 listenForInvitations();
                 listenForDirectMessages();
                 refreshDmUnreadCount();
@@ -5715,10 +5749,10 @@ let truthCount = 0;
                     if (window.wopIdentify) window.wopIdentify(email, myName || "");
                     userDataHydrated = true;
                     saveProgressBackup();
-                    await loadUserDataFromCloud();
+                    const loaded = await loadUserDataFromCloud();
+                    if (!loaded) return;
                     alert(copy.verifiedOk);
                     showLoggedInState();
-                    startOnlineHeartbeat();
                     listenForInvitations();
                     listenForDirectMessages();
                     refreshDmUnreadCount();
@@ -5877,8 +5911,8 @@ let truthCount = 0;
             const t = translations[currentLang] || translations.de || {};
             const email = (document.getElementById("forgot-email")?.value || "").trim().toLowerCase();
             const code = (document.getElementById("forgot-code")?.value || "").trim();
-            const newPass = document.getElementById("forgot-new-pass")?.value || "";
-            const confirmPass = document.getElementById("forgot-confirm-pass")?.value || "";
+            const newPass = (document.getElementById("forgot-new-pass")?.value || "").trim();
+            const confirmPass = (document.getElementById("forgot-confirm-pass")?.value || "").trim();
             const btn = document.getElementById("ui-forgot-reset-btn");
 
             if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
@@ -6104,34 +6138,47 @@ let truthCount = 0;
 
 
 
+        let _loginInFlight = false;
         async function loginUser() {
-            const email = document.getElementById("auth-email").value.trim().toLowerCase();
+            if (_loginInFlight) return;
+            const rawIdentifier = document.getElementById("auth-email").value.trim().toLowerCase();
             const password = document.getElementById("auth-password").value.trim();
 
-            if (!email || !password) {
+            if (!rawIdentifier || !password) {
                 alert(translations[currentLang]?.alertEmailNamePass || "Bitte E-Mail und Passwort eingeben!");
                 return;
             }
+
+            _loginInFlight = true;
+            const btnReg = document.getElementById("ui-btn-register");
+            const btnLog = document.getElementById("ui-btn-login");
+            const prevLogText = btnLog ? btnLog.innerText : null;
+            if (btnLog) {
+                btnLog.disabled = true;
+                btnLog.innerText = currentLang === "de" ? "Logge ein..." : currentLang === "nl" ? "Inloggen..." : "Logging in...";
+            }
+            if (btnReg) btnReg.disabled = true;
 
             try {
                 const hashedInputPass = await hashPassword(password);
                 const res = await fetch("/api/auth/login", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ email, passHash: hashedInputPass })
+                    body: JSON.stringify({ email: rawIdentifier, passHash: hashedInputPass })
                 });
                 const data = await res.json().catch(() => ({}));
 
                 if (res.status === 403 && data.needsVerification) {
-                    myEmail = email;
+                    const verifyEmail = (data.email || rawIdentifier).trim().toLowerCase();
+                    myEmail = verifyEmail;
                     myName = (data.user && data.user.name) || localStorage.getItem("wop_user_name_v6") || "Spieler";
-                    showEmailVerifyModal(email);
+                    showEmailVerifyModal(verifyEmail);
                     return;
                 }
 
                 if (res.status === 403 && data.banned) {
                     openBanAppealModal({
-                        email: data.email || email,
+                        email: data.email || rawIdentifier,
                         banReason: data.banReason || "",
                         passHash: hashedInputPass
                     });
@@ -6144,6 +6191,7 @@ let truthCount = 0;
                 }
 
                 const user = data.user || {};
+                const email = String(user.email || rawIdentifier).trim().toLowerCase();
                 myEmail = email;
                 myName = getUserDisplayName(user, localStorage.getItem("wop_user_name_v6") || "Spieler");
                 myRole = resolveRole(email, user.role);
@@ -6162,14 +6210,14 @@ let truthCount = 0;
                 try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
                 try { if (typeof checkAdventReward === "function") checkAdventReward(); } catch (_) {}
 
-                await loadUserDataFromCloud();
+                const loaded = await loadUserDataFromCloud();
+                if (!loaded) return;
                 showLoggedInState();
                 try {
                     if (myRole === "admin" || myRole === "master") {
                         setTimeout(() => { try { checkPendingAppealVotes(); } catch (_) {} }, 600);
                     }
                 } catch (_) {}
-                startOnlineHeartbeat();
                 listenForInvitations();
                 listenForDirectMessages();
                 refreshDmUnreadCount();
@@ -6178,6 +6226,13 @@ let truthCount = 0;
             } catch (e) {
                 console.error("Login-Fehler:", e);
                 alert((currentLang === "de" ? "Fehler beim Login: " : "Login error: ") + (e && e.message ? e.message : e));
+            } finally {
+                _loginInFlight = false;
+                if (btnLog) {
+                    btnLog.disabled = false;
+                    if (prevLogText !== null) btnLog.innerText = prevLogText;
+                }
+                if (btnReg) btnReg.disabled = false;
             }
         }
         window.loginUser = loginUser;
@@ -6191,16 +6246,22 @@ let truthCount = 0;
             }
             incomingInviteLobby = "";
             incomingInviteId = "";
+            userDataHydrated = false;
             clearActivePage();
             try { closeAppPagesExcept(null); } catch (e) {}
             try { setBottomNavActive(null); } catch (e) {}
             localStorage.removeItem("wop_user_email_v6");
             localStorage.removeItem("wop_user_name_v6");
             myEmail = ""; myName = ""; myRole = "user";
+            myFriends = [];
+            try { checkAdminPermissions(); } catch (e) {}
             document.getElementById("account-modal")?.classList.add("hidden");
             document.getElementById("profile-modal")?.classList.add("hidden");
-            document.getElementById("auth-modal").classList.remove("hidden");
-            document.getElementById("setup").classList.add("hidden");
+            document.getElementById("admin-modal")?.classList.add("hidden");
+            document.getElementById("forgot-password-modal")?.classList.add("hidden");
+            document.getElementById("email-verify-overlay")?.remove();
+            document.getElementById("auth-modal")?.classList.remove("hidden");
+            document.getElementById("setup")?.classList.add("hidden");
             try {
                 document.documentElement.classList.remove("wop-authed");
                 document.body.classList.remove("wop-authed");

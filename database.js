@@ -166,6 +166,26 @@ export async function getUserByEmail(email) {
     return formatUser(row);
 }
 
+export async function getUserByEmailOrName(identifier) {
+    if (!identifier) return null;
+    const clean = String(identifier).trim().toLowerCase();
+    if (!clean) return null;
+    const direct = store.users.get(clean);
+    if (direct) return formatUser(direct);
+    if (!clean.includes('@')) {
+        const matches = [];
+        for (const row of store.users.values()) {
+            if (String(row.name || '').trim().toLowerCase() === clean) {
+                matches.push(row);
+            }
+        }
+        if (matches.length === 1) {
+            return formatUser(matches[0]);
+        }
+    }
+    return null;
+}
+
 /** @param {string|null|undefined} value */
 export function normalizePresenceStatus(value) {
     const v = String(value || 'online').toLowerCase().trim();

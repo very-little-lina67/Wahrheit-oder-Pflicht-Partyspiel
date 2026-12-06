@@ -1,6 +1,20 @@
 # Changelog: Truth or Dare
 
 
+## [2.0.90] - 2026-12-06
+
+### Bug Fixes
+- **Login & registration flow fixed (`js/app.js`, `server.js`, `database.js`):**
+  - **Session restore race condition fixed:** `loadUserDataFromCloud()` now awaits `logoutUser()` and returns a boolean so missing/expired profiles no longer trigger `showLoggedInState()` into a broken half-authenticated screen.
+  - **Login with email or username:** Added `getUserByEmailOrName()` in `database.js` so users can sign in with either their email address or unique username (`loginUser()` resolves and persists the canonical email).
+  - **Registration & verification resilience:** Unverified accounts are automatically verified on resumed registration or login when SMTP is unconfigured (`needsVerification: false`), and `domainCanReceiveEmail()` tolerates transient DNS resolver timeouts.
+  - **UX & state cleanup:** Added `_loginInFlight` double-submit guard with button loading feedback, Enter-key submission in auth inputs, consistent `.trim()` across password change/reset, and full modal/state cleanup in `logoutUser()`.
+
+### Misc
+- Version **2.0.90** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.90`; SW **`wop-party-v67`**.
+
+---
+
 ## [2.0.89] - 2026-12-06
 
 ### Bug Fixes

@@ -5,6 +5,21 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.0.90] - 2026-12-06
+
+### Bugfixes
+- **Login- en registratieflow opgelost (`js/app.js`, `server.js`, `database.js`):**
+  - **Session-restore race condition verholpen:** `loadUserDataFromCloud()` wacht nu op `logoutUser()` en geeft een boolean terug, zodat ontbrekende of verlopen profielen niet langer via `showLoggedInState()` in een half ingelogde toestand belanden.
+  - **Inloggen met e-mail of gebruikersnaam:** `getUserByEmailOrName()` toegevoegd in `database.js` zodat spelers met zowel e-mailadres als unieke gebruikersnaam kunnen inloggen (`loginUser()` gebruikt vervolgens het canonieke e-mailadres).
+  - **Registratie & verificatie zonder SMTP/DNS-blokkade:** Onbevestigde accounts worden bij hervatte registratie of login automatisch geactiveerd als SMTP niet geconfigureerd is (`needsVerification: false`); `domainCanReceiveEmail()` blokkeert geldige domeinen niet meer bij tijdelijke DNS-timeouts.
+  - **UX & opschoning:** Dubbelklik-beveiliging (`_loginInFlight`) met laadstatus bij inloggen, Enter-ondersteuning in de invoervelden, consistent `.trim()` bij wachtwoord wijzigen/resetten en volledige opschoning van modals/status bij `logoutUser()`.
+
+### Overig
+- Versie **2.0.90** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.90`; SW **`wop-party-v67`**.
+
+---
+
+
 ## [2.0.89] - 2026-12-06
 
 ### Bugfixes

@@ -16,6 +16,7 @@ import {
     dbGet,
     dbAll,
     getUserByEmail,
+    getUserByEmailOrName,
     createUser,
     updateUserProfile,
     setOnlineStatus,
@@ -192,20 +193,23 @@ function isDisposableEmail(email) {
 async function domainCanReceiveEmail(email) {
     const domain = getEmailDomain(email);
     if (!domain || domain.length < 3) return false;
+    const isDefinitiveMissing = (err) => err && (err.code === 'ENOTFOUND' || err.code === 'ENODATA' || err.code === 'NXDOMAIN');
     try {
         const mx = await dns.resolveMx(domain);
         return Array.isArray(mx) && mx.length > 0;
-    } catch {
+    } catch (mxErr) {
+        if (!isDefinitiveMissing(mxErr)) return true;
         // Fallback: A/AAAA – manche Domains haben nur A, aber MX ist Standard
         try {
             const a = await dns.resolve4(domain);
             return Array.isArray(a) && a.length > 0;
-        } catch {
+        } catch (aErr) {
+            if (!isDefinitiveMissing(aErr)) return true;
             try {
                 const aaaa = await dns.resolve6(domain);
                 return Array.isArray(aaaa) && aaaa.length > 0;
-            } catch {
-                return false;
+            } catch (aaaaErr) {
+                return !isDefinitiveMissing(aaaaErr);
             }
         }
     }
@@ -651,7 +655,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.0.89',
+        version: '2.0.90',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -709,6 +713,7 @@ app.post('/api/auth/register', async (req, res) => {
         }
 
         const finalHash = passHash || password;
+        const smtpConfigured = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
         const existing = await getUserByEmail(cleanEmail);
         if (existing) {
             if (existing.banned) {
@@ -718,6 +723,28 @@ app.post('/api/auth/register', async (req, res) => {
             }
             if (existing.emailVerified) {
                 return res.status(409).json({ error: 'Ein Account mit dieser E-Mail existiert bereits.' });
+            }
+
+            // Wenn kein SMTP konfiguriert ist (oder Master), unbestätigtes Konto direkt freischalten
+            if (!smtpConfigured || isMasterEmail(cleanEmail)) {
+                await updateUnverifiedRegistration(cleanEmail, {
+                    name: username.trim(),
+                    passHash: finalHash,
+                    verificationCode: '',
+                    verificationExpires: ''
+                });
+                const verifiedResumed = await markEmailVerified(cleanEmail);
+                if (clientIp) {
+                    try { await updateUserLastIp(cleanEmail, clientIp); } catch (_) {}
+                }
+                return res.status(200).json({
+                    success: true,
+                    resumed: true,
+                    needsVerification: false,
+                    mailSent: true,
+                    message: 'Registrierung erfolgreich.',
+                    user: stripSensitiveUserFields(verifiedResumed)
+                });
             }
 
             // Unverifiziertes Konto: Registrierung fortsetzen & frischen Code senden
@@ -756,7 +783,6 @@ app.post('/api/auth/register', async (req, res) => {
         const role = isMasterEmail(cleanEmail) ? 'master' : 'user';
         const code = generateVerificationCode();
         const expires = verificationExpiryIso();
-        const smtpConfigured = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
         // Master-Accounts sofort verifiziert; in Testumgebungen ohne SMTP ebenfalls direkt freischalten
         const emailVerified = (isMasterEmail(cleanEmail) || !smtpConfigured) ? 1 : 0;
 
@@ -875,11 +901,11 @@ app.post('/api/auth/login', async (req, res) => {
         if (!email || (!password && !passHash)) {
             return res.status(400).json({ error: 'E-Mail und Passwort erforderlich.' });
         }
-        const cleanEmail = String(email).trim().toLowerCase();
-        const user = await getUserByEmail(cleanEmail);
+        const user = await getUserByEmailOrName(email);
         if (!user) {
             return res.status(404).json({ error: 'Benutzerkonto nicht gefunden.' });
         }
+        const cleanEmail = String(user.email).trim().toLowerCase();
 
         const inputHash = passHash || password;
         const matches = (user.passHash && user.passHash === inputHash) ||
@@ -914,13 +940,20 @@ app.post('/api/auth/login', async (req, res) => {
             try { await updateUserLastIp(cleanEmail, loginIp); } catch (_) {}
         }
 
-        // Neue Accounts müssen E-Mail bestätigen (bestehende bleiben freigeschaltet)
+        // Neue Accounts müssen E-Mail bestätigen (ohne SMTP automatisch freischalten)
+        const smtpConfigured = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
         if (!user.emailVerified && !isMasterEmail(cleanEmail)) {
-            return res.status(403).json({
-                error: 'E-Mail noch nicht bestätigt. Bitte den Code aus deiner E-Mail eingeben.',
-                needsVerification: true,
-                email: cleanEmail
-            });
+            if (!smtpConfigured) {
+                await markEmailVerified(cleanEmail);
+                user.emailVerified = true;
+            } else {
+                return res.status(403).json({
+                    error: 'E-Mail noch nicht bestätigt. Bitte den Code aus deiner E-Mail eingeben.',
+                    needsVerification: true,
+                    email: cleanEmail,
+                    user: { name: user.name || '' }
+                });
+            }
         }
 
         // Master-Account Absicherung

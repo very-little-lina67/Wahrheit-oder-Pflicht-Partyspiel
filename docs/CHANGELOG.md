@@ -5,6 +5,21 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.0.90] - 2026-12-06
+
+### Bug Fixes
+- **Login- & Registrierungs-Flow stabilisiert (`js/app.js`, `server.js`, `database.js`):**
+  - **Session-Restore-Race-Condition behoben:** `loadUserDataFromCloud()` liefert nun sauber einen Boolean zurück und wartet auf `logoutUser()`; abgelaufene oder fehlende Profile führen beim Laden nicht mehr durch nachträgliches `showLoggedInState()` in einen halb eingeloggten Zustand.
+  - **Anmeldung per E-Mail oder Benutzername:** Neues `getUserByEmailOrName()` in `database.js` erlaubt den Login sowohl mit E-Mail-Adresse als auch eindeutigem Benutzernamen (`loginUser()` übernimmt anschließend die kanonische E-Mail-Adresse).
+  - **Registrierung & E-Mail-Prüfung ohne SMTP/DNS-Blockade:** Unbestätigte Konten werden bei fehlendem SMTP beim erneuten Registrieren oder Einloggen direkt freigeschaltet (`needsVerification: false`); `domainCanReceiveEmail()` blockiert bei temporären DNS-Timeouts keine gültigen Domains mehr.
+  - **UX & Zustandshygiene:** Doppelklick-Schutz (`_loginInFlight`) mit Ladeanzeige beim Login, Enter-Tasten-Unterstützung in den Auth-Feldern, konsistentes `.trim()` bei Passwort-Änderung/-Reset sowie vollständiges Zurücksetzen von Modals/Status beim `logoutUser()`.
+
+### Misc
+- Version **2.0.90** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.90`; SW **`wop-party-v67`**.
+
+---
+
+
 ## [2.0.89] - 2026-12-06
 
 ### Bug Fixes
