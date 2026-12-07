@@ -1,6 +1,28 @@
 # Changelog: Truth or Dare
 
 
+## [2.0.94] - 2026-12-08
+
+### Bug Fixes
+- **Spectators completely invisible when joining and leaving (`server.js`, `js/app.js`):**
+  - Spectators no longer emit `LEAVE_LOBBY` on leave and pass `isSpectator: true` to `lobby:leave`.
+  - `server.js` suppresses `lobby:player_joined`, `lobby:player_left`, `lobby:players_updated`, and lobby `social:presence` broadcasts for spectator-only joins/leaves, eliminating the `"left the lobby"` chat notice.
+- **Fixed in-game lobby chat & added delivery status (`js/app.js`, `server.js`, `css/style.css`):**
+  - Removed the broken duplicate `sender|text` deduplication check in `chatSeenIds` (now deduplicating strictly by unique `msgId`), so own, incoming, and repeated messages appear reliably.
+  - Added live delivery indicator (`⏳` pending → `✓` confirmed by server `lobby:data` ack → `⚠️` offline/timeout) and visual distinction for own and system messages.
+  - Extended `server.js` `lobby:data` sender validation to check `socketUsers` email, `hostEmail`, and room membership (`socket.rooms`).
+
+### Improvements
+- **Faster task/answer confirmation switching & general performance (`js/app.js`, `css/style.css`):**
+  - `submitAnswer()`, `submitDareDone()`, `sendCustomTask()`, `sendData()`, and `handleNextTurnVote()` emit WebSocket updates and switch UI immediately, while `finishTaskAndReward()` / coalesced `saveUserDataToCloud()` run asynchronously off the critical path.
+  - Added incremental chat merging (`mergeIncomingLobbyChatHistory()`) in `applyGameStateFromFirebase()` instead of re-writing `localStorage` per message and wiping `#chat-messages`; `updatePlayerList()` and `renderPlayerStatuses()` skip unchanged DOM renders; `scheduleSaveGameState()` debounce reduced to `40ms`.
+  - O(1) DOM node appending in chat, lighter seasonal particles (`contain: strict`, capped count, no `drop-shadow` filter), removed `background-attachment: fixed` on fixed overlays, and skipped countdown ticks when `document.hidden` is true.
+
+### Misc
+- Version **2.0.94** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.94`; SW **`wop-party-v71`**.
+
+---
+
 ## [2.0.93] - 2026-12-06
 
 ### Features & Seasonal Events

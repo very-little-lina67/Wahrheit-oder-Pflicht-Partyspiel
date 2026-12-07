@@ -5,6 +5,29 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.0.94] - 2026-12-08
+
+### Bug Fixes
+- **Zuschauer beim Verlassen komplett unsichtbar (`server.js`, `js/app.js`):**
+  - Zuschauer senden beim Verlassen der Lobby kein `LEAVE_LOBBY` mehr und markieren sich in `lobby:leave` mit `isSpectator: true`.
+  - `server.js` unterdrückt bei reinen Zuschauern sowohl beim Beitritt (`lobby:join`) als auch beim Verlassen (`lobby:leave`) sämtliche `lobby:player_joined`-, `lobby:player_left`-, `lobby:players_updated`- und `social:presence`-Lobby-Broadcasts, sodass keine Systemmeldung „hat die Lobby verlassen“ mehr im Chat erscheint.
+- **In-Game-Chat & Sendestatus repariert (`js/app.js`, `server.js`, `css/style.css`):**
+  - Fehlerhafte Doppel-Deduplizierung über `chatSeenIds` mit permanentem `sender|text`-Key entfernt (`chatSeenIds` prüft nun ausschließlich eindeutige `msgId`s); eigene, eingehende sowie wiederholte Nachrichten erscheinen zuverlässig im Chat.
+  - Sendestatus-Anzeige (`⏳` beim Senden → `✓` per Server-Ack auf `lobby:data` → `⚠️` bei fehlender Verbindung/Timeout) sowie klare Hervorhebung eigener und System-Nachrichten ergänzt.
+  - Chat-Filter in `server.js` (`lobby:data`) prüft zusätzlich `socketUsers`-E-Mail, `hostEmail` und Raum-Mitgliedschaft (`socket.rooms`), damit legitime Nachrichten nie still verworfen werden.
+
+### Improvements
+- **Schnelleres Umschalten bei Antworten/Aufgaben & allgemeine Performance (`js/app.js`, `css/style.css`):**
+  - `submitAnswer()`, `submitDareDone()`, `sendCustomTask()`, `sendData()` und `handleNextTurnVote()` senden das WebSocket-Update und schalten die UI sofort um; `finishTaskAndReward()` / `saveUserDataToCloud()` laufen entkoppelt und koalesziert im Hintergrund.
+  - Inkrementelles Chat-Merging (`mergeIncomingLobbyChatHistory()`) in `applyGameStateFromFirebase()` verhindert wiederholtes 100-faches `localStorage`-Parsen und komplette `#chat-messages`-Neubauten; `updatePlayerList()` und `renderPlayerStatuses()` überspringen unveränderte DOM-Updates, und `scheduleSaveGameState()` nutzt einen 40ms-Debounce.
+  - O(1) DOM-Append im Chat statt `innerHTML +=`, weniger animierte Schneeflocken/Funken (`contain: strict`, ohne `drop-shadow`-Filter), Entfernung von `background-attachment: fixed` auf Vollbild-Overlays sowie Pausieren des Sekundencountdowns bei verstecktem Tab (`document.hidden`).
+
+### Misc
+- Version **2.0.94** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.94`; SW **`wop-party-v71`**.
+
+---
+
+
 ## [2.0.93] - 2026-12-06
 
 ### Features & Seasonal Events

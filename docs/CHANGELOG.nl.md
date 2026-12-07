@@ -5,6 +5,29 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.0.94] - 2026-12-08
+
+### Bugfixes
+- **Toeschouwers volledig onzichtbaar bij betreden en verlaten (`server.js`, `js/app.js`):**
+  - Toeschouwers sturen bij het verlaten van de lobby geen `LEAVE_LOBBY` meer en geven `isSpectator: true` mee aan `lobby:leave`.
+  - `server.js` onderdrukt `lobby:player_joined`, `lobby:player_left`, `lobby:players_updated` en lobby-`social:presence` voor toeschouwers, zodat er geen systeemmelding „heeft de lobby verlaten“ meer in de chat verschijnt.
+- **In-game chat gerepareerd & verzendstatus toegevoegd (`js/app.js`, `server.js`, `css/style.css`):**
+  - Dubbele deduplicatie op `sender|text` in `chatSeenIds` verwijderd (nu strikt op uniek `msgId`), zodat eigen, ontvangen en herhaalde berichten altijd direct zichtbaar zijn.
+  - Verzendstatus-indicator (`⏳` verzenden → `✓` bevestigd via server-ack op `lobby:data` → `⚠️` mislukt/offline) en eigen berichtstijl toegevoegd.
+  - Chat-validatie in `server.js` (`lobby:data`) controleert nu ook `socketUsers`-e-mail, `hostEmail` en room-lidmaatschap (`socket.rooms`).
+
+### Verbeteringen
+- **Sneller wisselen bij bevestigen & betere prestaties (`js/app.js`, `css/style.css`):**
+  - `submitAnswer()`, `submitDareDone()`, `sendCustomTask()`, `sendData()` en `handleNextTurnVote()` versturen WebSocket-events en schakelen de UI direct om, terwijl `finishTaskAndReward()` / `saveUserDataToCloud()` asynchroon en gebundeld op de achtergrond draaien.
+  - Incrementele chat-synchronisatie (`mergeIncomingLobbyChatHistory()`) in `applyGameStateFromFirebase()`, DOM-render-overslaan bij ongewijzigde spelers-/statuslijsten en snellere 40ms `scheduleSaveGameState()`-debounce.
+  - O(1) DOM-toevoeging in chat, lichtere sneeuw-/vonkeffecten (`contain: strict`, zonder `drop-shadow`), `background-attachment: fixed` op vaste overlays verwijderd en pauzeren van countdown-ticks bij verborgen tabblad.
+
+### Overig
+- Versie **2.0.94** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.94`; SW **`wop-party-v71`**.
+
+---
+
+
 ## [2.0.93] - 2026-12-06
 
 ### Nieuwe functies & seizoensevents

@@ -2613,7 +2613,7 @@ appealTitle: "⚖️ Bezwaar indienen",
                 }
             }
 
-            updatePlayerList();
+            updatePlayerList(true);
         }
 
         function changeLanguageFromApp(forcedLang) {
@@ -3342,8 +3342,15 @@ let truthCount = 0;
             }, 30000);
         }
 
+        let _cloudSaveInFlight = false;
+        let _cloudSaveQueued = false;
         async function saveUserDataToCloud() {
             if (!myEmail) return;
+            if (_cloudSaveInFlight) {
+                _cloudSaveQueued = true;
+                return;
+            }
+            _cloudSaveInFlight = true;
             // Vor dem ersten erfolgreichen Laden keine Defaults in die Cloud schreiben
             if (!userDataHydrated && !(userXP > 0 || userCoins !== 50 || (unlockedItems || []).length)) {
                 // Ausnahme: frische Registrierung setzt hydrated nach load – register setzt danach load
@@ -3419,6 +3426,12 @@ let truthCount = 0;
                 saveProgressBackup();
             } catch (e) {
                 console.error("Fehler beim Speichern in Cloud:", e);
+            } finally {
+                _cloudSaveInFlight = false;
+                if (_cloudSaveQueued) {
+                    _cloudSaveQueued = false;
+                    setTimeout(() => { saveUserDataToCloud(); }, 50);
+                }
             }
         }
      
@@ -5687,7 +5700,7 @@ let truthCount = 0;
                     return;
                 }
                 layer.innerHTML = "";
-                const count = Math.min(70, Math.max(36, Math.floor(window.innerWidth / 16)));
+                const count = Math.min(28, Math.max(14, Math.floor(window.innerWidth / 45)));
                 const glyphs = wantSilvester
                     ? ["✨", "🎆", "🎇", "✦", "★", "•"]
                     : ["❄", "❅", "❆", "❄", "❅", "•"];
@@ -5738,8 +5751,9 @@ let truthCount = 0;
                 try { updateSnowToggleUI(); } catch (_) {}
             } catch (_) {}
         })();
-        // Countdown jede Sekunde aktualisieren (Tage/Std/Min/Sek)
+        // Countdown jede Sekunde aktualisieren (nur wenn Tab sichtbar ist)
         setInterval(function () {
+            if (typeof document !== "undefined" && document.hidden) return;
             try { updateChristmasCountdown(); } catch (_) {}
         }, 1000);
         // Nach Mitternacht (Berlin): Standard, Texte & Shop ggf. automatisch zwischen Weihnachten / Silvester / Normal umschalten
@@ -10658,15 +10672,23 @@ function openAdminApplyModal() {
         }
 
         let hostMessageBuffer = [];
-        async function broadcastLobbyData(data) {
-            if (!activeLobbyCode || !isHost) return;
+        async function broadcastLobbyData(data, ack) {
+            if (!activeLobbyCode || !isHost) {
+                if (typeof ack === "function") ack({ ok: false });
+                return;
+            }
             window.activeLobbyCode = activeLobbyCode;
 
             // Ultraschneller WebSocket-Broadcast (< 15ms)
             if (window.wopSocket && window.wopSocket.connected) {
-                window.wopSocket.emit("lobby:data", { code: activeLobbyCode, data });
+                if (typeof ack === "function") {
+                    window.wopSocket.emit("lobby:data", { code: activeLobbyCode, data }, ack);
+                } else {
+                    window.wopSocket.emit("lobby:data", { code: activeLobbyCode, data });
+                }
                 return;
             }
+            if (typeof ack === "function") ack({ ok: false, offline: true });
 
             lobbyMessageSeq++;
             const item = { seq: lobbyMessageSeq, data, sentAt: Date.now() };
@@ -10690,15 +10712,23 @@ function openAdminApplyModal() {
         }
 
         let clientMessageBuffer = [];
-        async function sendClientLobbyData(data) {
-            if (!activeLobbyCode || isHost) return;
+        async function sendClientLobbyData(data, ack) {
+            if (!activeLobbyCode || isHost) {
+                if (typeof ack === "function") ack({ ok: false });
+                return;
+            }
             window.activeLobbyCode = activeLobbyCode;
 
             // Ultraschneller WebSocket-Broadcast (< 15ms)
             if (window.wopSocket && window.wopSocket.connected) {
-                window.wopSocket.emit("lobby:data", { code: activeLobbyCode, data });
+                if (typeof ack === "function") {
+                    window.wopSocket.emit("lobby:data", { code: activeLobbyCode, data }, ack);
+                } else {
+                    window.wopSocket.emit("lobby:data", { code: activeLobbyCode, data });
+                }
                 return;
             }
+            if (typeof ack === "function") ack({ ok: false, offline: true });
 
             lobbyMessageSeq++;
             const item = { seq: lobbyMessageSeq, data, sentAt: Date.now() };
@@ -10746,7 +10776,9 @@ function openAdminApplyModal() {
             } catch (e) {}
         }
 
-        function saveLobbySession() {
+        let _lastSavedLobbySessionKey = "";
+        let _lastSavedLobbySessionAt = 0;
+        function saveLobbySession(force = false) {
             if (!activeLobbyCode || leavingLobbyManually) return;
             const accruedSec = Math.max(0, (Number(sessionPlaySeconds) || 0) + (typeof getRoundElapsedSeconds === "function" ? getRoundElapsedSeconds() : 0));
             const payload = {
@@ -10759,6 +10791,13 @@ function openAdminApplyModal() {
                 sessionPlaySeconds: accruedSec,
                 savedAt: Date.now()
             };
+            const stableKey = `${payload.code}|${payload.role}|${payload.name}|${payload.gameStarted}|${payload.phase}`;
+            const now = payload.savedAt;
+            if (!force && stableKey === _lastSavedLobbySessionKey && (now - _lastSavedLobbySessionAt) < 5000) {
+                return;
+            }
+            _lastSavedLobbySessionKey = stableKey;
+            _lastSavedLobbySessionAt = now;
             try {
                 localStorage.setItem(LOBBY_STORAGE_KEY, JSON.stringify(payload));
             } catch (e) {
@@ -10854,11 +10893,11 @@ function openAdminApplyModal() {
         function scheduleSaveGameState() {
             if (!isHost || !activeLobbyCode || leavingLobbyManually) return;
             if (saveStateTimer) clearTimeout(saveStateTimer);
-            // Kurzer Debounce (~120ms) für schnellere Lobby-Sync-Reaktion
+            // Kurzer Debounce (~40ms) für schnelle Lobby-Sync-Reaktion
             saveStateTimer = setTimeout(() => {
                 saveStateTimer = null;
                 saveGameStateToFirebase();
-            }, 120);
+            }, 40);
         }
 
         async function saveGameStateToFirebase() {
@@ -10956,7 +10995,7 @@ function openAdminApplyModal() {
                 creatorCounts = data.creatorCounts;
             }
             if (Array.isArray(data.chatMessages) && data.chatMessages.length) {
-                data.chatMessages.forEach(msg => saveLobbyChatMessage(activeLobbyCode, msg));
+                try { mergeIncomingLobbyChatHistory(activeLobbyCode, data.chatMessages); } catch (_) {}
             }
             if (Array.isArray(data.nextTurnVotedPlayers)) {
                 nextTurnVotedPlayers = data.nextTurnVotedPlayers;
@@ -11013,7 +11052,6 @@ function openAdminApplyModal() {
                     document.getElementById("lobby-wait-box")?.classList.remove("hidden");
                 } catch (_) {}
             }
-            try { saveLobbySession(); } catch (_) {}
             if (typeof data.chatFilterEnabled === "boolean") {
                 chatFilterEnabled = data.chatFilterEnabled;
                 try { localStorage.setItem("wop_chat_filter_v1", chatFilterEnabled ? "1" : "0"); } catch (e) {}
@@ -11037,7 +11075,10 @@ function openAdminApplyModal() {
                 document.getElementById("player-status-panel")?.classList.remove("hidden");
                 // Timer nur starten, wenn noch keiner läuft (Reload / Mid-Join)
                 if (!roundTimerInterval && !roundTimerStart) startRoundTimer();
-                try { restoreLobbyChat(activeLobbyCode); } catch (_) {}
+                const chatBoxEl = document.getElementById("chat-messages");
+                if (chatBoxEl && chatBoxEl.children.length === 0) {
+                    try { restoreLobbyChat(activeLobbyCode); } catch (_) {}
+                }
 
                 if (phase === "wop") {
                     document.getElementById("woP-phase")?.classList.remove("hidden");
@@ -11791,7 +11832,7 @@ function resetSessionStats() {
                         message: currentLang === 'de' ? 'Der Host hat die Lobby verlassen. Die Lobby wurde beendet.' : 'The host has left the lobby. The lobby has been closed.'
                     });
                 } catch (e) {}
-            } else {
+            } else if (!isSpectator) {
                 try { sendData({ type: 'LEAVE_LOBBY', playerName: myName }); } catch (e) {}
             }
             clearSavedLobbySession();
@@ -11838,7 +11879,7 @@ function resetSessionStats() {
 
             if (window.wopSocket && window.wopSocket.connected && activeLobbyCode) {
                 try {
-                    window.wopSocket.emit("lobby:leave", { code: activeLobbyCode, playerName: myName, isHost: !!isHost });
+                    window.wopSocket.emit("lobby:leave", { code: activeLobbyCode, playerName: myName, isHost: !!isHost, isSpectator: !!isSpectator });
                 } catch (e) {}
             }
             window.activeLobbyCode = "";
@@ -11872,6 +11913,10 @@ function resetSessionStats() {
             lastCreatorByTargetAndChoice = {};
             creatorCounts = {};
             lastSavedStateHash = "";
+            _lastPlayerListKey = "";
+            _lastPlayerStatusKey = "";
+            _lastSavedLobbySessionKey = "";
+            _lastSavedLobbySessionAt = 0;
 
             if (manual) {
                 clearSavedLobbySession();
@@ -11900,18 +11945,18 @@ function resetSessionStats() {
             document.getElementById("chat-messages").innerHTML = "";
         }
 
-        function sendData(data) {
+        function sendData(data, ack) {
             if (!data) return;
 
             if (isHost) {
-                // CHAT/PRIVATE: bereits lokal gerendert + in chatSeenIds – kein zweites handleIncomingData
                 const t = data && data.type;
+                broadcastLobbyData(data, ack);
+                // CHAT/PRIVATE: bereits lokal gerendert + in chatSeenIds – kein zweites handleIncomingData
                 if (t !== "CHAT_MSG" && t !== "PRIVATE_MSG") {
                     handleIncomingData(data);
                 }
-                broadcastLobbyData(data);
             } else {
-                sendClientLobbyData(data);
+                sendClientLobbyData(data, ack);
             }
         }
 
@@ -11920,7 +11965,12 @@ function resetSessionStats() {
         function setupClientConnectionEvents(c) {}
 
         function handlePlayerLeaving(leftName) {
+            const wasActivePlayer = (players || []).some(p => namesEqual(p, leftName) && !p.isSpectator);
             players = players.filter(p => p.name !== leftName);
+            if (!wasActivePlayer) {
+                // Zuschauer verlassen lautlos – keine Systemmeldung & kein Playerlist-Spam
+                return;
+            }
             updatePlayerList();
             saveLobbyPlayers();
             appendChat("System", currentLang === 'de' ? `${leftName} hat die Lobby verlassen.` : `${leftName} has left the lobby.`);
@@ -12033,6 +12083,7 @@ function resetSessionStats() {
                     data.taskText,
                     data.resultText
                 );
+                if (isHost) scheduleSaveGameState();
             } else if (data.type === 'FORCE_SKIP') {
                 // Jemand hat einen Force-Skip-Joker auf den aktuellen Spieler gespielt
                 const targetName = data.targetPlayer || "";
@@ -12115,16 +12166,13 @@ function resetSessionStats() {
                     if (isHost) scheduleSaveGameState();
                 }
             } else if (data.type === 'CHAT_MSG') {
-                const msgId = data.id || (`${data.sender}_${data.text}_${data.timestamp || ""}`);
-                const dedupeKey = "c:" + String(data.sender || "") + "|" + String(data.text || "");
-                // Harte Deduplizierung: ID und Inhalt (Socket + ggf. alter Firebase-Pfad)
-                if (typeof chatSeenIds !== "undefined" && (chatSeenIds.has(msgId) || chatSeenIds.has(dedupeKey))) return;
-                if (typeof chatSeenIds !== "undefined") {
-                    chatSeenIds.add(msgId);
-                    chatSeenIds.add(dedupeKey);
-                }
-                // appendChat dedupt selbst nochmals; isRestoring=false
-                appendChat(data.sender, data.text);
+                const msgId = data.id || (`in_${data.timestamp || Date.now()}_${String(data.sender || "")}_${String(data.text || "").slice(0, 24)}`);
+                if (typeof chatSeenIds !== "undefined" && chatSeenIds.has(msgId)) return;
+                appendChat(data.sender, data.text, false, {
+                    id: msgId,
+                    isOwn: namesEqual(data.sender, myName),
+                    timestamp: data.timestamp || Date.now()
+                });
             } else if (data.type === 'ADMIN_END_ROUND') {
                 if (gameStarted || (gamePhase && gamePhase !== "lobby")) {
                     const reason = data.reason || (currentLang === "de"
@@ -12152,15 +12200,42 @@ function resetSessionStats() {
                     return;
                 }
                 if (namesEqual(toName, myName)) {
-                    appendPrivateChat(fromName, toName, data.text, false);
+                    const pmId = data.id || (`pm_in_${data.timestamp || Date.now()}_${String(fromName)}_${String(data.text || "").slice(0, 24)}`);
+                    if (typeof chatSeenIds !== "undefined" && chatSeenIds.has(pmId)) return;
+                    appendPrivateChat(fromName, toName, data.text, false, false, {
+                        id: pmId,
+                        timestamp: data.timestamp || Date.now()
+                    });
                 }
             }
         }
 
-        function updatePlayerList() {
+        let _lastPlayerListKey = "";
+        function updatePlayerList(force = false) {
             const list = document.getElementById("player-list");
             if (!list) return;
-            list.innerHTML = "";
+            const listKey = [
+                currentLang,
+                isHost ? 1 : 0,
+                isSpectator ? 1 : 0,
+                gameStarted ? 1 : 0,
+                activeLobbyCode || "",
+                ...(players || []).map(p => [
+                    getUserDisplayName(p),
+                    String(p.accessory || ""),
+                    p.eliminated ? 1 : 0,
+                    p.isSpectator ? 1 : 0,
+                    p.isLocal ? 1 : 0,
+                    p.localOwner || "",
+                    Number(p.level) || (typeof namesEqual === "function" && namesEqual(p, myName) ? userLevel : 0)
+                ].join(":"))
+            ].join("|");
+            if (!force && listKey === _lastPlayerListKey && list.children.length === (players || []).length) {
+                return;
+            }
+            _lastPlayerListKey = listKey;
+
+            const rows = [];
             let nonSpectatorCount = 0;
             players.forEach((p, index) => {
                 const playerName = getUserDisplayName(p);
@@ -12182,8 +12257,9 @@ function resetSessionStats() {
                 }
                 const pLevel = Number(p.level) || (typeof namesEqual === "function" && namesEqual(p, myName) ? userLevel : 0);
                 const nameWithRank = (typeof formatNameWithRank === "function") ? formatNameWithRank(playerName, pLevel, currentLang) : playerName;
-                list.innerHTML += `<li><b>${index + 1}.</b> ${accessory} ${nameWithRank} ${p.eliminated ? '❌' : ''}${specBadge}${localBadge}${removeBtn}</li>`;
+                rows.push(`<li><b>${index + 1}.</b> ${accessory} ${nameWithRank} ${p.eliminated ? '❌' : ''}${specBadge}${localBadge}${removeBtn}</li>`);
             });
+            list.innerHTML = rows.join("");
             const localBox = document.getElementById("local-players-box");
             if (localBox) {
                 // Jeder Mitspieler (nicht Zuschauer) darf vor dem Start lokale Namen hinzufügen
@@ -12362,11 +12438,20 @@ function resetSessionStats() {
             }, 250);
         }
 
+        let _lastPlayerStatusKey = "";
         function renderPlayerStatuses() {
             const container = document.getElementById("player-status-list");
             if (!container) return;
             const safe = value => Math.max(0, Math.min(100, Number(value) || 0));
-            container.innerHTML = "";
+            const statusKey = currentLang + "|" + JSON.stringify((players || []).map(p => {
+                const name = getUserDisplayName(p);
+                return [name, playerStatuses[name] || null];
+            }));
+            if (statusKey === _lastPlayerStatusKey && container.children.length === (players || []).length) {
+                return;
+            }
+            _lastPlayerStatusKey = statusKey;
+
             const t = translations[currentLang] || translations.de;
             const bars = [
                 { key: "toilet", icon: "💧", short: t.toiletShort || (currentLang === "de" ? "Blasenfüllstand/Pipi" : "Bladder/Pee"), color: "#35b8ff" },
@@ -12375,6 +12460,7 @@ function resetSessionStats() {
                 { key: "thirst", icon: "💧", short: t.thirstShort || (currentLang === "de" ? "Durst" : "Thirst"), color: "#4fc3f7" },
                 { key: "energy", icon: "😴", short: t.energyShort || (currentLang === "de" ? "Müdigkeit" : "Tiredness"), color: "#9b59b6" }
             ];
+            const frag = document.createDocumentFragment();
             players.forEach(p => {
                 const name = getUserDisplayName(p);
                 const status = playerStatuses[name] || {};
@@ -12387,8 +12473,10 @@ function resetSessionStats() {
                 });
                 row.innerHTML = html;
                 row.querySelector("strong").textContent = name;
-                container.appendChild(row);
+                frag.appendChild(row);
             });
+            container.innerHTML = "";
+            container.appendChild(frag);
         }
 
         function startOnlineGame() {
@@ -12957,7 +13045,11 @@ function resetSessionStats() {
             document.getElementById("creator-input-area").classList.add("hidden");
             document.getElementById("custom-task-input").value = "";
             sendData({ type: 'SHOW_TASK', targetPlayer: targetPlayer, choice: pendingChoice, taskText: taskText, creator: myName });
-            if (isHost) scheduleSaveGameState();
+            if (!isHost) {
+                displayTaskScreen(targetPlayer, pendingChoice, taskText, myName);
+            } else {
+                scheduleSaveGameState();
+            }
         }
 
         function displayTaskScreen(targetPlayer, choice, taskText, creator) {
@@ -13036,26 +13128,29 @@ function resetSessionStats() {
             if (ansBtn) ansBtn.disabled = true;
             if (dareBtn) dareBtn.disabled = true;
 
-            finishTaskAndReward(pendingChoice);
-
+            const choiceCopy = pendingChoice;
+            const targetPlayerName = getUserDisplayName(currentP);
             const resultData = {
                 type: 'SHOW_RESULT',
-                targetPlayer: getUserDisplayName(currentP),
-                choice: pendingChoice,
+                targetPlayer: targetPlayerName,
+                choice: choiceCopy,
                 taskText: currentTaskText,
                 resultText: (currentLang === 'de' ? `Antwort: "${ans}"` : `Answer: "${ans}"`)
             };
 
-            // Der Antwortende sieht sein eigenes Ergebnis SOFORT.
-            handleIncomingData(resultData);
-
-            // Danach wird es über den Host an alle anderen verteilt.
+            // Zuerst über WebSocket verteilen, dann sofort UI umschalten
             if (!isHost) {
                 sendClientLobbyData(resultData);
             } else {
                 broadcastLobbyData(resultData);
                 scheduleSaveGameState();
             }
+            handleIncomingData(resultData);
+
+            // Belohnungs-/Cloud-Sync entkoppelt nach dem Frame, damit Umschalten ohne Verzögerung greift
+            setTimeout(() => {
+                try { finishTaskAndReward(choiceCopy, targetPlayerName); } catch (e) {}
+            }, 0);
         }
 
         function submitDareDone() {
@@ -13070,32 +13165,35 @@ function resetSessionStats() {
             if (ansBtn) ansBtn.disabled = true;
             if (dareBtn) dareBtn.disabled = true;
 
-            finishTaskAndReward(pendingChoice);
-
+            const choiceCopy = pendingChoice;
+            const targetPlayerName = getUserDisplayName(currentP);
             const resultData = {
                 type: 'SHOW_RESULT',
-                targetPlayer: getUserDisplayName(currentP),
-                choice: pendingChoice,
+                targetPlayer: targetPlayerName,
+                choice: choiceCopy,
                 taskText: currentTaskText,
                 resultText: (currentLang === 'de' ? "Erfolgreich erfüllt! ✅" : "Successfully completed! ✅")
             };
 
-            // Auch der Spieler, der die Pflicht bestätigt, sieht das Ergebnis selbst.
-            handleIncomingData(resultData);
-
+            // Zuerst über WebSocket verteilen, dann sofort UI umschalten
             if (!isHost) {
                 sendClientLobbyData(resultData);
             } else {
                 broadcastLobbyData(resultData);
                 scheduleSaveGameState();
             }
+            handleIncomingData(resultData);
+
+            setTimeout(() => {
+                try { finishTaskAndReward(choiceCopy, targetPlayerName); } catch (e) {}
+            }, 0);
         }
 
-        function finishTaskAndReward(choice) {
-            const currentPlayer = players[currentPlayerIndex];
-            if (!currentPlayer || !canControlPlayer(getUserDisplayName(currentPlayer))) return;
+        function finishTaskAndReward(choice, explicitPlayerName) {
+            const pName = explicitPlayerName || (players[currentPlayerIndex] ? getUserDisplayName(players[currentPlayerIndex]) : "");
+            if (!pName || !canControlPlayer(pName)) return;
             // Cloud-Fortschritt nur für den eingeloggten Account, nicht für Pass-&-Play-Gäste
-            if (namesEqual(currentPlayer, myName)) {
+            if (namesEqual(pName, myName)) {
                 addRewards(choice === "dare");
             } else {
                 // Session-Stats trotzdem zählen
@@ -13183,8 +13281,8 @@ function resetSessionStats() {
 
             if (isHost && activeCount > 0 && nextTurnVotedPlayers.length >= activeCount) {
                 const nextData = { type: 'EXECUTE_NEXT_TURN' };
-                handleIncomingData(nextData);
                 broadcastLobbyData(nextData);
+                handleIncomingData(nextData);
             }
         }
 
@@ -13243,11 +13341,9 @@ function resetSessionStats() {
             if (isHost && activePlayers.length > 0 && nextTurnVotedPlayers.length >= activePlayers.length) {
                 const nextData = { type: 'EXECUTE_NEXT_TURN' };
 
-                // Auf dem Host sofort weiter.
-                handleIncomingData(nextData);
-
-                // Danach an alle Clients.
+                // Zuerst an alle Clients senden, damit Umschalten ohne lokale DOM-Verzögerung startet.
                 broadcastLobbyData(nextData);
+                handleIncomingData(nextData);
 
                 // executeProceedToNextTurn() setzt den Vote-Status wieder zurück.
             }
@@ -13576,14 +13672,16 @@ function resetSessionStats() {
             try {
                 try { recordSessionPlayTime(); } catch (e) {}
                 try { stopRoundTimer(false); } catch (e) {}
-                // Mitspieler informieren, dass wir die Lobby verlassen
-                try {
-                    sendData({ type: "LEAVE_LOBBY", playerName: myName });
-                } catch (e) {}
+                // Mitspieler informieren, dass wir die Lobby verlassen (nicht bei Zuschauern!)
+                if (!isSpectator) {
+                    try {
+                        sendData({ type: "LEAVE_LOBBY", playerName: myName });
+                    } catch (e) {}
+                }
 
                 if (window.wopSocket && window.wopSocket.connected && activeLobbyCode) {
                     try {
-                        window.wopSocket.emit("lobby:leave", { code: activeLobbyCode, playerName: myName });
+                        window.wopSocket.emit("lobby:leave", { code: activeLobbyCode, playerName: myName, isSpectator: !!isSpectator });
                     } catch (e) {}
                 }
                 window.activeLobbyCode = "";
@@ -13618,6 +13716,10 @@ function resetSessionStats() {
                 nextRoundVotedPlayers = [];
                 playerStatuses = {};
                 lastSavedStateHash = "";
+            _lastPlayerListKey = "";
+            _lastPlayerStatusKey = "";
+            _lastSavedLobbySessionKey = "";
+            _lastSavedLobbySessionAt = 0;
                 pendingChoice = "";
                 currentTaskText = "";
                 taskCompleted = false;
@@ -13859,6 +13961,58 @@ function resetSessionStats() {
             } catch (_) {}
         }
 
+        function mergeIncomingLobbyChatHistory(code, incomingMessages) {
+            const clean = String(code || activeLobbyCode || "").trim().toLowerCase();
+            if (!clean || !Array.isArray(incomingMessages) || !incomingMessages.length) return;
+            let list = getLobbyChatHistory(clean);
+            const knownIds = new Set(list.map(m => m && m.id).filter(Boolean));
+            const knownSigs = new Set(
+                list.map(m => `${m && m.timestamp ? m.timestamp : ""}|${String(m && m.sender || "")}|${String(m && m.text || "")}`)
+            );
+            const added = [];
+            incomingMessages.forEach(raw => {
+                if (!raw || !raw.text) return;
+                const sig = `${raw.timestamp || ""}|${String(raw.sender || "")}|${String(raw.text || "")}`;
+                if (raw.id && knownIds.has(raw.id)) return;
+                if (!raw.id && knownSigs.has(sig)) return;
+                const normalized = {
+                    id: raw.id || ("chat_" + (raw.timestamp || Date.now()) + "_" + Math.random().toString(36).slice(2, 6)),
+                    sender: raw.sender,
+                    to: raw.to,
+                    text: raw.text,
+                    isPrivate: !!raw.isPrivate,
+                    timestamp: raw.timestamp || Date.now()
+                };
+                knownIds.add(normalized.id);
+                knownSigs.add(sig);
+                list.push(normalized);
+                added.push(normalized);
+            });
+            if (!added.length) return;
+            if (list.length > 100) list = list.slice(list.length - 100);
+            try {
+                const json = JSON.stringify(list);
+                sessionStorage.setItem(LOBBY_CHAT_STORAGE_PREFIX + clean, json);
+                localStorage.setItem(LOBBY_CHAT_STORAGE_PREFIX + clean, json);
+            } catch (_) {}
+
+            const box = document.getElementById("chat-messages");
+            if (!box) return;
+            if (box.children.length === 0) {
+                restoreLobbyChat(clean);
+                return;
+            }
+            added.forEach(msg => {
+                if (chatSeenIds.has(msg.id)) return;
+                const isOwnMsg = Boolean(msg.sender && typeof namesEqual === "function" && namesEqual(msg.sender, myName));
+                if (msg.isPrivate) {
+                    appendPrivateChat(msg.sender, msg.to, msg.text, isOwnMsg, true, { id: msg.id, status: isOwnMsg ? "sent" : "", timestamp: msg.timestamp });
+                } else {
+                    appendChat(msg.sender, msg.text, true, { id: msg.id, isOwn: isOwnMsg, status: isOwnMsg ? "sent" : "", timestamp: msg.timestamp });
+                }
+            });
+        }
+
         function restoreLobbyChat(code) {
             const clean = String(code || activeLobbyCode || "").trim().toLowerCase();
             if (!clean) return;
@@ -13869,16 +14023,20 @@ function resetSessionStats() {
             try {
                 if (typeof chatSeenIds !== "undefined" && chatSeenIds.clear) chatSeenIds.clear();
             } catch (_) {}
+            const frag = document.createDocumentFragment();
             list.forEach(msg => {
-                if (msg.id) chatSeenIds.add(msg.id);
-                const dedupeKey = "c:" + String(msg.sender || "") + "|" + String(msg.text || "");
-                chatSeenIds.add(dedupeKey);
+                if (!msg || !msg.text) return;
+                const msgId = msg.id || ("chat_" + (msg.timestamp || Date.now()) + "_" + Math.random().toString(36).slice(2, 6));
+                chatSeenIds.add(msgId);
+                const isOwnMsg = Boolean(msg.sender && String(msg.sender).toLowerCase() !== "system" && typeof namesEqual === "function" && namesEqual(msg.sender, myName));
                 if (msg.isPrivate) {
-                    appendPrivateChat(msg.sender, msg.to, msg.text, namesEqual(msg.sender, myName), true);
+                    appendPrivateChat(msg.sender, msg.to, msg.text, isOwnMsg, true, { id: msgId, status: isOwnMsg ? "sent" : "", container: frag, timestamp: msg.timestamp });
                 } else {
-                    appendChat(msg.sender, msg.text, true);
+                    appendChat(msg.sender, msg.text, true, { id: msgId, isOwn: isOwnMsg, status: isOwnMsg ? "sent" : "", container: frag, timestamp: msg.timestamp });
                 }
             });
+            box.appendChild(frag);
+            box.scrollTop = box.scrollHeight;
         }
 
         if (typeof window !== "undefined") {
@@ -13887,39 +14045,97 @@ function resetSessionStats() {
                 const code = data.code || activeLobbyCode;
                 const messages = Array.isArray(data.messages) ? data.messages : [];
                 if (!messages.length) return;
-                messages.forEach(msg => {
-                    if (!msg || !msg.text) return;
-                    saveLobbyChatMessage(code, msg);
-                });
-                restoreLobbyChat(code);
+                mergeIncomingLobbyChatHistory(code, messages);
             });
         }
 
-        function appendChat(sender, text, isRestoring = false) {
-            let box = document.getElementById("chat-messages");
-            if (!box) return;
-            if (String(sender || "").toLowerCase() !== "system" && typeof passChatFilter === "function" && !passChatFilter(text)) {
+        function getChatStatusMeta(status) {
+            if (status === "pending") {
+                return {
+                    cls: "chat-msg-status chat-status-pending",
+                    icon: "⏳",
+                    title: currentLang === "de" ? "Wird gesendet…" : currentLang === "nl" ? "Verzenden…" : "Sending…"
+                };
+            }
+            if (status === "sent") {
+                return {
+                    cls: "chat-msg-status chat-status-sent",
+                    icon: "✓",
+                    title: currentLang === "de" ? "Gesendet" : currentLang === "nl" ? "Verzonden" : "Sent"
+                };
+            }
+            if (status === "failed") {
+                return {
+                    cls: "chat-msg-status chat-status-failed",
+                    icon: "⚠️",
+                    title: currentLang === "de" ? "Nicht zugestellt (Verbindung prüfen)" : currentLang === "nl" ? "Niet bezorgd (controleer verbinding)" : "Not delivered (check connection)"
+                };
+            }
+            return null;
+        }
+
+        function updateChatMessageStatus(msgId, status) {
+            if (!msgId) return;
+            const meta = getChatStatusMeta(status);
+            if (!meta) return;
+            const els = document.querySelectorAll('.chat-msg-status');
+            for (let i = 0; i < els.length; i++) {
+                const el = els[i];
+                if (el.getAttribute("data-chat-id") === msgId) {
+                    el.className = meta.cls;
+                    el.textContent = meta.icon;
+                    el.title = meta.title;
+                }
+            }
+        }
+
+        function appendChat(sender, text, isRestoring = false, opts = {}) {
+            const box = document.getElementById("chat-messages");
+            const targetContainer = (opts && opts.container) || box;
+            if (!targetContainer) return;
+            const isSystem = String(sender || "").toLowerCase() === "system";
+            if (!isSystem && typeof passChatFilter === "function" && !passChatFilter(text)) {
                 return;
             }
-            const dedupeKey = "c:" + String(sender || "") + "|" + String(text || "");
+            const msgId = (opts && opts.id) || ("chat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6));
             if (isRestoring) {
-                // Beim Restore nur Inhalt zeichnen; IDs schon in restoreLobbyChat
+                if (typeof chatSeenIds !== "undefined") chatSeenIds.add(msgId);
             } else {
-                if (typeof chatSeenIds !== "undefined" && chatSeenIds.has(dedupeKey)) return;
-                if (typeof chatSeenIds !== "undefined") chatSeenIds.add(dedupeKey);
+                if (typeof chatSeenIds !== "undefined" && chatSeenIds.has(msgId)) return;
+                if (typeof chatSeenIds !== "undefined") chatSeenIds.add(msgId);
             }
             if (!isRestoring && activeLobbyCode) {
                 saveLobbyChatMessage(activeLobbyCode, {
-                    id: "chat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                    id: msgId,
                     sender: sender,
                     text: text,
-                    timestamp: Date.now()
+                    timestamp: (opts && opts.timestamp) || Date.now()
                 });
             }
-            const safeSender = String(sender || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-            const safeText = String(text || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-            box.innerHTML += `<div class="chat-msg"><b>${safeSender}:</b> ${safeText}</div>`;
-            box.scrollTop = box.scrollHeight;
+            const div = document.createElement("div");
+            const isOwnMsg = !isSystem && Boolean((opts && opts.isOwn) || (typeof namesEqual === "function" && namesEqual(sender, myName)));
+            div.className = "chat-msg" + (isOwnMsg ? " chat-msg-own" : "") + (isSystem ? " chat-msg-system" : "");
+            const bold = document.createElement("b");
+            bold.textContent = `${String(sender || "")}:`;
+            div.appendChild(bold);
+            div.appendChild(document.createTextNode(" " + String(text || "")));
+
+            if (isOwnMsg && opts && opts.status) {
+                const meta = getChatStatusMeta(opts.status);
+                if (meta) {
+                    const st = document.createElement("span");
+                    st.className = meta.cls;
+                    st.setAttribute("data-chat-id", msgId);
+                    st.textContent = meta.icon;
+                    st.title = meta.title;
+                    div.appendChild(st);
+                }
+            }
+
+            targetContainer.appendChild(div);
+            if (!opts || !opts.container) {
+                box.scrollTop = box.scrollHeight;
+            }
         }
 
         /**
@@ -13929,32 +14145,59 @@ function resetSessionStats() {
          * @param {string} text
          * @param {boolean} isOwn – true = ich habe gesendet
          * @param {boolean} [isRestoring=false] – true = aus Speicher wiederherstellen
+         * @param {object} [opts]
          */
-        function appendPrivateChat(fromName, toName, text, isOwn, isRestoring = false) {
+        function appendPrivateChat(fromName, toName, text, isOwn, isRestoring = false, opts = {}) {
             const box = document.getElementById("chat-messages");
-            if (!box) return;
+            const targetContainer = (opts && opts.container) || box;
+            if (!targetContainer) return;
+            const msgId = (opts && opts.id) || ("pm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6));
+            if (isRestoring) {
+                if (typeof chatSeenIds !== "undefined") chatSeenIds.add(msgId);
+            } else {
+                if (typeof chatSeenIds !== "undefined" && chatSeenIds.has(msgId)) return;
+                if (typeof chatSeenIds !== "undefined") chatSeenIds.add(msgId);
+            }
             if (!isRestoring && activeLobbyCode) {
                 saveLobbyChatMessage(activeLobbyCode, {
-                    id: "pm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                    id: msgId,
                     sender: fromName,
                     to: toName,
                     text: text,
                     isPrivate: true,
-                    timestamp: Date.now()
+                    timestamp: (opts && opts.timestamp) || Date.now()
                 });
             }
             const t = translations[currentLang] || translations.de;
-            const safeFrom = String(fromName || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-            const safeTo = String(toName || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-            const safeText = String(text || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-            let label;
-            if (isOwn) {
-                label = `${t.chatPrivateSelf || "🔒 Du →"} ${safeTo}`;
-            } else {
-                label = `${t.chatPrivateFrom || "🔒 Privat von"} ${safeFrom}`;
+            const label = isOwn
+                ? `${t.chatPrivateSelf || "🔒 Du →"} ${String(toName || "")}`
+                : `${t.chatPrivateFrom || "🔒 Privat von"} ${String(fromName || "")}`;
+            const div = document.createElement("div");
+            div.className = "chat-msg-private" + (isOwn ? " chat-msg-own" : "");
+            const lock = document.createElement("span");
+            lock.className = "pm-lock";
+            div.appendChild(lock);
+            const bold = document.createElement("b");
+            bold.textContent = `${label}:`;
+            div.appendChild(bold);
+            div.appendChild(document.createTextNode(" " + String(text || "")));
+
+            if (isOwn && opts && opts.status) {
+                const meta = getChatStatusMeta(opts.status);
+                if (meta) {
+                    const st = document.createElement("span");
+                    st.className = meta.cls;
+                    st.setAttribute("data-chat-id", msgId);
+                    st.textContent = meta.icon;
+                    st.title = meta.title;
+                    div.appendChild(st);
+                }
             }
-            box.innerHTML += `<div class="chat-msg-private"><span class="pm-lock"></span><b>${label}:</b> ${safeText}</div>`;
-            box.scrollTop = box.scrollHeight;
+
+            targetContainer.appendChild(div);
+            if (!opts || !opts.container) {
+                box.scrollTop = box.scrollHeight;
+            }
         }
 
         const chatSeenIds = (window.__wopChatSeenIds = window.__wopChatSeenIds || new Set());
@@ -13965,6 +14208,8 @@ function resetSessionStats() {
             if (myPlayer && myPlayer.eliminated) {
                 alert(currentLang === "de"
                     ? "Du bist ausgeschieden und kannst nicht mehr im Chat schreiben."
+                    : currentLang === "nl"
+                    ? "Je bent uitgeschakeld en kunt niet meer in de chat schrijven."
                     : "You are eliminated and cannot write in the chat.");
                 return;
             }
@@ -13975,20 +14220,37 @@ function resetSessionStats() {
 
             const sel = document.getElementById("chat-recipient");
             const recipient = sel ? (sel.value || "all") : "all";
+            const now = Date.now();
+            const isConnected = Boolean(window.wopSocket && window.wopSocket.connected);
+            const initialStatus = isConnected ? "pending" : "failed";
+
+            const watchAckTimeout = (msgId) => {
+                if (!isConnected) return;
+                setTimeout(() => {
+                    const els = document.querySelectorAll('.chat-msg-status');
+                    for (let i = 0; i < els.length; i++) {
+                        if (els[i].getAttribute("data-chat-id") === msgId && els[i].classList.contains("chat-status-pending")) {
+                            updateChatMessageStatus(msgId, "failed");
+                        }
+                    }
+                }, 5000);
+            };
 
             if (recipient === "all") {
-                // Öffentlicher Chat – ID + Inhalts-Key sofort markieren (kein Doppel-Render bei Host-sendData)
-                const msgId = "chat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-                const dedupeKey = "c:" + String(myName || "") + "|" + String(text || "");
-                chatSeenIds.add(msgId);
-                chatSeenIds.add(dedupeKey);
-                appendChat(myName, text);
-                sendData({ id: msgId, type: "CHAT_MSG", sender: myName, text: text, timestamp: Date.now() });
+                const msgId = "chat_" + now + "_" + Math.random().toString(36).slice(2, 6);
+                appendChat(myName, text, false, { id: msgId, isOwn: true, status: initialStatus, timestamp: now });
+                sendData(
+                    { id: msgId, type: "CHAT_MSG", sender: myName, text: text, timestamp: now },
+                    (res) => updateChatMessageStatus(msgId, (res && res.ok) ? "sent" : "failed")
+                );
+                watchAckTimeout(msgId);
             } else {
                 // Privatnachricht an einen Mitspieler
                 if (namesEqual(recipient, myName)) {
                     alert(currentLang === "de"
                         ? "Du kannst dir keine private Nachricht an dich selbst schicken."
+                        : currentLang === "nl"
+                        ? "Je kunt jezelf geen privébericht sturen."
                         : "You cannot send a private message to yourself.");
                     return;
                 }
@@ -13996,19 +14258,21 @@ function resetSessionStats() {
                 if (!targetExists) {
                     alert(currentLang === "de"
                         ? "Dieser Spieler ist nicht mehr in der Lobby."
+                        : currentLang === "nl"
+                        ? "Deze speler is niet meer in de lobby."
                         : "That player is no longer in the lobby.");
                     refreshChatRecipientSelect();
                     return;
                 }
-                // Sofort lokal anzeigen (nur bei mir)
-                appendPrivateChat(myName, recipient, text, true);
-                sendData({
-                    type: "PRIVATE_MSG",
-                    sender: myName,
-                    to: recipient,
-                    text: text
-                });
+                const msgId = "pm_" + now + "_" + Math.random().toString(36).slice(2, 6);
+                appendPrivateChat(myName, recipient, text, true, false, { id: msgId, status: initialStatus, timestamp: now });
+                sendData(
+                    { id: msgId, type: "PRIVATE_MSG", sender: myName, to: recipient, text: text, timestamp: now },
+                    (res) => updateChatMessageStatus(msgId, (res && res.ok) ? "sent" : "failed")
+                );
+                watchAckTimeout(msgId);
             }
             input.value = "";
+            try { input.focus(); } catch (_) {}
         }
 

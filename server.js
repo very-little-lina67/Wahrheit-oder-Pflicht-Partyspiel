@@ -664,7 +664,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.0.93',
+        version: '2.0.94',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -2921,10 +2921,31 @@ io.on('connection', (socket) => {
         socket.join(roomName);
 
         if (isSpectator) {
-            if (!lobby.spectators.some(s => s.email === player.email)) {
+            const specEmail = String((player && player.email) || '').trim().toLowerCase();
+            const specName = String((player && player.name) || '').trim().toLowerCase();
+            const alreadySpec = lobby.spectators.some(s =>
+                (specEmail && String(s.email || '').trim().toLowerCase() === specEmail) ||
+                (specName && String(s.name || '').trim().toLowerCase() === specName)
+            );
+            if (!alreadySpec && player) {
                 lobby.spectators.push(player);
             }
-        } else if (player && player.name) {
+            lobby.updatedAt = Date.now();
+
+            // Zuschauer bleiben komplett unsichtbar: kein currentLobby-Presence, kein Lobby-Join-Broadcast
+            if (lobby.chatMessages && lobby.chatMessages.length > 0) {
+                socket.emit('lobby:chat_history', {
+                    code: cleanCode,
+                    messages: lobby.chatMessages
+                });
+            }
+            if (typeof callback === 'function') {
+                callback({ success: true, lobby });
+            }
+            return;
+        }
+
+        if (player && player.name) {
             const existingIdx = lobby.players.findIndex(p =>
                 (p.email && p.email === player.email) ||
                 (p.name && p.name.toLowerCase() === player.name.toLowerCase())
@@ -2953,8 +2974,8 @@ io.on('connection', (socket) => {
             });
         }
 
-        // Broadcast an alle in der Lobby
-        io.to(roomName).emit('lobby:player_joined', { player, isSpectator, players: lobby.players });
+        // Broadcast an alle in der Lobby (nur reguläre Spieler)
+        io.to(roomName).emit('lobby:player_joined', { player, isSpectator: false, players: lobby.players });
         io.to(roomName).emit('lobby:players_updated', { players: lobby.players });
 
         if (typeof callback === 'function') {
@@ -2962,24 +2983,43 @@ io.on('connection', (socket) => {
         }
     });
 
-    socket.on('lobby:leave', async ({ code, playerName, isHost }) => {
-        const cleanCode = String(code).trim().toLowerCase();
+    socket.on('lobby:leave', async ({ code, playerName, isHost, isSpectator } = {}) => {
+        const cleanCode = String(code || '').trim().toLowerCase();
+        if (!cleanCode) return;
         const roomName = `lobby:${cleanCode}`;
         socket.leave(roomName);
 
         const lobby = activeLobbies.get(cleanCode);
         const userInfo = socketUsers.get(socket.id);
         const userEmail = String(userInfo?.email || '').trim().toLowerCase();
-
-        if (userEmail) {
-            await setUserCurrentLobby(userEmail, '').catch(() => {});
-            io.emit('social:presence', { email: userEmail, isOnline: true, currentLobby: '' });
-        }
+        const cleanName = String(playerName || '').trim().toLowerCase();
 
         if (lobby) {
             const isHostLeaving = !!isHost ||
                 (userEmail && lobby.hostEmail && userEmail === lobby.hostEmail.toLowerCase()) ||
-                (playerName && lobby.hostName && playerName.toLowerCase() === lobby.hostName.toLowerCase());
+                (cleanName && lobby.hostName && cleanName === lobby.hostName.toLowerCase());
+
+            const matchesEntry = (entry) => {
+                if (!entry) return false;
+                const eMail = String(entry.email || '').trim().toLowerCase();
+                const eName = String(entry.name || '').trim().toLowerCase();
+                return (userEmail && eMail && eMail === userEmail) || (cleanName && eName && eName === cleanName);
+            };
+
+            const wasPlayer = (lobby.players || []).some(matchesEntry);
+            const inSpectators = (lobby.spectators || []).some(matchesEntry);
+            const leavingAsSpectatorOnly = (Boolean(isSpectator) || inSpectators) && !wasPlayer && !isHostLeaving;
+
+            if (leavingAsSpectatorOnly) {
+                // Zuschauer lautlos entfernen – keine Systemmeldung, kein player_left, kein Presence-Change
+                lobby.spectators = (lobby.spectators || []).filter(s => !matchesEntry(s));
+                return;
+            }
+
+            if (userEmail) {
+                await setUserCurrentLobby(userEmail, '').catch(() => {});
+                io.emit('social:presence', { email: userEmail, isOnline: true, currentLobby: '' });
+            }
 
             if (isHostLeaving) {
                 // Host verlässt die Lobby -> Ganze Lobby wird für alle geschlossen!
@@ -2995,11 +3035,13 @@ io.on('connection', (socket) => {
                 return;
             }
 
-            if (playerName) {
-                lobby.players = lobby.players.filter(p => p.name !== playerName);
-                lobby.spectators = lobby.spectators.filter(s => s.name !== playerName);
-                io.to(roomName).emit('lobby:player_left', { playerName, players: lobby.players });
-                io.to(roomName).emit('lobby:players_updated', { players: lobby.players });
+            if (wasPlayer || cleanName) {
+                lobby.players = (lobby.players || []).filter(p => !matchesEntry(p));
+                lobby.spectators = (lobby.spectators || []).filter(s => !matchesEntry(s));
+                if (wasPlayer) {
+                    io.to(roomName).emit('lobby:player_left', { playerName, players: lobby.players });
+                    io.to(roomName).emit('lobby:players_updated', { players: lobby.players });
+                }
             }
 
             if (lobby.players.length === 0) {
@@ -3009,23 +3051,40 @@ io.on('connection', (socket) => {
             } else {
                 saveLobbyState(cleanCode, lobby.hostEmail, lobby.settings, { ...lobby.state, players: lobby.players }).catch(() => {});
             }
+        } else if (userEmail && !isSpectator) {
+            await setUserCurrentLobby(userEmail, '').catch(() => {});
+            io.emit('social:presence', { email: userEmail, isOnline: true, currentLobby: '' });
         }
     });
 
-    // Universeller Spiel-Event-Kanal (Latenz < 15ms)
-    socket.on('lobby:data', ({ code, data, targetEmail }) => {
-        const cleanCode = String(code).trim().toLowerCase();
+    // Universeller Spiel-Event-Kanal (Latenz < 15ms) mit optionalem Ack-Callback
+    socket.on('lobby:data', ({ code, data, targetEmail } = {}, ack) => {
+        const cleanCode = String(code || '').trim().toLowerCase();
+        if (!cleanCode || !data) {
+            if (typeof ack === 'function') ack({ ok: false, error: 'Ungültige Anfrage.' });
+            return;
+        }
         const roomName = `lobby:${cleanCode}`;
         const lobby = activeLobbies.get(cleanCode);
 
         // Chat-Filter: Nur Spieler/Zuschauer, die wirklich in dieser Lobby sind, dürfen darin chatten
-        if (lobby && data && data.type === 'CHAT_MSG' && data.sender) {
-            const senderInLobby = (lobby.players || []).some(p =>
-                (p.name && p.name.toLowerCase() === String(data.sender).toLowerCase())
-            ) || (lobby.spectators || []).some(s =>
-                (s.name && s.name.toLowerCase() === String(data.sender).toLowerCase())
-            );
+        if (data && data.type === 'CHAT_MSG' && data.sender) {
+            if (!lobby) {
+                if (typeof ack === 'function') ack({ ok: false, error: 'Lobby nicht gefunden.' });
+                return;
+            }
+            const userInfo = socketUsers.get(socket.id);
+            const userEmail = String(userInfo?.email || '').trim().toLowerCase();
+            const senderLower = String(data.sender).trim().toLowerCase();
+            const senderInLobby =
+                (userEmail && lobby.hostEmail && userEmail === String(lobby.hostEmail).trim().toLowerCase()) ||
+                (userEmail && (lobby.players || []).some(p => p.email && String(p.email).trim().toLowerCase() === userEmail)) ||
+                (userEmail && (lobby.spectators || []).some(s => s.email && String(s.email).trim().toLowerCase() === userEmail)) ||
+                (lobby.players || []).some(p => p.name && String(p.name).trim().toLowerCase() === senderLower) ||
+                (lobby.spectators || []).some(s => s.name && String(s.name).trim().toLowerCase() === senderLower) ||
+                socket.rooms.has(roomName);
             if (!senderInLobby) {
+                if (typeof ack === 'function') ack({ ok: false, error: 'Nicht in dieser Lobby.' });
                 return;
             }
             if (!lobby.chatMessages) lobby.chatMessages = [];
@@ -3047,8 +3106,11 @@ io.on('connection', (socket) => {
             // Gezielt an einen Spieler
             emitToUser(targetEmail, 'lobby:data', data);
         } else {
-            // An alle im Raum (inklusive Sender oder exklusive je nach Broadcast)
+            // An alle im Raum (exklusive Sender)
             socket.to(roomName).emit('lobby:data', data);
+        }
+        if (typeof ack === 'function') {
+            ack({ ok: true, id: (data && data.id) || null });
         }
     });
 
