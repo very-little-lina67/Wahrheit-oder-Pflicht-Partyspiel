@@ -5,6 +5,18 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.0.96] - 2026-12-08
+
+### Bug Fixes & Privacy
+- **E-Mail-Adresse im Melden-Dialog ausgeblendet (`js/app.js`):**
+  - `openReportUserModal()` zeigt in `#ui-report-target` ausschließlich den Spielernamen an – die E-Mail-Adresse wird beim Melden eines Spielers nicht mehr angezeigt.
+
+### Misc
+- Version **2.0.96** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.96`; SW **`wop-party-v73`**.
+
+---
+
+
 ## [2.0.95] - 2026-12-08
 
 ### Bug Fixes & UI

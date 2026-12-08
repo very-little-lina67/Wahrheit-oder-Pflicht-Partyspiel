@@ -1,6 +1,17 @@
 # Changelog: Truth or Dare
 
 
+## [2.0.96] - 2026-12-08
+
+### Bug Fixes & Privacy
+- **Hidden email address in the report player dialog (`js/app.js`):**
+  - `openReportUserModal()` now displays only the player's name in `#ui-report-target` — the target email address is no longer visible when reporting a player.
+
+### Misc
+- Version **2.0.96** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.96`; SW **`wop-party-v73`**.
+
+---
+
 ## [2.0.95] - 2026-12-08
 
 ### Bug Fixes & UI

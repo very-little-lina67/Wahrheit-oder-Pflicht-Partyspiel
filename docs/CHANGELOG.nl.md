@@ -5,6 +5,18 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.0.96] - 2026-12-08
+
+### Bugfixes & Privacy
+- **E-mailadres verborgen in het meldingsvenster (`js/app.js`):**
+  - `openReportUserModal()` toont in `#ui-report-target` voortaan alleen nog de spelersnaam – het e-mailadres is niet langer zichtbaar bij het melden van een speler.
+
+### Overig
+- Versie **2.0.96** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.96`; SW **`wop-party-v73`**.
+
+---
+
+
 ## [2.0.95] - 2026-12-08
 
 ### Bugfixes & UI

@@ -7726,7 +7726,8 @@ let truthCount = 0;
             if (em) em.value = clean;
             if (nm) nm.value = name || "";
             if (target) {
-                target.textContent = (name || clean) + " (" + clean + ")";
+                const displayName = String(name || "").trim();
+                target.textContent = displayName || (currentLang === "de" ? "Spieler" : currentLang === "nl" ? "Speler" : "Player");
             }
             const det = document.getElementById("report-details");
             if (det) det.value = "";
