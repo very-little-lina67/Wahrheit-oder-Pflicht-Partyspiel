@@ -381,7 +381,6 @@
                 msgNotEnoughCoins: "Nicht genug Coins.",
                 msgNeedText: "Bitte Text eingeben.",
                 msgFeedbackOk: "Feedback gesendet. Danke!",
-                msgFbFilterAll: "Alle",
                 msgFbFilterBug: "Bugs",
                 msgFbFilterIdea: "Vorschläge",
                 msgFbFilterOpen: "Offen",
@@ -953,7 +952,6 @@ appealTitle: "⚖️ Einspruch einlegen",
                 msgNotEnoughCoins: "Not enough coins.",
                 msgNeedText: "Please enter a message.",
                 msgFeedbackOk: "Feedback sent. Thank you!",
-                msgFbFilterAll: "All",
                 msgFbFilterBug: "Bugs",
                 msgFbFilterIdea: "Suggestions",
                 msgFbFilterOpen: "Open",
@@ -1531,7 +1529,6 @@ appealTitle: "⚖️ File an appeal",
                 msgNotEnoughCoins: "Niet genoeg munten.",
                 msgNeedText: "Vul een bericht in.",
                 msgFeedbackOk: "Feedback verzonden. Bedankt!",
-                msgFbFilterAll: "Alles",
                 msgFbFilterBug: "Bugs",
                 msgFbFilterIdea: "Suggesties",
                 msgFbFilterOpen: "Open",
@@ -7547,12 +7544,12 @@ let truthCount = 0;
 // ==============================================================================
 // 10. ADMIN-BEREICH (USER-VERWALTUNG & FEEDBACK)
 // ==============================================================================
-        let adminFeedbackFilter = "all"; // all | bug | improvement | open | in_progress | resolved
+        let adminFeedbackFilter = "bug"; // bug | improvement | open | in_progress | resolved
         let adminFeedbackCache = null;
 
         function setAdminFeedbackFilter(filter) {
-            const allowed = ["all", "bug", "improvement", "open", "in_progress", "resolved"];
-            adminFeedbackFilter = allowed.includes(filter) ? filter : "all";
+            const allowed = ["bug", "improvement", "open", "in_progress", "resolved"];
+            adminFeedbackFilter = allowed.includes(filter) ? filter : "bug";
             allowed.forEach(f => {
                 const el = document.getElementById("admin-fb-filter-" + f);
                 if (el) el.classList.toggle("active", adminFeedbackFilter === f);
@@ -7562,7 +7559,6 @@ let truthCount = 0;
 
         function updateAdminFeedbackFilterLabels() {
             const map = {
-                all: msg("msgFbFilterAll", "Alle", "All"),
                 bug: msg("msgFbFilterBug", "Bugs", "Bugs"),
                 improvement: msg("msgFbFilterIdea", "Vorschläge", "Suggestions"),
                 open: msg("msgFbFilterOpen", "Offen", "Open"),
@@ -8923,13 +8919,12 @@ let truthCount = 0;
                     const t = String(fb.type || "improvement").toLowerCase();
                     if (t === "rating") return false; // eigene Admin-Seite
                     const st = String(fb.status || "open").toLowerCase();
-                    if (adminFeedbackFilter === "all") return true;
-                    if (adminFeedbackFilter === "bug") return t === "bug";
+                    if (adminFeedbackFilter === "bug") return t === "bug" && st !== "resolved";
                     if (adminFeedbackFilter === "improvement") return t !== "bug";
                     if (adminFeedbackFilter === "open" || adminFeedbackFilter === "in_progress" || adminFeedbackFilter === "resolved") {
                         return st === adminFeedbackFilter;
                     }
-                    return true;
+                    return t === "bug" && st !== "resolved";
                 });
 
                 container.innerHTML = "";

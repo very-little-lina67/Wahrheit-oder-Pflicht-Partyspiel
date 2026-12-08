@@ -5,6 +5,19 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.0.99] - 2026-12-08
+
+### Features & Bug Fixes
+- **Admin-Panel Feedback-Filter überarbeitet (`index.html`, `js/app.js`):**
+  - Der Filter-Button **„Alle“** (`#admin-fb-filter-all`) sowie die zugehörigen Übersetzungsschlüssel (`msgFbFilterAll`) wurden in allen Sprachen (DE / EN / NL) entfernt; standardmäßig ist nun direkt **„Bugs“** aktiv.
+  - Als **„✅ Erledigt“** markierte Bugs werden in der Ansicht **„Bugs“** ausgeblendet (`t === "bug" && st !== "resolved"`) und erscheinen nur noch unter **„✅ Erledigt“**, sobald ihr Status entsprechend gesetzt wurde.
+
+### Misc
+- Version **2.0.99** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.99`; SW **`wop-party-v76`**.
+
+---
+
+
 ## [2.0.98] - 2026-12-08
 
 ### Features & Improvements

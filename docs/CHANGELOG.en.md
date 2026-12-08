@@ -1,6 +1,18 @@
 # Changelog: Truth or Dare
 
 
+## [2.0.99] - 2026-12-08
+
+### Features & Bug Fixes
+- **Refined Admin Panel Feedback filters (`index.html`, `js/app.js`):**
+  - Removed the **"All"** filter button (`#admin-fb-filter-all`) and `msgFbFilterAll` translations across all languages (DE / EN / NL); the feedback list now defaults directly to **"Bugs"**.
+  - Bugs marked as **"✅ Resolved"** are automatically hidden from the **"Bugs"** view (`t === "bug" && st !== "resolved"`) and only appear under **"✅ Resolved"** once marked resolved.
+
+### Misc
+- Version **2.0.99** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.99`; SW **`wop-party-v76`**.
+
+---
+
 ## [2.0.98] - 2026-12-08
 
 ### Features & Improvements

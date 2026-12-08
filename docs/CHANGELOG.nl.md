@@ -5,6 +5,19 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.0.99] - 2026-12-08
+
+### Functies & Bugfixes
+- **Feedback-filters in het Admin-paneel vernieuwd (`index.html`, `js/app.js`):**
+  - De filterknop **„Alles“** (`#admin-fb-filter-all`) en de bijbehorende vertalingen (`msgFbFilterAll`) zijn in alle talen (DE / EN / NL) verwijderd; het overzicht opent nu standaard op **„Bugs“**.
+  - Bugs die als **„✅ Afgehandeld“** zijn gemarkeerd verdwijnen uit de weergave **„Bugs“** (`t === "bug" && st !== "resolved"`) en verschijnen pas onder **„✅ Afgehandeld“** zodra hun status op afgehandeld is gezet.
+
+### Overig
+- Versie **2.0.99** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.99`; SW **`wop-party-v76`**.
+
+---
+
+
 ## [2.0.98] - 2026-12-08
 
 ### Functies & Verbeteringen
