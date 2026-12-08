@@ -664,7 +664,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.0.97',
+        version: '2.0.98',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -2319,7 +2319,7 @@ app.post('/api/report', async (req, res) => {
             targetEmail: cleanTarget,
             targetName: targetName || targetUser.name || '',
             reason: String(reason).slice(0, 120),
-            details: String(details || '').slice(0, 1000)
+            details: String(details || '').slice(0, 2000)
         });
         if (!result.ok) {
             const map = {

@@ -1,6 +1,18 @@
 # Changelog: Truth or Dare
 
 
+## [2.0.98] - 2026-12-08
+
+### Features & Improvements
+- **Category-specific questionnaire for reporting players in all languages (`index.html`, `css/style.css`, `js/app.js`, `server.js`):**
+  - The report dialog (`#report-user-modal`) now shows a tailored, multilingual questionnaire (DE / EN / NL) for every selectable category (**Harassment / insults**, **Cheating / manipulation**, **Spam / ads**, **Inappropriate behavior**, **Other**) covering context such as location, type, frequency, or incident summary.
+  - Answers are validated before submission and stored cleanly alongside optional free-text details (server `details` limit increased to 2000 chars) so admins immediately understand the exact reason behind each report.
+
+### Misc
+- Version **2.0.98** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.98`; SW **`wop-party-v75`**.
+
+---
+
 ## [2.0.97] - 2026-12-08
 
 ### Bug Fixes

@@ -620,7 +620,13 @@
                 reportBtn: "🚩 Melden",
                 reportTitle: "🚩 Spieler melden",
                 reportReasonLabel: "Grund",
-                reportDetailsLabel: "Details (optional)",
+                reportDetailsLabel: "Weitere Details (optional)",
+                reportDetailsPlaceholder: "Was ist genau passiert? (optional)",
+                reportQuestionnaireHead: "Kurzer Fragebogen zur Meldung",
+                reportSelectPrompt: "— Bitte wählen —",
+                reportQuestionnaireMissing: "Bitte beantworte zuerst alle Pflichtfragen im Fragebogen.",
+                reportSummaryTitle: "Fragebogen",
+                reportAdditionalDetails: "Weitere Details",
                 reportSubmit: "Melden",
                 reportCancel: "Abbrechen",
                 reportSuccess: "Meldung wurde gesendet. Danke!",
@@ -1203,7 +1209,13 @@ appealTitle: "⚖️ Einspruch einlegen",
                 reportBtn: "🚩 Report",
                 reportTitle: "🚩 Report player",
                 reportReasonLabel: "Reason",
-                reportDetailsLabel: "Details (optional)",
+                reportDetailsLabel: "Additional details (optional)",
+                reportDetailsPlaceholder: "What happened exactly? (optional)",
+                reportQuestionnaireHead: "Quick report questionnaire",
+                reportSelectPrompt: "— Please select —",
+                reportQuestionnaireMissing: "Please answer all required questions in the questionnaire first.",
+                reportSummaryTitle: "Questionnaire",
+                reportAdditionalDetails: "Additional details",
                 reportSubmit: "Report",
                 reportCancel: "Cancel",
                 reportSuccess: "Report sent. Thank you!",
@@ -1775,7 +1787,13 @@ appealTitle: "⚖️ File an appeal",
                 reportBtn: "🚩 Melden",
                 reportTitle: "🚩 Speler melden",
                 reportReasonLabel: "Reden",
-                reportDetailsLabel: "Details (optioneel)",
+                reportDetailsLabel: "Extra details (optioneel)",
+                reportDetailsPlaceholder: "Wat is er precies gebeurd? (optioneel)",
+                reportQuestionnaireHead: "Korte vragenlijst bij melding",
+                reportSelectPrompt: "— Maak een keuze —",
+                reportQuestionnaireMissing: "Beantwoord eerst alle verplichte vragen in de vragenlijst.",
+                reportSummaryTitle: "Vragenlijst",
+                reportAdditionalDetails: "Extra details",
                 reportSubmit: "Melden",
                 reportCancel: "Annuleren",
                 reportSuccess: "Melding verzonden. Bedankt!",
@@ -7677,6 +7695,299 @@ let truthCount = 0;
         window.switchAdminTab = switchAdminTab;
 
 
+        const REPORT_QUESTIONNAIRES = {
+            harassment: [
+                {
+                    id: "where",
+                    type: "select",
+                    required: true,
+                    label: {
+                        de: "Wo ist es passiert?",
+                        en: "Where did it happen?",
+                        nl: "Waar is het gebeurd?"
+                    },
+                    options: [
+                        { value: "lobby_chat", de: "Lobby-Chat", en: "Lobby chat", nl: "Lobbychat" },
+                        { value: "dm", de: "Privatnachricht (DM)", en: "Direct message (DM)", nl: "Privébericht (DM)" },
+                        { value: "tasks", de: "Aufgaben / Antworten", en: "Tasks / answers", nl: "Opdrachten / antwoorden" },
+                        { value: "profile", de: "Benutzername oder Profil", en: "Username or profile", nl: "Gebruikersnaam of profiel" }
+                    ]
+                },
+                {
+                    id: "kind",
+                    type: "select",
+                    required: true,
+                    label: {
+                        de: "Art der Belästigung:",
+                        en: "Type of harassment:",
+                        nl: "Soort intimidatie:"
+                    },
+                    options: [
+                        { value: "insults", de: "Beleidigungen oder Schimpfwörter", en: "Insults or profanity", nl: "Beledigingen of scheldwoorden" },
+                        { value: "threats", de: "Drohungen oder Einschüchterung", en: "Threats or intimidation", nl: "Bedreigingen of intimidatie" },
+                        { value: "persistent", de: "Wiederholtes Belästigen trotz Ablehnung", en: "Repeatedly bothering after being asked to stop", nl: "Blijven lastigvallen na afwijzing" },
+                        { value: "hate", de: "Hassrede oder Diskriminierung", en: "Hate speech or discrimination", nl: "Haatzaaien of discriminatie" }
+                    ]
+                },
+                {
+                    id: "frequency",
+                    type: "select",
+                    required: true,
+                    label: {
+                        de: "Wie häufig ist es vorgekommen?",
+                        en: "How often did it happen?",
+                        nl: "Hoe vaak is het voorgekomen?"
+                    },
+                    options: [
+                        { value: "once", de: "Einmalig", en: "Once", nl: "Eenmalig" },
+                        { value: "multiple_round", de: "Mehrmals in einer Runde", en: "Multiple times in one round", nl: "Meerdere keren in één ronde" },
+                        { value: "ongoing", de: "Über längere Zeit / mehrere Lobbys", en: "Over a longer time / multiple lobbies", nl: "Langere tijd / meerdere lobby's" }
+                    ]
+                }
+            ],
+            cheating: [
+                {
+                    id: "what",
+                    type: "select",
+                    required: true,
+                    label: {
+                        de: "Was wurde manipuliert?",
+                        en: "What was manipulated?",
+                        nl: "Wat is er gemanipuleerd?"
+                    },
+                    options: [
+                        { value: "points", de: "XP, Coins oder Streak", en: "XP, coins, or streak", nl: "XP, munten of reeks" },
+                        { value: "game_flow", de: "Runden-, Aufgaben- oder Abstimmungslogik", en: "Round, task, or voting logic", nl: "Ronde-, opdracht- of stemlogica" },
+                        { value: "multi_account", de: "Mehrere Accounts (Multi-Accounting)", en: "Multiple accounts (multi-accounting)", nl: "Meerdere accounts (multi-accounting)" },
+                        { value: "bug_exploit", de: "Technischer Bug oder Exploit", en: "Technical bug or exploit", nl: "Technische bug of exploit" }
+                    ]
+                },
+                {
+                    id: "where",
+                    type: "select",
+                    required: true,
+                    label: {
+                        de: "Wo ist es aufgefallen?",
+                        en: "Where did you notice it?",
+                        nl: "Waar viel het op?"
+                    },
+                    options: [
+                        { value: "active_round", de: "Während einer laufenden Spielrunde", en: "During an active round", nl: "Tijdens een actieve speelronde" },
+                        { value: "lobby", de: "In der Lobby", en: "In the lobby", nl: "In de lobby" },
+                        { value: "leaderboard", de: "In der Rangliste / im Profil", en: "On the leaderboard / profile", nl: "Op het scorebord / profiel" }
+                    ]
+                },
+                {
+                    id: "summary",
+                    type: "text",
+                    required: true,
+                    label: {
+                        de: "Wie genau wurde betrogen / manipuliert?",
+                        en: "How exactly did the cheating happen?",
+                        nl: "Hoe is er precies valsgespeeld / gemanipuleerd?"
+                    },
+                    placeholder: {
+                        de: "Kurze Beschreibung (z. B. welcher Ablauf auffällig war)",
+                        en: "Short description (e.g. what behavior looked suspicious)",
+                        nl: "Korte beschrijving (bijv. wat opviel)"
+                    }
+                }
+            ],
+            spam: [
+                {
+                    id: "kind",
+                    type: "select",
+                    required: true,
+                    label: {
+                        de: "Welche Art von Spam?",
+                        en: "What kind of spam?",
+                        nl: "Wat voor soort spam?"
+                    },
+                    options: [
+                        { value: "flood", de: "Nachrichten-Flut / Flooding", en: "Message flooding", nl: "Berichten-flooding" },
+                        { value: "ads", de: "Unerwünschte Links oder Werbung", en: "Unwanted links or advertising", nl: "Ongewenste links of reclame" },
+                        { value: "invites", de: "Dauernde Einladungen oder Anfragen", en: "Repeated invites or friend requests", nl: "Voortdurende uitnodigingen of verzoeken" },
+                        { value: "bot", de: "Bot- oder automatisiertes Verhalten", en: "Bot or automated behavior", nl: "Bot- of geautomatiseerd gedrag" }
+                    ]
+                },
+                {
+                    id: "where",
+                    type: "select",
+                    required: true,
+                    label: {
+                        de: "Wo trat der Spam auf?",
+                        en: "Where did the spam occur?",
+                        nl: "Waar trad de spam op?"
+                    },
+                    options: [
+                        { value: "lobby_chat", de: "Lobby-Chat", en: "Lobby chat", nl: "Lobbychat" },
+                        { value: "dm", de: "Privatnachrichten (DM)", en: "Direct messages (DM)", nl: "Privéberichten (DM)" },
+                        { value: "invites_friends", de: "Einladungs- / Freundesliste", en: "Invites / friends list", nl: "Uitnodigingen- / vriendenlijst" },
+                        { value: "tasks_profile", de: "Profil oder Aufgaben", en: "Profile or tasks", nl: "Profiel of opdrachten" }
+                    ]
+                },
+                {
+                    id: "ongoing",
+                    type: "select",
+                    required: true,
+                    label: {
+                        de: "Hält der Spam aktuell noch an?",
+                        en: "Is the spam still ongoing?",
+                        nl: "Gaat de spam op dit moment nog door?"
+                    },
+                    options: [
+                        { value: "yes", de: "Ja, gerade aktiv", en: "Yes, currently active", nl: "Ja, nu nog actief" },
+                        { value: "no", de: "Nein, war vorhin", en: "No, happened earlier", nl: "Nee, was eerder" }
+                    ]
+                }
+            ],
+            inappropriate: [
+                {
+                    id: "kind",
+                    type: "select",
+                    required: true,
+                    label: {
+                        de: "Was war unangemessen?",
+                        en: "What was inappropriate?",
+                        nl: "Wat was ongepast?"
+                    },
+                    options: [
+                        { value: "content", de: "Anstößige Aufgaben oder Antworten", en: "Offensive tasks or answers", nl: "Aanstootgevende opdrachten of antwoorden" },
+                        { value: "profile", de: "Unangemessener Spielername oder Avatar", en: "Inappropriate username or avatar", nl: "Ongepaste gebruikersnaam of avatar" },
+                        { value: "disrupt", de: "Stören oder Sabotieren der Spielrunde", en: "Disrupting or sabotaging the game", nl: "Verstoren of saboteren van het spel" },
+                        { value: "explicit", de: "Jugendgefährdende oder explizite Inhalte", en: "Explicit or unsafe content", nl: "Expliciete of schadelijke inhoud" }
+                    ]
+                },
+                {
+                    id: "where",
+                    type: "select",
+                    required: true,
+                    label: {
+                        de: "Betroffener Bereich:",
+                        en: "Affected area:",
+                        nl: "Betrokken onderdeel:"
+                    },
+                    options: [
+                        { value: "tasks", de: "Eigene Aufgaben / Antworten", en: "Custom tasks / answers", nl: "Eigen opdrachten / antwoorden" },
+                        { value: "lobby_chat", de: "Lobby-Chat", en: "Lobby chat", nl: "Lobbychat" },
+                        { value: "dm", de: "Privatnachricht (DM)", en: "Direct message (DM)", nl: "Privébericht (DM)" },
+                        { value: "profile", de: "Spielerprofil", en: "Player profile", nl: "Spelersprofiel" }
+                    ]
+                },
+                {
+                    id: "severity",
+                    type: "select",
+                    required: true,
+                    label: {
+                        de: "Wie gravierend ist der Vorfall?",
+                        en: "How severe is the incident?",
+                        nl: "Hoe ernstig is het voorval?"
+                    },
+                    options: [
+                        { value: "mild", de: "Leicht störend", en: "Slightly disruptive", nl: "Licht storend" },
+                        { value: "moderate", de: "Deutlich gegen die Regeln", en: "Clear rule violation", nl: "Duidelijke regelovertreding" },
+                        { value: "severe", de: "Akut / schwerwiegend", en: "Severe / urgent", nl: "Ernstig / urgent" }
+                    ]
+                }
+            ],
+            other: [
+                {
+                    id: "topic",
+                    type: "select",
+                    required: true,
+                    label: {
+                        de: "Worum geht es hauptsächlich?",
+                        en: "What is it mainly about?",
+                        nl: "Waar gaat het vooral over?"
+                    },
+                    options: [
+                        { value: "rules", de: "Allgemeiner Regelverstoß", en: "General rule violation", nl: "Algemene regelovertreding" },
+                        { value: "impersonation", de: "Identitätsmissbrauch / Imitation", en: "Impersonation", nl: "Imitatie / identiteitsmisbruik" },
+                        { value: "technical", de: "Technisches Fehlverhalten", en: "Technical misconduct", nl: "Technisch wangedrag" },
+                        { value: "other_issue", de: "Sonstiges Problem", en: "Other issue", nl: "Ander probleem" }
+                    ]
+                },
+                {
+                    id: "where",
+                    type: "select",
+                    required: true,
+                    label: {
+                        de: "Wo ist es passiert?",
+                        en: "Where did it happen?",
+                        nl: "Waar is het gebeurd?"
+                    },
+                    options: [
+                        { value: "lobby", de: "In einer Lobby", en: "In a lobby", nl: "In een lobby" },
+                        { value: "dm", de: "Privatnachricht (DM)", en: "Direct message (DM)", nl: "Privébericht (DM)" },
+                        { value: "online_list", de: "Online-Liste oder Profil", en: "Online list or profile", nl: "Onlinelijst of profiel" },
+                        { value: "outside", de: "Außerhalb einer Runde", en: "Outside a round", nl: "Buiten een ronde" }
+                    ]
+                },
+                {
+                    id: "summary",
+                    type: "text",
+                    required: true,
+                    label: {
+                        de: "Was genau soll geprüft werden?",
+                        en: "What exactly should be reviewed?",
+                        nl: "Wat moet er precies worden gecontroleerd?"
+                    },
+                    placeholder: {
+                        de: "Bitte kurz erklären, worum es geht",
+                        en: "Please briefly explain the issue",
+                        nl: "Leg kort uit wat het probleem is"
+                    }
+                }
+            ]
+        };
+
+        function getReportLoc(obj) {
+            if (!obj || typeof obj !== "object") return String(obj || "");
+            const lang = currentLang === "en" ? "en" : currentLang === "nl" ? "nl" : "de";
+            return obj[lang] || obj.de || obj.en || "";
+        }
+
+        function escapeReportHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderReportQuestionnaire() {
+            const box = document.getElementById("report-questionnaire");
+            const sel = document.getElementById("report-reason");
+            if (!box || !sel) return;
+            const t = translations[currentLang] || translations.de || {};
+            const reasonKey = sel.value || "harassment";
+            const questions = REPORT_QUESTIONNAIRES[reasonKey] || REPORT_QUESTIONNAIRES.other;
+            const headText = t.reportQuestionnaireHead || "Kurzer Fragebogen zur Meldung";
+            const selectPrompt = t.reportSelectPrompt || "— Bitte wählen —";
+
+            let html = `<div class="report-q-head">${escapeReportHtml(headText)}</div>`;
+            questions.forEach((q) => {
+                const inputId = `report-q-${q.id}`;
+                const labelText = getReportLoc(q.label) + (q.required ? " *" : "");
+                html += `<div class="report-q-item">`;
+                html += `<label class="report-q-label" for="${inputId}">${escapeReportHtml(labelText)}</label>`;
+                if (q.type === "select") {
+                    html += `<select id="${inputId}" class="report-q-input" data-q-id="${q.id}">`;
+                    html += `<option value="">${escapeReportHtml(selectPrompt)}</option>`;
+                    (q.options || []).forEach((opt) => {
+                        html += `<option value="${escapeReportHtml(opt.value)}">${escapeReportHtml(getReportLoc(opt))}</option>`;
+                    });
+                    html += `</select>`;
+                } else {
+                    const ph = getReportLoc(q.placeholder);
+                    html += `<input type="text" id="${inputId}" class="report-q-input" data-q-id="${q.id}" maxlength="300" placeholder="${escapeReportHtml(ph)}">`;
+                }
+                html += `</div>`;
+            });
+            box.innerHTML = html;
+        }
+        window.renderReportQuestionnaire = renderReportQuestionnaire;
+
         function reportReasonLabel(key) {
             const t = translations[currentLang] || translations.de || {};
             const map = {
@@ -7697,6 +8008,10 @@ let truthCount = 0;
             set("ui-report-details-label", t.reportDetailsLabel);
             set("ui-report-submit", t.reportSubmit);
             set("ui-report-cancel", t.reportCancel);
+            const det = document.getElementById("report-details");
+            if (det && t.reportDetailsPlaceholder) {
+                det.placeholder = t.reportDetailsPlaceholder;
+            }
             const sel = document.getElementById("report-reason");
             if (sel) {
                 const opts = [
@@ -7710,6 +8025,7 @@ let truthCount = 0;
                 sel.innerHTML = opts.map(([v, lab]) => `<option value="${v}">${lab || v}</option>`).join("");
                 sel.value = cur || "harassment";
             }
+            renderReportQuestionnaire();
         }
 
         function openReportUserModal(email, name) {
@@ -7719,6 +8035,8 @@ let truthCount = 0;
             }
             const clean = String(email || "").trim().toLowerCase();
             if (!clean || clean === String(myEmail).toLowerCase()) return;
+            const sel = document.getElementById("report-reason");
+            if (sel) sel.value = "harassment";
             applyReportModalI18n();
             const em = document.getElementById("report-target-email");
             const nm = document.getElementById("report-target-name");
@@ -7746,8 +8064,35 @@ let truthCount = 0;
             const email = (document.getElementById("report-target-email") || {}).value || "";
             const name = (document.getElementById("report-target-name") || {}).value || "";
             const reasonKey = (document.getElementById("report-reason") || {}).value || "other";
-            const details = (document.getElementById("report-details") || {}).value || "";
+            const rawDetails = ((document.getElementById("report-details") || {}).value || "").trim();
             const reason = reportReasonLabel(reasonKey);
+
+            const questions = REPORT_QUESTIONNAIRES[reasonKey] || REPORT_QUESTIONNAIRES.other;
+            const summaryLines = [];
+            for (const q of questions) {
+                const el = document.getElementById(`report-q-${q.id}`);
+                const val = el ? String(el.value || "").trim() : "";
+                if (q.required && !val) {
+                    alert(t.reportQuestionnaireMissing || "Please answer all required questions.");
+                    if (el && typeof el.focus === "function") el.focus();
+                    return;
+                }
+                if (val) {
+                    let answerText = val;
+                    if (q.type === "select") {
+                        const foundOpt = (q.options || []).find((o) => o.value === val);
+                        if (foundOpt) answerText = getReportLoc(foundOpt);
+                    }
+                    summaryLines.push(`• ${getReportLoc(q.label).replace(/[:]+$/, "")}: ${answerText}`);
+                }
+            }
+
+            const qHead = `[${t.reportSummaryTitle || "Fragebogen"} – ${reason}]`;
+            let combinedDetails = qHead + "\n" + summaryLines.join("\n");
+            if (rawDetails) {
+                combinedDetails += `\n\n${t.reportAdditionalDetails || "Weitere Details"}:\n${rawDetails}`;
+            }
+
             try {
                 const res = await fetch("/api/report", {
                     method: "POST",
@@ -7757,7 +8102,7 @@ let truthCount = 0;
                         targetEmail: email,
                         targetName: name,
                         reason,
-                        details
+                        details: combinedDetails
                     })
                 });
                 const data = await res.json().catch(() => ({}));

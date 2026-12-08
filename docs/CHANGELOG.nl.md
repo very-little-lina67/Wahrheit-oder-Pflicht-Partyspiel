@@ -5,6 +5,19 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.0.98] - 2026-12-08
+
+### Functies & Verbeteringen
+- **Categorie-vragenlijst bij speler melden in alle talen (`index.html`, `css/style.css`, `js/app.js`, `server.js`):**
+  - Het meldingsvenster (`#report-user-modal`) toont nu voor elke meldcategorie (**Intimidatie / belediging**, **Valsspelen / manipulatie**, **Spam / reclame**, **Ongepast gedrag**, **Overig**) een bijpassende meertalige vragenlijst (DE / EN / NL) met gerichte vragen over o.a. locatie, soort en frequentie.
+  - Antwoorden worden vóór verzending gevalideerd en overzichtelijk opgeslagen samen met eventuele extra details (limiet uitgebreid naar 2000 tekens), zodat admins direct de precieze aanleiding van een melding begrijpen.
+
+### Overig
+- Versie **2.0.98** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.98`; SW **`wop-party-v75`**.
+
+---
+
+
 ## [2.0.97] - 2026-12-08
 
 ### Bugfixes

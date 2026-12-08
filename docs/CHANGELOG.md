@@ -5,6 +5,19 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.0.98] - 2026-12-08
+
+### Features & Improvements
+- **Kategorie-Fragebogen beim Spieler-Melden in allen Sprachen (`index.html`, `css/style.css`, `js/app.js`, `server.js`):**
+  - Im Melden-Dialog (`#report-user-modal`) erscheint je nach gewählter Kategorie (**Belästigung / Beleidigung**, **Betrug / Manipulation**, **Spam / Werbung**, **Unangemessenes Verhalten**, **Sonstiges**) ein passender, mehrsprachiger Fragebogen (DE / EN / NL) mit gezielten Rückfragen (Ort, Art, Häufigkeit bzw. Ablauf).
+  - Die Antworten werden vor dem Absenden geprüft und strukturiert mit den optionalen Freitext-Details gespeichert (`details`-Limit auf 2000 Zeichen erweitert), sodass Admins im Moderations-Tab sofort den genauen Hintergrund der Meldung nachvollziehen können.
+
+### Misc
+- Version **2.0.98** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.98`; SW **`wop-party-v75`**.
+
+---
+
+
 ## [2.0.97] - 2026-12-08
 
 ### Bug Fixes
