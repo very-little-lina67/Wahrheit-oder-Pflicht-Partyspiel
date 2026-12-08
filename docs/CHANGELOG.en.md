@@ -1,6 +1,17 @@
 # Changelog: Truth or Dare
 
 
+## [2.0.97] - 2026-12-08
+
+### Bug Fixes
+- **Report modal opens immediately above Friends & Online (`css/style.css`):**
+  - Set `z-index: 10070 !important` on `#report-user-modal.modal-overlay` so clicking "🚩 Report" opens the modal visibly on top of `.app-page` views (such as Friends & Online) immediately rather than appearing only after leaving the page.
+
+### Misc
+- Version **2.0.97** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.97`; SW **`wop-party-v74`**.
+
+---
+
 ## [2.0.96] - 2026-12-08
 
 ### Bug Fixes & Privacy

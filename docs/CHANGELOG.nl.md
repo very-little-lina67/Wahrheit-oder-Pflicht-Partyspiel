@@ -5,6 +5,18 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.0.97] - 2026-12-08
+
+### Bugfixes
+- **Meldingsvenster opent direct boven „Vrienden & Online“ (`css/style.css`):**
+  - `#report-user-modal.modal-overlay` heeft nu `z-index: 10070 !important`, zodat het meldingsvenster bij het klikken op „🚩 Melden“ meteen zichtbaar boven `.app-page`-pagina's (zoals Vrienden & Online) verschijnt in plaats van pas na het verlaten ervan.
+
+### Overig
+- Versie **2.0.97** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.97`; SW **`wop-party-v74`**.
+
+---
+
+
 ## [2.0.96] - 2026-12-08
 
 ### Bugfixes & Privacy

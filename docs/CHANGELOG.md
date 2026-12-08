@@ -5,6 +5,18 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.0.97] - 2026-12-08
+
+### Bug Fixes
+- **Melden-Dialog öffnet sofort über „Freunde & Online“ (`css/style.css`):**
+  - `#report-user-modal.modal-overlay` erhält `z-index: 10070 !important`, sodass das Melden-Fenster beim Klick auf „🚩 Melden“ direkt über `.app-page`-Ansichten (wie Freunde & Online) sichtbar aufgeht und nicht erst beim Verlassen der Seite erscheint.
+
+### Misc
+- Version **2.0.97** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.97`; SW **`wop-party-v74`**.
+
+---
+
+
 ## [2.0.96] - 2026-12-08
 
 ### Bug Fixes & Privacy

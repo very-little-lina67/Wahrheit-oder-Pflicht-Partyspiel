@@ -2694,7 +2694,8 @@ textarea:focus {
     display: flex !important;
 }
 #forgot-password-modal.modal-overlay,
-#ban-appeal-modal.modal-overlay {
+#ban-appeal-modal.modal-overlay,
+#report-user-modal.modal-overlay {
     z-index: 10070 !important;
 }
 #badge-detail-overlay {
