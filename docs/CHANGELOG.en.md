@@ -1,6 +1,17 @@
 # Changelog: Truth or Dare
 
 
+## [2.0.95] - 2026-12-08
+
+### Bug Fixes & UI
+- **Fixed vertical spacing between Settings and Statistics in the Profile view (`index.html`, `css/style.css`):**
+  - Removed the `margin-top: 0` override on the statistics box (`#profile-stats-box`) and added explicit spacing (`margin-bottom: 12px` on `#profile-settings-entry`, `margin-top: 12px` on `#profile-stats-box`) so the Settings and Statistics cards no longer sit flush against each other.
+
+### Misc
+- Version **2.0.95** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.95`; SW **`wop-party-v72`**.
+
+---
+
 ## [2.0.94] - 2026-12-08
 
 ### Bug Fixes

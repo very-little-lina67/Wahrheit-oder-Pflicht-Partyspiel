@@ -5,6 +5,18 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.0.95] - 2026-12-08
+
+### Bug Fixes & UI
+- **Abstand im Profil zwischen „Einstellungen“ und „Statistiken“ korrigiert (`index.html`, `css/style.css`):**
+  - Überschriebenes `margin-top: 0` auf dem Statistik-Kasten (`#profile-stats-box`) entfernt und explizite vertikale Abstände (`margin-bottom: 12px` auf `#profile-settings-entry`, `margin-top: 12px` auf `#profile-stats-box`) ergänzt, sodass die Boxen sauber voneinander getrennt sind statt direkt aneinanderzuliegen.
+
+### Misc
+- Version **2.0.95** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.95`; SW **`wop-party-v72`**.
+
+---
+
+
 ## [2.0.94] - 2026-12-08
 
 ### Bug Fixes

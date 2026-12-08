@@ -5,6 +5,18 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.0.95] - 2026-12-08
+
+### Bugfixes & UI
+- **Ruimte tussen „Instellingen“ en „Statistieken“ in het profiel hersteld (`index.html`, `css/style.css`):**
+  - De `margin-top: 0`-overschrijving op het statistiekenvak (`#profile-stats-box`) verwijderd en duidelijke verticale tussenruimte (`margin-bottom: 12px` op `#profile-settings-entry`, `margin-top: 12px` op `#profile-stats-box`) toegevoegd zodat de secties niet meer tegen elkaar aan geplakt zitten.
+
+### Overig
+- Versie **2.0.95** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.0.95`; SW **`wop-party-v72`**.
+
+---
+
+
 ## [2.0.94] - 2026-12-08
 
 ### Bugfixes

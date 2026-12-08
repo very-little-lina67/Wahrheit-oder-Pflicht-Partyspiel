@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.0.94"></script>
+    <script src="js/wop-socket-client.js?v=2.0.95"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.0.94">
+    <link rel="stylesheet" href="css/style.css?v=2.0.95">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.94">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.0.95">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
@@ -570,7 +570,7 @@
                 <p id="ui-presence-hint" style="font-size:11px;color:#94a3b8;margin:8px 0 0 0;"></p>
             </div>
 
-            <div class="box-section" id="profile-settings-entry" style="padding:10px; margin-top:10px;">
+            <div class="box-section" id="profile-settings-entry" style="padding:10px; margin-top:10px; margin-bottom:12px;">
                 <button type="button" id="ui-settings-open-btn" class="btn-blue settings-open-btn" onclick="openSettingsModal()" aria-expanded="false" style="width:100%;">
                     <span id="ui-settings-head">⚙️ Einstellungen</span>
                     <span id="ui-settings-chevron" class="settings-chevron" aria-hidden="true">›</span>
@@ -578,7 +578,7 @@
             </div>
 
 
-            <div class="box-section" style="padding:8px; margin-top:0;">
+            <div class="box-section" id="profile-stats-box" style="padding:8px; margin-top:12px;">
                 <h4 id="ui-profile-stats-head" style="margin: 0 0 8px 0; color: var(--accent-color); font-size: 13px;">📊 Statistiken</h4>
                 <div class="profile-stats-grid" id="profile-stats-grid">
                     <div class="stat-card"><span class="stat-label" id="ui-stat-level-label">Level</span><span class="stat-value" id="stat-level">1</span></div>
@@ -1328,17 +1328,17 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.0.94</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.0.95</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.0.94"></script>
+    <script src="js/cookie-consent.js?v=2.0.95"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.0.94"></script>
+    <script src="js/sileo-bundle.js?v=2.0.95"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.0.94"></script>
+    <script src="js/app.js?v=2.0.95"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
