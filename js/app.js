@@ -4497,16 +4497,6 @@ let truthCount = 0;
         function reportAppVisibilityToSw() {
             const isVis = !isAppOutsideForeground();
             postSwVisibility(isVis);
-            // Wenn DM-Modal bereits offen ist und Nutzer zurück in die App wechselt, ungelesene Nachrichten als gelesen markieren
-            if (isVis && dmTargetEmail && myEmail) {
-                const dmModal = document.getElementById("dm-modal");
-                if (dmModal && !dmModal.classList.contains("hidden")) {
-                    markDmsReadFrom(dmTargetEmail).then(() => {
-                        refreshDmUnreadCount();
-                        renderDmInbox();
-                    }).catch(() => {});
-                }
-            }
         }
         document.addEventListener("visibilitychange", reportAppVisibilityToSw);
         window.addEventListener("focus", reportAppVisibilityToSw);
@@ -10321,6 +10311,19 @@ function openAdminApplyModal() {
 
             refreshDmUnreadCount();
         }
+
+        function markActiveDmReadOnForeground() {
+            if (isAppOutsideForeground() || !dmTargetEmail || !myEmail) return;
+            const dmModal = document.getElementById("dm-modal");
+            if (dmModal && !dmModal.classList.contains("hidden")) {
+                markDmsReadFrom(dmTargetEmail).then(() => {
+                    refreshDmUnreadCount();
+                    renderDmInbox();
+                }).catch(() => {});
+            }
+        }
+        window.addEventListener("focus", markActiveDmReadOnForeground);
+        document.addEventListener("visibilitychange", markActiveDmReadOnForeground);
 
         // ==============================================================================
         // PAGE STATE ROUTER & PERSISTENCE (Merkt sich geöffnete Seiten bei Reload)

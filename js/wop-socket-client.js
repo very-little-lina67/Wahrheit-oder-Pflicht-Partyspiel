@@ -127,8 +127,8 @@
             const reportVisibility = () => {
                 if (socket && !blockedByAuthKick) {
                     if (!socket.connected) {
-                        // Nur verbinden, wenn App im Vordergrund & Socket.IO nicht ohnehin verbindet
-                        if (isClientForeground() && !socket.active) {
+                        // Verbinden, sobald Tab sichtbar ist & Socket.IO nicht ohnehin verbindet
+                        if ((typeof document === "undefined" || document.visibilityState === "visible") && !socket.active) {
                             socket.connect();
                         }
                     } else {
