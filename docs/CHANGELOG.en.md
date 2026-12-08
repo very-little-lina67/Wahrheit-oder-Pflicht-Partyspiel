@@ -1,6 +1,21 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.0] - 2026-12-08
+
+### Bug Fixes & Improvements
+- **Fixed notifications when outside the app (`server.js`, `sw.js`, `js/wop-socket-client.js`, `js/app.js`, `index.html`):**
+  - `isUserActiveInApp()` in `server.js` now checks `userInfo.isVisible === true` in addition to an active socket connection so Web Push notifications are sent when the app is minimized, in a background tab, or unfocused.
+  - `js/wop-socket-client.js` and `js/app.js` accurately report foreground visibility and window focus (`visibilitychange`, `focus`, `blur`, `pagehide`, `beforeunload`) to the server and Service Worker.
+  - `sw.js` no longer falsely suppresses push notifications when the app is closed or within a 15-second grace window after leaving, and deduplicates notifications via `recentShownTags`.
+  - Incoming **direct messages**, **lobby invites**, **friend requests** (including server-side Web Push in `/api/social/friend-request`), and **feedback status updates** now trigger system notifications while outside the foreground, and open DM threads are no longer auto-marked as read in the background.
+  - `registerPushSubscription()` automatically re-subscribes on VAPID key changes, and `NOTIFICATION_CLICK` routes directly to DMs, friend requests, or feedback.
+
+### Misc
+- Version **2.1.0** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.1.0`; SW **`wop-party-v77`**.
+
+---
+
 ## [2.0.99] - 2026-12-08
 
 ### Features & Bug Fixes

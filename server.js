@@ -641,10 +641,12 @@ function isUserActiveInApp(email) {
     const cleanEmail = String(email).trim().toLowerCase();
     const sockets = getSocketsForEmail(cleanEmail);
     if (!sockets || !sockets.length) return false;
-    // Wenn mindestens ein Socket aktiv verbunden ist: User befindet sich live in der App!
+    // Nur wenn mindestens ein verbundener Socket die App tatsächlich sichtbar im Vordergrund hat!
     return sockets.some(sId => {
         const s = io.sockets.sockets.get(sId);
-        return Boolean(s && s.connected);
+        if (!s || !s.connected) return false;
+        const userInfo = socketUsers.get(sId);
+        return Boolean(userInfo && userInfo.isVisible === true);
     });
 }
 
@@ -664,7 +666,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.0.99',
+        version: '2.1.0',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -1620,6 +1622,23 @@ app.post('/api/social/friend-request', async (req, res) => {
 
         // Sofortige Socket-Benachrichtigung an den Empfänger
         emitToUser(toEmail, 'social:friend_request_received', result);
+
+        // Web Push an Empfänger senden, falls nicht aktiv im Vordergrund der App
+        if (!isUserActiveInApp(toEmail)) {
+            sendWebPushNotification(toEmail, {
+                title: '👥 Neue Freundschaftsanfrage',
+                body: `${fromName || 'Ein Spieler'} möchte dich als Freund hinzufügen.`,
+                icon: './icon-192.png',
+                badge: './favicon-48.png',
+                tag: `friend-req-${result.id || String(fromEmail).trim().toLowerCase()}`,
+                data: {
+                    url: './',
+                    type: 'friend_request',
+                    fromEmail: String(fromEmail).trim().toLowerCase(),
+                    fromName: fromName || ''
+                }
+            }).catch(() => {});
+        }
 
         res.json({ success: true, request: result });
     } catch (err) {

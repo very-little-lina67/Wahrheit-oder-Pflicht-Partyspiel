@@ -5,6 +5,22 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.0] - 2026-12-08
+
+### Bug Fixes & Improvements
+- **Benachrichtigungen außerhalb der App zuverlässig repariert (`server.js`, `sw.js`, `js/wop-socket-client.js`, `js/app.js`, `index.html`):**
+  - `isUserActiveInApp()` in `server.js` prüft nun nicht mehr nur auf eine offene Socket-Verbindung, sondern explizit `userInfo.isVisible === true`, sodass Web-Push-Benachrichtigungen auch bei minimierter App, Tab-Wechsel oder nicht fokussiertem Fenster gesendet werden.
+  - `js/wop-socket-client.js` und `js/app.js` melden Sichtbarkeit und Fensterfokus (`visibilitychange`, `focus`, `blur`, `pagehide`, `beforeunload`) präzise an Server und Service Worker.
+  - `sw.js` unterdrückt Push-Benachrichtigungen nicht mehr fälschlich bei geschlossener App oder über ein 15-Sekunden-Zeitfenster nach dem Verlassen; per `recentShownTags` werden doppelte Hinweise sauber dedupliziert.
+  - Eingehende **Direktnachrichten**, **Lobby-Einladungen**, **Freundschaftsanfragen** (inkl. serverseitigem Web-Push in `/api/social/friend-request`) und **Feedback-Status-Updates** lösen außerhalb des Vordergrunds System-Benachrichtigungen aus; offene DM-Chats werden im Hintergrund nicht mehr vorab als gelesen markiert.
+  - `registerPushSubscription()` erneuert vorhandene Push-Subscriptions automatisch bei geändertem VAPID-Schlüssel und `NOTIFICATION_CLICK` navigiert gezielt zu DMs, Freundschaftsanfragen oder Feedback.
+
+### Misc
+- Version **2.1.0** (`package.json`, `server.js`, `index.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `changelog.html`); `?v=2.1.0`; SW **`wop-party-v77`**.
+
+---
+
+
 ## [2.0.99] - 2026-12-08
 
 ### Features & Bug Fixes

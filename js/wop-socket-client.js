@@ -32,6 +32,13 @@
                 secure: (typeof location !== "undefined" && location.protocol === "https:")
             });
 
+            const isClientForeground = () => {
+                if (typeof document === "undefined") return true;
+                if (document.visibilityState !== "visible") return false;
+                if (typeof document.hasFocus === "function" && !document.hasFocus()) return false;
+                return true;
+            };
+
             let pendingIdentify = null;
             let blockedByAuthKick = false;
             let transportErrorTimes = [];
@@ -89,7 +96,7 @@
                         name,
                         currentLobby,
                         presenceStatus,
-                        isVisible: document.visibilityState === "visible"
+                        isVisible: isClientForeground()
                     });
                 }
                 pendingIdentify = null;
@@ -116,38 +123,40 @@
                 }
             });
 
-            // Sichtbarkeitsstatus an Server übermitteln (unterdrückt System-Push wenn App im Vordergrund ist)
+            // Sichtbarkeitsstatus an Server übermitteln (unterdrückt System-Push nur wenn App aktiv im Vordergrund ist)
             const reportVisibility = () => {
                 if (socket && !blockedByAuthKick) {
                     if (!socket.connected) {
-                        // Nur verbinden, wenn Socket.IO nicht ohnehin bereits verbindet / reconnected
-                        if (!socket.active) {
+                        // Nur verbinden, wenn App im Vordergrund & Socket.IO nicht ohnehin verbindet
+                        if (isClientForeground() && !socket.active) {
                             socket.connect();
                         }
                     } else {
                         socket.emit("user:visibility", {
-                            isVisible: document.visibilityState === "visible"
+                            isVisible: isClientForeground()
                         });
                     }
                 }
             };
             document.addEventListener("visibilitychange", () => {
-                if (!document.hidden) {
-                    reportVisibility();
-                    if (window.activeLobbyCode && typeof window.scheduleLobbyReconnect === "function") {
-                        window.scheduleLobbyReconnect();
-                    }
-                } else {
-                    reportVisibility();
+                reportVisibility();
+                if (!document.hidden && window.activeLobbyCode && typeof window.scheduleLobbyReconnect === "function") {
+                    window.scheduleLobbyReconnect();
                 }
             });
             window.addEventListener("focus", reportVisibility);
+            window.addEventListener("blur", reportVisibility);
             window.addEventListener("pageshow", reportVisibility);
 
             let serverDisconnectTimes = [];
 
-            // Bei Schließen / Taskwechsel Offline-Beacon senden (NUR wenn nicht in einer aktiven Lobby und kein bfcache)
+            // Bei Schließen / Taskwechsel sofort Sichtbarkeit auf false setzen & ggf. Offline-Beacon senden
             window.addEventListener("pagehide", (event) => {
+                if (socket && socket.connected) {
+                    try {
+                        socket.emit("user:visibility", { isVisible: false });
+                    } catch (_) {}
+                }
                 if (event && event.persisted) {
                     return;
                 }
@@ -270,12 +279,15 @@
     // Globale Identifikation für Socket.io (bei Login oder Reconnect aufrufbar)
     window.wopIdentify = function(email, name, currentLobby = "") {
         if (!email) return;
+        const isVisible = typeof document === "undefined"
+            ? true
+            : (document.visibilityState === "visible" && (typeof document.hasFocus !== "function" || document.hasFocus()));
         if (socket && socket.connected) {
             socket.emit("auth:identify", {
                 email,
                 name: name || "Spieler",
                 currentLobby,
-                isVisible: document.visibilityState === "visible"
+                isVisible
             });
         } else {
             pendingIdentify = { email, name, currentLobby };
@@ -294,10 +306,13 @@
         if (socket && socket.connected) {
             const email = (typeof myEmail !== "undefined" && myEmail) || (typeof window !== "undefined" && window.myEmail) || localStorage.getItem("wop_user_email_v6");
             if (email) {
+                const isVisible = typeof document === "undefined"
+                    ? true
+                    : (document.visibilityState === "visible" && (typeof document.hasFocus !== "function" || document.hasFocus()));
                 socket.emit("user:heartbeat", {
                     email,
                     currentLobby: window.activeLobbyCode || "",
-                    isVisible: document.visibilityState === "visible"
+                    isVisible
                 });
             }
         }

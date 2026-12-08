@@ -3799,6 +3799,7 @@ let truthCount = 0;
         let incomingInviteLobby = "";
         let incomingInviteId = "";
         let inviteUnsubscribe = null;
+        const _seenInviteIds = new Set();
         function listenForInvitations() {
             if (!myEmail) return;
 
@@ -3815,6 +3816,9 @@ let truthCount = 0;
                             const data = change.doc.data();
                             incomingInviteId = change.doc.id;
                             incomingInviteLobby = data.lobbyCode || "";
+                            const inviteKey = String(incomingInviteId || incomingInviteLobby || "");
+                            const isNewInvite = inviteKey && !_seenInviteIds.has(inviteKey);
+                            if (inviteKey) _seenInviteIds.add(inviteKey);
 
                             const msg = document.getElementById("invite-msg-text");
                             if (msg) {
@@ -3833,6 +3837,22 @@ let truthCount = 0;
                                 window.showSileoToast(toastTitle, toastDesc, () => {
                                     acceptInvitation();
                                 }, actionText, "🎮");
+                            }
+
+                            if (isNewInvite && isAppOutsideForeground() && typeof showAppNotification === "function") {
+                                const de = currentLang === "de";
+                                const lobbyUpper = String(incomingInviteLobby).toUpperCase();
+                                showAppNotification(
+                                    de ? "Lobby-Einladung 🎮" : "Lobby Invite 🎮",
+                                    de
+                                        ? `${data.fromName || "Ein Spieler"} hat dich in die Lobby ${lobbyUpper} eingeladen!`
+                                        : `${data.fromName || "A player"} invited you to lobby ${lobbyUpper}!`,
+                                    {
+                                        tag: `invite-${incomingInviteId || lobbyUpper}`,
+                                        type: "lobby_invite",
+                                        lobbyCode: lobbyUpper
+                                    }
+                                );
                             }
                         }
                     });
@@ -4151,9 +4171,22 @@ let truthCount = 0;
 
 
         // --- System-Benachrichtigungen (außerhalb / Hintergrund) ---
+        function isAppOutsideForeground() {
+            if (typeof document === "undefined") return false;
+            if (document.hidden || document.visibilityState !== "visible") return true;
+            if (typeof document.hasFocus === "function" && !document.hasFocus()) return true;
+            return false;
+        }
+
         let appNotificationsEnabled = false;
         try {
-            appNotificationsEnabled = localStorage.getItem("wop_notifications_v1") === "1";
+            const savedNotifPref = localStorage.getItem("wop_notifications_v1");
+            if (savedNotifPref === "1") {
+                appNotificationsEnabled = true;
+            } else if (savedNotifPref === null && typeof Notification !== "undefined" && Notification.permission === "granted") {
+                appNotificationsEnabled = true;
+                localStorage.setItem("wop_notifications_v1", "1");
+            }
         } catch (e) {}
 
         function isAppNotificationsSupported() {
@@ -4212,6 +4245,7 @@ let truthCount = 0;
             if (!myEmail || !("serviceWorker" in navigator) || !("PushManager" in window)) return;
             try {
                 if (Notification.permission !== "granted") return;
+                if (localStorage.getItem("wop_notifications_v1") === "0") return;
                 const reg = await navigator.serviceWorker.ready;
                 if (!reg || !reg.pushManager) return;
 
@@ -4220,11 +4254,21 @@ let truthCount = 0;
                 const { publicKey } = await keyRes.json();
                 if (!publicKey) return;
 
+                const expectedKeyBytes = urlBase64ToUint8Array(publicKey);
                 let sub = await reg.pushManager.getSubscription();
+                if (sub && sub.options && sub.options.applicationServerKey) {
+                    const existingBytes = new Uint8Array(sub.options.applicationServerKey);
+                    const sameKey = existingBytes.length === expectedKeyBytes.length
+                        && existingBytes.every((b, idx) => b === expectedKeyBytes[idx]);
+                    if (!sameKey) {
+                        try { await sub.unsubscribe(); } catch (_) {}
+                        sub = null;
+                    }
+                }
                 if (!sub) {
                     sub = await reg.pushManager.subscribe({
                         userVisibleOnly: true,
-                        applicationServerKey: urlBase64ToUint8Array(publicKey)
+                        applicationServerKey: expectedKeyBytes
                     });
                 }
 
@@ -4420,7 +4464,13 @@ let truthCount = 0;
                 const msg = event.data || {};
                 if (msg.type === "NOTIFICATION_CLICK") {
                     const d = msg.data || {};
-                    if (d.fromEmail) {
+                    if (d.type === "feedback_status") {
+                        try { openFeedbackModal(); } catch (e) {}
+                    } else if (d.type === "friend_request") {
+                        try { openFriendsModal("requests"); } catch (e) {}
+                    } else if (d.type === "lobby_invite") {
+                        try { window.focus(); } catch (e) {}
+                    } else if (d.fromEmail) {
                         try { openDirectMessage(d.fromEmail, d.fromName || ""); } catch (e) {}
                     } else {
                         try { openDmInbox(); } catch (e) {}
@@ -4429,14 +4479,13 @@ let truthCount = 0;
             });
         }
 
-        // Meldet dem Service Worker via BroadcastChannel und postMessage, ob die App im Vordergrund aktiv ist (unterdrückt iOS Doppel-Push)
+        // Meldet dem Service Worker via BroadcastChannel und postMessage, ob die App im Vordergrund aktiv ist (unterdrückt Doppel-Push)
         let visBroadcast = null;
         try { visBroadcast = new BroadcastChannel("wop_visibility_channel"); } catch (e) {}
 
-        function reportAppVisibilityToSw() {
-            const isVis = document.visibilityState === "visible";
+        function postSwVisibility(isVis) {
             const now = Date.now();
-            const msg = { type: "CLIENT_VISIBILITY", visible: isVis, timestamp: now };
+            const msg = { type: "CLIENT_VISIBILITY", visible: Boolean(isVis), timestamp: now };
             if (visBroadcast) {
                 try { visBroadcast.postMessage(msg); } catch (e) {}
             }
@@ -4444,12 +4493,29 @@ let truthCount = 0;
                 try { navigator.serviceWorker.controller.postMessage(msg); } catch (e) {}
             }
         }
+
+        function reportAppVisibilityToSw() {
+            const isVis = !isAppOutsideForeground();
+            postSwVisibility(isVis);
+            // Wenn DM-Modal bereits offen ist und Nutzer zurück in die App wechselt, ungelesene Nachrichten als gelesen markieren
+            if (isVis && dmTargetEmail && myEmail) {
+                const dmModal = document.getElementById("dm-modal");
+                if (dmModal && !dmModal.classList.contains("hidden")) {
+                    markDmsReadFrom(dmTargetEmail).then(() => {
+                        refreshDmUnreadCount();
+                        renderDmInbox();
+                    }).catch(() => {});
+                }
+            }
+        }
         document.addEventListener("visibilitychange", reportAppVisibilityToSw);
         window.addEventListener("focus", reportAppVisibilityToSw);
         window.addEventListener("blur", reportAppVisibilityToSw);
+        window.addEventListener("pagehide", () => postSwVisibility(false));
+        window.addEventListener("beforeunload", () => postSwVisibility(false));
         setInterval(() => {
-            if (document.visibilityState === "visible") {
-                reportAppVisibilityToSw();
+            if (!isAppOutsideForeground()) {
+                postSwVisibility(true);
             }
         }, 8000);
         reportAppVisibilityToSw();
@@ -6825,7 +6891,11 @@ let truthCount = 0;
         function showLoggedInState() {
             if (window.wopSocket && myEmail) {
                 try {
-                    window.wopSocket.emit("auth:identify", { email: myEmail, name: myName });
+                    window.wopSocket.emit("auth:identify", {
+                        email: myEmail,
+                        name: myName,
+                        isVisible: !isAppOutsideForeground()
+                    });
                 } catch (e) {}
             }
             try {
@@ -6833,8 +6903,11 @@ let truthCount = 0;
                     setTimeout(() => { try { checkPendingAppealVotes(); } catch (_) {} }, 800);
                 }
             } catch (_) {}
-            if (typeof registerPushSubscription === "function" && typeof Notification !== "undefined" && Notification.permission === "granted") {
-                registerPushSubscription();
+            if (typeof Notification !== "undefined" && Notification.permission === "granted" && localStorage.getItem("wop_notifications_v1") !== "0") {
+                appNotificationsEnabled = true;
+                if (typeof registerPushSubscription === "function") {
+                    registerPushSubscription();
+                }
             }
             document.getElementById("auth-modal").classList.add("hidden");
             document.getElementById("account-modal")?.classList.add("hidden");
@@ -7336,7 +7409,7 @@ let truthCount = 0;
             const actionLabel = currentLang === "nl" ? "Bekijken" : currentLang === "en" ? "View" : "Ansehen";
 
             showAppToast(title, body, () => openFeedbackModal(), actionLabel, "🛠️");
-            if (document.hidden && typeof showAppNotification === "function") {
+            if (isAppOutsideForeground() && typeof showAppNotification === "function") {
                 try {
                     showAppNotification(title, body, {
                         tag: "wop-fb-" + item.id,
@@ -9539,6 +9612,8 @@ function openAdminApplyModal() {
             }
         }
 
+        const _seenFriendReqIds = new Set();
+
         async function loadFriendRequests() {
             if (!myEmail) return;
             try {
@@ -9548,6 +9623,7 @@ function openAdminApplyModal() {
                 myFriendRequests = [];
                 snap.forEach(doc => {
                     const d = doc.data() || {};
+                    if (doc.id != null) _seenFriendReqIds.add(String(doc.id));
                     myFriendRequests.push({
                         id: doc.id,
                         fromEmail: d.fromEmail || "",
@@ -9594,8 +9670,14 @@ function openAdminApplyModal() {
                 .where("toEmail", "==", myEmail)
                 .onSnapshot(snap => {
                     myFriendRequests = [];
+                    const newRequests = [];
                     snap.forEach(doc => {
                         const d = doc.data() || {};
+                        const reqId = doc.id != null ? String(doc.id) : "";
+                        if (reqId && !_seenFriendReqIds.has(reqId)) {
+                            _seenFriendReqIds.add(reqId);
+                            newRequests.push({ id: reqId, fromEmail: d.fromEmail || "", fromName: d.fromName || "Spieler" });
+                        }
                         myFriendRequests.push({
                             id: doc.id,
                             fromEmail: d.fromEmail || "",
@@ -9603,6 +9685,22 @@ function openAdminApplyModal() {
                         });
                     });
                     updateFriendRequestBadge();
+                    if (newRequests.length && isAppOutsideForeground() && typeof showAppNotification === "function") {
+                        const de = currentLang === "de";
+                        const latest = newRequests[newRequests.length - 1];
+                        showAppNotification(
+                            de ? "👥 Neue Freundschaftsanfrage" : "👥 New Friend Request",
+                            de
+                                ? `${latest.fromName || "Ein Spieler"} möchte dich als Freund hinzufügen.`
+                                : `${latest.fromName || "A player"} wants to add you as a friend.`,
+                            {
+                                tag: `friend-req-${latest.id || String(latest.fromEmail || "").toLowerCase()}`,
+                                type: "friend_request",
+                                fromEmail: latest.fromEmail,
+                                fromName: latest.fromName
+                            }
+                        );
+                    }
                     // refresh panel if open
                     const panel = document.getElementById("friends-requests-panel");
                     if (panel && !panel.classList.contains("hidden")) {
@@ -9994,9 +10092,26 @@ function openAdminApplyModal() {
             const preview = String(text || "").slice(0, 100);
             const title = fromName || (currentLang === "de" ? "Neue Nachricht" : "New message");
             const actionLabel = currentLang === "de" ? "Antworten" : "Reply";
+            const cleanFrom = String(fromEmail || "").trim().toLowerCase();
 
             // Letzte Callback-Aktion für Toast-Klick speichern
             window._lastSileoAction = () => openDirectMessage(fromEmail, fromName);
+
+            // Wenn App im Hintergrund / minimiert / nicht fokussiert ist: System-Benachrichtigung anzeigen
+            if (isAppOutsideForeground() && typeof showAppNotification === "function") {
+                try {
+                    showAppNotification(
+                        `💬 ${title}`,
+                        preview,
+                        {
+                            tag: `dm-${cleanFrom || "msg"}`,
+                            type: "dm",
+                            fromEmail: cleanFrom,
+                            fromName: fromName || "Spieler"
+                        }
+                    );
+                } catch (_) {}
+            }
 
             // 1. In-App Benachrichtigung via Sileo Toast (React-Komponente in tiefem Schwarz mit Antworten-Button)
             if (typeof window.showSileoToast === "function") {
@@ -10173,10 +10288,15 @@ function openAdminApplyModal() {
                                     } catch (e) {}
                                 }
                                 if (from !== me) {
-                                    markDmsReadFrom(from).then(() => {
+                                    if (isAppOutsideForeground()) {
+                                        showDmToast(msg.fromName, msg.text, from);
                                         refreshDmUnreadCount();
-                                        renderDmInbox();
-                                    });
+                                    } else {
+                                        markDmsReadFrom(from).then(() => {
+                                            refreshDmUnreadCount();
+                                            renderDmInbox();
+                                        });
+                                    }
                                 }
                             } else if (from !== me) {
                                 if (id) dmSeenIds.add(id);

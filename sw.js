@@ -1,5 +1,5 @@
 /* Service Worker – macht die App in Chrome installierbar (PWA) */
-const CACHE_NAME = "wop-party-v76";
+const CACHE_NAME = "wop-party-v77";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -81,13 +81,27 @@ self.addEventListener("notificationclick", (event) => {
   );
 });
 
+let lastClientVisible = false;
 let lastClientVisibleAt = 0;
+const recentShownTags = new Map();
+
+function markTagShown(tag) {
+  if (!tag) return;
+  const now = Date.now();
+  recentShownTags.set(tag, now);
+  if (recentShownTags.size > 40) {
+    for (const [k, ts] of recentShownTags.entries()) {
+      if ((now - ts) > 30000) recentShownTags.delete(k);
+    }
+  }
+}
 
 try {
   const visChannel = new BroadcastChannel("wop_visibility_channel");
   visChannel.onmessage = (event) => {
     const msg = event.data || {};
     if (msg.type === "CLIENT_VISIBILITY") {
+      lastClientVisible = Boolean(msg.visible);
       lastClientVisibleAt = msg.visible ? (msg.timestamp || Date.now()) : 0;
     }
   };
@@ -96,16 +110,19 @@ try {
 self.addEventListener("message", (event) => {
   const msg = event.data || {};
   if (msg.type === "CLIENT_VISIBILITY") {
+    lastClientVisible = Boolean(msg.visible);
     lastClientVisibleAt = msg.visible ? (msg.timestamp || Date.now()) : 0;
     return;
   }
   if (msg.type === "SHOW_NOTIFICATION") {
+    const tag = msg.tag || "wop-notify";
+    markTagShown(tag);
     event.waitUntil(
       self.registration.showNotification(msg.title || "Wahrheit oder Pflicht", {
         body: msg.body || "",
         icon: msg.icon || "./icon-192.png",
         badge: msg.badge || "./favicon-48.png",
-        tag: msg.tag || "wop-notify",
+        tag: tag,
         renotify: true,
         requireInteraction: false,
         data: msg.data || {}
@@ -114,7 +131,7 @@ self.addEventListener("message", (event) => {
   }
 });
 
-// Push-Events: auch bei geschlossener App (wenn Server/FCM einen Push schickt)
+// Push-Events: auch bei geschlossener / minimierter / im Hintergrund laufender App
 self.addEventListener("push", (event) => {
   let payload = { title: "Wahrheit oder Pflicht", body: "", data: {} };
   try {
@@ -135,23 +152,33 @@ self.addEventListener("push", (event) => {
   }
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
-      // Prüfen, ob die App aktuell geöffnet und im Vordergrund (visible oder focused) ist:
-      const hasVisibleClient = clientList && clientList.some((client) => client.visibilityState === "visible" || client.focused === true);
-      const isRecentlyVisible = (Date.now() - lastClientVisibleAt) < 15000;
-      const isAppVisible = Boolean(hasVisibleClient || isRecentlyVisible);
+      const hasOpenClients = Boolean(clientList && clientList.length > 0);
+      const hasFocusedVisibleClient = hasOpenClients && clientList.some(
+        (client) => client.visibilityState === "visible" && client.focused === true
+      );
+      const hasVisibleClientWithRecentFocus = hasOpenClients
+        && clientList.some((client) => client.visibilityState === "visible")
+        && lastClientVisible
+        && (Date.now() - lastClientVisibleAt) < 12000;
+      const isAppVisible = Boolean(hasFocusedVisibleClient || hasVisibleClientWithRecentFocus);
 
       if (isAppVisible) {
-        // App ist im Vordergrund geöffnet: Nur In-App-Benachrichtigung (Sileo Toast), KEINE System-Benachrichtigung!
+        // App ist aktiv im Vordergrund geöffnet: Nur In-App-Benachrichtigung, KEINE System-Benachrichtigung!
         console.log("[SW] Push-Event empfangen, aber App ist im Vordergrund aktiv. System-Benachrichtigung wird unterdrückt.");
         return;
       }
+
+      const tag = payload.tag || "wop-push";
+      const shownAt = recentShownTags.get(tag) || 0;
+      const recentlyShownByClient = (Date.now() - shownAt) < 8000;
 
       return self.registration.showNotification(payload.title, {
         body: payload.body,
         icon: payload.icon || "./icon-192.png",
         badge: "./favicon-48.png",
-        tag: payload.tag || "wop-push",
-        renotify: true,
+        tag: tag,
+        renotify: !recentlyShownByClient,
+        silent: recentlyShownByClient,
         data: Object.assign({ url: "./" }, payload.data || {})
       });
     })
