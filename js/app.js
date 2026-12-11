@@ -288,6 +288,46 @@
                 btnProfile: "👤 Profil",
                 profileTitle: "👤 Profil & Statistiken",
                 profileStatsHead: "📊 Statistiken",
+                profileAveragesHead: "📈 Deine Durchschnitte",
+                statAvgPlay: "Ø Spielzeit",
+                statAvgPlayDay: "Ø Spielzeit / Tag",
+                statAvgXpSession: "Ø XP / Sitzung",
+                statAvgXpDay: "Ø XP / Tag",
+                statAvgCoinsSession: "Ø Coins / Sitzung",
+                statAvgCoinsDay: "Ø Coins / Tag",
+                statAvgCoinsMonth: "Ø Coins / Monat",
+                statAvgTasksSession: "Ø Aufgaben / Sitzung",
+                statAvgTasksDay: "Ø Aufgaben / Tag",
+                statTruthDareRatio: "Wahrheit / Pflicht",
+                btnMonthlyRecap: "📅 Monatsrückblick",
+                btnYearlyRecap: "🎆 Jahresrückblick",
+                recapTitle: "📅 Rückblick & Durchschnitt",
+                recapTabMonth: "📅 Monatsrückblick",
+                recapTabYear: "🎆 Jahresrückblick",
+                recapPeriodLabel: "Zeitraum:",
+                recapAvgHead: "📈 Dein Durchschnitt in diesem Zeitraum",
+                recapCloseBtn: "Schließen",
+                recapEyebrowMonth: "Monatsrückblick",
+                recapEyebrowYear: "Jahresrückblick",
+                recapSubCurrent: "Aktueller Zeitraum – wird live mitgezählt.",
+                recapSubClosed: "Abgeschlossener Zeitraum.",
+                recapEmptyHint: "Für diesen Zeitraum liegen noch keine aufgezeichneten Spielaktivitäten vor.",
+                recapTotalXp: "XP verdient",
+                recapTotalCoins: "Coins verdient",
+                recapTotalTasks: "Aufgaben gesamt",
+                recapTotalPlay: "Spielzeit",
+                recapTotalSessions: "Sitzungen",
+                recapActiveDays: "Aktive Tage",
+                recapBestStreak: "Beste Streak",
+                recapJokersUsed: "Joker genutzt",
+                recapAvgXpDay: "Ø XP / Aktiv-Tag",
+                recapAvgCoinsDay: "Ø Coins / Aktiv-Tag",
+                recapAvgTasksDay: "Ø Aufgaben / Aktiv-Tag",
+                recapAvgPlayDay: "Ø Spielzeit / Aktiv-Tag",
+                recapAvgXpSession: "Ø XP / Sitzung",
+                recapAvgCoinsSession: "Ø Coins / Sitzung",
+                recapAvgTasksSession: "Ø Aufgaben / Sitzung",
+                recapAvgCoinsMonth: "Ø Coins / Monat",
                 profileBadgesHead: "🏆 Badges & Trophäen",
                 profileClose: "Schließen",
                 accessoriesHead: "🛍 Avatar-Accessoires",
@@ -677,6 +717,33 @@ appealTitle: "⚖️ Einspruch einlegen",
                 appealStatementPrefix: "Meine Stellungnahme:",
                 adminTabReports: "🚩 Meldungen",
                 adminTabAppeals: "⚖️ Einsprüche",
+                adminTabStats: "📊 Durchschnitt",
+                adminStatsHead: "📊 Genereller Spieler-Durchschnitt",
+                adminStatsDesc: "Durchschnittswerte über alle nicht gebannten Spieler. Wird einmal pro Tag (Europe/Berlin) neu berechnet.",
+                adminStatsLoading: "Lade Tages-Statistik…",
+                adminStatsError: "Statistik konnte nicht geladen werden.",
+                adminStatsPlayers: "Aktive Konten",
+                adminStatsBanned: "gebannt",
+                adminStatsVerified: "Verifiziert",
+                adminStatsActive7: "Aktiv (7T)",
+                adminStatsActive30: "Aktiv (30T)",
+                adminStatsLastCalc: "Stand",
+                adminStatsNextCalc: "Nächstes Update",
+                adminStatsAvgLevel: "Ø Level",
+                adminStatsAvgXp: "Ø XP",
+                adminStatsAvgCoins: "Ø Coins",
+                adminStatsAvgMonthly: "Ø Coins (Monat)",
+                adminStatsAvgStreak: "Ø Tages-Streak",
+                adminStatsAvgTasks: "Ø Aufgaben",
+                adminStatsAvgTruth: "Ø Wahrheiten",
+                adminStatsAvgDare: "Ø Pflichten",
+                adminStatsAvgPlay: "Ø Spielzeit / Spieler",
+                adminStatsAvgSessions: "Ø Sitzungen",
+                adminStatsAvgSessionDur: "Ø Sitzungsdauer",
+                adminStatsAvgTasksSession: "Ø Aufgaben / Sitzung",
+                adminStatsAvgJokers: "Ø Joker genutzt",
+                adminStatsTruthDareRatio: "Wahrheit / Pflicht",
+                adminStatsTotalsHead: "🌍 Community-Gesamtwerte",
                 adminReportsHead: "🚩 Spieler-Meldungen",
                 adminReportsDesc: "Von Spielern gemeldete Accounts.",
                 adminAppealsHead: "⚖️ Bann-Einsprüche",
@@ -869,6 +936,46 @@ appealTitle: "⚖️ Einspruch einlegen",
                 btnProfile: "👤 Profile",
                 profileTitle: "👤 Profile & Statistics",
                 profileStatsHead: "📊 Statistics",
+                profileAveragesHead: "📈 Your Averages",
+                statAvgPlay: "Avg play time",
+                statAvgPlayDay: "Avg play time / day",
+                statAvgXpSession: "Avg XP / session",
+                statAvgXpDay: "Avg XP / day",
+                statAvgCoinsSession: "Avg coins / session",
+                statAvgCoinsDay: "Avg coins / day",
+                statAvgCoinsMonth: "Avg coins / month",
+                statAvgTasksSession: "Avg tasks / session",
+                statAvgTasksDay: "Avg tasks / day",
+                statTruthDareRatio: "Truth / Dare",
+                btnMonthlyRecap: "📅 Monthly Recap",
+                btnYearlyRecap: "🎆 Yearly Recap",
+                recapTitle: "📅 Recap & Averages",
+                recapTabMonth: "📅 Monthly Recap",
+                recapTabYear: "🎆 Yearly Recap",
+                recapPeriodLabel: "Period:",
+                recapAvgHead: "📈 Your averages in this period",
+                recapCloseBtn: "Close",
+                recapEyebrowMonth: "Monthly Recap",
+                recapEyebrowYear: "Yearly Recap",
+                recapSubCurrent: "Current period – tracked live.",
+                recapSubClosed: "Completed period.",
+                recapEmptyHint: "No recorded play activity for this period yet.",
+                recapTotalXp: "XP earned",
+                recapTotalCoins: "Coins earned",
+                recapTotalTasks: "Total tasks",
+                recapTotalPlay: "Play time",
+                recapTotalSessions: "Sessions",
+                recapActiveDays: "Active days",
+                recapBestStreak: "Best streak",
+                recapJokersUsed: "Jokers used",
+                recapAvgXpDay: "Avg XP / active day",
+                recapAvgCoinsDay: "Avg coins / active day",
+                recapAvgTasksDay: "Avg tasks / active day",
+                recapAvgPlayDay: "Avg play time / active day",
+                recapAvgXpSession: "Avg XP / session",
+                recapAvgCoinsSession: "Avg coins / session",
+                recapAvgTasksSession: "Avg tasks / session",
+                recapAvgCoinsMonth: "Avg coins / month",
                 profileBadgesHead: "🏆 Badges & Trophies",
                 profileClose: "Close",
                 accessoriesHead: "🛍️ Avatar Accessories",
@@ -1277,6 +1384,33 @@ appealTitle: "⚖️ File an appeal",
                 appealStatementPrefix: "My statement:",
                 adminTabReports: "🚩 Reports",
                 adminTabAppeals: "⚖️ Appeals",
+                adminTabStats: "📊 Averages",
+                adminStatsHead: "📊 Global Player Averages",
+                adminStatsDesc: "Average stats across all non-banned players. Recalculated once per day (Europe/Berlin).",
+                adminStatsLoading: "Loading daily stats…",
+                adminStatsError: "Could not load statistics.",
+                adminStatsPlayers: "Active accounts",
+                adminStatsBanned: "banned",
+                adminStatsVerified: "Verified",
+                adminStatsActive7: "Active (7d)",
+                adminStatsActive30: "Active (30d)",
+                adminStatsLastCalc: "Updated",
+                adminStatsNextCalc: "Next update",
+                adminStatsAvgLevel: "Avg Level",
+                adminStatsAvgXp: "Avg XP",
+                adminStatsAvgCoins: "Avg Coins",
+                adminStatsAvgMonthly: "Avg Coins (Month)",
+                adminStatsAvgStreak: "Avg Daily Streak",
+                adminStatsAvgTasks: "Avg Tasks",
+                adminStatsAvgTruth: "Avg Truths",
+                adminStatsAvgDare: "Avg Dares",
+                adminStatsAvgPlay: "Avg Play Time / Player",
+                adminStatsAvgSessions: "Avg Sessions",
+                adminStatsAvgSessionDur: "Avg Session Length",
+                adminStatsAvgTasksSession: "Avg Tasks / Session",
+                adminStatsAvgJokers: "Avg Jokers Used",
+                adminStatsTruthDareRatio: "Truth / Dare",
+                adminStatsTotalsHead: "🌍 Community Totals",
                 adminReportsHead: "🚩 Player reports",
                 adminReportsDesc: "Accounts reported by players.",
                 adminAppealsHead: "⚖️ Ban appeals",
@@ -1449,6 +1583,46 @@ appealTitle: "⚖️ File an appeal",
                 btnProfile: "👤 Profiel",
                 profileTitle: "👤 Profiel & statistieken",
                 profileStatsHead: "📊 Statistieken",
+                profileAveragesHead: "📈 Jouw gemiddelden",
+                statAvgPlay: "Gem. speeltijd",
+                statAvgPlayDay: "Gem. speeltijd / dag",
+                statAvgXpSession: "Gem. XP / sessie",
+                statAvgXpDay: "Gem. XP / dag",
+                statAvgCoinsSession: "Gem. munten / sessie",
+                statAvgCoinsDay: "Gem. munten / dag",
+                statAvgCoinsMonth: "Gem. munten / maand",
+                statAvgTasksSession: "Gem. taken / sessie",
+                statAvgTasksDay: "Gem. taken / dag",
+                statTruthDareRatio: "Waarheid / Opdracht",
+                btnMonthlyRecap: "📅 Maandoverzicht",
+                btnYearlyRecap: "🎆 Jaaroverzicht",
+                recapTitle: "📅 Terugblik & gemiddelden",
+                recapTabMonth: "📅 Maandoverzicht",
+                recapTabYear: "🎆 Jaaroverzicht",
+                recapPeriodLabel: "Periode:",
+                recapAvgHead: "📈 Jouw gemiddelde in deze periode",
+                recapCloseBtn: "Sluiten",
+                recapEyebrowMonth: "Maandoverzicht",
+                recapEyebrowYear: "Jaaroverzicht",
+                recapSubCurrent: "Huidige periode – wordt live bijgehouden.",
+                recapSubClosed: "Afgesloten periode.",
+                recapEmptyHint: "Nog geen vastgelegde spelactiviteit voor deze periode.",
+                recapTotalXp: "XP verdiend",
+                recapTotalCoins: "Munten verdiend",
+                recapTotalTasks: "Taken totaal",
+                recapTotalPlay: "Speeltijd",
+                recapTotalSessions: "Sessies",
+                recapActiveDays: "Actieve dagen",
+                recapBestStreak: "Beste reeks",
+                recapJokersUsed: "Jokers gebruikt",
+                recapAvgXpDay: "Gem. XP / actieve dag",
+                recapAvgCoinsDay: "Gem. munten / actieve dag",
+                recapAvgTasksDay: "Gem. taken / actieve dag",
+                recapAvgPlayDay: "Gem. speeltijd / actieve dag",
+                recapAvgXpSession: "Gem. XP / sessie",
+                recapAvgCoinsSession: "Gem. munten / sessie",
+                recapAvgTasksSession: "Gem. taken / sessie",
+                recapAvgCoinsMonth: "Gem. munten / maand",
                 profileBadgesHead: "🏆 Badges & trofeeën",
                 profileClose: "Sluiten",
                 accessoriesHead: "🛍 Avatar-accessoires",
@@ -1866,6 +2040,33 @@ appealTitle: "⚖️ Bezwaar indienen",
                 appealStatementPrefix: "Mijn toelichting:",
                 adminTabReports: "🚩 Meldingen",
                 adminTabAppeals: "⚖️ Bezwaren",
+                adminTabStats: "📊 Gemiddelde",
+                adminStatsHead: "📊 Algemeen spelersgemiddelde",
+                adminStatsDesc: "Gemiddelden over alle niet-geblokkeerde spelers. Wordt één keer per dag (Europe/Berlin) opnieuw berekend.",
+                adminStatsLoading: "Dagstatistieken laden…",
+                adminStatsError: "Statistieken konden niet worden geladen.",
+                adminStatsPlayers: "Actieve accounts",
+                adminStatsBanned: "geblokkeerd",
+                adminStatsVerified: "Geverifieerd",
+                adminStatsActive7: "Actief (7d)",
+                adminStatsActive30: "Actief (30d)",
+                adminStatsLastCalc: "Stand",
+                adminStatsNextCalc: "Volgende update",
+                adminStatsAvgLevel: "Gem. Level",
+                adminStatsAvgXp: "Gem. XP",
+                adminStatsAvgCoins: "Gem. Munten",
+                adminStatsAvgMonthly: "Gem. Munten (maand)",
+                adminStatsAvgStreak: "Gem. Dagelijkse Reeks",
+                adminStatsAvgTasks: "Gem. Taken",
+                adminStatsAvgTruth: "Gem. Waarheden",
+                adminStatsAvgDare: "Gem. Opdrachten",
+                adminStatsAvgPlay: "Gem. Speeltijd / Speler",
+                adminStatsAvgSessions: "Gem. Sessies",
+                adminStatsAvgSessionDur: "Gem. Sessieduur",
+                adminStatsAvgTasksSession: "Gem. Taken / Sessie",
+                adminStatsAvgJokers: "Gem. Jokers gebruikt",
+                adminStatsTruthDareRatio: "Waarheid / Opdracht",
+                adminStatsTotalsHead: "🌍 Community-totalen",
                 adminReportsHead: "🚩 Spelersmeldingen",
                 adminReportsDesc: "Accounts gemeld door spelers.",
                 adminAppealsHead: "⚖️ Ban-bezwaren",
@@ -2181,12 +2382,26 @@ appealTitle: "⚖️ Bezwaar indienen",
                 "ui-stat-badges-label": t.statBadges || "Badges",
                 "ui-stat-items-label": t.statItems || "Items",
                 "ui-stat-themes-label": t.statThemes || "Themes",
-                "ui-stat-avg-play-label": t.statAvgPlay || (currentLang === "de" ? "Ø Spielzeit" : currentLang === "nl" ? "Gem. speeltijd" : "Avg play time")
+                "ui-stat-avg-play-label": t.statAvgPlay || (currentLang === "de" ? "Ø Spielzeit" : currentLang === "nl" ? "Gem. speeltijd" : "Avg play time"),
+                "ui-profile-averages-head": t.profileAveragesHead || "📈 Deine Durchschnitte",
+                "ui-stat-avg-play-day-label": t.statAvgPlayDay || "Ø Spielzeit / Tag",
+                "ui-stat-avg-xp-session-label": t.statAvgXpSession || "Ø XP / Sitzung",
+                "ui-stat-avg-xp-day-label": t.statAvgXpDay || "Ø XP / Tag",
+                "ui-stat-avg-coins-session-label": t.statAvgCoinsSession || "Ø Coins / Sitzung",
+                "ui-stat-avg-coins-day-label": t.statAvgCoinsDay || "Ø Coins / Tag",
+                "ui-stat-avg-coins-month-label": t.statAvgCoinsMonth || "Ø Coins / Monat",
+                "ui-stat-avg-tasks-session-label": t.statAvgTasksSession || "Ø Aufgaben / Sitzung",
+                "ui-stat-avg-tasks-day-label": t.statAvgTasksDay || "Ø Aufgaben / Tag",
+                "ui-stat-truth-dare-ratio-label": t.statTruthDareRatio || "Wahrheit / Pflicht",
+                "ui-btn-monthly-recap": t.btnMonthlyRecap || "📅 Monatsrückblick",
+                "ui-btn-yearly-recap": t.btnYearlyRecap || "🎆 Jahresrückblick"
             };
             Object.entries(statLabels).forEach(([id, label]) => {
                 const el = document.getElementById(id);
                 if (el) el.innerText = label;
             });
+            try { applyRecapLanguageUI(); } catch (_) {}
+            try { fillProfileStats(); } catch (_) {}
             const itemCrown = document.getElementById("ui-item-crown"); if (itemCrown) itemCrown.innerText = t.itemCrown;
             const itemGlasses = document.getElementById("ui-item-glasses"); if (itemGlasses) itemGlasses.innerText = t.itemGlasses;
             const itemHat = document.getElementById("ui-item-hat"); if (itemHat) itemHat.innerText = t.itemHat;
@@ -2374,6 +2589,9 @@ appealTitle: "⚖️ Bezwaar indienen",
 
             const admRep = document.getElementById("ui-admin-tab-reports"); if (admRep) admRep.innerText = t.adminTabReports || admRep.innerText;
             const admApp = document.getElementById("ui-admin-tab-appeals"); if (admApp) admApp.innerText = t.adminTabAppeals || admApp.innerText;
+            const admStatsTab = document.getElementById("ui-admin-tab-stats"); if (admStatsTab && t.adminTabStats) admStatsTab.innerText = t.adminTabStats;
+            const admStatsHead = document.getElementById("ui-admin-stats-head"); if (admStatsHead && t.adminStatsHead) admStatsHead.innerText = t.adminStatsHead;
+            const admStatsDesc = document.getElementById("ui-admin-stats-desc"); if (admStatsDesc && t.adminStatsDesc) admStatsDesc.innerText = t.adminStatsDesc;
             try { updateAdminFeedbackFilterLabels(); } catch (e) {}
             const admClose = document.getElementById("ui-admin-close-btn"); if (admClose) admClose.innerText = t.adminCloseBtn;
 
@@ -2723,6 +2941,9 @@ appealTitle: "⚖️ Bezwaar indienen",
         let unlockedEmotes = [];
                 let totalPlaySeconds = 0;
         let playSessionCount = 0;
+        let userCreatedAt = "";
+        let lastMonthlyRecapSeen = "";
+        let lastYearlyRecapSeen = "";
 let truthCount = 0;
         let dareCount = 0;
         /** Verbrauchbare Joker (müssen im Shop gekauft werden) */
@@ -3315,6 +3536,9 @@ let truthCount = 0;
                     jokersUsedSkip = numOr(data.jokersUsedSkip, 0);
                     jokersUsedForce = numOr(data.jokersUsedForce, 0);
                     lastLoginDate = (typeof data.lastLoginDate === "string") ? data.lastLoginDate : "";
+                    userCreatedAt = (typeof data.createdAt === "string") ? data.createdAt : "";
+                    lastMonthlyRecapSeen = (typeof data.lastMonthlyRecapSeen === "string") ? data.lastMonthlyRecapSeen : "";
+                    lastYearlyRecapSeen = (typeof data.lastYearlyRecapSeen === "string") ? data.lastYearlyRecapSeen : "";
                     {
                         const raw = Array.isArray(data.friends) ? data.friends : [];
                         myFriends = [...new Set(raw.map(e => String(e || "").trim().toLowerCase()).filter(Boolean))];
@@ -3345,6 +3569,7 @@ let truthCount = 0;
                 }
                 checkAdminPermissions();
                 startOnlineHeartbeat();
+                setTimeout(() => { try { if (typeof checkRecapPopups === "function") checkRecapPopups(); } catch (_) {} }, 1200);
                 return true;
             } catch (e) {
                 console.error("Fehler beim Laden aus Cloud:", e);
@@ -4114,6 +4339,10 @@ let truthCount = 0;
                     kickBtn.classList.add("hidden");
                 }
             }
+            const admStatsTab = document.getElementById("ui-admin-tab-stats");
+            if (admStatsTab) {
+                admStatsTab.classList.toggle("hidden", myRole !== "master" && myRole !== "admin");
+            }
         }
 
         function updateProfileModal() {
@@ -4164,6 +4393,51 @@ let truthCount = 0;
             const avgLabel = document.getElementById("ui-stat-avg-play-label");
             if (avgLabel) {
                 avgLabel.innerText = currentLang === "de" ? "Ø Spielzeit" : currentLang === "nl" ? "Gem. speeltijd" : "Avg play time";
+            }
+
+            // Persönliche Durchschnitte im Profil
+            {
+                const round1 = (n) => Math.round((Number(n) || 0) * 10) / 10;
+                const sessions = Math.max(0, Number(playSessionCount) || 0);
+                const totalSec = Math.max(0, Number(totalPlaySeconds) || 0);
+                const tCnt = Math.max(0, Number(truthCount) || 0);
+                const dCnt = Math.max(0, Number(dareCount) || 0);
+                const totalTasks = tCnt + dCnt;
+                const xpVal = Math.max(0, Number(userXP) || 0);
+                const coinsVal = Math.max(0, Number(userCoins) || 0);
+
+                let daysSinceSignup = Math.max(1, Number(userStreak) || 1);
+                let monthsSinceSignup = 1;
+                if (userCreatedAt) {
+                    const createdMs = Date.parse(userCreatedAt);
+                    if (Number.isFinite(createdMs)) {
+                        daysSinceSignup = Math.max(1, Math.floor((Date.now() - createdMs) / 86400000) + 1);
+                        const startD = new Date(createdMs);
+                        const nowD = new Date();
+                        monthsSinceSignup = Math.max(
+                            1,
+                            (nowD.getFullYear() - startD.getFullYear()) * 12 + (nowD.getMonth() - startD.getMonth()) + 1
+                        );
+                    }
+                }
+
+                setStat(
+                    "stat-avg-play-day",
+                    totalSec > 0 ? (typeof formatPlayDuration === "function" ? formatPlayDuration(Math.round(totalSec / daysSinceSignup)) : formatTimer(Math.round(totalSec / daysSinceSignup))) : "—"
+                );
+                setStat("stat-avg-xp-session", sessions > 0 ? round1(xpVal / sessions) : "—");
+                setStat("stat-avg-xp-day", round1(xpVal / daysSinceSignup));
+                setStat("stat-avg-coins-session", sessions > 0 ? round1(coinsVal / sessions) : "—");
+                setStat("stat-avg-coins-day", round1(coinsVal / daysSinceSignup));
+                setStat("stat-avg-coins-month", round1(coinsVal / monthsSinceSignup));
+                setStat("stat-avg-tasks-session", sessions > 0 ? round1(totalTasks / sessions) : "—");
+                setStat("stat-avg-tasks-day", round1(totalTasks / daysSinceSignup));
+                if (totalTasks > 0) {
+                    const tPct = Math.round((tCnt / totalTasks) * 100);
+                    setStat("stat-truth-dare-ratio", `${tPct}% / ${100 - tPct}%`);
+                } else {
+                    setStat("stat-truth-dare-ratio", "—");
+                }
             }
 
             const nameEl = document.getElementById("profile-display-name");
@@ -6919,10 +7193,15 @@ let truthCount = 0;
             localStorage.removeItem("wop_user_name_v6");
             myEmail = ""; myName = ""; myRole = "user";
             myFriends = [];
+            userCreatedAt = "";
+            lastMonthlyRecapSeen = "";
+            lastYearlyRecapSeen = "";
+            try { if (typeof _recapPopupChecked !== "undefined") _recapPopupChecked = false; } catch (_) {}
             try { checkAdminPermissions(); } catch (e) {}
             document.getElementById("account-modal")?.classList.add("hidden");
             document.getElementById("profile-modal")?.classList.add("hidden");
             document.getElementById("admin-modal")?.classList.add("hidden");
+            document.getElementById("recap-modal")?.classList.add("hidden");
             document.getElementById("forgot-password-modal")?.classList.add("hidden");
             document.getElementById("email-verify-overlay")?.remove();
             document.getElementById("auth-modal")?.classList.remove("hidden");
@@ -7814,6 +8093,9 @@ let truthCount = 0;
             if (adminActiveTab === "applications") {
                 try { renderAdminApplicationsList(); } catch (e) { console.warn(e); }
             }
+            if (adminActiveTab === "stats") {
+                try { loadAdminGlobalAverages(); } catch (e) { console.warn(e); }
+            }
         }
         window.switchAdminTab = switchAdminTab;
 
@@ -8698,6 +8980,10 @@ let truthCount = 0;
                 }
                 try { updateAdminFeedbackFilterLabels(); } catch (e) { console.warn(e); }
                 try { updateAdminChatFilterUI(); } catch (e) { console.warn(e); }
+                const admStatsTab = document.getElementById("ui-admin-tab-stats");
+                if (admStatsTab) {
+                    admStatsTab.classList.toggle("hidden", myRole !== "master" && myRole !== "admin");
+                }
                 // Frische User-Liste (Online-Status) – Cache verwerfen
                 adminUserListCache = null;
                 adminUserListCacheTime = 0;
@@ -15025,4 +15311,361 @@ function resetSessionStats() {
             input.value = "";
             try { input.focus(); } catch (_) {}
         }
+
+        // ==============================================================================
+        // MONATS- & JAHRESRÜCKBLICK + ADMIN TAGES-DURCHSCHNITT
+        // ==============================================================================
+        let _recapState = {
+            type: "month",
+            periodKey: "",
+            markSeenOnClose: false,
+            autoQueue: [],
+            data: null
+        };
+        let _recapPopupChecked = false;
+
+        function applyRecapLanguageUI() {
+            const t = translations[currentLang] || translations.de || {};
+            const map = {
+                "recap-modal-title": t.recapTitle || "📅 Rückblick & Durchschnitt",
+                "recap-tab-month": t.recapTabMonth || "📅 Monatsrückblick",
+                "recap-tab-year": t.recapTabYear || "🎆 Jahresrückblick",
+                "ui-recap-period-label": t.recapPeriodLabel || "Zeitraum:",
+                "ui-recap-avg-head": t.recapAvgHead || "📈 Dein Durchschnitt in diesem Zeitraum",
+                "ui-recap-close-btn": t.recapCloseBtn || t.profileClose || "Schließen"
+            };
+            Object.entries(map).forEach(([id, txt]) => {
+                const el = document.getElementById(id);
+                if (el && txt) el.innerText = txt;
+            });
+        }
+
+        function formatRecapPeriodLabel(type, periodKey, lang) {
+            if (!periodKey) return "—";
+            if (type === "year") return String(periodKey);
+            const parts = String(periodKey).split("-");
+            if (parts.length !== 2) return String(periodKey);
+            const y = Number(parts[0]);
+            const m = Number(parts[1]);
+            if (!y || !m) return String(periodKey);
+            const locale = lang === "nl" ? "nl-NL" : lang === "en" ? "en-US" : "de-DE";
+            try {
+                const d = new Date(Date.UTC(y, m - 1, 15));
+                return new Intl.DateTimeFormat(locale, {
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "UTC"
+                }).format(d);
+            } catch (_) {
+                return String(periodKey);
+            }
+        }
+
+        function buildStatCardsHtml(items) {
+            return items.map(item => (
+                `<div class="stat-card">` +
+                `<span class="stat-label">${escapeHtml(item.label)}</span>` +
+                `<span class="stat-value">${escapeHtml(String(item.value))}</span>` +
+                `</div>`
+            )).join("");
+        }
+
+        function renderRecapData(data) {
+            _recapState.data = data;
+            const t = translations[currentLang] || translations.de || {};
+            const type = data.type === "year" ? "year" : "month";
+            const totals = data.totals || {};
+            const averages = data.averages || {};
+
+            const sel = document.getElementById("recap-period-select");
+            if (sel) {
+                const list = type === "year"
+                    ? (Array.isArray(data.availableYears) ? data.availableYears : [data.periodKey])
+                    : (Array.isArray(data.availableMonths) ? data.availableMonths : [data.periodKey]);
+                sel.innerHTML = list.map(pk => {
+                    const label = formatRecapPeriodLabel(type, pk, currentLang);
+                    const selected = pk === data.periodKey ? " selected" : "";
+                    return `<option value="${escapeHtml(pk)}"${selected}>${escapeHtml(label)}</option>`;
+                }).join("");
+            }
+
+            const eyebrowEl = document.getElementById("recap-hero-eyebrow");
+            const titleEl = document.getElementById("recap-hero-title");
+            const subEl = document.getElementById("recap-hero-sub");
+            if (eyebrowEl) {
+                eyebrowEl.textContent = type === "year"
+                    ? (t.recapEyebrowYear || "Jahresrückblick")
+                    : (t.recapEyebrowMonth || "Monatsrückblick");
+            }
+            if (titleEl) {
+                titleEl.textContent = formatRecapPeriodLabel(type, data.periodKey, currentLang);
+            }
+            if (subEl) {
+                subEl.textContent = data.isCurrentPeriod
+                    ? (t.recapSubCurrent || "Aktueller Zeitraum – wird live mitgezählt.")
+                    : (t.recapSubClosed || "Abgeschlossener Zeitraum.");
+            }
+
+            const playDur = (typeof formatPlayDuration === "function"
+                ? formatPlayDuration(totals.playSeconds || 0)
+                : formatTimer(totals.playSeconds || 0));
+            const avgDayDur = (averages.playSecondsPerActiveDay || 0) > 0
+                ? (typeof formatPlayDuration === "function"
+                    ? formatPlayDuration(averages.playSecondsPerActiveDay)
+                    : formatTimer(averages.playSecondsPerActiveDay))
+                : "—";
+
+            const totalsGrid = document.getElementById("recap-totals-grid");
+            if (totalsGrid) {
+                totalsGrid.innerHTML = buildStatCardsHtml([
+                    { label: t.recapTotalXp || "XP verdient", value: totals.xpEarned || 0 },
+                    { label: t.recapTotalCoins || "Coins verdient", value: totals.coinsEarned || 0 },
+                    { label: t.recapTotalTasks || "Aufgaben gesamt", value: totals.totalTasks || 0 },
+                    { label: t.statTruth || "Wahrheiten", value: totals.truthCount || 0 },
+                    { label: t.statDare || "Pflichten", value: totals.dareCount || 0 },
+                    { label: t.recapTotalPlay || "Spielzeit", value: playDur },
+                    { label: t.recapTotalSessions || "Sitzungen", value: totals.sessionCount || 0 },
+                    { label: t.recapActiveDays || "Aktive Tage", value: totals.activeDaysCount || 0 },
+                    { label: t.recapBestStreak || "Beste Streak", value: totals.bestStreak || 0 },
+                    { label: t.recapJokersUsed || "Joker genutzt", value: totals.jokersUsed || 0 }
+                ]);
+            }
+
+            const avgItems = [
+                { label: t.recapAvgXpDay || "Ø XP / Aktiv-Tag", value: averages.xpPerActiveDay || 0 },
+                { label: t.recapAvgCoinsDay || "Ø Coins / Aktiv-Tag", value: averages.coinsPerActiveDay || 0 },
+                { label: t.recapAvgTasksDay || "Ø Aufgaben / Aktiv-Tag", value: averages.tasksPerActiveDay || 0 },
+                { label: t.recapAvgPlayDay || "Ø Spielzeit / Aktiv-Tag", value: avgDayDur },
+                { label: t.recapAvgXpSession || "Ø XP / Sitzung", value: (totals.sessionCount || 0) > 0 ? (averages.xpPerSession || 0) : "—" },
+                { label: t.recapAvgCoinsSession || "Ø Coins / Sitzung", value: (totals.sessionCount || 0) > 0 ? (averages.coinsPerSession || 0) : "—" },
+                { label: t.recapAvgTasksSession || "Ø Aufgaben / Sitzung", value: (totals.sessionCount || 0) > 0 ? (averages.tasksPerSession || 0) : "—" }
+            ];
+            if (type === "year") {
+                avgItems.push({ label: t.recapAvgCoinsMonth || "Ø Coins / Monat", value: averages.coinsPerMonth || 0 });
+            }
+
+            const avgGrid = document.getElementById("recap-averages-grid");
+            if (avgGrid) {
+                avgGrid.innerHTML = buildStatCardsHtml(avgItems);
+            }
+
+            const splitWrap = document.getElementById("recap-split-wrap");
+            if (splitWrap) {
+                if ((totals.totalTasks || 0) > 0) {
+                    const tPct = Number(averages.truthSharePct) || 0;
+                    const dPct = Number(averages.dareSharePct) || (100 - tPct);
+                    splitWrap.classList.remove("hidden");
+                    const tl = document.getElementById("recap-split-truth-label");
+                    const dl = document.getElementById("recap-split-dare-label");
+                    const tb = document.getElementById("recap-split-truth-bar");
+                    const db = document.getElementById("recap-split-dare-bar");
+                    if (tl) tl.textContent = `💡 ${t.statTruth || "Wahrheit"}: ${tPct}%`;
+                    if (dl) dl.textContent = `🔥 ${t.statDare || "Pflicht"}: ${dPct}%`;
+                    if (tb) tb.style.width = `${tPct}%`;
+                    if (db) db.style.width = `${dPct}%`;
+                } else {
+                    splitWrap.classList.add("hidden");
+                }
+            }
+
+            const emptyHint = document.getElementById("recap-empty-hint");
+            if (emptyHint) {
+                const isEmpty = (totals.totalTasks || 0) === 0
+                    && (totals.xpEarned || 0) === 0
+                    && (totals.coinsEarned || 0) === 0
+                    && (totals.playSeconds || 0) === 0;
+                emptyHint.textContent = t.recapEmptyHint || "Für diesen Zeitraum liegen noch keine aufgezeichneten Spielaktivitäten vor.";
+                emptyHint.classList.toggle("hidden", !isEmpty);
+            }
+        }
+
+        async function loadAndRenderRecap(type = "month", periodKey = "") {
+            if (!myEmail) return;
+            const totalsGrid = document.getElementById("recap-totals-grid");
+            const avgGrid = document.getElementById("recap-averages-grid");
+            const loadingText = currentLang === "de" ? "Lade…" : currentLang === "nl" ? "Laden…" : "Loading…";
+            if (totalsGrid) totalsGrid.innerHTML = `<div class="stat-card" style="grid-column:1/-1;"><span class="stat-value" style="font-size:13px;">${escapeHtml(loadingText)}</span></div>`;
+            if (avgGrid) avgGrid.innerHTML = "";
+            try {
+                const url = `/api/user/recap?email=${encodeURIComponent(myEmail)}&type=${encodeURIComponent(type)}${periodKey ? "&period=" + encodeURIComponent(periodKey) : ""}`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const data = await res.json();
+                renderRecapData(data);
+            } catch (e) {
+                console.warn("loadAndRenderRecap", e);
+                if (totalsGrid) totalsGrid.innerHTML = `<div class="stat-card" style="grid-column:1/-1;"><span class="stat-value" style="font-size:13px;color:#f87171;">Fehler beim Laden</span></div>`;
+            }
+        }
+
+        async function openRecapModal(type = "month", periodKey = "", markSeenOnClose = false) {
+            if (!myEmail) return;
+            _recapState.type = type === "year" ? "year" : "month";
+            _recapState.periodKey = periodKey || "";
+            _recapState.markSeenOnClose = Boolean(markSeenOnClose);
+            document.getElementById("recap-tab-month")?.classList.toggle("active", _recapState.type === "month");
+            document.getElementById("recap-tab-year")?.classList.toggle("active", _recapState.type === "year");
+            applyRecapLanguageUI();
+            const modal = document.getElementById("recap-modal");
+            if (modal) modal.classList.remove("hidden");
+            await loadAndRenderRecap(_recapState.type, _recapState.periodKey);
+        }
+        window.openRecapModal = openRecapModal;
+
+        function switchRecapTab(type) {
+            _recapState.type = type === "year" ? "year" : "month";
+            _recapState.periodKey = "";
+            document.getElementById("recap-tab-month")?.classList.toggle("active", _recapState.type === "month");
+            document.getElementById("recap-tab-year")?.classList.toggle("active", _recapState.type === "year");
+            loadAndRenderRecap(_recapState.type, "");
+        }
+        window.switchRecapTab = switchRecapTab;
+
+        function onRecapPeriodChange(val) {
+            _recapState.periodKey = String(val || "").trim();
+            loadAndRenderRecap(_recapState.type, _recapState.periodKey);
+        }
+        window.onRecapPeriodChange = onRecapPeriodChange;
+
+        async function closeRecapModal() {
+            const modal = document.getElementById("recap-modal");
+            if (modal) modal.classList.add("hidden");
+            if (_recapState.markSeenOnClose && _recapState.data && _recapState.data.periodKey && myEmail) {
+                const seenType = _recapState.type;
+                const seenPeriod = _recapState.data.periodKey;
+                _recapState.markSeenOnClose = false;
+                try {
+                    localStorage.setItem("wop_recap_seen_" + seenType, seenPeriod);
+                } catch (_) {}
+                if (seenType === "year") lastYearlyRecapSeen = seenPeriod;
+                else lastMonthlyRecapSeen = seenPeriod;
+                try {
+                    await fetch("/api/user/recap/seen", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ email: myEmail, type: seenType, periodKey: seenPeriod })
+                    });
+                } catch (_) {}
+            }
+            if (_recapState.autoQueue && _recapState.autoQueue.length > 0) {
+                const next = _recapState.autoQueue.shift();
+                setTimeout(() => {
+                    openRecapModal(next.type, next.periodKey, true);
+                }, 250);
+            }
+        }
+        window.closeRecapModal = closeRecapModal;
+
+        async function checkRecapPopups() {
+            if (_recapPopupChecked || !myEmail) return;
+            const authModal = document.getElementById("auth-modal");
+            if (authModal && !authModal.classList.contains("hidden")) return;
+            const adventModal = document.getElementById("advent-modal");
+            const hbModal = document.getElementById("heiligabend-modal");
+            if ((adventModal && !adventModal.classList.contains("hidden")) ||
+                (hbModal && !hbModal.classList.contains("hidden"))) {
+                return;
+            }
+            _recapPopupChecked = true;
+            try {
+                const res = await fetch("/api/user/recap-status?email=" + encodeURIComponent(myEmail));
+                if (!res.ok) return;
+                const status = await res.json();
+                const queue = [];
+                let seenYearLocal = "";
+                let seenMonthLocal = "";
+                try {
+                    seenYearLocal = localStorage.getItem("wop_recap_seen_year") || "";
+                    seenMonthLocal = localStorage.getItem("wop_recap_seen_month") || "";
+                } catch (_) {}
+
+                if (status.shouldShowYearly && status.targetYearKey && seenYearLocal !== status.targetYearKey) {
+                    queue.push({ type: "year", periodKey: status.targetYearKey });
+                }
+                if (status.shouldShowMonthly && status.targetMonthKey && seenMonthLocal !== status.targetMonthKey) {
+                    queue.push({ type: "month", periodKey: status.targetMonthKey });
+                }
+                if (queue.length > 0) {
+                    const first = queue.shift();
+                    _recapState.autoQueue = queue;
+                    openRecapModal(first.type, first.periodKey, true);
+                }
+            } catch (e) {
+                console.warn("checkRecapPopups", e);
+            }
+        }
+        window.checkRecapPopups = checkRecapPopups;
+
+        async function loadAdminGlobalAverages() {
+            if (myRole !== "admin" && myRole !== "master") return;
+            const t = translations[currentLang] || translations.de || {};
+            const metaEl = document.getElementById("admin-global-averages-meta");
+            const gridEl = document.getElementById("admin-global-averages-grid");
+            const totalsEl = document.getElementById("admin-global-averages-totals");
+            if (metaEl) metaEl.textContent = t.adminStatsLoading || "Lade Tages-Statistik…";
+            if (gridEl) gridEl.innerHTML = "";
+            if (totalsEl) totalsEl.innerHTML = "";
+
+            try {
+                const res = await fetch("/api/admin/global-averages?requester=" + encodeURIComponent(myEmail));
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const snap = await res.json();
+                const avg = snap.averages || {};
+                const tot = snap.totals || {};
+
+                if (metaEl) {
+                    const bannedPart = snap.bannedAccounts > 0
+                        ? ` (${snap.bannedAccounts} ${escapeHtml(t.adminStatsBanned || "gebannt")})`
+                        : "";
+                    metaEl.innerHTML =
+                        `<div><strong>${escapeHtml(t.adminStatsLastCalc || "Stand")}:</strong> ${escapeHtml(snap.computedAtBerlin || snap.dayKey || "—")} · ` +
+                        `<strong>${escapeHtml(t.adminStatsNextCalc || "Nächstes Update")}:</strong> ${escapeHtml(snap.nextRefreshDayKey || "—")}</div>` +
+                        `<div><strong>${escapeHtml(t.adminStatsPlayers || "Aktive Konten")}:</strong> ${Number(snap.totalPlayers) || 0}${bannedPart} · ` +
+                        `<strong>${escapeHtml(t.adminStatsVerified || "Verifiziert")}:</strong> ${Number(snap.verifiedPlayers) || 0} · ` +
+                        `<strong>${escapeHtml(t.adminStatsActive7 || "Aktiv (7T)")}:</strong> ${Number(snap.activeLast7Days) || 0} · ` +
+                        `<strong>${escapeHtml(t.adminStatsActive30 || "Aktiv (30T)")}:</strong> ${Number(snap.activeLast30Days) || 0}</div>`;
+                }
+
+                const fmtDur = (sec) => (sec > 0
+                    ? (typeof formatPlayDuration === "function" ? formatPlayDuration(sec) : formatTimer(sec))
+                    : "—");
+                const ratioStr = (tot.totalTasks || 0) > 0
+                    ? `${Number(avg.truthSharePct) || 0}% / ${Number(avg.dareSharePct) || 0}%`
+                    : "—";
+
+                if (gridEl) {
+                    gridEl.innerHTML = buildStatCardsHtml([
+                        { label: t.adminStatsAvgLevel || "Ø Level", value: avg.level ?? 0 },
+                        { label: t.adminStatsAvgXp || "Ø XP", value: avg.xp ?? 0 },
+                        { label: t.adminStatsAvgCoins || "Ø Coins", value: avg.coins ?? 0 },
+                        { label: t.adminStatsAvgMonthly || "Ø Coins (Monat)", value: avg.monthlyCoins ?? 0 },
+                        { label: t.adminStatsAvgStreak || "Ø Tages-Streak", value: avg.streak ?? 0 },
+                        { label: t.adminStatsAvgTasks || "Ø Aufgaben", value: avg.totalTasks ?? 0 },
+                        { label: t.adminStatsAvgTruth || "Ø Wahrheiten", value: avg.truthCount ?? 0 },
+                        { label: t.adminStatsAvgDare || "Ø Pflichten", value: avg.dareCount ?? 0 },
+                        { label: t.adminStatsAvgPlay || "Ø Spielzeit / Spieler", value: fmtDur(avg.totalPlaySeconds || 0) },
+                        { label: t.adminStatsAvgSessions || "Ø Sitzungen", value: avg.playSessionCount ?? 0 },
+                        { label: t.adminStatsAvgSessionDur || "Ø Sitzungsdauer", value: fmtDur(avg.avgSessionSeconds || 0) },
+                        { label: t.adminStatsAvgTasksSession || "Ø Aufgaben / Sitzung", value: avg.avgTasksPerSession ?? 0 },
+                        { label: t.adminStatsAvgJokers || "Ø Joker genutzt", value: avg.jokersUsed ?? 0 },
+                        { label: t.adminStatsTruthDareRatio || "Wahrheit / Pflicht", value: ratioStr }
+                    ]);
+                }
+
+                if (totalsEl) {
+                    totalsEl.innerHTML =
+                        `<strong>${escapeHtml(t.adminStatsTotalsHead || "🌍 Community-Gesamtwerte")}:</strong> ` +
+                        `✨ ${Number(tot.xp || 0).toLocaleString()} XP · ` +
+                        `💰 ${Number(tot.coins || 0).toLocaleString()} Coins · ` +
+                        `🎲 ${Number(tot.totalTasks || 0).toLocaleString()} ${escapeHtml(t.statTotal || "Aufgaben")} · ` +
+                        `⏱️ ${escapeHtml(fmtDur(tot.totalPlaySeconds || 0))} · ` +
+                        `🎮 ${Number(tot.playSessionCount || 0).toLocaleString()} ${escapeHtml(t.recapTotalSessions || "Sitzungen")}`;
+                }
+            } catch (e) {
+                console.warn("loadAdminGlobalAverages", e);
+                if (metaEl) metaEl.innerHTML = `<span style="color:#f87171;">${escapeHtml(t.adminStatsError || "Statistik konnte nicht geladen werden.")}</span>`;
+            }
+        }
+        window.loadAdminGlobalAverages = loadAdminGlobalAverages;
+
 

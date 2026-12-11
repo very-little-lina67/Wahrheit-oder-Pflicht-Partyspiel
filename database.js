@@ -393,10 +393,28 @@ export async function initializeDatabase() {
             seenAt DATETIME DEFAULT CURRENT_TIMESTAMP
         );
 
+        CREATE TABLE IF NOT EXISTS user_period_stats (
+            email TEXT NOT NULL,
+            periodType TEXT NOT NULL,
+            periodKey TEXT NOT NULL,
+            xpEarned INTEGER DEFAULT 0,
+            coinsEarned INTEGER DEFAULT 0,
+            truthCount INTEGER DEFAULT 0,
+            dareCount INTEGER DEFAULT 0,
+            playSeconds INTEGER DEFAULT 0,
+            sessionCount INTEGER DEFAULT 0,
+            activeDays TEXT DEFAULT '[]',
+            bestStreak INTEGER DEFAULT 0,
+            jokersUsed INTEGER DEFAULT 0,
+            updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (email, periodType, periodKey)
+        );
+
         CREATE INDEX IF NOT EXISTS idx_users_name_lower ON users(LOWER(name));
         CREATE INDEX IF NOT EXISTS idx_dm_pair ON direct_messages(fromEmail, toEmail);
         CREATE INDEX IF NOT EXISTS idx_ip_history_email ON user_ip_history(email, seenAt);
         CREATE INDEX IF NOT EXISTS idx_ip_history_ip ON user_ip_history(ip, seenAt);
+        CREATE INDEX IF NOT EXISTS idx_period_stats_email ON user_period_stats(email, periodType, periodKey);
     `);
 
     // Schema-Migrationen für bestehende ältere wop.sqlite-Datenbanken
@@ -421,6 +439,8 @@ export async function initializeDatabase() {
         ['resetCode', "TEXT DEFAULT ''"],
         ['resetExpires', "TEXT DEFAULT ''"],
         ['resetAttempts', 'INTEGER DEFAULT 0'],
+        ['lastMonthlyRecapSeen', "TEXT DEFAULT ''"],
+        ['lastYearlyRecapSeen', "TEXT DEFAULT ''"],
         ['lastActive', 'DATETIME DEFAULT CURRENT_TIMESTAMP']
     ]);
 
@@ -677,6 +697,34 @@ export async function updateUserProfile(email, data) {
         ]
     );
 
+    try {
+        const deltaXp = Math.max(0, (Number(xp) || 0) - (Number(existing.xp) || 0));
+        const sameMonth = String(monthlyCoinsMonth || '') === String(existing.monthlyCoinsMonth || '');
+        const deltaMonthlyCoins = sameMonth
+            ? Math.max(0, (Number(monthlyCoins) || 0) - (Number(existing.monthlyCoins) || 0))
+            : Math.max(0, Number(monthlyCoins) || 0);
+        const deltaRawCoins = Math.max(0, (Number(coins) || 0) - (Number(existing.coins) || 0));
+        const deltaCoins = Math.max(deltaMonthlyCoins, deltaRawCoins);
+        const deltaTruth = Math.max(0, (Number(truthCount) || 0) - (Number(existing.truthCount) || 0));
+        const deltaDare = Math.max(0, (Number(dareCount) || 0) - (Number(existing.dareCount) || 0));
+        const prevJokers = (Number(existing.jokersUsedSkip) || 0) + (Number(existing.jokersUsedForce) || 0);
+        const nextJokers = (Number(jokersUsedSkip) || 0) + (Number(jokersUsedForce) || 0);
+        const deltaJokers = Math.max(0, nextJokers - prevJokers);
+        const peakStreak = Math.max(Number(streak) || 0, Number(gameStreak) || 0);
+        const loginChanged = lastLoginDate && lastLoginDate !== (existing.lastLoginDate || '');
+        if (deltaXp > 0 || deltaCoins > 0 || deltaTruth > 0 || deltaDare > 0 || deltaJokers > 0 || loginChanged) {
+            await recordPeriodStatsDelta(cleanEmail, {
+                xpEarned: deltaXp,
+                coinsEarned: deltaCoins,
+                truthCount: deltaTruth,
+                dareCount: deltaDare,
+                jokersUsed: deltaJokers,
+                bestStreak: peakStreak,
+                markActiveDay: true
+            });
+        }
+    } catch (_) {}
+
     return getUserByEmail(cleanEmail);
 }
 
@@ -693,6 +741,13 @@ export async function recordUserPlayTime(email, elapsedSeconds) {
         'UPDATE users SET totalPlaySeconds = ?, playSessionCount = ?, lastActive = ?, updatedAt = ? WHERE email = ?',
         [newTotal, newCount, now, now, cleanEmail]
     );
+    try {
+        await recordPeriodStatsDelta(cleanEmail, {
+            playSeconds: sec,
+            sessionCount: 1,
+            markActiveDay: true
+        });
+    } catch (_) {}
     return {
         ok: true,
         addedSeconds: sec,
@@ -1512,6 +1567,9 @@ export async function claimAdventReward(email, dayKey) {
         'UPDATE users SET xp = ?, adventClaimDate = ?, updatedAt = ? WHERE email = ?',
         [newXp, key, now, cleanEmail]
     );
+    try {
+        await recordPeriodStatsDelta(cleanEmail, { xpEarned: xpGain, markActiveDay: true });
+    } catch (_) {}
     return { ok: true, xpGain, xp: newXp, adventClaimDate: key };
 }
 
@@ -1579,6 +1637,9 @@ export async function claimHeiligabendReward(email, dayKey) {
             key, now, cleanEmail
         ]
     );
+    try {
+        await recordPeriodStatsDelta(cleanEmail, { xpEarned: xpGain, coinsEarned: coinGain, markActiveDay: true });
+    } catch (_) {}
     return {
         ok: true,
         xpGain,
@@ -1612,6 +1673,11 @@ export async function grantUserXp(email, amount) {
     const newXp = Math.max(0, prevXp + delta);
     const now = new Date().toISOString();
     await dbRun('UPDATE users SET xp = ?, updatedAt = ? WHERE email = ?', [newXp, now, cleanEmail]);
+    if (newXp > prevXp) {
+        try {
+            await recordPeriodStatsDelta(cleanEmail, { xpEarned: newXp - prevXp, markActiveDay: true });
+        } catch (_) {}
+    }
     return {
         ok: true,
         email: cleanEmail,
@@ -2121,3 +2187,414 @@ export function sanitizeApplicationForClient(app, viewerEmail = '') {
         voteCount: rawVotes.length
     };
 }
+
+// ==============================================================================
+// Period Stats (Monthly & Yearly Recaps) + Daily Global Averages
+// ==============================================================================
+
+export function getBerlinDateParts(d = new Date()) {
+    let dayKey = '';
+    try {
+        dayKey = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Europe/Berlin',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).format(d);
+    } catch (_) {
+        const x = new Date(d.getTime() + 60 * 60 * 1000);
+        dayKey = x.toISOString().slice(0, 10);
+    }
+    const [yStr, mStr, dStr] = dayKey.split('-');
+    const year = Number(yStr) || new Date().getUTCFullYear();
+    const month = Number(mStr) || 1;
+    const day = Number(dStr) || 1;
+    const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    const prevMonthYear = month === 1 ? year - 1 : year;
+    const prevMonthNum = month === 1 ? 12 : month - 1;
+    const monthKey = `${year}-${String(month).padStart(2, '0')}`;
+    const prevMonthKey = `${prevMonthYear}-${String(prevMonthNum).padStart(2, '0')}`;
+    const yearKey = String(year);
+    const prevYearKey = String(year - 1);
+    const dayOfYear = Math.floor(
+        (Date.UTC(year, month - 1, day) - Date.UTC(year, 0, 1)) / 86400000
+    ) + 1;
+    const isLeapYear = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+    return {
+        dayKey,
+        monthKey,
+        yearKey,
+        prevMonthKey,
+        prevYearKey,
+        year,
+        month,
+        day,
+        daysInMonth,
+        dayOfYear,
+        daysInYear: isLeapYear ? 366 : 365
+    };
+}
+
+async function upsertSinglePeriodDelta(email, periodType, periodKey, deltas, dayKey, now) {
+    const existing = await dbGet(
+        'SELECT * FROM user_period_stats WHERE email = ? AND periodType = ? AND periodKey = ?',
+        [email, periodType, periodKey]
+    );
+    const days = parseJsonArray(existing?.activeDays);
+    if (deltas.markActiveDay && dayKey && !days.includes(dayKey)) {
+        days.push(dayKey);
+        if (days.length > 400) days.splice(0, days.length - 400);
+    }
+    const xpEarned = Math.max(0, Number(existing?.xpEarned) || 0) + Math.max(0, Math.floor(Number(deltas.xpEarned) || 0));
+    const coinsEarned = Math.max(0, Number(existing?.coinsEarned) || 0) + Math.max(0, Math.floor(Number(deltas.coinsEarned) || 0));
+    const truthCount = Math.max(0, Number(existing?.truthCount) || 0) + Math.max(0, Math.floor(Number(deltas.truthCount) || 0));
+    const dareCount = Math.max(0, Number(existing?.dareCount) || 0) + Math.max(0, Math.floor(Number(deltas.dareCount) || 0));
+    const playSeconds = Math.max(0, Number(existing?.playSeconds) || 0) + Math.max(0, Math.floor(Number(deltas.playSeconds) || 0));
+    const sessionCount = Math.max(0, Number(existing?.sessionCount) || 0) + Math.max(0, Math.floor(Number(deltas.sessionCount) || 0));
+    const jokersUsed = Math.max(0, Number(existing?.jokersUsed) || 0) + Math.max(0, Math.floor(Number(deltas.jokersUsed) || 0));
+    const bestStreak = Math.max(Number(existing?.bestStreak) || 0, Math.max(0, Math.floor(Number(deltas.bestStreak) || 0)));
+
+    await dbRun(
+        `INSERT INTO user_period_stats (
+            email, periodType, periodKey, xpEarned, coinsEarned, truthCount, dareCount,
+            playSeconds, sessionCount, activeDays, bestStreak, jokersUsed, updatedAt
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(email, periodType, periodKey) DO UPDATE SET
+            xpEarned = excluded.xpEarned,
+            coinsEarned = excluded.coinsEarned,
+            truthCount = excluded.truthCount,
+            dareCount = excluded.dareCount,
+            playSeconds = excluded.playSeconds,
+            sessionCount = excluded.sessionCount,
+            activeDays = excluded.activeDays,
+            bestStreak = excluded.bestStreak,
+            jokersUsed = excluded.jokersUsed,
+            updatedAt = excluded.updatedAt`,
+        [
+            email,
+            periodType,
+            periodKey,
+            xpEarned,
+            coinsEarned,
+            truthCount,
+            dareCount,
+            playSeconds,
+            sessionCount,
+            JSON.stringify(days),
+            bestStreak,
+            jokersUsed,
+            now
+        ]
+    );
+}
+
+export async function recordPeriodStatsDelta(email, deltas = {}) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return;
+    const parts = getBerlinDateParts();
+    const now = new Date().toISOString();
+    await upsertSinglePeriodDelta(cleanEmail, 'month', parts.monthKey, deltas, parts.dayKey, now);
+    await upsertSinglePeriodDelta(cleanEmail, 'year', parts.yearKey, deltas, parts.dayKey, now);
+}
+
+export async function markRecapSeen(email, type, periodKey) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const cleanType = type === 'year' ? 'year' : 'month';
+    const cleanPeriod = String(periodKey || '').trim().slice(0, 16);
+    if (!cleanEmail || !cleanPeriod) return false;
+    const now = new Date().toISOString();
+    if (cleanType === 'year') {
+        await dbRun(
+            'UPDATE users SET lastYearlyRecapSeen = ?, updatedAt = ? WHERE email = ?',
+            [cleanPeriod, now, cleanEmail]
+        );
+    } else {
+        await dbRun(
+            'UPDATE users SET lastMonthlyRecapSeen = ?, updatedAt = ? WHERE email = ?',
+            [cleanPeriod, now, cleanEmail]
+        );
+    }
+    return true;
+}
+
+export async function getUserPeriodRecap(email, periodType = 'month', requestedPeriodKey = '') {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return null;
+    const user = await getUserByEmail(cleanEmail);
+    if (!user) return null;
+
+    const parts = getBerlinDateParts();
+    const type = periodType === 'year' ? 'year' : 'month';
+    const defaultKey = type === 'year' ? parts.yearKey : parts.monthKey;
+    const periodKey = String(requestedPeriodKey || defaultKey).trim() || defaultKey;
+
+    const allPeriodRows = await dbAll(
+        'SELECT periodType, periodKey FROM user_period_stats WHERE email = ? ORDER BY periodKey DESC',
+        [cleanEmail]
+    );
+    const monthSet = new Set([parts.monthKey, parts.prevMonthKey]);
+    const yearSet = new Set([parts.yearKey, parts.prevYearKey]);
+    for (const r of allPeriodRows) {
+        if (r.periodType === 'month' && r.periodKey) monthSet.add(r.periodKey);
+        if (r.periodType === 'year' && r.periodKey) yearSet.add(r.periodKey);
+    }
+    if (user.monthlyCoinsMonth) monthSet.add(String(user.monthlyCoinsMonth).trim());
+    if (user.bestMonthlyMonth) monthSet.add(String(user.bestMonthlyMonth).trim());
+    const availableMonths = Array.from(monthSet).filter(Boolean).sort().reverse();
+    const availableYears = Array.from(yearSet).filter(Boolean).sort().reverse();
+
+    const row = await dbGet(
+        'SELECT * FROM user_period_stats WHERE email = ? AND periodType = ? AND periodKey = ?',
+        [cleanEmail, type, periodKey]
+    );
+
+    let xpEarned = Math.max(0, Number(row?.xpEarned) || 0);
+    let coinsEarned = Math.max(0, Number(row?.coinsEarned) || 0);
+    let truthCount = Math.max(0, Number(row?.truthCount) || 0);
+    let dareCount = Math.max(0, Number(row?.dareCount) || 0);
+    let playSeconds = Math.max(0, Number(row?.playSeconds) || 0);
+    let sessionCount = Math.max(0, Number(row?.sessionCount) || 0);
+    let jokersUsed = Math.max(0, Number(row?.jokersUsed) || 0);
+    let bestStreak = Math.max(0, Number(row?.bestStreak) || 0);
+    const activeDays = parseJsonArray(row?.activeDays);
+    let usedFallback = false;
+
+    if (type === 'month') {
+        if (periodKey === parts.monthKey && String(user.monthlyCoinsMonth || '') === periodKey) {
+            const mc = Math.max(0, Number(user.monthlyCoins) || 0);
+            if (mc > coinsEarned) {
+                coinsEarned = mc;
+                if (!row) usedFallback = true;
+            }
+        } else if (!row && String(user.bestMonthlyMonth || '') === periodKey && Number(user.bestMonthlyCoins) > 0) {
+            coinsEarned = Number(user.bestMonthlyCoins) || 0;
+            usedFallback = true;
+        }
+    } else if (type === 'year') {
+        const hasAnyOtherYear = allPeriodRows.some(r => r.periodType === 'year' && r.periodKey !== periodKey);
+        const createdYear = user.createdAt ? String(user.createdAt).slice(0, 4) : parts.yearKey;
+        const lifeTasks = (Number(user.truthCount) || 0) + (Number(user.dareCount) || 0);
+        const rowTasks = truthCount + dareCount;
+        if (periodKey === parts.yearKey && !hasAnyOtherYear && (!row || (rowTasks === 0 && lifeTasks > 0))) {
+            xpEarned = Math.max(xpEarned, Number(user.xp) || 0);
+            coinsEarned = Math.max(coinsEarned, Number(user.coins) || 0, Number(user.monthlyCoins) || 0);
+            truthCount = Math.max(truthCount, Number(user.truthCount) || 0);
+            dareCount = Math.max(dareCount, Number(user.dareCount) || 0);
+            playSeconds = Math.max(playSeconds, Number(user.totalPlaySeconds) || 0);
+            sessionCount = Math.max(sessionCount, Number(user.playSessionCount) || 0);
+            jokersUsed = Math.max(jokersUsed, (Number(user.jokersUsedSkip) || 0) + (Number(user.jokersUsedForce) || 0));
+            bestStreak = Math.max(bestStreak, Number(user.streak) || 0, Number(user.gameStreak) || 0);
+            if (createdYear <= periodKey) usedFallback = true;
+        }
+    }
+
+    const totalTasks = truthCount + dareCount;
+    const hasActivity = totalTasks > 0 || xpEarned > 0 || coinsEarned > 0 || playSeconds > 0 || sessionCount > 0;
+    const activeDaysCount = Math.max(activeDays.length, hasActivity ? 1 : 0);
+
+    let daysElapsedInPeriod = 1;
+    let monthsElapsedInPeriod = 1;
+    if (type === 'month') {
+        const [yStr, mStr] = periodKey.split('-');
+        const yNum = Number(yStr) || parts.year;
+        const mNum = Number(mStr) || parts.month;
+        const dim = new Date(Date.UTC(yNum, mNum, 0)).getUTCDate();
+        daysElapsedInPeriod = periodKey === parts.monthKey ? parts.day : dim;
+        monthsElapsedInPeriod = 1;
+    } else {
+        const yNum = Number(periodKey) || parts.year;
+        const isLeap = (yNum % 4 === 0 && yNum % 100 !== 0) || (yNum % 400 === 0);
+        daysElapsedInPeriod = periodKey === parts.yearKey ? parts.dayOfYear : (isLeap ? 366 : 365);
+        monthsElapsedInPeriod = periodKey === parts.yearKey ? parts.month : 12;
+    }
+
+    const round1 = (n) => Math.round((Number(n) || 0) * 10) / 10;
+    const truthSharePct = totalTasks > 0 ? Math.round((truthCount / totalTasks) * 100) : 0;
+    const dareSharePct = totalTasks > 0 ? 100 - truthSharePct : 0;
+
+    return {
+        email: cleanEmail,
+        name: user.name || '',
+        type,
+        periodKey,
+        isCurrentPeriod: periodKey === defaultKey,
+        usedFallback,
+        availableMonths,
+        availableYears,
+        totals: {
+            xpEarned,
+            coinsEarned,
+            truthCount,
+            dareCount,
+            totalTasks,
+            playSeconds,
+            sessionCount,
+            jokersUsed,
+            bestStreak,
+            activeDaysCount,
+            daysElapsedInPeriod
+        },
+        averages: {
+            xpPerActiveDay: activeDaysCount > 0 ? round1(xpEarned / activeDaysCount) : 0,
+            coinsPerActiveDay: activeDaysCount > 0 ? round1(coinsEarned / activeDaysCount) : 0,
+            tasksPerActiveDay: activeDaysCount > 0 ? round1(totalTasks / activeDaysCount) : 0,
+            playSecondsPerActiveDay: activeDaysCount > 0 ? Math.round(playSeconds / activeDaysCount) : 0,
+            xpPerSession: sessionCount > 0 ? round1(xpEarned / sessionCount) : 0,
+            coinsPerSession: sessionCount > 0 ? round1(coinsEarned / sessionCount) : 0,
+            tasksPerSession: sessionCount > 0 ? round1(totalTasks / sessionCount) : 0,
+            playSecondsPerSession: sessionCount > 0 ? Math.round(playSeconds / sessionCount) : 0,
+            coinsPerMonth: monthsElapsedInPeriod > 0 ? round1(coinsEarned / monthsElapsedInPeriod) : 0,
+            truthSharePct,
+            dareSharePct
+        }
+    };
+}
+
+function calcLevelFromXpServer(xpVal) {
+    const xp = Math.max(0, Number(xpVal) || 0);
+    return Math.floor(Math.sqrt(xp / 30)) + 1;
+}
+
+export async function getOrComputeDailyGlobalAverages(forceRefresh = false) {
+    const parts = getBerlinDateParts();
+    if (!forceRefresh) {
+        try {
+            const cachedRow = await dbGet("SELECT value FROM server_settings WHERE key = 'daily_global_averages'");
+            if (cachedRow?.value) {
+                const parsed = safeJsonParse(cachedRow.value, null);
+                if (parsed && parsed.dayKey === parts.dayKey && parsed.averages) {
+                    return parsed;
+                }
+            }
+        } catch (_) {}
+    }
+
+    const rows = await dbAll(
+        `SELECT xp, coins, monthlyCoins, monthlyCoinsMonth, streak, gameStreak,
+                truthCount, dareCount, jokersUsedSkip, jokersUsedForce,
+                totalPlaySeconds, playSessionCount, emailVerified, banned, lastActive
+         FROM users`
+    );
+
+    const activePool = rows.filter(r => !r.banned);
+    const playerCount = activePool.length;
+    const bannedAccounts = rows.length - playerCount;
+    const nowMs = Date.now();
+
+    let sumXp = 0;
+    let sumLevel = 0;
+    let sumCoins = 0;
+    let sumMonthlyCoins = 0;
+    let sumStreak = 0;
+    let sumTruth = 0;
+    let sumDare = 0;
+    let sumJokers = 0;
+    let sumPlaySec = 0;
+    let sumSessions = 0;
+    let verifiedPlayers = 0;
+    let activeLast7Days = 0;
+    let activeLast30Days = 0;
+
+    for (const u of activePool) {
+        const xp = Math.max(0, Number(u.xp) || 0);
+        const coins = Math.max(0, Number(u.coins) || 0);
+        const mCoins = String(u.monthlyCoinsMonth || '') === parts.monthKey
+            ? Math.max(0, Number(u.monthlyCoins) || 0)
+            : 0;
+        const streak = Math.max(0, Number(u.streak) || 0);
+        const truth = Math.max(0, Number(u.truthCount) || 0);
+        const dare = Math.max(0, Number(u.dareCount) || 0);
+        const jokers = Math.max(0, Number(u.jokersUsedSkip) || 0) + Math.max(0, Number(u.jokersUsedForce) || 0);
+        const playSec = Math.max(0, Number(u.totalPlaySeconds) || 0);
+        const sessions = Math.max(0, Number(u.playSessionCount) || 0);
+
+        sumXp += xp;
+        sumLevel += calcLevelFromXpServer(xp);
+        sumCoins += coins;
+        sumMonthlyCoins += mCoins;
+        sumStreak += streak;
+        sumTruth += truth;
+        sumDare += dare;
+        sumJokers += jokers;
+        sumPlaySec += playSec;
+        sumSessions += sessions;
+        if (u.emailVerified) verifiedPlayers += 1;
+        if (u.lastActive) {
+            const ts = Date.parse(u.lastActive);
+            if (Number.isFinite(ts)) {
+                const ageDays = (nowMs - ts) / 86400000;
+                if (ageDays <= 7) activeLast7Days += 1;
+                if (ageDays <= 30) activeLast30Days += 1;
+            }
+        }
+    }
+
+    const round1 = (n) => Math.round((Number(n) || 0) * 10) / 10;
+    const div = (sum) => (playerCount > 0 ? round1(sum / playerCount) : 0);
+    const totalTasks = sumTruth + sumDare;
+    const now = new Date();
+    let computedAtBerlin = now.toISOString();
+    try {
+        computedAtBerlin = new Intl.DateTimeFormat('de-DE', {
+            timeZone: 'Europe/Berlin',
+            dateStyle: 'medium',
+            timeStyle: 'short'
+        }).format(now);
+    } catch (_) {}
+
+    const tomorrow = new Date(Date.UTC(parts.year, parts.month - 1, parts.day + 1, 12, 0, 0));
+    const nextRefreshDayKey = getBerlinDateParts(tomorrow).dayKey;
+
+    const snapshot = {
+        dayKey: parts.dayKey,
+        monthKey: parts.monthKey,
+        computedAt: now.toISOString(),
+        computedAtBerlin,
+        nextRefreshDayKey,
+        refreshSchedule: 'daily',
+        totalAccounts: rows.length,
+        totalPlayers: playerCount,
+        bannedAccounts,
+        verifiedPlayers,
+        activeLast7Days,
+        activeLast30Days,
+        averages: {
+            level: div(sumLevel),
+            xp: div(sumXp),
+            coins: div(sumCoins),
+            monthlyCoins: div(sumMonthlyCoins),
+            streak: div(sumStreak),
+            truthCount: div(sumTruth),
+            dareCount: div(sumDare),
+            totalTasks: div(totalTasks),
+            jokersUsed: div(sumJokers),
+            totalPlaySeconds: playerCount > 0 ? Math.round(sumPlaySec / playerCount) : 0,
+            playSessionCount: div(sumSessions),
+            avgSessionSeconds: sumSessions > 0 ? Math.round(sumPlaySec / sumSessions) : 0,
+            avgTasksPerSession: sumSessions > 0 ? round1(totalTasks / sumSessions) : 0,
+            truthSharePct: totalTasks > 0 ? Math.round((sumTruth / totalTasks) * 100) : 0,
+            dareSharePct: totalTasks > 0 ? 100 - Math.round((sumTruth / totalTasks) * 100) : 0
+        },
+        totals: {
+            xp: sumXp,
+            coins: sumCoins,
+            monthlyCoins: sumMonthlyCoins,
+            truthCount: sumTruth,
+            dareCount: sumDare,
+            totalTasks,
+            jokersUsed: sumJokers,
+            totalPlaySeconds: sumPlaySec,
+            playSessionCount: sumSessions
+        }
+    };
+
+    try {
+        await dbRun(
+            "INSERT INTO server_settings (key, value) VALUES ('daily_global_averages', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+            [JSON.stringify(snapshot)]
+        );
+    } catch (_) {}
+
+    return snapshot;
+}
+

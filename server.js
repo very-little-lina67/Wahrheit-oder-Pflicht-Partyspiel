@@ -100,7 +100,11 @@ import {
     getAdminApplication,
     voteOnAdminApplication,
     listPendingApplicationsForVoter,
-    expireOpenApplications
+    expireOpenApplications,
+    getBerlinDateParts,
+    getUserPeriodRecap,
+    markRecapSeen,
+    getOrComputeDailyGlobalAverages
 } from './database.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -666,7 +670,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.5',
+        version: '2.1.6',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -1341,6 +1345,93 @@ app.post('/api/user/heiligabend-claim', async (req, res) => {
     }
 });
 
+// --- Monats- & Jahresrückblick (Ende des Monats / ab 1.1. für letztes Jahr) ---
+app.get('/api/user/recap-status', async (req, res) => {
+    try {
+        const email = String(req.query.email || '').trim().toLowerCase();
+        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const user = await getUserByEmail(email);
+        if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+
+        const parts = getBerlinDateParts();
+        const isYearEnd = parts.month === 12 && parts.day >= 29;
+        const isNewYear = parts.month === 1 && parts.day <= 7;
+        const isMonthEnd = parts.day >= (parts.daysInMonth - 2);
+        const isMonthStart = parts.day <= 3;
+
+        let targetYearKey = '';
+        let shouldShowYearly = false;
+        if (isNewYear) {
+            targetYearKey = parts.prevYearKey;
+            shouldShowYearly = String(user.lastYearlyRecapSeen || '').trim() !== targetYearKey;
+        } else if (isYearEnd) {
+            targetYearKey = parts.yearKey;
+            shouldShowYearly = String(user.lastYearlyRecapSeen || '').trim() !== targetYearKey;
+        }
+
+        let targetMonthKey = '';
+        let shouldShowMonthly = false;
+        if (isMonthStart) {
+            targetMonthKey = parts.prevMonthKey;
+            shouldShowMonthly = !shouldShowYearly && String(user.lastMonthlyRecapSeen || '').trim() !== targetMonthKey;
+        } else if (isMonthEnd) {
+            targetMonthKey = parts.monthKey;
+            shouldShowMonthly = !shouldShowYearly && String(user.lastMonthlyRecapSeen || '').trim() !== targetMonthKey;
+        }
+
+        res.json({
+            todayDayKey: parts.dayKey,
+            currentMonthKey: parts.monthKey,
+            currentYearKey: parts.yearKey,
+            prevMonthKey: parts.prevMonthKey,
+            prevYearKey: parts.prevYearKey,
+            isMonthEndWindow: isMonthEnd || isMonthStart,
+            isYearEndWindow: isYearEnd || isNewYear,
+            targetMonthKey: targetMonthKey || parts.monthKey,
+            targetYearKey: targetYearKey || (isNewYear ? parts.prevYearKey : parts.yearKey),
+            shouldShowMonthly,
+            shouldShowYearly,
+            lastMonthlyRecapSeen: user.lastMonthlyRecapSeen || '',
+            lastYearlyRecapSeen: user.lastYearlyRecapSeen || ''
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/user/recap', async (req, res) => {
+    try {
+        const email = String(req.query.email || '').trim().toLowerCase();
+        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const type = req.query.type === 'year' ? 'year' : 'month';
+        const period = String(req.query.period || '').trim();
+        if (period && type === 'month' && !/^\d{4}-\d{2}$/.test(period)) {
+            return res.status(400).json({ error: 'Ungültiges Monatsformat.' });
+        }
+        if (period && type === 'year' && !/^\d{4}$/.test(period)) {
+            return res.status(400).json({ error: 'Ungültiges Jahresformat.' });
+        }
+        const recap = await getUserPeriodRecap(email, type, period);
+        if (!recap) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        res.json(recap);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/user/recap/seen', async (req, res) => {
+    try {
+        const email = String((req.body && req.body.email) || '').trim().toLowerCase();
+        const type = (req.body && req.body.type) === 'year' ? 'year' : 'month';
+        const periodKey = String((req.body && req.body.periodKey) || '').trim();
+        if (!email || !periodKey) return res.status(400).json({ error: 'E-Mail und Zeitraum erforderlich.' });
+        await markRecapSeen(email, type, periodKey);
+        res.json({ success: true, type, periodKey });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 app.post('/api/user/track-ip', async (req, res) => {
     try {
         const email = String((req.body && req.body.email) || '').trim().toLowerCase();
@@ -1995,6 +2086,20 @@ function formatUptime(sec) {
     if (h > 0) return h + 'h ' + m + 'm ' + s + 's';
     return m + 'm ' + s + 's';
 }
+
+app.get('/api/admin/global-averages', async (req, res) => {
+    try {
+        const requester = req.query.requester;
+        const u = await getUserByEmail(requester);
+        if (!u || !isAdminOrMaster(u.role, requester)) {
+            return res.status(403).json({ error: 'Zugriff verweigert. Nur für Admins & Master.' });
+        }
+        const snapshot = await getOrComputeDailyGlobalAverages(false);
+        res.json(snapshot);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
 
 app.get('/api/admin/users', async (req, res) => {
     try {
@@ -3233,6 +3338,10 @@ initializeDatabase().then(async () => {
     } catch (pushErr) {
         console.warn('⚠️ Web-Push VAPID Initialisierung fehlgeschlagen:', pushErr.message);
     }
+
+    try {
+        await getOrComputeDailyGlobalAverages(false);
+    } catch (_) {}
 
     // Periodischer Bereinigungs-Sweep für getrennte / zombifizierte Sockets (alle 15 Sek.)
     setInterval(() => {

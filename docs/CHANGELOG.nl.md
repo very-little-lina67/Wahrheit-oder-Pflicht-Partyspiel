@@ -5,6 +5,26 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.6] - 2026-12-11
+
+### Functies & Verbeteringen
+- **Maand- & jaaroverzichten met gemiddelden (`database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - Nieuwe SQLite-tabel `user_period_stats` houdt per maand (`YYYY-MM`) en jaar (`YYYY`) verdiende XP, munten, waarheden, opdrachten, speeltijd, sessies, actieve dagen, gebruikte jokers en hoogste reeks bij.
+  - Nieuwe endpoints `GET /api/user/recap-status`, `GET /api/user/recap` en `POST /api/user/recap/seen` leveren persoonlijke terugblikken inclusief gemiddelden (per actieve dag, per sessie, per maand en Waarheid/Opdracht-verhouding).
+  - Aan het einde van de maand en rond 1 januari (voor het afgelopen jaar) verschijnt automatisch een eenmalig overzichtsvenster (`#recap-modal`); daarnaast is elk overzicht altijd op te vragen via het profiel.
+- **Persoonlijke gemiddelden in het profiel (`index.html`, `js/app.js`):**
+  - Nieuwe sectie **„📈 Jouw gemiddelden“** in het profiel toont gemiddelde speeltijd per dag, XP/munten/taken per sessie en per dag, munten per maand en de Waarheid/Opdracht-verhouding.
+- **Dagelijks spelersgemiddelde voor Admins & Masters (`database.js`, `server.js`, `index.html`, `js/app.js`):**
+  - Nieuw endpoint `GET /api/admin/global-averages` (alleen toegankelijk voor `admin` en `master`) berekent één keer per dag (`Europe/Berlin`) het gemiddelde over alle niet-geblokkeerde spelers en slaat deze op in `server_settings`.
+  - Nieuw tabblad **„📊 Gemiddelde“** (`#admin-stats-box`) in het Admin-paneel toont het dagelijkse spelersgemiddelde, activiteitscijfers en community-totalen.
+
+### Overig
+- Versie **2.1.6** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.6`; SW **`wop-party-v83`**.
+- `datenschutz.html` is volgens afspraak volledig ongewijzigd gebleven.
+
+---
+
+
 ## [2.1.5] - 2026-12-11
 
 ### Functies & Verbeteringen

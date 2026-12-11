@@ -1,6 +1,25 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.6] - 2026-12-11
+
+### Features & Improvements
+- **Monthly & Yearly Recaps with Averages (`database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - Added the `user_period_stats` SQLite table to track monthly (`YYYY-MM`) and yearly (`YYYY`) player progress (XP earned, coins earned, truths, dares, play time, sessions, active days, jokers used, and best streak).
+  - Added `GET /api/user/recap-status`, `GET /api/user/recap`, and `POST /api/user/recap/seen` endpoints providing period totals and averages (per active day, per session, per month, and Truth/Dare split).
+  - Automatically presents a one-time recap dialog (`#recap-modal`) at month-end and on Jan 1 for the previous year, while also remaining accessible anytime from the Profile view.
+- **Personal Averages in Profile (`index.html`, `js/app.js`):**
+  - Added a **"📈 Your Averages"** section inside the Profile modal displaying average play time per day, XP/coins/tasks per session and per day, coins per month, and Truth/Dare ratio.
+- **Daily Global Player Averages for Admins & Masters (`database.js`, `server.js`, `index.html`, `js/app.js`):**
+  - Added `GET /api/admin/global-averages` (restricted to `admin` and `master` roles), calculating global player averages across non-banned accounts once per calendar day (`Europe/Berlin`) and caching the snapshot in `server_settings`.
+  - Added the **"📊 Averages"** tab (`#admin-stats-box`) in the Admin Panel showing daily global averages, active player counts, and community totals.
+
+### Misc
+- Version **2.1.6** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.6`; SW **`wop-party-v83`**.
+- `datenschutz.html` left completely untouched as requested.
+
+---
+
 ## [2.1.5] - 2026-12-11
 
 ### Features & Improvements

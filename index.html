@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.5"></script>
+    <script src="js/wop-socket-client.js?v=2.1.6"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.5">
+    <link rel="stylesheet" href="css/style.css?v=2.1.6">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.5">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.6">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -124,7 +124,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.5</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.6</span>
             </div>
         </div>
     </div>
@@ -601,6 +601,24 @@
                     <div class="stat-card"><span class="stat-label" id="ui-stat-themes-label">Themes</span><span class="stat-value" id="stat-themes">0</span></div>
                     <div class="stat-card"><span class="stat-label" id="ui-stat-avg-play-label">Ø Spielzeit</span><span class="stat-value" id="stat-avg-play">—</span></div>
                 </div>
+
+                <h4 id="ui-profile-averages-head" class="profile-averages-subhead">📈 Deine Durchschnitte</h4>
+                <div class="profile-stats-grid" id="profile-averages-grid">
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-play-day-label">Ø Spielzeit / Tag</span><span class="stat-value" id="stat-avg-play-day">—</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-xp-session-label">Ø XP / Sitzung</span><span class="stat-value" id="stat-avg-xp-session">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-xp-day-label">Ø XP / Tag</span><span class="stat-value" id="stat-avg-xp-day">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-coins-session-label">Ø Coins / Sitzung</span><span class="stat-value" id="stat-avg-coins-session">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-coins-day-label">Ø Coins / Tag</span><span class="stat-value" id="stat-avg-coins-day">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-coins-month-label">Ø Coins / Monat</span><span class="stat-value" id="stat-avg-coins-month">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-tasks-session-label">Ø Aufgaben / Sitzung</span><span class="stat-value" id="stat-avg-tasks-session">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-tasks-day-label">Ø Aufgaben / Tag</span><span class="stat-value" id="stat-avg-tasks-day">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-truth-dare-ratio-label">Wahrheit / Pflicht</span><span class="stat-value" id="stat-truth-dare-ratio">—</span></div>
+                </div>
+
+                <div class="profile-recap-actions">
+                    <button type="button" id="ui-btn-monthly-recap" class="btn-blue profile-recap-btn" onclick="openRecapModal('month')">📅 Monatsrückblick</button>
+                    <button type="button" id="ui-btn-yearly-recap" class="btn-green profile-recap-btn" onclick="openRecapModal('year')">🎆 Jahresrückblick</button>
+                </div>
             </div>
             <div class="box-section badge-showcase-section" style="padding:8px;">
                 <button type="button" id="badge-showcase-toggle" class="badge-showcase-toggle" onclick="toggleBadgeShowcase()" aria-expanded="false">
@@ -928,6 +946,7 @@
                 <button type="button" class="admin-tab" data-admin-tab="appeals" onclick="switchAdminTab('appeals')" id="ui-admin-tab-appeals">⚖️ Einsprüche</button>
                 <button type="button" class="admin-tab" data-admin-tab="applications" onclick="switchAdminTab('applications')" id="ui-admin-tab-applications">📋 Bewerbungen</button>
                 <button type="button" class="admin-tab" data-admin-tab="feedback" onclick="switchAdminTab('feedback')" id="ui-admin-tab-feedback">📥 Feedback</button>
+                <button type="button" class="admin-tab" data-admin-tab="stats" onclick="switchAdminTab('stats')" id="ui-admin-tab-stats">📊 Durchschnitt</button>
                 <button type="button" class="admin-tab" data-admin-tab="tools" onclick="switchAdminTab('tools')" id="ui-admin-tab-tools">🛠️ Tools</button>
             </div>
             
@@ -985,6 +1004,14 @@
                     </label>
                     <p id="ui-admin-filter-status" style="font-size:11px;color:#86efac;margin:6px 0 0 0;">Status: aktiv</p>
                 </div>
+            </div>
+
+            <div class="box-section admin-panel hidden" data-admin-panel="stats" id="admin-stats-box">
+                <h4 id="ui-admin-stats-head" style="margin:0 0 6px 0; color:#67e8f9; font-size: 13px;">📊 Genereller Spieler-Durchschnitt</h4>
+                <p id="ui-admin-stats-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Durchschnittswerte über alle nicht gebannten Spieler. Wird einmal pro Tag (Europe/Berlin) neu berechnet.</p>
+                <div id="admin-global-averages-meta" class="admin-global-meta">Lade…</div>
+                <div id="admin-global-averages-grid" class="profile-stats-grid"></div>
+                <div id="admin-global-averages-totals" class="admin-global-totals"></div>
             </div>
 
             <div style="margin-top: 10px;">
@@ -1356,17 +1383,17 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.5</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.6</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.5"></script>
+    <script src="js/cookie-consent.js?v=2.1.6"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.5"></script>
+    <script src="js/sileo-bundle.js?v=2.1.6"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.5"></script>
+    <script src="js/app.js?v=2.1.6"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
@@ -1518,6 +1545,44 @@
                 <button type="button" class="heiligabend-confirm-btn" id="heiligabend-confirm-btn" onclick="window.claimHeiligabendReward && claimHeiligabendReward()">Heiligabend-Geschenk einlösen 🎁</button>
                 <button type="button" class="heiligabend-close-btn" id="heiligabend-close-btn" onclick="window.closeHeiligabendModal && closeHeiligabendModal()">Später</button>
             </div>
+        </div>
+    </div>
+
+    <!-- Monats- & Jahresrückblick Modal -->
+    <div id="recap-modal" class="modal-overlay hidden" style="z-index: 10080;" onclick="if(event.target===this)window.closeRecapModal&&closeRecapModal()">
+        <div class="modal-content recap-modal-card" role="dialog" aria-modal="true" aria-labelledby="recap-modal-title">
+            <div class="recap-header">
+                <h2 id="recap-modal-title" style="color: var(--accent-color); margin: 0; font-size: 1.2rem;">📅 Rückblick &amp; Durchschnitt</h2>
+                <button type="button" class="btn-danger recap-close-x" onclick="window.closeRecapModal && closeRecapModal()" aria-label="Schließen">✕</button>
+            </div>
+            <div class="recap-tabs" role="tablist">
+                <button type="button" class="recap-tab active" id="recap-tab-month" data-recap-tab="month" onclick="window.switchRecapTab && switchRecapTab('month')">📅 Monatsrückblick</button>
+                <button type="button" class="recap-tab" id="recap-tab-year" data-recap-tab="year" onclick="window.switchRecapTab && switchRecapTab('year')">🎆 Jahresrückblick</button>
+            </div>
+            <div class="recap-period-row">
+                <label for="recap-period-select" id="ui-recap-period-label" class="recap-period-label">Zeitraum:</label>
+                <select id="recap-period-select" class="recap-period-select" onchange="window.onRecapPeriodChange && onRecapPeriodChange(this.value)"></select>
+            </div>
+            <div id="recap-hero" class="recap-hero">
+                <div class="recap-hero-eyebrow" id="recap-hero-eyebrow">Monatsrückblick</div>
+                <div class="recap-hero-title" id="recap-hero-title">—</div>
+                <div class="recap-hero-sub" id="recap-hero-sub"></div>
+            </div>
+            <div id="recap-totals-grid" class="profile-stats-grid recap-grid"></div>
+            <h4 id="ui-recap-avg-head" class="profile-averages-subhead" style="margin-top:12px;">📈 Dein Durchschnitt in diesem Zeitraum</h4>
+            <div id="recap-averages-grid" class="profile-stats-grid recap-grid"></div>
+            <div id="recap-split-wrap" class="recap-split-wrap hidden">
+                <div class="recap-split-labels">
+                    <span id="recap-split-truth-label">💡 Wahrheit: 0%</span>
+                    <span id="recap-split-dare-label">🔥 Pflicht: 0%</span>
+                </div>
+                <div class="recap-split-track">
+                    <div id="recap-split-truth-bar" class="recap-split-truth" style="width:50%;"></div>
+                    <div id="recap-split-dare-bar" class="recap-split-dare" style="width:50%;"></div>
+                </div>
+            </div>
+            <p id="recap-empty-hint" class="recap-empty-hint hidden"></p>
+            <button type="button" id="ui-recap-close-btn" class="btn-blue" onclick="window.closeRecapModal && closeRecapModal()" style="width:100%;margin-top:12px;padding:10px;font-size:13px;">Schließen</button>
         </div>
     </div>
 

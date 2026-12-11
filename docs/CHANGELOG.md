@@ -5,6 +5,26 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.6] - 2026-12-11
+
+### Features & Improvements
+- **Monats- & Jahresrückblicke mit Durchschnittswerten (`database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - Neue SQLite-Tabelle `user_period_stats` protokolliert fortlaufend monatliche (`YYYY-MM`) und jährliche (`YYYY`) Spielaktivitäten (verdiente XP, verdiente Coins, Wahrheiten, Pflichten, Spielzeit, Sitzungen, aktive Tage, genutzte Joker und höchste Streak).
+  - Neue Endpunkte `GET /api/user/recap-status`, `GET /api/user/recap` und `POST /api/user/recap/seen` liefern persönliche Rückblicke inklusive Durchschnittswerten (pro aktivem Tag, pro Sitzung, pro Monat sowie Wahrheit/Pflicht-Verhältnis).
+  - Am Monatsende bzw. zum Jahreswechsel (am 1.1. automatisch für das vorherige Jahr) erscheint einmalig ein Rückblick-Fenster (`#recap-modal`); zusätzlich lässt sich jeder Zeitraum jederzeit im Profil per Button öffnen.
+- **Persönliche Durchschnitte im Profil (`index.html`, `js/app.js`):**
+  - Neuer Bereich **„📈 Deine Durchschnitte“** im Profil zeigt `Ø Spielzeit / Tag`, `Ø XP / Sitzung`, `Ø XP / Tag`, `Ø Coins / Sitzung`, `Ø Coins / Tag`, `Ø Coins / Monat`, `Ø Aufgaben / Sitzung`, `Ø Aufgaben / Tag` und das `Wahrheit / Pflicht`-Verhältnis auf einen Blick.
+- **Täglicher Gesamt-Durchschnitt für Admins & Master (`database.js`, `server.js`, `index.html`, `js/app.js`):**
+  - Neuer Endpunkt `GET /api/admin/global-averages` (streng auf Rollen `admin` und `master` beschränkt) berechnet einmal täglich nach deutscher Zeit (`Europe/Berlin`) den Durchschnitt über alle nicht gebannten Spieler und speichert ihn als Tages-Snapshot in `server_settings`.
+  - Im Admin-Panel steht dafür der neue Tab **„📊 Durchschnitt“** (`#admin-stats-box`) mit Community-Durchschnitten, Aktivitätszahlen und Gesamtwerten bereit.
+
+### Misc
+- Version **2.1.6** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.6`; SW **`wop-party-v83`**.
+- `datenschutz.html` blieb gemäß Vorgabe vollständig unverändert.
+
+---
+
+
 ## [2.1.5] - 2026-12-11
 
 ### Features & Improvements
