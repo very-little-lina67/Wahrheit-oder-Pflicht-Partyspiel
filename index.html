@@ -28,7 +28,7 @@
     <script src="js/wop-socket-client.js?v=2.1.7"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.7-1">
+    <link rel="stylesheet" href="css/style.css?v=2.1.7-2">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
     <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.7">
     <style id="wop-early-auth-hide">
@@ -55,6 +55,12 @@
             document.documentElement.classList.add("wop-authed");
             if (document.body) document.body.classList.add("wop-authed");
           }
+          var ua = navigator.userAgent || "";
+          var isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+          if (isIOS) {
+            document.documentElement.classList.add("wop-ios");
+            if (document.body) document.body.classList.add("wop-ios");
+          }
         } catch (e) {}
       })();
     </script>
@@ -67,6 +73,9 @@
     if (!document.body) return;
     if (document.documentElement.classList.contains("wop-authed")) {
       document.body.classList.add("wop-authed");
+    }
+    if (document.documentElement.classList.contains("wop-ios")) {
+      document.body.classList.add("wop-ios");
     }
     var k = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
     if (k >= "2026-11-29" && k <= "2026-12-28") {
