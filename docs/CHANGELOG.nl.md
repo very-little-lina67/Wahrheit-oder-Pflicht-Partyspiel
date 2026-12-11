@@ -5,6 +5,19 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.1] - 2026-12-11
+
+### Bugfixes
+- **Kort oplichten van het inlogscherm bij herladen verholpen (`index.html`, `js/app.js`):**
+  - De CSS-regel in `#wop-early-auth-hide` matcht nu zowel `html.wop-authed` als `body.wop-authed`, en de klasse `wop-authed` wordt direct na het openen van `<body>` synchroon gezet – nog vóór `#auth-modal` wordt geparsed of `js/app.js` is geladen.
+  - Sessieherkenning bij opstarten controleert nu op een opgeslagen `wop_user_email_v6` (ook als `wop_user_name_v6` leeg is), verbergt `#auth-modal` direct, vangt tijdelijke laadfouten op zonder leeg scherm en verwijdert `wop-authed` netjes bij het verwijderen van een account.
+
+### Overig
+- Versie **2.1.1** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.1`; SW **`wop-party-v78`**.
+
+---
+
+
 ## [2.1.0] - 2026-12-08
 
 ### Bugfixes & Verbeteringen

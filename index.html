@@ -25,15 +25,17 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.0"></script>
+    <script src="js/wop-socket-client.js?v=2.1.1"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.0">
+    <link rel="stylesheet" href="css/style.css?v=2.1.1">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.0">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.1">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
+      html.wop-authed #auth-modal,
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
+      html.wop-authed #setup.hidden,
       body.wop-authed #setup.hidden { display: none !important; }
       /* Versionsnummer im Legal-Footer */
       .legal-footer-safe .legal-version {
@@ -48,14 +50,10 @@
     <script>
       (function () {
         try {
-          var email = localStorage.getItem("wop_user_email_v6");
-          var name = localStorage.getItem("wop_user_name_v6");
-          if (email && name) {
+          var email = (localStorage.getItem("wop_user_email_v6") || "").trim();
+          if (email) {
             document.documentElement.classList.add("wop-authed");
             if (document.body) document.body.classList.add("wop-authed");
-            else document.addEventListener("DOMContentLoaded", function () {
-              document.body.classList.add("wop-authed");
-            });
           }
         } catch (e) {}
       })();
@@ -66,8 +64,11 @@
 <script>
 (function(){
   try {
-    var k = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
     if (!document.body) return;
+    if (document.documentElement.classList.contains("wop-authed")) {
+      document.body.classList.add("wop-authed");
+    }
+    var k = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
     if (k >= "2026-11-29" && k <= "2026-12-28") {
       document.body.className = document.body.className.replace(/theme-default|theme-christmas-default|theme-silvester-default/g,"theme-christmas-default");
       if (document.body.className.indexOf("theme-christmas-default") < 0) document.body.classList.add("theme-christmas-default");
@@ -1328,17 +1329,17 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.0</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.1</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.0"></script>
+    <script src="js/cookie-consent.js?v=2.1.1"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.0"></script>
+    <script src="js/sileo-bundle.js?v=2.1.1"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.0"></script>
+    <script src="js/app.js?v=2.1.1"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {

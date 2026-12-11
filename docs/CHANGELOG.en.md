@@ -1,6 +1,18 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.1] - 2026-12-11
+
+### Bug Fixes
+- **Fixed brief login modal flash on page reload (`index.html`, `js/app.js`):**
+  - Updated `#wop-early-auth-hide` CSS rules to match both `html.wop-authed` and `body.wop-authed`, and synchronously applied `wop-authed` to `document.body` right after `<body>` opens—before `#auth-modal` is parsed or `js/app.js` finishes loading.
+  - Startup session detection now checks for a saved `wop_user_email_v6` (even if `wop_user_name_v6` is empty), hides `#auth-modal` immediately, handles transient cloud-load errors without leaving a blank screen, and clears `wop-authed` when deleting an account.
+
+### Misc
+- Version **2.1.1** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.1`; SW **`wop-party-v78`**.
+
+---
+
 ## [2.1.0] - 2026-12-08
 
 ### Bug Fixes & Improvements

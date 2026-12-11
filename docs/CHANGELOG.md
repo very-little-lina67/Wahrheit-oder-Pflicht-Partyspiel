@@ -5,6 +5,19 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.1] - 2026-12-11
+
+### Bug Fixes
+- **Kurzes Aufblitzen des Login-Dialogs beim Neuladen behoben (`index.html`, `js/app.js`):**
+  - Die Early-Auth-CSS-Regel (`#wop-early-auth-hide`) greift nun bereits auf `html.wop-authed` sowie `body.wop-authed`, und die Klasse `wop-authed` wird direkt nach dem Öffnen von `<body>` synchron gesetzt – noch bevor `#auth-modal` geparst oder `js/app.js` geladen wird.
+  - Die Session-Erkennung beim Start prüft nun zuverlässig auf eine gespeicherte `wop_user_email_v6` (auch ohne gesetzten Namen), blendet `#auth-modal` sofort aus, fängt transiente Ladefehler ab und entfernt `wop-authed` sauber beim Löschen des eigenen Kontos.
+
+### Misc
+- Version **2.1.1** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.1`; SW **`wop-party-v78`**.
+
+---
+
+
 ## [2.1.0] - 2026-12-08
 
 ### Bug Fixes & Improvements

@@ -5892,9 +5892,14 @@ let truthCount = 0;
                 });
             }
 
-            if (savedEmail && savedName) {
-                myEmail = savedEmail;
-                myName = savedName;
+            if (savedEmail && savedEmail.trim()) {
+                myEmail = savedEmail.trim();
+                myName = (savedName && savedName.trim()) ? savedName.trim() : "Spieler";
+                try {
+                    document.getElementById("auth-modal")?.classList.add("hidden");
+                    document.documentElement.classList.add("wop-authed");
+                    document.body.classList.add("wop-authed");
+                } catch (_) {}
                 const loaded = await loadUserDataFromCloud();
                 if (loaded) {
                     // Lobby-Session VOR showLoggedInState prüfen – sonst blinkt „Lobby erstellen“
@@ -5944,6 +5949,9 @@ let truthCount = 0;
                     } catch (e) {
                         console.warn("restoreActivePage Fehler:", e);
                     }
+                } else if (localStorage.getItem("wop_user_email_v6")) {
+                    // Transienten Fehler beim Laden abfangen ohne leeren Screen zu hinterlassen
+                    showLoggedInState();
                 }
             }
 
@@ -9346,6 +9354,10 @@ let truthCount = 0;
                 document.getElementById("profile-modal")?.classList.add("hidden");
                 document.getElementById("auth-modal")?.classList.remove("hidden");
                 document.getElementById("setup")?.classList.add("hidden");
+                try {
+                    document.documentElement.classList.remove("wop-authed");
+                    document.body.classList.remove("wop-authed");
+                } catch (_) {}
 
                 alert(translations[currentLang]?.alertDeleteOwnSuccess
                     || (currentLang === "de" ? "Dein Konto wurde erfolgreich gelöscht." : "Your account has been successfully deleted."));
