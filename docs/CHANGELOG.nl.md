@@ -5,6 +5,20 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.5] - 2026-12-11
+
+### Functies & Verbeteringen
+- **iPhone- & mobiele vormgeving uitgebreid verbeterd (`index.html`, `css/style.css`, `js/app.js`, `js/cookie-consent.js`, `changelog.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`):**
+  - `viewport-fit=cover`, Safe-Area marges (`env(safe-area-inset-*)`), `100dvh`-hoogtes voor modals/subpagina's en wereldwijde `overflow-x: hidden` voorkomen dat randen of bovenkanten van vensters op een iPhone worden afgesneden.
+  - Consistente `overflow-wrap: anywhere`, `min-width: 0` en `flex-wrap: wrap` zorgen dat lange teksten, lobbycodes, opdrachtkaarten, ban-redenen, Sileo-meldingen, cookiedialogen en dynamische Vrienden-/Online-/Admin-/Ranglijst-rijen altijd volledig binnen het scherm blijven.
+  - De onderste navigatiebalk (`.app-bottom-nav`), Vrienden-tabs (2×2-raster op smalle iPhones), Admin-tabs, Pass & Play-invoer, chatbalk en juridische/changelogpagina's sluiten nu netjes aan op smalle iPhone-schermen (320px–430px).
+
+### Overig
+- Versie **2.1.5** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.5`; SW **`wop-party-v82`**.
+
+---
+
+
 ## [2.1.4] - 2026-12-11
 
 ### Bugfixes

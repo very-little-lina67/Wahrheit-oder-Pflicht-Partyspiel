@@ -5,6 +5,20 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.5] - 2026-12-11
+
+### Features & Improvements
+- **iPhone- & Mobile-Design umfassend verbessert (`index.html`, `css/style.css`, `js/app.js`, `js/cookie-consent.js`, `changelog.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`):**
+  - `viewport-fit=cover`, Safe-Area-Abstände (`env(safe-area-inset-*)`), `100dvh`-Modal- und Vollseitenhöhen sowie globales `overflow-x: hidden` verhindern abgeschnittene Ränder und verschluckte Modals auf dem iPhone (Notch & Dynamic Island).
+  - Durchgängiges `overflow-wrap: anywhere` / `word-break: break-word` sowie `min-width: 0` und `flex-wrap: wrap` verhindern, dass lange Texte, Lobby-Codes, Aufgabenkarten, Einladungen, Bann-Gründe, Sileo-Toasts, Cookie-Dialoge oder Chat-Eingaben seitlich aus dem Bildschirm ragen.
+  - Die untere Navigationsleiste (`.app-bottom-nav`), Freunde-Tabs (2×2-Raster auf schmalen iPhones), Admin-Tabs, Rangliste, Online-/Freundeslisten, Pass-&-Play-Steuerung und die Rechts-/Changelog-Seiten passen nun sauber in schmale iPhone-Displays (ab 320px).
+
+### Misc
+- Version **2.1.5** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.5`; SW **`wop-party-v82`**.
+
+---
+
+
 ## [2.1.4] - 2026-12-11
 
 ### Bug Fixes

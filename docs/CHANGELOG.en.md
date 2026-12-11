@@ -1,6 +1,19 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.5] - 2026-12-11
+
+### Features & Improvements
+- **Enhanced iPhone & mobile responsive layout (`index.html`, `css/style.css`, `js/app.js`, `js/cookie-consent.js`, `changelog.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`):**
+  - Added `viewport-fit=cover`, Safe-Area insets (`env(safe-area-inset-*)`), `100dvh` modal/full-page sizing, and global horizontal overflow guards so notched/Dynamic Island iPhones never clip edges or modal headers.
+  - Applied consistent `overflow-wrap: anywhere`, `min-width: 0`, and `flex-wrap: wrap` across task/wheel cards, lobby codes, ban/appeal banners, dynamic Friends/Online/Admin/Leaderboard rows, Sileo toasts, and cookie dialogs so long text stays completely inside the screen.
+  - Refined the bottom navigation bar (`.app-bottom-nav`), Friends tabs (2×2 grid on narrow iPhones), Admin tabs, Pass & Play controls, chat input rows, and legal/changelog pages to fit cleanly on small iPhones (320px–430px).
+
+### Misc
+- Version **2.1.5** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.5`; SW **`wop-party-v82`**.
+
+---
+
 ## [2.1.4] - 2026-12-11
 
 ### Bug Fixes

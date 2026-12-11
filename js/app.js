@@ -3670,7 +3670,7 @@ let truthCount = 0;
                     }
                     arr.forEach((data, i) => {
                         const row = document.createElement("div");
-                        row.style.cssText = "display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);padding:8px;border-radius:6px;margin-bottom:5px;font-size:13px;";
+                        row.style.cssText = "display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);padding:8px;border-radius:6px;margin-bottom:5px;font-size:13px;gap:4px 8px;";
                         const isMe = data.email === myEmail;
                         const name = document.createElement("b");
                         const lvl = Number(data.level) || (typeof levelFromXp === "function" ? levelFromXp(data.xp) : 0);
@@ -3678,6 +3678,7 @@ let truthCount = 0;
                         name.innerHTML = `${i+1}. ${i===0?'👑 ':i===1?'🥈 ':i===2?'🥉 ':''}${String(data.name||"").replace(/</g,"&lt;")}${rankPart}${isMe ? (currentLang === "de" ? " (Du)" : currentLang === "nl" ? " (Jij)" : " (You)") : ""}`;
                         if (isMe) name.style.color = "var(--primary-color)";
                         const left = document.createElement("div");
+                        left.style.cssText = "flex:1 1 auto;min-width:0;overflow-wrap:anywhere;";
                         left.appendChild(name);
                         if (data.accessory) {
                             const a = document.createElement("span");
@@ -3686,7 +3687,7 @@ let truthCount = 0;
                             left.appendChild(a);
                         }
                         const val = document.createElement("div");
-                        val.style.cssText = "color:#ffcc00;font-weight:bold;text-align:right;font-size:12px;";
+                        val.style.cssText = "color:#ffcc00;font-weight:bold;text-align:right;font-size:12px;flex-shrink:0;";
                         if (key === "xp") {
                             val.textContent = `⭐ ${data.level} · ${data.xp} ${t.lbXpHint || "XP"}`;
                         } else {
@@ -9064,8 +9065,8 @@ let truthCount = 0;
                     const banReasonHtml = (u.banned && u.banReason)
                         ? `<br><span style="color:#fca5a5;font-size:10px;">🚫 ${tAdm.appealBanReason || "Bann-Grund:"} ${escapeHtml(u.banReason)}</span>`
                         : "";
-                    let html = `<div style="background:rgba(255,255,255,0.05); padding:6px; border-radius:6px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:flex-start; font-size:12px; gap:8px;">
-                        <div style="flex:1;min-width:0;">
+                    let html = `<div style="background:rgba(255,255,255,0.05); padding:8px; border-radius:8px; margin-bottom:6px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; font-size:12px; gap:8px;">
+                        <div style="flex:1 1 170px;min-width:0;overflow-wrap:anywhere;">
                             <b>${escapeHtml(u.name || 'Spieler')}</b> (${escapeHtml(maskedMail)}) ${unverifiedBadge}${bannedBadge}${warnBadge} ${spectateBtnHtml}<br>
                             <span style="color:#00bfff;">${roleLabel}${escapeHtml(displayRole)}</span>${xpLine} · ${statusHtml}${sameIpHtml}${banReasonHtml}
                         </div>`;
@@ -9103,8 +9104,8 @@ let truthCount = 0;
                                 <button type="button" style="padding:2px 6px;font-size:10px;background:#7c3aed;color:#fff;border:none;border-radius:4px;cursor:pointer;" onclick="adminGrantXp('${email}')">${currentLang==='de'?'XP +':currentLang==='nl'?'XP +':'XP +'}</button>
                                </div>`
                             : "";
-                        html += `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
-                            <div style="display:flex;gap:4px;align-items:center;">
+                        html += `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:100%;flex:0 1 auto;">
+                            <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-end;">
                                 <select onchange="changeUserRole('${email}', this.value)" style="padding:3px; font-size:11px; width:auto; margin:0;">
                                     <option value="user" ${displayRole==='user'?'selected':''}>User</option>
                                     <option value="moderator" ${displayRole==='moderator'?'selected':''}>Mod</option>
@@ -9119,8 +9120,8 @@ let truthCount = 0;
                     } else if (myRole === "master") {
                         // Master darf auch bei nicht-modifizierbaren Einträgen (z. B. festem Master) XP an andere vergeben – außer an sich selbst über canModify-Pfad
                         const safeId = email.replace(/[^a-z0-9]/gi,'_');
-                        html += `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
-                            <div style="display:flex;gap:4px;align-items:center;">
+                        html += `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:100%;flex:0 1 auto;">
+                            <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-end;">
                                 <input type="number" id="xp-grant-${safeId}" placeholder="XP" style="width:64px;padding:2px 4px;font-size:10px;border-radius:4px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.35);color:#fff;">
                                 <button type="button" style="padding:2px 6px;font-size:10px;background:#7c3aed;color:#fff;border:none;border-radius:4px;cursor:pointer;" onclick="adminGrantXp('${email}')">XP +</button>
                             </div>
@@ -9998,15 +9999,15 @@ function openAdminApplyModal() {
                         } catch (e) {}
                         html += `<div class="dm-inbox-row${unread ? " unread" : ""}" onclick="window.openDirectMessage && openDirectMessage('${safeEmail}', '${safeName}')" style="display:flex;align-items:center;justify-content:space-between;padding:10px;margin-bottom:6px;border-radius:8px;background:rgba(255,255,255,0.05);cursor:pointer;gap:8px;">
                             <div style="min-width:0;flex:1;">
-                                <div style="display:flex;align-items:center;gap:6px;">
+                                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                                     <span style="font-size:16px;">${avatar}</span>
-                                    <b>${String(displayName).replace(/</g,"&lt;")}</b>
+                                    <b style="overflow-wrap:anywhere;">${String(displayName).replace(/</g,"&lt;")}</b>
                                     <span style="font-size:10px;color:${isOnline ? '#28a745' : '#888'};">● ${isOnline ? 'Online' : ''}</span>
                                     ${unread ? `<span class="dm-unread-pill" style="background:#ef4444;color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:bold;margin-left:4px;box-shadow:0 0 6px rgba(239,68,68,0.5);">${unreadCount > 99 ? '99+' : unreadCount}</span>` : ""}
                                 </div>
-                                <div class="dm-inbox-preview" style="font-size:11px;color:${unread ? '#fff' : '#bbb'};font-weight:${unread ? '600' : 'normal'};margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${preview}</div>
+                                <div class="dm-inbox-preview" style="font-size:11px;color:${unread ? '#fff' : '#bbb'};font-weight:${unread ? '600' : 'normal'};margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">${preview}</div>
                             </div>
-                            <div style="text-align:right;">
+                            <div style="text-align:right;flex-shrink:0;">
                                 <div style="font-size:10px;color:#888;margin-bottom:4px;">${timeStr}</div>
                                 <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="event.stopPropagation();openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Öffnen" : "Open"}</button>
                             </div>
@@ -10752,9 +10753,9 @@ function openAdminApplyModal() {
                         ? `<button class="btn-green" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="sendGameInvite('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Einladen" : "Invite"}</button>`
                         : "";
                     found = true;
-                    html += `<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
-                        <div><b>${accessory} ${safeDisplayName}</b><br>${statusHtml}</div>
-                        <div style="display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;">
+                    html += `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
+                        <div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere;"><b>${accessory} ${safeDisplayName}</b><br>${statusHtml}</div>
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:100%;">
                             ${spectateBtnHtml}
                             <button class="btn-blue" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
                             <button class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openReportUserModal('${safeEmail}', '${safeName}')">${(translations[currentLang]||{}).reportBtn || "🚩"}</button>
@@ -10835,12 +10836,12 @@ function openAdminApplyModal() {
                         ? `<button class="btn-green" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" onclick="sendGameInvite('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Einladen" : "Invite"}</button>`
                         : "";
 
-                    html += `<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;">
-                        <div>
+                    html += `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
+                        <div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere;">
                             <b>${accessory} ${name.replace(/</g,"&lt;")}</b><br>
                             ${statusHtml}
                         </div>
-                        <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:100%;">
                             <button class="btn-blue" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
                             <button class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openReportUserModal('${safeEmail}', '${safeName}')">${(translations[currentLang]||{}).reportBtn || "🚩"}</button>
                             ${spectateBtn}
@@ -10867,9 +10868,9 @@ function openAdminApplyModal() {
                 const safeId = String(req.id ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
                 const safeEmail = String(req.fromEmail || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
                 const safeFromNameAttr = String(req.fromName || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
-                html += `<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;">
-                    <div><b>${escapeHtml(req.fromName || "Spieler")}</b></div>
-                    <div style="display:flex;gap:4px;">
+                html += `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
+                    <div style="flex:1 1 140px;min-width:0;overflow-wrap:anywhere;"><b>${escapeHtml(req.fromName || "Spieler")}</b></div>
+                    <div style="display:flex;gap:4px;flex-shrink:0;">
                         <button class="btn-green" style="padding:3px 8px;font-size:11px;width:auto;margin:0;" onclick="acceptFriendRequest('${safeId}', '${safeEmail}', '${safeFromNameAttr}')">✓</button>
                         <button class="btn-danger" style="padding:3px 8px;font-size:11px;width:auto;margin:0;" onclick="rejectFriendRequest('${safeId}')">✕</button>
                     </div>
@@ -10900,9 +10901,9 @@ function openAdminApplyModal() {
                         const alreadyFriend = myFriends.includes(email);
                         const safeEmail = email.replace(/'/g, "\\'");
                         const safeName = displayName.replace(/'/g, "\\'");
-                        html += `<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
-                            <div><b>${displayName.replace(/</g,"&lt;")}</b><br><span style="font-size:10px;color:#888;">${maskEmail(email)}</span></div>
-                            <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+                        html += `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
+                            <div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere;"><b>${displayName.replace(/</g,"&lt;")}</b><br><span style="font-size:10px;color:#888;">${maskEmail(email)}</span></div>
+                            <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:100%;">
                                 <button class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
                             <button class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openReportUserModal('${safeEmail}', '${safeName}')">${(translations[currentLang]||{}).reportBtn || "🚩"}</button>
                                 ${alreadyFriend
@@ -10926,9 +10927,9 @@ function openAdminApplyModal() {
                             const alreadyFriend = myFriends.includes(email);
                             const safeEmail = email.replace(/'/g, "\\'");
                             const safeName = displayName.replace(/'/g, "\\'");
-                            html += `<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
-                                <div><b>${displayName.replace(/</g,"&lt;")}</b><br><span style="font-size:10px;color:#888;">${maskEmail(email)}</span></div>
-                                <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+                            html += `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
+                                <div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere;"><b>${displayName.replace(/</g,"&lt;")}</b><br><span style="font-size:10px;color:#888;">${maskEmail(email)}</span></div>
+                                <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:100%;">
                                     <button class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
                             <button class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openReportUserModal('${safeEmail}', '${safeName}')">${(translations[currentLang]||{}).reportBtn || "🚩"}</button>
                                     ${alreadyFriend
