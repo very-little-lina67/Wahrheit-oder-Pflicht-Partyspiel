@@ -1,6 +1,17 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.2] - 2026-12-11
+
+### Features & UI
+- **App version visible before login or account creation (`index.html`):**
+  - Added the app version badge (`#auth-version`) directly to the footer row of the login/registration modal (`#auth-modal`) next to "Cookies" so it is visible even before creating an account or signing in.
+
+### Misc
+- Version **2.1.2** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.2`; SW **`wop-party-v79`**.
+
+---
+
 ## [2.1.1] - 2026-12-11
 
 ### Bug Fixes

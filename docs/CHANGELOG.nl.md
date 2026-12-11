@@ -5,6 +5,18 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.2] - 2026-12-11
+
+### Functies & UI
+- **App-versienummer al zichtbaar vóór inloggen of account aanmaken (`index.html`):**
+  - Het versienummer (`#auth-version`) staat nu ook direct in de voettekst van het inlog-/registratievenster (`#auth-modal`) naast „Cookies“, zodat het al zichtbaar is voordat een account wordt aangemaakt of ingelogd.
+
+### Overig
+- Versie **2.1.2** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.2`; SW **`wop-party-v79`**.
+
+---
+
+
 ## [2.1.1] - 2026-12-11
 
 ### Bugfixes

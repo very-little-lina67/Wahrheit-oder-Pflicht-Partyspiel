@@ -5,6 +5,18 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.2] - 2026-12-11
+
+### Features & UI
+- **Versionsnummer bereits vor Anmeldung oder Kontoerstellung sichtbar (`index.html`):**
+  - Die App-Version (`#auth-version`) wird nun auch direkt im Fußbereich des Login-/Registrierungsfensters (`#auth-modal`) neben „Cookies“ angezeigt, sodass man sie bereits sieht, bevor man ein Konto erstellt oder sich einloggt.
+
+### Misc
+- Version **2.1.2** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.2`; SW **`wop-party-v79`**.
+
+---
+
+
 ## [2.1.1] - 2026-12-11
 
 ### Bug Fixes
