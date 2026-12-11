@@ -4444,20 +4444,6 @@ h1, h2, h3, h4, p, label, a, li,
     text-align: left;
 }
 
-.profile-recap-actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 10px;
-    flex-wrap: wrap;
-}
-
-.profile-recap-btn {
-    flex: 1 1 140px;
-    padding: 8px 10px !important;
-    font-size: 12px !important;
-    margin: 0 !important;
-}
-
 .recap-modal-card {
     max-width: 460px;
     width: 100%;
@@ -4478,53 +4464,6 @@ h1, h2, h3, h4, p, label, a, li,
     padding: 4px 10px !important;
     font-size: 12px !important;
     flex-shrink: 0;
-}
-
-.recap-tabs {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-}
-
-.recap-tab {
-    flex: 1 1 130px;
-    padding: 8px 10px !important;
-    font-size: 12px !important;
-    border-radius: 10px !important;
-    background: rgba(255, 255, 255, 0.06) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    color: #e2e8f0 !important;
-    cursor: pointer;
-    margin: 0 !important;
-}
-
-.recap-tab.active {
-    background: linear-gradient(135deg, rgba(103, 232, 249, 0.25), rgba(167, 139, 250, 0.28)) !important;
-    border-color: rgba(103, 232, 249, 0.55) !important;
-    color: #ffffff !important;
-    font-weight: 700;
-}
-
-.recap-period-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-}
-
-.recap-period-label {
-    font-size: 12px;
-    color: #cbd5e1;
-    white-space: nowrap;
-}
-
-.recap-period-select {
-    flex: 1 1 160px;
-    margin: 0 !important;
-    padding: 6px 10px !important;
-    font-size: 13px !important;
 }
 
 .recap-hero {

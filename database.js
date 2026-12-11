@@ -2372,7 +2372,9 @@ export async function getUserPeriodRecap(email, periodType = 'month', requestedP
         }
     } else if (type === 'year') {
         const hasAnyOtherYear = allPeriodRows.some(r => r.periodType === 'year' && r.periodKey !== periodKey);
-        const createdYear = user.createdAt ? String(user.createdAt).slice(0, 4) : parts.yearKey;
+        let createdDate = user.createdAt ? new Date(user.createdAt) : null;
+        if (!createdDate || Number.isNaN(createdDate.getTime())) createdDate = null;
+        const createdYear = createdDate ? getBerlinDateParts(createdDate).yearKey : parts.yearKey;
         const lifeTasks = (Number(user.truthCount) || 0) + (Number(user.dareCount) || 0);
         const rowTasks = truthCount + dareCount;
         if (periodKey === parts.yearKey && !hasAnyOtherYear && (!row || (rowTasks === 0 && lifeTasks > 0))) {
@@ -2385,6 +2387,20 @@ export async function getUserPeriodRecap(email, periodType = 'month', requestedP
             jokersUsed = Math.max(jokersUsed, (Number(user.jokersUsedSkip) || 0) + (Number(user.jokersUsedForce) || 0));
             bestStreak = Math.max(bestStreak, Number(user.streak) || 0, Number(user.gameStreak) || 0);
             if (createdYear <= periodKey) usedFallback = true;
+        } else if (periodKey === parts.prevYearKey && createdYear <= periodKey && !row) {
+            const currentYearRow = allPeriodRows.find(r => r.periodType === 'year' && r.periodKey === parts.yearKey);
+            const hasOlderYear = allPeriodRows.some(r => r.periodType === 'year' && r.periodKey < periodKey);
+            if (!hasOlderYear && lifeTasks > 0) {
+                xpEarned = Math.max(0, (Number(user.xp) || 0) - (Number(currentYearRow?.xpEarned) || 0));
+                coinsEarned = Math.max(0, (Number(user.coins) || 0) - (Number(currentYearRow?.coinsEarned) || 0));
+                truthCount = Math.max(0, (Number(user.truthCount) || 0) - (Number(currentYearRow?.truthCount) || 0));
+                dareCount = Math.max(0, (Number(user.dareCount) || 0) - (Number(currentYearRow?.dareCount) || 0));
+                playSeconds = Math.max(0, (Number(user.totalPlaySeconds) || 0) - (Number(currentYearRow?.playSeconds) || 0));
+                sessionCount = Math.max(0, (Number(user.playSessionCount) || 0) - (Number(currentYearRow?.sessionCount) || 0));
+                jokersUsed = Math.max(0, ((Number(user.jokersUsedSkip) || 0) + (Number(user.jokersUsedForce) || 0)) - (Number(currentYearRow?.jokersUsed) || 0));
+                bestStreak = Math.max(0, Number(user.streak) || 0, Number(user.gameStreak) || 0);
+                usedFallback = true;
+            }
         }
     }
 

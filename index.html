@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.6"></script>
+    <script src="js/wop-socket-client.js?v=2.1.7"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.6">
+    <link rel="stylesheet" href="css/style.css?v=2.1.7">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.6">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.7">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -124,7 +124,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.6</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.7</span>
             </div>
         </div>
     </div>
@@ -613,11 +613,6 @@
                     <div class="stat-card"><span class="stat-label" id="ui-stat-avg-tasks-session-label">Ø Aufgaben / Sitzung</span><span class="stat-value" id="stat-avg-tasks-session">0</span></div>
                     <div class="stat-card"><span class="stat-label" id="ui-stat-avg-tasks-day-label">Ø Aufgaben / Tag</span><span class="stat-value" id="stat-avg-tasks-day">0</span></div>
                     <div class="stat-card"><span class="stat-label" id="ui-stat-truth-dare-ratio-label">Wahrheit / Pflicht</span><span class="stat-value" id="stat-truth-dare-ratio">—</span></div>
-                </div>
-
-                <div class="profile-recap-actions">
-                    <button type="button" id="ui-btn-monthly-recap" class="btn-blue profile-recap-btn" onclick="openRecapModal('month')">📅 Monatsrückblick</button>
-                    <button type="button" id="ui-btn-yearly-recap" class="btn-green profile-recap-btn" onclick="openRecapModal('year')">🎆 Jahresrückblick</button>
                 </div>
             </div>
             <div class="box-section badge-showcase-section" style="padding:8px;">
@@ -1383,17 +1378,17 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.6</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.7</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.6"></script>
+    <script src="js/cookie-consent.js?v=2.1.7"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.6"></script>
+    <script src="js/sileo-bundle.js?v=2.1.7"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.6"></script>
+    <script src="js/app.js?v=2.1.7"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
@@ -1554,14 +1549,6 @@
             <div class="recap-header">
                 <h2 id="recap-modal-title" style="color: var(--accent-color); margin: 0; font-size: 1.2rem;">📅 Rückblick &amp; Durchschnitt</h2>
                 <button type="button" class="btn-danger recap-close-x" onclick="window.closeRecapModal && closeRecapModal()" aria-label="Schließen">✕</button>
-            </div>
-            <div class="recap-tabs" role="tablist">
-                <button type="button" class="recap-tab active" id="recap-tab-month" data-recap-tab="month" onclick="window.switchRecapTab && switchRecapTab('month')">📅 Monatsrückblick</button>
-                <button type="button" class="recap-tab" id="recap-tab-year" data-recap-tab="year" onclick="window.switchRecapTab && switchRecapTab('year')">🎆 Jahresrückblick</button>
-            </div>
-            <div class="recap-period-row">
-                <label for="recap-period-select" id="ui-recap-period-label" class="recap-period-label">Zeitraum:</label>
-                <select id="recap-period-select" class="recap-period-select" onchange="window.onRecapPeriodChange && onRecapPeriodChange(this.value)"></select>
             </div>
             <div id="recap-hero" class="recap-hero">
                 <div class="recap-hero-eyebrow" id="recap-hero-eyebrow">Monatsrückblick</div>

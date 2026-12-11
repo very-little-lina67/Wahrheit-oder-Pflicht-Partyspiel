@@ -5,6 +5,23 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.7] - 2026-12-11
+
+### Functies & Verbeteringen
+- **Automatisch maand- & jaaroverzicht bij de eerste login (`server.js`, `database.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - Het **jaaroverzicht** verschijnt nu eenmaal per jaar vanaf **1 januari** bij de **eerste login in het nieuwe jaar** voor het afgelopen jaar.
+  - Het **maandoverzicht** werkt precies hetzelfde en verschijnt eenmaal per maand vanaf de **1e van de nieuwe maand** bij de **eerste login** voor de afgelopen maand.
+  - Beide overzichtsknoppen zijn uit het profiel (`#profile-modal`) verwijderd, en de handmatige tabbladen en periodekeuze zijn uit `#recap-modal` gehaald.
+  - Persoonlijke gemiddelden (**„📈 Jouw gemiddelden“**) blijven beschikbaar in het profiel en het dagelijkse spelersgemiddelde blijft beschikbaar voor Admins & Masters.
+  - `checkRecapPopups()` wordt nu aangeroepen vanuit `showLoggedInState()` zodat het overzicht direct na het inloggen betrouwbaar verschijnt.
+
+### Overig
+- Versie **2.1.7** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.7`; SW **`wop-party-v84`**.
+- `datenschutz.html` is volgens afspraak volledig ongewijzigd gebleven.
+
+---
+
+
 ## [2.1.6] - 2026-12-11
 
 ### Functies & Verbeteringen

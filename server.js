@@ -670,7 +670,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.6',
+        version: '2.1.7',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -1345,7 +1345,7 @@ app.post('/api/user/heiligabend-claim', async (req, res) => {
     }
 });
 
-// --- Monats- & Jahresrückblick (Ende des Monats / ab 1.1. für letztes Jahr) ---
+// --- Monats- & Jahresrückblick (jeweils einmalig beim ersten Login ab dem 1. des Monats bzw. ab 1.1.) ---
 app.get('/api/user/recap-status', async (req, res) => {
     try {
         const email = String(req.query.email || '').trim().toLowerCase();
@@ -1354,30 +1354,19 @@ app.get('/api/user/recap-status', async (req, res) => {
         if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
 
         const parts = getBerlinDateParts();
-        const isYearEnd = parts.month === 12 && parts.day >= 29;
-        const isNewYear = parts.month === 1 && parts.day <= 7;
-        const isMonthEnd = parts.day >= (parts.daysInMonth - 2);
-        const isMonthStart = parts.day <= 3;
-
-        let targetYearKey = '';
-        let shouldShowYearly = false;
-        if (isNewYear) {
-            targetYearKey = parts.prevYearKey;
-            shouldShowYearly = String(user.lastYearlyRecapSeen || '').trim() !== targetYearKey;
-        } else if (isYearEnd) {
-            targetYearKey = parts.yearKey;
-            shouldShowYearly = String(user.lastYearlyRecapSeen || '').trim() !== targetYearKey;
+        let createdDate = user.createdAt ? new Date(user.createdAt) : null;
+        if (!createdDate || Number.isNaN(createdDate.getTime())) {
+            createdDate = new Date();
         }
+        const createdParts = getBerlinDateParts(createdDate);
 
-        let targetMonthKey = '';
-        let shouldShowMonthly = false;
-        if (isMonthStart) {
-            targetMonthKey = parts.prevMonthKey;
-            shouldShowMonthly = !shouldShowYearly && String(user.lastMonthlyRecapSeen || '').trim() !== targetMonthKey;
-        } else if (isMonthEnd) {
-            targetMonthKey = parts.monthKey;
-            shouldShowMonthly = !shouldShowYearly && String(user.lastMonthlyRecapSeen || '').trim() !== targetMonthKey;
-        }
+        const targetYearKey = parts.prevYearKey;
+        const canShowPrevYear = createdParts.yearKey <= targetYearKey;
+        const shouldShowYearly = canShowPrevYear && String(user.lastYearlyRecapSeen || '').trim() !== targetYearKey;
+
+        const targetMonthKey = parts.prevMonthKey;
+        const canShowPrevMonth = createdParts.monthKey <= targetMonthKey;
+        const shouldShowMonthly = canShowPrevMonth && String(user.lastMonthlyRecapSeen || '').trim() !== targetMonthKey;
 
         res.json({
             todayDayKey: parts.dayKey,
@@ -1385,10 +1374,8 @@ app.get('/api/user/recap-status', async (req, res) => {
             currentYearKey: parts.yearKey,
             prevMonthKey: parts.prevMonthKey,
             prevYearKey: parts.prevYearKey,
-            isMonthEndWindow: isMonthEnd || isMonthStart,
-            isYearEndWindow: isYearEnd || isNewYear,
-            targetMonthKey: targetMonthKey || parts.monthKey,
-            targetYearKey: targetYearKey || (isNewYear ? parts.prevYearKey : parts.yearKey),
+            targetMonthKey,
+            targetYearKey,
             shouldShowMonthly,
             shouldShowYearly,
             lastMonthlyRecapSeen: user.lastMonthlyRecapSeen || '',

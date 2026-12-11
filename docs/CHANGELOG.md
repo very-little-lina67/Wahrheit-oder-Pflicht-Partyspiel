@@ -5,6 +5,23 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.7] - 2026-12-11
+
+### Features & Improvements
+- **Automatischer Monats- & Jahresrückblick jeweils beim ersten Login (`server.js`, `database.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - Der **Jahresrückblick** wird nun ausschließlich einmalig pro Jahr ab dem **1.1.** beim **ersten Login im neuen Jahr** für das abgeschlossene Vorjahr angezeigt.
+  - Der **Monatsrückblick** folgt exakt demselben Prinzip und erscheint jeweils einmalig beim **ersten Login im neuen Monat** (ab dem 1.) für den abgeschlossenen Vormonat.
+  - Beide Rückblick-Buttons wurden aus dem Profil (`#profile-modal`) sowie die manuellen Tab-/Zeitraum-Schalter aus dem Rückblick-Fenster (`#recap-modal`) entfernt.
+  - Die persönlichen Durchschnittswerte (**„📈 Deine Durchschnitte“**) bleiben weiterhin jederzeit im Profil sichtbar, und der tägliche Gesamt-Durchschnitt für Admins/Master bleibt unverändert im Admin-Panel verfügbar.
+  - `checkRecapPopups()` startet nun zuverlässig nach dem vollständigen Login (`showLoggedInState()`), sodass das Rückblick-Popup direkt beim ersten Login sichtbar erscheint.
+
+### Misc
+- Version **2.1.7** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.7`; SW **`wop-party-v84`**.
+- `datenschutz.html` blieb gemäß Vorgabe vollständig unverändert.
+
+---
+
+
 ## [2.1.6] - 2026-12-11
 
 ### Features & Improvements

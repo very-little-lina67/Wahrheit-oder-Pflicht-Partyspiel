@@ -1,6 +1,22 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.7] - 2026-12-11
+
+### Features & Improvements
+- **Automatic Monthly & Yearly Recaps on First Login (`server.js`, `database.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - The **Yearly Recap** is now shown once per year starting **January 1** on the user's **first login of the new year** for the completed previous year.
+  - The **Monthly Recap** works the exact same way, appearing once per month starting on the **1st of the new month** on the user's **first login** for the completed previous month.
+  - Removed both recap buttons from the Profile modal (`#profile-modal`) and removed manual tab/period controls from `#recap-modal` so recaps appear exclusively as automatic login popups.
+  - Personal averages (**"📈 Your Averages"**) remain available in the Profile view, and the daily global player averages tab remains available for Admins & Masters.
+  - Triggered `checkRecapPopups()` cleanly from `showLoggedInState()` so recaps appear reliably immediately after logging in.
+
+### Misc
+- Version **2.1.7** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.7`; SW **`wop-party-v84`**.
+- `datenschutz.html` left completely untouched as requested.
+
+---
+
 ## [2.1.6] - 2026-12-11
 
 ### Features & Improvements

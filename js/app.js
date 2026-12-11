@@ -299,12 +299,7 @@
                 statAvgTasksSession: "Ø Aufgaben / Sitzung",
                 statAvgTasksDay: "Ø Aufgaben / Tag",
                 statTruthDareRatio: "Wahrheit / Pflicht",
-                btnMonthlyRecap: "📅 Monatsrückblick",
-                btnYearlyRecap: "🎆 Jahresrückblick",
                 recapTitle: "📅 Rückblick & Durchschnitt",
-                recapTabMonth: "📅 Monatsrückblick",
-                recapTabYear: "🎆 Jahresrückblick",
-                recapPeriodLabel: "Zeitraum:",
                 recapAvgHead: "📈 Dein Durchschnitt in diesem Zeitraum",
                 recapCloseBtn: "Schließen",
                 recapEyebrowMonth: "Monatsrückblick",
@@ -947,12 +942,7 @@ appealTitle: "⚖️ Einspruch einlegen",
                 statAvgTasksSession: "Avg tasks / session",
                 statAvgTasksDay: "Avg tasks / day",
                 statTruthDareRatio: "Truth / Dare",
-                btnMonthlyRecap: "📅 Monthly Recap",
-                btnYearlyRecap: "🎆 Yearly Recap",
                 recapTitle: "📅 Recap & Averages",
-                recapTabMonth: "📅 Monthly Recap",
-                recapTabYear: "🎆 Yearly Recap",
-                recapPeriodLabel: "Period:",
                 recapAvgHead: "📈 Your averages in this period",
                 recapCloseBtn: "Close",
                 recapEyebrowMonth: "Monthly Recap",
@@ -1594,12 +1584,7 @@ appealTitle: "⚖️ File an appeal",
                 statAvgTasksSession: "Gem. taken / sessie",
                 statAvgTasksDay: "Gem. taken / dag",
                 statTruthDareRatio: "Waarheid / Opdracht",
-                btnMonthlyRecap: "📅 Maandoverzicht",
-                btnYearlyRecap: "🎆 Jaaroverzicht",
                 recapTitle: "📅 Terugblik & gemiddelden",
-                recapTabMonth: "📅 Maandoverzicht",
-                recapTabYear: "🎆 Jaaroverzicht",
-                recapPeriodLabel: "Periode:",
                 recapAvgHead: "📈 Jouw gemiddelde in deze periode",
                 recapCloseBtn: "Sluiten",
                 recapEyebrowMonth: "Maandoverzicht",
@@ -2392,9 +2377,7 @@ appealTitle: "⚖️ Bezwaar indienen",
                 "ui-stat-avg-coins-month-label": t.statAvgCoinsMonth || "Ø Coins / Monat",
                 "ui-stat-avg-tasks-session-label": t.statAvgTasksSession || "Ø Aufgaben / Sitzung",
                 "ui-stat-avg-tasks-day-label": t.statAvgTasksDay || "Ø Aufgaben / Tag",
-                "ui-stat-truth-dare-ratio-label": t.statTruthDareRatio || "Wahrheit / Pflicht",
-                "ui-btn-monthly-recap": t.btnMonthlyRecap || "📅 Monatsrückblick",
-                "ui-btn-yearly-recap": t.btnYearlyRecap || "🎆 Jahresrückblick"
+                "ui-stat-truth-dare-ratio-label": t.statTruthDareRatio || "Wahrheit / Pflicht"
             };
             Object.entries(statLabels).forEach(([id, label]) => {
                 const el = document.getElementById(id);
@@ -3569,7 +3552,6 @@ let truthCount = 0;
                 }
                 checkAdminPermissions();
                 startOnlineHeartbeat();
-                setTimeout(() => { try { if (typeof checkRecapPopups === "function") checkRecapPopups(); } catch (_) {} }, 1200);
                 return true;
             } catch (e) {
                 console.error("Fehler beim Laden aus Cloud:", e);
@@ -7247,6 +7229,7 @@ let truthCount = 0;
                 document.documentElement.classList.add("wop-authed");
                 document.body.classList.add("wop-authed");
             } catch (e) {}
+            setTimeout(() => { try { if (typeof checkRecapPopups === "function") checkRecapPopups(); } catch (_) {} }, 800);
         }
 
 
@@ -15326,11 +15309,11 @@ function resetSessionStats() {
 
         function applyRecapLanguageUI() {
             const t = translations[currentLang] || translations.de || {};
+            const titleFallback = _recapState.type === "year"
+                ? (t.recapEyebrowYear || "🎆 Jahresrückblick")
+                : (t.recapEyebrowMonth || "📅 Monatsrückblick");
             const map = {
-                "recap-modal-title": t.recapTitle || "📅 Rückblick & Durchschnitt",
-                "recap-tab-month": t.recapTabMonth || "📅 Monatsrückblick",
-                "recap-tab-year": t.recapTabYear || "🎆 Jahresrückblick",
-                "ui-recap-period-label": t.recapPeriodLabel || "Zeitraum:",
+                "recap-modal-title": titleFallback,
                 "ui-recap-avg-head": t.recapAvgHead || "📈 Dein Durchschnitt in diesem Zeitraum",
                 "ui-recap-close-btn": t.recapCloseBtn || t.profileClose || "Schließen"
             };
@@ -15377,16 +15360,11 @@ function resetSessionStats() {
             const totals = data.totals || {};
             const averages = data.averages || {};
 
-            const sel = document.getElementById("recap-period-select");
-            if (sel) {
-                const list = type === "year"
-                    ? (Array.isArray(data.availableYears) ? data.availableYears : [data.periodKey])
-                    : (Array.isArray(data.availableMonths) ? data.availableMonths : [data.periodKey]);
-                sel.innerHTML = list.map(pk => {
-                    const label = formatRecapPeriodLabel(type, pk, currentLang);
-                    const selected = pk === data.periodKey ? " selected" : "";
-                    return `<option value="${escapeHtml(pk)}"${selected}>${escapeHtml(label)}</option>`;
-                }).join("");
+            const modalTitleEl = document.getElementById("recap-modal-title");
+            if (modalTitleEl) {
+                modalTitleEl.textContent = type === "year"
+                    ? `🎆 ${t.recapEyebrowYear || "Jahresrückblick"}`
+                    : `📅 ${t.recapEyebrowMonth || "Monatsrückblick"}`;
             }
 
             const eyebrowEl = document.getElementById("recap-hero-eyebrow");
@@ -15498,13 +15476,11 @@ function resetSessionStats() {
             }
         }
 
-        async function openRecapModal(type = "month", periodKey = "", markSeenOnClose = false) {
+        async function openRecapModal(type = "month", periodKey = "", markSeenOnClose = true) {
             if (!myEmail) return;
             _recapState.type = type === "year" ? "year" : "month";
             _recapState.periodKey = periodKey || "";
             _recapState.markSeenOnClose = Boolean(markSeenOnClose);
-            document.getElementById("recap-tab-month")?.classList.toggle("active", _recapState.type === "month");
-            document.getElementById("recap-tab-year")?.classList.toggle("active", _recapState.type === "year");
             applyRecapLanguageUI();
             const modal = document.getElementById("recap-modal");
             if (modal) modal.classList.remove("hidden");
@@ -15512,40 +15488,27 @@ function resetSessionStats() {
         }
         window.openRecapModal = openRecapModal;
 
-        function switchRecapTab(type) {
-            _recapState.type = type === "year" ? "year" : "month";
-            _recapState.periodKey = "";
-            document.getElementById("recap-tab-month")?.classList.toggle("active", _recapState.type === "month");
-            document.getElementById("recap-tab-year")?.classList.toggle("active", _recapState.type === "year");
-            loadAndRenderRecap(_recapState.type, "");
-        }
-        window.switchRecapTab = switchRecapTab;
-
-        function onRecapPeriodChange(val) {
-            _recapState.periodKey = String(val || "").trim();
-            loadAndRenderRecap(_recapState.type, _recapState.periodKey);
-        }
-        window.onRecapPeriodChange = onRecapPeriodChange;
-
         async function closeRecapModal() {
             const modal = document.getElementById("recap-modal");
             if (modal) modal.classList.add("hidden");
-            if (_recapState.markSeenOnClose && _recapState.data && _recapState.data.periodKey && myEmail) {
+            if (_recapState.markSeenOnClose && myEmail) {
                 const seenType = _recapState.type;
-                const seenPeriod = _recapState.data.periodKey;
+                const seenPeriod = (_recapState.data && _recapState.data.periodKey) || _recapState.periodKey;
                 _recapState.markSeenOnClose = false;
-                try {
-                    localStorage.setItem("wop_recap_seen_" + seenType, seenPeriod);
-                } catch (_) {}
-                if (seenType === "year") lastYearlyRecapSeen = seenPeriod;
-                else lastMonthlyRecapSeen = seenPeriod;
-                try {
-                    await fetch("/api/user/recap/seen", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ email: myEmail, type: seenType, periodKey: seenPeriod })
-                    });
-                } catch (_) {}
+                if (seenPeriod) {
+                    try {
+                        localStorage.setItem(`wop_recap_seen_${seenType}_${myEmail.toLowerCase()}`, seenPeriod);
+                    } catch (_) {}
+                    if (seenType === "year") lastYearlyRecapSeen = seenPeriod;
+                    else lastMonthlyRecapSeen = seenPeriod;
+                    try {
+                        await fetch("/api/user/recap/seen", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ email: myEmail, type: seenType, periodKey: seenPeriod })
+                        });
+                    } catch (_) {}
+                }
             }
             if (_recapState.autoQueue && _recapState.autoQueue.length > 0) {
                 const next = _recapState.autoQueue.shift();
@@ -15558,6 +15521,7 @@ function resetSessionStats() {
 
         async function checkRecapPopups() {
             if (_recapPopupChecked || !myEmail) return;
+            if (typeof gameStarted !== "undefined" && gameStarted) return;
             const authModal = document.getElementById("auth-modal");
             if (authModal && !authModal.classList.contains("hidden")) return;
             const adventModal = document.getElementById("advent-modal");
@@ -15572,11 +15536,12 @@ function resetSessionStats() {
                 if (!res.ok) return;
                 const status = await res.json();
                 const queue = [];
+                const cleanEmail = myEmail.toLowerCase();
                 let seenYearLocal = "";
                 let seenMonthLocal = "";
                 try {
-                    seenYearLocal = localStorage.getItem("wop_recap_seen_year") || "";
-                    seenMonthLocal = localStorage.getItem("wop_recap_seen_month") || "";
+                    seenYearLocal = localStorage.getItem(`wop_recap_seen_year_${cleanEmail}`) || "";
+                    seenMonthLocal = localStorage.getItem(`wop_recap_seen_month_${cleanEmail}`) || "";
                 } catch (_) {}
 
                 if (status.shouldShowYearly && status.targetYearKey && seenYearLocal !== status.targetYearKey) {
