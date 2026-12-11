@@ -6,4 +6,6 @@ node_modules/
 *.sqlite-wal
 .env
 .data/
+public/assets/aistudio/
+**/Screenshot_*.png
 

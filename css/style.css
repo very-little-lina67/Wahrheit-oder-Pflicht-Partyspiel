@@ -4085,6 +4085,7 @@ html, body {
 }
 
 body {
+    padding-top: max(16px, calc(env(safe-area-inset-top, 0px) + 12px));
     padding-left: max(8px, env(safe-area-inset-left, 8px));
     padding-right: max(8px, env(safe-area-inset-right, 8px));
 }
@@ -4288,13 +4289,37 @@ h1, h2, h3, h4, p, label, a, li,
     body.theme-christmas-default,
     body.theme-silvester-default {
         background-attachment: scroll !important;
+        padding-top: max(52px, calc(env(safe-area-inset-top, 0px) + 14px));
+    }
+
+    .modal-overlay {
+        padding-top: max(52px, calc(env(safe-area-inset-top, 0px) + 14px));
+    }
+
+    .modal-content,
+    #admin-apply-modal .modal-box,
+    #admin-modal .admin-modal-content,
+    #admin-modal .modal-content.admin-modal-content {
+        max-height: calc(100dvh - max(64px, env(safe-area-inset-top, 0px) + 26px) - max(12px, env(safe-area-inset-bottom, 12px)));
+    }
+
+    .app-page > .modal-content {
+        padding-top: max(52px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
+    }
+
+    .dm-page-header {
+        padding-top: max(52px, calc(env(safe-area-inset-top, 0px) + 14px));
+    }
+
+    .wop-app-toast-container {
+        top: max(52px, calc(env(safe-area-inset-top, 0px) + 12px));
     }
 }
 
 @media (max-width: 480px) {
     .container {
         width: 100%;
-        margin: 4px auto;
+        margin: 6px auto 4px;
         padding: 11px 10px;
         border-radius: 16px;
     }
