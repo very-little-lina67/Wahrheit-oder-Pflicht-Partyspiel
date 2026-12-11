@@ -231,6 +231,7 @@ export async function initializeDatabase() {
             emailVerified INTEGER DEFAULT 1,
             verificationCode TEXT DEFAULT '',
             verificationExpires TEXT DEFAULT '',
+            verificationAttempts INTEGER DEFAULT 0,
             lastIp TEXT DEFAULT '',
             banned INTEGER DEFAULT 0,
             banReason TEXT DEFAULT '',
@@ -427,6 +428,7 @@ export async function initializeDatabase() {
         ['emailVerified', 'INTEGER DEFAULT 1'],
         ['verificationCode', "TEXT DEFAULT ''"],
         ['verificationExpires', "TEXT DEFAULT ''"],
+        ['verificationAttempts', 'INTEGER DEFAULT 0'],
         ['lastIp', "TEXT DEFAULT ''"],
         ['banned', 'INTEGER DEFAULT 0'],
         ['banReason', "TEXT DEFAULT ''"],
@@ -470,7 +472,7 @@ export async function initializeDatabase() {
         const devTestAccount = {
             email: 'spieler@wop.test',
             name: 'TestSpieler',
-            passHash: sha256('TestPassword123!'),
+            passHash: hashPasswordServer(sha256('TestPassword123!')),
             role: 'user',
             coins: 500,
             xp: 120,
@@ -561,10 +563,68 @@ export function normalizePresenceStatus(value) {
     return 'online';
 }
 
+export function sha256Hex(value) {
+    return crypto.createHash('sha256').update(String(value || '')).digest('hex');
+}
+
+export function normalizeClientPassDigest({ password, passHash } = {}) {
+    const h = String(passHash || '').trim().toLowerCase();
+    if (/^[a-f0-9]{64}$/.test(h)) return h;
+    if (password !== undefined && password !== null && String(password) !== '') {
+        return sha256Hex(String(password));
+    }
+    return '';
+}
+
+export function hashPasswordServer(digestOrRaw) {
+    const raw = String(digestOrRaw || '').trim();
+    if (!raw) throw new Error('Password required');
+    const digest = /^[a-f0-9]{64}$/i.test(raw) ? raw.toLowerCase() : sha256Hex(raw);
+    const salt = crypto.randomBytes(16).toString('hex');
+    const derived = crypto.scryptSync(digest, salt, 64).toString('hex');
+    return `scrypt$${salt}$${derived}`;
+}
+
+export function verifyPasswordServer({ password, passHash } = {}, storedHash = '') {
+    const stored = String(storedHash || '').trim();
+    const clientDigest = normalizeClientPassDigest({ password, passHash });
+    if (!stored || !clientDigest) return { valid: false, needsUpgrade: false };
+
+    if (stored.startsWith('scrypt$')) {
+        const parts = stored.split('$');
+        if (parts.length !== 3) return { valid: false, needsUpgrade: false };
+        const [, salt, expectedHex] = parts;
+        if (!salt || !/^[a-f0-9]+$/i.test(expectedHex)) return { valid: false, needsUpgrade: false };
+        try {
+            const actualBuf = crypto.scryptSync(clientDigest, salt, 64);
+            const expectedBuf = Buffer.from(expectedHex, 'hex');
+            if (actualBuf.length !== expectedBuf.length) return { valid: false, needsUpgrade: false };
+            return { valid: crypto.timingSafeEqual(actualBuf, expectedBuf), needsUpgrade: false };
+        } catch (_) {
+            return { valid: false, needsUpgrade: false };
+        }
+    }
+
+    if (/^[a-f0-9]{64}$/i.test(stored)) {
+        try {
+            const a = Buffer.from(clientDigest, 'utf8');
+            const b = Buffer.from(stored.toLowerCase(), 'utf8');
+            if (a.length !== b.length) return { valid: false, needsUpgrade: false };
+            const valid = crypto.timingSafeEqual(a, b);
+            return { valid, needsUpgrade: valid };
+        } catch (_) {
+            return { valid: false, needsUpgrade: false };
+        }
+    }
+
+    return { valid: false, needsUpgrade: false };
+}
+
 export async function createUser({ email, name, passHash, role = 'user', emailVerified = 1, verificationCode = '', verificationExpires = '' }) {
     const cleanEmail = String(email).trim().toLowerCase();
     const now = new Date().toISOString();
     const verified = emailVerified ? 1 : 0;
+    const storedPassHash = String(passHash || '').startsWith('scrypt$') ? passHash : hashPasswordServer(passHash);
     await dbRun(
         `INSERT INTO users (
             email, name, passHash, role, xp, coins, monthlyCoins, monthlyCoinsMonth,
@@ -572,13 +632,13 @@ export async function createUser({ email, name, passHash, role = 'user', emailVe
             items, themes, badges, emotes, truthCount, dareCount, jokerSkip, jokerForce,
             jokersUsedSkip, jokersUsedForce, lastLoginDate, theme, isOnline, currentLobby,
             presenceStatus, totalPlaySeconds, playSessionCount, emailVerified, verificationCode,
-            verificationExpires, lastIp, banned, banReason, bannedAt, bannedBy, warnCount, warnNotes,
+            verificationExpires, verificationAttempts, lastIp, banned, banReason, bannedAt, bannedBy, warnCount, warnNotes,
             adventClaimDate, heiligabendClaimDate, resetCode, resetExpires, resetAttempts, lastActive, createdAt, updatedAt
-        ) VALUES (?, ?, ?, ?, 0, 50, 0, '', 0, '', 0, 0, '', '😊', '[]', '[]', '[]', '[]', 0, 0, 0, 0, 0, 0, '', 'theme-default', 0, '', 'online', 0, 0, ?, ?, ?, '', 0, '', '', '', 0, '[]', '', '', '', '', 0, ?, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, 0, 50, 0, '', 0, '', 0, 0, '', '😊', '[]', '[]', '[]', '[]', 0, 0, 0, 0, 0, 0, '', 'theme-default', 0, '', 'online', 0, 0, ?, ?, ?, 0, '', 0, '', '', '', 0, '[]', '', '', '', '', 0, ?, ?, ?)`,
         [
             cleanEmail,
             String(name || '').trim(),
-            passHash,
+            storedPassHash,
             role,
             verified,
             verificationCode || '',
@@ -592,23 +652,44 @@ export async function createUser({ email, name, passHash, role = 'user', emailVe
 }
 
 export function generateVerificationCode() {
-    return String(Math.floor(100000 + Math.random() * 900000));
+    return String(crypto.randomInt(100000, 1000000));
 }
 
 export async function setVerificationCode(email, code, expiresIso) {
     const cleanEmail = String(email).trim().toLowerCase();
     const now = new Date().toISOString();
     await dbRun(
-        'UPDATE users SET verificationCode = ?, verificationExpires = ?, updatedAt = ? WHERE email = ?',
+        'UPDATE users SET verificationCode = ?, verificationExpires = ?, verificationAttempts = 0, updatedAt = ? WHERE email = ?',
         [code, expiresIso, now, cleanEmail]
     );
+}
+
+export async function incrementVerificationAttempts(email) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return 0;
+    const row = await dbGet('SELECT verificationAttempts FROM users WHERE email = ?', [cleanEmail]);
+    if (!row) return 0;
+    const now = new Date().toISOString();
+    const next = (Number(row.verificationAttempts) || 0) + 1;
+    if (next >= 5) {
+        await dbRun(
+            "UPDATE users SET verificationAttempts = ?, verificationCode = '', verificationExpires = '', updatedAt = ? WHERE email = ?",
+            [next, now, cleanEmail]
+        );
+    } else {
+        await dbRun(
+            'UPDATE users SET verificationAttempts = ?, updatedAt = ? WHERE email = ?',
+            [next, now, cleanEmail]
+        );
+    }
+    return next;
 }
 
 export async function markEmailVerified(email) {
     const cleanEmail = String(email).trim().toLowerCase();
     const now = new Date().toISOString();
     await dbRun(
-        "UPDATE users SET emailVerified = 1, verificationCode = '', verificationExpires = '', updatedAt = ? WHERE email = ?",
+        "UPDATE users SET emailVerified = 1, verificationCode = '', verificationExpires = '', verificationAttempts = 0, updatedAt = ? WHERE email = ?",
         [now, cleanEmail]
     );
     return getUserByEmail(cleanEmail);
@@ -617,9 +698,10 @@ export async function markEmailVerified(email) {
 export async function updateUnverifiedRegistration(email, { name, passHash, verificationCode = '', verificationExpires = '' }) {
     const cleanEmail = String(email).trim().toLowerCase();
     const now = new Date().toISOString();
+    const storedPassHash = String(passHash || '').startsWith('scrypt$') ? passHash : hashPasswordServer(passHash);
     await dbRun(
-        'UPDATE users SET name = ?, passHash = ?, verificationCode = ?, verificationExpires = ?, updatedAt = ? WHERE email = ? AND emailVerified = 0',
-        [String(name || '').trim(), passHash, verificationCode || '', verificationExpires || '', now, cleanEmail]
+        'UPDATE users SET name = ?, passHash = ?, verificationCode = ?, verificationExpires = ?, verificationAttempts = 0, updatedAt = ? WHERE email = ? AND emailVerified = 0',
+        [String(name || '').trim(), storedPassHash, verificationCode || '', verificationExpires || '', now, cleanEmail]
     );
     return getUserByEmail(cleanEmail);
 }
@@ -641,33 +723,39 @@ export async function updateUserProfile(email, data) {
     }
 
     const now = new Date().toISOString();
-    const name = data.name !== undefined ? data.name : existing.name;
-    const passHash = data.passHash !== undefined ? data.passHash : existing.passHash;
-    const role = data.role !== undefined ? data.role : existing.role;
-    const xp = data.xp !== undefined ? Number(data.xp) : existing.xp;
-    const coins = data.coins !== undefined ? Number(data.coins) : existing.coins;
-    const monthlyCoins = data.monthlyCoins !== undefined ? Number(data.monthlyCoins) : existing.monthlyCoins;
-    const monthlyCoinsMonth = data.monthlyCoinsMonth !== undefined ? data.monthlyCoinsMonth : existing.monthlyCoinsMonth;
-    const bestMonthlyCoins = data.bestMonthlyCoins !== undefined ? Number(data.bestMonthlyCoins) : (Number(existing.bestMonthlyCoins) || 0);
-    const bestMonthlyMonth = data.bestMonthlyMonth !== undefined ? String(data.bestMonthlyMonth || '') : (existing.bestMonthlyMonth || '');
-    const streak = data.streak !== undefined ? Number(data.streak) : existing.streak;
-    const gameStreak = data.gameStreak !== undefined ? Number(data.gameStreak) : existing.gameStreak;
-    const accessory = data.accessory !== undefined ? data.accessory : existing.accessory;
-    const avatarEmote = data.avatarEmote !== undefined ? data.avatarEmote : existing.avatarEmote;
+    const nonNegInt = (val, fallback) => {
+        if (val === undefined) return fallback;
+        const n = Number(val);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.max(0, Math.floor(n));
+    };
+    const name = data.name !== undefined ? String(data.name).trim().slice(0, 48) : existing.name;
+    const passHash = existing.passHash;
+    const role = existing.role;
+    const xp = nonNegInt(data.xp, existing.xp);
+    const coins = nonNegInt(data.coins, existing.coins);
+    const monthlyCoins = nonNegInt(data.monthlyCoins, existing.monthlyCoins);
+    const monthlyCoinsMonth = data.monthlyCoinsMonth !== undefined ? String(data.monthlyCoinsMonth || '').slice(0, 16) : existing.monthlyCoinsMonth;
+    const bestMonthlyCoins = nonNegInt(data.bestMonthlyCoins, Number(existing.bestMonthlyCoins) || 0);
+    const bestMonthlyMonth = data.bestMonthlyMonth !== undefined ? String(data.bestMonthlyMonth || '').slice(0, 16) : (existing.bestMonthlyMonth || '');
+    const streak = nonNegInt(data.streak, existing.streak);
+    const gameStreak = nonNegInt(data.gameStreak, existing.gameStreak);
+    const accessory = data.accessory !== undefined ? String(data.accessory || '').slice(0, 64) : existing.accessory;
+    const avatarEmote = data.avatarEmote !== undefined ? String(data.avatarEmote || '').slice(0, 32) : existing.avatarEmote;
     const items = JSON.stringify(Array.isArray(data.items) ? data.items : existing.items);
     const themes = JSON.stringify(Array.isArray(data.themes) ? data.themes : existing.themes);
     const badges = JSON.stringify(Array.isArray(data.badges) ? data.badges : existing.badges);
     const emotes = JSON.stringify(Array.isArray(data.emotes) ? data.emotes : existing.emotes);
-    const truthCount = data.truthCount !== undefined ? Number(data.truthCount) : existing.truthCount;
-    const dareCount = data.dareCount !== undefined ? Number(data.dareCount) : existing.dareCount;
-    const jokerSkip = data.jokerSkip !== undefined ? Number(data.jokerSkip) : existing.jokerSkip;
-    const jokerForce = data.jokerForce !== undefined ? Number(data.jokerForce) : existing.jokerForce;
-    const jokersUsedSkip = data.jokersUsedSkip !== undefined ? Number(data.jokersUsedSkip) : existing.jokersUsedSkip;
-    const jokersUsedForce = data.jokersUsedForce !== undefined ? Number(data.jokersUsedForce) : existing.jokersUsedForce;
-    const lastLoginDate = data.lastLoginDate !== undefined ? data.lastLoginDate : existing.lastLoginDate;
-    const theme = data.theme !== undefined ? data.theme : existing.theme;
+    const truthCount = nonNegInt(data.truthCount, existing.truthCount);
+    const dareCount = nonNegInt(data.dareCount, existing.dareCount);
+    const jokerSkip = nonNegInt(data.jokerSkip, existing.jokerSkip);
+    const jokerForce = nonNegInt(data.jokerForce, existing.jokerForce);
+    const jokersUsedSkip = nonNegInt(data.jokersUsedSkip, existing.jokersUsedSkip);
+    const jokersUsedForce = nonNegInt(data.jokersUsedForce, existing.jokersUsedForce);
+    const lastLoginDate = data.lastLoginDate !== undefined ? String(data.lastLoginDate || '').slice(0, 32) : existing.lastLoginDate;
+    const theme = data.theme !== undefined ? String(data.theme || '').slice(0, 64) : existing.theme;
     const isOnline = data.isOnline !== undefined ? (data.isOnline ? 1 : 0) : (existing.isOnline ? 1 : 0);
-    const currentLobby = data.currentLobby !== undefined ? data.currentLobby : existing.currentLobby;
+    const currentLobby = data.currentLobby !== undefined ? String(data.currentLobby || '').slice(0, 32) : existing.currentLobby;
     const presenceStatus = data.presenceStatus !== undefined
         ? normalizePresenceStatus(data.presenceStatus)
         : normalizePresenceStatus(existing.presenceStatus);
@@ -881,10 +969,11 @@ export async function updateUserRole(email, newRole) {
 
 export async function updateUserPassword(email, newPassHash) {
     const cleanEmail = String(email || '').trim().toLowerCase();
-    const hash = String(newPassHash || '').trim();
-    if (!cleanEmail || !hash) return null;
+    const rawHash = String(newPassHash || '').trim();
+    if (!cleanEmail || !rawHash) return null;
+    const storedPassHash = rawHash.startsWith('scrypt$') ? rawHash : hashPasswordServer(rawHash);
     const now = new Date().toISOString();
-    await dbRun('UPDATE users SET passHash = ?, updatedAt = ? WHERE email = ?', [hash, now, cleanEmail]);
+    await dbRun('UPDATE users SET passHash = ?, updatedAt = ? WHERE email = ?', [storedPassHash, now, cleanEmail]);
     return getUserByEmail(cleanEmail);
 }
 
@@ -931,12 +1020,13 @@ export async function clearPasswordResetCode(email) {
 
 export async function completePasswordReset(email, newPassHash) {
     const cleanEmail = String(email || '').trim().toLowerCase();
-    const hash = String(newPassHash || '').trim();
-    if (!cleanEmail || !hash) return null;
+    const rawHash = String(newPassHash || '').trim();
+    if (!cleanEmail || !rawHash) return null;
+    const storedPassHash = rawHash.startsWith('scrypt$') ? rawHash : hashPasswordServer(rawHash);
     const now = new Date().toISOString();
     await dbRun(
-        "UPDATE users SET passHash = ?, emailVerified = 1, verificationCode = '', verificationExpires = '', resetCode = '', resetExpires = '', resetAttempts = 0, updatedAt = ? WHERE email = ?",
-        [hash, now, cleanEmail]
+        "UPDATE users SET passHash = ?, emailVerified = 1, verificationCode = '', verificationExpires = '', verificationAttempts = 0, resetCode = '', resetExpires = '', resetAttempts = 0, updatedAt = ? WHERE email = ?",
+        [storedPassHash, now, cleanEmail]
     );
     return getUserByEmail(cleanEmail);
 }

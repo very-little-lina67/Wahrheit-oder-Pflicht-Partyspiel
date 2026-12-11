@@ -1080,10 +1080,10 @@ appealTitle: "⚖️ Einspruch einlegen",
                 msgLoadingFeedback: "Loading feedback…",
                 msgChatBlocked: "Message blocked: insults are not allowed.",
                 msgNoActiveLobby: "No active lobby.",
-                msgNoActiveRound: "Er is geen ronde bezig.",
-                msgConfirmEndRound: "Huidige ronde echt beëindigen? Iedereen keert terug naar de lobby (niemand wordt gekickt).",
+                msgNoActiveRound: "No round in progress.",
+                msgConfirmEndRound: "End the current round? Everyone will return to the lobby (nobody will be kicked).",
                 alertDeleteOwnConfirm: "Do you really want to permanently delete your account?\n\nAll your data (XP, coins, badges, friends, …) will be deleted. This action cannot be undone.",
-                alertDeleteOwnSuccess: "Je account is succesvol verwijderd.",
+                alertDeleteOwnSuccess: "Your account has been successfully deleted.",
                 alertDeleteOwnError: "Error deleting the account. Please try again later.",
                 alertDeleteAdminConfirm: "Really delete this user?",
                 btnClose: "Close",
@@ -3063,7 +3063,7 @@ let truthCount = 0;
         let myPresenceStatus = "online";
         try {
             const savedPresence = localStorage.getItem("wop_presence_status_v1");
-            myPresenceStatus = (savedPresence === "dnd") ? "dnd" : "online";
+            myPresenceStatus = savedPresence ? normalizePresenceClient(savedPresence) : "online";
             localStorage.setItem("wop_presence_status_v1", myPresenceStatus);
         } catch (e) {}
 
@@ -3332,7 +3332,7 @@ let truthCount = 0;
                     jokersUsedSkip: jokersUsedSkip,
                     jokersUsedForce: jokersUsedForce,
                     lastLoginDate: lastLoginDate || "",
-                    theme: (typeof document !== "undefined" && document.body) ? (isDefaultThemeName(document.body.className) ? "theme-default" : document.body.className) : "",
+                    theme: (typeof document !== "undefined" && document.body) ? (isDefaultThemeName(document.body.className) ? "theme-default" : resolveThemeClass(document.body.className)) : "",
                     savedAt: Date.now()
                 };
                 localStorage.setItem(PROGRESS_BACKUP_KEY, JSON.stringify(payload));
@@ -3471,7 +3471,8 @@ let truthCount = 0;
                     myRole = resolveRole(myEmail, data.role);
                     if (data.presenceStatus) {
                         const loadedStatus = normalizePresenceClient(data.presenceStatus);
-                        myPresenceStatus = (loadedStatus === "dnd") ? "dnd" : "online";
+                        myPresenceStatus = loadedStatus;
+                        try { localStorage.setItem("wop_presence_status_v1", myPresenceStatus); } catch (_) {}
                         try { updatePresenceButtonsUI(); } catch (e) {}
                     }
 
@@ -3674,7 +3675,7 @@ let truthCount = 0;
                     jokersUsedSkip: jokersUsedSkip,
                     jokersUsedForce: jokersUsedForce,
                     lastLoginDate: lastLoginDate || "",
-                    theme: (isDefaultThemeName(document.body.className) ? "theme-default" : document.body.className),
+                    theme: (isDefaultThemeName(document.body.className) ? "theme-default" : resolveThemeClass(document.body.className)),
                     lastActive: firebase.firestore.FieldValue.serverTimestamp(),
                     isOnline: true,
                     currentLobby: activeLobbyCode || ""
@@ -3959,6 +3960,23 @@ let truthCount = 0;
                 container.innerHTML = "";
                 let found = false;
 
+                if (!container.__wopOpBound) {
+                    container.__wopOpBound = true;
+                    container.addEventListener("click", (ev) => {
+                        const btn = ev.target && ev.target.closest ? ev.target.closest("[data-op-act]") : null;
+                        if (!btn) return;
+                        const act = btn.getAttribute("data-op-act");
+                        const email = btn.getAttribute("data-email") || "";
+                        const name = btn.getAttribute("data-name") || "";
+                        const lobby = btn.getAttribute("data-lobby") || "";
+                        if (act === "spectate" && lobby) joinLobbyAsSpectator(lobby);
+                        else if (act === "dm") openDirectMessage(email, name);
+                        else if (act === "report") openReportUserModal(email, name);
+                        else if (act === "friend") sendFriendRequest(email, name);
+                        else if (act === "invite") sendGameInvite(email, name);
+                    });
+                }
+
                 snapshot.forEach(doc => {
                     let data = doc.data() || {};
                     const playerName = getUserDisplayName(data);
@@ -3968,21 +3986,22 @@ let truthCount = 0;
                     if (playerName !== myName && isRecentlyOnline) {
                         found = true;
                         let lobbyInfo = data.currentLobby ? `(Lobby: ${String(data.currentLobby).toUpperCase()})` : (currentLang === "de" ? "(Bereit)" : currentLang === "nl" ? "(Klaar)" : "(Ready)");
-                        const safeEmail = String(doc.id).replace(/'/g, "\\'");
-                        const safeName = playerName.replace(/'/g, "\\'");
-                        const safeDisplayName = playerName.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-                        const safeAccessory = String(data.accessory || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+                        const safeEmailAttr = escapeHtml(String(doc.id || ""));
+                        const safeNameAttr = escapeHtml(playerName);
+                        const safeDisplayName = escapeHtml(playerName);
+                        const safeAccessory = escapeHtml(String(data.accessory || ""));
+                        const safeLobbyAttr = escapeHtml(String(data.currentLobby || ""));
                         const spectateBtnHtml = (data.currentLobby && (myRole === "master" || myRole === "admin"))
-                            ? `<button class="btn-purple" style="padding:4px 6px; font-size:10px; margin:0; width:auto; background:#6200ea;" onclick="joinLobbyAsSpectator('${data.currentLobby}')" title="${currentLang === 'de' ? 'Als Zuschauer beitreten' : 'Join as Spectator'}">👁️</button>`
+                            ? `<button type="button" class="btn-purple" style="padding:4px 6px; font-size:10px; margin:0; width:auto; background:#6200ea;" data-op-act="spectate" data-lobby="${safeLobbyAttr}" title="${currentLang === 'de' ? 'Als Zuschauer beitreten' : 'Join as Spectator'}">👁️</button>`
                             : "";
                         container.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.05); padding:8px; border-radius:6px; margin-bottom:6px; font-size:12px;">
-                            <div><b>${safeAccessory} ${safeDisplayName}</b> <br><span style="color:#28a745; font-size:10px;">${lobbyInfo}</span></div>
+                            <div><b>${safeAccessory} ${safeDisplayName}</b> <br><span style="color:#28a745; font-size:10px;">${escapeHtml(lobbyInfo)}</span></div>
                             <div style="display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;">
                                 ${spectateBtnHtml}
-                                <button class="btn-blue" style="padding:4px 8px; font-size:11px; margin:0; width:auto;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
-                            <button class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openReportUserModal('${safeEmail}', '${safeName}')">${(translations[currentLang]||{}).reportBtn || "🚩"}</button>
-                                <button class="btn-blue" style="padding:4px 6px; font-size:10px; margin:0; width:auto;" onclick="sendFriendRequest('${safeEmail}', '${safeName}')">👥</button>
-                                <button class="btn-green" style="padding:4px 8px; font-size:11px; margin:0; width:auto;" onclick="sendGameInvite('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Einladen 📨" : "Invite 📨"}</button>
+                                <button type="button" class="btn-blue" style="padding:4px 8px; font-size:11px; margin:0; width:auto;" data-op-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                                <button type="button" class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-op-act="report" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${escapeHtml((translations[currentLang]||{}).reportBtn || "🚩")}</button>
+                                <button type="button" class="btn-blue" style="padding:4px 6px; font-size:10px; margin:0; width:auto;" data-op-act="friend" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">👥</button>
+                                <button type="button" class="btn-green" style="padding:4px 8px; font-size:11px; margin:0; width:auto;" data-op-act="invite" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "Einladen 📨" : "Invite 📨"}</button>
                             </div>
                         </div>`;
                     }
@@ -4912,13 +4931,13 @@ let truthCount = 0;
                     const tier = item.tier || "bronze";
                     const color = has ? (tierColors[tier] || "#fbbf24") : "#475569";
                     const lockedClass = has ? "unlocked" : "locked";
-                    html += `<button type="button" class="erfolge-tile ${lockedClass} erfolge-tier-${tier}" data-badge-id="${String(item.id).replace(/"/g, "&quot;")}" title="${item.name}">`;
+                    html += `<button type="button" class="erfolge-tile ${lockedClass} erfolge-tier-${tier}" data-badge-id="${escapeHtml(String(item.id || ""))}" title="${escapeHtml(item.name)}">`;
                     html += `<span class="erfolge-ribbon" style="color:${color}" aria-hidden="true">`;
                     html += `<svg viewBox="0 0 48 48" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">`;
                     html += `<path d="M24 6c-6.6 0-12 5.4-12 12 0 4.4 2.4 8.2 6 10.2V40l6-3.5L30 40V28.2c3.6-2 6-5.8 6-10.2 0-6.6-5.4-12-12-12z" stroke="currentColor" stroke-width="2.5" fill="${has ? "currentColor" : "none"}" fill-opacity="${has ? "0.15" : "0"}"/>`;
                     html += `<circle cx="24" cy="18" r="7" stroke="currentColor" stroke-width="2.5" fill="none"/>`;
                     html += `</svg></span>`;
-                    html += `<span class="erfolge-name">${item.name}</span>`;
+                    html += `<span class="erfolge-name">${escapeHtml(item.name)}</span>`;
                     if (!has) {
                         html += `<span class="erfolge-prog">${cur}/${item.target}</span>`;
                     }
@@ -4970,9 +4989,11 @@ let truthCount = 0;
                     : `<p style="margin:8px 0 0;font-size:12px;color:#34d399;">✓ Unlocked (${tierLabels[item.tier] || item.tier})</p>`;
             }
             const remaining = Math.max(0, target - cur);
+            const safeItemName = escapeHtml(item.name);
+            const safeCatTitle = escapeHtml(catTitle);
             const msg = de
-                ? `<div style="text-align:left"><strong>${item.name}</strong><br><span style="font-size:12px;color:#94a3b8">${catTitle}</span><br><br>Fortschritt: <strong>${cur} / ${target}</strong> (${pct}%)<br>${remaining > 0 ? `Noch ${remaining} bis zur Freischaltung.` : "Ziel erreicht!"}</div>${nextInfo}<div style="margin-top:10px;height:8px;background:#1e293b;border-radius:4px;overflow:hidden"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#f59e0b,#eab308);border-radius:4px"></div></div>`
-                : `<div style="text-align:left"><strong>${item.name}</strong><br><span style="font-size:12px;color:#94a3b8">${catTitle}</span><br><br>Progress: <strong>${cur} / ${target}</strong> (${pct}%)<br>${remaining > 0 ? `${remaining} left to unlock.` : "Goal reached!"}</div>${nextInfo}<div style="margin-top:10px;height:8px;background:#1e293b;border-radius:4px;overflow:hidden"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#f59e0b,#eab308);border-radius:4px"></div></div>`;
+                ? `<div style="text-align:left"><strong>${safeItemName}</strong><br><span style="font-size:12px;color:#94a3b8">${safeCatTitle}</span><br><br>Fortschritt: <strong>${cur} / ${target}</strong> (${pct}%)<br>${remaining > 0 ? `Noch ${remaining} bis zur Freischaltung.` : "Ziel erreicht!"}</div>${nextInfo}<div style="margin-top:10px;height:8px;background:#1e293b;border-radius:4px;overflow:hidden"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#f59e0b,#eab308);border-radius:4px"></div></div>`
+                : `<div style="text-align:left"><strong>${safeItemName}</strong><br><span style="font-size:12px;color:#94a3b8">${safeCatTitle}</span><br><br>Progress: <strong>${cur} / ${target}</strong> (${pct}%)<br>${remaining > 0 ? `${remaining} left to unlock.` : "Goal reached!"}</div>${nextInfo}<div style="margin-top:10px;height:8px;background:#1e293b;border-radius:4px;overflow:hidden"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#f59e0b,#eab308);border-radius:4px"></div></div>`;
             // Simple modal via alert-style or existing toast if available; fallback alert for compatibility
             if (typeof showAppNotification === "function") {
                 try { showAppNotification(de ? "Erfolg" : "Achievement", msg.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()); } catch (e) {}
@@ -6344,6 +6365,9 @@ let truthCount = 0;
                 myEmail = (regData.user && regData.user.email) ? regData.user.email : email;
                 myName = (regData.user && regData.user.name) ? regData.user.name : username;
                 myRole = resolveRole(myEmail, (regData.user && regData.user.role) || "user");
+                if (regData.sessionToken && typeof window.__wopSetSessionToken === "function") {
+                    window.__wopSetSessionToken(regData.sessionToken);
+                }
 
                 if (regData.needsVerification) {
                     if (regData.mailSent === false) {
@@ -6493,6 +6517,9 @@ let truthCount = 0;
                         return;
                     }
                     overlay.remove();
+                    if (data.sessionToken && typeof window.__wopSetSessionToken === "function") {
+                        window.__wopSetSessionToken(data.sessionToken);
+                    }
                     localStorage.setItem("wop_user_email_v6", email);
                     localStorage.setItem("wop_user_name_v6", myName || "");
                     if (window.wopIdentify) window.wopIdentify(email, myName || "");
@@ -7108,6 +7135,9 @@ let truthCount = 0;
                     return;
                 }
 
+                if (data.sessionToken && typeof window.__wopSetSessionToken === "function") {
+                    window.__wopSetSessionToken(data.sessionToken);
+                }
                 const user = data.user || {};
                 const email = String(user.email || rawIdentifier).trim().toLowerCase();
                 myEmail = email;
@@ -7115,6 +7145,7 @@ let truthCount = 0;
                 myRole = resolveRole(email, user.role);
                 if (user.presenceStatus) {
                     myPresenceStatus = normalizePresenceClient(user.presenceStatus);
+                    try { localStorage.setItem("wop_presence_status_v1", myPresenceStatus); } catch (_) {}
                 }
 
                 try {
@@ -7161,6 +7192,8 @@ let truthCount = 0;
         async function logoutUser() {
             stopOnlineHeartbeat();
             await updateOnlineStatus(false);
+            try { await fetch("/api/auth/logout", { method: "POST" }).catch(() => {}); } catch (_) {}
+            try { if (typeof window.__wopSetSessionToken === "function") window.__wopSetSessionToken(""); } catch (_) {}
             if (inviteUnsubscribe) {
                 inviteUnsubscribe();
                 inviteUnsubscribe = null;
@@ -8010,6 +8043,7 @@ let truthCount = 0;
             try {
                 currentSharedResult = null;
                 currentSharedResultKey = "";
+                lastWheelResult = null;
             } catch (e) {}
             taskCompleted = false;
             nextTurnVotedPlayers = [];
@@ -8616,14 +8650,23 @@ let truthCount = 0;
                     return;
                 }
                 container.innerHTML = "";
+                if (!container.__wopReportsBound) {
+                    container.__wopReportsBound = true;
+                    container.addEventListener("click", (ev) => {
+                        const btn = ev.target && ev.target.closest ? ev.target.closest("[data-adm-resolve]") : null;
+                        if (!btn) return;
+                        const rid = btn.getAttribute("data-adm-resolve");
+                        if (rid) adminResolveReport(rid);
+                    });
+                }
                 list.forEach(r => {
-                    const id = r.id;
+                    const id = String(r.id || "");
                     const html = `<div style="background:rgba(255,255,255,0.05);padding:8px;border-radius:8px;margin-bottom:8px;font-size:12px;">
-                        <div><b>${(r.targetName || "—").replace(/</g,"")}</b> <span style="color:#94a3b8;">(${String(r.targetEmail||"").replace(/</g,"")})</span></div>
-                        <div style="color:#f87171;margin:4px 0;">${String(r.reason||"").replace(/</g,"")}</div>
-                        <div style="color:#ccc;white-space:pre-wrap;">${String(r.details||"").replace(/</g,"")}</div>
-                        <div style="color:#64748b;margin-top:4px;font-size:11px;">${currentLang==="de"?"Von":"By"}: ${(r.reporterName||r.reporterEmail||"").replace(/</g,"")} · ${String(r.createdAt||"").slice(0,19)}</div>
-                        <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;margin-top:6px;" onclick="adminResolveReport(${id})">${t.adminReportResolve || "Done"}</button>
+                        <div><b>${escapeHtml(r.targetName || "—")}</b> <span style="color:#94a3b8;">(${escapeHtml(r.targetEmail || "")})</span></div>
+                        <div style="color:#f87171;margin:4px 0;">${escapeHtml(r.reason || "")}</div>
+                        <div style="color:#ccc;white-space:pre-wrap;">${escapeHtml(r.details || "")}</div>
+                        <div style="color:#64748b;margin-top:4px;font-size:11px;">${currentLang==="de"?"Von":"By"}: ${escapeHtml(r.reporterName || r.reporterEmail || "")} · ${escapeHtml(String(r.createdAt||"").slice(0,19))}</div>
+                        <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;margin-top:6px;" data-adm-resolve="${escapeHtml(id)}">${escapeHtml(t.adminReportResolve || "Done")}</button>
                     </div>`;
                     container.innerHTML += html;
                 });
@@ -8754,31 +8797,41 @@ let truthCount = 0;
                     return;
                 }
                 container.innerHTML = "";
+                if (!container.__wopAppealsBound) {
+                    container.__wopAppealsBound = true;
+                    container.addEventListener("click", (ev) => {
+                        const btn = ev.target && ev.target.closest ? ev.target.closest("[data-appeal-id][data-appeal-vote]") : null;
+                        if (!btn) return;
+                        const aid = btn.getAttribute("data-appeal-id");
+                        const vote = btn.getAttribute("data-appeal-vote");
+                        if (aid && vote) adminVoteAppeal(aid, vote);
+                    });
+                }
                 list.forEach(a => {
-                    const id = a.id;
+                    const id = String(a.id || "");
                     const votes = Array.isArray(a.votes) ? a.votes : [];
                     let unbanW = 0, keepW = 0;
                     const voteLines = votes.map(v => {
                         const w = String(v.voterRole||"").toLowerCase() === "master" ? 2 : 1;
                         if (v.vote === "unban") unbanW += w; else keepW += w;
                         const lab = v.vote === "unban" ? (t.adminAppealVoteUnban || "Unban") : (t.adminAppealVoteKeep || "Keep");
-                        return `<div style="font-size:11px;color:#94a3b8;">${String(v.voterEmail||"").replace(/</g,"")} (${v.voterRole||"?"}, ×${w}): ${lab}</div>`;
+                        return `<div style="font-size:11px;color:#94a3b8;">${escapeHtml(v.voterEmail||"")} (${escapeHtml(v.voterRole||"?")}, ×${w}): ${escapeHtml(lab)}</div>`;
                     }).join("");
                     const pollQ = t.adminAppealPollQuestion || "Should this account be unbanned?";
                     const remainLabel = formatAppealRemaining(a.remainingMs, a.expiresAt);
                     const html = `<div style="background:rgba(255,255,255,0.05);padding:10px;border-radius:8px;margin-bottom:10px;font-size:12px;">
-                        <div><b>${(a.name || "—").replace(/</g,"")}</b> <span style="color:#94a3b8;">(${String(a.email||"").replace(/</g,"")})</span></div>
-                        <div style="color:#fbbf24;font-size:11px;margin:2px 0;">⏱ ${t.adminAppealDeadline || "1 day"} · ${remainLabel}</div>
-                        <div style="color:#f87171;margin:4px 0;">${(t.appealBanReason||"Ban:")} ${String(a.banReason||"—").replace(/</g,"")}</div>
-                        <div style="color:#e2e8f0;white-space:pre-wrap;margin:6px 0;padding:6px;background:rgba(0,0,0,0.25);border-radius:6px;">${String(a.message||"").replace(/</g,"")}</div>
-                        <div style="font-weight:600;color:#fbbf24;margin:8px 0 4px 0;">${pollQ}</div>
-                        <div style="font-size:11px;color:#a78bfa;margin-bottom:6px;">${t.adminAppealVotes || "Votes"}: ✅ ${unbanW} · 🚫 ${keepW}</div>
+                        <div><b>${escapeHtml(a.name || "—")}</b> <span style="color:#94a3b8;">(${escapeHtml(a.email||"")})</span></div>
+                        <div style="color:#fbbf24;font-size:11px;margin:2px 0;">⏱ ${escapeHtml(t.adminAppealDeadline || "1 day")} · ${escapeHtml(remainLabel)}</div>
+                        <div style="color:#f87171;margin:4px 0;">${escapeHtml(t.appealBanReason||"Ban:")} ${escapeHtml(a.banReason||"—")}</div>
+                        <div style="color:#e2e8f0;white-space:pre-wrap;margin:6px 0;padding:6px;background:rgba(0,0,0,0.25);border-radius:6px;">${escapeHtml(a.message||"")}</div>
+                        <div style="font-weight:600;color:#fbbf24;margin:8px 0 4px 0;">${escapeHtml(pollQ)}</div>
+                        <div style="font-size:11px;color:#a78bfa;margin-bottom:6px;">${escapeHtml(t.adminAppealVotes || "Votes")}: ✅ ${unbanW} · 🚫 ${keepW}</div>
                         ${voteLines}
                         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
-                            <button type="button" class="btn-green" style="padding:6px 10px;font-size:11px;" onclick="adminVoteAppeal(${id}, 'unban')">${t.adminAppealVoteUnban || "✅ Unban"}</button>
-                            <button type="button" class="btn-danger" style="padding:6px 10px;font-size:11px;" onclick="adminVoteAppeal(${id}, 'keep')">${t.adminAppealVoteKeep || "🚫 Keep"}</button>
+                            <button type="button" class="btn-green" style="padding:6px 10px;font-size:11px;" data-appeal-id="${escapeHtml(id)}" data-appeal-vote="unban">${escapeHtml(t.adminAppealVoteUnban || "✅ Unban")}</button>
+                            <button type="button" class="btn-danger" style="padding:6px 10px;font-size:11px;" data-appeal-id="${escapeHtml(id)}" data-appeal-vote="keep">${escapeHtml(t.adminAppealVoteKeep || "🚫 Keep")}</button>
                         </div>
-                        <div style="color:#64748b;margin-top:6px;font-size:10px;">${String(a.createdAt||"").slice(0,19)}</div>
+                        <div style="color:#64748b;margin-top:6px;font-size:10px;">${escapeHtml(String(a.createdAt||"").slice(0,19))}</div>
                     </div>`;
                     container.innerHTML += html;
                 });
@@ -8952,7 +9005,8 @@ let truthCount = 0;
                 .replace(/&/g, "&amp;")
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
         }
 
         function openAdminModal() {
@@ -9289,6 +9343,29 @@ let truthCount = 0;
                 }
 
                 if (renderSeq !== _adminUserListSeq) return;
+                if (!container.__wopAdminUsersBound) {
+                    container.__wopAdminUsersBound = true;
+                    container.addEventListener("click", (ev) => {
+                        const btn = ev.target && ev.target.closest ? ev.target.closest("[data-adm-act]") : null;
+                        if (!btn) return;
+                        const act = btn.getAttribute("data-adm-act");
+                        const email = btn.getAttribute("data-email") || "";
+                        const lobby = btn.getAttribute("data-lobby") || "";
+                        if (act === "spectate" && lobby) joinLobbyAsSpectator(lobby);
+                        else if (act === "unban" && email) adminUnbanUser(email);
+                        else if (act === "warn" && email) adminWarnUser(email);
+                        else if (act === "ban" && email) adminBanUser(email);
+                        else if (act === "grant-xp" && email) adminGrantXp(email);
+                        else if (act === "delete" && email) deleteUser(email);
+                    });
+                    container.addEventListener("change", (ev) => {
+                        const sel = ev.target && ev.target.closest ? ev.target.closest("select[data-adm-role]") : null;
+                        if (!sel) return;
+                        const email = sel.getAttribute("data-adm-role") || "";
+                        if (email) changeUserRole(email, sel.value);
+                    });
+                }
+
                 const rows = [];
                 users.forEach(u => {
                     let email = String(u.id || u.email || "").trim().toLowerCase();
@@ -9296,17 +9373,18 @@ let truthCount = 0;
                     let maskedMail = maskEmail(email);
                     const displayRole = isMaster ? "master" : (u.role || "user");
                     const roleLabel = currentLang === "de" ? "Rolle: " : "Role: ";
-                    const statusInfo = formatLastOnline(u.lastActive, u.isOnline);
+                    const statusInfo = formatLastOnline(u.lastActive, u.isOnline, u.presenceStatus);
                     const lobbyCode = u.currentLobby ? String(u.currentLobby).toUpperCase() : "";
                     const lobbyText = lobbyCode ? ` · Lobby ${lobbyCode}` : "";
                     const statusHtml = statusInfo.isOnline
-                        ? `<span style="color:#28a745; font-size:11px; font-weight:bold;">● ${statusInfo.text}${lobbyText}</span>`
-                        : `<span style="color:#888; font-size:11px;">○ ${statusInfo.text}</span>`;
+                        ? `${presenceBadgeHtml(statusInfo.presenceStatus)}<span style="color:#94a3b8;font-size:11px;">${escapeHtml(lobbyText)}</span>`
+                        : `<span style="color:#888; font-size:11px;">○ ${escapeHtml(statusInfo.text)}</span>`;
 
+                    const safeEmailAttr = escapeHtml(email);
                     let spectateBtnHtml = "";
                     if (lobbyCode && (myRole === "master" || myRole === "admin")) {
-                        const safeLobbyAttr = String(u.currentLobby || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-                        spectateBtnHtml = `<button class="btn-purple" style="padding:2px 6px; font-size:10px; margin-left:6px; background:#6200ea;" onclick="joinLobbyAsSpectator('${safeLobbyAttr}')">👁️ ${currentLang === 'de' ? 'Zuschauen' : 'Spectate'}</button>`;
+                        const safeLobbyAttr = escapeHtml(String(u.currentLobby || ""));
+                        spectateBtnHtml = `<button type="button" class="btn-purple" style="padding:2px 6px; font-size:10px; margin-left:6px; background:#6200ea;" data-adm-act="spectate" data-lobby="${safeLobbyAttr}">👁️ ${currentLang === 'de' ? 'Zuschauen' : 'Spectate'}</button>`;
                     }
 
                     const tAdm = translations[currentLang] || translations.de || {};
@@ -9326,11 +9404,7 @@ let truthCount = 0;
                         ? `<br><span style="color:#fbbf24;font-size:10px;">${tAdm.adminSameIpAs || sameIpDefault}: ${escapeHtml(sameLabel)}${sameIp.some(a => a.banned) ? " 🚫" : ""}</span>`
                         : "";
                     const userXpVal = Number(u.xp) || 0;
-                    const xpLine = currentLang === "de"
-                        ? ` · <span style="color:#a78bfa;">⭐ ${userXpVal} XP</span>`
-                        : currentLang === "nl"
-                        ? ` · <span style="color:#a78bfa;">⭐ ${userXpVal} XP</span>`
-                        : ` · <span style="color:#a78bfa;">⭐ ${userXpVal} XP</span>`;
+                    const xpLine = ` · <span style="color:#a78bfa;">⭐ ${userXpVal} XP</span>`;
                     const banReasonHtml = (u.banned && u.banReason)
                         ? `<br><span style="color:#fca5a5;font-size:10px;">🚫 ${tAdm.appealBanReason || "Bann-Grund:"} ${escapeHtml(u.banReason)}</span>`
                         : "";
@@ -9340,8 +9414,6 @@ let truthCount = 0;
                             <span style="color:#00bfff;">${roleLabel}${escapeHtml(displayRole)}</span>${xpLine} · ${statusHtml}${sameIpHtml}${banReasonHtml}
                         </div>`;
                     
-                    // Feste Master-E-Mails sind unveränderlich.
-                    // Vergebene Master-Rollen (nicht in MASTER_EMAILS) dürfen nur vom Master wieder geändert werden.
                     const isFixedMaster = isMasterAccount(email);
                     let canModify = (
                         (myRole === "master" && !isFixedMaster) ||
@@ -9356,10 +9428,10 @@ let truthCount = 0;
                     let modBtns = "";
                     if (canModeration) {
                         if (u.banned) {
-                            modBtns += `<button type="button" style="padding:2px 6px;font-size:10px;margin:2px;background:#16a34a;color:#fff;border:none;border-radius:4px;cursor:pointer;" onclick="adminUnbanUser('${email}')">${tB.adminUnbanBtn || "Entbannen"}</button>`;
+                            modBtns += `<button type="button" style="padding:2px 6px;font-size:10px;margin:2px;background:#16a34a;color:#fff;border:none;border-radius:4px;cursor:pointer;" data-adm-act="unban" data-email="${safeEmailAttr}">${escapeHtml(tB.adminUnbanBtn || "Entbannen")}</button>`;
                         } else {
-                            modBtns += `<button type="button" style="padding:2px 6px;font-size:10px;margin:2px;background:#d97706;color:#fff;border:none;border-radius:4px;cursor:pointer;" onclick="adminWarnUser('${email}')">${tB.adminWarnBtn || "Verwarnen"}</button>`;
-                            modBtns += `<button type="button" style="padding:2px 6px;font-size:10px;margin:2px;background:#dc2626;color:#fff;border:none;border-radius:4px;cursor:pointer;" onclick="adminBanUser('${email}')">${tB.adminBanBtn || "Bannen"}</button>`;
+                            modBtns += `<button type="button" style="padding:2px 6px;font-size:10px;margin:2px;background:#d97706;color:#fff;border:none;border-radius:4px;cursor:pointer;" data-adm-act="warn" data-email="${safeEmailAttr}">${escapeHtml(tB.adminWarnBtn || "Verwarnen")}</button>`;
+                            modBtns += `<button type="button" style="padding:2px 6px;font-size:10px;margin:2px;background:#dc2626;color:#fff;border:none;border-radius:4px;cursor:pointer;" data-adm-act="ban" data-email="${safeEmailAttr}">${escapeHtml(tB.adminBanBtn || "Bannen")}</button>`;
                         }
                     }
 
@@ -9370,29 +9442,28 @@ let truthCount = 0;
                         const xpGrantHtml = (myRole === "master")
                             ? `<div style="display:flex;gap:4px;align-items:center;margin-top:2px;">
                                 <input type="number" id="xp-grant-${email.replace(/[^a-z0-9]/gi,'_')}" placeholder="XP" style="width:64px;padding:2px 4px;font-size:10px;border-radius:4px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.35);color:#fff;" title="${currentLang==='de'?'XP vergeben (positiv/negativ)':currentLang==='nl'?'XP geven (positief/negatief)':'Grant XP (pos/neg)'}">
-                                <button type="button" style="padding:2px 6px;font-size:10px;background:#7c3aed;color:#fff;border:none;border-radius:4px;cursor:pointer;" onclick="adminGrantXp('${email}')">${currentLang==='de'?'XP +':currentLang==='nl'?'XP +':'XP +'}</button>
+                                <button type="button" style="padding:2px 6px;font-size:10px;background:#7c3aed;color:#fff;border:none;border-radius:4px;cursor:pointer;" data-adm-act="grant-xp" data-email="${safeEmailAttr}">XP +</button>
                                </div>`
                             : "";
                         html += `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:100%;flex:0 1 auto;">
                             <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-end;">
-                                <select onchange="changeUserRole('${email}', this.value)" style="padding:3px; font-size:11px; width:auto; margin:0;">
+                                <select data-adm-role="${safeEmailAttr}" style="padding:3px; font-size:11px; width:auto; margin:0;">
                                     <option value="user" ${displayRole==='user'?'selected':''}>User</option>
                                     <option value="moderator" ${displayRole==='moderator'?'selected':''}>Mod</option>
                                     <option value="admin" ${displayRole==='admin'?'selected':''}>Admin</option>
                                     ${masterOption}
                                 </select>
-                                <button class="btn-danger" style="padding:3px 6px; font-size:10px; margin:0;" onclick="deleteUser('${email}')">X</button>
+                                <button type="button" class="btn-danger" style="padding:3px 6px; font-size:10px; margin:0;" data-adm-act="delete" data-email="${safeEmailAttr}">X</button>
                             </div>
                             ${xpGrantHtml}
                             <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;">${modBtns}</div>
                         </div>`;
                     } else if (myRole === "master") {
-                        // Master darf auch bei nicht-modifizierbaren Einträgen (z. B. festem Master) XP an andere vergeben – außer an sich selbst über canModify-Pfad
                         const safeId = email.replace(/[^a-z0-9]/gi,'_');
                         html += `<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:100%;flex:0 1 auto;">
                             <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-end;">
                                 <input type="number" id="xp-grant-${safeId}" placeholder="XP" style="width:64px;padding:2px 4px;font-size:10px;border-radius:4px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.35);color:#fff;">
-                                <button type="button" style="padding:2px 6px;font-size:10px;background:#7c3aed;color:#fff;border:none;border-radius:4px;cursor:pointer;" onclick="adminGrantXp('${email}')">XP +</button>
+                                <button type="button" style="padding:2px 6px;font-size:10px;background:#7c3aed;color:#fff;border:none;border-radius:4px;cursor:pointer;" data-adm-act="grant-xp" data-email="${safeEmailAttr}">XP +</button>
                             </div>
                             ${modBtns ? `<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;">${modBtns}</div>` : (isMaster ? `<span style="color:#ff0055; font-weight:bold;">👑</span>` : "")}
                         </div>`;
@@ -9463,10 +9534,45 @@ let truthCount = 0;
                     return;
                 }
 
+                if (!container.__wopFbBound) {
+                    container.__wopFbBound = true;
+                    container.addEventListener("click", (ev) => {
+                        const statusBtn = ev.target && ev.target.closest ? ev.target.closest("[data-fb-status]") : null;
+                        if (statusBtn) {
+                            ev.stopPropagation();
+                            const id = statusBtn.getAttribute("data-fb-id") || "";
+                            const st = statusBtn.getAttribute("data-fb-status") || "";
+                            if (id && st) setAdminFeedbackStatus(id, st);
+                            return;
+                        }
+                        const delBtn = ev.target && ev.target.closest ? ev.target.closest("[data-fb-delete]") : null;
+                        if (delBtn) {
+                            ev.stopPropagation();
+                            const id = delBtn.getAttribute("data-fb-delete") || "";
+                            if (id) deleteFeedback(id);
+                            return;
+                        }
+                        const toggleBtn = ev.target && ev.target.closest ? ev.target.closest("[data-fb-toggle]") : null;
+                        if (toggleBtn) {
+                            ev.stopPropagation();
+                            const id = toggleBtn.getAttribute("data-fb-toggle") || "";
+                            if (id) toggleFeedbackDetail(id);
+                            return;
+                        }
+                        const bugCard = ev.target && ev.target.closest ? ev.target.closest("[data-fb-card-toggle]") : null;
+                        if (bugCard && !(ev.target && ev.target.closest && ev.target.closest("button"))) {
+                            const id = bugCard.getAttribute("data-fb-card-toggle") || "";
+                            if (id) toggleFeedbackDetail(id);
+                        }
+                    });
+                }
+
                 const deleteBtnText = currentLang === "de" ? "Löschen" : "Delete";
                 const canManageStatus = myRole === "master" || myRole === "admin";
                 filtered.forEach(fb => {
-                    const docId = String(fb.id);
+                    const rawDocId = String(fb.id || "");
+                    const safeDomId = rawDocId.replace(/[^a-zA-Z0-9_-]/g, "_");
+                    const safeDocAttr = escapeHtml(rawDocId);
                     const isBug = String(fb.type || "").toLowerCase() === "bug";
                     const typeColor = isBug ? "#ff3300" : "#00bfff";
                     const typeLabel = isBug
@@ -9476,29 +9582,28 @@ let truthCount = 0;
                         ? String(fb.status).toLowerCase()
                         : "open";
                     const statusLabel = getFeedbackStatusLabel(statusVal);
-                    const displayMail = fb.emailMasked || maskEmail(fb.email || "");
-                    const safeAuthor = String(fb.author || fb.name || "—").replace(/</g, "&lt;");
-                    const safeText = String(fb.text || "").replace(/</g, "&lt;");
+                    const displayMail = escapeHtml(fb.emailMasked || maskEmail(fb.email || ""));
+                    const safeAuthor = escapeHtml(fb.author || fb.name || "—");
+                    const safeText = escapeHtml(fb.text || "");
                     const canDelete = canManageStatus;
-                    const errorCode = String(fb.errorCode || "").replace(/</g, "&lt;");
-                    let analysis = String(fb.analysis || "").replace(/</g, "&lt;");
+                    const errorCode = escapeHtml(fb.errorCode || "");
+                    let analysis = escapeHtml(fb.analysis || "");
                     let metaObj = {};
                     try {
                         if (fb.meta) metaObj = typeof fb.meta === "string" ? JSON.parse(fb.meta) : (fb.meta || {});
                     } catch (e) { metaObj = {}; }
-                    // Falls alte Bugs ohne Analyse: on-the-fly analysieren
                     if (isBug && !errorCode) {
                         const live = analyzeBugReport(fb.text || "", metaObj.runtimeError || null);
-                        if (!analysis) analysis = String(live.analysis || "").replace(/</g, "&lt;");
+                        if (!analysis) analysis = escapeHtml(live.analysis || "");
                     }
-                    const displayCode = errorCode || (isBug ? (analyzeBugReport(fb.text || "", null).errorCode) : "");
-                    const safeCode = String(displayCode || "").replace(/</g, "&lt;");
+                    const displayCode = fb.errorCode || (isBug ? (analyzeBugReport(fb.text || "", null).errorCode) : "");
+                    const safeCode = escapeHtml(displayCode || "");
                     const rt = metaObj.runtimeError || null;
                     const rtHtml = rt && rt.message
                         ? `<div style="margin-top:6px;padding:6px;background:rgba(255,50,50,0.12);border-radius:6px;font-size:11px;color:#fecaca;">
-                                <b>${currentLang === "de" ? "Laufzeitfehler" : "Runtime error"}:</b> ${String(rt.message).replace(/</g, "&lt;")}<br>
-                                ${rt.source ? `<span style="color:#fca5a5;">${String(rt.source).replace(/</g, "&lt;")}${rt.line ? ":" + rt.line : ""}</span>` : ""}
-                                ${rt.stack ? `<pre style="white-space:pre-wrap;font-size:10px;margin:4px 0 0;color:#fda4af;max-height:120px;overflow:auto;">${String(rt.stack).replace(/</g, "&lt;")}</pre>` : ""}
+                                <b>${currentLang === "de" ? "Laufzeitfehler" : "Runtime error"}:</b> ${escapeHtml(rt.message)}<br>
+                                ${rt.source ? `<span style="color:#fca5a5;">${escapeHtml(rt.source)}${rt.line ? ":" + escapeHtml(rt.line) : ""}</span>` : ""}
+                                ${rt.stack ? `<pre style="white-space:pre-wrap;font-size:10px;margin:4px 0 0;color:#fda4af;max-height:120px;overflow:auto;">${escapeHtml(rt.stack)}</pre>` : ""}
                            </div>`
                         : "";
 
@@ -9509,9 +9614,9 @@ let truthCount = 0;
                                 <div style="margin-top:4px;display:flex;flex-direction:column;gap:4px;">
                                     ${ceList.map(e => `
                                         <div style="background:rgba(0,0,0,0.3);padding:4px 6px;border-radius:4px;">
-                                            <span style="opacity:0.75;font-size:10px;">[${formatErrorAt(e.at || e.timestamp)}]</span>
-                                            <span style="font-weight:600;color:#fecaca;"> ${String(e.message || '').replace(/</g, "&lt;")}</span>
-                                            ${e.stack ? `<pre style="white-space:pre-wrap;font-size:9px;margin:2px 0 0;color:#fda4af;max-height:80px;overflow:auto;">${String(e.stack).replace(/</g, "&lt;")}</pre>` : ""}
+                                            <span style="opacity:0.75;font-size:10px;">[${escapeHtml(formatErrorAt(e.at || e.timestamp))}]</span>
+                                            <span style="font-weight:600;color:#fecaca;"> ${escapeHtml(e.message || '')}</span>
+                                            ${e.stack ? `<pre style="white-space:pre-wrap;font-size:9px;margin:2px 0 0;color:#fda4af;max-height:80px;overflow:auto;">${escapeHtml(e.stack)}</pre>` : ""}
                                         </div>
                                     `).join('')}
                                 </div>
@@ -9525,11 +9630,11 @@ let truthCount = 0;
                                 <div style="margin-top:4px;display:flex;flex-direction:column;gap:4px;">
                                     ${seList.map(e => `
                                         <div style="background:rgba(0,0,0,0.3);padding:4px 6px;border-radius:4px;">
-                                            <span style="opacity:0.75;font-size:10px;">[${formatErrorAt(e.at || e.timestamp)}]</span>
-                                            <span style="font-weight:700;color:#facc15;">${e.status ? 'HTTP ' + e.status : 'Netzwerk'}:</span>
-                                            <span style="color:#fef08a;"> ${String(e.url || '').replace(/</g, "&lt;")}</span>
-                                            <div style="color:#fed7aa;font-size:10px;margin-top:2px;">${String(e.error || '').replace(/</g, "&lt;")}</div>
-                                            ${e.stack ? `<pre style="white-space:pre-wrap;font-size:9px;margin:2px 0 0;color:#fed7aa;max-height:80px;overflow:auto;">${String(e.stack).replace(/</g, "&lt;")}</pre>` : ""}
+                                            <span style="opacity:0.75;font-size:10px;">[${escapeHtml(formatErrorAt(e.at || e.timestamp))}]</span>
+                                            <span style="font-weight:700;color:#facc15;">${e.status ? 'HTTP ' + escapeHtml(e.status) : 'Netzwerk'}:</span>
+                                            <span style="color:#fef08a;"> ${escapeHtml(e.url || '')}</span>
+                                            <div style="color:#fed7aa;font-size:10px;margin-top:2px;">${escapeHtml(e.error || '')}</div>
+                                            ${e.stack ? `<pre style="white-space:pre-wrap;font-size:9px;margin:2px 0 0;color:#fed7aa;max-height:80px;overflow:auto;">${escapeHtml(e.stack)}</pre>` : ""}
                                         </div>
                                     `).join('')}
                                 </div>
@@ -9539,10 +9644,10 @@ let truthCount = 0;
                     const metaHtml = isBug
                         ? `<div style="margin-top:6px;font-size:11px;color:#cbd5e1;line-height:1.45;">
                                 <div><b>${currentLang === "de" ? "Analyse" : "Analysis"}:</b> ${analysis || "—"}</div>
-                                ${metaObj.area ? `<div><b>${currentLang === "de" ? "Bereich" : "Area"}:</b> ${String(metaObj.area).replace(/</g, "&lt;")}</div>` : ""}
-                                ${metaObj.url ? `<div><b>URL:</b> ${String(metaObj.url).replace(/</g, "&lt;")}</div>` : ""}
-                                ${metaObj.lobby ? `<div><b>Lobby:</b> ${String(metaObj.lobby).replace(/</g, "&lt;")}</div>` : ""}
-                                ${metaObj.userAgent ? `<div style="opacity:0.75;word-break:break-all;"><b>UA:</b> ${String(metaObj.userAgent).replace(/</g, "&lt;").slice(0, 120)}…</div>` : ""}
+                                ${metaObj.area ? `<div><b>${currentLang === "de" ? "Bereich" : "Area"}:</b> ${escapeHtml(metaObj.area)}</div>` : ""}
+                                ${metaObj.url ? `<div><b>URL:</b> ${escapeHtml(metaObj.url)}</div>` : ""}
+                                ${metaObj.lobby ? `<div><b>Lobby:</b> ${escapeHtml(metaObj.lobby)}</div>` : ""}
+                                ${metaObj.userAgent ? `<div style="opacity:0.75;word-break:break-all;"><b>UA:</b> ${escapeHtml(String(metaObj.userAgent).slice(0, 120))}…</div>` : ""}
                                 ${rtHtml}
                                 ${ceHtml}
                                 ${seHtml}
@@ -9551,27 +9656,27 @@ let truthCount = 0;
 
                     const statusActionsHtml = canManageStatus
                         ? `<div class="fb-status-actions">
-                                <button type="button" class="fb-status-btn ${statusVal === "open" ? "active-open" : ""}" onclick="event.stopPropagation();setAdminFeedbackStatus('${docId}','open')">${msg("fbMarkOpen", "Offen", "Open")}</button>
-                                <button type="button" class="fb-status-btn ${statusVal === "in_progress" ? "active-in_progress" : ""}" onclick="event.stopPropagation();setAdminFeedbackStatus('${docId}','in_progress')">${msg("fbMarkInProgress", "🛠️ In Bearbeitung", "🛠️ In Progress")}</button>
-                                <button type="button" class="fb-status-btn ${statusVal === "resolved" ? "active-resolved" : ""}" onclick="event.stopPropagation();setAdminFeedbackStatus('${docId}','resolved')">${msg("fbMarkResolved", "✅ Erledigt", "✅ Resolved")}</button>
+                                <button type="button" class="fb-status-btn ${statusVal === "open" ? "active-open" : ""}" data-fb-id="${safeDocAttr}" data-fb-status="open">${msg("fbMarkOpen", "Offen", "Open")}</button>
+                                <button type="button" class="fb-status-btn ${statusVal === "in_progress" ? "active-in_progress" : ""}" data-fb-id="${safeDocAttr}" data-fb-status="in_progress">${msg("fbMarkInProgress", "🛠️ In Bearbeitung", "🛠️ In Progress")}</button>
+                                <button type="button" class="fb-status-btn ${statusVal === "resolved" ? "active-resolved" : ""}" data-fb-id="${safeDocAttr}" data-fb-status="resolved">${msg("fbMarkResolved", "✅ Erledigt", "✅ Resolved")}</button>
                            </div>`
                         : "";
 
-                    container.innerHTML += `<div style="background:rgba(255,255,255,0.05); padding:8px; border-radius:8px; margin-bottom:6px; font-size:12px; border-left:4px solid ${typeColor}; cursor:${isBug ? "pointer" : "default"};" ${isBug ? `onclick="if(event.target.closest('button'))return;toggleFeedbackDetail('${docId}')"` : ""}>
+                    container.innerHTML += `<div style="background:rgba(255,255,255,0.05); padding:8px; border-radius:8px; margin-bottom:6px; font-size:12px; border-left:4px solid ${typeColor}; cursor:${isBug ? "pointer" : "default"};" ${isBug ? `data-fb-card-toggle="${safeDomId}"` : ""}>
                         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap;">
                             <div>
                                 <b>${safeAuthor}</b> (${displayMail}) – <span style="color:${typeColor}; font-weight:bold;">${typeLabel}</span>
-                                <span class="fb-status-badge fb-status-${statusVal}" style="margin-left:6px;">${statusLabel}</span>
+                                <span class="fb-status-badge fb-status-${statusVal}" style="margin-left:6px;">${escapeHtml(statusLabel)}</span>
                                 ${isBug && safeCode ? `<span style="display:inline-block;margin-left:6px;padding:2px 6px;border-radius:6px;background:rgba(255,80,80,0.2);color:#ff8a80;font-size:10px;font-weight:700;">${safeCode}</span>` : ""}
                             </div>
                             <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                                ${isBug ? `<button type="button" id="fb-toggle-${docId}" class="btn-blue" style="padding:2px 8px;font-size:10px;margin:0;width:auto;" onclick="event.stopPropagation();toggleFeedbackDetail('${docId}')">${currentLang === "de" ? "▼ Details / Analyse" : "▼ Details / Analysis"}</button>` : ""}
-                                ${canDelete ? `<button type="button" class="btn-danger" style="padding:2px 6px; font-size:10px; margin:0;width:auto;" onclick="event.stopPropagation();deleteFeedback('${docId}')">${deleteBtnText}</button>` : ""}
+                                ${isBug ? `<button type="button" id="fb-toggle-${safeDomId}" class="btn-blue" style="padding:2px 8px;font-size:10px;margin:0;width:auto;" data-fb-toggle="${safeDomId}">${currentLang === "de" ? "▼ Details / Analyse" : "▼ Details / Analysis"}</button>` : ""}
+                                ${canDelete ? `<button type="button" class="btn-danger" style="padding:2px 6px; font-size:10px; margin:0;width:auto;" data-fb-delete="${safeDocAttr}">${deleteBtnText}</button>` : ""}
                             </div>
                         </div>
                         <div style="margin-top:4px; color:#fff;">${safeText}</div>
                         ${statusActionsHtml}
-                        ${isBug ? `<div id="fb-detail-${docId}" class="hidden" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);">${metaHtml}</div>` : ""}
+                        ${isBug ? `<div id="fb-detail-${safeDomId}" class="hidden" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);">${metaHtml}</div>` : ""}
                     </div>`;
                 });
             } catch (e) {
@@ -10249,14 +10354,24 @@ function openAdminApplyModal() {
                         refreshDmUnreadCount();
                         return;
                     }
+                    if (!list.__wopDmInboxBound) {
+                        list.__wopDmInboxBound = true;
+                        list.addEventListener("click", (ev) => {
+                            const rowOrBtn = ev.target && ev.target.closest ? ev.target.closest("[data-dm-email]") : null;
+                            if (!rowOrBtn) return;
+                            const em = rowOrBtn.getAttribute("data-dm-email") || "";
+                            const nm = rowOrBtn.getAttribute("data-dm-name") || "";
+                            if (em) openDirectMessage(em, nm);
+                        });
+                    }
                     let html = "";
                     rows.forEach(r => {
-                        const safeEmail = String(r.otherEmail || "").replace(/'/g, "\\'");
-                        const displayName = r.partnerName || r.otherEmail.split("@")[0] || "Spieler";
-                        const safeName = String(displayName).replace(/'/g, "\\'").replace(/"/g, "&quot;");
-                        const preview = String(r.text || "").replace(/</g, "&lt;").slice(0, 60);
+                        const safeEmailAttr = escapeHtml(String(r.otherEmail || ""));
+                        const displayName = r.partnerName || String(r.otherEmail || "").split("@")[0] || "Spieler";
+                        const safeNameAttr = escapeHtml(displayName);
+                        const preview = escapeHtml(String(r.text || "").slice(0, 60));
                         const isOnline = !!r.partnerOnline;
-                        const avatar = r.partnerAvatar || "💬";
+                        const avatar = escapeHtml(r.partnerAvatar || "💬");
                         const unreadCount = Math.max(0, Number(r.unreadCount) || 0);
                         const unread = unreadCount > 0;
                         let timeStr = "";
@@ -10266,19 +10381,19 @@ function openAdminApplyModal() {
                                 timeStr = d.toLocaleDateString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
                             }
                         } catch (e) {}
-                        html += `<div class="dm-inbox-row${unread ? " unread" : ""}" onclick="window.openDirectMessage && openDirectMessage('${safeEmail}', '${safeName}')" style="display:flex;align-items:center;justify-content:space-between;padding:10px;margin-bottom:6px;border-radius:8px;background:rgba(255,255,255,0.05);cursor:pointer;gap:8px;">
+                        html += `<div class="dm-inbox-row${unread ? " unread" : ""}" data-dm-email="${safeEmailAttr}" data-dm-name="${safeNameAttr}" style="display:flex;align-items:center;justify-content:space-between;padding:10px;margin-bottom:6px;border-radius:8px;background:rgba(255,255,255,0.05);cursor:pointer;gap:8px;">
                             <div style="min-width:0;flex:1;">
                                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                                     <span style="font-size:16px;">${avatar}</span>
-                                    <b style="overflow-wrap:anywhere;">${String(displayName).replace(/</g,"&lt;")}</b>
+                                    <b style="overflow-wrap:anywhere;">${escapeHtml(displayName)}</b>
                                     <span style="font-size:10px;color:${isOnline ? '#28a745' : '#888'};">● ${isOnline ? 'Online' : ''}</span>
                                     ${unread ? `<span class="dm-unread-pill" style="background:#ef4444;color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:bold;margin-left:4px;box-shadow:0 0 6px rgba(239,68,68,0.5);">${unreadCount > 99 ? '99+' : unreadCount}</span>` : ""}
                                 </div>
                                 <div class="dm-inbox-preview" style="font-size:11px;color:${unread ? '#fff' : '#bbb'};font-weight:${unread ? '600' : 'normal'};margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">${preview}</div>
                             </div>
                             <div style="text-align:right;flex-shrink:0;">
-                                <div style="font-size:10px;color:#888;margin-bottom:4px;">${timeStr}</div>
-                                <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="event.stopPropagation();openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Öffnen" : "Open"}</button>
+                                <div style="font-size:10px;color:#888;margin-bottom:4px;">${escapeHtml(timeStr)}</div>
+                                <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" data-dm-email="${safeEmailAttr}" data-dm-name="${safeNameAttr}">${currentLang === "de" ? "Öffnen" : "Open"}</button>
                             </div>
                         </div>`;
                     });
@@ -10990,6 +11105,22 @@ function openAdminApplyModal() {
                 } catch (e) {
                     snapshot = await db.collection("users").limit(80).get();
                 }
+                if (!container.__wopOnlineBound) {
+                    container.__wopOnlineBound = true;
+                    container.addEventListener("click", (ev) => {
+                        const btn = ev.target && ev.target.closest ? ev.target.closest("[data-soc-act]") : null;
+                        if (!btn) return;
+                        const act = btn.getAttribute("data-soc-act");
+                        const email = btn.getAttribute("data-email") || "";
+                        const name = btn.getAttribute("data-name") || "";
+                        const lobby = btn.getAttribute("data-lobby") || "";
+                        if (act === "spectate" && lobby) joinLobbyAsSpectator(lobby);
+                        else if (act === "invite") sendGameInvite(email, name);
+                        else if (act === "dm") openDirectMessage(email, name);
+                        else if (act === "report") openReportUserModal(email, name);
+                        else if (act === "friend") sendFriendRequest(email, name);
+                    });
+                }
                 let html = "";
                 let found = false;
                 const now = Date.now();
@@ -10997,38 +11128,33 @@ function openAdminApplyModal() {
                     if (doc.id === myEmail) return;
                     const data = doc.data() || {};
                     const pStatus = normalizePresenceClient(data.presenceStatus);
-                    // Manuell offline: nicht in Online-Liste
                     if (pStatus === "offline") return;
                     const statusInfo = formatLastOnline(data.lastActive, data.isOnline, pStatus);
-                    // Nur wirklich online / away / dnd
                     if (!statusInfo.isOnline) return;
 
                     const displayName = getUserDisplayName(data, "Spieler");
-                    const safeEmail = String(doc.id).replace(/'/g, "\\'");
-                    const safeName = String(displayName).replace(/'/g, "\\'").replace(/"/g, "&quot;");
-                    const safeDisplayName = String(displayName).replace(/</g, "&lt;");
-                    const accessory = data.accessory || "";
+                    const safeEmailAttr = escapeHtml(String(doc.id || ""));
+                    const safeNameAttr = escapeHtml(displayName);
+                    const safeDisplayName = escapeHtml(displayName);
+                    const accessory = escapeHtml(data.accessory || "");
                     const lobby = data.currentLobby ? String(data.currentLobby).toUpperCase() : "";
-                    const lobbyText = lobby
-                        ? ((currentLang === "de" ? " · Lobby " : " · Lobby ") + lobby)
-                        : "";
-                    const statusHtml = `${presenceBadgeHtml(statusInfo.presenceStatus || pStatus)}<span style="color:#94a3b8;font-size:10px;">${lobbyText}</span>`;
+                    const lobbyText = lobby ? (" · Lobby " + lobby) : "";
+                    const statusHtml = `${presenceBadgeHtml(statusInfo.presenceStatus || pStatus)}<span style="color:#94a3b8;font-size:10px;">${escapeHtml(lobbyText)}</span>`;
                     let spectateBtnHtml = "";
                     if (lobby && (myRole === "master" || myRole === "admin")) {
-                        const safeLobbyAttr = String(lobby).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-                        spectateBtnHtml = `<button class="btn-purple" style="padding:4px 6px;font-size:10px;margin:0;width:auto;background:#6200ea;" onclick="joinLobbyAsSpectator('${safeLobbyAttr}')">👁️</button>`;
+                        spectateBtnHtml = `<button type="button" class="btn-purple" style="padding:4px 6px;font-size:10px;margin:0;width:auto;background:#6200ea;" data-soc-act="spectate" data-lobby="${escapeHtml(lobby)}">👁️</button>`;
                     }
                     const inviteBtn = (activeLobbyCode && isHost && canInvitePresence(statusInfo.presenceStatus || pStatus))
-                        ? `<button class="btn-green" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="sendGameInvite('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Einladen" : "Invite"}</button>`
+                        ? `<button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-soc-act="invite" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "Einladen" : "Invite"}</button>`
                         : "";
                     found = true;
                     html += `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
                         <div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere;"><b>${accessory} ${safeDisplayName}</b><br>${statusHtml}</div>
                         <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:100%;">
                             ${spectateBtnHtml}
-                            <button class="btn-blue" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
-                            <button class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openReportUserModal('${safeEmail}', '${safeName}')">${(translations[currentLang]||{}).reportBtn || "🚩"}</button>
-                            <button class="btn-blue" style="padding:4px 6px;font-size:10px;margin:0;width:auto;" onclick="sendFriendRequest('${safeEmail}', '${safeName}')">👥</button>
+                            <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-soc-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                            <button type="button" class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-soc-act="report" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${escapeHtml((translations[currentLang]||{}).reportBtn || "🚩")}</button>
+                            <button type="button" class="btn-blue" style="padding:4px 6px;font-size:10px;margin:0;width:auto;" data-soc-act="friend" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">👥</button>
                             ${inviteBtn}
                         </div>
                     </div>`;
@@ -11077,45 +11203,60 @@ function openAdminApplyModal() {
                     }));
                 }
 
+                if (!container.__wopFriendsBound) {
+                    container.__wopFriendsBound = true;
+                    container.addEventListener("click", (ev) => {
+                        const btn = ev.target && ev.target.closest ? ev.target.closest("[data-fr-act]") : null;
+                        if (!btn) return;
+                        const act = btn.getAttribute("data-fr-act");
+                        const email = btn.getAttribute("data-email") || "";
+                        const name = btn.getAttribute("data-name") || "";
+                        const lobby = btn.getAttribute("data-lobby") || "";
+                        if (act === "dm") openDirectMessage(email, name);
+                        else if (act === "report") openReportUserModal(email, name);
+                        else if (act === "spectate" && lobby) joinLobbyAsSpectator(lobby);
+                        else if (act === "invite") sendGameInvite(email, name);
+                        else if (act === "remove") removeFriend(email);
+                    });
+                }
                 let html = "";
                 for (const item of friendsData) {
                     const email = item.email;
                     const d = item.data;
                     const name = getUserDisplayName(d, "Spieler");
-                    const accessory = d.accessory || "";
+                    const accessory = escapeHtml(d.accessory || "");
                     const pStatus = normalizePresenceClient(d.presenceStatus);
                     const statusInfo = formatLastOnline(d.lastActive, d.isOnline, pStatus);
                     const lobby = d.currentLobby ? String(d.currentLobby).toUpperCase() : "";
                     const lobbyBit = lobby ? ` · Lobby ${lobby}` : "";
                     
                     const statusHtml = statusInfo.isOnline
-                        ? `${presenceBadgeHtml(statusInfo.presenceStatus || pStatus)}<span style="color:#94a3b8;font-size:10px;">${lobbyBit}</span>`
-                        : `<span style="color:#888;font-size:10px;">○ ${statusInfo.text}</span>`;
+                        ? `${presenceBadgeHtml(statusInfo.presenceStatus || pStatus)}<span style="color:#94a3b8;font-size:10px;">${escapeHtml(lobbyBit)}</span>`
+                        : `<span style="color:#888;font-size:10px;">○ ${escapeHtml(statusInfo.text)}</span>`;
                     
-                    const safeEmail = email.replace(/'/g, "\\'");
-                    const safeName = name.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+                    const safeEmailAttr = escapeHtml(email);
+                    const safeNameAttr = escapeHtml(name);
 
                     let spectateBtn = "";
                     if (lobby && (myRole === "master" || myRole === "admin")) {
-                        const safeLobbyAttr = String(lobby).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-                        spectateBtn = `<button class="btn-purple" style="padding:3px 6px;font-size:10px;width:auto;margin:0;background:#6200ea;" onclick="joinLobbyAsSpectator('${safeLobbyAttr}')" title="${currentLang === 'de' ? 'Als Zuschauer beitreten' : 'Join as Spectator'}">👁️</button>`;
+                        spectateBtn = `<button type="button" class="btn-purple" style="padding:3px 6px;font-size:10px;width:auto;margin:0;background:#6200ea;" data-fr-act="spectate" data-lobby="${escapeHtml(lobby)}" title="${currentLang === 'de' ? 'Als Zuschauer beitreten' : 'Join as Spectator'}">👁️</button>`;
                     }
 
                     const inviteBtn = (statusInfo.isOnline && canInvitePresence(statusInfo.presenceStatus || pStatus) && activeLobbyCode && isHost)
-                        ? `<button class="btn-green" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" onclick="sendGameInvite('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Einladen" : "Invite"}</button>`
+                        ? `<button type="button" class="btn-green" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" data-fr-act="invite" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "Einladen" : "Invite"}</button>`
                         : "";
 
                     html += `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
                         <div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere;">
-                            <b>${accessory} ${name.replace(/</g,"&lt;")}</b><br>
+                            <b>${accessory} ${escapeHtml(name)}</b><br>
                             ${statusHtml}
                         </div>
                         <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:100%;">
-                            <button class="btn-blue" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
-                            <button class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openReportUserModal('${safeEmail}', '${safeName}')">${(translations[currentLang]||{}).reportBtn || "🚩"}</button>
+                            <button type="button" class="btn-blue" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" data-fr-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                            <button type="button" class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-fr-act="report" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${escapeHtml((translations[currentLang]||{}).reportBtn || "🚩")}</button>
                             ${spectateBtn}
                             ${inviteBtn}
-                            <button class="btn-danger" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" onclick="removeFriend('${safeEmail}')">✕</button>
+                            <button type="button" class="btn-danger" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" data-fr-act="remove" data-email="${safeEmailAttr}">✕</button>
                         </div>
                     </div>`;
                 }
@@ -11128,20 +11269,33 @@ function openAdminApplyModal() {
         function renderFriendRequests() {
             const container = document.getElementById("friend-requests-list");
             if (!container) return;
+            if (!container.__wopReqBound) {
+                container.__wopReqBound = true;
+                container.addEventListener("click", (ev) => {
+                    const btn = ev.target && ev.target.closest ? ev.target.closest("[data-freq-act]") : null;
+                    if (!btn) return;
+                    const act = btn.getAttribute("data-freq-act");
+                    const id = btn.getAttribute("data-id") || "";
+                    const email = btn.getAttribute("data-email") || "";
+                    const name = btn.getAttribute("data-name") || "";
+                    if (act === "accept") acceptFriendRequest(id, email, name);
+                    else if (act === "reject") rejectFriendRequest(id);
+                });
+            }
             if (!myFriendRequests.length) {
                 container.innerHTML = `<span style="font-size:12px;color:#888;">${currentLang === "de" ? "Keine offenen Anfragen." : "No pending requests."}</span>`;
                 return;
             }
             let html = "";
             myFriendRequests.forEach(req => {
-                const safeId = String(req.id ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
-                const safeEmail = String(req.fromEmail || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
-                const safeFromNameAttr = String(req.fromName || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+                const safeIdAttr = escapeHtml(String(req.id ?? ""));
+                const safeEmailAttr = escapeHtml(String(req.fromEmail || ""));
+                const safeNameAttr = escapeHtml(String(req.fromName || ""));
                 html += `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
                     <div style="flex:1 1 140px;min-width:0;overflow-wrap:anywhere;"><b>${escapeHtml(req.fromName || "Spieler")}</b></div>
                     <div style="display:flex;gap:4px;flex-shrink:0;">
-                        <button class="btn-green" style="padding:3px 8px;font-size:11px;width:auto;margin:0;" onclick="acceptFriendRequest('${safeId}', '${safeEmail}', '${safeFromNameAttr}')">✓</button>
-                        <button class="btn-danger" style="padding:3px 8px;font-size:11px;width:auto;margin:0;" onclick="rejectFriendRequest('${safeId}')">✕</button>
+                        <button type="button" class="btn-green" style="padding:3px 8px;font-size:11px;width:auto;margin:0;" data-freq-act="accept" data-id="${safeIdAttr}" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">✓</button>
+                        <button type="button" class="btn-danger" style="padding:3px 8px;font-size:11px;width:auto;margin:0;" data-freq-act="reject" data-id="${safeIdAttr}">✕</button>
                     </div>
                 </div>`;
             });
@@ -11156,6 +11310,19 @@ function openAdminApplyModal() {
                 return;
             }
             results.innerHTML = currentLang === "de" ? "Suche..." : "Searching...";
+            if (!results.__wopSearchBound) {
+                results.__wopSearchBound = true;
+                results.addEventListener("click", (ev) => {
+                    const btn = ev.target && ev.target.closest ? ev.target.closest("[data-fs-act]") : null;
+                    if (!btn) return;
+                    const act = btn.getAttribute("data-fs-act");
+                    const email = btn.getAttribute("data-email") || "";
+                    const name = btn.getAttribute("data-name") || "";
+                    if (act === "dm") openDirectMessage(email, name);
+                    else if (act === "report") openReportUserModal(email, name);
+                    else if (act === "request") sendFriendRequest(email, name);
+                });
+            }
             try {
                 let html = "";
                 let found = false;
@@ -11168,16 +11335,16 @@ function openAdminApplyModal() {
                         const email = doc.id;
                         const displayName = getUserDisplayName(d, "Spieler");
                         const alreadyFriend = myFriends.includes(email);
-                        const safeEmail = email.replace(/'/g, "\\'");
-                        const safeName = displayName.replace(/'/g, "\\'");
+                        const safeEmailAttr = escapeHtml(email);
+                        const safeNameAttr = escapeHtml(displayName);
                         html += `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
-                            <div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere;"><b>${displayName.replace(/</g,"&lt;")}</b><br><span style="font-size:10px;color:#888;">${maskEmail(email)}</span></div>
+                            <div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere;"><b>${escapeHtml(displayName)}</b><br><span style="font-size:10px;color:#888;">${escapeHtml(maskEmail(email))}</span></div>
                             <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:100%;">
-                                <button class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
-                            <button class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openReportUserModal('${safeEmail}', '${safeName}')">${(translations[currentLang]||{}).reportBtn || "🚩"}</button>
+                                <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" data-fs-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                                <button type="button" class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-fs-act="report" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${escapeHtml((translations[currentLang]||{}).reportBtn || "🚩")}</button>
                                 ${alreadyFriend
                                     ? `<span style="color:#28a745;font-size:11px;align-self:center;">${currentLang === "de" ? "✓ Freund" : "✓ Friend"}</span>`
-                                    : `<button class="btn-green" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="sendFriendRequest('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Anfrage" : "Request"}</button>`}
+                                    : `<button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" data-fs-act="request" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "Anfrage" : "Request"}</button>`}
                             </div>
                         </div>`;
                     }
@@ -11194,16 +11361,16 @@ function openAdminApplyModal() {
                             found = true;
                             const displayName = getUserDisplayName(d, "Spieler");
                             const alreadyFriend = myFriends.includes(email);
-                            const safeEmail = email.replace(/'/g, "\\'");
-                            const safeName = displayName.replace(/'/g, "\\'");
+                            const safeEmailAttr = escapeHtml(email);
+                            const safeNameAttr = escapeHtml(displayName);
                             html += `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
-                                <div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere;"><b>${displayName.replace(/</g,"&lt;")}</b><br><span style="font-size:10px;color:#888;">${maskEmail(email)}</span></div>
+                                <div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere;"><b>${escapeHtml(displayName)}</b><br><span style="font-size:10px;color:#888;">${escapeHtml(maskEmail(email))}</span></div>
                                 <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:100%;">
-                                    <button class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="openDirectMessage('${safeEmail}', '${safeName}')">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
-                            <button class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="openReportUserModal('${safeEmail}', '${safeName}')">${(translations[currentLang]||{}).reportBtn || "🚩"}</button>
+                                    <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" data-fs-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                                    <button type="button" class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-fs-act="report" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${escapeHtml((translations[currentLang]||{}).reportBtn || "🚩")}</button>
                                     ${alreadyFriend
                                         ? `<span style="color:#28a745;font-size:11px;align-self:center;">${currentLang === "de" ? "✓ Freund" : "✓ Friend"}</span>`
-                                        : `<button class="btn-green" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" onclick="sendFriendRequest('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Anfrage" : "Request"}</button>`}
+                                        : `<button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" data-fs-act="request" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "Anfrage" : "Request"}</button>`}
                                 </div>
                             </div>`;
                         }
@@ -11357,6 +11524,7 @@ function openAdminApplyModal() {
         let nextRoundVotedPlayers = [];
         let currentSharedResult = null;
         let currentSharedResultKey = "";
+        let lastWheelResult = null;
         // Spieler-Status wird innerhalb der Lobby synchronisiert.
         let playerStatuses = {};
         let recentTaskCreators = [];
@@ -11815,6 +11983,7 @@ function openAdminApplyModal() {
                 nextTurnVotedPlayers: Array.isArray(nextTurnVotedPlayers) ? nextTurnVotedPlayers : [],
                 nextRoundVotedPlayers: Array.isArray(nextRoundVotedPlayers) ? nextRoundVotedPlayers : [],
                 currentSharedResult: currentSharedResult || null,
+                lastWheelResult: lastWheelResult || null,
                 playerStatuses: playerStatuses || {},
                 recentTaskCreators: Array.isArray(recentTaskCreators) ? recentTaskCreators : [],
                 lastCreatorForTarget: (lastCreatorForTarget && typeof lastCreatorForTarget === 'object') ? lastCreatorForTarget : {},
@@ -11848,6 +12017,7 @@ function openAdminApplyModal() {
                 nextTurnVotedPlayers: payload.nextTurnVotedPlayers,
                 nextRoundVotedPlayers: payload.nextRoundVotedPlayers,
                 currentSharedResult: payload.currentSharedResult,
+                lastWheelResult: payload.lastWheelResult,
                 playerStatuses: payload.playerStatuses
             });
             if (hash === lastSavedStateHash) return;
@@ -11967,6 +12137,7 @@ function openAdminApplyModal() {
             currentTaskCreator = data.currentTaskCreator || "";
             currentRotation = Number(data.currentRotation) || 0;
             currentSharedResult = data.currentSharedResult || null;
+            lastWheelResult = (data.lastWheelResult && typeof data.lastWheelResult === "object") ? data.lastWheelResult : null;
             if (currentSharedResult) {
                 currentSharedResultKey = [
                     String(currentSharedResult.targetPlayer || ""),
@@ -12032,9 +12203,44 @@ function openAdminApplyModal() {
                     document.getElementById("woP-phase")?.classList.add("hidden");
                     document.getElementById("wheel-phase")?.classList.remove("hidden");
                     const spinBtn = document.getElementById("spin-btn");
-                    if (spinBtn) {
-                        spinBtn.disabled = true;
-                        spinBtn.innerText = currentLang === 'de' ? "🎡 Glücksrad dreht sich automatisch..." : "🎡 Wheel spinning automatically...";
+                    const wheel = document.getElementById("wheel-container");
+                    const resultBox = document.getElementById("wheel-result-box");
+                    if (lastWheelResult) {
+                        if (wheel) {
+                            const rot = Number(lastWheelResult.rotation != null ? lastWheelResult.rotation : currentRotation) || 0;
+                            wheel.style.transform = `rotate(-${rot}deg)`;
+                            wheel.innerText = currentLang === 'de' ? "ERGEBNIS!" : "RESULT!";
+                        }
+                        const titleEl = document.getElementById("wheel-action-title");
+                        const descEl = document.getElementById("wheel-action-desc");
+                        if (titleEl) titleEl.innerText = String(lastWheelResult.title || "");
+                        if (descEl) descEl.innerText = String(lastWheelResult.desc || "");
+                        if (resultBox) resultBox.classList.remove("hidden");
+                        if (spinBtn) {
+                            spinBtn.disabled = true;
+                            spinBtn.innerText = currentLang === 'de' ? "🎡 Runde beendet" : "🎡 Round finished";
+                        }
+                        const nextRoundBtn = document.getElementById("next-round-btn");
+                        if (nextRoundBtn) {
+                            const hasUnvoted = getNextControllableUnvotedName(nextRoundVotedPlayers);
+                            nextRoundBtn.disabled = isSpectator || !hasUnvoted;
+                            if (!hasUnvoted && nextRoundVotedPlayers.length > 0) {
+                                nextRoundBtn.innerText = currentLang === 'de' ? "✅ Bestätigt (Warte auf Mitspieler…)" : "✅ Confirmed (Waiting for players…)";
+                            } else {
+                                nextRoundBtn.innerText = currentLang === 'de' ? "➡️ Nächste Runde!" : "➡️ Next Round!";
+                            }
+                        }
+                        const countEl = document.getElementById("round-votes-count");
+                        const totalEl = document.getElementById("round-votes-total");
+                        const activeCount = (players || []).filter(p => !p.eliminated && !p.isSpectator).length;
+                        if (countEl) countEl.innerText = String((nextRoundVotedPlayers || []).length);
+                        if (totalEl) totalEl.innerText = String(activeCount);
+                    } else {
+                        if (resultBox) resultBox.classList.add("hidden");
+                        if (spinBtn) {
+                            spinBtn.disabled = true;
+                            spinBtn.innerText = currentLang === 'de' ? "🎡 Glücksrad dreht sich automatisch..." : "🎡 Wheel spinning automatically...";
+                        }
                     }
                 }
             } else if (!started) {
@@ -12840,6 +13046,7 @@ function resetSessionStats() {
             gameStarted = false;
             currentSharedResult = null;
             currentSharedResultKey = "";
+            lastWheelResult = null;
             nextTurnVotedPlayers = [];
             nextRoundVotedPlayers = [];
             playerStatuses = {};
@@ -13506,6 +13713,7 @@ function resetSessionStats() {
             gamePhase = "wop";
             currentPlayerIndex = 0;
             currentSharedResult = null;
+            lastWheelResult = null;
             nextTurnVotedPlayers = [];
             nextRoundVotedPlayers = [];
             recentTaskCreators = [];
@@ -13736,18 +13944,8 @@ function resetSessionStats() {
             if (currentPlayerIndex >= players.length) {
                 if (isHost) {
                     gamePhase = "wheel";
+                    lastWheelResult = null;
                     sendData({ type: 'START_WHEEL' });
-                    document.getElementById("woP-phase").classList.add("hidden");
-                    document.getElementById("wheel-phase").classList.remove("hidden");
-                    const spinBtn = document.getElementById("spin-btn");
-                    if (spinBtn) {
-                        spinBtn.disabled = true;
-                        spinBtn.innerText = currentLang === 'de' ? "🎡 Glücksrad dreht sich automatisch..." : "🎡 Wheel spinning automatically...";
-                    }
-                    scheduleSaveGameState();
-                    setTimeout(() => {
-                        spinWheel();
-                    }, 500);
                 }
                 return;
             }
@@ -14211,13 +14409,9 @@ function resetSessionStats() {
         function finishTaskAndReward(choice, explicitPlayerName) {
             const pName = explicitPlayerName || (players[currentPlayerIndex] ? getUserDisplayName(players[currentPlayerIndex]) : "");
             if (!pName || !canControlPlayer(pName)) return;
-            // Cloud-Fortschritt nur für den eingeloggten Account, nicht für Pass-&-Play-Gäste
+            // Cloud-Fortschritt und Session-Stats nur für den eingeloggten Account, nicht für Pass-&-Play-Gäste
             if (namesEqual(pName, myName)) {
                 addRewards(choice === "dare");
-            } else {
-                // Session-Stats trotzdem zählen
-                const isDare = choice === "dare";
-                trackSessionReward(isDare, isDare ? 20 : 10, isDare ? 8 : 4);
             }
         }
 
@@ -14427,6 +14621,7 @@ function resetSessionStats() {
         }
 
         function runWheelAnimation(sectorIndex, rotationVal) {
+            const spinLobbyCode = activeLobbyCode;
             const spinBtn = document.getElementById("spin-btn");
             if (spinBtn) {
                 spinBtn.disabled = true;
@@ -14435,14 +14630,22 @@ function resetSessionStats() {
             let wheel = document.getElementById("wheel-container");
             wheel.style.transform = `rotate(-${rotationVal}deg)`;
             setTimeout(() => {
+                if (!activeLobbyCode || activeLobbyCode !== spinLobbyCode || gamePhase !== "wheel") return;
                 if (spinBtn) {
                     spinBtn.disabled = true;
                     spinBtn.innerText = currentLang === 'de' ? "🎡 Runde beendet" : "🎡 Round finished";
                 }
-                let selected = getActiveWheelSectors()[sectorIndex];
+                const sectors = getActiveWheelSectors();
+                const selected = sectors[sectorIndex] || sectors[0] || { title: "", desc: "" };
+                lastWheelResult = {
+                    sectorIndex,
+                    title: selected.title || "",
+                    desc: selected.desc || "",
+                    rotation: Number(rotationVal) || 0
+                };
                 wheel.innerText = (currentLang === 'de' ? "ERGEBNIS!" : "RESULT!");
-                document.getElementById("wheel-action-title").innerText = selected.title;
-                document.getElementById("wheel-action-desc").innerText = selected.desc;
+                document.getElementById("wheel-action-title").innerText = selected.title || "";
+                document.getElementById("wheel-action-desc").innerText = selected.desc || "";
                 document.getElementById("wheel-result-box").classList.remove("hidden");
                 const nextRoundBtn = document.getElementById("next-round-btn");
                 if (nextRoundBtn) {
@@ -14467,6 +14670,7 @@ function resetSessionStats() {
                     updateProfileModal();
                     saveUserDataToCloud();
                 }
+                if (isHost) scheduleSaveGameState();
             }, 3000);
         }
 
@@ -14529,6 +14733,7 @@ function resetSessionStats() {
             currentTaskText = "";
             currentSharedResult = null;
             currentSharedResultKey = "";
+            lastWheelResult = null;
             taskCompleted = false;
             gamePhase = "wop";
             document.getElementById("wheel-result-box").classList.add("hidden");
@@ -14640,6 +14845,10 @@ function resetSessionStats() {
             if (name && namesEqual(currentName, name)) {
                 currentSharedResult = null;
                 currentSharedResultKey = "";
+                pendingChoice = "";
+                currentTaskText = "";
+                currentTaskCreator = "";
+                taskCompleted = false;
                 document.getElementById("result-feedback-area")?.classList.add("hidden");
                 document.getElementById("active-task-area")?.classList.add("hidden");
                 document.getElementById("creator-input-area")?.classList.add("hidden");
@@ -14885,15 +15094,7 @@ function resetSessionStats() {
             if (isHost) {
                 sendData({
                     type: "ELIMINATE",
-                    players: players.map(p => ({
-                        name: p.name,
-                        accessory: p.accessory || "",
-                        eliminated: !!p.eliminated,
-                        isSpectator: !!p.isSpectator,
-                        isLocal: !!p.isLocal,
-                        localOwner: p.localOwner || "",
-                        localOwnerEmail: p.localOwnerEmail || ""
-                    })),
+                    players: serializePlayersForSync(),
                     eliminatedName: eliminatedName,
                     eliminationReason: reason,
                     byRole: myRole || "admin"
@@ -14903,15 +15104,7 @@ function resetSessionStats() {
                 applyEliminationSideEffects(eliminatedName, { reason: reason, byRole: myRole || "admin" });
                 sendData({
                     type: "ELIMINATE",
-                    players: players.map(p => ({
-                        name: p.name,
-                        accessory: p.accessory || "",
-                        eliminated: !!p.eliminated,
-                        isSpectator: !!p.isSpectator,
-                        isLocal: !!p.isLocal,
-                        localOwner: p.localOwner || "",
-                        localOwnerEmail: p.localOwnerEmail || ""
-                    })),
+                    players: serializePlayersForSync(),
                     eliminatedName: eliminatedName,
                     eliminationReason: reason,
                     byRole: myRole || "admin"

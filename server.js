@@ -27,8 +27,12 @@ import {
     normalizePresenceStatus,
     generateVerificationCode,
     setVerificationCode,
+    incrementVerificationAttempts,
     markEmailVerified,
     updateUnverifiedRegistration,
+    hashPasswordServer,
+    verifyPasswordServer,
+    normalizeClientPassDigest,
     searchUsers,
     getAllUsers,
     getLeaderboardUsers,
@@ -353,10 +357,28 @@ function stripSensitiveUserFields(user) {
     delete copy.pass;
     delete copy.verificationCode;
     delete copy.verificationExpires;
+    delete copy.verificationAttempts;
     delete copy.resetCode;
     delete copy.resetExpires;
     delete copy.resetAttempts;
+    delete copy.lastIp;
     return copy;
+}
+
+function toPublicProfileFields(user) {
+    const clean = stripSensitiveUserFields(user);
+    if (!clean) return clean;
+    delete clean.banned;
+    delete clean.banReason;
+    delete clean.bannedAt;
+    delete clean.bannedBy;
+    delete clean.warnCount;
+    delete clean.warnNotes;
+    delete clean.lastLoginDate;
+    delete clean.emailVerified;
+    delete clean.adventClaimDate;
+    delete clean.heiligabendClaimDate;
+    return clean;
 }
 
 /** Generischer SMTP-Mailversand (nodemailer + Direct-TLS Port 465 Fallback) */
@@ -472,18 +494,30 @@ async function sendPasswordResetEmail(toEmail, code, lang = 'de') {
 const app = express();
 app.set('trust proxy', true);
 
-// CORS-Konfiguration
+// CORS-Konfiguration (Allowlist)
 const allowedOrigins = process.env.CORS_ORIGIN
-    ? process.env.CORS_ORIGIN.split(',').map(s => s.trim())
+    ? process.env.CORS_ORIGIN.split(',').map(s => s.trim()).filter(Boolean)
     : ['https://www.wop.omoflow.de', 'https://wop.omoflow.de', 'http://localhost:3000', 'http://localhost:3002'];
+
+function isOriginAllowed(origin) {
+    if (!origin) return true;
+    if (allowedOrigins.includes(origin)) return true;
+    try {
+        const u = new URL(origin);
+        const host = u.hostname.toLowerCase();
+        if (host === 'localhost' || host === '127.0.0.1') return true;
+        if (host === 'omoflow.de' || host.endsWith('.omoflow.de')) return true;
+        if (host.endsWith('.run.app')) return true;
+    } catch (_) {}
+    return false;
+}
 
 app.use(cors({
     origin: (origin, callback) => {
-        // Erlaube mobile Apps, lokale Aufrufe ohne Origin & konfigurierte Domains
-        if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.omoflow.de')) {
+        if (isOriginAllowed(origin)) {
             callback(null, true);
         } else {
-            callback(null, true); // Tolerant für Browser/PWA
+            callback(new Error('Origin not allowed by CORS'));
         }
     },
     credentials: true
@@ -492,6 +526,162 @@ app.use(cors({
 app.use(express.json({ limit: '10mb' }));
 app.use(express.text({ type: 'text/plain', limit: '64kb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// ==============================================================================
+// SESSION TOKENS (HMAC-SHA256) & HTTPONLY COOKIE + CSRF PROTECTION
+// ==============================================================================
+const SESSION_COOKIE_NAME = 'wop_session';
+const SESSION_TTL_MS = 14 * 24 * 60 * 60 * 1000;
+const SESSION_SECRET_KEY = String(process.env.SESSION_SECRET || '').trim() || crypto.randomBytes(32).toString('hex');
+
+function signSessionToken({ email, role = 'user' }) {
+    const now = Date.now();
+    const payload = {
+        email: String(email || '').trim().toLowerCase(),
+        role: String(role || 'user').trim().toLowerCase(),
+        iat: now,
+        exp: now + SESSION_TTL_MS
+    };
+    const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+    const sig = crypto.createHmac('sha256', SESSION_SECRET_KEY).update(encoded).digest('hex');
+    return `${encoded}.${sig}`;
+}
+
+function verifySessionToken(token) {
+    if (!token || typeof token !== 'string') return null;
+    const dotIdx = token.indexOf('.');
+    if (dotIdx <= 0) return null;
+    const encoded = token.slice(0, dotIdx);
+    const sig = token.slice(dotIdx + 1);
+    if (!encoded || !/^[a-f0-9]{64}$/i.test(sig)) return null;
+    try {
+        const expected = crypto.createHmac('sha256', SESSION_SECRET_KEY).update(encoded).digest('hex');
+        const a = Buffer.from(sig.toLowerCase(), 'utf8');
+        const b = Buffer.from(expected, 'utf8');
+        if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+        const payload = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8'));
+        if (!payload || !payload.email || !payload.exp || Date.now() > Number(payload.exp)) return null;
+        return {
+            email: String(payload.email).trim().toLowerCase(),
+            role: String(payload.role || 'user').trim().toLowerCase()
+        };
+    } catch (_) {
+        return null;
+    }
+}
+
+function parseCookies(cookieHeader) {
+    const out = {};
+    if (!cookieHeader || typeof cookieHeader !== 'string') return out;
+    const parts = cookieHeader.split(';');
+    for (const part of parts) {
+        const eq = part.indexOf('=');
+        if (eq <= 0) continue;
+        const k = part.slice(0, eq).trim();
+        const v = part.slice(eq + 1).trim();
+        if (!k) continue;
+        try {
+            out[k] = decodeURIComponent(v);
+        } catch (_) {
+            out[k] = v;
+        }
+    }
+    return out;
+}
+
+function extractSessionToken(req) {
+    const authHeader = String(req.headers['authorization'] || '').trim();
+    if (/^Bearer\s+/i.test(authHeader)) {
+        return { token: authHeader.replace(/^Bearer\s+/i, '').trim(), source: 'bearer' };
+    }
+    const cookies = parseCookies(req.headers.cookie);
+    if (cookies[SESSION_COOKIE_NAME]) {
+        return { token: cookies[SESSION_COOKIE_NAME], source: 'cookie' };
+    }
+    return { token: '', source: 'none' };
+}
+
+function isRequestHttps(req) {
+    if (req.secure) return true;
+    const xfProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+    if (xfProto === 'https') return true;
+    const origin = String(req.headers.origin || '').trim().toLowerCase();
+    return origin.startsWith('https://');
+}
+
+function setSessionCookie(req, res, token) {
+    const maxAge = Math.floor(SESSION_TTL_MS / 1000);
+    const attrs = isRequestHttps(req)
+        ? `Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=None; Partitioned`
+        : `Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Lax`;
+    res.setHeader('Set-Cookie', `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}; ${attrs}`);
+}
+
+function clearSessionCookie(req, res) {
+    const attrs = isRequestHttps(req)
+        ? 'Path=/; Max-Age=0; HttpOnly; Secure; SameSite=None; Partitioned'
+        : 'Path=/; Max-Age=0; HttpOnly; SameSite=Lax';
+    res.setHeader('Set-Cookie', `${SESSION_COOKIE_NAME}=; ${attrs}`);
+}
+
+function verifyCookieCsrf(req) {
+    const method = String(req.method || 'GET').toUpperCase();
+    if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return true;
+    if (req.headers['x-requested-with'] === 'WOP-Client') return true;
+    const secFetchSite = String(req.headers['sec-fetch-site'] || '').toLowerCase();
+    if (secFetchSite === 'same-origin') return true;
+    const origin = String(req.headers.origin || '').trim();
+    if (origin && isOriginAllowed(origin)) return true;
+    const referer = String(req.headers.referer || '').trim();
+    if (referer) {
+        try {
+            const refOrigin = new URL(referer).origin;
+            if (isOriginAllowed(refOrigin)) return true;
+        } catch (_) {}
+    }
+    return false;
+}
+
+async function requireAuth(req, res, next) {
+    try {
+        const { token, source } = extractSessionToken(req);
+        const payload = verifySessionToken(token);
+        if (!payload) {
+            return res.status(401).json({ error: 'Nicht angemeldet oder Sitzung abgelaufen.' });
+        }
+        if (source === 'cookie' && !verifyCookieCsrf(req)) {
+            return res.status(403).json({ error: 'Ungültige Anfragequelle.' });
+        }
+        const dbUser = await getUserByEmail(payload.email);
+        if (!dbUser) {
+            return res.status(401).json({ error: 'Benutzerkonto nicht gefunden.' });
+        }
+        if (dbUser.banned && !isMasterEmail(dbUser.email)) {
+            return res.status(403).json({
+                error: 'Dieses Konto ist gesperrt.' + (dbUser.banReason ? ' Grund: ' + dbUser.banReason : ''),
+                banned: true,
+                banReason: dbUser.banReason || ''
+            });
+        }
+        const cleanEmail = String(dbUser.email).trim().toLowerCase();
+        req.authDbUser = dbUser;
+        req.authUser = {
+            email: cleanEmail,
+            role: String(dbUser.role || 'user').trim().toLowerCase(),
+            isMaster: isMasterEmail(cleanEmail) || String(dbUser.role || '').trim().toLowerCase() === 'master'
+        };
+        next();
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}
+
+function requireAdmin(req, res, next) {
+    if (!req.authUser || !req.authDbUser || !isAdminOrMaster(req.authDbUser.role, req.authUser.email)) {
+        return res.status(403).json({ error: 'Zugriff verweigert.' });
+    }
+    next();
+}
 
 // Serverfehler-Ringpuffer für Diagnostik & Feedback (max. 50 Einträge)
 const recentServerErrors = [];
@@ -541,7 +731,7 @@ app.use((req, res, next) => {
                 method: req.method,
                 status: res.statusCode,
                 error: data.error,
-                email: req.body?.email || req.query?.email || req.query?.requester || null
+                email: req.authUser?.email || req.body?.email || req.query?.email || req.query?.requester || null
             });
         }
         return origJson.apply(this, arguments);
@@ -570,7 +760,10 @@ app.use(express.static(__dirname, {
 const server = http.createServer(app);
 const io = new Server(server, {
     cors: {
-        origin: true,
+        origin: (origin, callback) => {
+            if (isOriginAllowed(origin)) callback(null, true);
+            else callback(new Error('Origin not allowed'));
+        },
         methods: ['GET', 'POST'],
         credentials: true
     },
@@ -679,7 +872,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Lobby Details / Verfügbarkeits-Check
-app.get('/api/lobby/:code', async (req, res) => {
+app.get('/api/lobby/:code', requireAuth, async (req, res) => {
     try {
         const cleanCode = String(req.params.code || '').trim().toLowerCase();
         let lobby = activeLobbies.get(cleanCode);
@@ -706,6 +899,15 @@ app.get('/api/lobby/:code', async (req, res) => {
     }
 });
 
+app.get('/api/auth/me', requireAuth, async (req, res) => {
+    res.json({ success: true, user: stripSensitiveUserFields(req.authDbUser) });
+});
+
+app.post('/api/auth/logout', (req, res) => {
+    clearSessionCookie(req, res);
+    res.json({ success: true });
+});
+
 // 1. Authentifizierung & Profil
 app.post('/api/auth/register', async (req, res) => {
     try {
@@ -727,7 +929,11 @@ app.post('/api/auth/register', async (req, res) => {
             });
         }
 
-        const finalHash = passHash || password;
+        const clientDigest = normalizeClientPassDigest({ password, passHash });
+        if (!clientDigest) {
+            return res.status(400).json({ error: 'Ungültiges Passwort-Format.' });
+        }
+        const finalHash = hashPasswordServer(clientDigest);
         const smtpConfigured = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
         const existing = await getUserByEmail(cleanEmail);
         if (existing) {
@@ -752,11 +958,14 @@ app.post('/api/auth/register', async (req, res) => {
                 if (clientIp) {
                     try { await updateUserLastIp(cleanEmail, clientIp); } catch (_) {}
                 }
+                const sessionToken = signSessionToken({ email: cleanEmail, role: verifiedResumed?.role || 'user' });
+                setSessionCookie(req, res, sessionToken);
                 return res.status(200).json({
                     success: true,
                     resumed: true,
                     needsVerification: false,
                     mailSent: true,
+                    sessionToken,
                     message: 'Registrierung erfolgreich.',
                     user: stripSensitiveUserFields(verifiedResumed)
                 });
@@ -820,11 +1029,15 @@ app.post('/api/auth/register', async (req, res) => {
             const mailResult = await sendVerificationEmail(cleanEmail, code);
             mailSent = !!(mailResult && mailResult.sent);
             if (!mailSent) {
-                // Account behalten – Nutzer kann „Code erneut senden“.
-                // Früher: Rollback → Registrierung wirkte dauerhaft kaputt bei SMTP-Problemen.
                 mailError = (mailResult && (mailResult.reason || mailResult.error || mailResult.message)) || 'SMTP send failed';
                 console.warn('[VERIFY] Mail-Versand fehlgeschlagen, Account bleibt bestehen:', mailError);
             }
+        }
+
+        let sessionToken;
+        if (emailVerified) {
+            sessionToken = signSessionToken({ email: cleanEmail, role });
+            setSessionCookie(req, res, sessionToken);
         }
 
         res.status(201).json({
@@ -832,6 +1045,7 @@ app.post('/api/auth/register', async (req, res) => {
             needsVerification: !emailVerified,
             mailSent: emailVerified ? true : mailSent,
             mailError: mailSent || emailVerified ? undefined : mailError,
+            sessionToken,
             message: emailVerified
                 ? 'Registrierung erfolgreich.'
                 : (mailSent
@@ -847,11 +1061,12 @@ app.post('/api/auth/register', async (req, res) => {
 
 app.post('/api/auth/verify-email', async (req, res) => {
     try {
-        const { email, code } = req.body;
+        const { email, code } = req.body || {};
         if (!email || !code) {
             return res.status(400).json({ error: 'E-Mail und Bestätigungscode erforderlich.' });
         }
         const cleanEmail = String(email).trim().toLowerCase();
+        const cleanCode = String(code).trim();
         const user = await getUserByEmail(cleanEmail);
         if (!user) {
             return res.status(404).json({ error: 'Benutzerkonto nicht gefunden.' });
@@ -861,15 +1076,25 @@ app.post('/api/auth/verify-email', async (req, res) => {
         }
         const expected = String(user.verificationCode || '').trim();
         const expires = user.verificationExpires ? new Date(user.verificationExpires).getTime() : 0;
-        if (!expected || String(code).trim() !== expected) {
-            return res.status(400).json({ error: 'Ungültiger Bestätigungscode.' });
+        if ((Number(user.verificationAttempts) || 0) >= 5) {
+            return res.status(429).json({ error: 'Zu viele Fehlversuche. Bitte Code erneut anfordern.' });
         }
         if (expires && Date.now() > expires) {
             return res.status(400).json({ error: 'Bestätigungscode abgelaufen. Bitte neu anfordern.' });
         }
+        if (!expected || !timingSafeHexEqual(cleanCode, expected)) {
+            const attempts = await incrementVerificationAttempts(cleanEmail);
+            if (attempts >= 5) {
+                return res.status(429).json({ error: 'Zu viele Fehlversuche. Bitte Code erneut anfordern.' });
+            }
+            return res.status(400).json({ error: 'Ungültiger Bestätigungscode.' });
+        }
         const verifiedUser = await markEmailVerified(cleanEmail);
+        const sessionToken = signSessionToken({ email: cleanEmail, role: verifiedUser?.role || 'user' });
+        setSessionCookie(req, res, sessionToken);
         res.json({
             success: true,
+            sessionToken,
             user: verifiedUser ? stripSensitiveUserFields(verifiedUser) : null
         });
     } catch (err) {
@@ -927,11 +1152,12 @@ app.post('/api/auth/login', async (req, res) => {
         if (!candidates.length) {
             return res.status(404).json({ error: 'Benutzerkonto nicht gefunden.' });
         }
-        const inputHash = passHash || password;
-        const hashMatches = (u) => Boolean(
-            (u.passHash && u.passHash === inputHash) ||
-            (u.passHash && password && u.passHash === password)
-        );
+        let matchedUpgrade = false;
+        const hashMatches = (u) => {
+            const check = verifyPasswordServer({ password, passHash }, u.passHash);
+            if (check.valid && check.needsUpgrade) matchedUpgrade = true;
+            return check.valid;
+        };
         let user = null;
         if (candidates.length === 1) {
             user = candidates[0];
@@ -951,6 +1177,18 @@ app.post('/api/auth/login', async (req, res) => {
             user = matching[0];
         }
         const cleanEmail = String(user.email).trim().toLowerCase();
+
+        // Legacy SHA-256 Passwort-Hashes bei erfolgreichem Login automatisch auf scrypt upgraden
+        if (matchedUpgrade || (user.passHash && !String(user.passHash).startsWith('scrypt$'))) {
+            try {
+                const digest = normalizeClientPassDigest({ password, passHash });
+                if (digest) {
+                    const upgraded = hashPasswordServer(digest);
+                    await updateUserPassword(cleanEmail, upgraded);
+                    user.passHash = upgraded;
+                }
+            } catch (_) {}
+        }
 
         if (user.banned && !isMasterEmail(cleanEmail)) {
             return res.status(403).json({
@@ -1013,17 +1251,22 @@ app.post('/api/auth/login', async (req, res) => {
             presenceStatus: loginStatus
         });
 
-        res.json({ success: true, user: stripSensitiveUserFields(user) });
+        const sessionToken = signSessionToken({ email: cleanEmail, role: user.role || 'user' });
+        setSessionCookie(req, res, sessionToken);
+        res.json({ success: true, sessionToken, user: stripSensitiveUserFields(user) });
     } catch (err) {
         console.error('Login-Fehler:', err);
         res.status(500).json({ error: 'Interner Serverfehler beim Login.' });
     }
 });
 
-app.post('/api/auth/change-password', async (req, res) => {
+app.post('/api/auth/change-password', requireAuth, async (req, res) => {
     try {
         const { email, currentPasswordHash, newPasswordHash } = req.body || {};
-        const cleanEmail = String(email || '').trim().toLowerCase();
+        const cleanEmail = String(email || req.authUser.email).trim().toLowerCase();
+        if (cleanEmail !== req.authUser.email) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
         const currHash = String(currentPasswordHash || '').trim();
         const nextHash = String(newPasswordHash || '').trim();
 
@@ -1034,20 +1277,16 @@ app.post('/api/auth/change-password', async (req, res) => {
             return res.status(400).json({ error: 'Ungültiges Passwort-Format.' });
         }
 
-        const user = await getUserByEmail(cleanEmail);
-        if (!user) {
-            return res.status(404).json({ error: 'Benutzerkonto nicht gefunden.' });
-        }
-
-        if (!user.passHash || user.passHash !== currHash) {
+        const user = req.authDbUser;
+        if (!verifyPasswordServer({ passHash: currHash }, user.passHash).valid) {
             return res.status(401).json({ error: 'Das aktuelle Passwort ist falsch.' });
         }
 
-        if (nextHash === user.passHash) {
+        if (verifyPasswordServer({ passHash: nextHash }, user.passHash).valid) {
             return res.status(400).json({ error: 'Das neue Passwort darf nicht dem aktuellen Passwort entsprechen.' });
         }
 
-        await updateUserPassword(cleanEmail, nextHash);
+        await updateUserPassword(cleanEmail, hashPasswordServer(nextHash));
         res.json({ success: true });
     } catch (err) {
         console.error('Passwort-Änderungs-Fehler:', err);
@@ -1055,9 +1294,20 @@ app.post('/api/auth/change-password', async (req, res) => {
     }
 });
 
-// Rate-Limiting für Passwort-Reset (In-Memory)
+// Rate-Limiting für Passwort-Reset (In-Memory mit automatischer Bereinigung)
 const resetRateByEmail = new Map(); // email -> lastRequestMs
 const resetRateByIp = new Map();    // ip -> [timestampsMs]
+
+function pruneResetRateMaps(now = Date.now()) {
+    for (const [k, ts] of resetRateByEmail.entries()) {
+        if (now - ts >= 60 * 1000) resetRateByEmail.delete(k);
+    }
+    for (const [k, list] of resetRateByIp.entries()) {
+        const recent = (Array.isArray(list) ? list : []).filter(ts => now - ts < 15 * 60 * 1000);
+        if (recent.length === 0) resetRateByIp.delete(k);
+        else resetRateByIp.set(k, recent);
+    }
+}
 
 function sha256Hex(value) {
     return crypto.createHash('sha256').update(String(value || '')).digest('hex');
@@ -1083,6 +1333,9 @@ app.post('/api/auth/forgot-password', async (req, res) => {
         }
 
         const now = Date.now();
+        if (resetRateByEmail.size > 500 || resetRateByIp.size > 500) {
+            pruneResetRateMaps(now);
+        }
         const lastForEmail = resetRateByEmail.get(cleanEmail) || 0;
         if (now - lastForEmail < 60 * 1000) {
             return res.status(429).json({ error: 'Bitte warte kurz (60 Sekunden), bevor du einen neuen Code anforderst.' });
@@ -1174,11 +1427,11 @@ app.post('/api/auth/reset-password', async (req, res) => {
             return res.status(400).json({ error: 'Ungültiger oder abgelaufener Code.' });
         }
 
-        if (user.passHash && nextHash === user.passHash) {
+        if (user.passHash && verifyPasswordServer({ passHash: nextHash }, user.passHash).valid) {
             return res.status(400).json({ error: 'Das neue Passwort darf nicht dem aktuellen Passwort entsprechen.' });
         }
 
-        await completePasswordReset(cleanEmail, nextHash);
+        await completePasswordReset(cleanEmail, hashPasswordServer(nextHash));
         res.json({ success: true });
     } catch (err) {
         console.error('Reset-Password-Fehler:', err);
@@ -1228,12 +1481,11 @@ function isAdventSeason(dayKey) {
     return isAdventSunday(dayKey);
 }
 
-app.get('/api/user/advent-status', async (req, res) => {
+app.get('/api/user/advent-status', requireAuth, async (req, res) => {
     try {
-        const email = String(req.query.email || '').trim().toLowerCase();
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
-        const user = await getUserByEmail(email);
-        if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        const user = req.authDbUser;
         const dayKey = getAdventDayKey();
         const active = isAdventSeason(dayKey);
         const claimed = String(user.adventClaimDate || '').trim() === dayKey;
@@ -1250,10 +1502,10 @@ app.get('/api/user/advent-status', async (req, res) => {
     }
 });
 
-app.post('/api/user/advent-claim', async (req, res) => {
+app.post('/api/user/advent-claim', requireAuth, async (req, res) => {
     try {
-        const email = String((req.body && req.body.email) || '').trim().toLowerCase();
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const email = String((req.body && req.body.email) || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const dayKey = getAdventDayKey();
         if (!isAdventSeason(dayKey)) {
             return res.status(400).json({ error: 'Außerhalb der Adventszeit.', active: false });
@@ -1276,12 +1528,11 @@ function isHeiligabendSpecial(dayKey) {
     return String(dayKey || '').trim() === '2026-12-24';
 }
 
-app.get('/api/user/heiligabend-status', async (req, res) => {
+app.get('/api/user/heiligabend-status', requireAuth, async (req, res) => {
     try {
-        const email = String(req.query.email || '').trim().toLowerCase();
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
-        const user = await getUserByEmail(email);
-        if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        const user = req.authDbUser;
         const dayKey = getAdventDayKey();
         const active = isHeiligabendSpecial(dayKey);
         const claimed = String(user.heiligabendClaimDate || '').trim() === '2026-12-24';
@@ -1301,10 +1552,10 @@ app.get('/api/user/heiligabend-status', async (req, res) => {
     }
 });
 
-app.post('/api/user/heiligabend-claim', async (req, res) => {
+app.post('/api/user/heiligabend-claim', requireAuth, async (req, res) => {
     try {
-        const email = String((req.body && req.body.email) || '').trim().toLowerCase();
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const email = String((req.body && req.body.email) || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const dayKey = getAdventDayKey();
         if (!isHeiligabendSpecial(dayKey)) {
             return res.status(400).json({ error: 'Nur am 24.12.2026 verfügbar.', active: false });
@@ -1346,12 +1597,11 @@ app.post('/api/user/heiligabend-claim', async (req, res) => {
 });
 
 // --- Monats- & Jahresrückblick (jeweils einmalig beim ersten Login ab dem 1. des Monats bzw. ab 1.1.) ---
-app.get('/api/user/recap-status', async (req, res) => {
+app.get('/api/user/recap-status', requireAuth, async (req, res) => {
     try {
-        const email = String(req.query.email || '').trim().toLowerCase();
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
-        const user = await getUserByEmail(email);
-        if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        const user = req.authDbUser;
 
         const parts = getBerlinDateParts();
         let createdDate = user.createdAt ? new Date(user.createdAt) : null;
@@ -1386,10 +1636,10 @@ app.get('/api/user/recap-status', async (req, res) => {
     }
 });
 
-app.get('/api/user/recap', async (req, res) => {
+app.get('/api/user/recap', requireAuth, async (req, res) => {
     try {
-        const email = String(req.query.email || '').trim().toLowerCase();
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const type = req.query.type === 'year' ? 'year' : 'month';
         const period = String(req.query.period || '').trim();
         if (period && type === 'month' && !/^\d{4}-\d{2}$/.test(period)) {
@@ -1406,12 +1656,13 @@ app.get('/api/user/recap', async (req, res) => {
     }
 });
 
-app.post('/api/user/recap/seen', async (req, res) => {
+app.post('/api/user/recap/seen', requireAuth, async (req, res) => {
     try {
-        const email = String((req.body && req.body.email) || '').trim().toLowerCase();
+        const email = String((req.body && req.body.email) || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const type = (req.body && req.body.type) === 'year' ? 'year' : 'month';
         const periodKey = String((req.body && req.body.periodKey) || '').trim();
-        if (!email || !periodKey) return res.status(400).json({ error: 'E-Mail und Zeitraum erforderlich.' });
+        if (!periodKey) return res.status(400).json({ error: 'Zeitraum erforderlich.' });
         await markRecapSeen(email, type, periodKey);
         res.json({ success: true, type, periodKey });
     } catch (err) {
@@ -1419,12 +1670,11 @@ app.post('/api/user/recap/seen', async (req, res) => {
     }
 });
 
-app.post('/api/user/track-ip', async (req, res) => {
+app.post('/api/user/track-ip', requireAuth, async (req, res) => {
     try {
-        const email = String((req.body && req.body.email) || '').trim().toLowerCase();
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
-        const user = await getUserByEmail(email);
-        if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        const email = String((req.body && req.body.email) || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        const user = req.authDbUser;
         const ip = getClientIp(req);
         if (ip) {
             await updateUserLastIp(email, ip);
@@ -1446,11 +1696,11 @@ app.post('/api/user/track-ip', async (req, res) => {
     }
 });
 
-app.get('/api/user/profile', async (req, res) => {
+app.get('/api/user/profile', requireAuth, async (req, res) => {
     try {
-        const email = req.query.email;
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
-        const user = await getUserByEmail(email);
+        const targetEmail = String(req.query.email || req.authUser.email).trim().toLowerCase();
+        if (!targetEmail) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const user = targetEmail === req.authUser.email ? req.authDbUser : await getUserByEmail(targetEmail);
         if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
         const clean = String(user.email || '').trim().toLowerCase();
         const liveOnline = userSockets.has(clean);
@@ -1458,22 +1708,26 @@ app.get('/api/user/profile', async (req, res) => {
         const effectiveStatus = !liveOnline ? 'offline' : storedStatus;
         user.isOnline = liveOnline && effectiveStatus !== 'offline';
         user.presenceStatus = effectiveStatus;
-        res.json(stripSensitiveUserFields(user));
+
+        const isSelf = clean === req.authUser.email;
+        const isPrivileged = isAdminOrMaster(req.authDbUser.role, req.authUser.email);
+        res.json((isSelf || isPrivileged) ? stripSensitiveUserFields(user) : toPublicProfileFields(user));
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
 // Atomares Tracking der Runden-/Lobby-Spielzeit (inkl. sendBeacon/keepalive)
-app.post('/api/user/record-playtime', async (req, res) => {
+app.post('/api/user/record-playtime', requireAuth, async (req, res) => {
     try {
         let body = req.body;
         if (typeof body === 'string') {
             try { body = JSON.parse(body); } catch (_) { body = {}; }
         }
-        const email = String((body && body.email) || '').trim().toLowerCase();
+        const email = String((body && body.email) || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const elapsedSeconds = Number(body && body.elapsedSeconds);
-        if (!email || !Number.isFinite(elapsedSeconds) || elapsedSeconds < 1) {
+        if (!Number.isFinite(elapsedSeconds) || elapsedSeconds < 1) {
             return res.status(400).json({ error: 'Ungültige Spielzeitdaten.' });
         }
         const result = await recordUserPlayTime(email, elapsedSeconds);
@@ -1493,92 +1747,90 @@ app.post('/api/user/record-playtime', async (req, res) => {
 });
 
 // Beacon / Unload Offline-Endpoint
-app.post('/api/user/offline', async (req, res) => {
+app.post('/api/user/offline', requireAuth, async (req, res) => {
     try {
-        let email = '';
+        let email = req.authUser.email;
         let socketId = '';
         if (typeof req.body === 'string') {
             try {
                 const parsed = JSON.parse(req.body);
-                email = parsed.email || '';
+                if (parsed.email) email = String(parsed.email).trim().toLowerCase();
                 socketId = parsed.socketId || '';
             } catch (_) {}
         } else if (req.body && typeof req.body === 'object') {
-            email = req.body.email || '';
+            if (req.body.email) email = String(req.body.email).trim().toLowerCase();
             socketId = req.body.socketId || '';
         }
-        if (email) {
-            const clean = String(email).trim().toLowerCase();
-            const cleanSocketId = String(socketId || '').trim();
-            const sockets = userSockets.get(clean);
+        if (email !== req.authUser.email) {
+            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        }
+        const clean = req.authUser.email;
+        const cleanSocketId = String(socketId || '').trim();
+        const sockets = userSockets.get(clean);
 
-            // Nur den explizit meldenden Socket (beim Schließen/Unload) entfernen, NIEMALS aktive Sockets anderer/neuer Tabs killen!
-            if (sockets) {
-                if (cleanSocketId && sockets.has(cleanSocketId)) {
-                    sockets.delete(cleanSocketId);
-                    socketUsers.delete(cleanSocketId);
-                    const closingSocket = io.sockets.sockets.get(cleanSocketId);
-                    if (closingSocket && closingSocket.connected) {
-                        closingSocket.disconnect(false);
-                    }
-                }
-                for (const sId of Array.from(sockets)) {
-                    const s = io.sockets.sockets.get(sId);
-                    if (!s || !s.connected) {
-                        sockets.delete(sId);
-                        socketUsers.delete(sId);
-                    }
-                }
-                if (sockets.size === 0) {
-                    userSockets.delete(clean);
+        if (sockets) {
+            if (cleanSocketId && sockets.has(cleanSocketId)) {
+                sockets.delete(cleanSocketId);
+                socketUsers.delete(cleanSocketId);
+                const closingSocket = io.sockets.sockets.get(cleanSocketId);
+                if (closingSocket && closingSocket.connected) {
+                    closingSocket.disconnect(false);
                 }
             }
-
-            // Wenn noch mindestens ein aktiver Socket existiert (z. B. Reload oder zweiter Tab), bleibt der User online!
-            if (userSockets.has(clean) && userSockets.get(clean).size > 0) {
-                return res.json({ success: true, stillOnline: true });
-            }
-
-            // Prüfen, ob der Nutzer Mitglied einer aktiven Spielrunde/Lobby ist
-            let inActiveLobby = false;
-            let currentLobbyCode = '';
-            for (const [code, l] of activeLobbies.entries()) {
-                if (
-                    (l.hostEmail && l.hostEmail.toLowerCase() === clean) ||
-                    (l.players && l.players.some(p => p.email && p.email.toLowerCase() === clean)) ||
-                    (l.spectators && l.spectators.some(s => s.email && s.email.toLowerCase() === clean))
-                ) {
-                    inActiveLobby = true;
-                    currentLobbyCode = code;
-                    break;
+            for (const sId of Array.from(sockets)) {
+                const s = io.sockets.sockets.get(sId);
+                if (!s || !s.connected) {
+                    sockets.delete(sId);
+                    socketUsers.delete(sId);
                 }
             }
-
-            if (!inActiveLobby) {
-                const userRow = await dbGet('SELECT currentLobby FROM users WHERE email = ?', [clean]).catch(() => null);
-                if (userRow && userRow.currentLobby) {
-                    inActiveLobby = true;
-                    currentLobbyCode = userRow.currentLobby;
-                }
+            if (sockets.size === 0) {
+                userSockets.delete(clean);
             }
+        }
 
-            if (inActiveLobby) {
-                await setOnlineStatus(clean, false, currentLobbyCode);
-                io.emit('social:presence', {
-                    email: clean,
-                    isOnline: false,
-                    presenceStatus: 'offline',
-                    currentLobby: currentLobbyCode
-                });
-            } else {
-                await setOnlineStatus(clean, false, '');
-                io.emit('social:presence', {
-                    email: clean,
-                    isOnline: false,
-                    presenceStatus: 'offline',
-                    currentLobby: ''
-                });
+        if (userSockets.has(clean) && userSockets.get(clean).size > 0) {
+            return res.json({ success: true, stillOnline: true });
+        }
+
+        let inActiveLobby = false;
+        let currentLobbyCode = '';
+        for (const [code, l] of activeLobbies.entries()) {
+            if (
+                (l.hostEmail && l.hostEmail.toLowerCase() === clean) ||
+                (l.players && l.players.some(p => p.email && p.email.toLowerCase() === clean)) ||
+                (l.spectators && l.spectators.some(s => s.email && s.email.toLowerCase() === clean))
+            ) {
+                inActiveLobby = true;
+                currentLobbyCode = code;
+                break;
             }
+        }
+
+        if (!inActiveLobby) {
+            const userRow = await dbGet('SELECT currentLobby FROM users WHERE email = ?', [clean]).catch(() => null);
+            if (userRow && userRow.currentLobby) {
+                inActiveLobby = true;
+                currentLobbyCode = userRow.currentLobby;
+            }
+        }
+
+        if (inActiveLobby) {
+            await setOnlineStatus(clean, false, currentLobbyCode);
+            io.emit('social:presence', {
+                email: clean,
+                isOnline: false,
+                presenceStatus: 'offline',
+                currentLobby: currentLobbyCode
+            });
+        } else {
+            await setOnlineStatus(clean, false, '');
+            io.emit('social:presence', {
+                email: clean,
+                isOnline: false,
+                presenceStatus: 'offline',
+                currentLobby: ''
+            });
         }
         res.json({ success: true });
     } catch (_) {
@@ -1586,16 +1838,27 @@ app.post('/api/user/offline', async (req, res) => {
     }
 });
 
-app.put('/api/user/profile', async (req, res) => {
+app.put('/api/user/profile', requireAuth, async (req, res) => {
     try {
-        const { email, ...data } = req.body;
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
-        const cleanEmail = String(email).trim().toLowerCase();
-        const user = await getUserByEmail(cleanEmail);
-        if (!user) {
-            return res.status(404).json({ error: 'Benutzerkonto nicht gefunden.' });
+        const { email, ...rawBody } = req.body || {};
+        const cleanEmail = String(email || req.authUser.email).trim().toLowerCase();
+        if (cleanEmail !== req.authUser.email) {
+            return res.status(403).json({ error: 'Du kannst nur dein eigenes Profil bearbeiten.' });
         }
-        const updated = await updateUserProfile(cleanEmail, data);
+        // Privilegierte und fremde Felder strikt verwerfen (kein Rollen-/Passwort-/Ban-/Freundes-Mass-Assignment)
+        const disallowedKeys = new Set([
+            'role', 'passHash', 'pass', 'banned', 'banReason', 'bannedAt', 'bannedBy',
+            'warnCount', 'warnNotes', 'emailVerified', 'verificationCode', 'verificationExpires',
+            'verificationAttempts', 'resetCode', 'resetExpires', 'resetAttempts',
+            'friendsToAdd', 'friendsToRemove', 'friends', 'lastIp', 'adventClaimDate', 'heiligabendClaimDate'
+        ]);
+        const safePatch = {};
+        for (const [k, v] of Object.entries(rawBody)) {
+            if (!disallowedKeys.has(k) && v !== undefined) {
+                safePatch[k] = v;
+            }
+        }
+        const updated = await updateUserProfile(cleanEmail, safePatch);
         res.json({ success: true, user: stripSensitiveUserFields(updated), needsVerification: updated && !updated.emailVerified });
     } catch (err) {
         console.error('Update-Fehler:', err);
@@ -1603,7 +1866,7 @@ app.put('/api/user/profile', async (req, res) => {
     }
 });
 
-app.get('/api/users/online', async (req, res) => {
+app.get('/api/users/online', requireAuth, async (req, res) => {
     try {
         const onlineEmails = Array.from(userSockets.keys());
         const users = [];
@@ -1614,7 +1877,7 @@ app.get('/api/users/online', async (req, res) => {
                 // Manuell offline: nicht in der Online-Liste
                 if (status === 'offline') continue;
                 users.push({
-                    ...stripSensitiveUserFields(u),
+                    ...toPublicProfileFields(u),
                     isOnline: true,
                     presenceStatus: status
                 });
@@ -1626,7 +1889,7 @@ app.get('/api/users/online', async (req, res) => {
     }
 });
 
-app.get('/api/users/search', async (req, res) => {
+app.get('/api/users/search', requireAuth, async (req, res) => {
     try {
         const q = req.query.q || '';
         const users = await searchUsers(q);
@@ -1647,8 +1910,8 @@ app.get('/api/users/search', async (req, res) => {
     }
 });
 
-// Öffentliche Rangliste (Coins / Monats-Coins / XP) – für alle eingeloggten Nutzer
-app.get('/api/leaderboard', async (req, res) => {
+// Rangliste (Coins / Monats-Coins / XP) – für alle eingeloggten Nutzer
+app.get('/api/leaderboard', requireAuth, async (req, res) => {
     try {
         const users = await getLeaderboardUsers();
         res.json(users);
@@ -1659,10 +1922,10 @@ app.get('/api/leaderboard', async (req, res) => {
 });
 
 // 2. Freunde & Social
-app.get('/api/social/friends', async (req, res) => {
+app.get('/api/social/friends', requireAuth, async (req, res) => {
     try {
-        const email = req.query.email;
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const friends = await getFriends(email);
         const enriched = friends.map(f => {
             const live = userSockets.has(f.email);
@@ -1680,10 +1943,10 @@ app.get('/api/social/friends', async (req, res) => {
     }
 });
 
-app.get('/api/social/requests', async (req, res) => {
+app.get('/api/social/requests', requireAuth, async (req, res) => {
     try {
-        const email = req.query.email;
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const requests = await getFriendRequests(email);
         res.json(requests);
     } catch (err) {
@@ -1691,11 +1954,13 @@ app.get('/api/social/requests', async (req, res) => {
     }
 });
 
-app.post('/api/social/friend-request', async (req, res) => {
+app.post('/api/social/friend-request', requireAuth, async (req, res) => {
     try {
-        const { fromEmail, fromName, toEmail } = req.body;
-        if (!fromEmail || !toEmail) return res.status(400).json({ error: 'Parameter unvollständig.' });
-        const result = await createFriendRequest(fromEmail, fromName, toEmail);
+        const { fromEmail, fromName, toEmail } = req.body || {};
+        const cleanFrom = String(fromEmail || req.authUser.email).trim().toLowerCase();
+        if (cleanFrom !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        if (!toEmail) return res.status(400).json({ error: 'Parameter unvollständig.' });
+        const result = await createFriendRequest(cleanFrom, fromName || req.authDbUser.name || '', toEmail);
         if (!result) return res.status(400).json({ error: 'Anfrage nicht möglich.' });
         if (result.alreadyFriends) return res.json({ alreadyFriends: true });
 
@@ -1706,15 +1971,15 @@ app.post('/api/social/friend-request', async (req, res) => {
         if (!isUserActiveInApp(toEmail)) {
             sendWebPushNotification(toEmail, {
                 title: '👥 Neue Freundschaftsanfrage',
-                body: `${fromName || 'Ein Spieler'} möchte dich als Freund hinzufügen.`,
+                body: `${fromName || req.authDbUser.name || 'Ein Spieler'} möchte dich als Freund hinzufügen.`,
                 icon: './icon-192.png',
                 badge: './favicon-48.png',
-                tag: `friend-req-${result.id || String(fromEmail).trim().toLowerCase()}`,
+                tag: `friend-req-${result.id || cleanFrom}`,
                 data: {
                     url: './',
                     type: 'friend_request',
-                    fromEmail: String(fromEmail).trim().toLowerCase(),
-                    fromName: fromName || ''
+                    fromEmail: cleanFrom,
+                    fromName: fromName || req.authDbUser.name || ''
                 }
             }).catch(() => {});
         }
@@ -1725,14 +1990,23 @@ app.post('/api/social/friend-request', async (req, res) => {
     }
 });
 
-app.post('/api/social/accept-request', async (req, res) => {
+app.post('/api/social/accept-request', requireAuth, async (req, res) => {
     try {
-        const { reqId, userEmail, friendEmail } = req.body;
-        await addFriendPair(userEmail, friendEmail);
+        const { reqId, userEmail, friendEmail } = req.body || {};
+        const cleanUser = String(userEmail || req.authUser.email).trim().toLowerCase();
+        if (cleanUser !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        if (!friendEmail) return res.status(400).json({ error: 'friendEmail erforderlich.' });
+        if (reqId) {
+            const reqRow = await dbGet('SELECT fromEmail, toEmail FROM friend_requests WHERE id = ?', [reqId]);
+            if (reqRow && String(reqRow.toEmail || '').trim().toLowerCase() !== cleanUser) {
+                return res.status(403).json({ error: 'Zugriff verweigert.' });
+            }
+        }
+        await addFriendPair(cleanUser, friendEmail);
         if (reqId) await deleteFriendRequest(reqId);
 
         // Echtzeit-Update an beide Freunde
-        emitToUser(userEmail, 'social:friends_updated');
+        emitToUser(cleanUser, 'social:friends_updated');
         emitToUser(friendEmail, 'social:friends_updated');
 
         res.json({ success: true });
@@ -1741,21 +2015,33 @@ app.post('/api/social/accept-request', async (req, res) => {
     }
 });
 
-app.post('/api/social/decline-request', async (req, res) => {
+app.post('/api/social/decline-request', requireAuth, async (req, res) => {
     try {
-        const { reqId } = req.body;
-        if (reqId) await deleteFriendRequest(reqId);
+        const { reqId } = req.body || {};
+        if (reqId) {
+            const reqRow = await dbGet('SELECT fromEmail, toEmail FROM friend_requests WHERE id = ?', [reqId]);
+            if (reqRow) {
+                const from = String(reqRow.fromEmail || '').trim().toLowerCase();
+                const to = String(reqRow.toEmail || '').trim().toLowerCase();
+                if (req.authUser.email !== to && req.authUser.email !== from) {
+                    return res.status(403).json({ error: 'Zugriff verweigert.' });
+                }
+                await deleteFriendRequest(reqId);
+            }
+        }
         res.json({ success: true });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-app.post('/api/social/remove-friend', async (req, res) => {
+app.post('/api/social/remove-friend', requireAuth, async (req, res) => {
     try {
-        const { userEmail, friendEmail } = req.body;
-        await removeFriendPair(userEmail, friendEmail);
-        emitToUser(userEmail, 'social:friends_updated');
+        const { userEmail, friendEmail } = req.body || {};
+        const cleanUser = String(userEmail || req.authUser.email).trim().toLowerCase();
+        if (cleanUser !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        await removeFriendPair(cleanUser, friendEmail);
+        emitToUser(cleanUser, 'social:friends_updated');
         emitToUser(friendEmail, 'social:friends_updated');
         res.json({ success: true });
     } catch (err) {
@@ -1764,10 +2050,10 @@ app.post('/api/social/remove-friend', async (req, res) => {
 });
 
 // 3. Game Invites
-app.get('/api/social/invites', async (req, res) => {
+app.get('/api/social/invites', requireAuth, async (req, res) => {
     try {
-        const email = req.query.email;
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const invites = await getInvites(email);
         res.json(invites);
     } catch (err) {
@@ -1775,12 +2061,13 @@ app.get('/api/social/invites', async (req, res) => {
     }
 });
 
-app.post('/api/social/invite', async (req, res) => {
+app.post('/api/social/invite', requireAuth, async (req, res) => {
     try {
-        const { fromEmail, fromName, toEmail, lobbyCode } = req.body;
-        if (!fromEmail || !toEmail || !lobbyCode) return res.status(400).json({ error: 'Parameter unvollständig.' });
+        const { fromEmail, fromName, toEmail, lobbyCode } = req.body || {};
+        const cleanFrom = String(fromEmail || req.authUser.email).trim().toLowerCase();
+        if (cleanFrom !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        if (!toEmail || !lobbyCode) return res.status(400).json({ error: 'Parameter unvollständig.' });
 
-        const cleanFrom = String(fromEmail).trim().toLowerCase();
         const cleanTo = String(toEmail).trim().toLowerCase();
         const target = await getUserByEmail(cleanTo);
         if (!target) return res.status(404).json({ error: 'Zielbenutzer nicht gefunden.' });
@@ -1792,7 +2079,8 @@ app.post('/api/social/invite', async (req, res) => {
             });
         }
 
-        const inv = await createInvite(cleanFrom, fromName, cleanTo, lobbyCode);
+        const senderName = fromName || req.authDbUser.name || '';
+        const inv = await createInvite(cleanFrom, senderName, cleanTo, lobbyCode);
 
         // 1. Push via WebSocket (Echtzeit-Zustellung falls online)
         emitToUser(cleanTo, 'social:invite_received', inv);
@@ -1801,7 +2089,7 @@ app.post('/api/social/invite', async (req, res) => {
         if (!isUserActiveInApp(cleanTo)) {
             sendWebPushNotification(cleanTo, {
                 title: 'Lobby-Einladung 🎮',
-                body: `${fromName || 'Ein Spieler'} hat dich in die Lobby ${String(lobbyCode).toUpperCase()} eingeladen!`,
+                body: `${senderName || 'Ein Spieler'} hat dich in die Lobby ${String(lobbyCode).toUpperCase()} eingeladen!`,
                 icon: './icon-192.png',
                 badge: './favicon-48.png',
                 tag: `invite-${inv.id}`,
@@ -1820,14 +2108,14 @@ app.post('/api/social/invite', async (req, res) => {
 });
 
 // Presence-Status manuell setzen (Profil)
-app.put('/api/user/presence', async (req, res) => {
+app.put('/api/user/presence', requireAuth, async (req, res) => {
     try {
         const { email, presenceStatus } = req.body || {};
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const clean = String(email || req.authUser.email).trim().toLowerCase();
+        if (clean !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const status = normalizePresenceStatus(presenceStatus);
-        const user = await setPresenceStatus(email, status);
+        const user = await setPresenceStatus(clean, status);
         if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
-        const clean = String(email).trim().toLowerCase();
         const liveOnline = userSockets.has(clean);
         // Effektiver Status: ohne Socket immer offline; mit Socket der gewählte Status
         const effective = !liveOnline && status !== 'offline' ? 'offline' : status;
@@ -1838,15 +2126,23 @@ app.put('/api/user/presence', async (req, res) => {
             presenceStatus: effective,
             currentLobby: user.currentLobby || ''
         });
-        res.json({ success: true, presenceStatus: status, effectiveStatus: effective, isOnline, user });
+        res.json({ success: true, presenceStatus: status, effectiveStatus: effective, isOnline, user: stripSensitiveUserFields(user) });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-app.delete('/api/social/invite/:id', async (req, res) => {
+app.delete('/api/social/invite/:id', requireAuth, async (req, res) => {
     try {
-        await deleteInvite(req.params.id);
+        const invRow = await dbGet('SELECT fromEmail, toEmail FROM invites WHERE id = ?', [Number(req.params.id)]);
+        if (invRow) {
+            const from = String(invRow.fromEmail || '').trim().toLowerCase();
+            const to = String(invRow.toEmail || '').trim().toLowerCase();
+            if (req.authUser.email !== to && req.authUser.email !== from && !req.authUser.isMaster) {
+                return res.status(403).json({ error: 'Zugriff verweigert.' });
+            }
+            await deleteInvite(req.params.id);
+        }
         res.json({ success: true });
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -1854,26 +2150,31 @@ app.delete('/api/social/invite/:id', async (req, res) => {
 });
 
 // 4. Direktnachrichten (1-on-1 Chat)
-app.get('/api/dm/history', async (req, res) => {
+app.get('/api/dm/history', requireAuth, async (req, res) => {
     try {
         const { me, other, limit } = req.query;
-        if (!me || !other) return res.status(400).json({ error: 'me und other erforderlich.' });
-        const messages = await getDirectMessages(me, other, parseInt(limit, 10) || 50);
+        const cleanMe = String(me || req.authUser.email).trim().toLowerCase();
+        if (cleanMe !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        if (!other) return res.status(400).json({ error: 'me und other erforderlich.' });
+        const messages = await getDirectMessages(cleanMe, other, parseInt(limit, 10) || 50);
         res.json(messages);
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-app.post('/api/dm/send', async (req, res) => {
+app.post('/api/dm/send', requireAuth, async (req, res) => {
     try {
-        const { fromEmail, fromName, toEmail, text } = req.body;
-        if (!fromEmail || !toEmail || !text) return res.status(400).json({ error: 'Parameter unvollständig.' });
-        const msg = await saveDirectMessage(fromEmail, fromName, toEmail, text);
+        const { fromEmail, fromName, toEmail, text } = req.body || {};
+        const cleanFrom = String(fromEmail || req.authUser.email).trim().toLowerCase();
+        if (cleanFrom !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        if (!toEmail || !text) return res.status(400).json({ error: 'Parameter unvollständig.' });
+        const senderName = fromName || req.authDbUser.name || '';
+        const msg = await saveDirectMessage(cleanFrom, senderName, toEmail, text);
 
         // 1. Sofortige Echtzeit-Auslieferung via WebSocket
         emitToUser(toEmail, 'dm:incoming', msg);
-        emitToUser(fromEmail, 'dm:incoming', msg);
+        emitToUser(cleanFrom, 'dm:incoming', msg);
 
         // 2. Web Push an Empfänger senden (weckt Smartphone im Standby/Hintergrund auf)
         // WICHTIG: Wenn der Empfänger aktuell mit sichtbarer App im Vordergrund aktiv ist, KEIN System-Web-Push!
@@ -1881,15 +2182,15 @@ app.post('/api/dm/send', async (req, res) => {
         const recipientIsActive = isUserActiveInApp(toEmail);
         if (!recipientIsActive) {
             sendWebPushNotification(toEmail, {
-                title: `💬 ${fromName || 'Neue Nachricht'}`,
+                title: `💬 ${senderName || 'Neue Nachricht'}`,
                 body: String(text).slice(0, 100),
                 icon: './icon-192.png',
                 badge: './favicon-48.png',
-                tag: `dm-${String(fromEmail).toLowerCase()}`,
+                tag: `dm-${cleanFrom}`,
                 data: {
                     url: './',
-                    fromEmail: String(fromEmail).toLowerCase(),
-                    fromName: fromName || 'Spieler'
+                    fromEmail: cleanFrom,
+                    fromName: senderName || 'Spieler'
                 }
             }).catch(e => console.warn('Push-Benachrichtigung fehlgeschlagen:', e.message));
         }
@@ -1900,20 +2201,22 @@ app.post('/api/dm/send', async (req, res) => {
     }
 });
 
-app.post('/api/dm/mark-read', async (req, res) => {
+app.post('/api/dm/mark-read', requireAuth, async (req, res) => {
     try {
-        const { me, other } = req.body;
-        if (me && other) await markDirectMessagesRead(me, other);
+        const { me, other } = req.body || {};
+        const cleanMe = String(me || req.authUser.email).trim().toLowerCase();
+        if (cleanMe !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        if (other) await markDirectMessagesRead(cleanMe, other);
         res.json({ success: true });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-app.get('/api/dm/conversations', async (req, res) => {
+app.get('/api/dm/conversations', requireAuth, async (req, res) => {
     try {
-        const email = req.query.email;
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const list = await getDmConversations(email);
         const enriched = list.map(c => ({
             ...c,
@@ -1925,10 +2228,10 @@ app.get('/api/dm/conversations', async (req, res) => {
     }
 });
 
-app.get('/api/dm/unread-count', async (req, res) => {
+app.get('/api/dm/unread-count', requireAuth, async (req, res) => {
     try {
-        const email = req.query.email;
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const count = await getUnreadDmCount(email);
         res.json({ unread: count });
     } catch (err) {
@@ -1946,23 +2249,31 @@ app.get('/api/push/public-key', async (req, res) => {
     }
 });
 
-app.post('/api/push/subscribe', async (req, res) => {
+app.post('/api/push/subscribe', requireAuth, async (req, res) => {
     try {
-        const { email, subscription } = req.body;
-        if (!email || !subscription || !subscription.endpoint) {
+        const { email, subscription } = req.body || {};
+        const cleanEmail = String(email || req.authUser.email).trim().toLowerCase();
+        if (cleanEmail !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        if (!subscription || !subscription.endpoint) {
             return res.status(400).json({ error: 'Ungültige Subscription-Daten.' });
         }
-        await savePushSubscription(email, subscription);
+        await savePushSubscription(cleanEmail, subscription);
         res.json({ success: true });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-app.post('/api/push/unsubscribe', async (req, res) => {
+app.post('/api/push/unsubscribe', requireAuth, async (req, res) => {
     try {
-        const { endpoint } = req.body;
-        if (endpoint) await deletePushSubscription(endpoint);
+        const { endpoint } = req.body || {};
+        if (endpoint) {
+            const subRow = await dbGet('SELECT email FROM push_subscriptions WHERE endpoint = ?', [endpoint]);
+            if (subRow && String(subRow.email || '').trim().toLowerCase() !== req.authUser.email && !req.authUser.isMaster) {
+                return res.status(403).json({ error: 'Zugriff verweigert.' });
+            }
+            await deletePushSubscription(endpoint);
+        }
         res.json({ success: true });
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -1970,10 +2281,12 @@ app.post('/api/push/unsubscribe', async (req, res) => {
 });
 
 // 5. Feedback
-app.post('/api/feedback', async (req, res) => {
+app.post('/api/feedback', requireAuth, async (req, res) => {
     try {
-        const { email, name, type, text, errorCode, analysis, meta, author } = req.body;
-        if (!email || !text) return res.status(400).json({ error: 'E-Mail und Text erforderlich.' });
+        const { email, name, type, text, errorCode, analysis, meta, author } = req.body || {};
+        const userClean = String(email || req.authUser.email).trim().toLowerCase();
+        if (userClean !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        if (!text) return res.status(400).json({ error: 'E-Mail und Text erforderlich.' });
 
         let metaObj = {};
         if (typeof meta === 'string') {
@@ -1983,7 +2296,6 @@ app.post('/api/feedback', async (req, res) => {
         }
 
         // Kürzliche Serverfehler (letzte 15 Min bzw. passend zur E-Mail) korrelieren und anhängen
-        const userClean = String(email).trim().toLowerCase();
         const now = Date.now();
         const correlatedServerErrors = recentServerErrors.filter(e => {
             const isRecent = (now - e.at) < 15 * 60 * 1000;
@@ -2013,8 +2325,8 @@ app.post('/api/feedback', async (req, res) => {
         }
 
         const result = await saveFeedback(
-            email,
-            name || author || '',
+            userClean,
+            name || author || req.authDbUser.name || '',
             type,
             text,
             { errorCode, analysis, meta: metaObj }
@@ -2030,20 +2342,15 @@ app.post('/api/feedback', async (req, res) => {
             status: 500,
             error: err.message,
             stack: err.stack,
-            email: req.body?.email
+            email: req.authUser?.email || req.body?.email
         });
         res.status(500).json({ error: err.message });
     }
 });
 
 // 6. Admin Panel
-app.get('/api/admin/status', async (req, res) => {
+app.get('/api/admin/status', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const requester = req.query.requester;
-        const u = await getUserByEmail(requester);
-        if (!u || !isAdminOrMaster(u.role, requester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
         try { await purgeOldIpHistory(14); } catch (_) {}
         const started = typeof SERVER_STARTED_AT !== 'undefined' ? SERVER_STARTED_AT : new Date(Date.now() - process.uptime() * 1000);
         res.json({
@@ -2074,13 +2381,8 @@ function formatUptime(sec) {
     return m + 'm ' + s + 's';
 }
 
-app.get('/api/admin/global-averages', async (req, res) => {
+app.get('/api/admin/global-averages', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const requester = req.query.requester;
-        const u = await getUserByEmail(requester);
-        if (!u || !isAdminOrMaster(u.role, requester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert. Nur für Admins & Master.' });
-        }
         const snapshot = await getOrComputeDailyGlobalAverages(false);
         res.json(snapshot);
     } catch (err) {
@@ -2088,13 +2390,8 @@ app.get('/api/admin/global-averages', async (req, res) => {
     }
 });
 
-app.get('/api/admin/users', async (req, res) => {
+app.get('/api/admin/users', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const requester = req.query.requester;
-        const u = await getUserByEmail(requester);
-        if (!u || !isAdminOrMaster(u.role, requester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
         const users = await getAllUsers();
         const enriched = users.map(user => {
             const email = String(user.email || '').trim().toLowerCase();
@@ -2152,6 +2449,7 @@ app.get('/api/admin/users', async (req, res) => {
             delete u.pass;
             delete u.verificationCode;
             delete u.verificationExpires;
+            delete u.verificationAttempts;
             delete u.resetCode;
             delete u.resetExpires;
             delete u.resetAttempts;
@@ -2163,21 +2461,17 @@ app.get('/api/admin/users', async (req, res) => {
     }
 });
 
-app.put('/api/admin/user/role', async (req, res) => {
+app.put('/api/admin/user/role', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const { requester, email, role } = req.body;
-        const cleanRequester = String(requester || '').trim().toLowerCase();
+        const { email, role } = req.body || {};
+        const cleanRequester = req.authUser.email;
         const cleanEmail = String(email || '').trim().toLowerCase();
         const newRole = String(role || '').trim().toLowerCase();
-        const u = await getUserByEmail(cleanRequester);
-        if (!u || !isAdminOrMaster(u.role, cleanRequester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
         // Feste Master-E-Mails dürfen nie geändert werden
         if (isMasterEmail(cleanEmail)) {
             return res.status(403).json({ error: 'Feste Master-Accounts sind unveränderlich.' });
         }
-        const requesterIsMaster = isMasterEmail(cleanRequester) || String(u.role || '').toLowerCase() === 'master';
+        const requesterIsMaster = req.authUser.isMaster;
         // Admin darf nur user/moderator/admin setzen; Master darf zusätzlich master vergeben
         const allowed = requesterIsMaster
             ? ['user', 'moderator', 'admin', 'master']
@@ -2192,13 +2486,13 @@ app.put('/api/admin/user/role', async (req, res) => {
     }
 });
 
-app.delete('/api/admin/user', async (req, res) => {
+app.delete('/api/admin/user', requireAuth, async (req, res) => {
     try {
-        const cleanRequester = String(req.body?.requester || req.query?.requester || '').trim().toLowerCase();
+        const cleanRequester = req.authUser.email;
         const cleanTarget = String(req.body?.email || req.query?.email || '').trim().toLowerCase();
 
-        if (!cleanRequester || !cleanTarget) {
-            return res.status(400).json({ error: 'Fehlende Parameter (requester / email).' });
+        if (!cleanTarget) {
+            return res.status(400).json({ error: 'Fehlende Parameter (email).' });
         }
 
         // Feste Master-Accounts können niemals gelöscht werden (Schutz gegen versehentlichen Lockout)
@@ -2206,12 +2500,8 @@ app.delete('/api/admin/user', async (req, res) => {
             return res.status(403).json({ error: 'Feste Master-Accounts können nicht gelöscht werden.' });
         }
 
-        const reqUser = await getUserByEmail(cleanRequester);
-        const reqIsMaster = isMasterEmail(cleanRequester) || String(reqUser?.role || '').toLowerCase() === 'master';
-
-        if (!reqUser && !reqIsMaster) {
-            return res.status(403).json({ error: 'Anfragender Benutzer nicht gefunden.' });
-        }
+        const reqUser = req.authDbUser;
+        const reqIsMaster = req.authUser.isMaster;
 
         const isSelf = cleanRequester === cleanTarget;
         if (!isSelf) {
@@ -2247,6 +2537,9 @@ app.delete('/api/admin/user', async (req, res) => {
             userSockets.delete(cleanTarget);
         }
         broadcastPresence(cleanTarget, false, 'offline');
+        if (isSelf) {
+            clearSessionCookie(req, res);
+        }
 
         res.json({ success: true, message: 'Konto erfolgreich gelöscht.' });
     } catch (err) {
@@ -2256,24 +2549,20 @@ app.delete('/api/admin/user', async (req, res) => {
 
 
 // --- Admin: Warn / Ban / Unban ---
-app.post('/api/admin/user/warn', async (req, res) => {
+app.post('/api/admin/user/warn', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const { requester, email, note } = req.body || {};
-        const cleanRequester = String(requester || '').trim().toLowerCase();
+        const { email, note } = req.body || {};
+        const cleanRequester = req.authUser.email;
         const cleanEmail = String(email || '').trim().toLowerCase();
-        if (!cleanRequester || !cleanEmail) {
-            return res.status(400).json({ error: 'Requester und E-Mail erforderlich.' });
-        }
-        const u = await getUserByEmail(cleanRequester);
-        if (!u || !isAdminOrMaster(u.role, cleanRequester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        if (!cleanEmail) {
+            return res.status(400).json({ error: 'E-Mail erforderlich.' });
         }
         if (isMasterEmail(cleanEmail)) {
             return res.status(403).json({ error: 'Master-Account kann nicht verwarnt werden.' });
         }
         const target = await getUserByEmail(cleanEmail);
         if (!target) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
-        const reqIsMaster = isMasterEmail(cleanRequester) || String(u.role || '').toLowerCase() === 'master';
+        const reqIsMaster = req.authUser.isMaster;
         const targetIsAdmin = String(target.role || '').toLowerCase() === 'admin' || String(target.role || '').toLowerCase() === 'master';
         if (!reqIsMaster && targetIsAdmin) {
             return res.status(403).json({ error: 'Admins dürfen keine anderen Admins/Master verwarnen.' });
@@ -2285,17 +2574,13 @@ app.post('/api/admin/user/warn', async (req, res) => {
     }
 });
 
-app.post('/api/admin/user/ban', async (req, res) => {
+app.post('/api/admin/user/ban', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const { requester, email, reason, banIp: doBanIp } = req.body || {};
-        const cleanRequester = String(requester || '').trim().toLowerCase();
+        const { email, reason, banIp: doBanIp } = req.body || {};
+        const cleanRequester = req.authUser.email;
         const cleanEmail = String(email || '').trim().toLowerCase();
-        if (!cleanRequester || !cleanEmail) {
-            return res.status(400).json({ error: 'Requester und E-Mail erforderlich.' });
-        }
-        const u = await getUserByEmail(cleanRequester);
-        if (!u || !isAdminOrMaster(u.role, cleanRequester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        if (!cleanEmail) {
+            return res.status(400).json({ error: 'E-Mail erforderlich.' });
         }
         if (isMasterEmail(cleanEmail)) {
             return res.status(403).json({ error: 'Master-Account kann nicht gebannt werden.' });
@@ -2305,7 +2590,7 @@ app.post('/api/admin/user/ban', async (req, res) => {
         }
         const target = await getUserByEmail(cleanEmail);
         if (!target) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
-        const reqIsMaster = isMasterEmail(cleanRequester) || String(u.role || '').toLowerCase() === 'master';
+        const reqIsMaster = req.authUser.isMaster;
         const targetRole = String(target.role || '').toLowerCase();
         if (!reqIsMaster && (targetRole === 'admin' || targetRole === 'master')) {
             return res.status(403).json({ error: 'Admins dürfen keine anderen Admins/Master bannen.' });
@@ -2350,17 +2635,12 @@ app.post('/api/admin/user/ban', async (req, res) => {
     }
 });
 
-app.post('/api/admin/user/unban', async (req, res) => {
+app.post('/api/admin/user/unban', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const { requester, email, unbanIp: doUnbanIp } = req.body || {};
-        const cleanRequester = String(requester || '').trim().toLowerCase();
+        const { email, unbanIp: doUnbanIp } = req.body || {};
         const cleanEmail = String(email || '').trim().toLowerCase();
-        if (!cleanRequester || !cleanEmail) {
-            return res.status(400).json({ error: 'Requester und E-Mail erforderlich.' });
-        }
-        const u = await getUserByEmail(cleanRequester);
-        if (!u || !isAdminOrMaster(u.role, cleanRequester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
+        if (!cleanEmail) {
+            return res.status(400).json({ error: 'E-Mail erforderlich.' });
         }
         const alsoIp = doUnbanIp !== false;
         const updated = await unbanUser(cleanEmail, alsoIp);
@@ -2372,14 +2652,13 @@ app.post('/api/admin/user/unban', async (req, res) => {
 });
 
 // Master-only: XP an einen Benutzer vergeben (positiv oder negativ)
-app.post('/api/admin/user/grant-xp', async (req, res) => {
+app.post('/api/admin/user/grant-xp', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const { requester, email, amount } = req.body || {};
-        const cleanRequester = String(requester || '').trim().toLowerCase();
+        const { email, amount } = req.body || {};
         const cleanEmail = String(email || '').trim().toLowerCase();
         const delta = Math.trunc(Number(amount));
-        if (!cleanRequester || !cleanEmail) {
-            return res.status(400).json({ error: 'Requester und E-Mail erforderlich.' });
+        if (!cleanEmail) {
+            return res.status(400).json({ error: 'E-Mail erforderlich.' });
         }
         if (!Number.isFinite(delta) || delta === 0) {
             return res.status(400).json({ error: 'Gültiger XP-Betrag (ungleich 0) erforderlich.' });
@@ -2387,9 +2666,7 @@ app.post('/api/admin/user/grant-xp', async (req, res) => {
         if (Math.abs(delta) > 100000) {
             return res.status(400).json({ error: 'XP-Betrag zu groß (max. ±100000 pro Aktion).' });
         }
-        const u = await getUserByEmail(cleanRequester);
-        const reqIsMaster = isMasterEmail(cleanRequester) || String(u?.role || '').toLowerCase() === 'master';
-        if (!u || !reqIsMaster) {
+        if (!req.authUser.isMaster) {
             return res.status(403).json({ error: 'Nur Master-Accounts dürfen XP vergeben.' });
         }
         const result = await grantUserXp(cleanEmail, delta);
@@ -2413,16 +2690,16 @@ app.post('/api/admin/user/grant-xp', async (req, res) => {
 
 
 // --- User report ---
-app.post('/api/report', async (req, res) => {
+app.post('/api/report', requireAuth, async (req, res) => {
     try {
         const { reporter, targetEmail, targetName, reason, details } = req.body || {};
-        const cleanReporter = String(reporter || '').trim().toLowerCase();
+        const cleanReporter = String(reporter || req.authUser.email).trim().toLowerCase();
+        if (cleanReporter !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const cleanTarget = String(targetEmail || '').trim().toLowerCase();
-        if (!cleanReporter || !cleanTarget || !reason) {
+        if (!cleanTarget || !reason) {
             return res.status(400).json({ error: 'Reporter, Ziel und Grund erforderlich.' });
         }
-        const reporterUser = await getUserByEmail(cleanReporter);
-        if (!reporterUser) return res.status(403).json({ error: 'Nicht angemeldet.' });
+        const reporterUser = req.authDbUser;
         if (reporterUser.banned) return res.status(403).json({ error: 'Gesperrte Konten können nicht melden.' });
         const targetUser = await getUserByEmail(cleanTarget);
         if (!targetUser) return res.status(404).json({ error: 'Ziel-Benutzer nicht gefunden.' });
@@ -2462,10 +2739,8 @@ app.post('/api/ban-appeal', async (req, res) => {
         const user = await getUserByEmail(cleanEmail);
         if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
         if (!user.banned) return res.status(400).json({ error: 'Konto ist nicht gesperrt.' });
-        const inputHash = passHash || password;
-        const matches = (user.passHash && user.passHash === inputHash) ||
-                        (user.passHash && user.passHash === password);
-        if (!matches) return res.status(401).json({ error: 'Ungültiges Passwort.' });
+        const verified = verifyPasswordServer({ password, passHash }, user.passHash);
+        if (!verified.valid) return res.status(401).json({ error: 'Ungültiges Passwort.' });
         const result = await createBanAppeal({
             email: cleanEmail,
             name: user.name || '',
@@ -2486,13 +2761,8 @@ app.post('/api/ban-appeal', async (req, res) => {
     }
 });
 
-app.get('/api/admin/reports', async (req, res) => {
+app.get('/api/admin/reports', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const requester = String(req.query.requester || '').trim().toLowerCase();
-        const u = await getUserByEmail(requester);
-        if (!u || !isAdminOrMaster(u.role, requester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
         const status = req.query.status || 'open';
         const list = await listUserReports(status);
         res.json(list);
@@ -2501,28 +2771,18 @@ app.get('/api/admin/reports', async (req, res) => {
     }
 });
 
-app.post('/api/admin/reports/resolve', async (req, res) => {
+app.post('/api/admin/reports/resolve', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const { requester, id, status } = req.body || {};
-        const cleanRequester = String(requester || '').trim().toLowerCase();
-        const u = await getUserByEmail(cleanRequester);
-        if (!u || !isAdminOrMaster(u.role, cleanRequester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
-        await resolveUserReport(id, cleanRequester, status || 'resolved');
+        const { id, status } = req.body || {};
+        await resolveUserReport(id, req.authUser.email, status || 'resolved');
         res.json({ success: true });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-app.get('/api/admin/appeals', async (req, res) => {
+app.get('/api/admin/appeals', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const requester = String(req.query.requester || '').trim().toLowerCase();
-        const u = await getUserByEmail(requester);
-        if (!u || !isAdminOrMaster(u.role, requester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
         const status = req.query.status || 'open';
         const list = await listBanAppeals(status);
         res.json(list);
@@ -2532,15 +2792,10 @@ app.get('/api/admin/appeals', async (req, res) => {
 });
 
 
-app.get('/api/admin/appeals/pending', async (req, res) => {
+app.get('/api/admin/appeals/pending', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const requester = String(req.query.requester || '').trim().toLowerCase();
-        const u = await getUserByEmail(requester);
-        if (!u || !isAdminOrMaster(u.role, requester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
         try { await expireOpenAppeals(); } catch (_) {}
-        const list = await listPendingAppealsForVoter(requester);
+        const list = await listPendingAppealsForVoter(req.authUser.email);
         res.json({
             count: list.length,
             appeals: list,
@@ -2551,16 +2806,11 @@ app.get('/api/admin/appeals/pending', async (req, res) => {
     }
 });
 
-app.post('/api/admin/appeals/vote', async (req, res) => {
+app.post('/api/admin/appeals/vote', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const { requester, appealId, vote } = req.body || {};
-        const cleanRequester = String(requester || '').trim().toLowerCase();
-        const u = await getUserByEmail(cleanRequester);
-        if (!u || !isAdminOrMaster(u.role, cleanRequester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
-        const role = isMasterEmail(cleanRequester) || String(u.role || '').toLowerCase() === 'master'
-            ? 'master' : 'admin';
+        const { appealId, vote } = req.body || {};
+        const cleanRequester = req.authUser.email;
+        const role = req.authUser.isMaster ? 'master' : 'admin';
         const result = await voteOnBanAppeal({
             appealId,
             voterEmail: cleanRequester,
@@ -2584,16 +2834,17 @@ app.post('/api/admin/appeals/vote', async (req, res) => {
 
 
 // --- Admin-Bewerbungen ---
-app.post('/api/admin/applications', async (req, res) => {
+app.post('/api/admin/applications', requireAuth, async (req, res) => {
     try {
         const { email, name, answers } = req.body || {};
-        const clean = String(email || '').trim().toLowerCase();
-        if (!clean || !answers) {
+        const clean = String(email || req.authUser.email).trim().toLowerCase();
+        if (clean !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        if (!answers) {
             return res.status(400).json({ error: 'E-Mail und Antworten erforderlich.' });
         }
         const result = await createAdminApplication({
             email: clean,
-            name: name || '',
+            name: name || req.authDbUser.name || '',
             answers
         });
         if (!result.ok) {
@@ -2612,14 +2863,10 @@ app.post('/api/admin/applications', async (req, res) => {
     }
 });
 
-app.get('/api/admin/applications', async (req, res) => {
+app.get('/api/admin/applications', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const requester = String(req.query.requester || '').trim().toLowerCase();
+        const requester = req.authUser.email;
         const status = req.query.status || 'open';
-        const u = await getUserByEmail(requester);
-        if (!u || !isAdminOrMaster(u.role, requester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
         try { await expireOpenApplications(); } catch (_) {}
         const list = await listAdminApplications(status, requester);
         res.json({ applications: list, voteWindowDays: 3 });
@@ -2628,15 +2875,10 @@ app.get('/api/admin/applications', async (req, res) => {
     }
 });
 
-app.get('/api/admin/applications/pending', async (req, res) => {
+app.get('/api/admin/applications/pending', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const requester = String(req.query.requester || '').trim().toLowerCase();
-        const u = await getUserByEmail(requester);
-        if (!u || !isAdminOrMaster(u.role, requester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
         try { await expireOpenApplications(); } catch (_) {}
-        const list = await listPendingApplicationsForVoter(requester);
+        const list = await listPendingApplicationsForVoter(req.authUser.email);
         res.json({
             count: list.length,
             applications: list,
@@ -2647,16 +2889,11 @@ app.get('/api/admin/applications/pending', async (req, res) => {
     }
 });
 
-app.post('/api/admin/applications/vote', async (req, res) => {
+app.post('/api/admin/applications/vote', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const { requester, applicationId, vote } = req.body || {};
-        const cleanRequester = String(requester || '').trim().toLowerCase();
-        const u = await getUserByEmail(cleanRequester);
-        if (!u || !isAdminOrMaster(u.role, cleanRequester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
-        const role = isMasterEmail(cleanRequester) || String(u.role || '').toLowerCase() === 'master'
-            ? 'master' : 'admin';
+        const { applicationId, vote } = req.body || {};
+        const cleanRequester = req.authUser.email;
+        const role = req.authUser.isMaster ? 'master' : 'admin';
         const result = await voteOnAdminApplication({
             applicationId,
             voterEmail: cleanRequester,
@@ -2678,13 +2915,8 @@ app.post('/api/admin/applications/vote', async (req, res) => {
     }
 });
 
-app.get('/api/admin/ip/:ip', async (req, res) => {
+app.get('/api/admin/ip/:ip', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const requester = req.query.requester;
-        const u = await getUserByEmail(requester);
-        if (!u || !isAdminOrMaster(u.role, requester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
         const ip = String(req.params.ip || '').trim();
         const accounts = await getUsersByIp(ip);
         const ban = await isIpBanned(ip);
@@ -2708,10 +2940,10 @@ app.get('/api/ratings/summary', async (req, res) => {
     }
 });
 
-app.get('/api/ratings/me', async (req, res) => {
+app.get('/api/ratings/me', requireAuth, async (req, res) => {
     try {
-        const email = String(req.query.email || '').trim().toLowerCase();
-        if (!email) return res.status(400).json({ error: 'email required' });
+        const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const rated = await hasUserRated(email);
         res.json({ rated, email });
     } catch (err) {
@@ -2719,10 +2951,10 @@ app.get('/api/ratings/me', async (req, res) => {
     }
 });
 
-app.get('/api/feedback/my', async (req, res) => {
+app.get('/api/feedback/my', requireAuth, async (req, res) => {
     try {
-        const email = String(req.query.email || '').trim().toLowerCase();
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const list = await getUserFeedback(email);
         res.json(list);
     } catch (err) {
@@ -2730,10 +2962,10 @@ app.get('/api/feedback/my', async (req, res) => {
     }
 });
 
-app.get('/api/feedback/notifications', async (req, res) => {
+app.get('/api/feedback/notifications', requireAuth, async (req, res) => {
     try {
-        const email = String(req.query.email || '').trim().toLowerCase();
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
+        const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const items = await getPendingFeedbackNotifications(email);
         res.json({ items });
     } catch (err) {
@@ -2741,11 +2973,11 @@ app.get('/api/feedback/notifications', async (req, res) => {
     }
 });
 
-app.post('/api/feedback/notifications/ack', async (req, res) => {
+app.post('/api/feedback/notifications/ack', requireAuth, async (req, res) => {
     try {
-        const email = String((req.body && req.body.email) || '').trim().toLowerCase();
+        const email = String((req.body && req.body.email) || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const ids = Array.isArray(req.body && req.body.ids) ? req.body.ids : null;
-        if (!email) return res.status(400).json({ error: 'E-Mail erforderlich.' });
         await ackFeedbackNotifications(email, ids);
         res.json({ success: true });
     } catch (err) {
@@ -2753,13 +2985,8 @@ app.post('/api/feedback/notifications/ack', async (req, res) => {
     }
 });
 
-app.get('/api/admin/feedback', async (req, res) => {
+app.get('/api/admin/feedback', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const requester = req.query.requester;
-        const u = await getUserByEmail(requester);
-        if (!u || !isAdminOrMaster(u.role, requester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
         const list = await getAllFeedback();
         res.json(list);
     } catch (err) {
@@ -2769,11 +2996,7 @@ app.get('/api/admin/feedback', async (req, res) => {
 
 async function handleAdminFeedbackStatusUpdate(req, res) {
     try {
-        const requester = (req.body && req.body.requester) || req.query.requester;
-        const u = await getUserByEmail(requester);
-        if (!u || !isAdminOrMaster(u.role, requester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
+        const requester = req.authUser.email;
         const nextStatus = String((req.body && req.body.status) || '').trim().toLowerCase();
         if (!['open', 'in_progress', 'resolved'].includes(nextStatus)) {
             return res.status(400).json({ error: 'Ungültiger Status.' });
@@ -2818,16 +3041,11 @@ async function handleAdminFeedbackStatusUpdate(req, res) {
     }
 }
 
-app.patch('/api/admin/feedback/:id/status', handleAdminFeedbackStatusUpdate);
-app.post('/api/admin/feedback/:id/status', handleAdminFeedbackStatusUpdate);
+app.patch('/api/admin/feedback/:id/status', requireAuth, requireAdmin, handleAdminFeedbackStatusUpdate);
+app.post('/api/admin/feedback/:id/status', requireAuth, requireAdmin, handleAdminFeedbackStatusUpdate);
 
-app.delete('/api/admin/feedback/:id', async (req, res) => {
+app.delete('/api/admin/feedback/:id', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const requester = req.query.requester;
-        const u = await getUserByEmail(requester);
-        if (!u || !isAdminOrMaster(u.role, requester)) {
-            return res.status(403).json({ error: 'Zugriff verweigert.' });
-        }
         await deleteFeedback(req.params.id);
         res.json({ success: true });
     } catch (err) {
@@ -2839,12 +3057,54 @@ app.delete('/api/admin/feedback/:id', async (req, res) => {
 // SOCKET.IO REALTIME EVENT HANDLERS
 // ==============================================================================
 
+function getSocketAuthEmail(socket, explicitToken) {
+    if (explicitToken && typeof explicitToken === 'string') {
+        const p = verifySessionToken(explicitToken);
+        if (p && p.email) {
+            socket.data.authEmail = p.email;
+            return p.email;
+        }
+    }
+    if (socket.data && socket.data.authEmail) {
+        return socket.data.authEmail;
+    }
+    const authToken = socket.handshake && socket.handshake.auth && socket.handshake.auth.token;
+    if (authToken) {
+        const p = verifySessionToken(authToken);
+        if (p && p.email) {
+            socket.data.authEmail = p.email;
+            return p.email;
+        }
+    }
+    const cookies = parseCookies(socket.handshake && socket.handshake.headers && socket.handshake.headers.cookie);
+    if (cookies[SESSION_COOKIE_NAME]) {
+        const p = verifySessionToken(cookies[SESSION_COOKIE_NAME]);
+        if (p && p.email) {
+            socket.data.authEmail = p.email;
+            return p.email;
+        }
+    }
+    return '';
+}
+
+io.use((socket, next) => {
+    try {
+        getSocketAuthEmail(socket);
+    } catch (_) {}
+    next();
+});
+
 io.on('connection', (socket) => {
     // 1. Identifikation & Online-Status
     socket.on('auth:identify', async (data) => {
-        if (!data || !data.email) return;
-        const email = String(data.email).trim().toLowerCase();
-        const name = data.name || 'Spieler';
+        if (!data) return;
+        const verifiedEmail = getSocketAuthEmail(socket, data.token);
+        if (!verifiedEmail) return;
+        const email = verifiedEmail;
+        const dbUser = await getUserByEmail(email).catch(() => null);
+        if (dbUser && dbUser.banned && !isMasterEmail(email)) return;
+
+        const name = (dbUser && dbUser.name) || data.name || 'Spieler';
         const currentLobby = data.currentLobby || '';
         const isVisible = data.isVisible !== false;
 
@@ -2861,11 +3121,10 @@ io.on('connection', (socket) => {
             if (sip) await updateUserLastIp(email, sip);
         } catch (_) {}
 
-        // Gespeicherten Presence-Status laden (manuelles Offline bleibt offline)
-        let status = 'online';
-        if (data.presenceStatus && data.presenceStatus !== 'offline') {
-            status = normalizePresenceStatus(data.presenceStatus);
-        }
+        // Gespeicherten Presence-Status laden (manuelles Offline/Abwesend bleibt erhalten)
+        const status = data.presenceStatus
+            ? normalizePresenceStatus(data.presenceStatus)
+            : normalizePresenceStatus(dbUser?.presenceStatus);
 
         const isOnlineFlag = status !== 'offline';
         await setOnlineStatus(email, isOnlineFlag, currentLobby, status);
@@ -2885,10 +3144,11 @@ io.on('connection', (socket) => {
     });
 
     // Sauberer Logout auf bestehendem Socket (ohne Socket-Disconnect zu erzwingen)
-    socket.on('auth:logout', async (data) => {
+    socket.on('auth:logout', async () => {
         const userInfo = socketUsers.get(socket.id);
-        const email = String((data && data.email) || (userInfo && userInfo.email) || '').trim().toLowerCase();
+        const email = String((userInfo && userInfo.email) || getSocketAuthEmail(socket) || '').trim().toLowerCase();
         socketUsers.delete(socket.id);
+        if (socket.data) socket.data.authEmail = '';
         if (!email) return;
         socket.leave(`user:${email}`);
         const sockets = userSockets.get(email);
@@ -2919,10 +3179,9 @@ io.on('connection', (socket) => {
     // Manueller Presence-Status (online / away / dnd / offline)
     socket.on('user:setPresence', async (data, callback) => {
         try {
-            const userInfo = socketUsers.get(socket.id);
-            const email = String((data && data.email) || (userInfo && userInfo.email) || '').trim().toLowerCase();
+            const email = getSocketAuthEmail(socket, data && data.token);
             if (!email) {
-                if (typeof callback === 'function') callback({ success: false, error: 'E-Mail fehlt' });
+                if (typeof callback === 'function') callback({ success: false, error: 'Nicht angemeldet.' });
                 return;
             }
             const status = normalizePresenceStatus(data && data.presenceStatus);
@@ -2945,8 +3204,9 @@ io.on('connection', (socket) => {
     });
 
     socket.on('user:heartbeat', async (data) => {
-        if (!data || !data.email) return;
-        const email = String(data.email).trim().toLowerCase();
+        if (!data) return;
+        const email = getSocketAuthEmail(socket, data.token);
+        if (!email) return;
         const currentLobby = data.currentLobby || '';
         const isVisible = data.isVisible !== false;
 
@@ -2967,42 +3227,54 @@ io.on('connection', (socket) => {
     });
 
     // 2. Lobbies
-    socket.on('lobby:create', async ({ code, settings, hostPlayer, restoring }, callback) => {
-        const cleanCode = String(code).trim().toLowerCase();
+    socket.on('lobby:create', async ({ code, settings, hostPlayer, restoring } = {}, callback) => {
+        const authEmail = getSocketAuthEmail(socket);
+        if (!authEmail) {
+            if (typeof callback === 'function') callback({ success: false, error: 'Nicht angemeldet.' });
+            return;
+        }
+        const cleanCode = String(code || '').trim().toLowerCase();
+        if (!cleanCode) {
+            if (typeof callback === 'function') callback({ success: false, error: 'Lobby-Code erforderlich.' });
+            return;
+        }
         const roomName = `lobby:${cleanCode}`;
 
         socket.join(roomName);
 
+        const safeHostPlayer = hostPlayer ? { ...hostPlayer, email: authEmail } : { name: 'Host', email: authEmail };
         const existingLobby = activeLobbies.get(cleanCode);
-        const incomingHostEmail = String(hostPlayer?.email || '').trim().toLowerCase();
         const existingHostEmail = String(existingLobby?.hostEmail || '').trim().toLowerCase();
         const shouldPreserveExisting = !!(
             existingLobby &&
             restoring &&
-            (!incomingHostEmail || !existingHostEmail || incomingHostEmail === existingHostEmail)
+            (!existingHostEmail || authEmail === existingHostEmail)
         );
 
         let lobbyObj;
         if (shouldPreserveExisting) {
             lobbyObj = existingLobby;
-            if (hostPlayer && hostPlayer.name) {
-                lobbyObj.hostName = hostPlayer.name;
+            lobbyObj.hostSocketId = socket.id;
+            lobbyObj.hostEmail = authEmail;
+            if (safeHostPlayer.name) {
+                lobbyObj.hostName = safeHostPlayer.name;
                 const alreadyInList = (lobbyObj.players || []).some(p =>
-                    (hostPlayer.email && p.email && String(p.email).trim().toLowerCase() === incomingHostEmail) ||
-                    (p.name && String(p.name).trim().toLowerCase() === String(hostPlayer.name).trim().toLowerCase())
+                    (p.email && String(p.email).trim().toLowerCase() === authEmail) ||
+                    (!p.email && p.name && String(p.name).trim().toLowerCase() === String(safeHostPlayer.name).trim().toLowerCase())
                 );
                 if (!alreadyInList) {
-                    lobbyObj.players = [hostPlayer, ...(lobbyObj.players || [])];
+                    lobbyObj.players = [safeHostPlayer, ...(lobbyObj.players || [])];
                 }
             }
             lobbyObj.updatedAt = Date.now();
         } else {
             lobbyObj = {
                 code: cleanCode,
-                hostEmail: hostPlayer?.email || '',
-                hostName: hostPlayer?.name || 'Host',
+                hostEmail: authEmail,
+                hostName: safeHostPlayer.name || 'Host',
+                hostSocketId: socket.id,
                 settings: settings || {},
-                players: hostPlayer ? [hostPlayer] : [],
+                players: safeHostPlayer ? [safeHostPlayer] : [],
                 spectators: [],
                 chatMessages: [],
                 state: {
@@ -3017,19 +3289,31 @@ io.on('connection', (socket) => {
             await saveLobbyState(cleanCode, lobbyObj.hostEmail, lobbyObj.settings, lobbyObj.state);
         }
 
-        if (hostPlayer && hostPlayer.email) {
-            const hEmail = String(hostPlayer.email).trim().toLowerCase();
-            await setUserCurrentLobby(hEmail, cleanCode).catch(() => {});
-            io.emit('social:presence', { email: hEmail, isOnline: true, currentLobby: cleanCode });
-        }
+        await setUserCurrentLobby(authEmail, cleanCode).catch(() => {});
+        const dbHost = await getUserByEmail(authEmail).catch(() => null);
+        const hostStatus = normalizePresenceStatus(dbHost?.presenceStatus);
+        io.emit('social:presence', {
+            email: authEmail,
+            isOnline: hostStatus !== 'offline',
+            presenceStatus: hostStatus,
+            currentLobby: cleanCode
+        });
 
         if (typeof callback === 'function') {
             callback({ success: true, code: cleanCode, lobby: lobbyObj });
         }
     });
 
-    socket.on('lobby:join', async ({ code, player, isSpectator }, callback) => {
-        const cleanCode = String(code).trim().toLowerCase();
+    socket.on('lobby:join', async ({ code, player, isSpectator } = {}, callback) => {
+        const authEmail = getSocketAuthEmail(socket);
+        if (!authEmail) {
+            if (typeof callback === 'function') {
+                return callback({ success: false, error: 'Nicht angemeldet.' });
+            }
+            return;
+        }
+
+        const cleanCode = String(code || '').trim().toLowerCase();
         const roomName = `lobby:${cleanCode}`;
 
         let lobby = activeLobbies.get(cleanCode);
@@ -3037,9 +3321,11 @@ io.on('connection', (socket) => {
             // Aus SQLite wiederherstellen, falls Server neu gestartet wurde
             const persisted = await getLobbyState(cleanCode);
             if (persisted) {
+                const hostUser = persisted.hostEmail ? await getUserByEmail(persisted.hostEmail).catch(() => null) : null;
                 lobby = {
                     code: cleanCode,
                     hostEmail: persisted.hostEmail,
+                    hostName: persisted.state?.hostName || persisted.hostName || hostUser?.name || 'Host',
                     settings: persisted.settings || {},
                     players: persisted.state?.players || [],
                     spectators: [],
@@ -3058,17 +3344,23 @@ io.on('connection', (socket) => {
             return;
         }
 
-        socket.join(roomName);
-
         if (isSpectator) {
-            const specEmail = String((player && player.email) || '').trim().toLowerCase();
-            const specName = String((player && player.name) || '').trim().toLowerCase();
+            const dbUser = await getUserByEmail(authEmail).catch(() => null);
+            if (!dbUser || !isAdminOrMaster(dbUser.role, authEmail)) {
+                if (typeof callback === 'function') {
+                    return callback({ success: false, error: 'Keine Berechtigung für Zuschauermodus.' });
+                }
+                return;
+            }
+            socket.join(roomName);
+            const specObj = { ...(player || {}), email: authEmail, name: (player && player.name) || dbUser.name || 'Admin' };
+            const specName = String(specObj.name || '').trim().toLowerCase();
             const alreadySpec = lobby.spectators.some(s =>
-                (specEmail && String(s.email || '').trim().toLowerCase() === specEmail) ||
-                (specName && String(s.name || '').trim().toLowerCase() === specName)
+                (s.email && String(s.email).trim().toLowerCase() === authEmail) ||
+                (!s.email && specName && String(s.name || '').trim().toLowerCase() === specName)
             );
-            if (!alreadySpec && player) {
-                lobby.spectators.push(player);
+            if (!alreadySpec) {
+                lobby.spectators.push(specObj);
             }
             lobby.updatedAt = Date.now();
 
@@ -3085,25 +3377,39 @@ io.on('connection', (socket) => {
             return;
         }
 
-        if (player && player.name) {
-            const existingIdx = lobby.players.findIndex(p =>
-                (p.email && p.email === player.email) ||
-                (p.name && p.name.toLowerCase() === player.name.toLowerCase())
+        socket.join(roomName);
+
+        const normalizedPlayer = player && player.name
+            ? { ...player, email: authEmail }
+            : null;
+
+        if (normalizedPlayer) {
+            let existingIdx = lobby.players.findIndex(p =>
+                p.email && String(p.email).trim().toLowerCase() === authEmail
             );
+            if (existingIdx < 0) {
+                existingIdx = lobby.players.findIndex(p =>
+                    !p.email && p.name && p.name.toLowerCase() === normalizedPlayer.name.toLowerCase()
+                );
+            }
             if (existingIdx >= 0) {
-                lobby.players[existingIdx] = { ...lobby.players[existingIdx], ...player };
+                lobby.players[existingIdx] = { ...lobby.players[existingIdx], ...normalizedPlayer };
             } else {
-                lobby.players.push(player);
+                lobby.players.push(normalizedPlayer);
             }
         }
 
         lobby.updatedAt = Date.now();
 
-        if (player && player.email) {
-            const pEmail = String(player.email).trim().toLowerCase();
-            await setUserCurrentLobby(pEmail, cleanCode).catch(() => {});
-            io.emit('social:presence', { email: pEmail, isOnline: true, currentLobby: cleanCode });
-        }
+        await setUserCurrentLobby(authEmail, cleanCode).catch(() => {});
+        const dbPlayer = await getUserByEmail(authEmail).catch(() => null);
+        const pStatus = normalizePresenceStatus(dbPlayer?.presenceStatus);
+        io.emit('social:presence', {
+            email: authEmail,
+            isOnline: pStatus !== 'offline',
+            presenceStatus: pStatus,
+            currentLobby: cleanCode
+        });
         await saveLobbyState(cleanCode, lobby.hostEmail, lobby.settings, { ...lobby.state, players: lobby.players }).catch(() => {});
 
         // Chat-Verlauf an neu beigetretenen / reconnectenden Client senden
@@ -3115,7 +3421,7 @@ io.on('connection', (socket) => {
         }
 
         // Broadcast an alle in der Lobby (nur reguläre Spieler)
-        io.to(roomName).emit('lobby:player_joined', { player, isSpectator: false, players: lobby.players });
+        io.to(roomName).emit('lobby:player_joined', { player: normalizedPlayer || player, isSpectator: false, players: lobby.players });
         io.to(roomName).emit('lobby:players_updated', { players: lobby.players });
 
         if (typeof callback === 'function') {
@@ -3123,7 +3429,7 @@ io.on('connection', (socket) => {
         }
     });
 
-    socket.on('lobby:leave', async ({ code, playerName, isHost, isSpectator } = {}) => {
+    socket.on('lobby:leave', async ({ code, playerName, isSpectator } = {}) => {
         const cleanCode = String(code || '').trim().toLowerCase();
         if (!cleanCode) return;
         const roomName = `lobby:${cleanCode}`;
@@ -3131,19 +3437,21 @@ io.on('connection', (socket) => {
 
         const lobby = activeLobbies.get(cleanCode);
         const userInfo = socketUsers.get(socket.id);
-        const userEmail = String(userInfo?.email || '').trim().toLowerCase();
+        const userEmail = String(getSocketAuthEmail(socket) || userInfo?.email || '').trim().toLowerCase();
         const cleanName = String(playerName || '').trim().toLowerCase();
 
         if (lobby) {
-            const isHostLeaving = !!isHost ||
+            const isHostLeaving = Boolean(
                 (userEmail && lobby.hostEmail && userEmail === lobby.hostEmail.toLowerCase()) ||
-                (cleanName && lobby.hostName && cleanName === lobby.hostName.toLowerCase());
+                (!lobby.hostEmail && lobby.hostSocketId && lobby.hostSocketId === socket.id)
+            );
 
             const matchesEntry = (entry) => {
                 if (!entry) return false;
                 const eMail = String(entry.email || '').trim().toLowerCase();
                 const eName = String(entry.name || '').trim().toLowerCase();
-                return (userEmail && eMail && eMail === userEmail) || (cleanName && eName && eName === cleanName);
+                if (userEmail && eMail) return eMail === userEmail;
+                return !eMail && cleanName && eName && eName === cleanName;
             };
 
             const wasPlayer = (lobby.players || []).some(matchesEntry);
@@ -3158,7 +3466,14 @@ io.on('connection', (socket) => {
 
             if (userEmail) {
                 await setUserCurrentLobby(userEmail, '').catch(() => {});
-                io.emit('social:presence', { email: userEmail, isOnline: true, currentLobby: '' });
+                const dbU = await getUserByEmail(userEmail).catch(() => null);
+                const st = normalizePresenceStatus(dbU?.presenceStatus);
+                io.emit('social:presence', {
+                    email: userEmail,
+                    isOnline: st !== 'offline',
+                    presenceStatus: st,
+                    currentLobby: ''
+                });
             }
 
             if (isHostLeaving) {
@@ -3193,7 +3508,14 @@ io.on('connection', (socket) => {
             }
         } else if (userEmail && !isSpectator) {
             await setUserCurrentLobby(userEmail, '').catch(() => {});
-            io.emit('social:presence', { email: userEmail, isOnline: true, currentLobby: '' });
+            const dbU = await getUserByEmail(userEmail).catch(() => null);
+            const st = normalizePresenceStatus(dbU?.presenceStatus);
+            io.emit('social:presence', {
+                email: userEmail,
+                isOnline: st !== 'offline',
+                presenceStatus: st,
+                currentLobby: ''
+            });
         }
     });
 
@@ -3206,6 +3528,11 @@ io.on('connection', (socket) => {
         }
         const roomName = `lobby:${cleanCode}`;
         const lobby = activeLobbies.get(cleanCode);
+        const authEmail = getSocketAuthEmail(socket);
+        if (!authEmail) {
+            if (typeof ack === 'function') ack({ ok: false, error: 'Nicht angemeldet.' });
+            return;
+        }
 
         // Chat-Filter: Nur Spieler/Zuschauer, die wirklich in dieser Lobby sind, dürfen darin chatten
         if (data && data.type === 'CHAT_MSG' && data.sender) {
@@ -3213,15 +3540,11 @@ io.on('connection', (socket) => {
                 if (typeof ack === 'function') ack({ ok: false, error: 'Lobby nicht gefunden.' });
                 return;
             }
-            const userInfo = socketUsers.get(socket.id);
-            const userEmail = String(userInfo?.email || '').trim().toLowerCase();
             const senderLower = String(data.sender).trim().toLowerCase();
             const senderInLobby =
-                (userEmail && lobby.hostEmail && userEmail === String(lobby.hostEmail).trim().toLowerCase()) ||
-                (userEmail && (lobby.players || []).some(p => p.email && String(p.email).trim().toLowerCase() === userEmail)) ||
-                (userEmail && (lobby.spectators || []).some(s => s.email && String(s.email).trim().toLowerCase() === userEmail)) ||
-                (lobby.players || []).some(p => p.name && String(p.name).trim().toLowerCase() === senderLower) ||
-                (lobby.spectators || []).some(s => s.name && String(s.name).trim().toLowerCase() === senderLower) ||
+                (lobby.hostEmail && authEmail === String(lobby.hostEmail).trim().toLowerCase()) ||
+                (lobby.players || []).some(p => p.email && String(p.email).trim().toLowerCase() === authEmail) ||
+                (lobby.spectators || []).some(s => s.email && String(s.email).trim().toLowerCase() === authEmail) ||
                 socket.rooms.has(roomName);
             if (!senderInLobby) {
                 if (typeof ack === 'function') ack({ ok: false, error: 'Nicht in dieser Lobby.' });
@@ -3231,7 +3554,7 @@ io.on('connection', (socket) => {
             const msgObj = {
                 id: data.id || `chat_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
                 type: 'CHAT_MSG',
-                sender: data.sender,
+                sender: data.sender || senderLower,
                 text: data.text,
                 timestamp: data.timestamp || Date.now()
             };
@@ -3240,6 +3563,14 @@ io.on('connection', (socket) => {
             if (lobby.chatMessages.length > 100) lobby.chatMessages.shift();
             lobby.state = { ...(lobby.state || {}), chatMessages: lobby.chatMessages };
             saveLobbyState(cleanCode, lobby.hostEmail, lobby.settings, lobby.state).catch(() => {});
+        } else if (lobby && !socket.rooms.has(roomName)) {
+            const memberInLobby =
+                (lobby.hostEmail && authEmail === String(lobby.hostEmail).trim().toLowerCase()) ||
+                (lobby.players || []).some(p => p.email && String(p.email).trim().toLowerCase() === authEmail);
+            if (!memberInLobby) {
+                if (typeof ack === 'function') ack({ ok: false, error: 'Nicht in dieser Lobby.' });
+                return;
+            }
         }
 
         if (targetEmail) {
@@ -3255,12 +3586,18 @@ io.on('connection', (socket) => {
     });
 
     // State-Sync (Host sichert Spielzustand)
-    socket.on('lobby:state_sync', ({ code, state }) => {
-        const cleanCode = String(code).trim().toLowerCase();
+    socket.on('lobby:state_sync', ({ code, state } = {}) => {
+        const cleanCode = String(code || '').trim().toLowerCase();
         const roomName = `lobby:${cleanCode}`;
         const lobby = activeLobbies.get(cleanCode);
+        const authEmail = getSocketAuthEmail(socket);
 
-        if (lobby) {
+        if (lobby && state) {
+            const isAuthorizedHost = lobby.hostEmail
+                ? (authEmail && authEmail === String(lobby.hostEmail).trim().toLowerCase())
+                : (lobby.hostSocketId && lobby.hostSocketId === socket.id);
+            if (!isAuthorizedHost) return;
+
             lobby.state = { ...lobby.state, ...state };
             lobby.updatedAt = Date.now();
             socket.to(roomName).emit('lobby:state', lobby.state);

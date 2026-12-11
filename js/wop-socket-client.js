@@ -10,8 +10,57 @@
  */
 
 (function () {
+    let inMemorySessionToken = "";
+    function normalizeClientPresenceValue(val) {
+        const v = String(val || "").toLowerCase().trim();
+        if (v === "away" || v === "dnd" || v === "offline" || v === "online") return v;
+        return "";
+    }
+
+    if (typeof window !== "undefined" && typeof window.fetch === "function" && !window.fetch.__wopAuthWrapped) {
+        const origFetch = window.fetch.bind(window);
+        const wrappedFetch = function (input, init) {
+            const urlStr = typeof input === "string" ? input : (input && input.url) || "";
+            let isSameOriginApi = false;
+            try {
+                const parsed = new URL(urlStr, window.location.origin);
+                isSameOriginApi = parsed.origin === window.location.origin && parsed.pathname.startsWith("/api/");
+            } catch (_) {
+                isSameOriginApi = urlStr.startsWith("/api/") || urlStr.startsWith("api/");
+            }
+            if (!isSameOriginApi) {
+                return origFetch(input, init);
+            }
+            const opts = init ? { ...init } : {};
+            if (!opts.credentials) opts.credentials = "same-origin";
+            const headers = new Headers(opts.headers || (typeof input !== "string" && input && input.headers) || {});
+            if (!headers.has("X-Requested-With")) {
+                headers.set("X-Requested-With", "WOP-Client");
+            }
+            if (inMemorySessionToken && !headers.has("Authorization")) {
+                headers.set("Authorization", "Bearer " + inMemorySessionToken);
+            }
+            opts.headers = headers;
+            return origFetch(input, opts);
+        };
+        wrappedFetch.__wopAuthWrapped = true;
+        window.fetch = wrappedFetch;
+    }
+
     // 1. Socket.io Verbindung initialisieren
     let socket = null;
+    if (typeof window !== "undefined") {
+        window.__wopSetSessionToken = function (tok) {
+            inMemorySessionToken = String(tok || "").trim();
+            if (socket) {
+                socket.auth = { token: inMemorySessionToken };
+            }
+        };
+        window.__wopGetSessionToken = function () {
+            return inMemorySessionToken;
+        };
+    }
+
     try {
         if (typeof io !== "undefined") {
             socket = io({
@@ -20,6 +69,7 @@
                 upgrade: true,
                 rememberUpgrade: false,
                 withCredentials: true,
+                auth: (cb) => cb({ token: inMemorySessionToken }),
                 reconnection: true,
                 reconnectionAttempts: Infinity,
                 reconnectionDelay: 800,
@@ -88,14 +138,15 @@
                 const email = (pendingIdentify && pendingIdentify.email) || localStorage.getItem("wop_user_email_v6");
                 const name = (pendingIdentify && pendingIdentify.name) || localStorage.getItem("wop_user_name_v6");
                 const currentLobby = (pendingIdentify && pendingIdentify.currentLobby) || window.activeLobbyCode || "";
-                const savedPresence = localStorage.getItem("wop_presence_status_v1");
-                const presenceStatus = savedPresence === "dnd" ? "dnd" : "online";
+                const savedPresence = normalizeClientPresenceValue(localStorage.getItem("wop_presence_status_v1"));
+                const presenceStatus = (pendingIdentify && pendingIdentify.presenceStatus) || savedPresence || "";
                 if (email) {
                     socket.emit("auth:identify", {
                         email,
                         name,
                         currentLobby,
                         presenceStatus,
+                        token: inMemorySessionToken,
                         isVisible: isClientForeground()
                     });
                 }
@@ -172,10 +223,14 @@
                 }
                 const email = (typeof myEmail !== "undefined" && myEmail) || (typeof window !== "undefined" && window.myEmail) || localStorage.getItem("wop_user_email_v6");
                 const socketId = (socket && socket.id) ? socket.id : "";
-                if (email && navigator.sendBeacon) {
+                if (email && typeof fetch === "function") {
                     try {
-                        const blob = new Blob([JSON.stringify({ email, socketId })], { type: "application/json" });
-                        navigator.sendBeacon("/api/user/offline", blob);
+                        fetch("/api/user/offline", {
+                            method: "POST",
+                            keepalive: true,
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ email, socketId })
+                        }).catch(() => {});
                     } catch (_) {}
                 }
             });
@@ -282,15 +337,18 @@
         const isVisible = typeof document === "undefined"
             ? true
             : (document.visibilityState === "visible" && (typeof document.hasFocus !== "function" || document.hasFocus()));
+        const savedPresence = normalizeClientPresenceValue(localStorage.getItem("wop_presence_status_v1"));
         if (socket && socket.connected) {
             socket.emit("auth:identify", {
                 email,
                 name: name || "Spieler",
                 currentLobby,
+                presenceStatus: savedPresence,
+                token: inMemorySessionToken,
                 isVisible
             });
         } else {
-            pendingIdentify = { email, name, currentLobby };
+            pendingIdentify = { email, name, currentLobby, presenceStatus: savedPresence };
         }
     };
 
@@ -312,6 +370,7 @@
                 socket.emit("user:heartbeat", {
                     email,
                     currentLobby: window.activeLobbyCode || "",
+                    token: inMemorySessionToken,
                     isVisible
                 });
             }
@@ -854,7 +913,13 @@
                         data: () => data
                     };
                 }
-                return { exists: false, id: this.id, data: () => null };
+                return {
+                    exists: false,
+                    unauthorized: res.status === 401,
+                    status: res.status,
+                    id: this.id,
+                    data: () => null
+                };
             }
 
             if (this.collectionName === "lobbies") {
