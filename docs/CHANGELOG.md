@@ -5,6 +5,44 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.4] - 2026-12-11
+
+### Bug Fixes
+- **Freundschaftsanfragen-Absturz behoben (`js/app.js`):**
+  - `renderFriendRequests()` konvertiert numerische SQLite-Anfrage-IDs nun sicher in Strings, bevor Attribute escaped werden – ein `TypeError: req.id.replace is not a function` bei offenen Freundschaftsanfragen wird dadurch verhindert.
+- **Pass-&-Play & Rundenwechsel stabilisiert (`js/app.js`):**
+  - Nicht-Host-Clients können selbst hinzugefügte lokale Pass-&-Play-Sitze vor Spielstart wieder zuverlässig entfernen, ohne dass der nächste Server-Sync sie wiederherstellt.
+  - Wenn ein lokaler Sitz eine Aufgabe stellt, wird in `sendCustomTask()` nun der tatsächliche Aufgabensteller (`currentTaskCreator`) statt fälschlicherweise immer der Host-/Gerätename angezeigt.
+  - Beim Start einer neuen Runde (`startOnlineGame()`, `START_GAME`) und beim Beenden in die Lobby (`endRoundToLobby()`) wird der `eliminated`-Status aller Spieler inklusive lokaler Sitze sauber zurückgesetzt.
+- **Lobby-Verlassen, Zug-Sync & Glücksrad-Abstimmung gefixt (`js/app.js`, `server.js`):**
+  - `handlePlayerLeaving()` prüft Namen nun case-insensitiv, korrigiert `currentPlayerIndex`, entfernt ausstehende Stimmen des gegangenen Spielers und setzt blockierte Züge/Rundenabstimmungen oder Creator-Zuweisungen automatisch fort.
+  - `cleanupAndResetLobby()` bereinigt gespeicherte Lobby-Chat-Einträge nun anhand des vorherigen Lobby-Codes vor dem Zurücksetzen der Session.
+  - Doppeltes `lobby:create` beim Erstellen/Wiederherstellen einer Lobby wurde entfernt und `server.js` bewahrt laufende Lobby-Daten bei einem Host-Reconnect (`restoring`).
+  - Tippfehler bei der Glücksrad-Gesamtstimmen-ID (`round-votes-total`) sowie case-sensitive Namensvergleiche in `applyEliminationSideEffects()` und `performPlayerElimination()` behoben.
+- **Moderation, Hinweise & Sicherheit (`js/app.js`, `js/wop-socket-client.js`, `index.html`):**
+  - Bann- und Konto-Löschhinweise (`auth:banned`, `auth:deleted`, `trackUserIp` 403) warten nun auf die Bestätigung des Hinweises (`customAlert`), bevor abgemeldet bzw. neu geladen wird.
+  - Doppelte Übersetzungsschlüssel bereinigt (`de`/`en`), fehlende/tote Handler entfernt und Nutzernamen sowie Lobby-Codes in dynamischem HTML durchgängig escaped.
+
+### Misc
+- Version **2.1.4** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.4`; SW **`wop-party-v81`**.
+
+---
+
+
+## [2.1.3] - 2026-12-11
+
+### Features & Improvements
+- **Pflichtangabe eines Bann-Grundes für Admins/Master & Übernahme beim Einspruch (`server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - `POST /api/admin/user/ban` verlangt nun zwingend einen aussagekräftigen Bann-Grund (mind. 5 Zeichen) ohne stillen Standard-Fallback; auch IP-Bann-Antworten beim Login liefern den gespeicherten `banReason` direkt mit.
+  - Neues mehrsprachiges Bann-Fenster (`#admin-ban-modal` in DE / EN / NL) im Admin-Panel mit Schnellwahl-Vorlagen, Pflichtfeld-Validierung, IP-Sperr-Option und Anzeige des Bann-Grundes direkt in der Admin-Benutzerliste.
+  - Gebannte Spieler sehen im Einspruchs-Dialog (`#ban-appeal-modal`) ihren Bann-Grund hervorgehoben und können ihn per Klick über **„📋 Grund in Einspruch übernehmen“** direkt in ihre Begründung einfügen.
+
+### Misc
+- Version **2.1.3** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.3`; SW **`wop-party-v80`**.
+
+---
+
+
 ## [2.1.2] - 2026-12-11
 
 ### Features & UI

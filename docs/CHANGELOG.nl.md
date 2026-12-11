@@ -5,6 +5,44 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.4] - 2026-12-11
+
+### Bugfixes
+- **Crash bij vriendschapsverzoeken verholpen (`js/app.js`):**
+  - `renderFriendRequests()` zet numerieke SQLite-ID's nu eerst om naar strings voordat HTML-attributen worden ge-escaped, wat een `TypeError: req.id.replace is not a function` voorkomt.
+- **Pass & Play & rondestatus opgelost (`js/app.js`):**
+  - Niet-host clients kunnen eigen lokale Pass & Play-stoelen vóór de start nu betrouwbaar verwijderen zonder dat de volgende spelerupdate ze terugzet.
+  - `sendCustomTask()` gebruikt nu `currentTaskCreator` zodat opdrachten van een lokale Pass & Play-speler de juiste maker tonen.
+  - `startOnlineGame()`, `START_GAME` en `endRoundToLobby()` resetten nu de `eliminated`-status van alle spelers (inclusief lokale stoelen) voor de volgende ronde.
+- **Lobby verlaten, beurt-sync & rad-stemming gefixt (`js/app.js`, `server.js`):**
+  - `handlePlayerLeaving()` vergelijkt namen nu hoofdletterongevoelig, corrigeert `currentPlayerIndex`, verwijdert stemmen van vertrekkende spelers en voorkomt vastlopers als een actieve speler of opdrachtmaker midden in het spel vertrekt.
+  - `cleanupAndResetLobby()` wist opgeslagen lobbychat nu via de vorige lobbycode voordat `activeLobbyCode` wordt leeggemaakt.
+  - Dubbele `lobby:create`-aanroep verwijderd en `server.js` behoudt nu bestaande lobbygegevens wanneer de host herverbindt (`restoring`).
+  - Typfout in DOM-ID voor totale rad-stemmen (`round-votes-total`) en hoofdlettergevoelige naamcontroles in `applyEliminationSideEffects()` en `performPlayerElimination()` verholpen.
+- **Meldingen, vertalingen & HTML-escaping (`js/app.js`, `js/wop-socket-client.js`, `index.html`):**
+  - Meldingen bij verbanning of accountverwijdering (`auth:banned`, `auth:deleted`, `trackUserIp` 403) wachten nu op `customAlert` voordat wordt uitgelogd of herladen.
+  - Dubbele/ontbrekende vertaalsleutels opgeschoond (`de`/`en`), dode handler verwijderd en dynamische spelersnamen en lobbycodes veilig ge-escaped.
+
+### Overig
+- Versie **2.1.4** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.4`; SW **`wop-party-v81`**.
+
+---
+
+
+## [2.1.3] - 2026-12-11
+
+### Functies & Verbeteringen
+- **Verplichte ban-reden voor Admins/Masters & opname in bezwaar (`server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - `POST /api/admin/user/ban` vereist nu verplicht een duidelijke ban-reden (minimaal 5 tekens) zonder stille standaardwaarde; ook IP-banmeldingen bij het inloggen sturen nu `banReason` mee.
+  - Nieuw meertalig ban-venster (`#admin-ban-modal` in DE / EN / NL) in het Admin-paneel met snelle keuzeknoppen, verplichte invoercontrole, IP-blokkeeroptie en weergave van de ban-reden in de Admin-gebruikerslijst.
+  - Gebande spelers zien hun ban-reden duidelijk in `#ban-appeal-modal` en kunnen deze met één klik via **„📋 Reden in bezwaar opnemen“** direct in hun bezwaartekst invoegen.
+
+### Overig
+- Versie **2.1.3** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.3`; SW **`wop-party-v80`**.
+
+---
+
+
 ## [2.1.2] - 2026-12-11
 
 ### Functies & UI

@@ -25,12 +25,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.2"></script>
+    <script src="js/wop-socket-client.js?v=2.1.4"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.2">
+    <link rel="stylesheet" href="css/style.css?v=2.1.4">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.2">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.4">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -124,7 +124,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.2</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.4</span>
             </div>
         </div>
     </div>
@@ -871,19 +871,44 @@
     </div>
 
 <div id="ban-appeal-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeBanAppealModal()">
-        <div class="modal-content" style="max-width:400px;" role="dialog" aria-modal="true">
+        <div class="modal-content" style="max-width:420px;" role="dialog" aria-modal="true">
             <h2 id="ui-appeal-title" style="color:#fbbf24;margin-top:0;font-size:1.15rem;">⚖️ Einspruch einlegen</h2>
             <p id="ui-appeal-desc" style="font-size:12px;color:#ccc;margin:0 0 8px 0;">Dein Konto ist gesperrt. Du kannst einen Einspruch einreichen. Admins und Master stimmen ab.</p>
-            <p id="ui-appeal-ban-reason" style="font-size:12px;color:#f87171;margin:0 0 10px 0;"></p>
+            <div id="ui-appeal-ban-reason-box" style="background:rgba(248,113,113,0.12);border:1px solid rgba(248,113,113,0.35);border-radius:8px;padding:8px 10px;margin:0 0 10px 0;">
+                <div id="ui-appeal-ban-reason" style="font-size:12px;color:#fca5a5;font-weight:600;white-space:pre-wrap;"></div>
+                <button type="button" id="ui-appeal-use-reason-btn" onclick="insertBanReasonIntoAppeal()" style="margin-top:6px;padding:4px 8px;font-size:11px;background:rgba(255,255,255,0.1);color:#fde68a;border:1px solid rgba(253,230,138,0.35);border-radius:6px;cursor:pointer;width:auto;">📋 Grund in Einspruch übernehmen</button>
+            </div>
             <label for="appeal-message" id="ui-appeal-msg-label" style="font-size:12px;display:block;margin-bottom:4px;">Deine Begründung</label>
             <textarea id="appeal-message" rows="4" style="width:100%;padding:8px;font-size:13px;resize:vertical;margin-bottom:12px;" placeholder="Warum sollte der Bann aufgehoben werden? (mind. 10 Zeichen)"></textarea>
             <input type="hidden" id="appeal-email" value="">
             <input type="hidden" id="appeal-password-hash" value="">
+            <input type="hidden" id="appeal-ban-reason-value" value="">
             <div style="display:flex;gap:8px;">
                 <button type="button" class="btn-green" id="ui-appeal-submit" onclick="submitBanAppeal()" style="flex:1;padding:10px;">Einspruch senden</button>
                 <button type="button" class="btn-blue" id="ui-appeal-cancel" onclick="closeBanAppealModal()" style="flex:1;padding:10px;">Schließen</button>
             </div>
             <p id="ui-appeal-status" style="font-size:12px;color:#94a3b8;margin:10px 0 0 0;"></p>
+        </div>
+    </div>
+
+    <div id="admin-ban-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeAdminBanModal()">
+        <div class="modal-content" style="max-width:430px;" role="dialog" aria-modal="true">
+            <h2 id="ui-admin-ban-title" style="color:#f87171;margin-top:0;font-size:1.15rem;">🚫 Spieler bannen</h2>
+            <p id="ui-admin-ban-target" style="font-size:13px;color:#e2e8f0;margin:0 0 6px 0;font-weight:600;"></p>
+            <p id="ui-admin-ban-hint" style="font-size:12px;color:#cbd5e1;margin:0 0 10px 0;">Bitte gib einen klaren Grund an. Der gebannte Spieler sieht diesen Grund und kann ihn beim Einspruch hinterlegen.</p>
+            <div id="admin-ban-presets" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
+            <label for="admin-ban-reason-input" id="ui-admin-ban-reason-label" style="font-size:12px;color:#ccc;display:block;margin-bottom:4px;">Bann-Grund (Pflichtfeld, mind. 5 Zeichen):</label>
+            <textarea id="admin-ban-reason-input" rows="3" maxlength="500" style="width:100%;padding:8px;font-size:13px;resize:vertical;margin-bottom:8px;" placeholder="Warum wird dieser Spieler gebannt?"></textarea>
+            <label style="font-size:12px;color:#cbd5e1;display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer;">
+                <input type="checkbox" id="admin-ban-ip-checkbox" checked style="width:auto;margin:0;">
+                <span id="ui-admin-ban-ip-label">IP ebenfalls sperren (Standard: ja)</span>
+            </label>
+            <p id="ui-admin-ban-error" style="font-size:12px;color:#f87171;margin:0 0 10px 0;min-height:16px;"></p>
+            <input type="hidden" id="admin-ban-target-email" value="">
+            <div style="display:flex;gap:8px;">
+                <button type="button" class="btn-danger" id="ui-admin-ban-confirm-btn" onclick="submitAdminBanModal()" style="flex:1;padding:10px;">Bannen bestätigen</button>
+                <button type="button" class="btn-blue" id="ui-admin-ban-cancel-btn" onclick="closeAdminBanModal()" style="flex:1;padding:10px;">Abbrechen</button>
+            </div>
         </div>
     </div>
 
@@ -1127,7 +1152,7 @@
             <!-- Host: Mitspieler-Suche an/aus -->
             <div id="looking-toggle-box" class="hidden" style="margin: 10px 0; padding: 8px; background: rgba(255,204,0,0.08); border-radius: 8px; border: 1px solid rgba(255,204,0,0.25);">
                 <label style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; cursor:pointer;">
-                    <input type="checkbox" id="looking-for-players-cb" onchange="toggleLookingForPlayers(this.checked)" style="width:auto; margin:0;">
+                    <input type="checkbox" id="looking-for-players-cb" style="width:auto; margin:0;">
                     <span id="ui-looking-toggle-label">🔍 Mitspieler gesucht (öffentlich sichtbar)</span>
                 </label>
             </div>
@@ -1331,17 +1356,17 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.2</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.4</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.2"></script>
+    <script src="js/cookie-consent.js?v=2.1.4"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.2"></script>
+    <script src="js/sileo-bundle.js?v=2.1.4"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.2"></script>
+    <script src="js/app.js?v=2.1.4"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {

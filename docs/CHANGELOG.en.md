@@ -1,6 +1,42 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.4] - 2026-12-11
+
+### Bug Fixes
+- **Fixed friend request crash (`js/app.js`):**
+  - `renderFriendRequests()` now safely coerces numeric SQLite request IDs to strings before escaping HTML attributes, preventing `TypeError: req.id.replace is not a function` whenever pending requests exist.
+- **Pass & Play & round state fixes (`js/app.js`):**
+  - Non-host clients can now remove their own local Pass & Play seats before game start without server player updates resurrecting the seat.
+  - `sendCustomTask()` now credits `currentTaskCreator` so tasks created by a Pass & Play seat display the right creator.
+  - `startOnlineGame()`, `START_GAME`, and `endRoundToLobby()` now reset `eliminated` flags for all players (including local seats) so no one stays stuck eliminated in the next game.
+- **Lobby leave, turn sync & wheel vote fixes (`js/app.js`, `server.js`):**
+  - `handlePlayerLeaving()` now matches names case-insensitively, keeps `currentPlayerIndex` aligned, strips votes from departing players, and prevents turn/creator/wheel-vote soft-locks if an active player leaves mid-game.
+  - `cleanupAndResetLobby()` now clears stored lobby chat history using the previous lobby code before clearing `activeLobbyCode`.
+  - Eliminated duplicate `lobby:create` emissions on host setup and updated `server.js` to preserve active players/chat/state when a host reconnects (`restoring`).
+  - Fixed the wheel vote counter DOM ID typo (`round-votes-total`) and case-sensitive name checks in `applyEliminationSideEffects()` and `performPlayerElimination()`.
+- **Moderation alerts, translations & HTML escaping (`js/app.js`, `js/wop-socket-client.js`, `index.html`):**
+  - Ban and account-deletion notices (`auth:banned`, `auth:deleted`, `trackUserIp` 403) now await `customAlert` before logging out or reloading so users can read the reason.
+  - Cleaned up duplicate/missing translation keys (`de`/`en`), removed a dead inline handler, and added HTML/attribute escaping for dynamic player names and lobby codes.
+
+### Misc
+- Version **2.1.4** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.4`; SW **`wop-party-v81`**.
+
+---
+
+## [2.1.3] - 2026-12-11
+
+### Features & Improvements
+- **Mandatory ban reason for Admins/Masters & appeal integration (`server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - `POST /api/admin/user/ban` now enforces a meaningful ban reason (minimum 5 characters) without falling back to a silent default; IP-ban login responses also include `banReason`.
+  - Added a dedicated multilingual ban dialog (`#admin-ban-modal`, DE / EN / NL) with quick reason presets, required-field validation, IP-ban toggle, and ban reason visibility in the Admin user list.
+  - Banned players see their ban reason clearly highlighted inside `#ban-appeal-modal` and can insert it directly into their appeal statement via **"📋 Include reason in appeal"**.
+
+### Misc
+- Version **2.1.3** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.3`; SW **`wop-party-v80`**.
+
+---
+
 ## [2.1.2] - 2026-12-11
 
 ### Features & UI

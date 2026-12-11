@@ -666,7 +666,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.2',
+        version: '2.1.4',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -965,7 +965,8 @@ app.post('/api/auth/login', async (req, res) => {
             if (ipBanLogin) {
                 return res.status(403).json({
                     error: 'Anmeldung von diesem Gerät/Netzwerk ist gesperrt.' + (ipBanLogin.reason ? ' Grund: ' + ipBanLogin.reason : ''),
-                    banned: true
+                    banned: true,
+                    banReason: ipBanLogin.reason || ''
                 });
             }
         }
@@ -2217,8 +2218,12 @@ app.post('/api/admin/user/ban', async (req, res) => {
         if (!reqIsMaster && (targetRole === 'admin' || targetRole === 'master')) {
             return res.status(403).json({ error: 'Admins dürfen keine anderen Admins/Master bannen.' });
         }
+        const cleanReason = String(reason || '').trim();
+        if (cleanReason.length < 5) {
+            return res.status(400).json({ error: 'Bitte einen aussagekräftigen Bann-Grund angeben (mind. 5 Zeichen).' });
+        }
         const alsoIp = doBanIp !== false; // default true
-        const updated = await banUser(cleanEmail, reason || 'Regelverstoß', cleanRequester, alsoIp);
+        const updated = await banUser(cleanEmail, cleanReason, cleanRequester, alsoIp);
 
         // Aktive Sockets trennen
         const targetSockets = userSockets.get(cleanEmail);
@@ -2228,8 +2233,8 @@ app.post('/api/admin/user/ban', async (req, res) => {
                 if (s) {
                     try {
                         s.emit('auth:banned', {
-                            message: 'Dein Konto wurde gesperrt.' + (reason ? ' Grund: ' + reason : ''),
-                            banReason: reason || ''
+                            message: 'Dein Konto wurde gesperrt. Grund: ' + updated.banReason,
+                            banReason: updated.banReason
                         });
                         s.disconnect(true);
                     } catch (_) {}
@@ -2870,31 +2875,55 @@ io.on('connection', (socket) => {
     });
 
     // 2. Lobbies
-    socket.on('lobby:create', async ({ code, settings, hostPlayer }, callback) => {
+    socket.on('lobby:create', async ({ code, settings, hostPlayer, restoring }, callback) => {
         const cleanCode = String(code).trim().toLowerCase();
         const roomName = `lobby:${cleanCode}`;
 
         socket.join(roomName);
 
-        const lobbyObj = {
-            code: cleanCode,
-            hostEmail: hostPlayer?.email || '',
-            hostName: hostPlayer?.name || 'Host',
-            settings: settings || {},
-            players: hostPlayer ? [hostPlayer] : [],
-            spectators: [],
-            chatMessages: [],
-            state: {
-                started: false,
-                currentPlayerIndex: 0,
-                currentTask: null,
-                gameState: {}
-            },
-            updatedAt: Date.now()
-        };
+        const existingLobby = activeLobbies.get(cleanCode);
+        const incomingHostEmail = String(hostPlayer?.email || '').trim().toLowerCase();
+        const existingHostEmail = String(existingLobby?.hostEmail || '').trim().toLowerCase();
+        const shouldPreserveExisting = !!(
+            existingLobby &&
+            restoring &&
+            (!incomingHostEmail || !existingHostEmail || incomingHostEmail === existingHostEmail)
+        );
 
-        activeLobbies.set(cleanCode, lobbyObj);
-        await saveLobbyState(cleanCode, lobbyObj.hostEmail, lobbyObj.settings, lobbyObj.state);
+        let lobbyObj;
+        if (shouldPreserveExisting) {
+            lobbyObj = existingLobby;
+            if (hostPlayer && hostPlayer.name) {
+                lobbyObj.hostName = hostPlayer.name;
+                const alreadyInList = (lobbyObj.players || []).some(p =>
+                    (hostPlayer.email && p.email && String(p.email).trim().toLowerCase() === incomingHostEmail) ||
+                    (p.name && String(p.name).trim().toLowerCase() === String(hostPlayer.name).trim().toLowerCase())
+                );
+                if (!alreadyInList) {
+                    lobbyObj.players = [hostPlayer, ...(lobbyObj.players || [])];
+                }
+            }
+            lobbyObj.updatedAt = Date.now();
+        } else {
+            lobbyObj = {
+                code: cleanCode,
+                hostEmail: hostPlayer?.email || '',
+                hostName: hostPlayer?.name || 'Host',
+                settings: settings || {},
+                players: hostPlayer ? [hostPlayer] : [],
+                spectators: [],
+                chatMessages: [],
+                state: {
+                    started: false,
+                    currentPlayerIndex: 0,
+                    currentTask: null,
+                    gameState: {}
+                },
+                updatedAt: Date.now()
+            };
+            activeLobbies.set(cleanCode, lobbyObj);
+            await saveLobbyState(cleanCode, lobbyObj.hostEmail, lobbyObj.settings, lobbyObj.state);
+        }
 
         if (hostPlayer && hostPlayer.email) {
             const hEmail = String(hostPlayer.email).trim().toLowerCase();

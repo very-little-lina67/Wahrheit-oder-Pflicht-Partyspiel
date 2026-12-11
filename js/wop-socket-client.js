@@ -461,29 +461,42 @@
             }
         });
 
-        socket.on("auth:banned", (data) => {
+        socket.on("auth:banned", async (data) => {
             try { blockedByAuthKick = true; } catch (_) {}
             const msg = (data && data.message) || "Dein Konto wurde gesperrt.";
-            try { alert(msg); } catch (_) {}
             try {
                 localStorage.removeItem("wop_user_email_v6");
                 localStorage.removeItem("wop_user_name_v6");
             } catch (_) {}
             try {
-                if (typeof window.logoutUser === "function") window.logoutUser();
+                if (typeof window.customAlert === "function") {
+                    await window.customAlert(msg);
+                } else {
+                    alert(msg);
+                }
+            } catch (_) {}
+            try {
+                if (typeof window.logoutUser === "function") await window.logoutUser();
                 else location.reload();
             } catch (_) { location.reload(); }
         });
 
-        socket.on("auth:deleted", (data) => {
+        socket.on("auth:deleted", async (data) => {
             try { blockedByAuthKick = true; } catch (_) {}
+            const msg = (data && data.message) || "Dein Konto wurde gelöscht.";
             try {
                 localStorage.removeItem("wop_user_email_v6");
                 localStorage.removeItem("wop_user_name_v6");
                 if (typeof window !== "undefined") {
                     window.myEmail = "";
                     window.myName = "";
-                    alert((data && data.message) || "Dein Konto wurde gelöscht.");
+                    try {
+                        if (typeof window.customAlert === "function") {
+                            await window.customAlert(msg);
+                        } else {
+                            alert(msg);
+                        }
+                    } catch (_) {}
                     location.reload();
                 }
             } catch (_) {}

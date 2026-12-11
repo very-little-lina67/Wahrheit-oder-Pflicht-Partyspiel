@@ -582,7 +582,6 @@
                 leakBtn: "🚨 Ich habe geleakt / musste pinkeln (Verloren!)",
                 adminKickBtn: "🛡️ Spieler kicken (Admin)",
                 fbTitle: "📝 Bug melden & Feedback",
-                fbDesc: "Hast du einen Bug gefunden oder eine Idee? Sende es direkt an die Admins!",
                 fbTypeLabel: "Art des Feedbacks:",
                 fbOptBug: "🐛 Bug / technischer Fehler",
                 fbOptImp: "💡 Vorschlag / Verbesserung",
@@ -609,6 +608,14 @@
                 adminNoIp: "keine IP",
                 adminWarnPrompt: "Verwarnungsgrund (optional):",
                 adminBanPrompt: "Bann-Grund:",
+                adminBanTitle: "🚫 Spieler bannen",
+                adminBanHint: "Bitte gib einen klaren Grund an. Der gebannte Spieler sieht diesen Grund und kann ihn beim Einspruch hinterlegen.",
+                adminBanReasonLabel: "Bann-Grund (Pflichtfeld, mind. 5 Zeichen):",
+                adminBanReasonPlaceholder: "Warum wird dieser Spieler gebannt?",
+                adminBanReasonRequired: "Bitte einen aussagekräftigen Bann-Grund angeben (mind. 5 Zeichen).",
+                adminBanConfirmBtn: "Bannen bestätigen",
+                adminBanCancelBtn: "Abbrechen",
+                adminBanPresets: ["Beleidigung / Respektlosigkeit", "Belästigung von Mitspielern", "Spam / Werbung", "Betrug / Manipulation", "Unangemessenes Verhalten"],
                 adminBanConfirm: "Diesen Spieler wirklich bannen? Die IP wird ebenfalls gesperrt (keine neuen Accounts).",
                 adminUnbanConfirm: "Bann und IP-Sperre für diesen Spieler aufheben?",
                 adminWarnSuccess: "Verwarnung gespeichert.",
@@ -659,11 +666,15 @@
 appealTitle: "⚖️ Einspruch einlegen",
                 appealDesc: "Dein Konto ist gesperrt. Du kannst einen Einspruch einreichen. Admins und Master stimmen ab.",
                 appealMsgLabel: "Deine Begründung",
+                appealMsgPlaceholder: "Warum sollte der Bann aufgehoben werden? (mind. 10 Zeichen)",
                 appealSubmit: "Einspruch senden",
                 appealCancel: "Schließen",
                 appealSuccess: "Einspruch wurde eingereicht. Die Entscheidung folgt nach Abstimmung.",
                 appealFail: "Einspruch fehlgeschlagen.",
                 appealBanReason: "Bann-Grund:",
+                appealNoReason: "Kein Grund hinterlegt",
+                appealUseReasonBtn: "📋 Grund in Einspruch übernehmen",
+                appealStatementPrefix: "Meine Stellungnahme:",
                 adminTabReports: "🚩 Meldungen",
                 adminTabAppeals: "⚖️ Einsprüche",
                 adminReportsHead: "🚩 Spieler-Meldungen",
@@ -689,7 +700,6 @@ appealTitle: "⚖️ Einspruch einlegen",
                 adminAppealVoteNeeded: "Du hast noch nicht abgestimmt.",
                 adminCloseBtn: "Schließen",
                 footerDiscord: "Profil öffnen",
-                footerDiscordHint: "Questions? Message me on Discord.",
                 discordCardTitle: "Discord Support",
                 discordCardSub: "Fragen zum Spiel? Schreib mir auf Discord.",
                 discordCardHint: 'Status aktualisiert sich automatisch. <span class="ds-online">Grün = online</span> · <span class="ds-idle">Gelb = abwesend</span> · <span class="ds-dnd">Rot = bitte nicht stören</span> · <span class="ds-offline">Grau = offline</span>.',
@@ -1155,6 +1165,7 @@ appealTitle: "⚖️ Einspruch einlegen",
                 fbTitle: "📝 Report Bug & Feedback",
                 fbDesc: "Found a bug or have a suggestion? Send feedback – or message me on Discord!",
                 footerDiscord: "Open profile",
+                footerDiscordHint: "Questions? Message me on Discord.",
                 discordCardTitle: "Discord Support",
                 discordCardSub: "Questions about the game? Message me on Discord.",
                 discordCardHint: 'Status updates automatically. <span class="ds-online">Green = online</span> · <span class="ds-idle">Yellow = idle</span> · <span class="ds-dnd">Red = do not disturb</span> · <span class="ds-offline">Gray = offline</span>.',
@@ -1197,6 +1208,14 @@ appealTitle: "⚖️ Einspruch einlegen",
                 adminNoIp: "no IP",
                 adminWarnPrompt: "Warning reason (optional):",
                 adminBanPrompt: "Ban reason:",
+                adminBanTitle: "🚫 Ban player",
+                adminBanHint: "Please provide a clear reason. The banned player will see this reason and can reference it in their appeal.",
+                adminBanReasonLabel: "Ban reason (required, min. 5 characters):",
+                adminBanReasonPlaceholder: "Why is this player being banned?",
+                adminBanReasonRequired: "Please enter a meaningful ban reason (at least 5 characters).",
+                adminBanConfirmBtn: "Confirm ban",
+                adminBanCancelBtn: "Cancel",
+                adminBanPresets: ["Insults / disrespect", "Harassment of players", "Spam / advertising", "Cheating / manipulation", "Inappropriate behavior"],
                 adminBanConfirm: "Really ban this player? Their IP will also be blocked (no new accounts).",
                 adminUnbanConfirm: "Lift ban and IP block for this player?",
                 adminWarnSuccess: "Warning saved.",
@@ -1247,11 +1266,15 @@ appealTitle: "⚖️ Einspruch einlegen",
 appealTitle: "⚖️ File an appeal",
                 appealDesc: "Your account is banned. You can file an appeal. Admins and Masters will vote.",
                 appealMsgLabel: "Your statement",
+                appealMsgPlaceholder: "Why should the ban be lifted? (min. 10 characters)",
                 appealSubmit: "Submit appeal",
                 appealCancel: "Close",
                 appealSuccess: "Appeal submitted. A decision will follow after voting.",
                 appealFail: "Appeal failed.",
                 appealBanReason: "Ban reason:",
+                appealNoReason: "No reason recorded",
+                appealUseReasonBtn: "📋 Include reason in appeal",
+                appealStatementPrefix: "My statement:",
                 adminTabReports: "🚩 Reports",
                 adminTabAppeals: "⚖️ Appeals",
                 adminReportsHead: "🚩 Player reports",
@@ -1774,6 +1797,14 @@ appealTitle: "⚖️ File an appeal",
                 adminNoIp: "geen IP",
                 adminWarnPrompt: "Waarschuwingsreden (optioneel):",
                 adminBanPrompt: "Ban-reden:",
+                adminBanTitle: "🚫 Speler bannen",
+                adminBanHint: "Geef een duidelijke reden op. De gebande speler ziet deze reden en kan die bij het bezwaar vermelden.",
+                adminBanReasonLabel: "Ban-reden (verplicht, min. 5 tekens):",
+                adminBanReasonPlaceholder: "Waarom wordt deze speler geband?",
+                adminBanReasonRequired: "Geef een duidelijke ban-reden op (minimaal 5 tekens).",
+                adminBanConfirmBtn: "Ban bevestigen",
+                adminBanCancelBtn: "Annuleren",
+                adminBanPresets: ["Belediging / respectloos gedrag", "Intimidatie van spelers", "Spam / reclame", "Valsspelen / manipulatie", "Ongepast gedrag"],
                 adminBanConfirm: "Deze speler echt bannen? Het IP-adres wordt ook geblokkeerd (geen nieuwe accounts).",
                 adminUnbanConfirm: "Ban en IP-blokkade voor deze speler opheffen?",
                 adminWarnSuccess: "Waarschuwing opgeslagen.",
@@ -1824,11 +1855,15 @@ appealTitle: "⚖️ File an appeal",
 appealTitle: "⚖️ Bezwaar indienen",
                 appealDesc: "Je account is geblokkeerd. Je kunt bezwaar indienen. Admins en Masters stemmen.",
                 appealMsgLabel: "Jouw toelichting",
+                appealMsgPlaceholder: "Waarom moet de ban worden opgeheven? (min. 10 tekens)",
                 appealSubmit: "Bezwaar verzenden",
                 appealCancel: "Sluiten",
                 appealSuccess: "Bezwaar ingediend. Beslissing volgt na stemming.",
                 appealFail: "Bezwaar mislukt.",
                 appealBanReason: "Ban-reden:",
+                appealNoReason: "Geen reden opgegeven",
+                appealUseReasonBtn: "📋 Reden in bezwaar opnemen",
+                appealStatementPrefix: "Mijn toelichting:",
                 adminTabReports: "🚩 Meldingen",
                 adminTabAppeals: "⚖️ Bezwaren",
                 adminReportsHead: "🚩 Spelersmeldingen",
@@ -2517,7 +2552,7 @@ appealTitle: "⚖️ Bezwaar indienen",
             const turnTitleEl = document.getElementById("wop-turn-title");
             if (turnTitleEl && players[currentPlayerIndex]) {
                 const curName = getUserDisplayName(players[currentPlayerIndex], "Spieler");
-                turnTitleEl.innerHTML = t.turnTitle + `<span style="color: var(--primary-color);">${curName}</span>`;
+                turnTitleEl.innerHTML = t.turnTitle + `<span style="color: var(--primary-color);">${escapeHtml(curName)}</span>`;
             }
             const choiceLabel = document.getElementById("ui-choice-label"); if (choiceLabel) choiceLabel.innerText = t.choiceLabel;
             const optTruth = document.getElementById("ui-opt-truth"); if (optTruth) optTruth.innerText = t.optTruth;
@@ -6444,12 +6479,23 @@ let truthCount = 0;
                 });
                 if (res.status === 403) {
                     const data = await res.json().catch(() => ({}));
-                    alert(data.error || (currentLang === "de" ? "Konto gesperrt." : "Account banned."));
+                    const banMsg = data.error || (currentLang === "de" ? "Konto gesperrt." : "Account banned.");
                     try {
                         localStorage.removeItem("wop_user_email_v6");
                         localStorage.removeItem("wop_user_name_v6");
                     } catch (_) {}
-                    location.reload();
+                    try {
+                        if (typeof window.customAlert === "function") {
+                            await window.customAlert(banMsg);
+                        } else {
+                            alert(banMsg);
+                        }
+                    } catch (_) {}
+                    if (typeof logoutUser === "function") {
+                        await logoutUser();
+                    } else {
+                        location.reload();
+                    }
                 }
             } catch (e) {
                 console.warn("track-ip:", e);
@@ -7705,6 +7751,11 @@ let truthCount = 0;
             taskCompleted = false;
             nextTurnVotedPlayers = [];
             nextRoundVotedPlayers = [];
+            if (Array.isArray(players)) {
+                players.forEach(p => {
+                    if (p) p.eliminated = false;
+                });
+            }
             try {
                 document.getElementById("woP-phase")?.classList.add("hidden");
                 document.getElementById("wheel-phase")?.classList.add("hidden");
@@ -7717,6 +7768,10 @@ let truthCount = 0;
                 document.getElementById("player-status-panel")?.classList.remove("hidden");
                 const startBtn = document.getElementById("start-btn");
                 if (startBtn && isHost) startBtn.classList.remove("hidden");
+            } catch (e) {}
+            try {
+                updatePlayerList(true);
+                saveLobbyPlayers();
             } catch (e) {}
             if (reasonText) {
                 try { appendChat("System", reasonText); } catch (e) {}
@@ -8193,29 +8248,56 @@ let truthCount = 0;
             set("ui-appeal-msg-label", t.appealMsgLabel);
             set("ui-appeal-submit", t.appealSubmit);
             set("ui-appeal-cancel", t.appealCancel);
+            set("ui-appeal-use-reason-btn", t.appealUseReasonBtn);
+            const msgEl = document.getElementById("appeal-message");
+            if (msgEl && t.appealMsgPlaceholder) msgEl.placeholder = t.appealMsgPlaceholder;
         }
 
         function openBanAppealModal({ email, banReason, passHash }) {
             applyAppealModalI18n();
             const t = translations[currentLang] || translations.de || {};
+            const cleanReason = String(banReason || "").trim();
             const em = document.getElementById("appeal-email");
             const ph = document.getElementById("appeal-password-hash");
+            const rv = document.getElementById("appeal-ban-reason-value");
             const br = document.getElementById("ui-appeal-ban-reason");
+            const useBtn = document.getElementById("ui-appeal-use-reason-btn");
             const st = document.getElementById("ui-appeal-status");
             const msg = document.getElementById("appeal-message");
             if (em) em.value = email || "";
             if (ph) ph.value = passHash || "";
-            if (br) br.textContent = (t.appealBanReason || "Ban reason:") + " " + (banReason || "—");
+            if (rv) rv.value = cleanReason;
+            if (br) br.textContent = (t.appealBanReason || "Ban reason:") + " " + (cleanReason || (t.appealNoReason || "—"));
+            if (useBtn) useBtn.classList.toggle("hidden", !cleanReason);
             if (st) st.textContent = "";
             if (msg) msg.value = "";
             const modal = document.getElementById("ban-appeal-modal");
             if (modal) modal.classList.remove("hidden");
+        }
+        function insertBanReasonIntoAppeal() {
+            const t = translations[currentLang] || translations.de || {};
+            const reason = String((document.getElementById("appeal-ban-reason-value") || {}).value || "").trim();
+            const msg = document.getElementById("appeal-message");
+            if (!msg || !reason) return;
+            const prefix = `${t.appealBanReason || "Bann-Grund:"} „${reason}“`;
+            const cur = msg.value || "";
+            if (!cur.includes(reason)) {
+                const stmtLabel = t.appealStatementPrefix || "Meine Stellungnahme:";
+                msg.value = cur.trim()
+                    ? `${prefix}\n\n${cur}`
+                    : `${prefix}\n${stmtLabel} `;
+            }
+            try {
+                msg.focus();
+                msg.setSelectionRange(msg.value.length, msg.value.length);
+            } catch (_) {}
         }
         function closeBanAppealModal() {
             const modal = document.getElementById("ban-appeal-modal");
             if (modal) modal.classList.add("hidden");
         }
         window.openBanAppealModal = openBanAppealModal;
+        window.insertBanReasonIntoAppeal = insertBanReasonIntoAppeal;
         window.closeBanAppealModal = closeBanAppealModal;
 
         async function submitBanAppeal() {
@@ -8674,27 +8756,123 @@ let truthCount = 0;
             }
         }
 
-        async function adminBanUser(email) {
+        function selectAdminBanPreset(presetText) {
+            const inp = document.getElementById("admin-ban-reason-input");
+            const errEl = document.getElementById("ui-admin-ban-error");
+            if (inp) {
+                inp.value = String(presetText || "").trim();
+                try {
+                    inp.focus();
+                    inp.setSelectionRange(inp.value.length, inp.value.length);
+                } catch (_) {}
+            }
+            if (errEl) errEl.textContent = "";
+        }
+
+        function closeAdminBanModal() {
+            const modal = document.getElementById("admin-ban-modal");
+            if (modal) modal.classList.add("hidden");
+        }
+
+        function adminBanUser(email) {
+            const cleanEmail = String(email || "").trim().toLowerCase();
+            if (!cleanEmail) return;
             const t = translations[currentLang] || translations.de || {};
-            if (!confirm(t.adminBanConfirm || "Diesen Spieler wirklich bannen?")) return;
-            const reason = prompt(t.adminBanPrompt || "Bann-Grund:", "");
-            if (reason === null) return;
+            const cachedUser = Array.isArray(adminUserListCache)
+                ? adminUserListCache.find(u => String(u.email || "").trim().toLowerCase() === cleanEmail)
+                : null;
+            const displayName = (cachedUser && cachedUser.name) ? cachedUser.name : cleanEmail;
+
+            const modal = document.getElementById("admin-ban-modal");
+            const titleEl = document.getElementById("ui-admin-ban-title");
+            const targetEl = document.getElementById("ui-admin-ban-target");
+            const hintEl = document.getElementById("ui-admin-ban-hint");
+            const reasonLabelEl = document.getElementById("ui-admin-ban-reason-label");
+            const reasonInput = document.getElementById("admin-ban-reason-input");
+            const ipLabelEl = document.getElementById("ui-admin-ban-ip-label");
+            const ipCheckbox = document.getElementById("admin-ban-ip-checkbox");
+            const errEl = document.getElementById("ui-admin-ban-error");
+            const targetInput = document.getElementById("admin-ban-target-email");
+            const confirmBtn = document.getElementById("ui-admin-ban-confirm-btn");
+            const cancelBtn = document.getElementById("ui-admin-ban-cancel-btn");
+            const presetsWrap = document.getElementById("admin-ban-presets");
+
+            if (!modal || !reasonInput || !targetInput) return;
+
+            if (titleEl) titleEl.textContent = t.adminBanTitle || "🚫 Spieler bannen";
+            if (targetEl) targetEl.textContent = `${displayName} (${cleanEmail})`;
+            if (hintEl) hintEl.textContent = t.adminBanHint || "Bitte gib einen klaren Grund an. Der gebannte Spieler sieht diesen Grund und kann ihn beim Einspruch hinterlegen.";
+            if (reasonLabelEl) reasonLabelEl.textContent = t.adminBanReasonLabel || "Bann-Grund (Pflichtfeld, mind. 5 Zeichen):";
+            reasonInput.placeholder = t.adminBanReasonPlaceholder || "Warum wird dieser Spieler gebannt?";
+            reasonInput.value = "";
+            if (ipLabelEl) ipLabelEl.textContent = t.adminBanIpHint || "IP ebenfalls sperren (Standard: ja)";
+            if (ipCheckbox) ipCheckbox.checked = true;
+            if (errEl) errEl.textContent = "";
+            targetInput.value = cleanEmail;
+            if (confirmBtn) {
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = t.adminBanConfirmBtn || "Bannen bestätigen";
+            }
+            if (cancelBtn) cancelBtn.textContent = t.adminBanCancelBtn || "Abbrechen";
+
+            if (presetsWrap) {
+                presetsWrap.innerHTML = "";
+                const presets = Array.isArray(t.adminBanPresets) ? t.adminBanPresets : [];
+                presets.forEach(p => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "admin-ban-preset-btn";
+                    btn.textContent = p;
+                    btn.onclick = () => selectAdminBanPreset(p);
+                    presetsWrap.appendChild(btn);
+                });
+            }
+
+            modal.classList.remove("hidden");
+            try { setTimeout(() => reasonInput.focus(), 40); } catch (_) {}
+        }
+
+        async function submitAdminBanModal() {
+            const t = translations[currentLang] || translations.de || {};
+            const email = String((document.getElementById("admin-ban-target-email") || {}).value || "").trim().toLowerCase();
+            const reasonInput = document.getElementById("admin-ban-reason-input");
+            const ipCheckbox = document.getElementById("admin-ban-ip-checkbox");
+            const errEl = document.getElementById("ui-admin-ban-error");
+            const confirmBtn = document.getElementById("ui-admin-ban-confirm-btn");
+
+            const reason = String((reasonInput && reasonInput.value) || "").trim();
+            if (reason.length < 5) {
+                if (errEl) errEl.textContent = t.adminBanReasonRequired || "Bitte einen aussagekräftigen Bann-Grund angeben (mind. 5 Zeichen).";
+                try { reasonInput?.focus(); } catch (_) {}
+                return;
+            }
+            if (errEl) errEl.textContent = "";
+            if (confirmBtn) confirmBtn.disabled = true;
+
             try {
                 const res = await fetch("/api/admin/user/ban", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ requester: myEmail, email, reason: reason || "Regelverstoß", banIp: true })
+                    body: JSON.stringify({
+                        requester: myEmail,
+                        email,
+                        reason,
+                        banIp: ipCheckbox ? !!ipCheckbox.checked : true
+                    })
                 });
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok) {
-                    alert(data.error || t.adminActionError || "Aktion fehlgeschlagen.");
+                    if (errEl) errEl.textContent = data.error || t.adminActionError || "Aktion fehlgeschlagen.";
+                    if (confirmBtn) confirmBtn.disabled = false;
                     return;
                 }
+                closeAdminBanModal();
                 adminUserListCache = null;
                 alert(t.adminBanSuccess || "Spieler wurde gebannt.");
                 renderAdminUserList();
             } catch (e) {
-                alert(t.adminActionError || "Aktion fehlgeschlagen.");
+                if (errEl) errEl.textContent = t.adminActionError || "Aktion fehlgeschlagen.";
+                if (confirmBtn) confirmBtn.disabled = false;
             }
         }
 
@@ -8721,6 +8899,9 @@ let truthCount = 0;
         }
         window.adminWarnUser = adminWarnUser;
         window.adminBanUser = adminBanUser;
+        window.closeAdminBanModal = closeAdminBanModal;
+        window.submitAdminBanModal = submitAdminBanModal;
+        window.selectAdminBanPreset = selectAdminBanPreset;
         window.adminUnbanUser = adminUnbanUser;
 
         async function adminGrantXp(email) {
@@ -8854,7 +9035,8 @@ let truthCount = 0;
 
                     let spectateBtnHtml = "";
                     if (lobbyCode && (myRole === "master" || myRole === "admin")) {
-                        spectateBtnHtml = `<button class="btn-purple" style="padding:2px 6px; font-size:10px; margin-left:6px; background:#6200ea;" onclick="joinLobbyAsSpectator('${u.currentLobby}')">👁️ ${currentLang === 'de' ? 'Zuschauen' : 'Spectate'}</button>`;
+                        const safeLobbyAttr = String(u.currentLobby || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+                        spectateBtnHtml = `<button class="btn-purple" style="padding:2px 6px; font-size:10px; margin-left:6px; background:#6200ea;" onclick="joinLobbyAsSpectator('${safeLobbyAttr}')">👁️ ${currentLang === 'de' ? 'Zuschauen' : 'Spectate'}</button>`;
                     }
 
                     const tAdm = translations[currentLang] || translations.de || {};
@@ -8871,7 +9053,7 @@ let truthCount = 0;
                     const sameLabel = u.sameIpLabel || sameIp.map(a => a.name || "").filter(Boolean).join(", ");
                     const sameIpDefault = currentLang === "de" ? "Selbe IP wie" : currentLang === "nl" ? "Zelfde IP als" : "Same IP as";
                     const sameIpHtml = sameIp.length
-                        ? `<br><span style="color:#fbbf24;font-size:10px;">${tAdm.adminSameIpAs || sameIpDefault}: ${String(sameLabel).replace(/</g,"")}${sameIp.some(a => a.banned) ? " 🚫" : ""}</span>`
+                        ? `<br><span style="color:#fbbf24;font-size:10px;">${tAdm.adminSameIpAs || sameIpDefault}: ${escapeHtml(sameLabel)}${sameIp.some(a => a.banned) ? " 🚫" : ""}</span>`
                         : "";
                     const userXpVal = Number(u.xp) || 0;
                     const xpLine = currentLang === "de"
@@ -8879,10 +9061,13 @@ let truthCount = 0;
                         : currentLang === "nl"
                         ? ` · <span style="color:#a78bfa;">⭐ ${userXpVal} XP</span>`
                         : ` · <span style="color:#a78bfa;">⭐ ${userXpVal} XP</span>`;
+                    const banReasonHtml = (u.banned && u.banReason)
+                        ? `<br><span style="color:#fca5a5;font-size:10px;">🚫 ${tAdm.appealBanReason || "Bann-Grund:"} ${escapeHtml(u.banReason)}</span>`
+                        : "";
                     let html = `<div style="background:rgba(255,255,255,0.05); padding:6px; border-radius:6px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:flex-start; font-size:12px; gap:8px;">
                         <div style="flex:1;min-width:0;">
-                            <b>${u.name || 'Spieler'}</b> (${maskedMail}) ${unverifiedBadge}${bannedBadge}${warnBadge} ${spectateBtnHtml}<br>
-                            <span style="color:#00bfff;">${roleLabel}${displayRole}</span>${xpLine} · ${statusHtml}${sameIpHtml}
+                            <b>${escapeHtml(u.name || 'Spieler')}</b> (${escapeHtml(maskedMail)}) ${unverifiedBadge}${bannedBadge}${warnBadge} ${spectateBtnHtml}<br>
+                            <span style="color:#00bfff;">${roleLabel}${escapeHtml(displayRole)}</span>${xpLine} · ${statusHtml}${sameIpHtml}${banReasonHtml}
                         </div>`;
                     
                     // Feste Master-E-Mails sind unveränderlich.
@@ -10560,7 +10745,8 @@ function openAdminApplyModal() {
                     const statusHtml = `${presenceBadgeHtml(statusInfo.presenceStatus || pStatus)}<span style="color:#94a3b8;font-size:10px;">${lobbyText}</span>`;
                     let spectateBtnHtml = "";
                     if (lobby && (myRole === "master" || myRole === "admin")) {
-                        spectateBtnHtml = `<button class="btn-purple" style="padding:4px 6px;font-size:10px;margin:0;width:auto;background:#6200ea;" onclick="joinLobbyAsSpectator('${lobby}')">👁️</button>`;
+                        const safeLobbyAttr = String(lobby).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+                        spectateBtnHtml = `<button class="btn-purple" style="padding:4px 6px;font-size:10px;margin:0;width:auto;background:#6200ea;" onclick="joinLobbyAsSpectator('${safeLobbyAttr}')">👁️</button>`;
                     }
                     const inviteBtn = (activeLobbyCode && isHost && canInvitePresence(statusInfo.presenceStatus || pStatus))
                         ? `<button class="btn-green" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" onclick="sendGameInvite('${safeEmail}', '${safeName}')">${currentLang === "de" ? "Einladen" : "Invite"}</button>`
@@ -10641,7 +10827,8 @@ function openAdminApplyModal() {
 
                     let spectateBtn = "";
                     if (lobby && (myRole === "master" || myRole === "admin")) {
-                        spectateBtn = `<button class="btn-purple" style="padding:3px 6px;font-size:10px;width:auto;margin:0;background:#6200ea;" onclick="joinLobbyAsSpectator('${lobby}')" title="${currentLang === 'de' ? 'Als Zuschauer beitreten' : 'Join as Spectator'}">👁️</button>`;
+                        const safeLobbyAttr = String(lobby).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+                        spectateBtn = `<button class="btn-purple" style="padding:3px 6px;font-size:10px;width:auto;margin:0;background:#6200ea;" onclick="joinLobbyAsSpectator('${safeLobbyAttr}')" title="${currentLang === 'de' ? 'Als Zuschauer beitreten' : 'Join as Spectator'}">👁️</button>`;
                     }
 
                     const inviteBtn = (statusInfo.isOnline && canInvitePresence(statusInfo.presenceStatus || pStatus) && activeLobbyCode && isHost)
@@ -10677,12 +10864,13 @@ function openAdminApplyModal() {
             }
             let html = "";
             myFriendRequests.forEach(req => {
-                const safeId = req.id.replace(/'/g, "\\'");
-                const safeEmail = (req.fromEmail || "").replace(/'/g, "\\'");
+                const safeId = String(req.id ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+                const safeEmail = String(req.fromEmail || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+                const safeFromNameAttr = String(req.fromName || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
                 html += `<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;">
-                    <div><b>${(req.fromName || "Spieler").replace(/</g,"&lt;")}</b></div>
+                    <div><b>${escapeHtml(req.fromName || "Spieler")}</b></div>
                     <div style="display:flex;gap:4px;">
-                        <button class="btn-green" style="padding:3px 8px;font-size:11px;width:auto;margin:0;" onclick="acceptFriendRequest('${safeId}', '${safeEmail}', '${(req.fromName||'').replace(/'/g,"\\'")}')">✓</button>
+                        <button class="btn-green" style="padding:3px 8px;font-size:11px;width:auto;margin:0;" onclick="acceptFriendRequest('${safeId}', '${safeEmail}', '${safeFromNameAttr}')">✓</button>
                         <button class="btn-danger" style="padding:3px 8px;font-size:11px;width:auto;margin:0;" onclick="rejectFriendRequest('${safeId}')">✕</button>
                     </div>
                 </div>`;
@@ -11603,7 +11791,7 @@ function openAdminApplyModal() {
             } catch (e) {}
         }
 
-        function showLobbyUI(code, client = false) {
+        function showLobbyUI(code, client = false, options = {}) {
             document.getElementById("setup").classList.add("hidden");
             document.getElementById("lobby-wait-box").classList.remove("hidden");
             document.getElementById("leave-lobby-btn").classList.remove("hidden");
@@ -11618,9 +11806,10 @@ function openAdminApplyModal() {
             updateOnlineStatus(true);
             window.activeLobbyCode = activeLobbyCode;
             try { restoreLobbyChat(activeLobbyCode); } catch (_) {}
-            if (isHost && window.wopSocket && window.wopSocket.connected) {
+            if (isHost && !(options && options.skipCreateEmit) && window.wopSocket && window.wopSocket.connected) {
                 window.wopSocket.emit("lobby:create", {
                     code: activeLobbyCode,
+                    restoring: !!restoringLobby,
                     hostPlayer: { name: myName, email: myEmail, accessory: equippedAccessory }
                 });
             }
@@ -11718,6 +11907,7 @@ function openAdminApplyModal() {
             if (isHost && window.wopSocket && window.wopSocket.connected) {
                 window.wopSocket.emit("lobby:create", {
                     code: activeLobbyCode,
+                    restoring: !!restoring,
                     hostPlayer: { name: myName, email: myEmail, accessory: equippedAccessory }
                 });
             }
@@ -11754,7 +11944,7 @@ function openAdminApplyModal() {
                 // Jetzt erst schreiben (mit korrektem gameStarted / players)
                 await ensureLobbyDoc();
                 if (!gameStarted) {
-                    showLobbyUI(activeLobbyCode, false);
+                    showLobbyUI(activeLobbyCode, false, { skipCreateEmit: true });
                     document.getElementById("start-btn")?.classList.remove("hidden");
                 } else {
                     // Laufendes Spiel: kein Neustart-Button, Setup bleibt versteckt
@@ -12353,9 +12543,10 @@ function resetSessionStats() {
             }
             clearLobbyPresence();
 
-            if (window.wopSocket && window.wopSocket.connected && activeLobbyCode) {
+            const prevLobbyCode = activeLobbyCode;
+            if (window.wopSocket && window.wopSocket.connected && prevLobbyCode) {
                 try {
-                    window.wopSocket.emit("lobby:leave", { code: activeLobbyCode, playerName: myName, isHost: !!isHost, isSpectator: !!isSpectator });
+                    window.wopSocket.emit("lobby:leave", { code: prevLobbyCode, playerName: myName, isHost: !!isHost, isSpectator: !!isSpectator });
                 } catch (e) {}
             }
             window.activeLobbyCode = "";
@@ -12386,8 +12577,6 @@ function resetSessionStats() {
             lastCreatorForTarget = {};
             lastCreatorByTargetAndChoice = {};
             creatorCounts = {};
-            lastCreatorByTargetAndChoice = {};
-            creatorCounts = {};
             lastSavedStateHash = "";
             _lastPlayerListKey = "";
             _lastPlayerStatusKey = "";
@@ -12396,9 +12585,9 @@ function resetSessionStats() {
 
             if (manual) {
                 clearSavedLobbySession();
-                if (activeLobbyCode) {
+                if (prevLobbyCode) {
                     try {
-                        const clean = String(activeLobbyCode).trim().toLowerCase();
+                        const clean = String(prevLobbyCode).trim().toLowerCase();
                         sessionStorage.removeItem("wop_lobby_chat_v1_" + clean);
                         localStorage.removeItem("wop_lobby_chat_v1_" + clean);
                     } catch (_) {}
@@ -12441,18 +12630,90 @@ function resetSessionStats() {
         function setupClientConnectionEvents(c) {}
 
         function handlePlayerLeaving(leftName) {
-            const wasActivePlayer = (players || []).some(p => namesEqual(p, leftName) && !p.isSpectator);
-            players = players.filter(p => p.name !== leftName);
+            if (!leftName) return;
+            const currentList = Array.isArray(players) ? players : [];
+            const removedIdx = currentList.findIndex(p => namesEqual(p, leftName) && !p.isSpectator);
+            const wasActivePlayer = removedIdx >= 0;
+            const currentTurnPlayer = currentList[currentPlayerIndex];
+            const currentTurnName = currentTurnPlayer ? getUserDisplayName(currentTurnPlayer) : "";
+            const wasCurrentTurn = wasActivePlayer && currentTurnName && namesEqual(currentTurnName, leftName);
+            const wasTaskCreator = !!(currentTaskCreator && namesEqual(currentTaskCreator, leftName));
+
+            players = currentList.filter(p => !namesEqual(p, leftName));
             if (!wasActivePlayer) {
                 // Zuschauer verlassen lautlos – keine Systemmeldung & kein Playerlist-Spam
                 return;
             }
+
+            // Ausstehende Votes des gegangenen Spielers entfernen, damit niemand blockiert
+            nextTurnVotedPlayers = (nextTurnVotedPlayers || []).filter(n => !namesEqual(n, leftName));
+            nextRoundVotedPlayers = (nextRoundVotedPlayers || []).filter(n => !namesEqual(n, leftName));
+
+            if (gameStarted && gamePhase === "wop") {
+                if (wasCurrentTurn) {
+                    currentSharedResult = null;
+                    currentSharedResultKey = "";
+                    pendingChoice = "";
+                    currentTaskText = "";
+                    currentTaskCreator = "";
+                    taskCompleted = false;
+                    try {
+                        document.getElementById("result-feedback-area")?.classList.add("hidden");
+                        document.getElementById("active-task-area")?.classList.add("hidden");
+                        document.getElementById("creator-input-area")?.classList.add("hidden");
+                        document.getElementById("wop-choice-area")?.classList.add("hidden");
+                    } catch (_) {}
+                    // Durch das Entfernen aus `players` zeigt currentPlayerIndex bereits auf den nächsten Spieler
+                } else {
+                    if (removedIdx < currentPlayerIndex && currentPlayerIndex > 0) {
+                        currentPlayerIndex--;
+                    }
+                    if (wasTaskCreator && pendingChoice && !currentTaskText && !currentSharedResult) {
+                        currentTaskCreator = "";
+                        if (isHost && players[currentPlayerIndex]) {
+                            const targetName = getUserDisplayName(players[currentPlayerIndex]);
+                            if (targetName && typeof assignTaskCreator === "function") {
+                                assignTaskCreator(targetName, pendingChoice);
+                            }
+                        }
+                    }
+                }
+            }
+
             updatePlayerList();
             saveLobbyPlayers();
             appendChat("System", currentLang === 'de' ? `${leftName} hat die Lobby verlassen.` : `${leftName} has left the lobby.`);
 
+            if (gameStarted && gamePhase === "wop") {
+                const activePlayers = players.filter(p => !p.eliminated && !p.isSpectator);
+                if (currentSharedResult) {
+                    const countEl = document.getElementById("next-votes-count");
+                    const totalEl = document.getElementById("next-votes-total");
+                    if (countEl) countEl.innerText = String(nextTurnVotedPlayers.length);
+                    if (totalEl) totalEl.innerText = String(activePlayers.length);
+                }
+                if (wasCurrentTurn || (wasTaskCreator && !currentTaskText && !currentSharedResult)) {
+                    updateWopTurn();
+                }
+                if (isHost && currentSharedResult && activePlayers.length > 0 && nextTurnVotedPlayers.length >= activePlayers.length) {
+                    const nextData = { type: "EXECUTE_NEXT_TURN" };
+                    broadcastLobbyData(nextData);
+                    handleIncomingData(nextData);
+                }
+            } else if (gameStarted && gamePhase === "wheel") {
+                const activeCount = players.filter(p => !p.eliminated && !p.isSpectator).length;
+                const countEl = document.getElementById("round-votes-count");
+                const totalEl = document.getElementById("round-votes-total");
+                if (countEl) countEl.innerText = String(nextRoundVotedPlayers.length);
+                if (totalEl) totalEl.innerText = String(activeCount);
+                if (isHost && activeCount > 0 && nextRoundVotedPlayers.length >= activeCount) {
+                    sendData({ type: "NEXT_ROUND" });
+                }
+            }
+
             if (isHost) {
-                broadcastLobbyData({ type: 'UPDATE_PLAYERS', players: players });
+                broadcastLobbyData({ type: 'UPDATE_PLAYERS', players: serializePlayersForSync() });
+                scheduleSaveGameState();
             }
         }
 
@@ -12504,12 +12765,16 @@ function resetSessionStats() {
                 const prevList = players || [];
                 players = incoming.map(ip => {
                     const prev = prevList.find(p => namesEqual(p, ip));
-                    return normalizePlayerEntry(ip, prev);
+                    const entry = normalizePlayerEntry(ip, prev);
+                    entry.eliminated = false;
+                    return entry;
                 });
                 // Lokale Sitze nicht verlieren, falls Start-Payload unvollständig
                 prevList.forEach(p => {
                     if (p && p.isLocal && !players.some(m => namesEqual(m, p))) {
-                        players.push(normalizePlayerEntry(p, p));
+                        const entry = normalizePlayerEntry(p, p);
+                        entry.eliminated = false;
+                        players.push(entry);
                     }
                 });
                 // Frischen Zug erzwingen (kein alter pendingChoice/Creator von vorheriger Runde)
@@ -12728,7 +12993,7 @@ function resetSessionStats() {
                 }
                 let removeBtn = "";
                 if (!gameStarted && isLocalSeat(p) && (ownsLocalSeat(p) || isHost)) {
-                    const safe = String(playerName).replace(/\\/g, "\\").replace(/'/g, "\\'");
+                    const safe = String(playerName).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
                     removeBtn = ` <button type="button" onclick="removeLocalPlayer('${safe}')" style="padding:1px 6px;font-size:10px;margin-left:4px;cursor:pointer;">✕</button>`;
                 }
                 const pLevel = Number(p.level) || (typeof namesEqual === "function" && namesEqual(p, myName) ? userLevel : 0);
@@ -12961,8 +13226,12 @@ function resetSessionStats() {
                 alert(currentLang === "de" ? "Keine Spieler in der Lobby." : "No players in the lobby.");
                 return;
             }
-            // isLocal-Flags explizit sichern vor dem Start
-            players = players.map(p => normalizePlayerEntry(p, p));
+            // isLocal-Flags explizit sichern und Eliminierungen aus vorheriger Runde zurücksetzen
+            players = players.map(p => {
+                const entry = normalizePlayerEntry(p, p);
+                entry.eliminated = false;
+                return entry;
+            });
             gameStarted = true;
             gamePhase = "wop";
             currentPlayerIndex = 0;
@@ -13169,7 +13438,10 @@ function resetSessionStats() {
                 broadcastLobbyData({ type: "UPDATE_PLAYERS", players: serializePlayersForSync() });
                 scheduleSaveGameState();
             } else {
-                sendData({ type: "REMOVE_LOCAL_PLAYER", playerName: getUserDisplayName(seat) });
+                const seatName = getUserDisplayName(seat);
+                players.splice(idx, 1);
+                updatePlayerList();
+                sendData({ type: "REMOVE_LOCAL_PLAYER", playerName: seatName });
             }
         }
 
@@ -13217,7 +13489,7 @@ function resetSessionStats() {
                     ? ` <span style="font-size:12px;color:#67e8f9;">(dieses Gerät – bitte weitergeben)</span>`
                     : ` <span style="font-size:12px;color:#67e8f9;">(this device – pass it over)</span>`)
                 : "";
-            document.getElementById("wop-turn-title").innerHTML = translations[currentLang].turnTitle + `<span style="color: var(--primary-color);">${currentPlayerName}</span>${localHint}`;
+            document.getElementById("wop-turn-title").innerHTML = translations[currentLang].turnTitle + `<span style="color: var(--primary-color);">${escapeHtml(currentPlayerName)}</span>${localHint}`;
             
             document.getElementById("wop-choice-area").classList.add("hidden");
             document.getElementById("creator-input-area").classList.add("hidden");
@@ -13520,9 +13792,10 @@ function resetSessionStats() {
             currentTaskText = taskText;
             document.getElementById("creator-input-area").classList.add("hidden");
             document.getElementById("custom-task-input").value = "";
-            sendData({ type: 'SHOW_TASK', targetPlayer: targetPlayer, choice: pendingChoice, taskText: taskText, creator: myName });
+            const creatorName = currentTaskCreator || myName;
+            sendData({ type: 'SHOW_TASK', targetPlayer: targetPlayer, choice: pendingChoice, taskText: taskText, creator: creatorName });
             if (!isHost) {
-                displayTaskScreen(targetPlayer, pendingChoice, taskText, myName);
+                displayTaskScreen(targetPlayer, pendingChoice, taskText, creatorName);
             } else {
                 scheduleSaveGameState();
             }
@@ -14105,13 +14378,13 @@ function resetSessionStats() {
             }
 
             // Andere Spieler: Runde fortsetzen
-            if (!(name && name === myName)) {
+            if (!(name && namesEqual(name, myName))) {
                 if (gameStarted && gamePhase === "wop") {
                     updateWopTurn();
                 } else if (gameStarted && gamePhase === "wheel") {
                     const activeCount = players.filter(p => !p.eliminated && !p.isSpectator).length;
                     const countEl = document.getElementById("round-votes-count");
-                    const totalEl = document.getElementById("round-vote-total");
+                    const totalEl = document.getElementById("round-votes-total");
                     if (countEl) countEl.innerText = String(nextRoundVotedPlayers.length);
                     if (totalEl) totalEl.innerText = String(activeCount);
                     if (isHost && activeCount > 0 && nextRoundVotedPlayers.length >= activeCount) {
@@ -14329,7 +14602,7 @@ function resetSessionStats() {
             const eliminatedName = getUserDisplayName(target);
 
             // Spiel-Streak (HUD) bei Leak/Ausscheiden zurücksetzen; Tages-Streak bleibt.
-            if (eliminatedName === myName || target.name === myName) {
+            if (namesEqual(target, myName) || namesEqual(eliminatedName, myName)) {
                 gameStreak = 0;
                 try { await saveUserDataToCloud(); } catch (e) {}
                 updateHUD();

@@ -2698,6 +2698,24 @@ textarea:focus {
 #report-user-modal.modal-overlay {
     z-index: 10070 !important;
 }
+#admin-ban-modal.modal-overlay {
+    z-index: 10075 !important;
+}
+.admin-ban-preset-btn {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 4px 9px !important;
+    font-size: 11px !important;
+    border-radius: 999px !important;
+    background: rgba(248, 113, 113, 0.14) !important;
+    color: #fecaca !important;
+    border: 1px solid rgba(248, 113, 113, 0.35) !important;
+    box-shadow: none !important;
+}
+.admin-ban-preset-btn:hover {
+    background: rgba(248, 113, 113, 0.28) !important;
+    transform: none !important;
+}
 #badge-detail-overlay {
     z-index: 10080 !important;
 }
