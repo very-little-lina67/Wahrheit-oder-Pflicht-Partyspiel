@@ -712,33 +712,6 @@ appealTitle: "⚖️ Einspruch einlegen",
                 appealStatementPrefix: "Meine Stellungnahme:",
                 adminTabReports: "🚩 Meldungen",
                 adminTabAppeals: "⚖️ Einsprüche",
-                adminTabStats: "📊 Durchschnitt",
-                adminStatsHead: "📊 Genereller Spieler-Durchschnitt",
-                adminStatsDesc: "Durchschnittswerte über alle nicht gebannten Spieler. Wird einmal pro Tag (Europe/Berlin) neu berechnet.",
-                adminStatsLoading: "Lade Tages-Statistik…",
-                adminStatsError: "Statistik konnte nicht geladen werden.",
-                adminStatsPlayers: "Aktive Konten",
-                adminStatsBanned: "gebannt",
-                adminStatsVerified: "Verifiziert",
-                adminStatsActive7: "Aktiv (7T)",
-                adminStatsActive30: "Aktiv (30T)",
-                adminStatsLastCalc: "Stand",
-                adminStatsNextCalc: "Nächstes Update",
-                adminStatsAvgLevel: "Ø Level",
-                adminStatsAvgXp: "Ø XP",
-                adminStatsAvgCoins: "Ø Coins",
-                adminStatsAvgMonthly: "Ø Coins (Monat)",
-                adminStatsAvgStreak: "Ø Tages-Streak",
-                adminStatsAvgTasks: "Ø Aufgaben",
-                adminStatsAvgTruth: "Ø Wahrheiten",
-                adminStatsAvgDare: "Ø Pflichten",
-                adminStatsAvgPlay: "Ø Spielzeit / Spieler",
-                adminStatsAvgSessions: "Ø Sitzungen",
-                adminStatsAvgSessionDur: "Ø Sitzungsdauer",
-                adminStatsAvgTasksSession: "Ø Aufgaben / Sitzung",
-                adminStatsAvgJokers: "Ø Joker genutzt",
-                adminStatsTruthDareRatio: "Wahrheit / Pflicht",
-                adminStatsTotalsHead: "🌍 Community-Gesamtwerte",
                 adminReportsHead: "🚩 Spieler-Meldungen",
                 adminReportsDesc: "Von Spielern gemeldete Accounts.",
                 adminAppealsHead: "⚖️ Bann-Einsprüche",
@@ -784,6 +757,7 @@ appealTitle: "⚖️ Einspruch einlegen",
                 footerRules: "Regelwerk",
                 footerImprint: "Impressum",
                 footerPrivacy: "Datenschutz",
+                footerAverages: "Durchschnitt",
                 alertEmailNamePass: "Bitte E-Mail, Benutzername und Passwort eingeben!",
                 alertRegistered: "Erfolgreich registriert!",
                 alertAccountExists: "Dieses Konto existiert bereits! Bitte einloggen.",
@@ -1374,33 +1348,6 @@ appealTitle: "⚖️ File an appeal",
                 appealStatementPrefix: "My statement:",
                 adminTabReports: "🚩 Reports",
                 adminTabAppeals: "⚖️ Appeals",
-                adminTabStats: "📊 Averages",
-                adminStatsHead: "📊 Global Player Averages",
-                adminStatsDesc: "Average stats across all non-banned players. Recalculated once per day (Europe/Berlin).",
-                adminStatsLoading: "Loading daily stats…",
-                adminStatsError: "Could not load statistics.",
-                adminStatsPlayers: "Active accounts",
-                adminStatsBanned: "banned",
-                adminStatsVerified: "Verified",
-                adminStatsActive7: "Active (7d)",
-                adminStatsActive30: "Active (30d)",
-                adminStatsLastCalc: "Updated",
-                adminStatsNextCalc: "Next update",
-                adminStatsAvgLevel: "Avg Level",
-                adminStatsAvgXp: "Avg XP",
-                adminStatsAvgCoins: "Avg Coins",
-                adminStatsAvgMonthly: "Avg Coins (Month)",
-                adminStatsAvgStreak: "Avg Daily Streak",
-                adminStatsAvgTasks: "Avg Tasks",
-                adminStatsAvgTruth: "Avg Truths",
-                adminStatsAvgDare: "Avg Dares",
-                adminStatsAvgPlay: "Avg Play Time / Player",
-                adminStatsAvgSessions: "Avg Sessions",
-                adminStatsAvgSessionDur: "Avg Session Length",
-                adminStatsAvgTasksSession: "Avg Tasks / Session",
-                adminStatsAvgJokers: "Avg Jokers Used",
-                adminStatsTruthDareRatio: "Truth / Dare",
-                adminStatsTotalsHead: "🌍 Community Totals",
                 adminReportsHead: "🚩 Player reports",
                 adminReportsDesc: "Accounts reported by players.",
                 adminAppealsHead: "⚖️ Ban appeals",
@@ -1426,6 +1373,7 @@ appealTitle: "⚖️ File an appeal",
                 footerRules: "Rules",
                 footerImprint: "Imprint",
                 footerPrivacy: "Privacy Policy",
+                footerAverages: "Averages",
                 alertEmailNamePass: "Please enter email, username and password!",
                 alertRegistered: "Successfully registered!",
                 alertAccountExists: "This account already exists! Please login.",
@@ -2025,33 +1973,6 @@ appealTitle: "⚖️ Bezwaar indienen",
                 appealStatementPrefix: "Mijn toelichting:",
                 adminTabReports: "🚩 Meldingen",
                 adminTabAppeals: "⚖️ Bezwaren",
-                adminTabStats: "📊 Gemiddelde",
-                adminStatsHead: "📊 Algemeen spelersgemiddelde",
-                adminStatsDesc: "Gemiddelden over alle niet-geblokkeerde spelers. Wordt één keer per dag (Europe/Berlin) opnieuw berekend.",
-                adminStatsLoading: "Dagstatistieken laden…",
-                adminStatsError: "Statistieken konden niet worden geladen.",
-                adminStatsPlayers: "Actieve accounts",
-                adminStatsBanned: "geblokkeerd",
-                adminStatsVerified: "Geverifieerd",
-                adminStatsActive7: "Actief (7d)",
-                adminStatsActive30: "Actief (30d)",
-                adminStatsLastCalc: "Stand",
-                adminStatsNextCalc: "Volgende update",
-                adminStatsAvgLevel: "Gem. Level",
-                adminStatsAvgXp: "Gem. XP",
-                adminStatsAvgCoins: "Gem. Munten",
-                adminStatsAvgMonthly: "Gem. Munten (maand)",
-                adminStatsAvgStreak: "Gem. Dagelijkse Reeks",
-                adminStatsAvgTasks: "Gem. Taken",
-                adminStatsAvgTruth: "Gem. Waarheden",
-                adminStatsAvgDare: "Gem. Opdrachten",
-                adminStatsAvgPlay: "Gem. Speeltijd / Speler",
-                adminStatsAvgSessions: "Gem. Sessies",
-                adminStatsAvgSessionDur: "Gem. Sessieduur",
-                adminStatsAvgTasksSession: "Gem. Taken / Sessie",
-                adminStatsAvgJokers: "Gem. Jokers gebruikt",
-                adminStatsTruthDareRatio: "Waarheid / Opdracht",
-                adminStatsTotalsHead: "🌍 Community-totalen",
                 adminReportsHead: "🚩 Spelersmeldingen",
                 adminReportsDesc: "Accounts gemeld door spelers.",
                 adminAppealsHead: "⚖️ Ban-bezwaren",
@@ -2077,6 +1998,7 @@ appealTitle: "⚖️ Bezwaar indienen",
                 footerRules: "Regels",
                 footerImprint: "Colofon",
                 footerPrivacy: "Privacybeleid",
+                footerAverages: "Gemiddelden",
                 alertEmailNamePass: "Vul e-mail, gebruikersnaam en wachtwoord in!",
                 alertRegistered: "Succesvol geregistreerd!",
                 alertAccountExists: "Dit account bestaat al! Log in.",
@@ -2572,9 +2494,6 @@ appealTitle: "⚖️ Bezwaar indienen",
 
             const admRep = document.getElementById("ui-admin-tab-reports"); if (admRep) admRep.innerText = t.adminTabReports || admRep.innerText;
             const admApp = document.getElementById("ui-admin-tab-appeals"); if (admApp) admApp.innerText = t.adminTabAppeals || admApp.innerText;
-            const admStatsTab = document.getElementById("ui-admin-tab-stats"); if (admStatsTab && t.adminTabStats) admStatsTab.innerText = t.adminTabStats;
-            const admStatsHead = document.getElementById("ui-admin-stats-head"); if (admStatsHead && t.adminStatsHead) admStatsHead.innerText = t.adminStatsHead;
-            const admStatsDesc = document.getElementById("ui-admin-stats-desc"); if (admStatsDesc && t.adminStatsDesc) admStatsDesc.innerText = t.adminStatsDesc;
             try { updateAdminFeedbackFilterLabels(); } catch (e) {}
             const admClose = document.getElementById("ui-admin-close-btn"); if (admClose) admClose.innerText = t.adminCloseBtn;
 
@@ -2845,6 +2764,9 @@ appealTitle: "⚖️ Bezwaar indienen",
             const footerRules = document.getElementById("ui-footer-rules"); if (footerRules) footerRules.innerText = t.footerRules || (currentLang === "de" ? "Regelwerk" : currentLang === "nl" ? "Regelwerk" : "Rules");
             const footerImp = document.getElementById("ui-footer-imprint"); if (footerImp) footerImp.innerText = t.footerImprint;
             const footerPriv = document.getElementById("ui-footer-privacy"); if (footerPriv) footerPriv.innerText = t.footerPrivacy;
+            const avgLbl = t.footerAverages || (currentLang === "en" ? "Averages" : currentLang === "nl" ? "Gemiddelden" : "Durchschnitt");
+            const footerAvg = document.getElementById("ui-footer-averages"); if (footerAvg) footerAvg.innerText = avgLbl;
+            const authAvg = document.getElementById("auth-link-averages"); if (authAvg) authAvg.innerText = avgLbl;
 
             if (myName) {
                 try { updateProfileModal(); } catch (e) {}
@@ -4466,10 +4388,6 @@ let truthCount = 0;
                 } else {
                     kickBtn.classList.add("hidden");
                 }
-            }
-            const admStatsTab = document.getElementById("ui-admin-tab-stats");
-            if (admStatsTab) {
-                admStatsTab.classList.toggle("hidden", myRole !== "master" && myRole !== "admin");
             }
         }
 
@@ -8252,9 +8170,6 @@ let truthCount = 0;
             if (adminActiveTab === "applications") {
                 try { renderAdminApplicationsList(); } catch (e) { console.warn(e); }
             }
-            if (adminActiveTab === "stats") {
-                try { loadAdminGlobalAverages(); } catch (e) { console.warn(e); }
-            }
         }
         window.switchAdminTab = switchAdminTab;
 
@@ -9159,10 +9074,6 @@ let truthCount = 0;
                 }
                 try { updateAdminFeedbackFilterLabels(); } catch (e) { console.warn(e); }
                 try { updateAdminChatFilterUI(); } catch (e) { console.warn(e); }
-                const admStatsTab = document.getElementById("ui-admin-tab-stats");
-                if (admStatsTab) {
-                    admStatsTab.classList.toggle("hidden", myRole !== "master" && myRole !== "admin");
-                }
                 // Frische User-Liste (Online-Status) – Cache verwerfen
                 adminUserListCache = null;
                 adminUserListCacheTime = 0;
@@ -15954,77 +15865,5 @@ function resetSessionStats() {
             }
         }
         window.checkRecapPopups = checkRecapPopups;
-
-        async function loadAdminGlobalAverages() {
-            if (myRole !== "admin" && myRole !== "master") return;
-            const t = translations[currentLang] || translations.de || {};
-            const metaEl = document.getElementById("admin-global-averages-meta");
-            const gridEl = document.getElementById("admin-global-averages-grid");
-            const totalsEl = document.getElementById("admin-global-averages-totals");
-            if (metaEl) metaEl.textContent = t.adminStatsLoading || "Lade Tages-Statistik…";
-            if (gridEl) gridEl.innerHTML = "";
-            if (totalsEl) totalsEl.innerHTML = "";
-
-            try {
-                const res = await fetch("/api/admin/global-averages?requester=" + encodeURIComponent(myEmail));
-                if (!res.ok) throw new Error("HTTP " + res.status);
-                const snap = await res.json();
-                const avg = snap.averages || {};
-                const tot = snap.totals || {};
-
-                if (metaEl) {
-                    const bannedPart = snap.bannedAccounts > 0
-                        ? ` (${snap.bannedAccounts} ${escapeHtml(t.adminStatsBanned || "gebannt")})`
-                        : "";
-                    metaEl.innerHTML =
-                        `<div><strong>${escapeHtml(t.adminStatsLastCalc || "Stand")}:</strong> ${escapeHtml(snap.computedAtBerlin || snap.dayKey || "—")} · ` +
-                        `<strong>${escapeHtml(t.adminStatsNextCalc || "Nächstes Update")}:</strong> ${escapeHtml(snap.nextRefreshDayKey || "—")}</div>` +
-                        `<div><strong>${escapeHtml(t.adminStatsPlayers || "Aktive Konten")}:</strong> ${Number(snap.totalPlayers) || 0}${bannedPart} · ` +
-                        `<strong>${escapeHtml(t.adminStatsVerified || "Verifiziert")}:</strong> ${Number(snap.verifiedPlayers) || 0} · ` +
-                        `<strong>${escapeHtml(t.adminStatsActive7 || "Aktiv (7T)")}:</strong> ${Number(snap.activeLast7Days) || 0} · ` +
-                        `<strong>${escapeHtml(t.adminStatsActive30 || "Aktiv (30T)")}:</strong> ${Number(snap.activeLast30Days) || 0}</div>`;
-                }
-
-                const fmtDur = (sec) => (sec > 0
-                    ? (typeof formatPlayDuration === "function" ? formatPlayDuration(sec) : formatTimer(sec))
-                    : "—");
-                const ratioStr = (tot.totalTasks || 0) > 0
-                    ? `${Number(avg.truthSharePct) || 0}% / ${Number(avg.dareSharePct) || 0}%`
-                    : "—";
-
-                if (gridEl) {
-                    gridEl.innerHTML = buildStatCardsHtml([
-                        { label: t.adminStatsAvgLevel || "Ø Level", value: avg.level ?? 0 },
-                        { label: t.adminStatsAvgXp || "Ø XP", value: avg.xp ?? 0 },
-                        { label: t.adminStatsAvgCoins || "Ø Coins", value: avg.coins ?? 0 },
-                        { label: t.adminStatsAvgMonthly || "Ø Coins (Monat)", value: avg.monthlyCoins ?? 0 },
-                        { label: t.adminStatsAvgStreak || "Ø Tages-Streak", value: avg.streak ?? 0 },
-                        { label: t.adminStatsAvgTasks || "Ø Aufgaben", value: avg.totalTasks ?? 0 },
-                        { label: t.adminStatsAvgTruth || "Ø Wahrheiten", value: avg.truthCount ?? 0 },
-                        { label: t.adminStatsAvgDare || "Ø Pflichten", value: avg.dareCount ?? 0 },
-                        { label: t.adminStatsAvgPlay || "Ø Spielzeit / Spieler", value: fmtDur(avg.totalPlaySeconds || 0) },
-                        { label: t.adminStatsAvgSessions || "Ø Sitzungen", value: avg.playSessionCount ?? 0 },
-                        { label: t.adminStatsAvgSessionDur || "Ø Sitzungsdauer", value: fmtDur(avg.avgSessionSeconds || 0) },
-                        { label: t.adminStatsAvgTasksSession || "Ø Aufgaben / Sitzung", value: avg.avgTasksPerSession ?? 0 },
-                        { label: t.adminStatsAvgJokers || "Ø Joker genutzt", value: avg.jokersUsed ?? 0 },
-                        { label: t.adminStatsTruthDareRatio || "Wahrheit / Pflicht", value: ratioStr }
-                    ]);
-                }
-
-                if (totalsEl) {
-                    totalsEl.innerHTML =
-                        `<strong>${escapeHtml(t.adminStatsTotalsHead || "🌍 Community-Gesamtwerte")}:</strong> ` +
-                        `✨ ${Number(tot.xp || 0).toLocaleString()} XP · ` +
-                        `💰 ${Number(tot.coins || 0).toLocaleString()} Coins · ` +
-                        `🎲 ${Number(tot.totalTasks || 0).toLocaleString()} ${escapeHtml(t.statTotal || "Aufgaben")} · ` +
-                        `⏱️ ${escapeHtml(fmtDur(tot.totalPlaySeconds || 0))} · ` +
-                        `🎮 ${Number(tot.playSessionCount || 0).toLocaleString()} ${escapeHtml(t.recapTotalSessions || "Sitzungen")}`;
-                }
-            } catch (e) {
-                console.warn("loadAdminGlobalAverages", e);
-                if (metaEl) metaEl.innerHTML = `<span style="color:#f87171;">${escapeHtml(t.adminStatsError || "Statistik konnte nicht geladen werden.")}</span>`;
-            }
-        }
-        window.loadAdminGlobalAverages = loadAdminGlobalAverages;
 
 

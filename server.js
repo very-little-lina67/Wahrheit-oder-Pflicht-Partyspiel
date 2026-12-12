@@ -888,7 +888,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.9',
+        version: '2.1.10',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -2437,12 +2437,25 @@ function formatUptime(sec) {
     return m + 'm ' + s + 's';
 }
 
-app.get('/api/admin/global-averages', requireAuth, requireAdmin, async (req, res) => {
+app.get('/api/global-averages', async (req, res) => {
     try {
         const snapshot = await getOrComputeDailyGlobalAverages(false);
-        res.json(snapshot);
+        res.json({
+            dayKey: snapshot.dayKey,
+            monthKey: snapshot.monthKey,
+            computedAt: snapshot.computedAt,
+            computedAtBerlin: snapshot.computedAtBerlin,
+            nextRefreshDayKey: snapshot.nextRefreshDayKey,
+            refreshSchedule: snapshot.refreshSchedule || 'daily',
+            totalPlayers: Number(snapshot.totalPlayers) || 0,
+            verifiedPlayers: Number(snapshot.verifiedPlayers) || 0,
+            activeLast7Days: Number(snapshot.activeLast7Days) || 0,
+            activeLast30Days: Number(snapshot.activeLast30Days) || 0,
+            averages: snapshot.averages || {},
+            totals: snapshot.totals || {}
+        });
     } catch (err) {
-        res.status(500).json({ error: err.message });
+        res.status(500).json({ error: 'Statistiken konnten nicht geladen werden.' });
     }
 });
 

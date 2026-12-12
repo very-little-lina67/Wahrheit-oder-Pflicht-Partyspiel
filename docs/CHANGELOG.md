@@ -5,6 +5,20 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.10] - 2026-12-12
+
+### Features & Improvements
+- **Öffentliche Spieler-Durchschnitt-Seite für alle Nutzer (`durchschnitt.html`, `server.js`, `index.html`, `js/app.js`, `changelog.html`, `impressum.html`, `regelwerk.html`):**
+  - Der generelle Spieler-Durchschnitt wurde aus dem Admin-Panel (`#admin-stats-box` / Tab „📊 Durchschnitt“) ausgelagert und ist jetzt als eigene Seite (`durchschnitt.html`) in DE/EN/NL für **alle Nutzer** (auch direkt ab der Login-Seite) abrufbar.
+  - Neuer öffentlicher Endpunkt `GET /api/global-averages` (ersetzt `GET /api/admin/global-averages`) liefert täglich nach deutscher Zeit (`Europe/Berlin`) aktualisierte, rein aggregierte Community-Durchschnitte und -Gesamtwerte ohne personenbezogene Daten oder interne Moderationszahlen.
+  - Der Link **„Durchschnitt“** steht nun direkt neben **Changelog** in den Rechtliche-/Footer-Leisten (Login-Fenster, Haupt-Footer sowie Unterseiten).
+
+### Misc
+- Version **2.1.10** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.10`; SW **`wop-party-v89`**.
+
+---
+
+
 ## [2.1.9] - 2026-12-12
 
 ### Bug Fixes

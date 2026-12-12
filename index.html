@@ -22,12 +22,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.9"></script>
+    <script src="js/wop-socket-client.js?v=2.1.10"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.9">
+    <link rel="stylesheet" href="css/style.css?v=2.1.10">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.9">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.10">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -128,9 +128,11 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-changelog" href="changelog.html" style="color: #94a3b8; text-decoration: none;">Changelog</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
+                <a id="auth-link-averages" href="durchschnitt.html" style="color: #94a3b8; text-decoration: none;">Durchschnitt</a>
+                <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.9</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.10</span>
             </div>
         </div>
     </div>
@@ -947,7 +949,6 @@
                 <button type="button" class="admin-tab" data-admin-tab="appeals" onclick="switchAdminTab('appeals')" id="ui-admin-tab-appeals">⚖️ Einsprüche</button>
                 <button type="button" class="admin-tab" data-admin-tab="applications" onclick="switchAdminTab('applications')" id="ui-admin-tab-applications">📋 Bewerbungen</button>
                 <button type="button" class="admin-tab" data-admin-tab="feedback" onclick="switchAdminTab('feedback')" id="ui-admin-tab-feedback">📥 Feedback</button>
-                <button type="button" class="admin-tab" data-admin-tab="stats" onclick="switchAdminTab('stats')" id="ui-admin-tab-stats">📊 Durchschnitt</button>
                 <button type="button" class="admin-tab" data-admin-tab="tools" onclick="switchAdminTab('tools')" id="ui-admin-tab-tools">🛠️ Tools</button>
             </div>
             
@@ -1005,14 +1006,6 @@
                     </label>
                     <p id="ui-admin-filter-status" style="font-size:11px;color:#86efac;margin:6px 0 0 0;">Status: aktiv</p>
                 </div>
-            </div>
-
-            <div class="box-section admin-panel hidden" data-admin-panel="stats" id="admin-stats-box">
-                <h4 id="ui-admin-stats-head" style="margin:0 0 6px 0; color:#67e8f9; font-size: 13px;">📊 Genereller Spieler-Durchschnitt</h4>
-                <p id="ui-admin-stats-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Durchschnittswerte über alle nicht gebannten Spieler. Wird einmal pro Tag (Europe/Berlin) neu berechnet.</p>
-                <div id="admin-global-averages-meta" class="admin-global-meta">Lade…</div>
-                <div id="admin-global-averages-grid" class="profile-stats-grid"></div>
-                <div id="admin-global-averages-totals" class="admin-global-totals"></div>
             </div>
 
             <div style="margin-top: 10px;">
@@ -1382,19 +1375,21 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-changelog" class="legal-version" href="changelog.html">Changelog</a>
             <span class="legal-sep">·</span>
+            <a id="ui-footer-averages" class="legal-version" href="durchschnitt.html">Durchschnitt</a>
+            <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.9</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.10</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.9"></script>
+    <script src="js/cookie-consent.js?v=2.1.10"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.9"></script>
+    <script src="js/sileo-bundle.js?v=2.1.10"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.9"></script>
+    <script src="js/app.js?v=2.1.10"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
@@ -1453,9 +1448,9 @@
     /* Legal-Footer + Login-Links: DE/EN (Changelog-Link, keine Versionszahl im Footer) */
     (function () {
         var labels = {
-            de: { rules: "Regelwerk", imprint: "Impressum", privacy: "Datenschutz", changelog: "Changelog", cookies: "Cookies" },
-            en: { rules: "Rules", imprint: "Legal notice", privacy: "Privacy", changelog: "Changelog", cookies: "Cookies" },
-            nl: { rules: "Regels", imprint: "Colofon", privacy: "Privacy", changelog: "Changelog", cookies: "Cookies" }
+            de: { rules: "Regelwerk", imprint: "Impressum", privacy: "Datenschutz", changelog: "Changelog", averages: "Durchschnitt", cookies: "Cookies" },
+            en: { rules: "Rules", imprint: "Legal notice", privacy: "Privacy", changelog: "Changelog", averages: "Averages", cookies: "Cookies" },
+            nl: { rules: "Regels", imprint: "Colofon", privacy: "Privacy", changelog: "Changelog", averages: "Gemiddelden", cookies: "Cookies" }
         };
         function applyLegalLang(lang) {
             var L = labels[lang] || labels.de;
@@ -1464,11 +1459,13 @@
                 ["ui-footer-imprint", L.imprint],
                 ["ui-footer-privacy", L.privacy],
                 ["ui-footer-changelog", L.changelog],
+                ["ui-footer-averages", L.averages],
                 ["ui-footer-cookies", L.cookies],
                 ["auth-link-rules", L.rules],
                 ["auth-link-imprint", L.imprint],
                 ["auth-link-privacy", L.privacy],
                 ["auth-link-changelog", L.changelog],
+                ["auth-link-averages", L.averages],
                 ["auth-link-cookies", L.cookies]
             ];
             for (var i = 0; i < map.length; i++) {

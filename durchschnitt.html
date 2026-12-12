@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Spieler-Durchschnitt – Wahrheit oder Pflicht Partyspiel</title>
+    <style>
+        :root {
+            --bg: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            --card: rgba(0, 0, 0, 0.55);
+            --text: #f0f4f8;
+            --muted: #a8b4c4;
+            --accent: #67e8f9;
+            --primary: #c084fc;
+            --gold: #ffcc00;
+            --warn: #f87171;
+            --ok: #34d399;
+            --border: rgba(255, 255, 255, 0.12);
+        }
+        * { box-sizing: border-box; }
+        html, body { max-width: 100%; overflow-x: hidden; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            padding: max(20px, env(safe-area-inset-top, 20px)) max(14px, env(safe-area-inset-right, 14px)) max(48px, env(safe-area-inset-bottom, 48px)) max(14px, env(safe-area-inset-left, 14px));
+        }
+        .wrap { max-width: 760px; width: 100%; min-width: 0; margin: 0 auto; overflow-wrap: anywhere; word-break: break-word; }
+        header { text-align: center; margin-bottom: 24px; }
+        header h1 { margin: 0 0 8px; font-size: 1.55rem; color: var(--accent); }
+        header p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+        .lang-switch {
+            margin-top: 14px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .lang-switch button {
+            appearance: none;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .lang-switch button.active {
+            background: linear-gradient(145deg, #a78bfa, #7c3aed);
+            border-color: rgba(221, 214, 254, 0.4);
+        }
+        .version-badge {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(192, 132, 252, 0.18);
+            color: var(--primary);
+            border: 1px solid rgba(192, 132, 252, 0.4);
+        }
+        .nav-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 18px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .nav-back:hover { text-decoration: underline; }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .card h2 {
+            margin: 0 0 12px;
+            font-size: 1.08rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .meta-bar {
+            font-size: 12px;
+            color: #cbd5e1;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(103, 232, 249, 0.25);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 12px;
+            padding: 11px 8px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .stat-label {
+            font-size: 11px;
+            color: #aab7c4;
+            letter-spacing: 0.02em;
+        }
+        .stat-value {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1.2;
+        }
+        .totals-box {
+            font-size: 13px;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 10px;
+            padding: 12px 14px;
+            line-height: 1.7;
+        }
+        .split-wrap {
+            margin-top: 12px;
+        }
+        .split-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #e2e8f0;
+        }
+        .split-track {
+            display: flex;
+            height: 10px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .split-truth {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            transition: width 0.3s ease;
+        }
+        .split-dare {
+            background: linear-gradient(90deg, #f472b6, #fb7185);
+            transition: width 0.3s ease;
+        }
+        .loading, .error-box {
+            text-align: center;
+            color: var(--muted);
+            padding: 20px 12px;
+            font-size: 0.95rem;
+        }
+        .error-box { color: var(--warn); }
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        footer a { color: #00bfff; text-decoration: none; margin: 0 6px; }
+        footer a:hover { text-decoration: underline; }
+        footer .sep { color: #666; }
+        @media (max-width: 560px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .card { padding: 14px 13px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <a class="nav-back" id="nav-back" href="index.html">← Zurück zum Spiel</a>
+
+        <header>
+            <h1 id="page-title">📊 Genereller Spieler-Durchschnitt</h1>
+            <p id="page-subtitle">Durchschnittswerte über alle aktiven Spieler – täglich (Europe/Berlin) aktualisiert</p>
+            <span class="version-badge" id="version-badge">Aktuell: v2.1.10</span>
+            <div class="lang-switch">
+                <button type="button" id="btn-de" class="active" onclick="setAveragesLang('de')">🇩🇪 Deutsch</button>
+                <button type="button" id="btn-en" onclick="setAveragesLang('en')">🇬🇧 English</button>
+                <button type="button" id="btn-nl" onclick="setAveragesLang('nl')">🇳🇱 Netherlands</button>
+            </div>
+        </header>
+
+        <div id="averages-content">
+            <div class="card loading" id="loading-msg">Tages-Statistik wird geladen …</div>
+        </div>
+
+        <footer>
+            <a href="index.html" id="ft-game">Spiel</a>
+            <span class="sep">·</span>
+            <a href="regelwerk.html" id="ft-rules">Regelwerk</a>
+            <span class="sep">·</span>
+            <a href="impressum.html" id="ft-imprint">Impressum</a>
+            <span class="sep">·</span>
+            <a href="datenschutz.html" id="ft-privacy">Datenschutz</a>
+            <span class="sep">·</span>
+            <a href="changelog.html" id="ft-changelog">Changelog</a>
+            <span class="sep">·</span>
+            <a href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
+        </footer>
+    </div>
+
+    <script src="js/cookie-consent.js?v=2.1.10"></script>
+
+    <script>
+    (function () {
+        var container = document.getElementById("averages-content");
+        var currentLang = "de";
+        var cachedSnap = null;
+        var hasError = false;
+
+        var i18n = {
+            de: {
+                docTitle: "Spieler-Durchschnitt – Wahrheit oder Pflicht Partyspiel",
+                title: "📊 Genereller Spieler-Durchschnitt",
+                subtitle: "Durchschnittswerte über alle aktiven Spieler – einmal pro Tag (Europe/Berlin) aktualisiert",
+                badge: "Aktuell: v2.1.10",
+                back: "← Zurück zum Spiel",
+                loading: "Tages-Statistik wird geladen …",
+                error: "Statistiken konnten aktuell nicht geladen werden.",
+                metaHead: "📅 Überblick & Aktualität",
+                avgHead: "📈 Durchschnitt pro Spieler",
+                totalsHead: "🌍 Community-Gesamtwerte",
+                lastCalc: "Stand",
+                nextCalc: "Nächstes Update",
+                players: "Spieler gesamt",
+                verified: "Verifiziert",
+                active7: "Aktiv (7T)",
+                active30: "Aktiv (30T)",
+                avgLevel: "Ø Level",
+                avgXp: "Ø XP",
+                avgCoins: "Ø Coins",
+                avgMonthly: "Ø Coins (Monat)",
+                avgStreak: "Ø Tages-Streak",
+                avgTasks: "Ø Aufgaben",
+                avgTruth: "Ø Wahrheiten",
+                avgDare: "Ø Pflichten",
+                avgPlay: "Ø Spielzeit / Spieler",
+                avgSessions: "Ø Sitzungen",
+                avgSessionDur: "Ø Sitzungsdauer",
+                avgTasksSession: "Ø Aufgaben / Sitzung",
+                avgJokers: "Ø Joker genutzt",
+                truthDareRatio: "Wahrheit / Pflicht",
+                truthLabel: "💡 Wahrheit",
+                dareLabel: "🔥 Pflicht",
+                tasksUnit: "Aufgaben",
+                sessionsUnit: "Sitzungen",
+                game: "Spiel",
+                rules: "Regelwerk",
+                imprint: "Impressum",
+                privacy: "Datenschutz",
+                changelog: "Changelog"
+            },
+            en: {
+                docTitle: "Player Averages – Truth or Dare Party Game",
+                title: "📊 Global Player Averages",
+                subtitle: "Average stats across all active players – updated once per day (Europe/Berlin)",
+                badge: "Current: v2.1.10",
+                back: "← Back to game",
+                loading: "Loading daily stats …",
+                error: "Could not load statistics right now.",
+                metaHead: "📅 Overview & Freshness",
+                avgHead: "📈 Averages per Player",
+                totalsHead: "🌍 Community Totals",
+                lastCalc: "Updated",
+                nextCalc: "Next update",
+                players: "Total players",
+                verified: "Verified",
+                active7: "Active (7d)",
+                active30: "Active (30d)",
+                avgLevel: "Avg Level",
+                avgXp: "Avg XP",
+                avgCoins: "Avg Coins",
+                avgMonthly: "Avg Coins (Month)",
+                avgStreak: "Avg Daily Streak",
+                avgTasks: "Avg Tasks",
+                avgTruth: "Avg Truths",
+                avgDare: "Avg Dares",
+                avgPlay: "Avg Play Time / Player",
+                avgSessions: "Avg Sessions",
+                avgSessionDur: "Avg Session Length",
+                avgTasksSession: "Avg Tasks / Session",
+                avgJokers: "Avg Jokers Used",
+                truthDareRatio: "Truth / Dare",
+                truthLabel: "💡 Truth",
+                dareLabel: "🔥 Dare",
+                tasksUnit: "Tasks",
+                sessionsUnit: "Sessions",
+                game: "Game",
+                rules: "Rules",
+                imprint: "Legal notice",
+                privacy: "Privacy",
+                changelog: "Changelog"
+            },
+            nl: {
+                docTitle: "Spelersgemiddelden – Waarheid of Opdracht Partyspel",
+                title: "📊 Algemeen spelersgemiddelde",
+                subtitle: "Gemiddelden over alle actieve spelers – één keer per dag (Europe/Berlin) bijgewerkt",
+                badge: "Actueel: v2.1.10",
+                back: "← Terug naar het spel",
+                loading: "Dagstatistieken laden …",
+                error: "Statistieken konden momenteel niet worden geladen.",
+                metaHead: "📅 Overzicht & status",
+                avgHead: "📈 Gemiddelden per speler",
+                totalsHead: "🌍 Community-totalen",
+                lastCalc: "Stand",
+                nextCalc: "Volgende update",
+                players: "Spelers totaal",
+                verified: "Geverifieerd",
+                active7: "Actief (7d)",
+                active30: "Actief (30d)",
+                avgLevel: "Gem. Level",
+                avgXp: "Gem. XP",
+                avgCoins: "Gem. Munten",
+                avgMonthly: "Gem. Munten (maand)",
+                avgStreak: "Gem. Dagelijkse Reeks",
+                avgTasks: "Gem. Taken",
+                avgTruth: "Gem. Waarheden",
+                avgDare: "Gem. Opdrachten",
+                avgPlay: "Gem. Speeltijd / Speler",
+                avgSessions: "Gem. Sessies",
+                avgSessionDur: "Gem. Sessieduur",
+                avgTasksSession: "Gem. Taken / Sessie",
+                avgJokers: "Gem. Jokers gebruikt",
+                truthDareRatio: "Waarheid / Opdracht",
+                truthLabel: "💡 Waarheid",
+                dareLabel: "🔥 Opdracht",
+                tasksUnit: "Taken",
+                sessionsUnit: "Sessies",
+                game: "Spel",
+                rules: "Regels",
+                imprint: "Colofon",
+                privacy: "Privacy",
+                changelog: "Changelog"
+            }
+        };
+
+        function escapeHtml(s) {
+            return String(s == null ? "" : s)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function formatPlayDuration(sec) {
+            sec = Math.max(0, Math.floor(Number(sec) || 0));
+            if (sec <= 0) return "—";
+            if (sec < 3600) {
+                var m = Math.floor(sec / 60);
+                var s = sec % 60;
+                return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+            }
+            var h = Math.floor(sec / 3600);
+            var min = Math.floor((sec % 3600) / 60);
+            return h + ":" + String(min).padStart(2, "0") + "h";
+        }
+
+        function formatNum(val) {
+            var n = Number(val) || 0;
+            var loc = currentLang === "en" ? "en-US" : (currentLang === "nl" ? "nl-NL" : "de-DE");
+            return n.toLocaleString(loc);
+        }
+
+        function applyChrome(lang) {
+            var t = i18n[lang] || i18n.de;
+            document.documentElement.lang = lang;
+            document.title = t.docTitle;
+            document.getElementById("page-title").textContent = t.title;
+            document.getElementById("page-subtitle").textContent = t.subtitle;
+            document.getElementById("version-badge").textContent = t.badge;
+            document.getElementById("nav-back").textContent = t.back;
+            document.getElementById("ft-game").textContent = t.game;
+            document.getElementById("ft-rules").textContent = t.rules;
+            document.getElementById("ft-imprint").textContent = t.imprint;
+            document.getElementById("ft-privacy").textContent = t.privacy;
+            document.getElementById("ft-changelog").textContent = t.changelog;
+            document.getElementById("btn-de").classList.toggle("active", lang === "de");
+            document.getElementById("btn-en").classList.toggle("active", lang === "en");
+            var btnNl = document.getElementById("btn-nl");
+            if (btnNl) btnNl.classList.toggle("active", lang === "nl");
+        }
+
+        function renderSnapshot() {
+            var t = i18n[currentLang] || i18n.de;
+            if (hasError) {
+                container.innerHTML = '<div class="card error-box">' + escapeHtml(t.error) + '</div>';
+                return;
+            }
+            if (!cachedSnap) {
+                container.innerHTML = '<div class="card loading">' + escapeHtml(t.loading) + '</div>';
+                return;
+            }
+
+            var avg = cachedSnap.averages || {};
+            var tot = cachedSnap.totals || {};
+            var hasTasks = (Number(tot.totalTasks) || 0) > 0;
+            var truthPct = hasTasks ? Math.max(0, Math.min(100, Number(avg.truthSharePct) || 0)) : 50;
+            var darePct = hasTasks ? Math.max(0, Math.min(100, Number(avg.dareSharePct) || 0)) : 50;
+            var ratioStr = hasTasks ? (truthPct + "% / " + darePct + "%") : "—";
+
+            var cards = [
+                { label: t.avgLevel, value: formatNum(avg.level ?? 0) },
+                { label: t.avgXp, value: formatNum(avg.xp ?? 0) },
+                { label: t.avgCoins, value: formatNum(avg.coins ?? 0) },
+                { label: t.avgMonthly, value: formatNum(avg.monthlyCoins ?? 0) },
+                { label: t.avgStreak, value: formatNum(avg.streak ?? 0) },
+                { label: t.avgTasks, value: formatNum(avg.totalTasks ?? 0) },
+                { label: t.avgTruth, value: formatNum(avg.truthCount ?? 0) },
+                { label: t.avgDare, value: formatNum(avg.dareCount ?? 0) },
+                { label: t.avgPlay, value: formatPlayDuration(avg.totalPlaySeconds || 0) },
+                { label: t.avgSessions, value: formatNum(avg.playSessionCount ?? 0) },
+                { label: t.avgSessionDur, value: formatPlayDuration(avg.avgSessionSeconds || 0) },
+                { label: t.avgTasksSession, value: formatNum(avg.avgTasksPerSession ?? 0) },
+                { label: t.avgJokers, value: formatNum(avg.jokersUsed ?? 0) },
+                { label: t.truthDareRatio, value: ratioStr }
+            ];
+
+            var cardsHtml = cards.map(function (c) {
+                return '<div class="stat-card"><span class="stat-label">' + escapeHtml(c.label) + '</span><span class="stat-value">' + escapeHtml(c.value) + '</span></div>';
+            }).join("");
+
+            var splitHtml = hasTasks
+                ? '<div class="split-wrap">' +
+                    '<div class="split-labels">' +
+                        '<span>' + escapeHtml(t.truthLabel) + ': ' + truthPct + '%</span>' +
+                        '<span>' + escapeHtml(t.dareLabel) + ': ' + darePct + '%</span>' +
+                    '</div>' +
+                    '<div class="split-track">' +
+                        '<div class="split-truth" style="width:' + truthPct + '%;"></div>' +
+                        '<div class="split-dare" style="width:' + darePct + '%;"></div>' +
+                    '</div>' +
+                  '</div>'
+                : "";
+
+            container.innerHTML =
+                '<div class="card">' +
+                    '<h2>' + escapeHtml(t.metaHead) + '</h2>' +
+                    '<div class="meta-bar">' +
+                        '<div class="meta-row">' +
+                            '<span><strong>' + escapeHtml(t.lastCalc) + ':</strong> ' + escapeHtml(cachedSnap.computedAtBerlin || cachedSnap.dayKey || "—") + '</span>' +
+                            '<span><strong>' + escapeHtml(t.nextCalc) + ':</strong> ' + escapeHtml(cachedSnap.nextRefreshDayKey || "—") + '</span>' +
+                        '</div>' +
+                        '<div class="meta-row">' +
+                            '<span><strong>' + escapeHtml(t.players) + ':</strong> ' + escapeHtml(formatNum(cachedSnap.totalPlayers || 0)) + '</span>' +
+                            '<span><strong>' + escapeHtml(t.verified) + ':</strong> ' + escapeHtml(formatNum(cachedSnap.verifiedPlayers || 0)) + '</span>' +
+                            '<span><strong>' + escapeHtml(t.active7) + ':</strong> ' + escapeHtml(formatNum(cachedSnap.activeLast7Days || 0)) + '</span>' +
+                            '<span><strong>' + escapeHtml(t.active30) + ':</strong> ' + escapeHtml(formatNum(cachedSnap.activeLast30Days || 0)) + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="card">' +
+                    '<h2>' + escapeHtml(t.avgHead) + '</h2>' +
+                    '<div class="stats-grid">' + cardsHtml + '</div>' +
+                    splitHtml +
+                '</div>' +
+                '<div class="card">' +
+                    '<h2>' + escapeHtml(t.totalsHead) + '</h2>' +
+                    '<div class="totals-box">' +
+                        '✨ ' + escapeHtml(formatNum(tot.xp || 0)) + ' XP · ' +
+                        '💰 ' + escapeHtml(formatNum(tot.coins || 0)) + ' Coins · ' +
+                        '🎲 ' + escapeHtml(formatNum(tot.totalTasks || 0)) + ' ' + escapeHtml(t.tasksUnit) + ' · ' +
+                        '⏱️ ' + escapeHtml(formatPlayDuration(tot.totalPlaySeconds || 0)) + ' · ' +
+                        '🎮 ' + escapeHtml(formatNum(tot.playSessionCount || 0)) + ' ' + escapeHtml(t.sessionsUnit) +
+                    '</div>' +
+                '</div>';
+        }
+
+        function fetchAverages() {
+            hasError = false;
+            renderSnapshot();
+            fetch("/api/global-averages", { cache: "no-store" })
+                .then(function (res) {
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    return res.json();
+                })
+                .then(function (snap) {
+                    cachedSnap = snap;
+                    renderSnapshot();
+                })
+                .catch(function () {
+                    hasError = true;
+                    renderSnapshot();
+                });
+        }
+
+        window.setAveragesLang = function (lang) {
+            if (lang === "en" || lang === "nl") currentLang = lang;
+            else currentLang = "de";
+            try { localStorage.setItem("wop_legal_lang", currentLang); } catch (e) {}
+            try { if (window.wopCookieConsent) window.wopCookieConsent.updateLang(currentLang); } catch (e) {}
+            applyChrome(currentLang);
+            renderSnapshot();
+        };
+
+        var pref = null;
+        try {
+            pref = localStorage.getItem("wop_legal_lang") || localStorage.getItem("wop_lang") || localStorage.getItem("lang") || localStorage.getItem("wop_changelog_lang");
+        } catch (e) {}
+        if (!pref && typeof navigator !== "undefined" && navigator.language) {
+            var nav = navigator.language.toLowerCase();
+            if (nav.indexOf("en") === 0) pref = "en";
+            else if (nav.indexOf("nl") === 0) pref = "nl";
+        }
+        currentLang = (pref === "en" || pref === "nl") ? pref : "de";
+        applyChrome(currentLang);
+        fetchAverages();
+    })();
+    </script>
+</body>
+</html>

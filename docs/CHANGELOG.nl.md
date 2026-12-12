@@ -5,6 +5,20 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.10] - 2026-12-12
+
+### Functies & Verbeteringen
+- **Openbare pagina voor spelersgemiddelden voor alle gebruikers (`durchschnitt.html`, `server.js`, `index.html`, `js/app.js`, `changelog.html`, `impressum.html`, `regelwerk.html`):**
+  - Het algemene spelersgemiddelde is verplaatst vanuit het adminpaneel (`#admin-stats-box` / tabblad „📊 Gemiddelde“) naar een eigen zelfstandige pagina (`durchschnitt.html`, DE/EN/NL) die voor **alle gebruikers** (ook direct vanaf het inlogscherm) toegankelijk is.
+  - Het nieuwe openbare endpoint `GET /api/global-averages` (vervangt `GET /api/admin/global-averages`) levert dagelijks (`Europe/Berlin`) geaggregeerde community-gemiddelden en -totalen zonder persoonsgegevens of interne moderatiecijfers.
+  - De link **„Gemiddelden“** staat nu direct naast **Changelog** in de voettekstlinks (inlogvenster, hoofdvoettekst en informatiepagina's).
+
+### Overig
+- Versie **2.1.10** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.10`; SW **`wop-party-v89`**.
+
+---
+
+
 ## [2.1.9] - 2026-12-12
 
 ### Bugfixes

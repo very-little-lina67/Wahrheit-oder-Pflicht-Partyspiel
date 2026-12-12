@@ -141,7 +141,7 @@
         <header>
             <h1 id="page-title">Changelog</h1>
             <p id="page-subtitle">Alle wesentlichen Änderungen am Projekt</p>
-            <span class="version-badge" id="version-badge">Aktuell: v2.1.9</span>
+            <span class="version-badge" id="version-badge">Aktuell: v2.1.10</span>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setChangelogLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setChangelogLang('en')">🇬🇧 English</button>
@@ -162,11 +162,13 @@
             <span class="sep">·</span>
             <a href="datenschutz.html" id="ft-privacy">Datenschutz</a>
             <span class="sep">·</span>
+            <a href="durchschnitt.html" id="ft-averages">Durchschnitt</a>
+            <span class="sep">·</span>
             <a href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
         </footer>
     </div>
 
-    <script src="js/cookie-consent.js?v=2.1.9"></script>
+    <script src="js/cookie-consent.js?v=2.1.10"></script>
 
     <script>
     (function () {
@@ -179,13 +181,14 @@
                 title: "Changelog",
                 docTitle: "Changelog – Wahrheit oder Pflicht Partyspiel",
                 subtitle: "Alle wesentlichen Änderungen am Projekt",
-                badge: "Aktuell: v2.1.9",
+                badge: "Aktuell: v2.1.10",
                 back: "← Zurück zum Spiel",
                 loading: "Changelog wird geladen …",
                 game: "Spiel",
                 rules: "Regelwerk",
                 imprint: "Impressum",
                 privacy: "Datenschutz",
+                averages: "Durchschnitt",
                 fallbackTitle: "Vollständiger Changelog konnte nicht geladen werden.",
                 fallbackHint: "Bitte docs/CHANGELOG.md prüfen."
             },
@@ -193,13 +196,14 @@
                 title: "Changelog",
                 docTitle: "Changelog – Truth or Dare Party Game",
                 subtitle: "All notable changes to this project",
-                badge: "Current: v2.1.9",
+                badge: "Current: v2.1.10",
                 back: "← Back to game",
                 loading: "Loading changelog …",
                 game: "Game",
                 rules: "Rules",
                 imprint: "Legal notice",
                 privacy: "Privacy",
+                averages: "Averages",
                 fallbackTitle: "Could not load the full changelog.",
                 fallbackHint: "Please check docs/CHANGELOG.en.md."
             },
@@ -207,13 +211,14 @@
                 title: "Changelog",
                 docTitle: "Changelog – Waarheid of Opdracht Partyspel",
                 subtitle: "Alle belangrijke wijzigingen aan dit project",
-                badge: "Actueel: v2.1.9",
+                badge: "Actueel: v2.1.10",
                 back: "← Terug naar het spel",
                 loading: "Changelog wordt geladen …",
                 game: "Spel",
                 rules: "Regels",
                 imprint: "Colofon",
                 privacy: "Privacy",
+                averages: "Gemiddelden",
                 fallbackTitle: "Volledige changelog kon niet worden geladen.",
                 fallbackHint: "Controleer docs/CHANGELOG.nl.md."
             }
@@ -239,6 +244,8 @@
             document.getElementById("ft-rules").textContent = t.rules;
             document.getElementById("ft-imprint").textContent = t.imprint;
             document.getElementById("ft-privacy").textContent = t.privacy;
+            var ftAvg = document.getElementById("ft-averages");
+            if (ftAvg) ftAvg.textContent = t.averages;
             document.getElementById("btn-de").classList.toggle("active", lang === "de");
             document.getElementById("btn-en").classList.toggle("active", lang === "en");
             var btnNl = document.getElementById("btn-nl");

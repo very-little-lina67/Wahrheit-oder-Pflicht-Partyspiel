@@ -1,6 +1,19 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.10] - 2026-12-12
+
+### Features & Improvements
+- **Public Player Averages Page for All Users (`durchschnitt.html`, `server.js`, `index.html`, `js/app.js`, `changelog.html`, `impressum.html`, `regelwerk.html`):**
+  - Moved the global player averages out of the Admin Panel (`#admin-stats-box` / "📊 Averages" tab) onto its own standalone multilingual page (`durchschnitt.html`, DE/EN/NL) accessible to **all users** (including directly from the login modal).
+  - Replaced `GET /api/admin/global-averages` with the public endpoint `GET /api/global-averages`, serving daily (`Europe/Berlin`) aggregated community averages and totals without personal data or internal moderation counts.
+  - Added the **"Averages"** link right next to **Changelog** in the bottom legal footers (login modal, main app footer, and standalone info pages).
+
+### Misc
+- Version **2.1.10** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.10`; SW **`wop-party-v89`**.
+
+---
+
 ## [2.1.9] - 2026-12-12
 
 ### Bug Fixes
