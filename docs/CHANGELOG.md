@@ -5,6 +5,44 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.9] - 2026-12-12
+
+### Bug Fixes
+- **Cloud-Sync, Profil-Validierung & saubere Kontolöschung (`database.js`, `server.js`, `js/app.js`, `js/wop-socket-client.js`):**
+  - `saveUserDataToCloud()` bricht vor der initialen Hydration jetzt tatsächlich ab (`return;`), statt Standardwerte in die Cloud zu schreiben, und übernimmt beim Konflikt-Merge auch `bestMonthlyCoins` sowie noch nicht geladene Kontowerte.
+  - `PUT /api/user/profile` und `updateUserProfile()` blocken nun zusätzlich serververwaltete Zeitstempel/Recap-Felder, begrenzen numerische Werte sinnvoll und bereinigen Item-/Badge-/Theme-/Emote-Listen; `DocumentReference.set()` meldet fehlgeschlagene Profil-Updates sauber als Fehler.
+  - `deleteOwnAccount()` verlässt vorher aktiv eine laufende Lobby und löscht zusätzlich Fortschritts-Backup, Lobby-Session, Chat-Caches sowie Recap-Marker, sodass bei erneuter Registrierung kein alter Spielstand wiederhergestellt wird; `deleteUser()` bereinigt in SQLite nun auch `user_reports`, `ban_appeals`, `appeal_votes`, `admin_applications`, `application_votes` und `user_period_stats`.
+- **Multiplayer-Ablauf, Glücksrad & Reconnects stabilisiert (`js/app.js`, `js/wop-socket-client.js`, `server.js`):**
+  - Doppelte Auslieferung von `SHOW_TASK` (die getippte Antworten leeren konnte) und `FORCE_SKIP` über WebSocket wurde behoben.
+  - Lädt der Host während der Glücksrad-Phase (`lastWheelResult === null`) neu, stößt `applyGameStateFromFirebase()` das Drehen automatisch wieder an; zudem setzt `nextRound()` den Text auf `#wheel-container` wieder sauber zurück.
+  - Scheidet der aktuelle Aufgaben-Ersteller durch Leak oder Kick aus, weist `applyEliminationSideEffects()` automatisch einen neuen Ersteller zu; scheidet der Host aus, wird sauber `LOBBY_CLOSED` gesendet.
+  - `joinGame()` setzt `restoringLobby` auch im Fehlerfall zurück, `serializePlayersForSync()` / `normalizePlayerEntry()` behalten Spieler-E-Mails bei, und bei Host-Reconnects verbindet `wop-socket-client.js` direkt per `lobby:create` (`restoring: true`) mit aktualisierter `hostSocketId`.
+- **Service Worker, Online-Liste & Changelog-Renderer gefixt (`sw.js`, `js/app.js`, `changelog.html`):**
+  - `sw.js` cached keine HTTP-Fehlerantworten (`!res.ok`) mehr, findet versionierte Assets offline per `ignoreSearch` und liefert bei fehlgeschlagenen Skript-/Asset-Abrufen kein `index.html` als Fallback aus.
+  - Live-Presence-Updates aktualisieren bei Bedarf nun auch `#online-players-list`, wenn `#friends-online-list` nicht sichtbar ist.
+  - `changelog.html` rendert eingerückte Unterpunkte jetzt korrekt als verschachtelte Listen und escaped Markdown-Texte vor dem Formatieren gegen HTML-Injection.
+
+### Misc
+- Version **2.1.9** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.9`; SW **`wop-party-v88`**.
+
+---
+
+
+## [2.1.8] - 2026-12-12
+
+### Bug Fixes
+- **Dauerhafte 24/7-Anmeldung ohne unerwartetes Ausloggen (`database.js`, `server.js`, `js/wop-socket-client.js`, `js/app.js`):**
+  - `getOrInitSessionSecret()` speichert den Session-Signaturschlüssel nun dauerhaft in SQLite (`server_settings`), sodass bestehende Logins bei Server-Neustarts oder Deployments nicht mehr ungültig werden.
+  - Session-Cookies und -Tokens wurden auf **400 Tage** Gültigkeit (`Max-Age` + `Expires`) erweitert und werden durch **Sliding Session Renewal** in `requireAuth` sowie `GET /api/auth/me` bei Aktivität automatisch verlängert – aktive Konten bleiben 24/7 eingeloggt, bis sie sich selbst abmelden.
+  - `loadUserDataFromCloud()` loggt bei vorübergehenden Server-, Proxy- oder Netzwerkfehlern (`5xx`, `429`, Offline-Zustand) nicht mehr aus, sondern erhält die Sitzung mit lokalem Backup (`hydrateStateFromLocalBackup()`) aufrecht und synchronisiert automatisch im Hintergrund nach (`scheduleCloudProfileRetry()`).
+  - Bei einem Neuladen der Seite wird das In-Memory-Session-Token über `/api/auth/me` wiederhergestellt und automatisch an `wopIdentify` / Socket.IO weitergereicht; außerdem löst `trackUserIp()` nur noch bei tatsächlichem Konto-/IP-Bann (`data.banned`) einen Logout aus.
+
+### Misc
+- Version **2.1.8** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.8`; SW **`wop-party-v87`**.
+
+---
+
+
 ## [2.1.7] - 2026-12-11
 
 ### Features & Improvements

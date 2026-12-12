@@ -1,6 +1,42 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.9] - 2026-12-12
+
+### Bug Fixes
+- **Cloud sync, profile validation & complete account deletion (`database.js`, `server.js`, `js/app.js`, `js/wop-socket-client.js`):**
+  - `saveUserDataToCloud()` now returns early before initial hydration instead of writing starter defaults to the cloud, and preserves `bestMonthlyCoins` and unhydrated remote fields during conflict merges.
+  - `PUT /api/user/profile` and `updateUserProfile()` now additionally block server-managed timestamps/recap fields, bound numeric stats, and sanitize `items`/`themes`/`badges`/`emotes` arrays; `DocumentReference.set()` properly surfaces failed profile updates.
+  - `deleteOwnAccount()` now leaves any active lobby cleanly and clears progress backups, lobby sessions, chat caches, and recap markers so re-registering cannot restore old progress; `deleteUser()` in SQLite also cleans up `user_reports`, `ban_appeals`, `appeal_votes`, `admin_applications`, `application_votes`, and `user_period_stats`.
+- **Multiplayer turns, wheel & reconnect stability (`js/app.js`, `js/wop-socket-client.js`, `server.js`):**
+  - Eliminated duplicate WebSocket delivery for `SHOW_TASK` (which could wipe typed answers) and `FORCE_SKIP`.
+  - If the host reloads during the wheel phase before a result is saved (`lastWheelResult === null`), `applyGameStateFromFirebase()` automatically resumes spinning the wheel, and `nextRound()` resets `#wheel-container` text.
+  - If the current task creator is eliminated via leak or kick, `applyEliminationSideEffects()` reassigns a new creator; if the host is eliminated, `LOBBY_CLOSED` is emitted properly.
+  - `joinGame()` resets `restoringLobby` on error, `serializePlayersForSync()` / `normalizePlayerEntry()` preserve player emails, and host socket reconnects use `lobby:create` (`restoring: true`) while updating `hostSocketId` after server restarts.
+- **Service Worker, online list & changelog renderer (`sw.js`, `js/app.js`, `changelog.html`):**
+  - `sw.js` no longer caches HTTP error responses (`!res.ok`), matches versioned offline assets via `ignoreSearch`, and restricts the `index.html` offline fallback to navigation requests.
+  - Live presence updates now also update `#online-players-list` whenever `#friends-online-list` is hidden.
+  - `changelog.html` now renders indented sub-bullets as nested lists and HTML-escapes inline markdown text before formatting.
+
+### Misc
+- Version **2.1.9** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.9`; SW **`wop-party-v88`**.
+
+---
+
+## [2.1.8] - 2026-12-12
+
+### Bug Fixes
+- **Persistent 24/7 login without unexpected logouts (`database.js`, `server.js`, `js/wop-socket-client.js`, `js/app.js`):**
+  - Added `getOrInitSessionSecret()` to persist the HMAC session signing key in SQLite (`server_settings`), preventing server restarts or deployments from invalidating active user sessions.
+  - Extended session cookies and tokens to **400 days** (`Max-Age` + `Expires`) with automatic **sliding session renewal** in `requireAuth` and `GET /api/auth/me` so users remain signed in 24/7 unless they explicitly log out.
+  - `loadUserDataFromCloud()` no longer triggers a logout on transient server, proxy, or network errors (`5xx`, `429`, offline), preserving the active session via `hydrateStateFromLocalBackup()` and retrying automatically in the background (`scheduleCloudProfileRetry()`).
+  - Page reloads rehydrate the in-memory session token from `/api/auth/me` for Socket.IO and API requests, and `trackUserIp()` only triggers a logout when the server confirms an account or IP ban (`data.banned`).
+
+### Misc
+- Version **2.1.8** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.8`; SW **`wop-party-v87`**.
+
+---
+
 ## [2.1.7] - 2026-12-11
 
 ### Features & Improvements

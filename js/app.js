@@ -3458,12 +3458,83 @@ let truthCount = 0;
             return true;
         }
 
-        async function loadUserDataFromCloud() {
+        let _cloudProfileRetryTimer = null;
+        let _cloudProfileRetryCount = 0;
+
+        function hydrateStateFromLocalBackup() {
+            const backup = readProgressBackup();
+            if (!backup) return false;
+            userXP = numOr(backup.xp, userXP);
+            userCoins = backup.coins != null ? numOr(backup.coins, userCoins) : userCoins;
+            monthlyCoins = backup.monthlyCoins != null ? numOr(backup.monthlyCoins, monthlyCoins) : monthlyCoins;
+            if (backup.monthlyCoinsMonth) monthlyCoinsMonth = backup.monthlyCoinsMonth;
+            if (backup.bestMonthlyCoins != null) bestMonthlyCoins = numOr(backup.bestMonthlyCoins, bestMonthlyCoins);
+            if (backup.bestMonthlyMonth != null) bestMonthlyMonth = backup.bestMonthlyMonth;
+            if (backup.streak != null) userStreak = numOr(backup.streak, userStreak);
+            if (backup.gameStreak != null) gameStreak = numOr(backup.gameStreak, gameStreak);
+            if (backup.accessory !== undefined) equippedAccessory = backup.accessory || "";
+            if (backup.avatarEmote) avatarEmote = backup.avatarEmote;
+            if (Array.isArray(backup.items)) unlockedItems = backup.items;
+            if (Array.isArray(backup.themes)) unlockedThemes = backup.themes;
+            if (Array.isArray(backup.badges)) unlockedBadges = backup.badges;
+            if (Array.isArray(backup.emotes)) unlockedEmotes = backup.emotes.filter(Boolean);
+            if (backup.truthCount != null) truthCount = numOr(backup.truthCount, truthCount);
+            if (backup.dareCount != null) dareCount = numOr(backup.dareCount, dareCount);
+            if (backup.totalPlaySeconds != null) totalPlaySeconds = numOr(backup.totalPlaySeconds, totalPlaySeconds);
+            if (backup.playSessionCount != null) playSessionCount = numOr(backup.playSessionCount, playSessionCount);
+            if (backup.jokerSkip != null) jokerSkipCount = numOr(backup.jokerSkip, jokerSkipCount);
+            if (backup.jokerForce != null) jokerForceCount = numOr(backup.jokerForce, jokerForceCount);
+            if (backup.jokersUsedSkip != null) jokersUsedSkip = numOr(backup.jokersUsedSkip, jokersUsedSkip);
+            if (backup.jokersUsedForce != null) jokersUsedForce = numOr(backup.jokersUsedForce, jokersUsedForce);
+            if (backup.lastLoginDate) lastLoginDate = backup.lastLoginDate;
+            if (backup.theme) setTheme(backup.theme);
+            if (backup.name && (!myName || myName === "Spieler")) myName = backup.name;
+            calculateLevel();
+            updateHUD();
+            updateProfileModal();
+            return true;
+        }
+
+        function scheduleCloudProfileRetry() {
+            if (!myEmail || _cloudProfileRetryTimer) return;
+            const delayMs = Math.min(30000, 4000 * Math.pow(1.5, Math.min(5, _cloudProfileRetryCount)));
+            _cloudProfileRetryCount += 1;
+            _cloudProfileRetryTimer = setTimeout(async () => {
+                _cloudProfileRetryTimer = null;
+                if (!myEmail) return;
+                const ok = await loadUserDataFromCloud({ fromRetry: true });
+                if (ok) {
+                    _cloudProfileRetryCount = 0;
+                    try { showLoggedInState(); } catch (_) {}
+                }
+            }, delayMs);
+        }
+
+        async function hydrateSessionTokenFromMe() {
+            try {
+                const res = await fetch("/api/auth/me", { cache: "no-store" });
+                if (!res.ok) return { ok: false, status: res.status };
+                const data = await res.json().catch(() => ({}));
+                if (data && data.sessionToken && typeof window.__wopSetSessionToken === "function") {
+                    window.__wopSetSessionToken(data.sessionToken);
+                }
+                return { ok: true, status: res.status, data };
+            } catch (_) {
+                return { ok: false, status: 0 };
+            }
+        }
+
+        async function loadUserDataFromCloud(opts = {}) {
             if (!myEmail) return false;
             try {
                 let docRef = db.collection("users").doc(myEmail);
                 let doc = await docRef.get();
                 if (doc.exists) {
+                    _cloudProfileRetryCount = 0;
+                    if (_cloudProfileRetryTimer) {
+                        clearTimeout(_cloudProfileRetryTimer);
+                        _cloudProfileRetryTimer = null;
+                    }
                     let data = doc.data();
                     myName = getUserDisplayName(data, myName || "Spieler");
                     // Master-Rolle ist fest an die Master-E-Mail gebunden und kann
@@ -3530,9 +3601,37 @@ let truthCount = 0;
                     if (data.theme) setTheme(data.theme);
                     try { updateThemeShopButtons(); } catch (_) {}
                 } else {
-                    console.warn("Benutzerdaten nicht gefunden - Logout.");
-                    await logoutUser();
+                    if (doc && doc.banned) {
+                        console.warn("Konto gesperrt - Logout.");
+                        await logoutUser();
+                        return false;
+                    }
+                    if (doc && (doc.status === 401 || doc.status === 404)) {
+                        if (doc.status === 401 && !opts.afterMeRecovery) {
+                            const meCheck = await hydrateSessionTokenFromMe();
+                            if (meCheck.ok && meCheck.data && meCheck.data.user) {
+                                myEmail = String(meCheck.data.user.email || myEmail).trim().toLowerCase();
+                                try { localStorage.setItem("wop_user_email_v6", myEmail); } catch (_) {}
+                                return await loadUserDataFromCloud({ ...opts, afterMeRecovery: true });
+                            }
+                            if (meCheck.status >= 500 || meCheck.status === 0 || meCheck.status === 429) {
+                                hydrateStateFromLocalBackup();
+                                scheduleCloudProfileRetry();
+                                return false;
+                            }
+                        }
+                        console.warn("Sitzung ungültig oder Konto nicht gefunden (HTTP " + doc.status + ") - Logout.");
+                        await logoutUser();
+                        return false;
+                    }
+                    // Transiente Server-/Netzwerkfehler (5xx, 429, 0, usw.) dürfen niemals ausloggen!
+                    console.warn("Vorübergehender Fehler beim Laden der Benutzerdaten (HTTP " + (doc && doc.status) + ") – Session bleibt aktiv.");
+                    hydrateStateFromLocalBackup();
+                    scheduleCloudProfileRetry();
                     return false;
+                }
+                if (typeof window.__wopGetSessionToken === "function" && !window.__wopGetSessionToken()) {
+                    hydrateSessionTokenFromMe().catch(() => {});
                 }
                 calculateLevel();
                 const badgesBefore = (unlockedBadges || []).slice().sort().join("|");
@@ -3556,6 +3655,8 @@ let truthCount = 0;
                 return true;
             } catch (e) {
                 console.error("Fehler beim Laden aus Cloud:", e);
+                hydrateStateFromLocalBackup();
+                scheduleCloudProfileRetry();
                 return false;
             }
         }
@@ -3609,16 +3710,16 @@ let truthCount = 0;
                 return;
             }
             _cloudSaveInFlight = true;
-            // Vor dem ersten erfolgreichen Laden keine Defaults in die Cloud schreiben
-            if (!userDataHydrated && !(userXP > 0 || userCoins !== 50 || (unlockedItems || []).length)) {
-                // Ausnahme: frische Registrierung setzt hydrated nach load – register setzt danach load
-            }
             try {
+                // Vor dem ersten erfolgreichen Laden keine Defaults in die Cloud schreiben
+                if (!userDataHydrated && !(userXP > 0 || userCoins !== 50 || (unlockedItems || []).length)) {
+                    return;
+                }
                 // WICHTIG: "friends" wird hier bewusst NICHT geschrieben!
                 const roleToSave = resolveRole(myEmail, myRole);
                 myRole = roleToSave;
 
-                // Gegen Race: aktuellen Cloud-Stand lesen und XP nie absenken
+                // Gegen Race: aktuellen Cloud-Stand lesen und XP/Fortschritt nie absenken
                 try {
                     const snap = await db.collection("users").doc(myEmail).get();
                     if (snap.exists) {
@@ -3637,6 +3738,28 @@ let truthCount = 0;
                         playSessionCount = Math.max(numOr(playSessionCount, 0), numOr(remote.playSessionCount, 0));
                         jokersUsedSkip = Math.max(numOr(jokersUsedSkip, 0), numOr(remote.jokersUsedSkip, 0));
                         jokersUsedForce = Math.max(numOr(jokersUsedForce, 0), numOr(remote.jokersUsedForce, 0));
+                        const remoteBestMonthly = numOr(remote.bestMonthlyCoins, 0);
+                        if (remoteBestMonthly > (Number(bestMonthlyCoins) || 0)) {
+                            bestMonthlyCoins = remoteBestMonthly;
+                            if (remote.bestMonthlyMonth) bestMonthlyMonth = remote.bestMonthlyMonth;
+                        }
+                        if (!userDataHydrated) {
+                            if (userCoins === 50 && remote.coins !== undefined && remote.coins !== null) {
+                                userCoins = numOr(remote.coins, userCoins);
+                            }
+                            const curMonth = getCurrentMonthKey();
+                            if ((remote.monthlyCoinsMonth || "") === curMonth && (Number(monthlyCoins) || 0) === 0) {
+                                monthlyCoins = numOr(remote.monthlyCoins, 0);
+                                monthlyCoinsMonth = curMonth;
+                            }
+                            if (!jokerSkipCount && remote.jokerSkip != null) jokerSkipCount = numOr(remote.jokerSkip, 0);
+                            if (!jokerForceCount && remote.jokerForce != null) jokerForceCount = numOr(remote.jokerForce, 0);
+                            if (!equippedAccessory && remote.accessory) equippedAccessory = remote.accessory;
+                            if (avatarEmote === "😊" && remote.avatarEmote) avatarEmote = remote.avatarEmote;
+                            if (isDefaultThemeName(document.body.className) && remote.theme && !isDefaultThemeName(remote.theme)) {
+                                setTheme(remote.theme);
+                            }
+                        }
                         // Login-Streak: nur mergen wenn gleicher Login-Tag, sonst neuerer Stand gewinnt
                         const rLogin = (typeof remote.lastLoginDate === "string") ? remote.lastLoginDate : "";
                         if (rLogin && rLogin === lastLoginDate) {
@@ -3757,8 +3880,12 @@ let truthCount = 0;
                             renderFriendsList();
                         }, 120);
                     }
-                    const onlineList = document.getElementById("friends-online-list") || document.getElementById("online-players-list");
-                    if (onlineList && onlineList.offsetParent !== null) {
+                    const friendsOnlineEl = document.getElementById("friends-online-list");
+                    const legacyOnlineEl = document.getElementById("online-players-list");
+                    const onlineList = (friendsOnlineEl && friendsOnlineEl.offsetParent !== null)
+                        ? friendsOnlineEl
+                        : ((legacyOnlineEl && legacyOnlineEl.offsetParent !== null) ? legacyOnlineEl : null);
+                    if (onlineList) {
                         clearTimeout(window.__onlinePlayersDebounceTimer);
                         window.__onlinePlayersDebounceTimer = setTimeout(() => {
                             loadOnlinePlayersInto(onlineList);
@@ -6264,7 +6391,10 @@ let truthCount = 0;
                     }
                 } else if (localStorage.getItem("wop_user_email_v6")) {
                     // Transienten Fehler beim Laden abfangen ohne leeren Screen zu hinterlassen
+                    hydrateStateFromLocalBackup();
                     showLoggedInState();
+                    checkAdminPermissions();
+                    startOnlineHeartbeat();
                 }
             }
 
@@ -6763,6 +6893,7 @@ let truthCount = 0;
                 });
                 if (res.status === 403) {
                     const data = await res.json().catch(() => ({}));
+                    if (!data || !data.banned) return;
                     const banMsg = data.error || (currentLang === "de" ? "Konto gesperrt." : "Account banned.");
                     try {
                         localStorage.removeItem("wop_user_email_v6");
@@ -7191,6 +7322,11 @@ let truthCount = 0;
 
         async function logoutUser() {
             stopOnlineHeartbeat();
+            if (_cloudProfileRetryTimer) {
+                clearTimeout(_cloudProfileRetryTimer);
+                _cloudProfileRetryTimer = null;
+            }
+            _cloudProfileRetryCount = 0;
             await updateOnlineStatus(false);
             try { await fetch("/api/auth/logout", { method: "POST" }).catch(() => {}); } catch (_) {}
             try { if (typeof window.__wopSetSessionToken === "function") window.__wopSetSessionToken(""); } catch (_) {}
@@ -7228,13 +7364,19 @@ let truthCount = 0;
         }
 
         function showLoggedInState() {
-            if (window.wopSocket && myEmail) {
+            if (myEmail) {
                 try {
-                    window.wopSocket.emit("auth:identify", {
-                        email: myEmail,
-                        name: myName,
-                        isVisible: !isAppOutsideForeground()
-                    });
+                    if (typeof window.wopIdentify === "function") {
+                        window.wopIdentify(myEmail, myName, activeLobbyCode || "");
+                    } else if (window.wopSocket) {
+                        window.wopSocket.emit("auth:identify", {
+                            email: myEmail,
+                            name: myName,
+                            currentLobby: activeLobbyCode || "",
+                            token: (typeof window.__wopGetSessionToken === "function" ? window.__wopGetSessionToken() : ""),
+                            isVisible: !isAppOutsideForeground()
+                        });
+                    }
                 } catch (e) {}
             }
             try {
@@ -9868,6 +10010,9 @@ let truthCount = 0;
             if (!await customConfirm(confirm2)) return;
 
             try {
+                if (activeLobbyCode && typeof _doLeaveLobbyCleanup === "function") {
+                    try { _doLeaveLobbyCleanup(); } catch (_) {}
+                }
                 // Online-Status beenden & Listener stoppen
                 stopOnlineHeartbeat();
                 await updateOnlineStatus(false);
@@ -9883,14 +10028,36 @@ let truthCount = 0;
                 // Eigenes User-Dokument löschen
                 await db.collection("users").doc(myEmail).delete();
 
-                // Lokale Session bereinigen
-                localStorage.removeItem("wop_user_email_v6");
-                localStorage.removeItem("wop_user_name_v6");
+                // Lokale Session, Backup & Lobby-Caches vollständig bereinigen
+                const deletedEmail = String(myEmail || "").trim().toLowerCase();
+                try { clearSavedLobbySession(); } catch (_) {}
+                try {
+                    localStorage.removeItem("wop_user_email_v6");
+                    localStorage.removeItem("wop_user_name_v6");
+                    localStorage.removeItem(PROGRESS_BACKUP_KEY);
+                    localStorage.removeItem("wop_equipped_accessory");
+                    if (deletedEmail) {
+                        localStorage.removeItem(`wop_recap_seen_month_${deletedEmail}`);
+                        localStorage.removeItem(`wop_recap_seen_year_${deletedEmail}`);
+                    }
+                    Object.keys(localStorage).forEach(k => {
+                        if (k.startsWith("wop_lobby_chat_v1_")) localStorage.removeItem(k);
+                    });
+                    Object.keys(sessionStorage).forEach(k => {
+                        if (k.startsWith("wop_lobby_chat_v1_")) sessionStorage.removeItem(k);
+                    });
+                } catch (_) {}
+                userDataHydrated = false;
                 myEmail = "";
                 myName = "";
                 myRole = "user";
+                myFriends = [];
                 userXP = 0;
                 userCoins = 50;
+                monthlyCoins = 0;
+                monthlyCoinsMonth = "";
+                bestMonthlyCoins = 0;
+                bestMonthlyMonth = "";
                 userStreak = 0;
                 gameStreak = 0;
                 lastLoginDate = "";
@@ -12241,6 +12408,15 @@ function openAdminApplyModal() {
                             spinBtn.disabled = true;
                             spinBtn.innerText = currentLang === 'de' ? "🎡 Glücksrad dreht sich automatisch..." : "🎡 Wheel spinning automatically...";
                         }
+                        if (isHost && !window.__wheelSpinScheduled) {
+                            window.__wheelSpinScheduled = true;
+                            setTimeout(() => {
+                                window.__wheelSpinScheduled = false;
+                                if (isHost && activeLobbyCode && gameStarted && gamePhase === "wheel" && !lastWheelResult) {
+                                    spinWheel();
+                                }
+                            }, 500);
+                        }
                     }
                 }
             } else if (!started) {
@@ -12660,6 +12836,7 @@ function openAdminApplyModal() {
                 saveLobbySession();
                 restoringLobby = false;
             } catch (e) {
+                restoringLobby = false;
                 if (!restoring) {
                     alert(currentLang === "de"
                         ? "Lobby konnte nicht beigetreten werden. Bitte Code prüfen."
@@ -13047,6 +13224,7 @@ function resetSessionStats() {
             currentSharedResult = null;
             currentSharedResultKey = "";
             lastWheelResult = null;
+            window.__wheelSpinScheduled = false;
             nextTurnVotedPlayers = [];
             nextRoundVotedPlayers = [];
             playerStatuses = {};
@@ -13277,16 +13455,8 @@ function resetSessionStats() {
             } else if (data.type === 'SHOW_TASK') {
                 currentTaskText = data.taskText;
                 displayTaskScreen(data.targetPlayer, data.choice, data.taskText, data.creator);
-                // Client-Creator: Host leitet an alle weiter (Socket schließt Sender aus – Host muss relayen)
-                if (isHost && data._fromRelay !== true) {
-                    broadcastLobbyData({
-                        type: 'SHOW_TASK',
-                        targetPlayer: data.targetPlayer,
-                        choice: data.choice,
-                        taskText: data.taskText,
-                        creator: data.creator,
-                        _fromRelay: true
-                    });
+                if (isHost) {
+                    scheduleSaveGameState();
                 }
             } else if (data.type === 'SHOW_RESULT') {
                 currentSharedResult = {
@@ -13303,7 +13473,8 @@ function resetSessionStats() {
                 );
                 if (isHost) scheduleSaveGameState();
             } else if (data.type === 'FORCE_SKIP') {
-                // Jemand hat einen Force-Skip-Joker auf den aktuellen Spieler gespielt
+                // Nur der Host verarbeitet FORCE_SKIP autoritativ und sendet einmalig SHOW_RESULT an alle
+                if (!isHost) return;
                 const targetName = data.targetPlayer || "";
                 const byName = data.byPlayer || "";
                 taskCompleted = true;
@@ -13321,13 +13492,10 @@ function resetSessionStats() {
                         ? `🚫 Von ${byName} mit Force-Skip-Joker ausgesetzt!`
                         : `🚫 Force-skipped by ${byName}!`
                 };
-                // Lokal anzeigen
+                // Lokal anzeigen und an alle Clients verteilen
                 handleIncomingData(resultData);
-                // Host verteilt das Ergebnis an alle Clients
-                if (isHost) {
-                    broadcastLobbyData(resultData);
-                    scheduleSaveGameState();
-                }
+                broadcastLobbyData(resultData);
+                scheduleSaveGameState();
             } else if (data.type === 'VOTE_NEXT_TURN') {
                 handleNextTurnVote(data.playerName);
             } else if (data.type === 'EXECUTE_NEXT_TURN') {
@@ -13345,9 +13513,15 @@ function resetSessionStats() {
                 if (wheelResult) wheelResult.classList.add("hidden");
                 if (isHost) {
                     scheduleSaveGameState();
-                    setTimeout(() => {
-                        spinWheel();
-                    }, 500);
+                    if (!window.__wheelSpinScheduled) {
+                        window.__wheelSpinScheduled = true;
+                        setTimeout(() => {
+                            window.__wheelSpinScheduled = false;
+                            if (isHost && activeLobbyCode && gameStarted && gamePhase === "wheel" && !lastWheelResult) {
+                                spinWheel();
+                            }
+                        }, 500);
+                    }
                 }
             } else if (data.type === 'SPIN_WHEEL') {
                 runWheelAnimation(data.sector, data.rotation);
@@ -13768,8 +13942,10 @@ function resetSessionStats() {
             let level = (p && p.level != null) ? Number(p.level) : 0;
             if (!level && xp > 0 && typeof levelFromXp === "function") level = levelFromXp(xp);
             else if (!level && prevMatch && prevMatch.level) level = Number(prevMatch.level) || 0;
+            const entryEmail = (p && p.email) || (prevMatch && prevMatch.email) || "";
             return {
                 name: (p && p.name) != null ? p.name : (prevMatch && prevMatch.name) || "",
+                email: entryEmail ? String(entryEmail).trim().toLowerCase() : "",
                 accessory: (p && p.accessory) || (prevMatch && prevMatch.accessory) || "",
                 eliminated: !!(p && p.eliminated) || !!(prevMatch && prevMatch.eliminated),
                 isSpectator: !!(p && p.isSpectator) || !!(prevMatch && prevMatch.isSpectator),
@@ -13826,8 +14002,10 @@ function resetSessionStats() {
                 const xp = isMe ? (Number(userXP) || 0) : (Number(p.xp) || 0);
                 let level = isMe ? (Number(userLevel) || 0) : (Number(p.level) || 0);
                 if (!level && xp > 0 && typeof levelFromXp === "function") level = levelFromXp(xp);
+                const pEmail = p.isLocal ? "" : (p.email || (isMe ? myEmail : ""));
                 return {
                     name: getUserDisplayName(p),
+                    email: pEmail ? String(pEmail).trim().toLowerCase() : "",
                     accessory: p.accessory || "",
                     eliminated: !!p.eliminated,
                     isSpectator: !!p.isSpectator,
@@ -14608,6 +14786,7 @@ function resetSessionStats() {
 
         function spinWheel() {
             if (isSpectator) return;
+            window.__wheelSpinScheduled = false;
             const button = document.getElementById("spin-btn");
             if (button) {
                 button.disabled = true;
@@ -14621,6 +14800,7 @@ function resetSessionStats() {
         }
 
         function runWheelAnimation(sectorIndex, rotationVal) {
+            window.__wheelSpinScheduled = false;
             const spinLobbyCode = activeLobbyCode;
             const spinBtn = document.getElementById("spin-btn");
             if (spinBtn) {
@@ -14727,6 +14907,7 @@ function resetSessionStats() {
 
         function nextRound() {
             // Timer läuft weiter bis die ganze Spielsession endet (nicht nach jedem Glücksrad)
+            window.__wheelSpinScheduled = false;
             currentPlayerIndex = 0;
             nextRoundVotedPlayers = [];
             pendingChoice = "";
@@ -14736,6 +14917,10 @@ function resetSessionStats() {
             lastWheelResult = null;
             taskCompleted = false;
             gamePhase = "wop";
+            const wheelEl = document.getElementById("wheel-container");
+            if (wheelEl) {
+                wheelEl.innerText = (translations[currentLang] && translations[currentLang].wheelReady) || "Rad bereit!";
+            }
             document.getElementById("wheel-result-box").classList.add("hidden");
             document.getElementById("wheel-phase").classList.add("hidden");
             document.getElementById("woP-phase").classList.remove("hidden");
@@ -14842,7 +15027,9 @@ function resetSessionStats() {
             // Wenn die laufende Runde den ausgeschiedenen Spieler betrifft → weiter
             const current = players[currentPlayerIndex];
             const currentName = current ? getUserDisplayName(current) : "";
-            if (name && namesEqual(currentName, name)) {
+            const wasCurrentTurn = !!(name && currentName && namesEqual(currentName, name));
+            const wasTaskCreator = !!(name && currentTaskCreator && namesEqual(currentTaskCreator, name));
+            if (wasCurrentTurn) {
                 currentSharedResult = null;
                 currentSharedResultKey = "";
                 pendingChoice = "";
@@ -14854,6 +15041,11 @@ function resetSessionStats() {
                 document.getElementById("creator-input-area")?.classList.add("hidden");
                 document.getElementById("wop-choice-area")?.classList.add("hidden");
                 currentPlayerIndex++;
+            } else if (wasTaskCreator && pendingChoice && !currentTaskText && !currentSharedResult) {
+                currentTaskCreator = "";
+                if (isHost && currentName && typeof assignTaskCreator === "function") {
+                    assignTaskCreator(currentName, pendingChoice);
+                }
             }
 
             // Andere Spieler: Runde fortsetzen
@@ -14900,8 +15092,17 @@ function resetSessionStats() {
             try {
                 try { recordSessionPlayTime(); } catch (e) {}
                 try { stopRoundTimer(false); } catch (e) {}
-                // Mitspieler informieren, dass wir die Lobby verlassen (nicht bei Zuschauern!)
-                if (!isSpectator) {
+                // Mitspieler informieren, dass wir die Lobby verlassen (Host beendet die Lobby)
+                if (isHost) {
+                    try {
+                        sendData({
+                            type: "LOBBY_CLOSED",
+                            message: currentLang === "de"
+                                ? "Der Host ist ausgeschieden. Die Lobby wurde beendet."
+                                : "The host was eliminated. The lobby has been closed."
+                        });
+                    } catch (e) {}
+                } else if (!isSpectator) {
                     try {
                         sendData({ type: "LEAVE_LOBBY", playerName: myName });
                     } catch (e) {}
@@ -14909,7 +15110,7 @@ function resetSessionStats() {
 
                 if (window.wopSocket && window.wopSocket.connected && activeLobbyCode) {
                     try {
-                        window.wopSocket.emit("lobby:leave", { code: activeLobbyCode, playerName: myName, isSpectator: !!isSpectator });
+                        window.wopSocket.emit("lobby:leave", { code: activeLobbyCode, playerName: myName, isHost: !!isHost, isSpectator: !!isSpectator });
                     } catch (e) {}
                 }
                 window.activeLobbyCode = "";

@@ -742,10 +742,24 @@ export async function updateUserProfile(email, data) {
     const gameStreak = nonNegInt(data.gameStreak, existing.gameStreak);
     const accessory = data.accessory !== undefined ? String(data.accessory || '').slice(0, 64) : existing.accessory;
     const avatarEmote = data.avatarEmote !== undefined ? String(data.avatarEmote || '').slice(0, 32) : existing.avatarEmote;
-    const items = JSON.stringify(Array.isArray(data.items) ? data.items : existing.items);
-    const themes = JSON.stringify(Array.isArray(data.themes) ? data.themes : existing.themes);
-    const badges = JSON.stringify(Array.isArray(data.badges) ? data.badges : existing.badges);
-    const emotes = JSON.stringify(Array.isArray(data.emotes) ? data.emotes : existing.emotes);
+    const sanitizeStringList = (arr, fallback, maxLen = 200, itemMax = 80) => {
+        if (!Array.isArray(arr)) return JSON.stringify(Array.isArray(fallback) ? fallback : []);
+        const seen = new Set();
+        const out = [];
+        for (const entry of arr) {
+            if (typeof entry !== 'string') continue;
+            const s = entry.trim().slice(0, itemMax);
+            if (!s || seen.has(s)) continue;
+            seen.add(s);
+            out.push(s);
+            if (out.length >= maxLen) break;
+        }
+        return JSON.stringify(out);
+    };
+    const items = sanitizeStringList(data.items, existing.items, 120, 80);
+    const themes = sanitizeStringList(data.themes, existing.themes, 60, 64);
+    const badges = sanitizeStringList(data.badges, existing.badges, 100, 80);
+    const emotes = sanitizeStringList(data.emotes, existing.emotes, 80, 32);
     const truthCount = nonNegInt(data.truthCount, existing.truthCount);
     const dareCount = nonNegInt(data.dareCount, existing.dareCount);
     const jokerSkip = nonNegInt(data.jokerSkip, existing.jokerSkip);
@@ -1042,6 +1056,12 @@ export async function deleteUser(email) {
     await dbRun('DELETE FROM push_subscriptions WHERE email = ?', [cleanEmail]);
     await dbRun('DELETE FROM lobbies WHERE hostEmail = ?', [cleanEmail]);
     await dbRun('DELETE FROM user_ip_history WHERE email = ?', [cleanEmail]);
+    await dbRun('DELETE FROM user_reports WHERE reporterEmail = ? OR targetEmail = ?', [cleanEmail, cleanEmail]);
+    await dbRun('DELETE FROM appeal_votes WHERE voterEmail = ? OR appealId IN (SELECT id FROM ban_appeals WHERE email = ?)', [cleanEmail, cleanEmail]);
+    await dbRun('DELETE FROM ban_appeals WHERE email = ?', [cleanEmail]);
+    await dbRun('DELETE FROM application_votes WHERE voterEmail = ? OR applicationId IN (SELECT id FROM admin_applications WHERE LOWER(email) = ?)', [cleanEmail, cleanEmail]);
+    await dbRun('DELETE FROM admin_applications WHERE LOWER(email) = ?', [cleanEmail]);
+    await dbRun('DELETE FROM user_period_stats WHERE email = ?', [cleanEmail]);
 }
 
 // ==============================================================================
@@ -1418,6 +1438,19 @@ export async function getOrInitVapidKeys() {
         [newKeys.privateKey]
     );
     return newKeys;
+}
+
+export async function getOrInitSessionSecret() {
+    const row = await dbGet("SELECT value FROM server_settings WHERE key = 'session_secret'");
+    if (row?.value && String(row.value).trim().length >= 32) {
+        return String(row.value).trim();
+    }
+    const secret = crypto.randomBytes(32).toString('hex');
+    await dbRun(
+        "INSERT INTO server_settings (key, value) VALUES ('session_secret', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+        [secret]
+    );
+    return secret;
 }
 
 export async function savePushSubscription(email, subscription) {

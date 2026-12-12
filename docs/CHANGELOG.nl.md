@@ -5,6 +5,44 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.9] - 2026-12-12
+
+### Bugfixes
+- **Cloud-sync, profielvalidatie & volledige accountverwijdering (`database.js`, `server.js`, `js/app.js`, `js/wop-socket-client.js`):**
+  - `saveUserDataToCloud()` stopt nu daadwerkelijk vóór de eerste hydratie (`return;`) in plaats van standaardwaarden naar de cloud te schrijven, en behoudt `bestMonthlyCoins` en nog niet geladen profielwaarden bij conflicten.
+  - `PUT /api/user/profile` en `updateUserProfile()` blokkeren nu ook door de server beheerde tijdstempels/overzichtsvelden, begrenzen numerieke waarden en schonen `items`/`themes`/`badges`/`emotes`-lijsten op; `DocumentReference.set()` meldt mislukte profielupdates als fout.
+  - `deleteOwnAccount()` verlaat eerst netjes een actieve lobby en wist voortgangsback-ups, lobbysessies, chatcaches en overzichtsmarkeringen zodat herregistratie geen oude voortgang herstelt; `deleteUser()` verwijdert in SQLite nu ook `user_reports`, `ban_appeals`, `appeal_votes`, `admin_applications`, `application_votes` en `user_period_stats`.
+- **Multiplayer-beurten, rad & herverbindingen gestabiliseerd (`js/app.js`, `js/wop-socket-client.js`, `server.js`):**
+  - Dubbele WebSocket-aflevering voor `SHOW_TASK` (waardoor getypte antwoorden konden verdwijnen) en `FORCE_SKIP` opgelost.
+  - Als de host herlaadt tijdens de radfase zonder resultaat (`lastWheelResult === null`), start `applyGameStateFromFirebase()` de draai automatisch opnieuw en reset `nextRound()` de tekst van `#wheel-container`.
+  - Als de huidige opdrachtmaker uitvalt door een leak of kick, wijst `applyEliminationSideEffects()` automatisch een nieuwe maker toe; als de host uitvalt, wordt netjes `LOBBY_CLOSED` verzonden.
+  - `joinGame()` reset `restoringLobby` ook bij een fout, `serializePlayersForSync()` / `normalizePlayerEntry()` behouden speler-e-mails en host-reconnects gebruiken `lobby:create` (`restoring: true`) met bijgewerkte `hostSocketId`.
+- **Service Worker, onlinelijst & changelog-weergave (`sw.js`, `js/app.js`, `changelog.html`):**
+  - `sw.js` cached geen foutieve HTTP-antwoorden (`!res.ok`) meer, herkent geversioneerde bestanden offline via `ignoreSearch` en gebruikt `index.html` alleen nog als fallback voor navigatieverzoeken.
+  - Live presence-updates werken nu ook `#online-players-list` bij wanneer `#friends-online-list` verborgen is.
+  - `changelog.html` toont ingesprongen subitems nu correct als geneste lijsten en escaped HTML vóór de opmaak van markdown-regels.
+
+### Overig
+- Versie **2.1.9** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.9`; SW **`wop-party-v88`**.
+
+---
+
+
+## [2.1.8] - 2026-12-12
+
+### Bugfixes
+- **Blijvend 24/7 ingelogd zonder onverwacht uitloggen (`database.js`, `server.js`, `js/wop-socket-client.js`, `js/app.js`):**
+  - `getOrInitSessionSecret()` slaat de ondertekeningssleutel voor sessies nu permanent op in SQLite (`server_settings`), zodat herstarts of updates van de server actieve logins niet meer ongeldig maken.
+  - Sessiecookies en -tokens zijn verlengd naar **400 dagen** (`Max-Age` + `Expires`) met automatische **sliding session renewal** in `requireAuth` en `GET /api/auth/me`, zodat spelers 24/7 ingelogd blijven totdat ze zelf uitloggen.
+  - `loadUserDataFromCloud()` logt bij tijdelijke server-, proxy- of netwerkfouten (`5xx`, `429`, offline) niet meer uit, behoudt de sessie via lokale back-up (`hydrateStateFromLocalBackup()`) en synchroniseert automatisch opnieuw op de achtergrond (`scheduleCloudProfileRetry()`).
+  - Na het herladen van de pagina wordt het sessietoken via `/api/auth/me` hersteld voor Socket.IO en API-verzoeken, en `trackUserIp()` logt alleen nog uit bij een daadwerkelijke account- of IP-ban (`data.banned`).
+
+### Overig
+- Versie **2.1.8** (`package.json`, `server.js`, `index.html`, `changelog.html`); `?v=2.1.8`; SW **`wop-party-v87`**.
+
+---
+
+
 ## [2.1.7] - 2026-12-11
 
 ### Functies & Verbeteringen

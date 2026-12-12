@@ -141,7 +141,7 @@
         <header>
             <h1 id="page-title">Changelog</h1>
             <p id="page-subtitle">Alle wesentlichen Änderungen am Projekt</p>
-            <span class="version-badge" id="version-badge">Aktuell: v2.1.7</span>
+            <span class="version-badge" id="version-badge">Aktuell: v2.1.9</span>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setChangelogLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setChangelogLang('en')">🇬🇧 English</button>
@@ -166,7 +166,7 @@
         </footer>
     </div>
 
-    <script src="js/cookie-consent.js?v=2.1.7"></script>
+    <script src="js/cookie-consent.js?v=2.1.9"></script>
 
     <script>
     (function () {
@@ -179,7 +179,7 @@
                 title: "Changelog",
                 docTitle: "Changelog – Wahrheit oder Pflicht Partyspiel",
                 subtitle: "Alle wesentlichen Änderungen am Projekt",
-                badge: "Aktuell: v2.1.7",
+                badge: "Aktuell: v2.1.9",
                 back: "← Zurück zum Spiel",
                 loading: "Changelog wird geladen …",
                 game: "Spiel",
@@ -193,7 +193,7 @@
                 title: "Changelog",
                 docTitle: "Changelog – Truth or Dare Party Game",
                 subtitle: "All notable changes to this project",
-                badge: "Current: v2.1.7",
+                badge: "Current: v2.1.9",
                 back: "← Back to game",
                 loading: "Loading changelog …",
                 game: "Game",
@@ -207,7 +207,7 @@
                 title: "Changelog",
                 docTitle: "Changelog – Waarheid of Opdracht Partyspel",
                 subtitle: "Alle belangrijke wijzigingen aan dit project",
-                badge: "Actueel: v2.1.7",
+                badge: "Actueel: v2.1.9",
                 back: "← Terug naar het spel",
                 loading: "Changelog wordt geladen …",
                 game: "Spel",
@@ -245,13 +245,27 @@
             if (btnNl) btnNl.classList.toggle("active", lang === "nl");
         }
 
+        function formatInline(s) {
+            return escapeHtml(s)
+                .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+                .replace(/`([^`]+)`/g, "<code>$1</code>");
+        }
+
         function renderMarkdown(md) {
             var lines = md.replace(/\r\n/g, "\n").split("\n");
             var html = [];
             var inList = false;
+            var inSubList = false;
             var inCard = false;
 
+            function closeSubList() {
+                if (inSubList) {
+                    html.push("</ul>");
+                    inSubList = false;
+                }
+            }
             function closeList() {
+                closeSubList();
                 if (inList) {
                     html.push("</ul>");
                     inList = false;
@@ -296,8 +310,8 @@
                     continue;
                 }
 
-                var bullet = trimmed.match(/^-\s+(.+)$/);
-                if (bullet) {
+                var subBullet = line.match(/^\s{2,}-\s+(.+)$/);
+                if (subBullet) {
                     if (!inCard) {
                         html.push('<div class="card">');
                         inCard = true;
@@ -306,27 +320,26 @@
                         html.push("<ul>");
                         inList = true;
                     }
-                    var item = bullet[1]
-                        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-                        .replace(/`([^`]+)`/g, "<code>$1</code>");
-                    html.push("<li>" + item + "</li>");
+                    if (!inSubList) {
+                        html.push("<ul>");
+                        inSubList = true;
+                    }
+                    html.push("<li>" + formatInline(subBullet[1]) + "</li>");
                     continue;
                 }
 
-                var subBullet = line.match(/^\s{2,}-\s+(.+)$/);
-                if (subBullet) {
+                var bullet = trimmed.match(/^-\s+(.+)$/);
+                if (bullet) {
+                    closeSubList();
+                    if (!inCard) {
+                        html.push('<div class="card">');
+                        inCard = true;
+                    }
                     if (!inList) {
-                        if (!inCard) {
-                            html.push('<div class="card">');
-                            inCard = true;
-                        }
                         html.push("<ul>");
                         inList = true;
                     }
-                    var subItem = subBullet[1]
-                        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-                        .replace(/`([^`]+)`/g, "<code>$1</code>");
-                    html.push("<li>" + subItem + "</li>");
+                    html.push("<li>" + formatInline(bullet[1]) + "</li>");
                     continue;
                 }
 
@@ -340,10 +353,7 @@
                     html.push('<div class="card">');
                     inCard = true;
                 }
-                var para = trimmed
-                    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-                    .replace(/`([^`]+)`/g, "<code>$1</code>");
-                html.push("<p>" + para + "</p>");
+                html.push("<p>" + formatInline(trimmed) + "</p>");
             }
 
             closeCard();

@@ -1,5 +1,5 @@
 /* Service Worker – macht die App in Chrome installierbar (PWA) */
-const CACHE_NAME = "wop-party-v86";
+const CACHE_NAME = "wop-party-v88";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -50,13 +50,19 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(req)
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => {
-          try { cache.put(req, copy); } catch (e) {}
-        });
+        if (res && res.ok && res.type === "basic") {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            try { cache.put(req, copy); } catch (e) {}
+          });
+        }
         return res;
       })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match("./index.html")))
+      .catch(() => caches.match(req, { ignoreSearch: true }).then((cached) => {
+        if (cached) return cached;
+        if (req.mode === "navigate") return caches.match("./index.html");
+        return Response.error();
+      }))
   );
 });
 

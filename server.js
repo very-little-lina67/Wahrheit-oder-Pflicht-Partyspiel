@@ -71,6 +71,7 @@ import {
     getLobbyState,
     deleteLobbyState,
     getOrInitVapidKeys,
+    getOrInitSessionSecret,
     savePushSubscription,
     deletePushSubscription,
     sendWebPushNotification,
@@ -531,8 +532,9 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 // SESSION TOKENS (HMAC-SHA256) & HTTPONLY COOKIE + CSRF PROTECTION
 // ==============================================================================
 const SESSION_COOKIE_NAME = 'wop_session';
-const SESSION_TTL_MS = 14 * 24 * 60 * 60 * 1000;
-const SESSION_SECRET_KEY = String(process.env.SESSION_SECRET || '').trim() || crypto.randomBytes(32).toString('hex');
+const SESSION_TTL_MS = 400 * 24 * 60 * 60 * 1000; // 400 Tage (Browser-Maximum) + Sliding Renewal = 24/7 eingeloggt
+const SESSION_RENEW_AFTER_MS = 12 * 60 * 60 * 1000; // Spätestens alle 12h bei Aktivität automatisch verlängern
+let SESSION_SECRET_KEY = String(process.env.SESSION_SECRET || '').trim() || crypto.randomBytes(32).toString('hex');
 
 function signSessionToken({ email, role = 'user' }) {
     const now = Date.now();
@@ -563,7 +565,9 @@ function verifySessionToken(token) {
         if (!payload || !payload.email || !payload.exp || Date.now() > Number(payload.exp)) return null;
         return {
             email: String(payload.email).trim().toLowerCase(),
-            role: String(payload.role || 'user').trim().toLowerCase()
+            role: String(payload.role || 'user').trim().toLowerCase(),
+            iat: Number(payload.iat) || 0,
+            exp: Number(payload.exp) || 0
         };
     } catch (_) {
         return null;
@@ -606,21 +610,24 @@ function isRequestHttps(req) {
     const xfProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
     if (xfProto === 'https') return true;
     const origin = String(req.headers.origin || '').trim().toLowerCase();
-    return origin.startsWith('https://');
+    if (origin.startsWith('https://')) return true;
+    const referer = String(req.headers.referer || '').trim().toLowerCase();
+    return referer.startsWith('https://');
 }
 
 function setSessionCookie(req, res, token) {
     const maxAge = Math.floor(SESSION_TTL_MS / 1000);
+    const expires = new Date(Date.now() + SESSION_TTL_MS).toUTCString();
     const attrs = isRequestHttps(req)
-        ? `Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=None; Partitioned`
-        : `Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Lax`;
+        ? `Path=/; Max-Age=${maxAge}; Expires=${expires}; HttpOnly; Secure; SameSite=None; Partitioned`
+        : `Path=/; Max-Age=${maxAge}; Expires=${expires}; HttpOnly; SameSite=Lax`;
     res.setHeader('Set-Cookie', `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}; ${attrs}`);
 }
 
 function clearSessionCookie(req, res) {
     const attrs = isRequestHttps(req)
-        ? 'Path=/; Max-Age=0; HttpOnly; Secure; SameSite=None; Partitioned'
-        : 'Path=/; Max-Age=0; HttpOnly; SameSite=Lax';
+        ? 'Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None; Partitioned'
+        : 'Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Lax';
     res.setHeader('Set-Cookie', `${SESSION_COOKIE_NAME}=; ${attrs}`);
 }
 
@@ -630,13 +637,20 @@ function verifyCookieCsrf(req) {
     if (req.headers['x-requested-with'] === 'WOP-Client') return true;
     const secFetchSite = String(req.headers['sec-fetch-site'] || '').toLowerCase();
     if (secFetchSite === 'same-origin') return true;
+    const reqHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
     const origin = String(req.headers.origin || '').trim();
-    if (origin && isOriginAllowed(origin)) return true;
+    if (origin) {
+        if (isOriginAllowed(origin)) return true;
+        try {
+            if (reqHost && new URL(origin).host.toLowerCase() === reqHost) return true;
+        } catch (_) {}
+    }
     const referer = String(req.headers.referer || '').trim();
     if (referer) {
         try {
-            const refOrigin = new URL(referer).origin;
-            if (isOriginAllowed(refOrigin)) return true;
+            const refUrl = new URL(referer);
+            if (isOriginAllowed(refUrl.origin)) return true;
+            if (reqHost && refUrl.host.toLowerCase() === reqHost) return true;
         } catch (_) {}
     }
     return false;
@@ -664,12 +678,23 @@ async function requireAuth(req, res, next) {
             });
         }
         const cleanEmail = String(dbUser.email).trim().toLowerCase();
+        const currentRole = String(dbUser.role || 'user').trim().toLowerCase();
         req.authDbUser = dbUser;
         req.authUser = {
             email: cleanEmail,
-            role: String(dbUser.role || 'user').trim().toLowerCase(),
-            isMaster: isMasterEmail(cleanEmail) || String(dbUser.role || '').trim().toLowerCase() === 'master'
+            role: currentRole,
+            isMaster: isMasterEmail(cleanEmail) || currentRole === 'master'
         };
+        // Sliding Session Renewal: aktive Nutzer bleiben 24/7 eingeloggt ohne Ablauf
+        const tokenAgeMs = payload.iat ? (Date.now() - payload.iat) : Infinity;
+        const remainingMs = payload.exp ? (payload.exp - Date.now()) : 0;
+        if (tokenAgeMs >= SESSION_RENEW_AFTER_MS || remainingMs < (SESSION_TTL_MS - SESSION_RENEW_AFTER_MS)) {
+            const freshToken = signSessionToken({ email: cleanEmail, role: currentRole });
+            req.refreshedSessionToken = freshToken;
+            if (source === 'cookie') {
+                setSessionCookie(req, res, freshToken);
+            }
+        }
         next();
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -863,7 +888,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.7',
+        version: '2.1.9',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -900,7 +925,16 @@ app.get('/api/lobby/:code', requireAuth, async (req, res) => {
 });
 
 app.get('/api/auth/me', requireAuth, async (req, res) => {
-    res.json({ success: true, user: stripSensitiveUserFields(req.authDbUser) });
+    const freshToken = req.refreshedSessionToken || signSessionToken({
+        email: req.authUser.email,
+        role: req.authUser.role
+    });
+    setSessionCookie(req, res, freshToken);
+    res.json({
+        success: true,
+        sessionToken: freshToken,
+        user: stripSensitiveUserFields(req.authDbUser)
+    });
 });
 
 app.post('/api/auth/logout', (req, res) => {
@@ -1845,16 +1879,38 @@ app.put('/api/user/profile', requireAuth, async (req, res) => {
         if (cleanEmail !== req.authUser.email) {
             return res.status(403).json({ error: 'Du kannst nur dein eigenes Profil bearbeiten.' });
         }
-        // Privilegierte und fremde Felder strikt verwerfen (kein Rollen-/Passwort-/Ban-/Freundes-Mass-Assignment)
+        // Privilegierte und serververwaltete Felder strikt verwerfen
         const disallowedKeys = new Set([
             'role', 'passHash', 'pass', 'banned', 'banReason', 'bannedAt', 'bannedBy',
             'warnCount', 'warnNotes', 'emailVerified', 'verificationCode', 'verificationExpires',
             'verificationAttempts', 'resetCode', 'resetExpires', 'resetAttempts',
-            'friendsToAdd', 'friendsToRemove', 'friends', 'lastIp', 'adventClaimDate', 'heiligabendClaimDate'
+            'friendsToAdd', 'friendsToRemove', 'friends', 'lastIp', 'adventClaimDate', 'heiligabendClaimDate',
+            'createdAt', 'updatedAt', 'lastActive', 'lastMonthlyRecapSeen', 'lastYearlyRecapSeen'
         ]);
+        const numericBounds = {
+            xp: 10000000,
+            coins: 10000000,
+            monthlyCoins: 10000000,
+            bestMonthlyCoins: 10000000,
+            streak: 36500,
+            gameStreak: 100000,
+            truthCount: 1000000,
+            dareCount: 1000000,
+            jokerSkip: 10000,
+            jokerForce: 10000,
+            jokersUsedSkip: 1000000,
+            jokersUsedForce: 1000000,
+            totalPlaySeconds: 1000000000,
+            playSessionCount: 10000000
+        };
         const safePatch = {};
         for (const [k, v] of Object.entries(rawBody)) {
-            if (!disallowedKeys.has(k) && v !== undefined) {
+            if (disallowedKeys.has(k) || v === undefined) continue;
+            if (Object.prototype.hasOwnProperty.call(numericBounds, k)) {
+                const n = Number(v);
+                if (!Number.isFinite(n)) continue;
+                safePatch[k] = Math.min(numericBounds[k], Math.max(0, Math.floor(n)));
+            } else {
                 safePatch[k] = v;
             }
         }
@@ -3326,6 +3382,7 @@ io.on('connection', (socket) => {
                     code: cleanCode,
                     hostEmail: persisted.hostEmail,
                     hostName: persisted.state?.hostName || persisted.hostName || hostUser?.name || 'Host',
+                    hostSocketId: (persisted.hostEmail && authEmail === String(persisted.hostEmail).trim().toLowerCase()) ? socket.id : null,
                     settings: persisted.settings || {},
                     players: persisted.state?.players || [],
                     spectators: [],
@@ -3335,6 +3392,9 @@ io.on('connection', (socket) => {
                 };
                 activeLobbies.set(cleanCode, lobby);
             }
+        }
+        if (lobby && lobby.hostEmail && authEmail === String(lobby.hostEmail).trim().toLowerCase()) {
+            lobby.hostSocketId = socket.id;
         }
 
         if (!lobby) {
@@ -3651,6 +3711,14 @@ io.on('connection', (socket) => {
 
 // Initialisierung von Datenbank und Serverstart
 initializeDatabase().then(async () => {
+    try {
+        if (!String(process.env.SESSION_SECRET || '').trim()) {
+            SESSION_SECRET_KEY = await getOrInitSessionSecret();
+        }
+    } catch (secErr) {
+        console.warn('⚠️ Persistentes Session-Secret konnte nicht geladen werden:', secErr.message);
+    }
+
     try {
         const vapidKeys = await getOrInitVapidKeys();
         webpush.setVapidDetails(

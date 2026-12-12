@@ -51,9 +51,31 @@
     let socket = null;
     if (typeof window !== "undefined") {
         window.__wopSetSessionToken = function (tok) {
-            inMemorySessionToken = String(tok || "").trim();
+            const nextToken = String(tok || "").trim();
+            const changed = nextToken !== inMemorySessionToken;
+            inMemorySessionToken = nextToken;
             if (socket) {
                 socket.auth = { token: inMemorySessionToken };
+                if (changed && inMemorySessionToken && socket.connected) {
+                    try {
+                        const email = (typeof myEmail !== "undefined" && myEmail) || window.myEmail || localStorage.getItem("wop_user_email_v6") || "";
+                        const name = (typeof myName !== "undefined" && myName) || window.myName || localStorage.getItem("wop_user_name_v6") || "Spieler";
+                        if (email) {
+                            const savedPresence = normalizeClientPresenceValue(localStorage.getItem("wop_presence_status_v1"));
+                            const isVisible = typeof document === "undefined"
+                                ? true
+                                : (document.visibilityState === "visible" && (typeof document.hasFocus !== "function" || document.hasFocus()));
+                            socket.emit("auth:identify", {
+                                email,
+                                name,
+                                currentLobby: window.activeLobbyCode || "",
+                                presenceStatus: savedPresence,
+                                token: inMemorySessionToken,
+                                isVisible
+                            });
+                        }
+                    } catch (_) {}
+                }
             }
         };
         window.__wopGetSessionToken = function () {
@@ -151,26 +173,45 @@
                     });
                 }
                 pendingIdentify = null;
-                // Falls der Spieler in einer aktiven Lobby war: Sofort Raum wieder beitreten
+                // Falls der Spieler in einer aktiven Lobby war: Sofort Raum wieder beitreten (Host mit lobby:create restoring)
                 if (currentLobby) {
                     const savedLobby = (typeof window.getSavedLobbySession === "function") ? window.getSavedLobbySession() : null;
-                    const isSpec = savedLobby ? (savedLobby.isSpectator || savedLobby.role === "spectator") : false;
+                    const isHostRole = savedLobby ? (savedLobby.role === "host") : !!window.isHost;
+                    const isSpec = !isHostRole && savedLobby ? (savedLobby.isSpectator || savedLobby.role === "spectator") : false;
                     const accessory = localStorage.getItem("wop_equipped_accessory") || "";
-                    socket.emit("lobby:join", {
-                        code: currentLobby,
-                        player: { name: name || "Spieler", email, accessory },
-                        isSpectator: isSpec
-                    }, (cb) => {
-                        if (cb && cb.success === false) {
-                            const err = String(cb.error || "").toLowerCase();
-                            if (err.includes("nicht gefunden") || err.includes("not found")) {
-                                try {
-                                    if (typeof window.clearSavedLobbySession === "function") window.clearSavedLobbySession();
-                                } catch (_) {}
-                                window.activeLobbyCode = "";
+                    if (isHostRole) {
+                        socket.emit("lobby:create", {
+                            code: currentLobby,
+                            restoring: true,
+                            hostPlayer: { name: name || "Host", email, accessory }
+                        }, (cb) => {
+                            if (cb && cb.success === false) {
+                                const err = String(cb.error || "").toLowerCase();
+                                if (err.includes("nicht gefunden") || err.includes("not found")) {
+                                    try {
+                                        if (typeof window.clearSavedLobbySession === "function") window.clearSavedLobbySession();
+                                    } catch (_) {}
+                                    window.activeLobbyCode = "";
+                                }
                             }
-                        }
-                    });
+                        });
+                    } else {
+                        socket.emit("lobby:join", {
+                            code: currentLobby,
+                            player: { name: name || "Spieler", email, accessory },
+                            isSpectator: isSpec
+                        }, (cb) => {
+                            if (cb && cb.success === false) {
+                                const err = String(cb.error || "").toLowerCase();
+                                if (err.includes("nicht gefunden") || err.includes("not found")) {
+                                    try {
+                                        if (typeof window.clearSavedLobbySession === "function") window.clearSavedLobbySession();
+                                    } catch (_) {}
+                                    window.activeLobbyCode = "";
+                                }
+                            }
+                        });
+                    }
                 }
             });
 
@@ -909,14 +950,19 @@
                     const data = await res.json();
                     return {
                         exists: true,
+                        status: res.status,
                         id: this.id,
                         data: () => data
                     };
                 }
+                const errData = await res.json().catch(() => ({}));
                 return {
                     exists: false,
                     unauthorized: res.status === 401,
+                    notFound: res.status === 404,
+                    banned: Boolean(res.status === 403 && errData && errData.banned),
                     status: res.status,
+                    error: (errData && errData.error) || "",
                     id: this.id,
                     data: () => null
                 };
@@ -986,11 +1032,15 @@
                 }
 
                 // Profil in SQLite sichern
-                await fetch("/api/user/profile", {
+                const res = await fetch("/api/user/profile", {
                     method: "PUT",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ email: this.id, ...cleanData })
                 });
+                if (!res.ok) {
+                    const errBody = await res.json().catch(() => ({}));
+                    throw new Error(errBody.error || ("HTTP " + res.status));
+                }
                 return;
             }
 
