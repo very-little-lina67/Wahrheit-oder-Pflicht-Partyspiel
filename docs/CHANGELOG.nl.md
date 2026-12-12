@@ -5,6 +5,22 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.11] - 2026-12-12
+
+### Bugfixes
+- **Online- en aanwezigheidsstatus structureel opgelost (`server.js`, `database.js`, `js/wop-socket-client.js`, `js/app.js`):**
+  - `GET /api/user/profile` overschrijft de opgeslagen `presenceStatus` bij het laden van het eigen profiel vóór de WebSocket-verbinding niet meer met `offline`, zodat spelers na herladen niet onterecht op `offline` blijven staan.
+  - `auth:identify` gebruikt nu de opgeslagen waarde in SQLite als autoritatieve bron en stuurt `auth:identified` terug naar de client, zodat verouderde `localStorage`-waarden (ook bij wisselen van account) de status niet overschrijven; bij uitloggen wordt `wop_presence_status_v1` gewist.
+  - `PUT /api/user/profile` weigert `isOnline` en `presenceStatus`, en achtergrond-syncs (`saveUserDataToCloud()`, `setLobbyPresence()`, `updateOnlineStatus()`) overschrijven geen handmatige status meer.
+  - `hasLiveSocket()` schoont verbroken sockets direct op in online-, zoek-, vrienden-, DM- en admin-endpoints; `user:heartbeat` en `user:setPresence` herstellen ontbrekende socketregistraties met live updates en `pageshow` herstelt de status bij terugnavigeren via bfcache.
+  - De DM-inbox (`GET /api/dm/conversations` + `renderDmInbox()`) toont nu de echte live status (`online`, `away`, `dnd`, `offline`) in plaats van verouderde database-vlaggen en werkt live bij; dubbele ophaalacties en hoofdlettergevoelige zelf-filtering in de onlinelijst zijn verholpen.
+
+### Overig
+- Versie **2.1.11** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.11`; SW **`wop-party-v90`**.
+
+---
+
+
 ## [2.1.10] - 2026-12-12
 
 ### Functies & Verbeteringen

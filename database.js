@@ -1200,7 +1200,7 @@ export async function getDmConversations(email) {
     }
     const out = [];
     for (const [otherEmail, m] of byOther.entries()) {
-        const u = await dbGet('SELECT name, avatarEmote, isOnline FROM users WHERE email = ?', [otherEmail]);
+        const u = await dbGet('SELECT name, avatarEmote, isOnline, presenceStatus FROM users WHERE email = ?', [otherEmail]);
         const unreadRow = await dbGet(
             'SELECT COUNT(*) AS cnt FROM direct_messages WHERE toEmail = ? AND fromEmail = ? AND read = 0',
             [cleanEmail, otherEmail]
@@ -1210,6 +1210,7 @@ export async function getDmConversations(email) {
             partnerName: u?.name || null,
             partnerAvatar: u?.avatarEmote || null,
             partnerOnline: Boolean(u?.isOnline),
+            partnerPresenceStatus: normalizePresenceStatus(u?.presenceStatus),
             otherEmail,
             unreadCount: Number(unreadRow?.cnt || 0)
         });

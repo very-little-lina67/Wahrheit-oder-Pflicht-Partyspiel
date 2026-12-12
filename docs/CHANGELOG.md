@@ -5,6 +5,22 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.11] - 2026-12-12
+
+### Bug Fixes
+- **Online- & Präsenz-Status dauerhaft korrigiert (`server.js`, `database.js`, `js/wop-socket-client.js`, `js/app.js`):**
+  - `GET /api/user/profile` überschreibt den gespeicherten Präsenz-Status beim eigenen Laden vor dem WebSocket-Connect nicht mehr mit `offline`; dadurch bleiben Nutzer nach einem Neuladen korrekt als `online` (bzw. `away` / `dnd`) sichtbar statt dauerhaft auf `offline` zurückzufallen.
+  - `auth:identify` liest den gewünschten Präsenz-Status jetzt autoritativ aus SQLite und sendet `auth:identified` zurück, sodass veralteter `localStorage`-Status (z. B. nach Kontowechsel oder Reload) den echten Status nicht mehr überschreibt; beim Logout wird `wop_presence_status_v1` sauber zurückgesetzt.
+  - `PUT /api/user/profile` lehnt `isOnline` und `presenceStatus` ab und Hintergrund-Speicherungen (`saveUserDataToCloud()`, `setLobbyPresence()`, `updateOnlineStatus()`) überschreiben keinen manuell gewählten Status mehr.
+  - `hasLiveSocket()` bereinigt getrennte Socket-IDs sofort in allen Online-, Such-, Freundes-, Admin- und DM-Endpunkten; `user:heartbeat` und `user:setPresence` stellen fehlende Socket-Zuordnungen samt Echtzeit-Presence wieder her, `pageshow` erneuert die Präsenz bei Rückkehr aus dem Zurück-Cache.
+  - Das DM-Postfach (`GET /api/dm/conversations` + `renderDmInbox()`) zeigt nun den tatsächlichen Live-Status (`online`, `away`, `dnd`, `offline`) statt veralteter Datenbank-Flags und aktualisiert sich live bei Statuswechseln; doppelte Online-Abfragen und fehlerhafte Selbst-Ausschlüsse in den Online-Listen wurden behoben.
+
+### Misc
+- Version **2.1.11** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.11`; SW **`wop-party-v90`**.
+
+---
+
+
 ## [2.1.10] - 2026-12-12
 
 ### Features & Improvements

@@ -835,6 +835,25 @@ function getSocketsForEmail(email) {
     return set ? Array.from(set) : [];
 }
 
+function hasLiveSocket(email) {
+    if (!email) return false;
+    const clean = String(email).trim().toLowerCase();
+    const set = userSockets.get(clean);
+    if (!set || set.size === 0) return false;
+    for (const sId of Array.from(set)) {
+        const s = io.sockets.sockets.get(sId);
+        if (!s || !s.connected) {
+            set.delete(sId);
+            socketUsers.delete(sId);
+        }
+    }
+    if (set.size === 0) {
+        userSockets.delete(clean);
+        return false;
+    }
+    return true;
+}
+
 function emitToUser(email, event, data) {
     if (!email) return;
     const cleanEmail = String(email).trim().toLowerCase();
@@ -888,7 +907,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.10',
+        version: '2.1.11',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -1734,16 +1753,19 @@ app.get('/api/user/profile', requireAuth, async (req, res) => {
     try {
         const targetEmail = String(req.query.email || req.authUser.email).trim().toLowerCase();
         if (!targetEmail) return res.status(400).json({ error: 'E-Mail erforderlich.' });
-        const user = targetEmail === req.authUser.email ? req.authDbUser : await getUserByEmail(targetEmail);
-        if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        const rawUser = targetEmail === req.authUser.email ? req.authDbUser : await getUserByEmail(targetEmail);
+        if (!rawUser) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        const user = { ...rawUser };
         const clean = String(user.email || '').trim().toLowerCase();
-        const liveOnline = userSockets.has(clean);
+        const isSelf = clean === req.authUser.email;
+        const liveOnline = hasLiveSocket(clean);
         const storedStatus = normalizePresenceStatus(user.presenceStatus);
         const effectiveStatus = !liveOnline ? 'offline' : storedStatus;
         user.isOnline = liveOnline && effectiveStatus !== 'offline';
-        user.presenceStatus = effectiveStatus;
+        // Eigenes Profil liefert den gespeicherten Presence-Wunsch, damit ein Reload vor Socket-Connect ihn nicht mit "offline" überschreibt
+        user.presenceStatus = isSelf ? storedStatus : effectiveStatus;
+        user.effectivePresenceStatus = effectiveStatus;
 
-        const isSelf = clean === req.authUser.email;
         const isPrivileged = isAdminOrMaster(req.authDbUser.role, req.authUser.email);
         res.json((isSelf || isPrivileged) ? stripSensitiveUserFields(user) : toPublicProfileFields(user));
     } catch (err) {
@@ -1885,7 +1907,8 @@ app.put('/api/user/profile', requireAuth, async (req, res) => {
             'warnCount', 'warnNotes', 'emailVerified', 'verificationCode', 'verificationExpires',
             'verificationAttempts', 'resetCode', 'resetExpires', 'resetAttempts',
             'friendsToAdd', 'friendsToRemove', 'friends', 'lastIp', 'adventClaimDate', 'heiligabendClaimDate',
-            'createdAt', 'updatedAt', 'lastActive', 'lastMonthlyRecapSeen', 'lastYearlyRecapSeen'
+            'createdAt', 'updatedAt', 'lastActive', 'lastMonthlyRecapSeen', 'lastYearlyRecapSeen',
+            'isOnline', 'presenceStatus'
         ]);
         const numericBounds = {
             xp: 10000000,
@@ -1927,15 +1950,18 @@ app.get('/api/users/online', requireAuth, async (req, res) => {
         const onlineEmails = Array.from(userSockets.keys());
         const users = [];
         for (const email of onlineEmails) {
+            if (!hasLiveSocket(email)) continue;
             const u = await getUserByEmail(email);
-            if (u) {
+            if (u && (!u.banned || isMasterEmail(u.email))) {
                 const status = normalizePresenceStatus(u.presenceStatus);
                 // Manuell offline: nicht in der Online-Liste
                 if (status === 'offline') continue;
+                const liveLobby = findLiveLobbyForUser(email) || u.currentLobby || '';
                 users.push({
                     ...toPublicProfileFields(u),
                     isOnline: true,
-                    presenceStatus: status
+                    presenceStatus: status,
+                    currentLobby: liveLobby
                 });
             }
         }
@@ -1951,7 +1977,7 @@ app.get('/api/users/search', requireAuth, async (req, res) => {
         const users = await searchUsers(q);
         // Live Online-Status + Presence verknüpfen
         const enriched = users.map(u => {
-            const live = userSockets.has(u.email);
+            const live = hasLiveSocket(u.email);
             const stored = normalizePresenceStatus(u.presenceStatus);
             const effective = !live ? 'offline' : stored;
             return {
@@ -1984,13 +2010,15 @@ app.get('/api/social/friends', requireAuth, async (req, res) => {
         if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const friends = await getFriends(email);
         const enriched = friends.map(f => {
-            const live = userSockets.has(f.email);
+            const live = hasLiveSocket(f.email);
             const stored = normalizePresenceStatus(f.presenceStatus);
             const effective = !live ? 'offline' : stored;
+            const liveLobby = effective !== 'offline' ? (findLiveLobbyForUser(f.email) || f.currentLobby || '') : '';
             return {
                 ...f,
                 isOnline: effective !== 'offline',
-                presenceStatus: effective
+                presenceStatus: effective,
+                currentLobby: liveLobby
             };
         });
         res.json(enriched);
@@ -2172,15 +2200,16 @@ app.put('/api/user/presence', requireAuth, async (req, res) => {
         const status = normalizePresenceStatus(presenceStatus);
         const user = await setPresenceStatus(clean, status);
         if (!user) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
-        const liveOnline = userSockets.has(clean);
+        const liveOnline = hasLiveSocket(clean);
         // Effektiver Status: ohne Socket immer offline; mit Socket der gewählte Status
-        const effective = !liveOnline && status !== 'offline' ? 'offline' : status;
+        const effective = !liveOnline ? 'offline' : status;
         const isOnline = effective !== 'offline';
         io.emit('social:presence', {
             email: clean,
             isOnline,
             presenceStatus: effective,
-            currentLobby: user.currentLobby || ''
+            currentLobby: findLiveLobbyForUser(clean) || user.currentLobby || '',
+            manual: true
         });
         res.json({ success: true, presenceStatus: status, effectiveStatus: effective, isOnline, user: stripSensitiveUserFields(user) });
     } catch (err) {
@@ -2274,10 +2303,16 @@ app.get('/api/dm/conversations', requireAuth, async (req, res) => {
         const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
         if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const list = await getDmConversations(email);
-        const enriched = list.map(c => ({
-            ...c,
-            partnerOnline: userSockets.has(c.otherEmail) || Boolean(c.partnerOnline)
-        }));
+        const enriched = list.map(c => {
+            const live = hasLiveSocket(c.otherEmail);
+            const stored = normalizePresenceStatus(c.partnerPresenceStatus);
+            const effective = !live ? 'offline' : stored;
+            return {
+                ...c,
+                partnerOnline: effective !== 'offline',
+                partnerPresenceStatus: effective
+            };
+        });
         res.json(enriched);
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -2464,7 +2499,7 @@ app.get('/api/admin/users', requireAuth, requireAdmin, async (req, res) => {
         const users = await getAllUsers();
         const enriched = users.map(user => {
             const email = String(user.email || '').trim().toLowerCase();
-            const liveOnline = userSockets.has(email);
+            const liveOnline = hasLiveSocket(email);
             const stored = normalizePresenceStatus(user.presenceStatus);
             const effective = !liveOnline ? 'offline' : stored;
             const liveLobby = liveOnline ? findLiveLobbyForUser(email) : '';
@@ -3190,13 +3225,19 @@ io.on('connection', (socket) => {
             if (sip) await updateUserLastIp(email, sip);
         } catch (_) {}
 
-        // Gespeicherten Presence-Status laden (manuelles Offline/Abwesend bleibt erhalten)
-        const status = data.presenceStatus
-            ? normalizePresenceStatus(data.presenceStatus)
-            : normalizePresenceStatus(dbUser?.presenceStatus);
+        // Gespeicherten Presence-Status autoritativ aus der Datenbank laden (verhindert Überschreiben durch veralteten localStorage)
+        const status = dbUser
+            ? normalizePresenceStatus(dbUser.presenceStatus)
+            : normalizePresenceStatus(data.presenceStatus);
 
         const isOnlineFlag = status !== 'offline';
         await setOnlineStatus(email, isOnlineFlag, currentLobby, status);
+        socket.emit('auth:identified', {
+            email,
+            isOnline: isOnlineFlag,
+            presenceStatus: status,
+            currentLobby
+        });
         io.emit('social:presence', {
             email,
             isOnline: isOnlineFlag,
@@ -3253,16 +3294,35 @@ io.on('connection', (socket) => {
                 if (typeof callback === 'function') callback({ success: false, error: 'Nicht angemeldet.' });
                 return;
             }
+            const dbUser = await getUserByEmail(email).catch(() => null);
+            if (dbUser && dbUser.banned && !isMasterEmail(email)) {
+                if (typeof callback === 'function') callback({ success: false, error: 'Konto gesperrt.' });
+                return;
+            }
+            if (socket.connected) {
+                const existingInfo = socketUsers.get(socket.id);
+                socketUsers.set(socket.id, {
+                    email,
+                    name: (existingInfo && existingInfo.name) || (dbUser && dbUser.name) || 'Spieler',
+                    isVisible: existingInfo ? existingInfo.isVisible : true
+                });
+                if (!userSockets.has(email)) {
+                    userSockets.set(email, new Set());
+                }
+                userSockets.get(email).add(socket.id);
+                socket.join(`user:${email}`);
+            }
             const status = normalizePresenceStatus(data && data.presenceStatus);
             const user = await setPresenceStatus(email, status);
-            const liveOnline = userSockets.has(email);
-            const effective = !liveOnline && status !== 'offline' ? 'offline' : status;
+            const liveOnline = hasLiveSocket(email);
+            const effective = !liveOnline ? 'offline' : status;
             const isOnline = effective !== 'offline';
             io.emit('social:presence', {
                 email,
                 isOnline,
                 presenceStatus: effective,
-                currentLobby: (user && user.currentLobby) || ''
+                currentLobby: findLiveLobbyForUser(email) || (user && user.currentLobby) || '',
+                manual: true
             });
             if (typeof callback === 'function') {
                 callback({ success: true, presenceStatus: status, effectiveStatus: effective, isOnline });
@@ -3276,10 +3336,15 @@ io.on('connection', (socket) => {
         if (!data) return;
         const email = getSocketAuthEmail(socket, data.token);
         if (!email) return;
+        const dbUser = await getUserByEmail(email).catch(() => null);
+        if (dbUser && dbUser.banned && !isMasterEmail(email)) return;
+
         const currentLobby = data.currentLobby || '';
         const isVisible = data.isVisible !== false;
+        const hadLiveSocket = hasLiveSocket(email);
 
-        const existing = socketUsers.get(socket.id) || { email, name: 'Spieler' };
+        const existing = socketUsers.get(socket.id) || { email, name: (dbUser && dbUser.name) || 'Spieler' };
+        existing.name = (dbUser && dbUser.name) || existing.name || 'Spieler';
         existing.isVisible = isVisible;
         socketUsers.set(socket.id, existing);
 
@@ -3289,10 +3354,23 @@ io.on('connection', (socket) => {
         userSockets.get(email).add(socket.id);
         socket.join(`user:${email}`);
 
-        const dbUser = await getUserByEmail(email);
         const status = normalizePresenceStatus(dbUser?.presenceStatus);
         const isOnlineFlag = status !== 'offline';
         await setOnlineStatus(email, isOnlineFlag, currentLobby, status);
+        if (!hadLiveSocket) {
+            socket.emit('auth:identified', {
+                email,
+                isOnline: isOnlineFlag,
+                presenceStatus: status,
+                currentLobby
+            });
+            io.emit('social:presence', {
+                email,
+                isOnline: isOnlineFlag,
+                presenceStatus: status,
+                currentLobby
+            });
+        }
     });
 
     // 2. Lobbies

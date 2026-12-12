@@ -1,6 +1,21 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.11] - 2026-12-12
+
+### Bug Fixes
+- **Online & presence status accuracy fixed (`server.js`, `database.js`, `js/wop-socket-client.js`, `js/app.js`):**
+  - `GET /api/user/profile` no longer overwrites a user's saved `presenceStatus` to `offline` when loading their own profile before Socket.IO connects, preventing reloads from locking accounts into `offline`.
+  - `auth:identify` now uses SQLite's persisted `presenceStatus` as the source of truth and emits `auth:identified` back to sync the client UI, preventing stale `localStorage` values from overwriting presence on reconnect or account switch (`wop_presence_status_v1` is also cleared on logout).
+  - `PUT /api/user/profile` now ignores `isOnline` and `presenceStatus`, and background cloud saves (`saveUserDataToCloud()`, `setLobbyPresence()`, `updateOnlineStatus()`) no longer overwrite manual online/away/dnd/offline choices.
+  - Added `hasLiveSocket()` to immediately prune disconnected sockets across online, search, friends, DM, and admin endpoints; `user:heartbeat` and `user:setPresence` restore missing socket registrations with live broadcasts, and `pageshow` refreshes presence after bfcache navigation.
+  - DM Inbox (`GET /api/dm/conversations` + `renderDmInbox()`) now reflects true live presence (`online`, `away`, `dnd`, `offline`) instead of stale DB flags and refreshes on live `wop:presence` events; eliminated duplicate online-player loads and case-mismatch self filtering.
+
+### Misc
+- Version **2.1.11** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.11`; SW **`wop-party-v90`**.
+
+---
+
 ## [2.1.10] - 2026-12-12
 
 ### Features & Improvements

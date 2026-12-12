@@ -3159,24 +3159,40 @@ let truthCount = 0;
             myPresenceStatus = next;
             try { localStorage.setItem("wop_presence_status_v1", next); } catch (e) {}
             updatePresenceButtonsUI();
-            try {
-                if (window.wopSocket && typeof window.wopSocket.emit === "function") {
-                    window.wopSocket.emit("user:setPresence", {
-                        email: myEmail,
-                        presenceStatus: next
-                    });
-                }
+            const sendViaRest = async () => {
                 await fetch("/api/user/presence", {
                     method: "PUT",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ email: myEmail, presenceStatus: next })
                 }).catch(() => null);
-                if (db) {
-                    await db.collection("users").doc(myEmail).set({
+                if (next !== "offline" && typeof window.wopIdentify === "function") {
+                    window.wopIdentify(myEmail, myName, activeLobbyCode || "");
+                }
+            };
+            try {
+                const tok = (typeof window.__wopGetSessionToken === "function") ? window.__wopGetSessionToken() : "";
+                if (window.wopSocket && window.wopSocket.connected && typeof window.wopSocket.emit === "function") {
+                    let settled = false;
+                    const fallbackTimer = setTimeout(() => {
+                        if (!settled) {
+                            settled = true;
+                            sendViaRest();
+                        }
+                    }, 2000);
+                    window.wopSocket.emit("user:setPresence", {
+                        email: myEmail,
                         presenceStatus: next,
-                        isOnline: next !== "offline",
-                        lastActive: firebase.firestore.FieldValue.serverTimestamp()
-                    }, { merge: true });
+                        token: tok
+                    }, (ack) => {
+                        if (settled) return;
+                        settled = true;
+                        clearTimeout(fallbackTimer);
+                        if (!ack || !ack.success) {
+                            sendViaRest();
+                        }
+                    });
+                } else {
+                    await sendViaRest();
                 }
             } catch (e) {
                 console.warn("Presence update failed:", e);
@@ -3459,6 +3475,7 @@ let truthCount = 0;
                     }
                     let data = doc.data();
                     myName = getUserDisplayName(data, myName || "Spieler");
+                    try { window.myEmail = myEmail; window.myName = myName; } catch (_) {}
                     // Master-Rolle ist fest an die Master-E-Mail gebunden und kann
                     // nicht durch veraltete/überschriebene Cloud-Daten verloren gehen.
                     myRole = resolveRole(myEmail, data.role);
@@ -3722,7 +3739,6 @@ let truthCount = 0;
                     lastLoginDate: lastLoginDate || "",
                     theme: (isDefaultThemeName(document.body.className) ? "theme-default" : resolveThemeClass(document.body.className)),
                     lastActive: firebase.firestore.FieldValue.serverTimestamp(),
-                    isOnline: true,
                     currentLobby: activeLobbyCode || ""
                 }, { merge: true });
                 userDataHydrated = true;
@@ -3747,17 +3763,17 @@ let truthCount = 0;
                         try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
                         try { if (typeof checkAdventReward === "function") checkAdventReward(); } catch (_) {}
                     }
-                } else if (window.wopDeidentify) {
-                    window.wopDeidentify(myEmail);
+                } else {
+                    if (window.wopDeidentify) {
+                        window.wopDeidentify(myEmail);
+                    }
+                    const socketId = (window.wopSocket && window.wopSocket.id) ? window.wopSocket.id : "";
+                    await fetch("/api/user/offline", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ email: myEmail, socketId })
+                    }).catch(() => {});
                 }
-                // Manuelles Offline bleibt offline, auch bei Heartbeat
-                const effectiveOnline = myPresenceStatus === "offline" ? false : !!status;
-                await db.collection("users").doc(myEmail).set({
-                    isOnline: effectiveOnline,
-                    presenceStatus: myPresenceStatus || "online",
-                    lastActive: firebase.firestore.FieldValue.serverTimestamp(),
-                    currentLobby: activeLobbyCode || ""
-                }, { merge: true });
             } catch(e) {}
         }
 
@@ -3788,12 +3804,13 @@ let truthCount = 0;
                 const email = String(p.email || "").toLowerCase();
                 if (!email) return;
                 if (myEmail && email === String(myEmail).toLowerCase()) {
-                    if (p.presenceStatus && p.isOnline) {
+                    if (p.presenceStatus && (p.selfSync || p.manual || p.isOnline)) {
                         myPresenceStatus = normalizePresenceClient(p.presenceStatus);
+                        try { localStorage.setItem("wop_presence_status_v1", myPresenceStatus); } catch (_) {}
                         try { updatePresenceButtonsUI(); } catch (e) {}
                     }
                 }
-                // Freunde-/Online- und Admin-Listen flackerfrei aktualisieren, wenn geöffnet
+                // Freunde-/Online-, DM-Postfach- und Admin-Listen flackerfrei aktualisieren, wenn geöffnet
                 try {
                     const friendsModal = document.getElementById("friends-modal");
                     if (friendsModal && !friendsModal.classList.contains("hidden")) {
@@ -3812,6 +3829,13 @@ let truthCount = 0;
                         window.__onlinePlayersDebounceTimer = setTimeout(() => {
                             loadOnlinePlayersInto(onlineList);
                         }, 150);
+                    }
+                    const dmInboxModal = document.getElementById("dm-inbox-modal");
+                    if (dmInboxModal && !dmInboxModal.classList.contains("hidden")) {
+                        clearTimeout(window.__dmInboxPresenceTimer);
+                        window.__dmInboxPresenceTimer = setTimeout(() => {
+                            renderDmInbox();
+                        }, 180);
                     }
                     const adminModal = document.getElementById("admin-modal");
                     if (adminModal && !adminModal.classList.contains("hidden")) {
@@ -4028,13 +4052,16 @@ let truthCount = 0;
 
                 snapshot.forEach(doc => {
                     let data = doc.data() || {};
+                    const docEmail = String(doc.id || data.email || "").trim().toLowerCase();
+                    if (myEmail && docEmail && docEmail === String(myEmail).trim().toLowerCase()) return;
                     const playerName = getUserDisplayName(data);
-                    const lastActiveMs = getLastActiveMillis(data.lastActive);
-                    const isRecentlyOnline = Boolean(data.isOnline) && normalizePresenceClient(data.presenceStatus) !== "offline";
+                    const pStatus = normalizePresenceClient(data.presenceStatus);
+                    const isRecentlyOnline = Boolean(data.isOnline) && pStatus !== "offline";
 
-                    if (playerName !== myName && isRecentlyOnline) {
+                    if (isRecentlyOnline) {
                         found = true;
-                        let lobbyInfo = data.currentLobby ? `(Lobby: ${String(data.currentLobby).toUpperCase()})` : (currentLang === "de" ? "(Bereit)" : currentLang === "nl" ? "(Klaar)" : "(Ready)");
+                        let lobbyInfo = data.currentLobby ? ` · Lobby ${String(data.currentLobby).toUpperCase()}` : "";
+                        const statusHtml = `${presenceBadgeHtml(pStatus)}<span style="color:#94a3b8;font-size:10px;">${escapeHtml(lobbyInfo)}</span>`;
                         const safeEmailAttr = escapeHtml(String(doc.id || ""));
                         const safeNameAttr = escapeHtml(playerName);
                         const safeDisplayName = escapeHtml(playerName);
@@ -4043,14 +4070,17 @@ let truthCount = 0;
                         const spectateBtnHtml = (data.currentLobby && (myRole === "master" || myRole === "admin"))
                             ? `<button type="button" class="btn-purple" style="padding:4px 6px; font-size:10px; margin:0; width:auto; background:#6200ea;" data-op-act="spectate" data-lobby="${safeLobbyAttr}" title="${currentLang === 'de' ? 'Als Zuschauer beitreten' : 'Join as Spectator'}">👁️</button>`
                             : "";
+                        const inviteBtn = canInvitePresence(pStatus)
+                            ? `<button type="button" class="btn-green" style="padding:4px 8px; font-size:11px; margin:0; width:auto;" data-op-act="invite" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "Einladen 📨" : "Invite 📨"}</button>`
+                            : "";
                         container.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.05); padding:8px; border-radius:6px; margin-bottom:6px; font-size:12px;">
-                            <div><b>${safeAccessory} ${safeDisplayName}</b> <br><span style="color:#28a745; font-size:10px;">${escapeHtml(lobbyInfo)}</span></div>
+                            <div><b>${safeAccessory} ${safeDisplayName}</b><br>${statusHtml}</div>
                             <div style="display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;">
                                 ${spectateBtnHtml}
                                 <button type="button" class="btn-blue" style="padding:4px 8px; font-size:11px; margin:0; width:auto;" data-op-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
                                 <button type="button" class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-op-act="report" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${escapeHtml((translations[currentLang]||{}).reportBtn || "🚩")}</button>
                                 <button type="button" class="btn-blue" style="padding:4px 6px; font-size:10px; margin:0; width:auto;" data-op-act="friend" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">👥</button>
-                                <button type="button" class="btn-green" style="padding:4px 8px; font-size:11px; margin:0; width:auto;" data-op-act="invite" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "Einladen 📨" : "Invite 📨"}</button>
+                                ${inviteBtn}
                             </div>
                         </div>`;
                     }
@@ -6253,6 +6283,7 @@ let truthCount = 0;
             if (savedEmail && savedEmail.trim()) {
                 myEmail = savedEmail.trim();
                 myName = (savedName && savedName.trim()) ? savedName.trim() : "Spieler";
+                try { window.myEmail = myEmail; window.myName = myName; } catch (_) {}
                 try {
                     document.getElementById("auth-modal")?.classList.add("hidden");
                     document.documentElement.classList.add("wop-authed");
@@ -6412,7 +6443,11 @@ let truthCount = 0;
 
                 myEmail = (regData.user && regData.user.email) ? regData.user.email : email;
                 myName = (regData.user && regData.user.name) ? regData.user.name : username;
+                try { window.myEmail = myEmail; window.myName = myName; } catch (_) {}
                 myRole = resolveRole(myEmail, (regData.user && regData.user.role) || "user");
+                myPresenceStatus = "online";
+                try { localStorage.setItem("wop_presence_status_v1", "online"); } catch (_) {}
+                try { updatePresenceButtonsUI(); } catch (_) {}
                 if (regData.sessionToken && typeof window.__wopSetSessionToken === "function") {
                     window.__wopSetSessionToken(regData.sessionToken);
                 }
@@ -7191,11 +7226,11 @@ let truthCount = 0;
                 const email = String(user.email || rawIdentifier).trim().toLowerCase();
                 myEmail = email;
                 myName = getUserDisplayName(user, localStorage.getItem("wop_user_name_v6") || "Spieler");
+                try { window.myEmail = myEmail; window.myName = myName; } catch (_) {}
                 myRole = resolveRole(email, user.role);
-                if (user.presenceStatus) {
-                    myPresenceStatus = normalizePresenceClient(user.presenceStatus);
-                    try { localStorage.setItem("wop_presence_status_v1", myPresenceStatus); } catch (_) {}
-                }
+                myPresenceStatus = normalizePresenceClient(user.presenceStatus || "online");
+                try { localStorage.setItem("wop_presence_status_v1", myPresenceStatus); } catch (_) {}
+                try { updatePresenceButtonsUI(); } catch (_) {}
 
                 try {
                     localStorage.setItem("wop_user_email_v6", myEmail);
@@ -7260,7 +7295,11 @@ let truthCount = 0;
             try { setBottomNavActive(null); } catch (e) {}
             localStorage.removeItem("wop_user_email_v6");
             localStorage.removeItem("wop_user_name_v6");
+            try { localStorage.removeItem("wop_presence_status_v1"); } catch (_) {}
             myEmail = ""; myName = ""; myRole = "user";
+            try { window.myEmail = ""; window.myName = ""; } catch (_) {}
+            myPresenceStatus = "online";
+            try { updatePresenceButtonsUI(); } catch (_) {}
             myFriends = [];
             userCreatedAt = "";
             lastMonthlyRecapSeen = "";
@@ -10448,7 +10487,11 @@ function openAdminApplyModal() {
                         const displayName = r.partnerName || String(r.otherEmail || "").split("@")[0] || "Spieler";
                         const safeNameAttr = escapeHtml(displayName);
                         const preview = escapeHtml(String(r.text || "").slice(0, 60));
-                        const isOnline = !!r.partnerOnline;
+                        const pStatus = normalizePresenceClient(r.partnerPresenceStatus || (r.partnerOnline ? "online" : "offline"));
+                        const isOnline = Boolean(r.partnerOnline) && pStatus !== "offline";
+                        const statusHtml = isOnline
+                            ? presenceBadgeHtml(pStatus)
+                            : `<span style="font-size:10px;color:#888;">○ Offline</span>`;
                         const avatar = escapeHtml(r.partnerAvatar || "💬");
                         const unreadCount = Math.max(0, Number(r.unreadCount) || 0);
                         const unread = unreadCount > 0;
@@ -10464,7 +10507,7 @@ function openAdminApplyModal() {
                                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                                     <span style="font-size:16px;">${avatar}</span>
                                     <b style="overflow-wrap:anywhere;">${escapeHtml(displayName)}</b>
-                                    <span style="font-size:10px;color:${isOnline ? '#28a745' : '#888'};">● ${isOnline ? 'Online' : ''}</span>
+                                    ${statusHtml}
                                     ${unread ? `<span class="dm-unread-pill" style="background:#ef4444;color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:bold;margin-left:4px;box-shadow:0 0 6px rgba(239,68,68,0.5);">${unreadCount > 99 ? '99+' : unreadCount}</span>` : ""}
                                 </div>
                                 <div class="dm-inbox-preview" style="font-size:11px;color:${unread ? '#fff' : '#bbb'};font-weight:${unread ? '600' : 'normal'};margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">${preview}</div>
@@ -11106,8 +11149,10 @@ function openAdminApplyModal() {
             showFriendsTab(tabToOpen);
             document.getElementById("friends-modal").classList.remove("hidden");
             saveActivePage({ page: "friends", tab: tabToOpen });
-            // Online-Liste vorladen für schnelleren Tab-Wechsel
-            try { loadOnlinePlayersInto(document.getElementById("friends-online-list")); } catch (e) {}
+            // Online-Liste vorladen für schnelleren Tab-Wechsel (falls nicht ohnehin gerade geöffnet)
+            if (tabToOpen !== "online") {
+                try { loadOnlinePlayersInto(document.getElementById("friends-online-list")); } catch (e) {}
+            }
             // Immer frisch aus der Cloud laden, damit atomare arrayUnion-Updates
             // (z. B. wenn der andere Spieler die Anfrage angenommen hat) sichtbar werden.
             loadFriendsData().then(() => {
@@ -11203,7 +11248,8 @@ function openAdminApplyModal() {
                 let found = false;
                 const now = Date.now();
                 snapshot.forEach(doc => {
-                    if (doc.id === myEmail) return;
+                    const docEmail = String(doc.id || "").trim().toLowerCase();
+                    if (myEmail && docEmail && docEmail === String(myEmail).trim().toLowerCase()) return;
                     const data = doc.data() || {};
                     const pStatus = normalizePresenceClient(data.presenceStatus);
                     if (pStatus === "offline") return;
@@ -11669,8 +11715,7 @@ function openAdminApplyModal() {
                 lobbyHostEmail: isHost ? myEmail : (lobbyHostEmail || ""),
                 lobbyPrivate: false,
                 ...fields,
-                lastActive: firebase.firestore.FieldValue.serverTimestamp(),
-                isOnline: true
+                lastActive: firebase.firestore.FieldValue.serverTimestamp()
             }, { merge: true });
         }
 

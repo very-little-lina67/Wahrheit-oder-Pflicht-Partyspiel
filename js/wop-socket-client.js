@@ -61,7 +61,6 @@
                         const email = (typeof myEmail !== "undefined" && myEmail) || window.myEmail || localStorage.getItem("wop_user_email_v6") || "";
                         const name = (typeof myName !== "undefined" && myName) || window.myName || localStorage.getItem("wop_user_name_v6") || "Spieler";
                         if (email) {
-                            const savedPresence = normalizeClientPresenceValue(localStorage.getItem("wop_presence_status_v1"));
                             const isVisible = typeof document === "undefined"
                                 ? true
                                 : (document.visibilityState === "visible" && (typeof document.hasFocus !== "function" || document.hasFocus()));
@@ -69,7 +68,6 @@
                                 email,
                                 name,
                                 currentLobby: window.activeLobbyCode || "",
-                                presenceStatus: savedPresence,
                                 token: inMemorySessionToken,
                                 isVisible
                             });
@@ -157,17 +155,14 @@
                 const transportName = (socket.io && socket.io.engine && socket.io.engine.transport && socket.io.engine.transport.name) || "?";
                 lastTransport = transportName;
                 console.log("✅ WebSocket verbunden mit WOP-Server [ID:", socket.id, "| Transport:", transportName + "]");
-                const email = (pendingIdentify && pendingIdentify.email) || localStorage.getItem("wop_user_email_v6");
-                const name = (pendingIdentify && pendingIdentify.name) || localStorage.getItem("wop_user_name_v6");
+                const email = (pendingIdentify && pendingIdentify.email) || (typeof window !== "undefined" && window.myEmail) || localStorage.getItem("wop_user_email_v6");
+                const name = (pendingIdentify && pendingIdentify.name) || (typeof window !== "undefined" && window.myName) || localStorage.getItem("wop_user_name_v6");
                 const currentLobby = (pendingIdentify && pendingIdentify.currentLobby) || window.activeLobbyCode || "";
-                const savedPresence = normalizeClientPresenceValue(localStorage.getItem("wop_presence_status_v1"));
-                const presenceStatus = (pendingIdentify && pendingIdentify.presenceStatus) || savedPresence || "";
                 if (email) {
                     socket.emit("auth:identify", {
                         email,
                         name,
                         currentLobby,
-                        presenceStatus,
                         token: inMemorySessionToken,
                         isVisible: isClientForeground()
                     });
@@ -238,7 +233,22 @@
             });
             window.addEventListener("focus", reportVisibility);
             window.addEventListener("blur", reportVisibility);
-            window.addEventListener("pageshow", reportVisibility);
+            window.addEventListener("pageshow", () => {
+                reportVisibility();
+                if (socket && socket.connected && !blockedByAuthKick) {
+                    const email = (typeof myEmail !== "undefined" && myEmail) || (typeof window !== "undefined" && window.myEmail) || localStorage.getItem("wop_user_email_v6");
+                    const name = (typeof myName !== "undefined" && myName) || (typeof window !== "undefined" && window.myName) || localStorage.getItem("wop_user_name_v6") || "Spieler";
+                    if (email) {
+                        socket.emit("auth:identify", {
+                            email,
+                            name,
+                            currentLobby: window.activeLobbyCode || "",
+                            token: inMemorySessionToken,
+                            isVisible: isClientForeground()
+                        });
+                    }
+                }
+            });
 
             let serverDisconnectTimes = [];
 
@@ -378,18 +388,19 @@
         const isVisible = typeof document === "undefined"
             ? true
             : (document.visibilityState === "visible" && (typeof document.hasFocus !== "function" || document.hasFocus()));
-        const savedPresence = normalizeClientPresenceValue(localStorage.getItem("wop_presence_status_v1"));
         if (socket && socket.connected) {
             socket.emit("auth:identify", {
                 email,
                 name: name || "Spieler",
                 currentLobby,
-                presenceStatus: savedPresence,
                 token: inMemorySessionToken,
                 isVisible
             });
         } else {
-            pendingIdentify = { email, name, currentLobby, presenceStatus: savedPresence };
+            pendingIdentify = { email, name, currentLobby };
+            if (socket && !socket.active && !blockedByAuthKick) {
+                try { socket.connect(); } catch (_) {}
+            }
         }
     };
 
@@ -474,6 +485,16 @@
             listeners.friends.forEach(cb => {
                 try { cb(); } catch (e) {}
             });
+        });
+
+        socket.on("auth:identified", (payload) => {
+            try {
+                if (payload && payload.presenceStatus) {
+                    const normalized = normalizeClientPresenceValue(payload.presenceStatus);
+                    if (normalized) localStorage.setItem("wop_presence_status_v1", normalized);
+                }
+                window.dispatchEvent(new CustomEvent("wop:presence", { detail: { ...(payload || {}), selfSync: true } }));
+            } catch (e) { /* ignore */ }
         });
 
         // Live Presence (online / away / dnd / offline) – sofort überall
