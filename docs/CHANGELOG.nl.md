@@ -16,6 +16,11 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
   - **Party-ideeën volledig verwijderd:** `partyTruthIdeas` en `partyDareIdeas` zijn in alle talen uit `js/app.js` verwijderd – willekeurige ideeën bestaan nu uitsluitend nog in de Kinder- & Familiemodus.
   - **Spelregels bijgewerkt (`regelwerk.html`):** De aantallen voor het Kinderrad (36 / 12 / 12) en de 40/40 willekeurige ideeën zijn in DE, EN en NL bijgewerkt (`datenschutz.html` is ongewijzigd gebleven).
 
+### Bugfixes
+- **Volledige tekstzichtbaarheid bij langere vragen, opdrachten & antwoorden (`index.html`, `css/style.css`, `js/app.js`):**
+  - Het invoerveld voor vragen en opdrachten (`#custom-task-input`) is omgezet van een enkelregelige `<input>` naar een meerregelige `<textarea>` met automatische regelterugloop (`white-space: pre-wrap; overflow-wrap: anywhere`) en automatische hoogte-aanpassing (`autoResizeTaskField()`).
+  - Ook `#player-answer-input` groeit nu automatisch mee tijdens het typen en bij het invullen van willekeurige ideeën, zodat langere teksten volledig zichtbaar blijven zonder dat er iets wegvalt.
+
 ### Overig
 - Versie **2.1.17** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.17`; SW **`wop-party-v96`**.
 

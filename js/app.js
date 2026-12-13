@@ -12477,8 +12477,48 @@ function openAdminApplyModal() {
                 }
             }
             inp.value = picked || "";
+            autoResizeTaskField(inp);
             inp.focus();
         }
+
+        function autoResizeTaskField(el) {
+            if (!el) return;
+            try {
+                el.style.height = "auto";
+                const minH = 56;
+                const maxH = 340;
+                const nextH = Math.max(minH, el.scrollHeight || minH);
+                if (nextH > maxH) {
+                    el.style.height = maxH + "px";
+                    el.style.overflowY = "auto";
+                } else {
+                    el.style.height = nextH + "px";
+                    el.style.overflowY = "hidden";
+                }
+            } catch (e) {}
+        }
+
+        (function initAutoResizeTaskFields() {
+            const attach = () => {
+                ["custom-task-input", "player-answer-input"].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (!el || el.dataset.autoResizeBound === "1") return;
+                    el.dataset.autoResizeBound = "1";
+                    el.addEventListener("input", () => autoResizeTaskField(el));
+                });
+            };
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", attach);
+            } else {
+                attach();
+            }
+            window.addEventListener("resize", () => {
+                ["custom-task-input", "player-answer-input"].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el && !el.closest(".hidden")) autoResizeTaskField(el);
+                });
+            });
+        })();
         window.fillTaskIdea = fillTaskIdea;
 
         // Spieler-Status wird innerhalb der Lobby synchronisiert.
@@ -15264,6 +15304,7 @@ function resetSessionStats() {
                     customInp.placeholder = currentLang === 'de'
                         ? (isTruth ? `Wahrheitsfrage für ${targetPlayer} eingeben...` : `Pflicht-Aufgabe für ${targetPlayer} eingeben...`)
                         : (isTruth ? `Enter a truth question for ${targetPlayer}...` : `Enter a dare for ${targetPlayer}...`);
+                    autoResizeTaskField(customInp);
                 }
             } else {
                 document.getElementById("waiting-for-player-box").classList.remove("hidden"); updateMinigameVisibility();
@@ -15276,7 +15317,8 @@ function resetSessionStats() {
 
         function sendCustomTask() {
             if (isSpectator) return;
-            let taskText = document.getElementById("custom-task-input").value.trim();
+            const customTaskEl = document.getElementById("custom-task-input");
+            let taskText = (customTaskEl ? customTaskEl.value : "").trim();
             const t = translations[currentLang] || translations.de;
             if (!taskText) { alert(t.alertTask); return; }
             if (textContainsProfanity(taskText) || (isKidsMode() && textContainsKidsBlockedTerms(taskText))) {
@@ -15290,7 +15332,10 @@ function resetSessionStats() {
             let targetPlayer = getUserDisplayName(currentP);
             currentTaskText = taskText;
             document.getElementById("creator-input-area").classList.add("hidden");
-            document.getElementById("custom-task-input").value = "";
+            if (customTaskEl) {
+                customTaskEl.value = "";
+                autoResizeTaskField(customTaskEl);
+            }
             const creatorName = currentTaskCreator || myName;
             sendData({ type: 'SHOW_TASK', targetPlayer: targetPlayer, choice: pendingChoice, taskText: taskText, creator: creatorName });
             if (!isHost) {
@@ -15330,7 +15375,10 @@ function resetSessionStats() {
                     document.getElementById("answer-box").classList.remove("hidden");
                     document.getElementById("dare-box").classList.add("hidden");
                     const ansInp = document.getElementById("player-answer-input");
-                    if (ansInp) ansInp.value = "";
+                    if (ansInp) {
+                        ansInp.value = "";
+                        autoResizeTaskField(ansInp);
+                    }
                 } else {
                     document.getElementById("answer-box").classList.add("hidden");
                     document.getElementById("dare-box").classList.remove("hidden");

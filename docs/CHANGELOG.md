@@ -16,6 +16,11 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
   - **Party-Zufalls-Ideen komplett entfernt:** `partyTruthIdeas` und `partyDareIdeas` wurden aus allen Sprachen in `js/app.js` restlos entfernt – Zufalls-Ideen existieren ausschließlich im Kinder- & Familienmodus.
   - **Regelwerk aktualisiert (`regelwerk.html`):** Zahlen und Beschreibungen für das erweiterte Kinder-Glücksrad (36 / 12 / 12) und die 40/40 Zufalls-Ideen in DE, EN und NL angepasst (`datenschutz.html` blieb unverändert).
 
+### Bug Fixes
+- **Vollständige Text-Sichtbarkeit bei längeren Fragen, Pflichten & Antworten (`index.html`, `css/style.css`, `js/app.js`):**
+  - Das Eingabefeld für Fragen und Pflichten (`#custom-task-input`) wurde von einem einzeiligen `<input>` auf ein mehrzeiliges `<textarea>` mit automatischem Zeilenumbruch (`white-space: pre-wrap; overflow-wrap: anywhere`) und dynamischer Höhenanpassung (`autoResizeTaskField()`) umgestellt.
+  - Auch das Antwortfeld (`#player-answer-input`) wächst nun beim Tippen sowie beim Einfügen von Zufalls-Ideen automatisch mit, sodass längere Texte komplett sichtbar bleiben und nichts abgeschnitten wird oder seitlich verschwindet.
+
 ### Misc
 - Version **2.1.17** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.17`; SW **`wop-party-v96`**.
 

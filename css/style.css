@@ -4681,5 +4681,17 @@ h1, h2, h3, h4, p, label, a, li,
     flex: 1 1 130px;
     margin: 0 !important;
 }
+#custom-task-input,
+#player-answer-input {
+    width: 100%;
+    min-height: 56px;
+    line-height: 1.42;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    resize: vertical;
+    overflow-y: hidden;
+    box-sizing: border-box;
+}
 
 

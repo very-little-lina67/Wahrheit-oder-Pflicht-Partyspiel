@@ -12,6 +12,11 @@
   - **Removed Party random ideas completely:** Deleted `partyTruthIdeas` and `partyDareIdeas` from all languages in `js/app.js` so random prompt ideas exist exclusively in Kids & Family Mode.
   - **Updated Rulebook (`regelwerk.html`):** Updated Kids & Family Mode wheel counts (36 / 12 / 12) and 40/40 random-idea details across DE, EN, and NL (`datenschutz.html` left untouched).
 
+### Bug Fixes
+- **Full text visibility for longer truths, dares & answers (`index.html`, `css/style.css`, `js/app.js`):**
+  - Converted the question/dare creator field (`#custom-task-input`) from a single-line `<input>` into a multi-line wrapping `<textarea>` with automatic height expansion (`autoResizeTaskField()`).
+  - Both `#custom-task-input` and `#player-answer-input` now grow dynamically as text is typed or inserted via **💡 Random idea**, keeping longer questions, dares, and answers fully visible without horizontal clipping.
+
 ### Misc
 - Version **2.1.17** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.17`; SW **`wop-party-v96`**.
 
