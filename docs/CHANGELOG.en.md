@@ -1,6 +1,19 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.12] - 2026-12-13
+
+### Features & Improvements
+- **Global player averages & community totals now update every minute (`database.js`, `server.js`, `durchschnitt.html`):**
+  - `getOrComputeDailyGlobalAverages()` now uses a 60-second cache (`refreshSchedule: 'minute'`) instead of a daily snapshot, backed by a 60-second server background refresh interval.
+  - `GET /api/global-averages` now returns second-accurate `Europe/Berlin` timestamps including `nextRefreshAt`, `nextRefreshAtBerlin`, and `refreshIntervalSeconds: 60`.
+  - `durchschnitt.html` silently refreshes every 60 seconds (and on tab focus when due) without flickering, with updated DE/EN/NL labels for minute-by-minute updates.
+
+### Misc
+- Version **2.1.12** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.12`; SW **`wop-party-v91`**.
+
+---
+
 ## [2.1.11] - 2026-12-12
 
 ### Bug Fixes

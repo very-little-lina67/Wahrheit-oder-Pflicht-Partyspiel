@@ -907,7 +907,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.11',
+        version: '2.1.12',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -2480,8 +2480,11 @@ app.get('/api/global-averages', async (req, res) => {
             monthKey: snapshot.monthKey,
             computedAt: snapshot.computedAt,
             computedAtBerlin: snapshot.computedAtBerlin,
+            nextRefreshAt: snapshot.nextRefreshAt,
+            nextRefreshAtBerlin: snapshot.nextRefreshAtBerlin,
             nextRefreshDayKey: snapshot.nextRefreshDayKey,
-            refreshSchedule: snapshot.refreshSchedule || 'daily',
+            refreshSchedule: snapshot.refreshSchedule || 'minute',
+            refreshIntervalSeconds: Number(snapshot.refreshIntervalSeconds) || 60,
             totalPlayers: Number(snapshot.totalPlayers) || 0,
             verifiedPlayers: Number(snapshot.verifiedPlayers) || 0,
             activeLast7Days: Number(snapshot.activeLast7Days) || 0,
@@ -3823,8 +3826,13 @@ initializeDatabase().then(async () => {
     }
 
     try {
-        await getOrComputeDailyGlobalAverages(false);
+        await getOrComputeDailyGlobalAverages(true);
     } catch (_) {}
+
+    // Globale Spieler-Durchschnitte jede Minute aktualisieren
+    setInterval(() => {
+        getOrComputeDailyGlobalAverages(true).catch(() => {});
+    }, 60 * 1000);
 
     // Periodischer Bereinigungs-Sweep für getrennte / zombifizierte Sockets (alle 15 Sek.)
     setInterval(() => {

@@ -2595,6 +2595,21 @@ function calcLevelFromXpServer(xpVal) {
     return Math.floor(Math.sqrt(xp / 30)) + 1;
 }
 
+const GLOBAL_AVERAGES_TTL_MS = 60 * 1000;
+let _globalAveragesInFlight = null;
+
+function formatBerlinDateTimeShort(date) {
+    try {
+        return new Intl.DateTimeFormat('de-DE', {
+            timeZone: 'Europe/Berlin',
+            dateStyle: 'medium',
+            timeStyle: 'medium'
+        }).format(date);
+    } catch (_) {
+        return date.toISOString();
+    }
+}
+
 export async function getOrComputeDailyGlobalAverages(forceRefresh = false) {
     const parts = getBerlinDateParts();
     if (!forceRefresh) {
@@ -2602,12 +2617,20 @@ export async function getOrComputeDailyGlobalAverages(forceRefresh = false) {
             const cachedRow = await dbGet("SELECT value FROM server_settings WHERE key = 'daily_global_averages'");
             if (cachedRow?.value) {
                 const parsed = safeJsonParse(cachedRow.value, null);
-                if (parsed && parsed.dayKey === parts.dayKey && parsed.averages) {
+                const computedMs = parsed?.computedAt ? Date.parse(parsed.computedAt) : NaN;
+                const isFresh = Number.isFinite(computedMs) && (Date.now() - computedMs) < GLOBAL_AVERAGES_TTL_MS;
+                if (parsed && parsed.refreshSchedule === 'minute' && parsed.dayKey === parts.dayKey && parsed.averages && isFresh) {
                     return parsed;
                 }
             }
         } catch (_) {}
     }
+
+    if (_globalAveragesInFlight) {
+        return _globalAveragesInFlight;
+    }
+
+    _globalAveragesInFlight = (async () => {
 
     const rows = await dbAll(
         `SELECT xp, coins, monthlyCoins, monthlyCoinsMonth, streak, gameStreak,
@@ -2673,14 +2696,9 @@ export async function getOrComputeDailyGlobalAverages(forceRefresh = false) {
     const div = (sum) => (playerCount > 0 ? round1(sum / playerCount) : 0);
     const totalTasks = sumTruth + sumDare;
     const now = new Date();
-    let computedAtBerlin = now.toISOString();
-    try {
-        computedAtBerlin = new Intl.DateTimeFormat('de-DE', {
-            timeZone: 'Europe/Berlin',
-            dateStyle: 'medium',
-            timeStyle: 'short'
-        }).format(now);
-    } catch (_) {}
+    const computedAtBerlin = formatBerlinDateTimeShort(now);
+    const nextRefreshAt = new Date(now.getTime() + GLOBAL_AVERAGES_TTL_MS);
+    const nextRefreshAtBerlin = formatBerlinDateTimeShort(nextRefreshAt);
 
     const tomorrow = new Date(Date.UTC(parts.year, parts.month - 1, parts.day + 1, 12, 0, 0));
     const nextRefreshDayKey = getBerlinDateParts(tomorrow).dayKey;
@@ -2690,8 +2708,11 @@ export async function getOrComputeDailyGlobalAverages(forceRefresh = false) {
         monthKey: parts.monthKey,
         computedAt: now.toISOString(),
         computedAtBerlin,
+        nextRefreshAt: nextRefreshAt.toISOString(),
+        nextRefreshAtBerlin,
         nextRefreshDayKey,
-        refreshSchedule: 'daily',
+        refreshSchedule: 'minute',
+        refreshIntervalSeconds: 60,
         totalAccounts: rows.length,
         totalPlayers: playerCount,
         bannedAccounts,
@@ -2736,5 +2757,10 @@ export async function getOrComputeDailyGlobalAverages(forceRefresh = false) {
     } catch (_) {}
 
     return snapshot;
+    })().finally(() => {
+        _globalAveragesInFlight = null;
+    });
+
+    return _globalAveragesInFlight;
 }
 

@@ -200,8 +200,8 @@
 
         <header>
             <h1 id="page-title">📊 Genereller Spieler-Durchschnitt</h1>
-            <p id="page-subtitle">Durchschnittswerte über alle aktiven Spieler – täglich (Europe/Berlin) aktualisiert</p>
-            <span class="version-badge" id="version-badge">Aktuell: v2.1.11</span>
+            <p id="page-subtitle">Durchschnittswerte über alle aktiven Spieler – jede Minute (Europe/Berlin) aktualisiert</p>
+            <span class="version-badge" id="version-badge">Aktuell: v2.1.12</span>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setAveragesLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setAveragesLang('en')">🇬🇧 English</button>
@@ -210,7 +210,7 @@
         </header>
 
         <div id="averages-content">
-            <div class="card loading" id="loading-msg">Tages-Statistik wird geladen …</div>
+            <div class="card loading" id="loading-msg">Statistiken werden geladen …</div>
         </div>
 
         <footer>
@@ -228,7 +228,7 @@
         </footer>
     </div>
 
-    <script src="js/cookie-consent.js?v=2.1.11"></script>
+    <script src="js/cookie-consent.js?v=2.1.12"></script>
 
     <script>
     (function () {
@@ -236,15 +236,16 @@
         var currentLang = "de";
         var cachedSnap = null;
         var hasError = false;
+        var lastFetchAt = 0;
 
         var i18n = {
             de: {
                 docTitle: "Spieler-Durchschnitt – Wahrheit oder Pflicht Partyspiel",
                 title: "📊 Genereller Spieler-Durchschnitt",
-                subtitle: "Durchschnittswerte über alle aktiven Spieler – einmal pro Tag (Europe/Berlin) aktualisiert",
-                badge: "Aktuell: v2.1.11",
+                subtitle: "Durchschnittswerte über alle aktiven Spieler – jede Minute (Europe/Berlin) aktualisiert",
+                badge: "Aktuell: v2.1.12",
                 back: "← Zurück zum Spiel",
-                loading: "Tages-Statistik wird geladen …",
+                loading: "Statistiken werden geladen …",
                 error: "Statistiken konnten aktuell nicht geladen werden.",
                 metaHead: "📅 Überblick & Aktualität",
                 avgHead: "📈 Durchschnitt pro Spieler",
@@ -282,10 +283,10 @@
             en: {
                 docTitle: "Player Averages – Truth or Dare Party Game",
                 title: "📊 Global Player Averages",
-                subtitle: "Average stats across all active players – updated once per day (Europe/Berlin)",
-                badge: "Current: v2.1.11",
+                subtitle: "Average stats across all active players – updated every minute (Europe/Berlin)",
+                badge: "Current: v2.1.12",
                 back: "← Back to game",
-                loading: "Loading daily stats …",
+                loading: "Loading statistics …",
                 error: "Could not load statistics right now.",
                 metaHead: "📅 Overview & Freshness",
                 avgHead: "📈 Averages per Player",
@@ -323,10 +324,10 @@
             nl: {
                 docTitle: "Spelersgemiddelden – Waarheid of Opdracht Partyspel",
                 title: "📊 Algemeen spelersgemiddelde",
-                subtitle: "Gemiddelden over alle actieve spelers – één keer per dag (Europe/Berlin) bijgewerkt",
-                badge: "Actueel: v2.1.11",
+                subtitle: "Gemiddelden over alle actieve spelers – elke minuut (Europe/Berlin) bijgewerkt",
+                badge: "Actueel: v2.1.12",
                 back: "← Terug naar het spel",
-                loading: "Dagstatistieken laden …",
+                loading: "Statistieken laden …",
                 error: "Statistieken konden momenteel niet worden geladen.",
                 metaHead: "📅 Overzicht & status",
                 avgHead: "📈 Gemiddelden per speler",
@@ -467,7 +468,7 @@
                     '<div class="meta-bar">' +
                         '<div class="meta-row">' +
                             '<span><strong>' + escapeHtml(t.lastCalc) + ':</strong> ' + escapeHtml(cachedSnap.computedAtBerlin || cachedSnap.dayKey || "—") + '</span>' +
-                            '<span><strong>' + escapeHtml(t.nextCalc) + ':</strong> ' + escapeHtml(cachedSnap.nextRefreshDayKey || "—") + '</span>' +
+                            '<span><strong>' + escapeHtml(t.nextCalc) + ':</strong> ' + escapeHtml(cachedSnap.nextRefreshAtBerlin || cachedSnap.nextRefreshDayKey || "—") + '</span>' +
                         '</div>' +
                         '<div class="meta-row">' +
                             '<span><strong>' + escapeHtml(t.players) + ':</strong> ' + escapeHtml(formatNum(cachedSnap.totalPlayers || 0)) + '</span>' +
@@ -494,9 +495,11 @@
                 '</div>';
         }
 
-        function fetchAverages() {
-            hasError = false;
-            renderSnapshot();
+        function fetchAverages(silent) {
+            if (!silent || !cachedSnap) {
+                hasError = false;
+                renderSnapshot();
+            }
             fetch("/api/global-averages", { cache: "no-store" })
                 .then(function (res) {
                     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -504,11 +507,15 @@
                 })
                 .then(function (snap) {
                     cachedSnap = snap;
+                    hasError = false;
+                    lastFetchAt = Date.now();
                     renderSnapshot();
                 })
                 .catch(function () {
-                    hasError = true;
-                    renderSnapshot();
+                    if (!cachedSnap) {
+                        hasError = true;
+                        renderSnapshot();
+                    }
                 });
         }
 
@@ -532,7 +539,17 @@
         }
         currentLang = (pref === "en" || pref === "nl") ? pref : "de";
         applyChrome(currentLang);
-        fetchAverages();
+        fetchAverages(false);
+
+        setInterval(function () {
+            if (!document.hidden) fetchAverages(true);
+        }, 60000);
+
+        document.addEventListener("visibilitychange", function () {
+            if (!document.hidden && (Date.now() - lastFetchAt >= 60000)) {
+                fetchAverages(true);
+            }
+        });
     })();
     </script>
 </body>

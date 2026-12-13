@@ -5,6 +5,20 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.12] - 2026-12-13
+
+### Features & Improvements
+- **Spieler-Durchschnitt & Community-Gesamtwerte werden jetzt jede Minute aktualisiert (`database.js`, `server.js`, `durchschnitt.html`):**
+  - `getOrComputeDailyGlobalAverages()` nutzt nun einen 60-Sekunden-Cache (`refreshSchedule: 'minute'`) statt eines täglichen Snapshots und wird zusätzlich per Hintergrund-Intervall im Server jede Minute automatisch neu berechnet.
+  - `GET /api/global-averages` liefert sekundengenaue Zeitstempel nach deutscher Zeit (`Europe/Berlin`) inkl. `nextRefreshAt`, `nextRefreshAtBerlin` und `refreshIntervalSeconds: 60`.
+  - `durchschnitt.html` aktualisiert die Ansicht alle 60 Sekunden (sowie beim Zurückkehren in den Tab) automatisch und flimmerfrei im Hintergrund; die DE/EN/NL-Hinweistexte wurden entsprechend auf die minütliche Aktualisierung angepasst.
+
+### Misc
+- Version **2.1.12** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.12`; SW **`wop-party-v91`**.
+
+---
+
+
 ## [2.1.11] - 2026-12-12
 
 ### Bug Fixes
