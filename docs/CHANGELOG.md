@@ -5,6 +5,20 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.16] - 2026-12-13
+
+### Features & Improvements
+- **Button „💡 Zufalls-Idee“ nur noch im Kinder- & Familienmodus (`index.html`, `js/app.js`, `regelwerk.html`):**
+  - Im **Erwachsenen- / Partymodus (18+)** wird der Button **💡 Zufalls-Idee** (`#ui-task-idea-btn`) ausgeblendet und in `fillTaskIdea()` deaktiviert, sodass das Aufgaben-Erstellen wieder exakt im gewohnten klassischen Layout mit Textfeld und breitem Senden-Button erscheint.
+  - Ausschließlich im **Kinder- & Familienmodus (`isKidsMode()`)** bleibt der Button **💡 Zufalls-Idee** sichtbar und liefert passende Kinder-Ideen.
+  - Das **Regelwerk (`regelwerk.html`)** wurde in DE, EN und NL entsprechend präzisiert (`datenschutz.html` blieb unverändert).
+
+### Misc
+- Version **2.1.16** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.16`; SW **`wop-party-v95`**.
+
+---
+
+
 ## [2.1.15] - 2026-12-13
 
 ### Features & Improvements

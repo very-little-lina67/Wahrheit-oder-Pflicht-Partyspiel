@@ -12209,6 +12209,8 @@ function openAdminApplyModal() {
                 if (t.kidsSafetyHint) safetyHint.innerText = t.kidsSafetyHint;
                 safetyHint.classList.toggle("hidden", !kids);
             }
+            const ideaBtn = document.getElementById("ui-task-idea-btn");
+            if (ideaBtn) ideaBtn.classList.toggle("hidden", !kids);
 
             const rowHorny = document.getElementById("status-row-horny");
             if (rowHorny) rowHorny.classList.toggle("hidden", kids);
@@ -12269,11 +12271,12 @@ function openAdminApplyModal() {
         window.hostChangeLobbyMode = hostChangeLobbyMode;
 
         function fillTaskIdea() {
+            if (!isKidsMode()) return;
             const t = translations[currentLang] || translations.de;
             const isTruth = pendingChoice === "truth";
-            const pool = isKidsMode()
-                ? (isTruth ? (t.kidsTruthIdeas || translations.de.kidsTruthIdeas) : (t.kidsDareIdeas || translations.de.kidsDareIdeas))
-                : (isTruth ? (t.partyTruthIdeas || translations.de.partyTruthIdeas) : (t.partyDareIdeas || translations.de.partyDareIdeas));
+            const pool = isTruth
+                ? (t.kidsTruthIdeas || translations.de.kidsTruthIdeas)
+                : (t.kidsDareIdeas || translations.de.kidsDareIdeas);
             if (!Array.isArray(pool) || !pool.length) return;
             const inp = document.getElementById("custom-task-input");
             if (!inp) return;
@@ -15055,6 +15058,8 @@ function resetSessionStats() {
 
             if (canControlPlayer(creatorName) && !isSpectator) {
                 document.getElementById("creator-input-area").classList.remove("hidden");
+                const ideaBtn = document.getElementById("ui-task-idea-btn");
+                if (ideaBtn) ideaBtn.classList.toggle("hidden", !isKidsMode());
                 const customInp = document.getElementById("custom-task-input");
                 if (customInp) {
                     if (!customInp.dataset.activeTarget || customInp.dataset.activeTarget !== targetPlayer || customInp.dataset.activeChoice !== choice) {

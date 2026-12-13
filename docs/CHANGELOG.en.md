@@ -1,6 +1,19 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.16] - 2026-12-13
+
+### Features & Improvements
+- **"💡 Random idea" button restricted exclusively to Kids & Family Mode (`index.html`, `js/app.js`, `regelwerk.html`):**
+  - In **Adult Party Mode (18+)**, the **💡 Random idea** button (`#ui-task-idea-btn`) is now hidden and disabled in `fillTaskIdea()`, restoring the classic single-button task-creation layout without random idea suggestions.
+  - The **💡 Random idea** button remains active and visible **only in Kids & Family Mode (`isKidsMode()`)**, providing kid-appropriate prompt ideas.
+  - Updated **Rulebook (`regelwerk.html`)** wording in DE, EN, and NL accordingly (`datenschutz.html` left untouched).
+
+### Misc
+- Version **2.1.16** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.16`; SW **`wop-party-v95`**.
+
+---
+
 ## [2.1.15] - 2026-12-13
 
 ### Features & Improvements

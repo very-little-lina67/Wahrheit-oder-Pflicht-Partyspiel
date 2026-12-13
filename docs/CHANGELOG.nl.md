@@ -5,6 +5,20 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.16] - 2026-12-13
+
+### Functies & Verbeteringen
+- **Knop „💡 Willekeurig idee“ voortaan alleen in Kinder- & Familiemodus (`index.html`, `js/app.js`, `regelwerk.html`):**
+  - In de **Partymodus (Volwassenen 18+)** wordt de knop **💡 Willekeurig idee** (`#ui-task-idea-btn`) nu verborgen en in `fillTaskIdea()` uitgeschakeld, zodat het invoeren van opdrachten weer exact werkt zoals voorheen zonder ideeënknop.
+  - Alleen in de **Kinder- & Familiemodus (`isKidsMode()`)** blijft de knop **💡 Willekeurig idee** zichtbaar en actief voor kindvriendelijke ideeën.
+  - De **Spelregels (`regelwerk.html`)** zijn in DE, EN en NL dienovereenkomstig bijgewerkt (`datenschutz.html` is ongewijzigd gebleven).
+
+### Overig
+- Versie **2.1.16** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.16`; SW **`wop-party-v95`**.
+
+---
+
+
 ## [2.1.15] - 2026-12-13
 
 ### Functies & Verbeteringen
