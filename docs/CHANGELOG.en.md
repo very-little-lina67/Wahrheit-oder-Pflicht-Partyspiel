@@ -1,6 +1,40 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.15] - 2026-12-13
+
+### Features & Improvements
+- **Kids & Family Mode (All Ages / 6+) alongside Adult Party Mode (18+) (`index.html`, `css/style.css`, `js/app.js`):**
+  - Hosts can now choose between **🎉 Party Mode (Adults 18+)** and **🧸 Kids & Family Mode (Ages 6+ · no alcohol & no 18+)** in lobby setup or the waiting room; the active mode syncs across all players via Socket.IO/server/storage, persists across reloads, and displays mode badges in the header and wheel card.
+  - **Dedicated Kids Wheel & Non-Alcoholic Seasonal Variants (DE/EN/NL):** In Kids & Family Mode, the wheel automatically switches to **24 kid-friendly fun & creative sectors** (`kidsWheelSectors`) plus **8 non-alcoholic Christmas and 8 non-alcoholic New Year's Eve kids tasks** (`kidsXmasWheelSectors`, `kidsSilvesterWheelSectors`) in German, English, and Dutch.
+  - **Kid-Safe Status Bars & Random Ideas (`💡 Random Idea`):** *Horny* and *Alcohol* status sliders and bars are completely hidden in Kids Mode; task creators gain a **💡 Random Idea** button drawing age-appropriate truths and dares from separate Kids and Party idea pools.
+  - **Strict Kids Content & Chat Filter:** In Kids & Family Mode, a word-boundary and stem safety filter blocks alcohol, drug, and 18+ terms in both custom tasks and lobby chat in addition to general profanity filtering.
+- **Rulebook updated to the current game state (`regelwerk.html`):**
+  - Updated **German, English, and Dutch** rulebook sections to cover Kids & Family Mode vs. Party Mode (18+), inclusive outfit-swap wheel tasks, Random Idea helper, Kids status handling, safety filters, feedback workflow, and Community Averages (`datenschutz.html` left untouched).
+- **Community Totals now show Truth vs. Dare percentage split (`database.js`, `durchschnitt.html`):**
+  - `getOrComputeDailyGlobalAverages()` now includes `truthSharePct` and `dareSharePct` in `totals`, and `durchschnitt.html` renders the Truth/Dare % breakdown and split bar right inside the **Community Totals** card in DE/EN/NL.
+
+### Bug Fixes
+- **Admin Feedback: Resolved suggestions now move out of "Suggestions" into "✅ Done" (`js/app.js`):**
+  - Updated `renderAdminFeedbackList()` so the `improvement` filter excludes `status === "resolved"` items; marking a suggestion as **✅ Done** now removes it from **Suggestions** and shows it exclusively under **✅ Done**, backed by reliable local cache updates in `setAdminFeedbackStatus()`.
+
+### Misc
+- Version **2.1.15** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.15`; SW **`wop-party-v94`**.
+
+---
+
+## [2.1.14] - 2026-12-13
+
+### Features & Improvements
+- **Inclusive outfit-swap wheel tasks for Men, Women, Non-binary/All & Kids (`js/app.js`):**
+  - Expanded `wheelSectors` from 30 to **36 tasks** with 6 new **outfit-swap & restyle challenges** (*Top / Shirt switch*, *Socks & shoes mix*, *Jacket & hoodie trade*, *Hat, scarf & accessory switch*, *Party & flirty restyle*, and *Double-item switch*), fully localized in **German, English, and Dutch**.
+  - Updated *Loosen a layer (For everyone)* so **every clothing task** explicitly offers tailored options for **Men**, **Women**, **Non-binary / All**, and **optional, strictly harmless choices if kids are playing**.
+
+### Misc
+- Version **2.1.14** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.14`; SW **`wop-party-v93`**.
+
+---
+
 ## [2.1.13] - 2026-12-13
 
 ### Features & Improvements

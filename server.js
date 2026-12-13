@@ -907,7 +907,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.13',
+        version: '2.1.15',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -3406,6 +3406,9 @@ io.on('connection', (socket) => {
             lobbyObj = existingLobby;
             lobbyObj.hostSocketId = socket.id;
             lobbyObj.hostEmail = authEmail;
+            if (settings && typeof settings === 'object' && (!lobbyObj.settings || !lobbyObj.settings.lobbyMode)) {
+                lobbyObj.settings = { ...(lobbyObj.settings || {}), ...settings };
+            }
             if (safeHostPlayer.name) {
                 lobbyObj.hostName = safeHostPlayer.name;
                 const alreadyInList = (lobbyObj.players || []).some(p =>
@@ -3477,7 +3480,9 @@ io.on('connection', (socket) => {
                     hostEmail: persisted.hostEmail,
                     hostName: persisted.state?.hostName || persisted.hostName || hostUser?.name || 'Host',
                     hostSocketId: (persisted.hostEmail && authEmail === String(persisted.hostEmail).trim().toLowerCase()) ? socket.id : null,
-                    settings: persisted.settings || {},
+                    settings: (persisted.settings && Object.keys(persisted.settings).length)
+                        ? persisted.settings
+                        : (persisted.state?.lobbyMode ? { lobbyMode: persisted.state.lobbyMode } : {}),
                     players: persisted.state?.players || [],
                     spectators: [],
                     chatMessages: persisted.state?.chatMessages || [],
@@ -3724,6 +3729,23 @@ io.on('connection', (socket) => {
             if (!memberInLobby) {
                 if (typeof ack === 'function') ack({ ok: false, error: 'Nicht in dieser Lobby.' });
                 return;
+            }
+        }
+
+        if (lobby && data && (data.type === 'SET_LOBBY_MODE' || data.type === 'START_GAME') && data.lobbyMode) {
+            const isHostSender = lobby.hostEmail
+                ? (authEmail === String(lobby.hostEmail).trim().toLowerCase())
+                : (lobby.hostSocketId && lobby.hostSocketId === socket.id);
+            if (isHostSender) {
+                const normalizedMode = String(data.lobbyMode).trim().toLowerCase() === 'kids' ? 'kids' : 'adult';
+                lobby.settings = { ...(lobby.settings || {}), lobbyMode: normalizedMode };
+                lobby.state = {
+                    ...(lobby.state || {}),
+                    lobbyMode: normalizedMode,
+                    ...(data.type === 'START_GAME' ? { started: true, gameStarted: true } : {})
+                };
+                lobby.updatedAt = Date.now();
+                saveLobbyState(cleanCode, lobby.hostEmail, lobby.settings, lobby.state).catch(() => {});
             }
         }
 

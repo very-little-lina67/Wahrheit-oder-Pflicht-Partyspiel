@@ -5,6 +5,42 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.15] - 2026-12-13
+
+### Features & Improvements
+- **Kinder- & Familienmodus (FSK 0 / ab 6 Jahren) neben dem Partymodus (18+) (`index.html`, `css/style.css`, `js/app.js`):**
+  - Hosts können jetzt direkt beim Lobby-Erstellen oder im Warteraum zwischen **🎉 Partymodus (Erwachsene 18+)** und **🧸 Kinder- & Familienmodus (FSK 0 / ab 6 Jahren · ohne Alkohol & 18+)** wechseln; der gewählte Modus wird per Socket.IO/Server/Storage live an alle Mitspieler sowie beim Reload synchronisiert und im Header sowie auf der Rad-Karte per Badge angezeigt.
+  - **Eigenes Kinderrad & alkoholfreie Saison-Varianten (DE/EN/NL):** Im Kinder- & Familienmodus verwendet das Glücksrad **24 kindgerechte Spaß- und Kreativaufgaben** (`kidsWheelSectors`) sowie jeweils **8 alkoholfreie Weihnachts- und Silvester-Kinderaufgaben** (`kidsXmasWheelSectors`, `kidsSilvesterWheelSectors`) in Deutsch, Englisch und Niederländisch.
+  - **Kindgerechter Status & Zufalls-Ideen (`💡 Zufalls-Idee`):** Die Statusregler und Anzeigen für *Horny* und *Alkohol* werden im Kindermodus komplett ausgeblendet; beim Aufgaben-Erstellen liefert der neue Button **💡 Zufalls-Idee** direkt passende altersgerechte Wahrheiten/Pflichten aus getrennten Kinder- und Party-Pools.
+  - **Erweiterter Schutzfilter für Aufgaben & Lobby-Chat:** Im Kinder- & Familienmodus blockiert ein zweistufiger Wort- & Stammfilter zusätzlich zu Schimpfwörtern konsequent Alkohol-, Drogen- und 18+-Begriffe in eigenen Aufgaben sowie im Lobby-Chat.
+- **Regelwerk vollständig aktualisiert (`regelwerk.html`):**
+  - Das Regelwerk wurde in **Deutsch, Englisch und Niederländisch** auf den aktuellen Stand gebracht (Kinder- & Familienmodus vs. Partymodus 18+, inklusives Kleidungswechsel-Rad, Zufalls-Ideen, angepasste Statusanzeigen, verschärfter Kinder-Schutzfilter, Feedback-Verwaltung sowie Community-Durchschnittswerte). Die Datenschutzerklärung (`datenschutz.html`) blieb unverändert.
+- **Community-Gesamtwerte zeigen jetzt auch den Wahrheit- vs. Pflicht-Anteil in % (`database.js`, `durchschnitt.html`):**
+  - `getOrComputeDailyGlobalAverages()` berechnet `truthSharePct` und `dareSharePct` im `totals`-Objekt; `durchschnitt.html` zeigt die prozentuale Verteilung inklusive Split-Balken in DE/EN/NL direkt im Bereich **Community-Gesamtwerte** an.
+
+### Bug Fixes
+- **Admin-Feedback: Erledigte Vorschläge werden sauber nach „✅ Erledigt“ verschoben (`js/app.js`):**
+  - In `renderAdminFeedbackList()` werden Einträge im Tab **Vorschläge** (`improvement`) jetzt nach `status !== "resolved"` gefiltert. Sobald ein Vorschlag auf **✅ Erledigt** gesetzt wird, verschwindet er sofort aus **Vorschläge** und erscheint ausschließlich unter **✅ Erledigt** (inkl. sicherer lokaler Cache-Aktualisierung in `setAdminFeedbackStatus()`).
+
+### Misc
+- Version **2.1.15** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.15`; SW **`wop-party-v94`**.
+
+---
+
+
+## [2.1.14] - 2026-12-13
+
+### Features & Improvements
+- **Inklusive Kleidungswechsel-Radaufgaben für Männer, Frauen, Divers/Alle & Kinder (`js/app.js`):**
+  - Das Standard-Glücksrad (`wheelSectors`) wurde von 30 auf **36 Aufgaben** erweitert – neu dabei sind 6 abwechslungsreiche **Kleidungswechsel-Aktionen** (*Oberteil-Tausch*, *Socken- & Schuh-Mix*, *Jacken- & Pulli-Tausch*, *Hut-, Schal- & Accessoire-Tausch*, *Party- & Flirt-Look* sowie *Kompletter Doppel-Tausch*) in **Deutsch, Englisch und Niederländisch**.
+  - Auch die bestehende Aufgabe *Kleidungsstück lockern (Für alle)* wurde überarbeitet, sodass **jede Kleidungsaufgabe** explizit passende Optionen für **Männer**, **Frauen**, **Divers / Alle** (falls jemand weder Mann noch Frau ist) sowie **optionale, rein harmlose Varianten für Kinder** (nur falls Kinder mitspielen) enthält.
+
+### Misc
+- Version **2.1.14** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.14`; SW **`wop-party-v93`**.
+
+---
+
+
 ## [2.1.13] - 2026-12-13
 
 ### Features & Improvements

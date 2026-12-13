@@ -201,7 +201,7 @@
         <header>
             <h1 id="page-title">📊 Genereller Spieler-Durchschnitt</h1>
             <p id="page-subtitle">Durchschnittswerte über alle aktiven Spieler – jede Minute (Europe/Berlin) aktualisiert</p>
-            <span class="version-badge" id="version-badge">Aktuell: v2.1.13</span>
+            <span class="version-badge" id="version-badge">Aktuell: v2.1.15</span>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setAveragesLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setAveragesLang('en')">🇬🇧 English</button>
@@ -228,7 +228,7 @@
         </footer>
     </div>
 
-    <script src="js/cookie-consent.js?v=2.1.13"></script>
+    <script src="js/cookie-consent.js?v=2.1.15"></script>
 
     <script>
     (function () {
@@ -243,7 +243,7 @@
                 docTitle: "Spieler-Durchschnitt – Wahrheit oder Pflicht Partyspiel",
                 title: "📊 Genereller Spieler-Durchschnitt",
                 subtitle: "Durchschnittswerte über alle aktiven Spieler – jede Minute (Europe/Berlin) aktualisiert",
-                badge: "Aktuell: v2.1.13",
+                badge: "Aktuell: v2.1.15",
                 back: "← Zurück zum Spiel",
                 loading: "Statistiken werden geladen …",
                 error: "Statistiken konnten aktuell nicht geladen werden.",
@@ -272,6 +272,8 @@
                 truthDareRatio: "Wahrheit / Pflicht",
                 truthLabel: "💡 Wahrheit",
                 dareLabel: "🔥 Pflicht",
+                truthWord: "Wahrheit",
+                dareWord: "Pflicht",
                 tasksUnit: "Aufgaben",
                 sessionsUnit: "Sitzungen",
                 game: "Spiel",
@@ -284,7 +286,7 @@
                 docTitle: "Player Averages – Truth or Dare Party Game",
                 title: "📊 Global Player Averages",
                 subtitle: "Average stats across all active players – updated every minute (Europe/Berlin)",
-                badge: "Current: v2.1.13",
+                badge: "Current: v2.1.15",
                 back: "← Back to game",
                 loading: "Loading statistics …",
                 error: "Could not load statistics right now.",
@@ -313,6 +315,8 @@
                 truthDareRatio: "Truth / Dare",
                 truthLabel: "💡 Truth",
                 dareLabel: "🔥 Dare",
+                truthWord: "Truth",
+                dareWord: "Dare",
                 tasksUnit: "Tasks",
                 sessionsUnit: "Sessions",
                 game: "Game",
@@ -325,7 +329,7 @@
                 docTitle: "Spelersgemiddelden – Waarheid of Opdracht Partyspel",
                 title: "📊 Algemeen spelersgemiddelde",
                 subtitle: "Gemiddelden over alle actieve spelers – elke minuut (Europe/Berlin) bijgewerkt",
-                badge: "Actueel: v2.1.13",
+                badge: "Actueel: v2.1.15",
                 back: "← Terug naar het spel",
                 loading: "Statistieken laden …",
                 error: "Statistieken konden momenteel niet worden geladen.",
@@ -354,6 +358,8 @@
                 truthDareRatio: "Waarheid / Opdracht",
                 truthLabel: "💡 Waarheid",
                 dareLabel: "🔥 Opdracht",
+                truthWord: "Waarheid",
+                dareWord: "Opdracht",
                 tasksUnit: "Taken",
                 sessionsUnit: "Sessies",
                 game: "Spel",
@@ -462,6 +468,32 @@
                   '</div>'
                 : "";
 
+            var totTruthCount = Number(tot.truthCount) || 0;
+            var totDareCount = Number(tot.dareCount) || 0;
+            var totTaskSum = totTruthCount + totDareCount;
+            var totTruthPct = totTaskSum > 0
+                ? Math.round((totTruthCount / totTaskSum) * 100)
+                : (tot.truthSharePct != null ? Math.max(0, Math.min(100, Number(tot.truthSharePct) || 0)) : truthPct);
+            var totDarePct = totTaskSum > 0
+                ? (100 - totTruthPct)
+                : (tot.dareSharePct != null ? Math.max(0, Math.min(100, Number(tot.dareSharePct) || 0)) : darePct);
+            var totalsSplitLine = hasTasks
+                ? ' · 💡 ' + totTruthPct + '% ' + escapeHtml(t.truthWord) + ' (' + escapeHtml(formatNum(totTruthCount)) + ')' +
+                  ' · 🔥 ' + totDarePct + '% ' + escapeHtml(t.dareWord) + ' (' + escapeHtml(formatNum(totDareCount)) + ')'
+                : ' · 💡 —% ' + escapeHtml(t.truthWord) + ' · 🔥 —% ' + escapeHtml(t.dareWord);
+            var totalsSplitHtml = hasTasks
+                ? '<div class="split-wrap">' +
+                    '<div class="split-labels">' +
+                        '<span>' + escapeHtml(t.truthLabel) + ': ' + totTruthPct + '% (' + escapeHtml(formatNum(totTruthCount)) + ')</span>' +
+                        '<span>' + escapeHtml(t.dareLabel) + ': ' + totDarePct + '% (' + escapeHtml(formatNum(totDareCount)) + ')</span>' +
+                    '</div>' +
+                    '<div class="split-track">' +
+                        '<div class="split-truth" style="width:' + totTruthPct + '%;"></div>' +
+                        '<div class="split-dare" style="width:' + totDarePct + '%;"></div>' +
+                    '</div>' +
+                  '</div>'
+                : "";
+
             container.innerHTML =
                 '<div class="card">' +
                     '<h2>' + escapeHtml(t.metaHead) + '</h2>' +
@@ -488,10 +520,12 @@
                     '<div class="totals-box">' +
                         '✨ ' + escapeHtml(formatNum(tot.xp || 0)) + ' XP · ' +
                         '💰 ' + escapeHtml(formatNum(tot.coins || 0)) + ' Coins · ' +
-                        '🎲 ' + escapeHtml(formatNum(tot.totalTasks || 0)) + ' ' + escapeHtml(t.tasksUnit) + ' · ' +
+                        '🎲 ' + escapeHtml(formatNum(tot.totalTasks || 0)) + ' ' + escapeHtml(t.tasksUnit) +
+                        totalsSplitLine + ' · ' +
                         '⏱️ ' + escapeHtml(formatPlayDuration(tot.totalPlaySeconds || 0)) + ' · ' +
                         '🎮 ' + escapeHtml(formatNum(tot.playSessionCount || 0)) + ' ' + escapeHtml(t.sessionsUnit) +
                     '</div>' +
+                    totalsSplitHtml +
                 '</div>';
         }
 

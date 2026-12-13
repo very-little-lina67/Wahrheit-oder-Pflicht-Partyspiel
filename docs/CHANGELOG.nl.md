@@ -5,6 +5,42 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.15] - 2026-12-13
+
+### Functies & Verbeteringen
+- **Kinder- & Familiemodus (Alle leeftijden / vanaf 6 jaar) naast Partymodus (18+) (`index.html`, `css/style.css`, `js/app.js`):**
+  - Hosts kunnen bij het aanmaken van de lobby of in de wachtkamer kiezen tussen **🎉 Partymodus (Volwassenen 18+)** en **🧸 Kinder- & Familiemodus (6+ · geen alcohol & 18+)**; de modus synchroniseert live via Socket.IO/server/opslag met alle spelers, blijft behouden bij herladen en toont badges in de header en op de radkaart.
+  - **Eigen Kinderrad & Alcoholvrije Seizoensvarianten (DE/EN/NL):** In de Kinder- & Familiemodus schakelt het rad automatisch over op **24 kindvriendelijke opdrachten** (`kidsWheelSectors`) en **8 alcoholvrije kerst- en 8 alcoholvrije oud-&-nieuw-opdrachten voor kinderen** (`kidsXmasWheelSectors`, `kidsSilvesterWheelSectors`) in het Duits, Engels en Nederlands.
+  - **Kindvriendelijke status & Willekeurig idee (`💡 Willekeurig idee`):** De sliders en balkjes voor *Horny* en *Alcohol* worden in de kindermodus volledig verborgen; bij het maken van opdrachten vult de nieuwe knop **💡 Willekeurig idee** direct passende waarheden/durven in uit aparte kinder- en partylijsten.
+  - **Streng kinderfilter voor opdrachten & lobbychat:** In de Kinder- & Familiemodus blokkeert een woord- en stamfilter naast scheldwoorden ook consequent alcohol-, drugs- en 18+-termen in eigen opdrachten en de lobbychat.
+- **Spelregels bijgewerkt naar de nieuwste versie (`regelwerk.html`):**
+  - De spelregels zijn in het **Duits, Engels en Nederlands** bijgewerkt (Kinder- & Familiemodus vs. Partymodus 18+, inclusieve kledingwissel-opdrachten, ideeënknop, aangepaste statusbalken, kinderfilter, feedbackstatus en community-gemiddelden). `datenschutz.html` is ongewijzigd gebleven.
+- **Community-totalen tonen nu ook het percentage Waarheid vs. Durven (`database.js`, `durchschnitt.html`):**
+  - `getOrComputeDailyGlobalAverages()` berekent `truthSharePct` en `dareSharePct` in `totals`; `durchschnitt.html` toont deze verdeling inclusief split-balk in DE/EN/NL direct bij **Community-totalen**.
+
+### Bugfixes
+- **Admin-feedback: Afgeronde suggesties verhuizen netjes naar „✅ Afgerond“ (`js/app.js`):**
+  - `renderAdminFeedbackList()` filtert bij `improvement` nu op `status !== "resolved"`, zodat suggesties die op **✅ Afgerond** worden gezet direct uit **Suggesties** verdwijnen en alleen nog onder **✅ Afgerond** staan (met betrouwbare cache-update in `setAdminFeedbackStatus()`).
+
+### Overig
+- Versie **2.1.15** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.15`; SW **`wop-party-v94`**.
+
+---
+
+
+## [2.1.14] - 2026-12-13
+
+### Functies & Verbeteringen
+- **Inclusieve kledingwissel-radopdrachten voor Mannen, Vrouwen, Anders/Iedereen & Kinderen (`js/app.js`):**
+  - Het standaard rad (`wheelSectors`) is uitgebreid van 30 naar **36 opdrachten** met 6 nieuwe **kledingwissel- en stijlacties** (*Bovenstuk ruilen*, *Sokken- & schoenenmix*, *Jassen- & truienruil*, *Pet-, sjaal- & accessoireruil*, *Party- & flirtstijl* en *Dubbele kledingruil*), volledig vertaald in het **Duits, Engels en Nederlands**.
+  - Ook *Kledingstuk losser maken (Voor iedereen)* is bijgewerkt zodat **elke kledingopdracht** expliciet opties biedt voor **Mannen**, **Vrouwen**, **Anders / Iedereen** (voor wie zich niet als man of vrouw identificeert) en **optionele, volledig onschuldige varianten als kinderen meespelen**.
+
+### Overig
+- Versie **2.1.14** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.14`; SW **`wop-party-v93`**.
+
+---
+
+
 ## [2.1.13] - 2026-12-13
 
 ### Functies & Verbeteringen

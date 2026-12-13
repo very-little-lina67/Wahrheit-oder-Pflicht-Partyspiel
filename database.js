@@ -2743,6 +2743,8 @@ export async function getOrComputeDailyGlobalAverages(forceRefresh = false) {
             truthCount: sumTruth,
             dareCount: sumDare,
             totalTasks,
+            truthSharePct: totalTasks > 0 ? Math.round((sumTruth / totalTasks) * 100) : 0,
+            dareSharePct: totalTasks > 0 ? 100 - Math.round((sumTruth / totalTasks) * 100) : 0,
             jokersUsed: sumJokers,
             totalPlaySeconds: sumPlaySec,
             playSessionCount: sumSessions

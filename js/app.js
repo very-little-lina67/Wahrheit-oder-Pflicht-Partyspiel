@@ -826,8 +826,14 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🔥 [TRINKEN] Horny-Check", desc: "TRINKEN: Alle, deren Horny-Level im Spieler-Status (oder in echt!) über 30 % liegt, trinken 2 Schlucke – alle anderen nehmen 1 Schluck." },
                     { title: "💃 Slow-Motion Body-Roll 15 Sek.", desc: "Alle stehen auf (oder lehnen sich vor) und machen 15 Sekunden lang eine langsame, übertrieben sexy Hüft-/Körperwelle. Wer sich drückt: 2 Schlucke (TRINKEN)." },
                     { title: "🔥 Verführerisches Flüstern", desc: "Jeder flüstert mit seiner tiefsten oder sanftesten Stimme einen frechen Satz (z. B. „Komm noch ein Stück näher…“) ins Mikro oder dem Nachbarn zu. Kneifen: 1 Schluck (TRINKEN)." },
-                    { title: "👙 Kleidungsstück lockern (Harmlos)", desc: "Alle öffnen einen Knopf, legen Uhr/Pullover/Jacke/Socken ab oder lassen die Haare offen fallen. Wer nichts ablegt oder verweigert: 1 Schluck (TRINKEN)." },
-                    { title: "🔥 [TRINKEN] Geheime Schwäche", desc: "TRINKEN: Jeder nennt eine Sache, die ihn sofort schwach werden lässt (z. B. tiefe Stimme, Nackenküsse, Blickkontakt) – oder trinkt stattdessen 2 große Schlucke." }
+                    { title: "👕 Kleidungsstück lockern (Für alle)", desc: "Kleidungsvariante frei wählbar! Männer: Hemd-/Poloknopf öffnen oder Sakko/Pulli ablegen. Frauen: Jäckchen/Schmuck ablegen oder Haare offen tragen. Divers/Alle: Uhr, Gürtel, Hoodie oder Socken lockern/ablegen. Falls Kinder dabei sind (harmlos): Mütze, Schal oder dicke Jacke ablegen. Sonst: 1 Schluck (TRINKEN)." },
+                    { title: "🔥 [TRINKEN] Geheime Schwäche", desc: "TRINKEN: Jeder nennt eine Sache, die ihn sofort schwach werden lässt (z. B. tiefe Stimme, Nackenküsse, Blickkontakt) – oder trinkt stattdessen 2 große Schlucke." },
+                    { title: "👕 Kleidungswechsel: Oberteil-Tausch", desc: "Tauscht oder wechselt euer Oberteil für 2 Runden! Männer: T-Shirt/Hemd mit einem Mitspieler tauschen oder auf links drehen. Frauen: Top, Bluse oder Cardigan wechseln/tauschen. Divers/Alle: Hoodie, Pullover oder Shirt mit jemandem tauschen oder andersherum anziehen. Falls Kinder dabei sind (harmlos): Pulli oder Jacke kurz verkehrt herum anziehen oder mit Geschwistern/Eltern tauschen. Verweigern: 2 Schlucke (TRINKEN)." },
+                    { title: "🧦 Kleidungswechsel: Socken- & Schuh-Mix", desc: "Untenrum wird gewechselt! Männer: Eine Socke ausziehen oder mit links/rechts tauschen. Frauen: Schuhe/Hausschuhe wechseln oder eine Socke tauschen. Divers/Alle: Zwei verschiedene Socken kombinieren oder Schuhe tauschen. Falls Kinder dabei sind (harmlos): Bunte Socken tauschen oder einen Schuh links/rechts vertauschen. Kneifen: 1 Schluck (TRINKEN)." },
+                    { title: "🧥 Kleidungswechsel: Jacken- & Pulli-Tausch", desc: "Wechselt die äußere Schicht! Männer: Jacke, Sakko oder Hoodie mit der Person links tauschen. Frauen: Blazer, Cardigan oder Kuschelpulli mit jemandem tauschen. Divers/Alle: Überzieh-Layer (Hoodie, Weste, Schal) rundum tauschen. Falls Kinder dabei sind (harmlos): Lieblingsjacke oder Kuschelpulli mit jemandem aus der Runde tauschen. Keine Schicht übrig: 1 Schluck (TRINKEN)." },
+                    { title: "🧢 Kleidungswechsel: Hut-, Schal- & Accessoire-Tausch", desc: "Style-Wechsel für 3 Runden! Männer: Cap, Uhr, Krawatte oder Gürtel tauschen. Frauen: Haarspange, Kette/Armband, Tuch oder Brille tauschen. Divers/Alle: Beliebiges Accessoire (Mütze, Brille, Armband, Schal) weitertauschen. Falls Kinder dabei sind (harmlos): Lustige Mütze, Cap, Haarreif oder Schal tauschen. Nichts dabei: 1 Schluck (TRINKEN)." },
+                    { title: "💃 Kleidungswechsel: Party- & Flirt-Look", desc: "Zeit für einen neuen Look! Männer: Hemd etwas weiter aufknöpfen oder Ärmel hochkrempeln (oder Krawatte/Shirt locker stylen). Frauen: Schulterfrei stylen, Top/Cardigan neu kombinieren oder Schal/Tuch locker binden. Divers/Alle: Outfit bewusst frech, lässig oder extravagant umstylen (z. B. Ärmel hoch, Jacke über die Schulter). Falls Kinder dabei sind (harmlos): Coolen Superhelden- oder Model-Look aus Jacke, Schal oder Cap basteln. Verweigern: 2 Schlucke (TRINKEN)." },
+                    { title: "🔄 Kleidungswechsel: Kompletter Doppel-Tausch", desc: "Tauscht 2 Teile gleichzeitig mit einer Person eurer Wahl! Männer: Z. B. Pullover + Cap/Socken tauschen. Frauen: Z. B. Jacke/Cardigan + Haarband/Schal tauschen. Divers/Alle: Beliebige 2 harmlose Kleidungsstücke oder Accessoires (Pulli, Socken, Uhr, Mütze) tauschen. Falls Kinder dabei sind (harmlos): Mütze + Jacke oder 2 bunte Socken/Accessoires tauschen. Passt niemand: 2 Schlucke (TRINKEN)." }
                 ],
                 xmasWheelSectors: [
                     { title: "🎄 [TRINKEN] Glühwein-Schluck", desc: "TRINKEN: Alle nehmen einen großen Schluck – wer keinen Glühwein hat, nimmt sein eigenes Getränk." },
@@ -862,6 +868,128 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🧨 Raketen-Start 15 Sek.", desc: "Alle gehen in die Hocke und springen nach 5 Sekunden wie eine Rakete hoch. Spätzünder: 1 Schluck." },
                     { title: "🍸 [TRINKEN] Silvester-Drink (schwache Hand)", desc: "TRINKEN: Alle nehmen in dieser Runde ihren nächsten Schluck nur mit der schwächeren Hand." },
                     { title: "🪩 Neujahrs-Pose 20 Sek.", desc: "Alle halten 20 Sekunden lang ihre beste Party-Pose eingefroren. Wer wackelt: 1 Schluck (TRINKEN)." }
+                ],
+                lobbyModeLabel: "🎭 Spielmodus / Altersgruppe:",
+                modeOptAdult: "🎉 Partymodus (Erwachsene 18+)",
+                modeOptKids: "🧸 Kinder- & Familienmodus (ab 6 Jahren · ohne Alkohol & 18+)",
+                modeHintAdult: "Partymodus: Klassische Regeln für Erwachsene (18+, Party- & Flirt-Aufgaben).",
+                modeHintKids: "Kinder- & Familienmodus: 100 % jugendfrei, ohne Alkohol & ohne 18+-Inhalte – ideal für Kinder und Familien!",
+                lobbyWaitModeLabel: "Spielmodus ändern:",
+                modeBadgeAdult: "🎉 Partymodus (18+)",
+                modeBadgeKids: "🧸 Kinder- & Familienmodus (FSK 0)",
+                kidsTitle: "Wahrheit oder Pflicht – Kinder & Familie 🧸🎉",
+                kidsSubtitle: "Stellt euch abwechselnd lustige Fragen oder Aufgaben – danach dreht sich das bunte Glücksrad!",
+                kidsEmergencyDesc: "Wer kurz zur Toilette muss oder aufgibt, setzt diese Runde fair aus!",
+                kidsLeakBtn: "🚽 Ich musste auf Toilette / Aufgeben",
+                kidsSafetyHint: "🧸 Kindermodus: Bitte nur freundliche, altersgerechte Fragen & Aufgaben ohne Alkohol oder 18+-Inhalte stellen.",
+                taskIdeaBtn: "💡 Zufalls-Idee",
+                kidsTaskBlocked: "🧸 Im Kinder- & Familienmodus sind nur freundliche, alkoholfreie und jugendfreie Fragen & Aufgaben erlaubt!",
+                kidsToiletLabel: "💧 Pipi-Pause / Toilette",
+                kidsToiletShort: "Pipi-Pause",
+                kidsThirstShort: "Durst (Wasser/Saft)",
+                kidsWheelSectors: [
+                    { title: "💧 Wasser- oder Saft-Pause", desc: "Alle trinken gemeinsam ein halbes Glas Wasser, Saft oder Schorle – Prost!" },
+                    { title: "🐸 Frosch-Hüpfen 20 Sek.", desc: "Alle hüpfen 20 Sekunden wie fröhliche Frösche durch das Zimmer oder auf der Stelle und machen „Quak! Quak!“." },
+                    { title: "🤖 Roboter-Stimme 2 Runden", desc: "Alle sprechen die nächsten 2 Züge lang wie ein lustiger Roboter – wer normal spricht, macht 3 Hampelmänner!" },
+                    { title: "🤫 Mäuschen-Still 2 Runden", desc: "Alle sind für 2 Züge mucksmäuschenstill – nur Nicken, Grinsen und Pantomime erlaubt!" },
+                    { title: "🦩 Flamingo-Stand 20 Sek.", desc: "Alle stehen 20 Sekunden wie ein Flamingo auf einem Bein. Wer zuerst wackelt, macht eine lustige Grimasse!" },
+                    { title: "🦁 Tiergeräusche-Chor", desc: "Jeder sucht sich ein Lieblingstier aus und macht es 10 Sekunden lang richtig laut nach!" },
+                    { title: "🧦 Kleidungswechsel: Bunte Socken & Schuhe", desc: "Für alle (Kinder, Frauen, Männer & Divers): Tauscht eine Socke, zieht zwei verschiedene Socken an oder vertauscht kurz links und rechts bei Hausschuhen!" },
+                    { title: "🧥 Kleidungswechsel: Pulli oder Jacke verkehrt herum", desc: "Für Kinder & Erwachsene (alle Geschlechter): Zieht für 2 Runden einen Pullover, Hoodie oder eine Jacke andersherum oder mit hochgekrempelten Ärmeln an!" },
+                    { title: "🧢 Kleidungswechsel: Mützen-, Cap- & Haar-Tausch", desc: "Tauscht Mütze, Cap, Haarreif, Schal oder Brille (oder dreht die Cap nach hinten) – gilt für Mädchen, Jungen, Frauen, Männer und alle!" },
+                    { title: "🦸 Kleidungswechsel: Superhelden-Umhang", desc: "Bindet eine Jacke, ein Tuch oder einen Pulli kurz wie ein cooles Superhelden-Cape um und ruft euren Superhelden-Namen!" },
+                    { title: "⭐ Komplimente-Runde", desc: "Jeder sagt der Person links von sich ein richtig nettes, ehrliches Kompliment!" },
+                    { title: "💃 Freeze-Tanz 20 Sek.", desc: "Alle tanzen 15 Sekunden wild und frieren dann bei „Stopp!“ 5 Sekunden wie eine Statue ein!" },
+                    { title: "👅 Zungenbrecher-Challenge", desc: "Alle sagen 3× schnell hintereinander: „Fischers Fritz fischt frische Fische!“ – wer sich verhaspelt, lacht laut mit!" },
+                    { title: "🏃 10 Hampelmänner", desc: "Alle machen gemeinsam 10 flotte Hampelmänner und zählen laut mit!" },
+                    { title: "🔄 Plätze tauschen!", desc: "Alle stehen auf und suchen sich schnell einen anderen Sitzplatz!" },
+                    { title: "😜 Grimassen-Wettbewerb 10 Sek.", desc: "Alle machen 10 Sekunden lang ihr allerlustigstes Fisch- oder Monster-Gesicht!" },
+                    { title: "👏 Rhythmus-Klatschen", desc: "Der aktive Spieler klatscht einen kurzen Rhythmus vor und alle anderen klatschen ihn genau nach!" },
+                    { title: "🐢 Zeitlupen-Runde", desc: "Alle bewegen sich für 20 Sekunden nur noch in extrem langsamer Zeitlupe wie eine Schnecke!" },
+                    { title: "🎨 Farben-Jagd", desc: "Alle zeigen so schnell wie möglich auf etwas Blaues oder Grünes im Raum (oder im Blickfeld)!" },
+                    { title: "🎶 Summ-Rätsel", desc: "Jeder summt 5 Sekunden lang ein bekanntes Kinder-, Film- oder Pop-Lied vor!" },
+                    { title: "🙈 Blinzeln verboten 15 Sek.", desc: "Alle schauen sich 15 Sekunden an und versuchen nicht zu blinzeln und nicht zu lachen!" },
+                    { title: "🖐️ High-Five-Welle", desc: "Alle geben sich reihum (oder in die Kamera) ein dickes High-Five!" },
+                    { title: "👟 Zehenspitzen-Balance", desc: "Alle stellen sich 15 Sekunden lang auf die Zehenspitzen und strecken die Arme ganz hoch zur Decke!" },
+                    { title: "🌈 Lieblings-Erinnerung", desc: "Jeder erzählt in einem kurzen Satz, was diese Woche bisher am schönsten oder lustigsten war!" }
+                ],
+                kidsXmasWheelSectors: [
+                    { title: "☕ Kakao- oder Kinderpunsch-Pause", desc: "Alle trinken einen großen Schluck Kakao, warmen Apfelsaft oder Wasser – „Frohe Weihnachten!“" },
+                    { title: "🦌 Rentier-Hüpfen 20 Sek.", desc: "Alle hüpfen 20 Sekunden wie Rentiere (Hände als Geweih am Kopf)!" },
+                    { title: "🍪 Plätzchen-Pantomime", desc: "Alle tun 15 Sekunden so, als würden sie riesige Weihnachtsplätzchen backen und naschen!" },
+                    { title: "❄️ Schneeball-Schlacht (ohne Schnee)", desc: "Alle werfen 10 Sekunden lang imaginäre Schneebälle durch die Luft!" },
+                    { title: "🎄 Tannenbaum-Pose 15 Sek.", desc: "Alle stehen 15 Sekunden lang kerzengerade wie ein geschmückter Weihnachtsbaum!" },
+                    { title: "🎅 Weihnachtsmann-Lachen", desc: "Alle streicheln sich den Bauch und rufen fröhlich „Ho-Ho-Ho!“" },
+                    { title: "🔔 Glocken-Klatschen", desc: "Alle klatschen 15 Sekunden lang im fröhlichen Glöckchen-Takt!" },
+                    { title: "🎁 Stille Wichtel 2 Züge", desc: "Alle schleichen 2 Züge lang leise wie kleine Wichtel und kommunizieren nur mit Gesten!" }
+                ],
+                kidsSilvesterWheelSectors: [
+                    { title: "🧃 Kindersekt- & Saft-Prost", desc: "Alle stoßen mit Wasser, Saft oder Kinderbrause an und rufen „Frohes Neues Jahr!“" },
+                    { title: "🎆 Raketen-Countdown 5–0", desc: "Alle zählen laut 5-4-3-2-1-0 und springen wie eine Silvesterrakete in die Luft!" },
+                    { title: "🎇 Wunderkerzen-Tanz 15 Sek.", desc: "Alle malen 15 Sekunden mit den Fingern funkelnde Sterne in die Luft!" },
+                    { title: "🎉 Konfetti-Hüpfen 20 Sek.", desc: "Alle hüpfen 20 Sekunden lang fröhlich wie bunter Konfetti-Regen!" },
+                    { title: "🕺 Neujahrs-Statue 15 Sek.", desc: "Alle frieren 15 Sekunden lang in ihrer coolsten Superhelden- oder Party-Pose ein!" },
+                    { title: "🎊 Glücks-Wunsch-Runde", desc: "Jeder nennt eine Sache, auf die er sich im neuen Jahr besonders freut!" },
+                    { title: "🤫 Sekunden-Stille vor Mitternacht", desc: "Alle sind 15 Sekunden ganz still und zählen danach gemeinsam laut bis 3!" },
+                    { title: "🔄 Glücksbringer-Platztausch", desc: "Alle drehen sich einmal im Kreis und tauschen schnell die Plätze!" }
+                ],
+                kidsTruthIdeas: [
+                    "Welches ist dein absolutes Lieblingstier und warum?",
+                    "Was war der lustigste Traum, an den du dich erinnern kannst?",
+                    "Welche Superkraft hättest du gern für einen Tag?",
+                    "Was ist dein Lieblingsessen – und was magst du gar nicht?",
+                    "Über welchen Witz oder welches Missgeschick musstest du zuletzt richtig lachen?",
+                    "Welcher Film, welche Serie oder welches Spiel gefällt dir gerade am besten?",
+                    "Was war das mutigste, was du je gemacht hast?",
+                    "Wenn du ein eigenes Baumhaus oder Zimmer zaubern könntest: Was wäre darin?",
+                    "Welches Geräusch kannst du richtig gut nachmachen?",
+                    "Was möchtest du unbedingt noch lernen oder ausprobieren?",
+                    "Wer aus der Runde bringt dich am schnellsten zum Lachen?",
+                    "Lieber Sommer mit Eis oder Winter mit Schnee – warum?",
+                    "Welches Lied hörst du gerade am liebsten?",
+                    "Was war das coolste Geschenk, das du je bekommen hast?",
+                    "Wenn du für einen Tag unsichtbar wärst, was würdest du tun?"
+                ],
+                kidsDareIdeas: [
+                    "Mache 10 Sekunden lang das Geräusch deines Lieblingstiers!",
+                    "Hüpfe 15 Sekunden lang auf einem Bein durch das Zimmer!",
+                    "Sprich bis zu deinem nächsten Zug wie ein Roboter!",
+                    "Ziehe deinen Pullover, Hoodie oder deine Cap für 2 Runden andersherum an!",
+                    "Mache deine lustigste Grimasse und halte sie 5 Sekunden!",
+                    "Tanze 15 Sekunden lang wie ein Pinguin!",
+                    "Sage drei Mal schnell hintereinander: „Blaukraut bleibt Blaukraut!“",
+                    "Gib jedem in der Runde ein fröhliches High-Five (oder winke freundlich in die Kamera)!",
+                    "Mache 10 Hampelmänner und zähle laut rückwärts von 10 bis 1!",
+                    "Erfinde in 10 Sekunden einen lustigen Reim auf deinen Namen!",
+                    "Balanciere einen Löffel, ein Kissen oder ein Kuscheltier 10 Sekunden auf dem Kopf/Arm!",
+                    "Tausche deine Socken oder deine Mütze/Cap für 2 Runden mit jemandem aus der Runde!",
+                    "Spiele 10 Sekunden lang Pantomime: Welches Tier bist du?",
+                    "Flüstere beim nächsten Satz so geheimnisvoll wie ein Detektiv!",
+                    "Klatsche den Takt deines Lieblingslieds und lass die anderen raten!"
+                ],
+                partyTruthIdeas: [
+                    "Was war dein peinlichstes Date oder Flirt-Erlebnis?",
+                    "Mit wem aus der Runde würdest du als erstes auf eine einsame Insel fahren?",
+                    "Was war die mutigste oder verrückteste Entscheidung in deinem Leben?",
+                    "Welche Eigenschaft macht jemanden für dich sofort unwiderstehlich?",
+                    "Was hast du schon einmal heimlich gemacht, was niemand hier weiß?",
+                    "Was war das spontanste Abenteuer, das du je erlebt hast?",
+                    "Welches Kompliment bekommst du am liebsten zu hören?",
+                    "Wann warst du das letzte Mal so richtig verknallt?",
+                    "Welche kleine Schwäche gibst du ungern zu?",
+                    "Was steht ganz oben auf deiner Bucket-List?"
+                ],
+                partyDareIdeas: [
+                    "Mach deinem rechten oder linken Nachbarn ein richtig charmantes Kompliment!",
+                    "Halte 15 Sekunden lang intensiven Blickkontakt mit einer Person deiner Wahl!",
+                    "Tanze 15 Sekunden lang deinen besten Party-Move!",
+                    "Sprich die nächste Runde lang mit einer übertriebenen Film- oder Radiomoderator-Stimme!",
+                    "Tausche für 2 Runden ein Accessoire oder Kleidungsstück (Jacke, Cap, Uhr, Schal) mit einem Mitspieler!",
+                    "Mache 15 saubere Kniebeugen!",
+                    "Schicke einer Person in der Runde eine richtig nette oder freche Emojis-Nachricht im Chat!",
+                    "Erzähle deinen schlechtesten Flachwitz mit völlig ernstem Gesicht!",
+                    "Balanciere 20 Sekunden lang auf einem Bein!",
+                    "Nimm einen großen Schluck deines Getränks – und stößt dabei auf alle an!"
                 ],
 
             },
@@ -1458,8 +1586,14 @@ appealTitle: "⚖️ File an appeal",
                     { title: "🔥 [DRINK] Horny check", desc: "DRINK: Everyone whose Horny Level in the status panel (or in real life!) is over 30% takes 2 sips – everyone else takes 1 sip." },
                     { title: "💃 Slow-motion body roll 15 sec", desc: "Everyone stands up (or leans forward) and does a slow, exaggeratedly sexy 15-second body roll. Skip it: 2 sips (DRINK)." },
                     { title: "🔥 Seductive whisper", desc: "Everyone whispers a cheeky, flirty line (e.g. “Come a little closer…”) into the mic or to their neighbor in their softest or deepest voice. Skip: 1 sip (DRINK)." },
-                    { title: "👙 Loosen a layer (Harmless)", desc: "Everyone unbuttons one button, takes off a jacket/sweater/watch/sock, or lets their hair down. Nothing to take off or refuse: 1 sip (DRINK)." },
-                    { title: "🔥 [DRINK] Secret turn-on", desc: "DRINK: Everyone names one thing that instantly makes them weak in the knees (e.g. a deep voice, neck kisses, eye contact) – or takes 2 big sips instead." }
+                    { title: "👕 Loosen a layer (For everyone)", desc: "Pick your matching option! Men: unbutton a shirt button or take off a jacket/sweater. Women: take off a cardigan/accessory or let your hair down. Non-binary/All: loosen or remove a watch, hoodie, belt, or socks. If kids are playing (harmless): take off a hat, scarf, or heavy jacket. Otherwise: 1 sip (DRINK)." },
+                    { title: "🔥 [DRINK] Secret turn-on", desc: "DRINK: Everyone names one thing that instantly makes them weak in the knees (e.g. a deep voice, neck kisses, eye contact) – or takes 2 big sips instead." },
+                    { title: "👕 Outfit swap: Top / Shirt switch", desc: "Swap or switch your top for 2 turns! Men: trade a T-shirt/shirt with another player or wear it inside out. Women: switch or trade a top, blouse, or cardigan. Non-binary/All: swap a hoodie, sweater, or tee with someone or wear it backwards. If kids are playing (harmless): put a sweater or jacket on backwards or swap jackets. Skip: 2 sips (DRINK)." },
+                    { title: "🧦 Outfit swap: Socks & shoes mix", desc: "Switch things up below! Men: take off one sock or swap left/right with someone. Women: switch shoes/slippers or swap one sock. Non-binary/All: rock mismatched socks or trade footwear. If kids are playing (harmless): swap colorful socks or put slippers on the opposite feet. Skip: 1 sip (DRINK)." },
+                    { title: "🧥 Outfit swap: Jacket & hoodie trade", desc: "Swap your outer layer! Men: trade a jacket, blazer, or hoodie with the person on your left. Women: trade a cardigan, blazer, or cozy sweater with someone. Non-binary/All: pass around and swap an outer layer (hoodie, vest, scarf). If kids are playing (harmless): swap a cozy sweater or jacket with someone in the group. No extra layer: 1 sip (DRINK)." },
+                    { title: "🧢 Outfit swap: Hat, scarf & accessory switch", desc: "Style switch for 3 turns! Men: trade a cap, watch, tie, or belt. Women: trade a hair clip, necklace/bracelet, scarf, or sunglasses. Non-binary/All: swap any accessory (beanie, glasses, wristband, scarf). If kids are playing (harmless): swap a fun hat, cap, headband, or scarf. Nothing to swap: 1 sip (DRINK)." },
+                    { title: "💃 Outfit twist: Party & flirty restyle", desc: "Time for a fresh look! Men: roll up your sleeves, loosen your collar, or restyle your shirt/tie. Women: try an off-shoulder styling, restyle a top/jacket, or re-tie a scarf. Non-binary/All: give your outfit a bold, cheeky, or runway twist (sleeves rolled, jacket draped over shoulders). If kids are playing (harmless): create a fun superhero or fashion-show look using a jacket, scarf, or cap. Skip: 2 sips (DRINK)." },
+                    { title: "🔄 Outfit swap: Double-item switch", desc: "Swap 2 items at once with a player of your choice! Men: e.g., swap a sweater + cap/socks. Women: e.g., swap a jacket/cardigan + headband/scarf. Non-binary/All: trade any 2 harmless clothing items or accessories (hoodie, socks, watch, beanie). If kids are playing (harmless): swap a beanie + jacket or 2 fun socks/accessories. Can't swap: 2 sips (DRINK)." }
                 ],
                 xmasWheelSectors: [
                     { title: "🎄 [DRINK] Mulled-wine sip", desc: "DRINK: Everyone takes a big sip – if you have no mulled wine, use your own drink." },
@@ -1492,8 +1626,130 @@ appealTitle: "⚖️ File an appeal",
                     { title: "💧 [DRINK] Midnight water", desc: "DRINK: Anyone without an alcoholic drink chugs a glass of water instead." },
                     { title: "🎊 Lucky charm swap", desc: "Everyone switches seats or spins around once. Slowest person: 1 sip (DRINK)." },
                     { title: "🧨 Rocket launch 15 sec", desc: "Everyone crouches and jumps up like a firework rocket after 5 seconds. Last to jump: 1 sip." },
-                    { title: "🍸 Weak-hand NYE sip", desc: "DRINK: Everyone takes their next sip this round using only their non-dominant hand." },
+                    { title: "🍸 [DRINK] Weak-hand NYE sip", desc: "DRINK: Everyone takes their next sip this round using only their non-dominant hand." },
                     { title: "🪩 New Year's freeze 20 sec", desc: "Everyone holds their best party pose frozen for 20 seconds. Move early: 1 sip (DRINK)." }
+                ],
+                lobbyModeLabel: "🎭 Game Mode / Age Group:",
+                modeOptAdult: "🎉 Party Mode (Adults 18+)",
+                modeOptKids: "🧸 Kids & Family Mode (Ages 6+ · no alcohol or 18+)",
+                modeHintAdult: "Party Mode: Classic adult rules (18+, party & flirty tasks).",
+                modeHintKids: "Kids & Family Mode: 100% family-friendly, zero alcohol & zero 18+ content – great for kids and families!",
+                lobbyWaitModeLabel: "Change game mode:",
+                modeBadgeAdult: "🎉 Party Mode (18+)",
+                modeBadgeKids: "🧸 Kids & Family Mode (All Ages)",
+                kidsTitle: "Truth or Dare – Kids & Family 🧸🎉",
+                kidsSubtitle: "Take turns asking fun questions or challenges – then spin the colorful wheel together!",
+                kidsEmergencyDesc: "Need a quick restroom break or want to skip out? Step out fairly for this round!",
+                kidsLeakBtn: "🚽 Restroom break / Step out",
+                kidsSafetyHint: "🧸 Kids Mode: Please only ask kind, age-appropriate questions & dares without alcohol or 18+ topics.",
+                taskIdeaBtn: "💡 Random idea",
+                kidsTaskBlocked: "🧸 In Kids & Family Mode, only friendly, alcohol-free and kid-safe questions & dares are allowed!",
+                kidsToiletLabel: "💧 Restroom / Pee",
+                kidsToiletShort: "Restroom",
+                kidsThirstShort: "Thirst (Water/Juice)",
+                kidsWheelSectors: [
+                    { title: "💧 Water or juice break", desc: "Everyone drinks half a glass of water or juice together – cheers!" },
+                    { title: "🐸 Frog hops 20 sec", desc: "Everyone hops like happy frogs for 20 seconds and goes “Ribbit! Ribbit!”." },
+                    { title: "🤖 Robot voice for 2 turns", desc: "Everyone talks like a funny robot for the next 2 turns – slip up and do 3 jumping jacks!" },
+                    { title: "🤫 Quiet as a mouse for 2 turns", desc: "Stay silent like little mice for 2 turns – nodding, smiling, and gestures only!" },
+                    { title: "🦩 Flamingo stand 20 sec", desc: "Everyone balances on one leg like a flamingo for 20 seconds. First to wobble pulls a silly face!" },
+                    { title: "🦁 Animal sounds choir", desc: "Everyone picks their favorite animal and makes its sound loudly for 10 seconds!" },
+                    { title: "🧦 Outfit swap: Silly socks & shoes", desc: "For everyone (kids, women, men & non-binary): swap one sock, wear mismatched socks, or swap slippers left/right!" },
+                    { title: "🧥 Outfit swap: Backwards sweater or jacket", desc: "For kids & adults (all genders): wear a sweater, hoodie, or jacket backwards or with rolled-up sleeves for 2 turns!" },
+                    { title: "🧢 Outfit swap: Hat, cap & hair switch", desc: "Trade a beanie, cap, headband, scarf, or glasses (or wear your cap backwards) – for girls, boys, women, men & everyone!" },
+                    { title: "🦸 Outfit swap: Superhero cape", desc: "Tie a jacket, scarf, or sweater around your shoulders like a cool superhero cape and shout your hero name!" },
+                    { title: "⭐ Compliment circle", desc: "Everyone gives the player to their left a genuinely kind compliment!" },
+                    { title: "💃 Freeze dance 20 sec", desc: "Everyone dances wildly for 15 seconds, then freezes like a statue for 5 seconds when someone yells “Freeze!”" },
+                    { title: "👅 Tongue twister challenge", desc: "Everyone says “She sells seashells by the seashore” 3 times fast!" },
+                    { title: "🏃 10 jumping jacks", desc: "Everyone does 10 energetic jumping jacks together and counts out loud!" },
+                    { title: "🔄 Swap seats!", desc: "Everyone stands up and quickly switches to a different seat!" },
+                    { title: "😜 Silly face contest 10 sec", desc: "Everyone makes their funniest fish or monster face for 10 seconds!" },
+                    { title: "👏 Rhythm clap", desc: "The active player claps a short rhythm and everyone else claps it right back!" },
+                    { title: "🐢 Slow-motion round", desc: "Everyone moves in super-slow motion like a turtle for 20 seconds!" },
+                    { title: "🎨 Color hunt", desc: "Everyone points to something blue or green in the room (or on screen) as fast as they can!" },
+                    { title: "🎶 Hum that tune", desc: "Everyone hums a favorite kids, movie, or pop song for 5 seconds!" },
+                    { title: "🙈 No-blink challenge 15 sec", desc: "Everyone looks around for 15 seconds trying not to blink or laugh!" },
+                    { title: "🖐️ High-five wave", desc: "Everyone gives each other (or the camera) a big cheerful high-five!" },
+                    { title: "👟 Tiptoe reach", desc: "Everyone stands on tiptoes for 15 seconds reaching as high as they can!" },
+                    { title: "🌈 Best moment share", desc: "Everyone shares in one short sentence the nicest or funniest thing from this week!" }
+                ],
+                kidsXmasWheelSectors: [
+                    { title: "☕ Hot cocoa or apple cider break", desc: "Everyone takes a big sip of hot cocoa, apple juice, or water – “Merry Christmas!”" },
+                    { title: "🦌 Reindeer hops 20 sec", desc: "Everyone hops like reindeer for 20 seconds (hands on head as antlers)!" },
+                    { title: "🍪 Cookie baking mime", desc: "Everyone mimes baking and tasting giant Christmas cookies for 15 seconds!" },
+                    { title: "❄️ Imaginary snowball fight", desc: "Everyone throws imaginary snowballs in the air for 10 seconds!" },
+                    { title: "🎄 Christmas-tree pose 15 sec", desc: "Everyone stands tall and straight like a decorated Christmas tree for 15 seconds!" },
+                    { title: "🎅 Santa belly laugh", desc: "Everyone rubs their belly and says a cheerful “Ho-Ho-Ho!”" },
+                    { title: "🔔 Jingle-bell clap", desc: "Everyone claps to a happy jingle-bell beat for 15 seconds!" },
+                    { title: "🎁 Quiet little elves 2 turns", desc: "Stay quiet like sneaking elves for 2 turns – gestures only!" }
+                ],
+                kidsSilvesterWheelSectors: [
+                    { title: "🧃 Sparkling juice cheers", desc: "Everyone clinks glasses with water or sparkling juice and shouts “Happy New Year!”" },
+                    { title: "🎆 Rocket countdown 5–0", desc: "Everyone counts down 5-4-3-2-1-0 and jumps up like a firework rocket!" },
+                    { title: "🎇 Sparkler drawing 15 sec", desc: "Everyone draws sparkling stars in the air with their fingers for 15 seconds!" },
+                    { title: "🎉 Confetti hops 20 sec", desc: "Everyone hops happily like falling confetti for 20 seconds!" },
+                    { title: "🕺 New Year statue 15 sec", desc: "Everyone freezes in their coolest superhero or party pose for 15 seconds!" },
+                    { title: "🎊 New Year wish round", desc: "Everyone names one fun thing they are excited about in the new year!" },
+                    { title: "🤫 Quiet seconds before midnight", desc: "Stay super quiet for 15 seconds, then count to 3 together loudly!" },
+                    { title: "🔄 Lucky seat swap", desc: "Everyone spins around once and swaps seats!" }
+                ],
+                kidsTruthIdeas: [
+                    "What is your absolute favorite animal and why?",
+                    "What is the funniest dream you can remember?",
+                    "Which superpower would you love to have for one day?",
+                    "What is your favorite meal – and what food do you dislike?",
+                    "What joke or funny moment made you laugh hardest recently?",
+                    "Which movie, show, or game do you like best right now?",
+                    "What is the bravest thing you have ever done?",
+                    "If you could design your dream treehouse or room, what would be inside?",
+                    "What sound effect can you imitate really well?",
+                    "What is one skill or hobby you really want to learn?",
+                    "Who in this group makes you laugh the fastest?",
+                    "Summer with ice cream or winter with snow – which do you pick?",
+                    "What song do you love listening to right now?",
+                    "What is the coolest gift you have ever received?",
+                    "If you were invisible for one day, what harmless prank would you pull?"
+                ],
+                kidsDareIdeas: [
+                    "Make the sound of your favorite animal for 10 seconds!",
+                    "Hop on one foot for 15 seconds!",
+                    "Talk like a robot until your next turn!",
+                    "Wear your sweater, hoodie, or cap backwards for 2 rounds!",
+                    "Pull your funniest silly face and hold it for 5 seconds!",
+                    "Dance like a waddling penguin for 15 seconds!",
+                    "Say “Red lorry, yellow lorry” three times as fast as you can!",
+                    "Give everyone in the group a cheerful high-five (or wave to the camera)!",
+                    "Do 10 jumping jacks while counting backwards from 10 to 1!",
+                    "Make up a funny 2-line rhyme about your name in 10 seconds!",
+                    "Balance a pillow, spoon, or plush toy on your head or arm for 10 seconds!",
+                    "Swap your socks or hat/cap with someone in the group for 2 turns!",
+                    "Act out your favorite animal in silence for 10 seconds!",
+                    "Whisper your next sentence like a secret detective!",
+                    "Clap the beat of a favorite song and let others guess it!"
+                ],
+                partyTruthIdeas: [
+                    "What was your most embarrassing date or crush story?",
+                    "Who in this group would you pick first to be stranded on an island with?",
+                    "What was the boldest or craziest decision you ever made?",
+                    "What quality makes someone instantly attractive to you?",
+                    "What is something harmless you did secretly that nobody here knows?",
+                    "What was the most spontaneous adventure you have ever had?",
+                    "What compliment do you love hearing the most?",
+                    "When was the last time you had a huge crush?",
+                    "What small habit or weakness are you shy to admit?",
+                    "What is at the very top of your bucket list?"
+                ],
+                partyDareIdeas: [
+                    "Give the player on your left or right a genuinely charming compliment!",
+                    "Hold intense eye contact with a player of your choice for 15 seconds!",
+                    "Show off your best party dance move for 15 seconds!",
+                    "Speak like a dramatic movie trailer voice until your next turn!",
+                    "Swap an accessory or clothing item (jacket, cap, watch, scarf) with someone for 2 rounds!",
+                    "Do 15 proper squats right now!",
+                    "Send someone in the lobby chat a cheeky or super nice emoji message!",
+                    "Tell your worst dad joke with a completely straight face!",
+                    "Balance on one leg for 20 seconds!",
+                    "Take a big sip of your drink and toast everyone!"
                 ],
 
             },
@@ -1754,7 +2010,7 @@ appealTitle: "⚖️ File an appeal",
                 lobbyCodeJoinLabel: "Meedoen met code",
                 lookingToggleLabel: "🔍 Spelers gezocht (openbaar zichtbaar)",
                 chatHead: "💬 Live-chat",
-                buyJokerBtn: "Buy",
+                buyJokerBtn: "Kopen",
                 buyJokerBtnPlus: "Kopen (+{n})",
                 unlockEmoteBtn: "Ontgrendelen",
                 equippedBtn: "Uitgerust",
@@ -2099,8 +2355,14 @@ appealTitle: "⚖️ Bezwaar indienen",
                     {"title":"🔥 [DRINKEN] Geilheids-check","desc":"DRINKEN: Iedereen bij wie het geilheidsniveau in de spelerstatus (of in het echt!) boven de 30% ligt, neemt 2 slokken – alle anderen nemen 1 slok."},
                     {"title":"💃 Slow-motion body-roll 15 sec.","desc":"Iedereen gaat staan (of leunt naar voren) en maakt 15 seconden lang een langzame, overdreven sexy heup- of lichaamsgolf. Overslaan: 2 slokken (DRINKEN)."},
                     {"title":"🔥 Verleidelijk fluisteren","desc":"Iedereen fluistert met zijn zachtste of diepste stem een ondeugend zinnetje (bijv. ‘Kom nog iets dichterbij…’) in de microfoon of naar zijn buurman/buurvrouw. Durf je niet: 1 slok (DRINKEN)."},
-                    {"title":"👙 Kledingstuk iets losser (Onschuldig)","desc":"Iedereen maakt één knoopje los, doet een jas/trui/horloge/sok uit of laat het haar loshangen. Niets om uit te doen of weigeren: 1 slok (DRINKEN)."},
-                    {"title":"🔥 [DRINKEN] Geheime zwakke plek","desc":"DRINKEN: Iedereen noemt één ding waar hij/zij meteen zwak van wordt (bijv. een diepe stem, nekzoenen, oogcontact) – of neemt in plaats daarvan 2 grote slokken."}
+                    {"title":"👕 Kledingstuk losser maken (Voor iedereen)","desc":"Kies de passende optie! Mannen: maak een overhemdknoopje los of trek jas/trui uit. Vrouwen: doe een vestje/sieraad af of draag je haar los. Anders/Iedereen: maak een horloge, riem, hoodie of sokken los/uit. Als kinderen meespelen (onschuldig): zet een pet/muts, sjaal of dikke jas af. Anders: 1 slok (DRINKEN)."},
+                    {"title":"🔥 [DRINKEN] Geheime zwakke plek","desc":"DRINKEN: Iedereen noemt één ding waar hij/zij meteen zwak van wordt (bijv. een diepe stem, nekzoenen, oogcontact) – of neemt in plaats daarvan 2 grote slokken."},
+                    {"title":"👕 Kledingwissel: Bovenstuk ruilen","desc":"Wissel of ruil 2 beurten van bovenstuk! Mannen: ruil een T-shirt/overhemd met iemand of draag het binnenstebuiten. Vrouwen: wissel van topje, blouse of vestje. Anders/Iedereen: ruil een hoodie, trui of shirt of draag het achterstevoren. Als kinderen meespelen (onschuldig): trek een trui of jas achterstevoren aan of ruil jassen. Weigeren: 2 slokken (DRINKEN)."},
+                    {"title":"🧦 Kledingwissel: Sokken- & schoenenmix","desc":"Tijd voor een wissel aan de voeten! Mannen: trek één sok uit of ruil links/rechts. Vrouwen: wissel van schoenen/pantoffels of ruil één sok. Anders/Iedereen: combineer twee verschillende sokken of ruil schoeisel. Als kinderen meespelen (onschuldig): ruil vrolijke sokken of zet sloffen links/rechts verkeerd om. Overslaan: 1 slok (DRINKEN)."},
+                    {"title":"🧥 Kledingwissel: Jassen- & truienruil","desc":"Ruil je buitenste laag! Mannen: ruil je jas, colbert of hoodie met de persoon links van je. Vrouwen: ruil een vest, blazer of knusse trui met iemand. Anders/Iedereen: geef een laag (hoodie, bodywarmer, sjaal) door en ruil. Als kinderen meespelen (onschuldig): ruil een lekkere trui of jas met iemand in de groep. Niets over: 1 slok (DRINKEN)."},
+                    {"title":"🧢 Kledingwissel: Pet-, sjaal- & accessoireruil","desc":"Stijlwissel voor 3 beurten! Mannen: ruil een pet, horloge, stropdas of riem. Vrouwen: ruil een haarspeld, ketting/armband, sjaal of (zonne)bril. Anders/Iedereen: wissel een willekeurig accessoire (muts, bril, armband, sjaal). Als kinderen meespelen (onschuldig): ruil een grappige muts, pet, haarband of sjaal. Niets bij je: 1 slok (DRINKEN)."},
+                    {"title":"💃 Kledingtwist: Party- & flirtstijl","desc":"Tijd voor een nieuwe look! Mannen: rol je mouwen op, maak je kraag los of style je overhemd/stropdas stoer. Vrouwen: draag je top/vest nonchalant over één schouder of knoop een sjaaltje nieuw. Anders/Iedereen: geef je outfit een gedurfde, speelse twist (mouwen opgerold, jas over de schouders). Als kinderen meespelen (onschuldig): maak een coole superhelden- of catwalk-look met een jas, sjaal of pet. Weigeren: 2 slokken (DRINKEN)."},
+                    {"title":"🔄 Kledingwissel: Dubbele kledingruil","desc":"Ruil 2 items tegelijk met iemand naar keuze! Mannen: ruil bijv. een trui + pet/sokken. Vrouwen: ruil bijv. een jasje/vest + haarband/sjaal. Anders/Iedereen: ruil 2 willekeurige onschuldige kledingstukken of accessoires (hoodie, sokken, horloge, muts). Als kinderen meespelen (onschuldig): ruil een muts + jas of 2 vrolijke sokken/accessoires. Lukt het niet: 2 slokken (DRINKEN)."}
                 ],
                 xmasWheelSectors: [
                     {"title":"🎄 [DRINKEN] Glühwein-slok","desc":"DRINKEN: Iedereen neemt een grote slok – wie geen glühwein heeft, neemt zijn eigen drankje."},
@@ -2140,6 +2402,128 @@ appealTitle: "⚖️ Bezwaar indienen",
                 footerDiscordHint: "Vragen? Stuur me een bericht op Discord.",
                 buyBtn: "Kopen",
                 accessoriesDesc: "Koop accessoires en rust ze uit op je avatar.",
+                lobbyModeLabel: "🎭 Spelmodus / Leeftijdsgroep:",
+                modeOptAdult: "🎉 Partymodus (Volwassenen 18+)",
+                modeOptKids: "🧸 Kinder- & familiemodus (6+ jaar · zonder alcohol & 18+)",
+                modeHintAdult: "Partymodus: Klassieke regels voor volwassenen (18+, party- & flirtopdrachten).",
+                modeHintKids: "Kinder- & familiemodus: 100% kindvriendelijk, zonder alcohol & zonder 18+-inhoud – ideaal voor kinderen en gezinnen!",
+                lobbyWaitModeLabel: "Spelmodus wijzigen:",
+                modeBadgeAdult: "🎉 Partymodus (18+)",
+                modeBadgeKids: "🧸 Kinder- & familiemodus (Alle leeftijden)",
+                kidsTitle: "Waarheid of Opdracht – Kinderen & Familie 🧸🎉",
+                kidsSubtitle: "Stel om de beurt leuke vragen of opdrachten – daarna draait het vrolijke rad!",
+                kidsEmergencyDesc: "Even naar het toilet of stoppen? Dan sla je deze ronde eerlijk over!",
+                kidsLeakBtn: "🚽 Toiletpauze / Stoppen",
+                kidsSafetyHint: "🧸 Kindermodus: Alleen vriendelijke, leeftijdsgeschikte vragen & opdrachten zonder alcohol of 18+.",
+                taskIdeaBtn: "💡 Willekeurig idee",
+                kidsTaskBlocked: "🧸 In de Kinder- & familiemodus zijn alleen vriendelijke, alcoholvrije en kindvriendelijke vragen & opdrachten toegestaan!",
+                kidsToiletLabel: "💧 Toilet / Plaspauze",
+                kidsToiletShort: "Toiletpauze",
+                kidsThirstShort: "Dorst (Water/Sap)",
+                kidsWheelSectors: [
+                    { title: "💧 Water- of sappauze", desc: "Iedereen drinkt samen een half glas water of vruchtensap – proost!" },
+                    { title: "🐸 Kikkersprongen 20 sec.", desc: "Iedereen huppelt 20 seconden als vrolijke kikkers en zegt „Kwaak! Kwaak!“." },
+                    { title: "🤖 Robotstem 2 beurten", desc: "Iedereen praat de komende 2 beurten als een grappige robot – foutje: 3 jumping jacks!" },
+                    { title: "🤫 Muisstil 2 beurten", desc: "Iedereen is 2 beurten lang zo stil als een muisje – alleen knikken en gebaren!" },
+                    { title: "🦩 Flamingo-stand 20 sec.", desc: "Iedereen staat 20 seconden op één been als een flamingo. Wie wiebelt trekt een gek gezicht!" },
+                    { title: "🦁 Dierengeluiden-koor", desc: "Iedereen kiest zijn lievelingsdier en doet 10 seconden lang het geluid na!" },
+                    { title: "🧦 Kledingwissel: Gekke sokken & schoenen", desc: "Voor iedereen (kinderen, vrouwen, mannen & anders): ruil één sok, draag twee verschillende sokken of zet sloffen links/rechts verkeerd om!" },
+                    { title: "🧥 Kledingwissel: Trui of jas achterstevoren", desc: "Voor kinderen & volwassenen (alle genders): draag een trui, hoodie of jas 2 beurten achterstevoren of met opgerolde mouwen!" },
+                    { title: "🧢 Kledingwissel: Muts-, pet- & haarruil", desc: "Ruil een muts, pet, haarband, sjaal of bril (of zet je pet achterstevoren) – voor meisjes, jongens, vrouwen, mannen & iedereen!" },
+                    { title: "🦸 Kledingwissel: Superhelden-cape", desc: "Knoop een jas, sjaal of trui als een coole superheldencape om en roep je superheldennaam!" },
+                    { title: "⭐ Complimentenronde", desc: "Iedereen geeft de persoon links van zich een oprecht, lief compliment!" },
+                    { title: "💃 Freeze-dans 20 sec.", desc: "Iedereen danst 15 seconden wild en staat bij „Stop!“ 5 seconden stokstijf stil!" },
+                    { title: "👅 Tongbreker-challenge", desc: "Iedereen zegt 3× snel achter elkaar: „De kat krabt de krullen van de trap!“" },
+                    { title: "🏃 10 jumping jacks", desc: "Iedereen doet samen 10 vlotte jumping jacks en telt hardop mee!" },
+                    { title: "🔄 Plaatsen wisselen!", desc: "Iedereen staat op en wisselt snel van zitplaats!" },
+                    { title: "😜 Gekke bekken trekken 10 sec.", desc: "Iedereen trekt 10 seconden lang zijn grappigste vissen- of monstergezicht!" },
+                    { title: "👏 Ritme klappen", desc: "De actieve speler klapt een kort ritme voor en iedereen klapt het precies na!" },
+                    { title: "🐢 Slow-motion ronde", desc: "Iedereen beweegt 20 seconden lang extreem langzaam als een schildpad!" },
+                    { title: "🎨 Kleurenjacht", desc: "Iedereen wijst zo snel mogelijk iets blauws of groens in de kamer (of in beeld) aan!" },
+                    { title: "🎶 Neurie-raadsel", desc: "Iedereen neuriet 5 seconden lang een leuk kinder-, film- of popliedje!" },
+                    { title: "🙈 Niet knipperen 15 sec.", desc: "Iedereen kijkt 15 seconden lang rond zonder te knipperen of te lachen!" },
+                    { title: "🖐️ High-five golf", desc: "Iedereen geeft elkaar (of naar de camera) een vrolijke high-five!" },
+                    { title: "👟 Op de tenen staan", desc: "Iedereen staat 15 seconden op de tenen en reikt zo hoog mogelijk omhoog!" },
+                    { title: "🌈 Leukste moment", desc: "Iedereen vertelt in één korte zin wat het leukste of grappigste moment van deze week was!" }
+                ],
+                kidsXmasWheelSectors: [
+                    { title: "☕ Warme choco- of appelsap-pauze", desc: "Iedereen neemt een grote slok warme chocomel, appelsap of water – „Vrolijk kerstfeest!“" },
+                    { title: "🦌 Rendier-huppel 20 sec.", desc: "Iedereen huppelt 20 seconden als rendieren (handen als gewei op je hoofd)!" },
+                    { title: "🍪 Koekjes bakken (pantomime)", desc: "Iedereen beeldt 15 seconden uit hoe je reuzen-kerstkoekjes bakt en proeft!" },
+                    { title: "❄️ Denkbeeldig sneeuwballengevecht", desc: "Iedereen gooit 10 seconden denkbeeldige sneeuwballen door de lucht!" },
+                    { title: "🎄 Kerstboom-houding 15 sec.", desc: "Iedereen staat 15 seconden lang kaarsrecht als een versierde kerstboom!" },
+                    { title: "🎅 Kerstman-lach", desc: "Iedereen wrijft over zijn buik en roept vrolijk „Ho-Ho-Ho!“" },
+                    { title: "🔔 Belletjes-ritme klappen", desc: "Iedereen klapt 15 seconden in een vrolijk kerstbel-ritme!" },
+                    { title: "🎁 Stille elfjes 2 beurten", desc: "Iedereen sluipt 2 beurten stil als kleine elfjes en gebruikt alleen gebaren!" }
+                ],
+                kidsSilvesterWheelSectors: [
+                    { title: "🧃 Kinderchampagne- & sap-proost", desc: "Iedereen proost met water of vruchtensap en roept „Gelukkig nieuwjaar!“" },
+                    { title: "🎆 Vuurpijl-countdown 5–0", desc: "Iedereen telt hardop af 5-4-3-2-1-0 en springt omhoog als een vuurpijl!" },
+                    { title: "🎇 Sterretjes tekenen 15 sec.", desc: "Iedereen tekent 15 seconden lang glinsterende sterren in de lucht!" },
+                    { title: "🎉 Confetti-sprongetjes 20 sec.", desc: "Iedereen huppelt 20 seconden vrolijk als vallende confetti!" },
+                    { title: "🕺 Nieuwjaars-standbeeld 15 sec.", desc: "Iedereen bevriest 15 seconden in zijn coolste superhelden- of feestpose!" },
+                    { title: "🎊 Nieuwjaarswens-ronde", desc: "Iedereen noemt één leuk ding waar hij/zij in het nieuwe jaar zin in heeft!" },
+                    { title: "🤫 Stilte voor middernacht", desc: "Iedereen is 15 seconden heel stil en telt daarna samen hardop tot 3!" },
+                    { title: "🔄 Gelukswisseling", desc: "Iedereen draait één rondje en wisselt snel van plek!" }
+                ],
+                kidsTruthIdeas: [
+                    "Wat is je allerliefste dier en waarom?",
+                    "Wat is de grappigste droom die je je kunt herinneren?",
+                    "Welke superkracht zou je één dag willen hebben?",
+                    "Wat is je lievelingseten – en wat lust je echt niet?",
+                    "Om welke grap of welk grappig moment moest je het laatst heel hard lachen?",
+                    "Welke film, serie of game vind je nu het leukst?",
+                    "Wat is het dapperste dat je ooit hebt gedaan?",
+                    "Als je een eigen boomhut of droomkamer mocht maken, wat zou erin staan?",
+                    "Welk geluid kun jij heel goed nadoen?",
+                    "Wat zou je nog heel graag willen leren?",
+                    "Wie in deze groep maakt jou het snelst aan het lachen?",
+                    "Zomer met ijsjes of winter met sneeuw – wat kies je?",
+                    "Welk liedje luister je nu het liefst?",
+                    "Wat is het mooiste cadeau dat je ooit hebt gekregen?",
+                    "Als je één dag onzichtbaar was, wat voor grappigs zou je doen?"
+                ],
+                kidsDareIdeas: [
+                    "Maak 10 seconden lang het geluid van je lievelingsdier!",
+                    "Hinkel 15 seconden lang op één been!",
+                    "Praat als een robot tot je volgende beurt!",
+                    "Draag je trui, hoodie of pet 2 beurten achterstevoren!",
+                    "Trek je gekste gezicht en houd het 5 seconden vast!",
+                    "Dans 15 seconden lang als een waggelende pinguïn!",
+                    "Zeg drie keer snel achter elkaar: „Knappe kappers knippen knap!“",
+                    "Geef iedereen in de groep een vrolijke high-five (of zwaai naar de camera)!",
+                    "Doe 10 jumping jacks en tel hardop terug van 10 naar 1!",
+                    "Verzin in 10 seconden een grappig rijmpje op je eigen naam!",
+                    "Balanceer een kussen, lepel of knuffel 10 seconden op je hoofd of arm!",
+                    "Ruil je sokken of je muts/pet 2 beurten met iemand in de groep!",
+                    "Speel 10 seconden lang zonder geluid je lievelingsdier na!",
+                    "Fluister je volgende zin als een geheime detective!",
+                    "Klap het ritme van een bekend liedje en laat de rest raden!"
+                ],
+                partyTruthIdeas: [
+                    "Wat was je gênantste date- of flirtervaring?",
+                    "Met wie uit de groep zou je als eerste op een onbewoond eiland belanden?",
+                    "Wat was de meest gedurfde beslissing in jouw leven?",
+                    "Welke eigenschap maakt iemand meteen aantrekkelijk voor jou?",
+                    "Wat heb je ooit stiekem gedaan dat niemand hier weet?",
+                    "Wat was je meest spontane avontuur ooit?",
+                    "Welk compliment hoor je het allerliefst?",
+                    "Wanneer was je voor het laatst echt verliefd?",
+                    "Welke kleine zwakke plek geef je liever niet toe?",
+                    "Wat staat bovenaan jouw bucketlist?"
+                ],
+                partyDareIdeas: [
+                    "Geef de persoon links of rechts van je een supercharmant compliment!",
+                    "Houd 15 seconden lang intens oogcontact met iemand naar keuze!",
+                    "Laat 15 seconden lang je beste partymove zien!",
+                    "Praat tot de volgende ronde met een overdreven filmtrailer-stem!",
+                    "Ruil 2 beurten een accessoire of kledingstuk (jas, pet, horloge, sjaal) met iemand!",
+                    "Doe meteen 15 nette squats!",
+                    "Stuur iemand in de lobbychat een grappig of lief emoji-berichtje!",
+                    "Vertel je slechtste grap met een totaal uitgestreken gezicht!",
+                    "Balanceer 20 seconden lang op één been!",
+                    "Neem een grote slok van je drankje en proost op iedereen!"
+                ],
             }
         };
 
@@ -2288,11 +2672,19 @@ appealTitle: "⚖️ Bezwaar indienen",
             } catch (e) {}
 
             document.documentElement.lang = currentLang;
-            document.title = currentLang === "de"
-                ? "Wahrheit oder Pflicht Partyspiel 🍻🚻"
-                : currentLang === "nl"
-                ? "Waarheid of Opdracht Partyspel 🍻🚻"
-                : "Truth or Dare Party Game 🍻🚻";
+            if (typeof isKidsMode === "function" && isKidsMode()) {
+                document.title = currentLang === "de"
+                    ? "Wahrheit oder Pflicht – Kinder & Familie"
+                    : currentLang === "nl"
+                    ? "Waarheid of Opdracht – Kinderen & Familie"
+                    : "Truth or Dare – Kids & Family";
+            } else {
+                document.title = currentLang === "de"
+                    ? "Wahrheit oder Pflicht Partyspiel 🍻🚻"
+                    : currentLang === "nl"
+                    ? "Waarheid of Opdracht Partyspel 🍻🚻"
+                    : "Truth or Dare Party Game 🍻🚻";
+            }
             const t = translations[currentLang] || translations.de;
             
             // Auth Modal
@@ -2689,7 +3081,14 @@ appealTitle: "⚖️ Bezwaar indienen",
             if (privHint) privHint.innerText = t.privateLobbyHint || (currentLang === "de"
                 ? "🔑 Erstelle eine private Lobby und teile den Code mit deinen Freunden – oder tritt mit einem Code bei."
                 : "🔑 Create a private lobby and share the code with friends – or join with a code.");
+            const lmLbl = document.getElementById("ui-lobby-mode-label"); if (lmLbl && t.lobbyModeLabel) lmLbl.innerText = t.lobbyModeLabel;
+            const lmAdult = document.getElementById("ui-mode-opt-adult"); if (lmAdult && t.modeOptAdult) lmAdult.innerText = t.modeOptAdult;
+            const lmKids = document.getElementById("ui-mode-opt-kids"); if (lmKids && t.modeOptKids) lmKids.innerText = t.modeOptKids;
+            const lwmLbl = document.getElementById("ui-lobby-wait-mode-label"); if (lwmLbl && t.lobbyWaitModeLabel) lwmLbl.innerText = t.lobbyWaitModeLabel;
+            const lwmAdult = document.getElementById("ui-wait-mode-opt-adult"); if (lwmAdult && t.modeOptAdult) lwmAdult.innerText = t.modeOptAdult;
+            const lwmKids = document.getElementById("ui-wait-mode-opt-kids"); if (lwmKids && t.modeBadgeKids) lwmKids.innerText = t.modeBadgeKids;
             try { applyChristmasSeasonTexts(); } catch (_) {}
+            try { if (typeof applyLobbyModeUI === "function") applyLobbyModeUI(); } catch (_) {}
             const rateLbl = document.getElementById("ui-btn-rate-label");
             if (rateLbl) rateLbl.innerText = currentLang === "de" ? "Bewerten" : currentLang === "nl" ? "Beoordelen" : "Rate";
             const rateTitle = document.getElementById("ui-rate-title");
@@ -2745,6 +3144,8 @@ appealTitle: "⚖️ Bezwaar indienen",
             const optTruth = document.getElementById("ui-opt-truth"); if (optTruth) optTruth.innerText = t.optTruth;
             const optDare = document.getElementById("ui-opt-dare"); if (optDare) optDare.innerText = t.optDare;
             const selectBtn = document.getElementById("ui-select-btn"); if (selectBtn) selectBtn.innerText = t.selectBtn;
+            const taskIdeaBtn = document.getElementById("ui-task-idea-btn"); if (taskIdeaBtn && t.taskIdeaBtn) taskIdeaBtn.innerText = t.taskIdeaBtn;
+            const kidsSafetyHintEl = document.getElementById("creator-kids-safety-hint"); if (kidsSafetyHintEl && t.kidsSafetyHint) kidsSafetyHintEl.innerText = t.kidsSafetyHint;
             const sendTaskBtn = document.getElementById("ui-send-task-btn"); if (sendTaskBtn) sendTaskBtn.innerText = t.sendTaskBtn;
             const customTaskInp = document.getElementById("custom-task-input"); if (customTaskInp) customTaskInp.placeholder = t.taskInputPlaceholder;
             const ansLabel = document.getElementById("ui-answer-label"); if (ansLabel) ansLabel.innerText = t.answerLabel;
@@ -2796,8 +3197,9 @@ appealTitle: "⚖️ Bezwaar indienen",
             const chatToLabel = document.getElementById("ui-chat-to-label"); if (chatToLabel) chatToLabel.innerText = t.chatToLabel || (currentLang === "de" ? "An:" : currentLang === "nl" ? "Aan:" : "To:");
             const chatToAll = document.getElementById("ui-chat-to-all"); if (chatToAll) chatToAll.innerText = t.chatToAll || (currentLang === "de" ? "🌐 Alle (öffentlich)" : currentLang === "nl" ? "🌐 Iedereen (openbaar)" : "🌐 Everyone (public)");
             refreshChatRecipientSelect();
-            const emDesc = document.getElementById("ui-emergency-desc"); if (emDesc) emDesc.innerText = t.emergencyDesc;
-            const leakBtn = document.getElementById("ui-leak-btn"); if (leakBtn) leakBtn.innerText = t.leakBtn;
+            const kidsNow = (typeof isKidsMode === "function") && isKidsMode();
+            const emDesc = document.getElementById("ui-emergency-desc"); if (emDesc) emDesc.innerText = kidsNow && t.kidsEmergencyDesc ? t.kidsEmergencyDesc : t.emergencyDesc;
+            const leakBtn = document.getElementById("ui-leak-btn"); if (leakBtn) leakBtn.innerText = kidsNow && t.kidsLeakBtn ? t.kidsLeakBtn : t.leakBtn;
             const adminKickBtn = document.getElementById("ui-admin-kick-btn"); if (adminKickBtn) adminKickBtn.innerText = t.adminKickBtn || (currentLang === "de" ? "🛡️ Spieler kicken (Admin)" : currentLang === "nl" ? "🛡️ Speler kicken (Admin)" : "🛡️ Kick player (Admin)");
 
             // Spieler-Status Panel + Einstellungs-Modal
@@ -2812,7 +3214,7 @@ appealTitle: "⚖️ Bezwaar indienen",
             const statusSetClose = document.getElementById("ui-status-settings-close");
             if (statusSetClose) statusSetClose.innerText = t.statusSettingsClose || (currentLang === "de" ? "Schließen" : currentLang === "nl" ? "Sluiten" : "Close");
             const statusLabelMap = [
-                { id: "ui-toilet-label", valueId: "toilet-level-value", key: "toiletLabel", fallbackDe: "💧 Blasenfüllstand / Pipi", fallbackEn: "💧 Bladder fill / Pee" },
+                { id: "ui-toilet-label", valueId: "toilet-level-value", key: kidsNow ? "kidsToiletLabel" : "toiletLabel", fallbackDe: "💧 Blasenfüllstand / Pipi", fallbackEn: "💧 Bladder fill / Pee" },
                 { id: "ui-horny-label", valueId: "horny-level-value", key: "hornyLabel", fallbackDe: "🔥 Horny-Level", fallbackEn: "🔥 Horny Level" },
                 { id: "ui-alcohol-label", valueId: "alcohol-level-value", key: "alcoholLabel", fallbackDe: "🍺 Alkohol-Pegel", fallbackEn: "🍺 Alcohol Level" },
                 { id: "ui-thirst-label", valueId: "thirst-level-value", key: "thirstLabel", fallbackDe: "💧 Durst", fallbackEn: "💧 Thirst" },
@@ -2826,6 +3228,7 @@ appealTitle: "⚖️ Bezwaar indienen",
                 const text = t[key] || (currentLang === "de" ? fallbackDe : fallbackEn);
                 lbl.innerHTML = `${text}: <span id="${valueId}">${pct}</span>`;
             });
+            try { if (typeof applyLobbyModeUI === "function") applyLobbyModeUI(); } catch (_) {}
 
             // Footer
             const setHead = document.getElementById("ui-settings-head"); if (setHead) setHead.innerText = t.settingsHead || setHead.innerText;
@@ -2861,12 +3264,16 @@ appealTitle: "⚖️ Bezwaar indienen",
                 if (fbPlayer) {
                     fbPlayer.innerText = currentLang === 'de'
                         ? `${currentSharedResult.targetPlayer} hat abgeschlossen!`
+                        : currentLang === 'nl'
+                        ? `${currentSharedResult.targetPlayer} is klaar!`
                         : `${currentSharedResult.targetPlayer} finished!`;
                 }
                 const fbTask = document.getElementById("feedback-task-info");
                 if (fbTask) {
                     fbTask.innerText = currentLang === 'de'
                         ? `Aufgabe: "${currentSharedResult.taskText}"`
+                        : currentLang === 'nl'
+                        ? `Opdracht: "${currentSharedResult.taskText}"`
                         : `Task: "${currentSharedResult.taskText}"`;
                 }
             }
@@ -6178,7 +6585,19 @@ let truthCount = 0;
             const sub = document.getElementById("ui-subtitle");
             const setupHead = document.getElementById("ui-setup-head");
             const lobbyHint = document.getElementById("ui-private-lobby-hint");
-            if (isChristmasSeasonUI()) {
+            const kidsNow = (typeof isKidsMode === "function") && isKidsMode();
+            if (kidsNow) {
+                if (mainTitle && t.kidsTitle) mainTitle.innerText = t.kidsTitle;
+                if (sub && t.kidsSubtitle) sub.innerText = t.kidsSubtitle;
+                if (setupHead) {
+                    setupHead.innerText = isChristmasSeasonUI() && t.xmasSetupHead
+                        ? t.xmasSetupHead
+                        : (isSilvesterSeason() && t.silvesterSetupHead ? t.silvesterSetupHead : (t.setupHead || setupHead.innerText));
+                }
+                if (lobbyHint) {
+                    lobbyHint.innerText = t.privateLobbyHint || lobbyHint.innerText;
+                }
+            } else if (isChristmasSeasonUI()) {
                 if (mainTitle && t.xmasTitle) mainTitle.innerText = t.xmasTitle;
                 if (sub && t.xmasSubtitle) sub.innerText = t.xmasSubtitle;
                 if (setupHead && t.xmasSetupHead) setupHead.innerText = t.xmasSetupHead;
@@ -6384,6 +6803,9 @@ let truthCount = 0;
                         isHost = savedLobby.role === "host";
                         isSpectator = !!savedLobby.isSpectator || savedLobby.role === "spectator";
                         restoringLobby = true;
+                        if (savedLobby.lobbyMode) {
+                            lobbyMode = normalizeLobbyMode(savedLobby.lobbyMode);
+                        }
                         if (savedLobby.gameStarted) {
                             gameStarted = true;
                             gamePhase = savedLobby.phase || "wop";
@@ -6394,6 +6816,7 @@ let truthCount = 0;
                         } catch (_) {}
                     }
                     showLoggedInState();
+                    try { applyLobbyModeUI(); } catch (_) {}
                     listenForInvitations();
                     listenForDirectMessages();
                     refreshDmUnreadCount();
@@ -9694,7 +10117,7 @@ let truthCount = 0;
                     if (t === "rating") return false; // eigene Admin-Seite
                     const st = String(fb.status || "open").toLowerCase();
                     if (adminFeedbackFilter === "bug") return t === "bug" && st !== "resolved";
-                    if (adminFeedbackFilter === "improvement") return t !== "bug";
+                    if (adminFeedbackFilter === "improvement") return t !== "bug" && st !== "resolved";
                     if (adminFeedbackFilter === "open" || adminFeedbackFilter === "in_progress" || adminFeedbackFilter === "resolved") {
                         return st === adminFeedbackFilter;
                     }
@@ -9878,9 +10301,15 @@ let truthCount = 0;
                     alert(data.error || msg("adminActionError", "Aktion fehlgeschlagen.", "Action failed."));
                     return;
                 }
-                if (Array.isArray(adminFeedbackCache) && data.item) {
+                if (Array.isArray(adminFeedbackCache)) {
                     const idx = adminFeedbackCache.findIndex(x => String(x.id) === String(id));
-                    if (idx >= 0) adminFeedbackCache[idx] = { ...adminFeedbackCache[idx], ...data.item };
+                    if (idx >= 0) {
+                        adminFeedbackCache[idx] = {
+                            ...adminFeedbackCache[idx],
+                            ...(data.item && typeof data.item === "object" ? data.item : {}),
+                            status: (data.item && data.item.status) || nextStatus
+                        };
+                    }
                 }
                 renderAdminFeedbackList(true);
                 showToast(msg("fbStatusUpdatedToast", "Feedback-Status aktualisiert.", "Feedback status updated."));
@@ -11734,6 +12163,129 @@ function openAdminApplyModal() {
         let currentSharedResult = null;
         let currentSharedResultKey = "";
         let lastWheelResult = null;
+        const LOBBY_MODE_STORAGE_KEY = "wop_lobby_mode_v1";
+        function normalizeLobbyMode(mode) {
+            return String(mode || "").trim().toLowerCase() === "kids" ? "kids" : "adult";
+        }
+        let lobbyMode = "adult";
+        try {
+            lobbyMode = normalizeLobbyMode(localStorage.getItem(LOBBY_MODE_STORAGE_KEY) || "adult");
+        } catch (_) {}
+        function isKidsMode() {
+            return lobbyMode === "kids";
+        }
+        window.isKidsMode = isKidsMode;
+
+        function applyLobbyModeUI() {
+            const t = translations[currentLang] || translations.de;
+            const kids = isKidsMode();
+
+            const setupSelect = document.getElementById("lobby-mode-select");
+            if (setupSelect && setupSelect.value !== lobbyMode) setupSelect.value = lobbyMode;
+            const setupHint = document.getElementById("ui-lobby-mode-hint");
+            if (setupHint) setupHint.innerText = kids ? (t.modeHintKids || "") : (t.modeHintAdult || "");
+
+            const waitSelect = document.getElementById("lobby-wait-mode-select");
+            if (waitSelect && waitSelect.value !== lobbyMode) waitSelect.value = lobbyMode;
+            const waitWrap = document.getElementById("lobby-wait-mode-wrap");
+            if (waitWrap) waitWrap.classList.toggle("hidden", !(isHost && !gameStarted));
+
+            const badgeText = kids ? (t.modeBadgeKids || "🧸 Kids Mode") : (t.modeBadgeAdult || "🎉 Party Mode (18+)");
+            const waitBadge = document.getElementById("lobby-mode-badge");
+            if (waitBadge) {
+                waitBadge.innerText = badgeText;
+                waitBadge.classList.toggle("lobby-mode-badge--kids", kids);
+                waitBadge.classList.toggle("lobby-mode-badge--adult", !kids);
+            }
+            ["wop-mode-badge", "wheel-mode-badge"].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.innerText = badgeText;
+                el.classList.toggle("hidden", !kids);
+            });
+
+            const safetyHint = document.getElementById("creator-kids-safety-hint");
+            if (safetyHint) {
+                if (t.kidsSafetyHint) safetyHint.innerText = t.kidsSafetyHint;
+                safetyHint.classList.toggle("hidden", !kids);
+            }
+
+            const rowHorny = document.getElementById("status-row-horny");
+            if (rowHorny) rowHorny.classList.toggle("hidden", kids);
+            const rowAlcohol = document.getElementById("status-row-alcohol");
+            if (rowAlcohol) rowAlcohol.classList.toggle("hidden", kids);
+
+            const toiletLbl = document.getElementById("ui-toilet-label");
+            if (toiletLbl) {
+                const valEl = document.getElementById("toilet-level-value");
+                const pct = valEl ? valEl.textContent : "0%";
+                const txt = kids
+                    ? (t.kidsToiletLabel || t.toiletLabel || "💧 Toilette")
+                    : (t.toiletLabel || "💧 Blasenfüllstand / Pipi");
+                toiletLbl.innerHTML = `${txt}: <span id="toilet-level-value">${pct}</span>`;
+            }
+
+            const emDesc = document.getElementById("ui-emergency-desc");
+            if (emDesc) emDesc.innerText = kids && t.kidsEmergencyDesc ? t.kidsEmergencyDesc : t.emergencyDesc;
+            const leakBtn = document.getElementById("ui-leak-btn");
+            if (leakBtn) leakBtn.innerText = kids && t.kidsLeakBtn ? t.kidsLeakBtn : t.leakBtn;
+
+            if (kids) {
+                document.title = currentLang === "de"
+                    ? "Wahrheit oder Pflicht – Kinder & Familie"
+                    : currentLang === "nl"
+                    ? "Waarheid of Opdracht – Kinderen & Familie"
+                    : "Truth or Dare – Kids & Family";
+            } else {
+                document.title = currentLang === "de"
+                    ? "Wahrheit oder Pflicht Partyspiel 🍻🚻"
+                    : currentLang === "nl"
+                    ? "Waarheid of Opdracht Partyspel 🍻🚻"
+                    : "Truth or Dare Party Game 🍻🚻";
+            }
+            try { applyChristmasSeasonTexts(); } catch (_) {}
+            try { renderPlayerStatuses(); } catch (_) {}
+        }
+        window.applyLobbyModeUI = applyLobbyModeUI;
+
+        function onSetupLobbyModeChange(mode) {
+            lobbyMode = normalizeLobbyMode(mode);
+            try { localStorage.setItem(LOBBY_MODE_STORAGE_KEY, lobbyMode); } catch (_) {}
+            applyLobbyModeUI();
+        }
+        window.onSetupLobbyModeChange = onSetupLobbyModeChange;
+
+        function hostChangeLobbyMode(mode) {
+            if (!isHost || gameStarted) return;
+            lobbyMode = normalizeLobbyMode(mode);
+            try { localStorage.setItem(LOBBY_MODE_STORAGE_KEY, lobbyMode); } catch (_) {}
+            applyLobbyModeUI();
+            if (activeLobbyCode) {
+                sendData({ type: "SET_LOBBY_MODE", lobbyMode: lobbyMode });
+                saveLobbySession(true);
+                scheduleSaveGameState();
+            }
+        }
+        window.hostChangeLobbyMode = hostChangeLobbyMode;
+
+        function fillTaskIdea() {
+            const t = translations[currentLang] || translations.de;
+            const isTruth = pendingChoice === "truth";
+            const pool = isKidsMode()
+                ? (isTruth ? (t.kidsTruthIdeas || translations.de.kidsTruthIdeas) : (t.kidsDareIdeas || translations.de.kidsDareIdeas))
+                : (isTruth ? (t.partyTruthIdeas || translations.de.partyTruthIdeas) : (t.partyDareIdeas || translations.de.partyDareIdeas));
+            if (!Array.isArray(pool) || !pool.length) return;
+            const inp = document.getElementById("custom-task-input");
+            if (!inp) return;
+            const currentVal = String(inp.value || "").trim();
+            let candidates = pool.filter(item => String(item || "").trim() !== currentVal);
+            if (!candidates.length) candidates = pool;
+            const picked = candidates[Math.floor(Math.random() * candidates.length)];
+            inp.value = picked || "";
+            inp.focus();
+        }
+        window.fillTaskIdea = fillTaskIdea;
+
         // Spieler-Status wird innerhalb der Lobby synchronisiert.
         let playerStatuses = {};
         let recentTaskCreators = [];
@@ -12098,10 +12650,11 @@ function openAdminApplyModal() {
                 name: myName,
                 gameStarted: !!gameStarted,
                 phase: gamePhase || (gameStarted ? "wop" : "lobby"),
+                lobbyMode: normalizeLobbyMode(lobbyMode),
                 sessionPlaySeconds: accruedSec,
                 savedAt: Date.now()
             };
-            const stableKey = `${payload.code}|${payload.role}|${payload.name}|${payload.gameStarted}|${payload.phase}`;
+            const stableKey = `${payload.code}|${payload.role}|${payload.name}|${payload.gameStarted}|${payload.phase}|${payload.lobbyMode}`;
             const now = payload.savedAt;
             if (!force && stableKey === _lastSavedLobbySessionKey && (now - _lastSavedLobbySessionAt) < 5000) {
                 return;
@@ -12181,6 +12734,7 @@ function openAdminApplyModal() {
                 playerCount: (Array.isArray(players) ? players : []).filter(p => !p.isSpectator).length,
                 phase: gamePhase || "lobby",
                 gameStarted: !!gameStarted,
+                lobbyMode: normalizeLobbyMode(lobbyMode),
                     chatFilterEnabled: !!chatFilterEnabled,
                 lookingForPlayers: false,
                 currentPlayerIndex: Number(currentPlayerIndex) || 0,
@@ -12218,6 +12772,7 @@ function openAdminApplyModal() {
                 players: payload.players,
                 phase: payload.phase,
                 gameStarted: payload.gameStarted,
+                lobbyMode: payload.lobbyMode,
                 currentPlayerIndex: payload.currentPlayerIndex,
                 pendingChoice: payload.pendingChoice,
                 currentTaskText: payload.currentTaskText,
@@ -12327,12 +12882,13 @@ function openAdminApplyModal() {
                 if (totalEl) totalEl.innerText = String(activeCount);
                 const nrb = document.getElementById("next-round-btn");
                 if (nrb && !isSpectator) {
+                    const wt = translations[currentLang] || translations.de;
                     const hasUnvoted = getNextControllableUnvotedName(nextRoundVotedPlayers);
                     nrb.disabled = !hasUnvoted;
                     if (!hasUnvoted && nextRoundVotedPlayers.length > 0) {
-                        nrb.innerText = currentLang === 'de' ? "✅ Bestätigt (Warte auf Mitspieler…)" : "✅ Confirmed (Waiting for players…)";
+                        nrb.innerText = wt.wheelNextConfirmedBtn || "✅ Confirmed (Waiting for players…)";
                     } else {
-                        nrb.innerText = currentLang === 'de' ? "➡️ Nächste Runde!" : "➡️ Next Round!";
+                        nrb.innerText = wt.nextRoundBtn || "➡️ Next Round!";
                     }
                 }
             }
@@ -12359,6 +12915,13 @@ function openAdminApplyModal() {
 
             gamePhase = phase;
             gameStarted = started;
+            if (data.lobbyMode) {
+                const nextMode = normalizeLobbyMode(data.lobbyMode);
+                if (nextMode !== lobbyMode) {
+                    lobbyMode = nextMode;
+                }
+                applyLobbyModeUI();
+            }
             if (started || phase === "wop" || phase === "wheel") {
                 try {
                     document.getElementById("setup")?.classList.add("hidden");
@@ -12480,6 +13043,7 @@ function openAdminApplyModal() {
                     playerCount: (players || []).filter(p => !p.isSpectator).length,
                     phase: gamePhase || "lobby",
                     gameStarted: !!gameStarted,
+                    lobbyMode: normalizeLobbyMode(lobbyMode),
                     lookingForPlayers: false,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
                     updatedAt: Date.now()
@@ -12498,6 +13062,7 @@ function openAdminApplyModal() {
                 if (!gameStarted && !isSpectator) localBox.classList.remove("hidden");
                 else localBox.classList.add("hidden");
             }
+            applyLobbyModeUI();
             saveLobbySession();
             updateOnlineStatus(true);
             window.activeLobbyCode = activeLobbyCode;
@@ -12506,6 +13071,7 @@ function openAdminApplyModal() {
                 window.wopSocket.emit("lobby:create", {
                     code: activeLobbyCode,
                     restoring: !!restoringLobby,
+                    settings: { lobbyMode: normalizeLobbyMode(lobbyMode) },
                     hostPlayer: { name: myName, email: myEmail, accessory: equippedAccessory }
                 });
             }
@@ -12577,6 +13143,11 @@ function openAdminApplyModal() {
             isHost = true;
 
             if (!restoring || !activeLobbyCode) {
+                const modeSel = document.getElementById("lobby-mode-select");
+                if (modeSel) {
+                    lobbyMode = normalizeLobbyMode(modeSel.value);
+                    try { localStorage.setItem(LOBBY_MODE_STORAGE_KEY, lobbyMode); } catch (_) {}
+                }
                 activeLobbyCode = "vibe" + Math.random().toString(36).slice(2, 8);
                 players = [{ name: getUserDisplayName({name: myName}, "Spieler"), accessory: equippedAccessory || "", eliminated: false, isSpectator: false, isLocal: false }];
             } else {
@@ -12596,6 +13167,7 @@ function openAdminApplyModal() {
                 nextTurnVotedPlayers = [];
                 nextRoundVotedPlayers = [];
             }
+            applyLobbyModeUI();
             saveLobbySession();
             updateOnlineStatus(true);
             window.activeLobbyCode = activeLobbyCode;
@@ -12604,6 +13176,7 @@ function openAdminApplyModal() {
                 window.wopSocket.emit("lobby:create", {
                     code: activeLobbyCode,
                     restoring: !!restoring,
+                    settings: { lobbyMode: normalizeLobbyMode(lobbyMode) },
                     hostPlayer: { name: myName, email: myEmail, accessory: equippedAccessory }
                 });
             }
@@ -12745,6 +13318,10 @@ function openAdminApplyModal() {
                         if (lData && lData.lobby) {
                             lobbyFoundOnServer = true;
                             hostEmail = lData.lobby.hostEmail || lData.lobby.host || "";
+                            if (lData.lobby.settings && lData.lobby.settings.lobbyMode) {
+                                lobbyMode = normalizeLobbyMode(lData.lobby.settings.lobbyMode);
+                                applyLobbyModeUI();
+                            }
                         }
                     }
                 } catch (_) {}
@@ -12764,6 +13341,10 @@ function openAdminApplyModal() {
                                 if (cb && cb.success && cb.lobby) {
                                     lobbyFoundOnServer = true;
                                     if (!hostEmail) hostEmail = cb.lobby.hostEmail || cb.lobby.host || "";
+                                    if (cb.lobby.settings && cb.lobby.settings.lobbyMode) {
+                                        lobbyMode = normalizeLobbyMode(cb.lobby.settings.lobbyMode);
+                                        applyLobbyModeUI();
+                                    }
                                     resolve(true);
                                 } else {
                                     resolve(false);
@@ -13307,6 +13888,12 @@ function resetSessionStats() {
             document.getElementById("client-wait-msg").classList.add("hidden");
             document.getElementById("setup").classList.remove("hidden");
             document.getElementById("chat-messages").innerHTML = "";
+            try {
+                lobbyMode = normalizeLobbyMode(localStorage.getItem(LOBBY_MODE_STORAGE_KEY) || "adult");
+            } catch (_) {
+                lobbyMode = "adult";
+            }
+            applyLobbyModeUI();
         }
 
         function sendData(data, ack) {
@@ -13459,7 +14046,17 @@ function resetSessionStats() {
                 handlePlayerLeaving(data.playerName);
             } else if (data.type === 'LOBBY_CLOSED') {
                 handleLobbyClosed(data);
+            } else if (data.type === 'SET_LOBBY_MODE') {
+                if (data.lobbyMode) {
+                    lobbyMode = normalizeLobbyMode(data.lobbyMode);
+                    applyLobbyModeUI();
+                    if (isHost) scheduleSaveGameState();
+                }
             } else if (data.type === 'START_GAME') {
+                if (data.lobbyMode) {
+                    lobbyMode = normalizeLobbyMode(data.lobbyMode);
+                    applyLobbyModeUI();
+                }
                 const incoming = Array.isArray(data.players) ? data.players : [];
                 const prevList = players || [];
                 players = incoming.map(ip => {
@@ -13679,12 +14276,13 @@ function resetSessionStats() {
                 const accessory = String(p.accessory || "");
                 const isSpec = !!p.isSpectator;
                 if (!isSpec) nonSpectatorCount++;
-                const specBadge = isSpec ? ` <span style="font-size:10px;color:#b388ff;font-weight:normal;">[${currentLang === "de" ? "Zuschauer" : "Spectator"}]</span>` : "";
+                const specText = currentLang === "de" ? "Zuschauer" : currentLang === "nl" ? "Toeschouwer" : "Spectator";
+                const specBadge = isSpec ? ` <span style="font-size:10px;color:#b388ff;font-weight:normal;">[${specText}]</span>` : "";
                 let localBadge = "";
                 if (isLocalSeat(p)) {
                     const ownerLabel = p.localOwner
-                        ? (currentLang === "de" ? `Gerät von ${p.localOwner}` : `${p.localOwner}'s device`)
-                        : (currentLang === "de" ? "dieses Gerät" : "this device");
+                        ? (currentLang === "de" ? `Gerät von ${p.localOwner}` : currentLang === "nl" ? `Apparaat van ${p.localOwner}` : `${p.localOwner}'s device`)
+                        : (currentLang === "de" ? "dieses Gerät" : currentLang === "nl" ? "dit apparaat" : "this device");
                     localBadge = ` <span style="font-size:10px;color:#67e8f9;font-weight:normal;">[${ownerLabel}]</span>`;
                 }
                 let removeBtn = "";
@@ -13826,6 +14424,7 @@ function resetSessionStats() {
         }
 
         function openStatusSettingsModal() {
+            applyLobbyModeUI();
             fillStatusPlayerSelect(getSelectedStatusPlayerName() || myName);
             loadStatusSlidersForPlayer(getSelectedStatusPlayerName());
             const modal = document.getElementById("status-settings-modal");
@@ -13861,8 +14460,8 @@ function resetSessionStats() {
             if (!playerName) return;
             const read = id => Number(document.getElementById(id)?.value || 0);
             const toilet = read("toilet-level");
-            const horny = read("horny-level");
-            const alcohol = read("alcohol-level");
+            const horny = isKidsMode() ? 0 : read("horny-level");
+            const alcohol = isKidsMode() ? 0 : read("alcohol-level");
             const thirst = read("thirst-level");
             const energy = read("energy-level");
             playerStatuses[playerName] = { toilet, horny, alcohol, thirst, energy };
@@ -13879,8 +14478,9 @@ function resetSessionStats() {
         function renderPlayerStatuses() {
             const container = document.getElementById("player-status-list");
             if (!container) return;
+            const kids = isKidsMode();
             const safe = value => Math.max(0, Math.min(100, Number(value) || 0));
-            const statusKey = currentLang + "|" + JSON.stringify((players || []).map(p => {
+            const statusKey = currentLang + "|" + (kids ? "kids" : "adult") + "|" + JSON.stringify((players || []).map(p => {
                 const name = getUserDisplayName(p);
                 return [name, playerStatuses[name] || null];
             }));
@@ -13890,13 +14490,14 @@ function resetSessionStats() {
             _lastPlayerStatusKey = statusKey;
 
             const t = translations[currentLang] || translations.de;
-            const bars = [
-                { key: "toilet", icon: "💧", short: t.toiletShort || (currentLang === "de" ? "Blasenfüllstand/Pipi" : "Bladder/Pee"), color: "#35b8ff" },
+            const allBars = [
+                { key: "toilet", icon: "💧", short: kids ? (t.kidsToiletShort || t.toiletShort || "Toilette") : (t.toiletShort || (currentLang === "de" ? "Blasenfüllstand/Pipi" : "Bladder/Pee")), color: "#35b8ff" },
                 { key: "horny", icon: "🔥", short: t.hornyShort || (currentLang === "de" ? "Horny" : "Horny"), color: "#ff5b9b" },
                 { key: "alcohol", icon: "🍺", short: t.alcoholShort || (currentLang === "de" ? "Alkohol" : "Alcohol"), color: "#f0a500" },
-                { key: "thirst", icon: "💧", short: t.thirstShort || (currentLang === "de" ? "Durst" : "Thirst"), color: "#4fc3f7" },
+                { key: "thirst", icon: "💧", short: kids ? (t.kidsThirstShort || t.thirstShort || "Durst") : (t.thirstShort || (currentLang === "de" ? "Durst" : "Thirst")), color: "#4fc3f7" },
                 { key: "energy", icon: "😴", short: t.energyShort || (currentLang === "de" ? "Müdigkeit" : "Tiredness"), color: "#9b59b6" }
             ];
+            const bars = kids ? allBars.filter(b => b.key !== "horny" && b.key !== "alcohol") : allBars;
             const frag = document.createDocumentFragment();
             players.forEach(p => {
                 const name = getUserDisplayName(p);
@@ -13946,7 +14547,7 @@ function resetSessionStats() {
             currentTaskCreator = "";
             taskCompleted = false;
             saveLobbyPlayers();
-            sendData({ type: 'START_GAME', players: serializePlayersForSync() });
+            sendData({ type: 'START_GAME', players: serializePlayersForSync(), lobbyMode: normalizeLobbyMode(lobbyMode) });
             // startGameUI wird über sendData→handleIncomingData(START_GAME) einmal ausgeführt (Host)
             scheduleSaveGameState();
         }
@@ -13956,6 +14557,7 @@ function resetSessionStats() {
             resetSessionStats();
             gameStarted = true;
             gamePhase = gamePhase === "wheel" ? "wheel" : "wop";
+            applyLobbyModeUI();
             document.getElementById("auth-modal").classList.add("hidden");
             document.getElementById("account-modal").classList.add("hidden");
             document.getElementById("setup").classList.add("hidden");
@@ -14476,7 +15078,14 @@ function resetSessionStats() {
         function sendCustomTask() {
             if (isSpectator) return;
             let taskText = document.getElementById("custom-task-input").value.trim();
-            if (!taskText) { alert(translations[currentLang].alertTask); return; }
+            const t = translations[currentLang] || translations.de;
+            if (!taskText) { alert(t.alertTask); return; }
+            if (textContainsProfanity(taskText) || (isKidsMode() && textContainsKidsBlockedTerms(taskText))) {
+                alert(isKidsMode()
+                    ? (t.kidsTaskBlocked || "🧸 Im Kinder- & Familienmodus sind nur freundliche, alkoholfreie und jugendfreie Fragen & Aufgaben erlaubt!")
+                    : (typeof msg === "function" ? msg("msgChatBlocked", "Nachricht blockiert: Beleidigungen sind nicht erlaubt.", "Message blocked: insults are not allowed.") : "Nachricht blockiert."));
+                return;
+            }
             const currentP = players[currentPlayerIndex];
             if (!currentP) return;
             let targetPlayer = getUserDisplayName(currentP);
@@ -14510,9 +15119,11 @@ function resetSessionStats() {
 
             if (canControlPlayer(targetPlayer) && !isSpectator) {
                 document.getElementById("active-task-area").classList.remove("hidden");
-                document.getElementById("task-title-text").innerText = choice === "truth" ? (currentLang === 'de' ? "💡 WAHRHEIT" : "💡 TRUTH") : (currentLang === 'de' ? "🔥 PFLICHT" : "🔥 DARE");
+                document.getElementById("task-title-text").innerText = choice === "truth"
+                    ? (currentLang === 'de' ? "💡 WAHRHEIT" : currentLang === 'nl' ? "💡 WAARHEID" : "💡 TRUTH")
+                    : (currentLang === 'de' ? "🔥 PFLICHT" : currentLang === 'nl' ? "🔥 OPDRACHT" : "🔥 DARE");
                 document.getElementById("task-assigner-info").innerText = creator
-                    ? ((currentLang === 'de' ? "Von: " : "From: ") + creator)
+                    ? ((currentLang === 'de' ? "Von: " : currentLang === 'nl' ? "Van: " : "From: ") + creator)
                     : "";
                 document.getElementById("task-content-desc").innerText = taskText;
                 
@@ -14543,9 +15154,11 @@ function resetSessionStats() {
                 document.getElementById("active-task-area").classList.add("hidden");
                 document.getElementById("waiting-for-player-box").classList.remove("hidden"); updateMinigameVisibility();
                 const tp = getUserDisplayName({ name: targetPlayer }, targetPlayer);
-                const rolePrefix = isSpectator ? "[Zuschauer] " : "";
+                const rolePrefix = isSpectator ? (currentLang === 'de' ? "[Zuschauer] " : currentLang === 'nl' ? "[Toeschouwer] " : "[Spectator] ") : "";
                 document.getElementById("waiting-info-text").innerText = currentLang === 'de'
                     ? `${rolePrefix}${tp} führt aus: „${taskText}“`
+                    : currentLang === 'nl'
+                    ? `${rolePrefix}${tp} voert uit: „${taskText}“`
                     : `${rolePrefix}${tp}'s task: "${taskText}"`;
 
                 updateForceJokerUI(targetPlayer);
@@ -14561,6 +15174,10 @@ function resetSessionStats() {
 
             const ans = document.getElementById("player-answer-input").value.trim();
             if (!ans) { alert(translations[currentLang].alertAnswer); return; }
+            if (textContainsProfanity(ans) || (isKidsMode() && textContainsKidsBlockedTerms(ans))) {
+                notifyChatBlocked();
+                return;
+            }
 
             taskCompleted = true;
             const ansBtn = document.getElementById("ui-submit-answer-btn");
@@ -14575,7 +15192,7 @@ function resetSessionStats() {
                 targetPlayer: targetPlayerName,
                 choice: choiceCopy,
                 taskText: currentTaskText,
-                resultText: (currentLang === 'de' ? `Antwort: "${ans}"` : `Answer: "${ans}"`)
+                resultText: currentLang === 'de' ? `Antwort: "${ans}"` : currentLang === 'nl' ? `Antwoord: "${ans}"` : `Answer: "${ans}"`
             };
 
             // Zuerst über WebSocket verteilen, dann sofort UI umschalten
@@ -14612,7 +15229,7 @@ function resetSessionStats() {
                 targetPlayer: targetPlayerName,
                 choice: choiceCopy,
                 taskText: currentTaskText,
-                resultText: (currentLang === 'de' ? "Erfolgreich erfüllt! ✅" : "Successfully completed! ✅")
+                resultText: (currentLang === 'de' ? "Erfolgreich erfüllt! ✅" : currentLang === 'nl' ? "Succesvol voltooid! ✅" : "Successfully completed! ✅")
             };
 
             // Zuerst über WebSocket verteilen, dann sofort UI umschalten
@@ -14679,11 +15296,15 @@ function resetSessionStats() {
             document.getElementById("feedback-player-name").innerText =
                 currentLang === 'de'
                     ? `${targetPlayer} hat abgeschlossen!`
+                    : currentLang === 'nl'
+                    ? `${targetPlayer} is klaar!`
                     : `${targetPlayer} finished!`;
 
             document.getElementById("feedback-task-info").innerText =
                 currentLang === 'de'
                     ? (taskText ? `Aufgabe: "${taskText}"` : "Vor Aufgabenwahl mit Force-Skip ausgesetzt")
+                    : currentLang === 'nl'
+                    ? (taskText ? `Opdracht: "${taskText}"` : "Overgeslagen met Force-Skip vóór taakkeuze")
                     : (taskText ? `Task: "${taskText}"` : "Skipped with Force-Skip before task selection");
 
             document.getElementById("feedback-result-box").innerText = resultText;
@@ -14694,20 +15315,20 @@ function resetSessionStats() {
             if (isSpectator) {
                 if (nextBtn) {
                     nextBtn.disabled = true;
-                    nextBtn.innerText = currentLang === 'de' ? "👁️ [Zuschauer]" : "👁️ [Spectator]";
+                    nextBtn.innerText = currentLang === 'de' ? "👁️ [Zuschauer]" : currentLang === 'nl' ? "👁️ [Toeschouwer]" : "👁️ [Spectator]";
                 }
             } else if (!hasControllableUnvoted) {
                 if (nextBtn) {
                     nextBtn.disabled = true;
                     const isSelfTarget = canControlPlayer(targetPlayer);
                     nextBtn.innerText = isSelfTarget
-                        ? (currentLang === 'de' ? "✅ Erledigt (Warte auf Mitspieler…)" : "✅ Done (Waiting for players…)")
-                        : (currentLang === 'de' ? "✅ Bestätigt" : "✅ Confirmed");
+                        ? (currentLang === 'de' ? "✅ Erledigt (Warte auf Mitspieler…)" : currentLang === 'nl' ? "✅ Klaar (Wachten op spelers…)" : "✅ Done (Waiting for players…)")
+                        : (currentLang === 'de' ? "✅ Bestätigt" : currentLang === 'nl' ? "✅ Bevestigd" : "✅ Confirmed");
                 }
             } else {
                 if (nextBtn) {
                     nextBtn.disabled = false;
-                    nextBtn.innerText = currentLang === 'de' ? "Weiter" : "Next";
+                    nextBtn.innerText = currentLang === 'de' ? "Weiter" : currentLang === 'nl' ? "Volgende" : "Next";
                 }
             }
 
@@ -14765,10 +15386,10 @@ function resetSessionStats() {
                     if (!hasUnvoted) {
                         const isSelfTarget = currentSharedResult && canControlPlayer(currentSharedResult.targetPlayer);
                         nb.innerText = isSelfTarget
-                            ? (currentLang === 'de' ? "✅ Erledigt (Warte auf Mitspieler…)" : "✅ Done (Waiting for players…)")
-                            : (currentLang === 'de' ? "✅ Bestätigt" : "✅ Confirmed");
+                            ? (currentLang === 'de' ? "✅ Erledigt (Warte auf Mitspieler…)" : currentLang === 'nl' ? "✅ Klaar (Wachten op spelers…)" : "✅ Done (Waiting for players…)")
+                            : (currentLang === 'de' ? "✅ Bestätigt" : currentLang === 'nl' ? "✅ Bevestigd" : "✅ Confirmed");
                     } else {
-                        nb.innerText = currentLang === 'de' ? "Weiter" : "Next";
+                        nb.innerText = currentLang === 'de' ? "Weiter" : currentLang === 'nl' ? "Volgende" : "Next";
                     }
                 }
             }
@@ -14799,7 +15420,7 @@ function resetSessionStats() {
             const nextBtn = document.getElementById("next-turn-btn");
             if (nextBtn) {
                 nextBtn.disabled = false;
-                nextBtn.innerText = currentLang === 'de' ? "Weiter" : "Next";
+                nextBtn.innerText = currentLang === 'de' ? "Weiter" : currentLang === 'nl' ? "Volgende" : "Next";
             }
             const selectBtn = document.getElementById("ui-select-btn");
             if (selectBtn) { selectBtn.disabled = false; selectBtn.style.opacity = ""; selectBtn.style.pointerEvents = ""; }
@@ -14815,15 +15436,18 @@ function resetSessionStats() {
 
         function getActiveWheelSectors() {
             const t = translations[currentLang] || translations.de;
-            const base = Array.isArray(t.wheelSectors) ? t.wheelSectors.slice() : (translations.de.wheelSectors || []).slice();
+            const kids = isKidsMode();
+            const base = kids
+                ? (Array.isArray(t.kidsWheelSectors) ? t.kidsWheelSectors.slice() : (translations.de.kidsWheelSectors || []).slice())
+                : (Array.isArray(t.wheelSectors) ? t.wheelSectors.slice() : (translations.de.wheelSectors || []).slice());
             // Weihnachts-Sektoren zusätzlich nur bis 28.12.2026 (Europe/Berlin)
             if (typeof isChristmasDefaultSeason === "function" && isChristmasDefaultSeason()) {
-                const x = t.xmasWheelSectors;
+                const x = kids ? t.kidsXmasWheelSectors : t.xmasWheelSectors;
                 if (Array.isArray(x) && x.length > 0) return base.concat(x);
             }
             // Silvester-Sektoren zusätzlich 29.12.2026–01.01.2027 (ab 02.01.2027 wieder normal)
             if (typeof isSilvesterSeason === "function" && isSilvesterSeason()) {
-                const s = t.silvesterWheelSectors;
+                const s = kids ? t.kidsSilvesterWheelSectors : t.silvesterWheelSectors;
                 if (Array.isArray(s) && s.length > 0) return base.concat(s);
             }
             return base;
@@ -14833,15 +15457,20 @@ function resetSessionStats() {
             const clean = String(title || "").trim();
             if (!clean) return -1;
             const langs = ["de", "en", "nl"];
+            const kids = isKidsMode();
             for (const l of langs) {
                 const lt = translations[l];
                 if (!lt) continue;
-                let pool = Array.isArray(lt.wheelSectors) ? lt.wheelSectors.slice() : [];
-                if (typeof isChristmasDefaultSeason === "function" && isChristmasDefaultSeason() && Array.isArray(lt.xmasWheelSectors)) {
-                    pool = pool.concat(lt.xmasWheelSectors);
+                let pool = kids
+                    ? (Array.isArray(lt.kidsWheelSectors) ? lt.kidsWheelSectors.slice() : [])
+                    : (Array.isArray(lt.wheelSectors) ? lt.wheelSectors.slice() : []);
+                if (typeof isChristmasDefaultSeason === "function" && isChristmasDefaultSeason()) {
+                    const x = kids ? lt.kidsXmasWheelSectors : lt.xmasWheelSectors;
+                    if (Array.isArray(x)) pool = pool.concat(x);
                 }
-                if (typeof isSilvesterSeason === "function" && isSilvesterSeason() && Array.isArray(lt.silvesterWheelSectors)) {
-                    pool = pool.concat(lt.silvesterWheelSectors);
+                if (typeof isSilvesterSeason === "function" && isSilvesterSeason()) {
+                    const s = kids ? lt.kidsSilvesterWheelSectors : lt.silvesterWheelSectors;
+                    if (Array.isArray(s)) pool = pool.concat(s);
                 }
                 const idx = pool.findIndex(item => item && String(item.title || "").trim() === clean);
                 if (idx >= 0) return idx;
@@ -15424,13 +16053,51 @@ function resetSessionStats() {
             }
             return false;
         }
+        const KIDS_BLOCKED_WHOLE_WORDS = new Set([
+            "alkohol", "alcohol", "bier", "beer", "wein", "wine", "wijn", "vodka", "wodka", "tequila",
+            "whiskey", "whisky", "rum", "gin", "schnaps", "likoer", "likor", "sekt", "champagner",
+            "champagne", "prosecco", "gluehwein", "cocktail", "cocktails", "saufen", "besoffen",
+            "betrunken", "drunk", "dronken", "shot", "shots", "promille", "kater", "sex", "sexy",
+            "horny", "geil", "porn", "porno", "nackt", "naked", "naakt", "nude", "nudes", "brust",
+            "brueste", "boobs", "titten", "penis", "vagina", "dick", "cock", "pussy", "dildo",
+            "vibrator", "orgasmus", "orgasm", "blasen", "blowjob", "handjob", "fick", "ficken",
+            "fuck", "strip", "strippen", "dessous", "unterwaesche", "lingerie", "knutschen",
+            "fummeln", "petting", "fetisch", "fetish", "bdsm", "swinger", "kondom", "condom",
+            "twerk", "lapdance", "saufspiel", "komasaufen", "zigarette", "cigarette", "zigarre",
+            "shisha", "joint", "weed", "kiffen", "cannabis", "kokain", "cocaine", "drogen", "drugs"
+        ]);
+        const KIDS_BLOCKED_STEMS = [
+            "alkohol", "alcohol", "gluehwein", "gluhwein", "horny", "porno", "masturb",
+            "onani", "blowjob", "handjob", "saufspiel", "komasaufen", "lapdance", "vibrator"
+        ];
+        function textContainsKidsBlockedTerms(text) {
+            const norm = normalizeProfanityText(text);
+            if (!norm) return false;
+            const words = norm.split(" ").filter(Boolean);
+            for (let i = 0; i < words.length; i++) {
+                if (KIDS_BLOCKED_WHOLE_WORDS.has(words[i])) return true;
+            }
+            for (let j = 0; j < KIDS_BLOCKED_STEMS.length; j++) {
+                if (norm.indexOf(KIDS_BLOCKED_STEMS[j]) !== -1) return true;
+            }
+            return false;
+        }
         function passChatFilter(text, opts) {
             opts = opts || {};
-            if (!chatFilterEnabled) return true;
             if (opts.system) return true;
+            if (isKidsMode()) {
+                if (textContainsProfanity(text) || textContainsKidsBlockedTerms(text)) return false;
+                return true;
+            }
+            if (!chatFilterEnabled) return true;
             return !textContainsProfanity(text);
         }
         function notifyChatBlocked() {
+            if (isKidsMode()) {
+                const t = translations[currentLang] || translations.de;
+                alert(t.kidsTaskBlocked || "🧸 Im Kinder- & Familienmodus sind nur freundliche, alkoholfreie und jugendfreie Nachrichten erlaubt!");
+                return;
+            }
             alert(typeof msg === "function"
                 ? msg("msgChatBlocked", "Nachricht blockiert: Beleidigungen sind nicht erlaubt.", "Message blocked: insults are not allowed.")
                 : "Nachricht blockiert.");
@@ -15654,6 +16321,9 @@ function resetSessionStats() {
             const box = document.getElementById("chat-messages");
             const targetContainer = (opts && opts.container) || box;
             if (!targetContainer) return;
+            if (typeof passChatFilter === "function" && !passChatFilter(text)) {
+                return;
+            }
             const msgId = (opts && opts.id) || ("pm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6));
             if (isRestoring) {
                 if (typeof chatSeenIds !== "undefined") chatSeenIds.add(msgId);
@@ -15720,6 +16390,10 @@ function resetSessionStats() {
             if (!input) return;
             const text = input.value.trim();
             if (!text) return;
+            if (typeof passChatFilter === "function" && !passChatFilter(text)) {
+                notifyChatBlocked();
+                return;
+            }
 
             const sel = document.getElementById("chat-recipient");
             const recipient = sel ? (sel.value || "all") : "all";

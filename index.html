@@ -22,12 +22,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.13"></script>
+    <script src="js/wop-socket-client.js?v=2.1.15"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.13">
+    <link rel="stylesheet" href="css/style.css?v=2.1.15">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.13">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.15">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -132,7 +132,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.13</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.15</span>
             </div>
         </div>
     </div>
@@ -1142,6 +1142,15 @@
             <h3 id="ui-setup-head" style="font-size: 15px; margin-top: 0;">Online Lobby</h3>
             <p id="ui-private-lobby-hint" style="font-size:12px; color:#aaa; margin:4px 0 12px 0;">🔑 Erstelle eine private Lobby und teile den Code mit deinen Freunden – oder tritt mit einem Code bei.</p>
 
+            <div id="lobby-mode-setup-box" class="lobby-mode-box">
+                <label for="lobby-mode-select" id="ui-lobby-mode-label" class="lobby-mode-label">🎭 Spielmodus / Altersgruppe:</label>
+                <select id="lobby-mode-select" onchange="onSetupLobbyModeChange(this.value)" style="font-size: 13px; padding: 8px; margin: 4px 0 6px;">
+                    <option value="adult" id="ui-mode-opt-adult">🎉 Partymodus (Erwachsene 18+)</option>
+                    <option value="kids" id="ui-mode-opt-kids">🧸 Kinder- &amp; Familienmodus (ab 6 Jahren · ohne Alkohol &amp; 18+)</option>
+                </select>
+                <p id="ui-lobby-mode-hint" class="lobby-mode-hint">Partymodus: Klassische Regeln für Erwachsene (18+).</p>
+            </div>
+
             <button onclick="hostGame()" id="ui-host-btn" class="lobby-action-btn primary-host">🏠 Lobby erstellen (Host)</button>
 
             <hr style="border-color: rgba(255,255,255,0.12); margin: 14px 0;">
@@ -1159,6 +1168,16 @@
                 <button type="button" id="ui-copy-code-btn" class="btn-blue" onclick="copyLobbyCode()" style="width:auto; padding:8px 14px; font-size:13px; margin:0; border-radius:10px; flex-shrink:0;">📋 Code kopieren</button>
             </div>
             <p id="ui-share-code" style="font-size: 12px;">Teile diesen Code mit deinen Mitspielern!</p>
+            <div id="lobby-mode-wait-box" class="lobby-mode-wait-box">
+                <span id="lobby-mode-badge" class="lobby-mode-badge lobby-mode-badge--adult">🎉 Partymodus (18+)</span>
+                <div id="lobby-wait-mode-wrap" class="hidden" style="margin-top:8px;">
+                    <label for="lobby-wait-mode-select" id="ui-lobby-wait-mode-label" style="font-size:11px; color:#cbd5e1; display:block; margin-bottom:4px;">Spielmodus ändern:</label>
+                    <select id="lobby-wait-mode-select" onchange="hostChangeLobbyMode(this.value)" style="font-size:12px; padding:6px 8px; margin:0;">
+                        <option value="adult" id="ui-wait-mode-opt-adult">🎉 Partymodus (Erwachsene 18+)</option>
+                        <option value="kids" id="ui-wait-mode-opt-kids">🧸 Kinder- &amp; Familienmodus (FSK 0)</option>
+                    </select>
+                </div>
+            </div>
             <ul id="player-list" style="list-style: none; padding: 0; text-align: left; font-size: 13px;"></ul>
 
             <!-- Pass & Play: jeder Mitspieler kann lokale Sitze auf SEINEM Gerät hinzufügen -->
@@ -1184,6 +1203,7 @@
 
         <!-- WAHRHEIT ODER PFLICHT PHASE -->
         <div id="woP-phase" class="hidden">
+            <div id="wop-mode-badge" class="lobby-mode-badge lobby-mode-badge--kids hidden" style="margin: 0 auto 8px;">🧸 Kinder- &amp; Familienmodus</div>
             <h2 id="wop-turn-title" style="font-size: 1.2rem;">Am Zug: </h2>
             
             <div class="box-section" id="wop-choice-area">
@@ -1200,8 +1220,12 @@
             <div class="box-section hidden" id="creator-input-area" style="border-left-color: #ffcc00;">
                 <h3 id="creator-instruction-title" style="color: #ffcc00; font-size: 14px; margin-top:0;"></h3>
                 <p id="creator-target-info" style="font-size: 12px; color: #ccc;"></p>
+                <p id="creator-kids-safety-hint" class="kids-safety-hint hidden">🧸 Kindermodus: Bitte nur freundliche, altersgerechte Fragen &amp; Aufgaben ohne Alkohol oder 18+-Inhalte stellen.</p>
                 <input type="text" id="custom-task-input" placeholder="Type your question or dare here..." style="font-size: 13px; padding: 8px;">
-                <button class="btn-blue" onclick="sendCustomTask()" id="ui-send-task-btn" style="font-size: 13px; padding: 8px;">An Spieler senden 🚀</button>
+                <div class="creator-btn-row">
+                    <button type="button" class="btn-purple" onclick="fillTaskIdea()" id="ui-task-idea-btn" style="font-size: 12px; padding: 8px;">💡 Zufalls-Idee</button>
+                    <button class="btn-blue" onclick="sendCustomTask()" id="ui-send-task-btn" style="font-size: 13px; padding: 8px;">An Spieler senden 🚀</button>
+                </div>
                 <div id="creator-joker-force-box" class="hidden" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(255,121,94,0.4);">
                     <button type="button" class="btn-joker-force" onclick="useForceSkipJoker()" id="ui-creator-joker-force-btn" style="width:100%; font-size: 12px; padding: 8px;">
                         🚫 <span id="ui-creator-joker-force-text">Spieler vorab aussetzen</span> (<span id="creator-joker-force-count">0</span>)
@@ -1257,6 +1281,7 @@
 
         <!-- GLÜCKSRAD -->
         <div id="wheel-phase" class="hidden">
+            <div id="wheel-mode-badge" class="lobby-mode-badge lobby-mode-badge--kids hidden" style="margin: 0 auto 8px;">🧸 Kinder- &amp; Familienmodus</div>
             <h2 id="ui-wheel-head" style="color: var(--accent-color); font-size: 1.2rem;">🎡 RAD-MODUS: Alle sind dran!</h2>
             <p id="ui-wheel-desc" style="font-size: 12px;">Alle haben Wahrheit oder Pflicht gespielt. Jetzt dreht sich das Rad für alle!</p>
             
@@ -1317,11 +1342,11 @@
                 <label id="ui-toilet-label" for="toilet-level">💧 Blasenfüllstand / Pipi: <span id="toilet-level-value">0%</span></label>
                 <input id="toilet-level" type="range" min="0" max="100" value="0" step="10" oninput="updateOwnStatusPreview()" onchange="publishOwnStatus()" style="width:100%;">
             </div>
-            <div style="font-size:12px;margin-bottom:10px;">
+            <div id="status-row-horny" style="font-size:12px;margin-bottom:10px;">
                 <label id="ui-horny-label" for="horny-level">🔥 Horny-Level: <span id="horny-level-value">0%</span></label>
                 <input id="horny-level" type="range" min="0" max="100" value="0" step="10" oninput="updateOwnStatusPreview()" onchange="publishOwnStatus()" style="width:100%;">
             </div>
-            <div style="font-size:12px;margin-bottom:10px;">
+            <div id="status-row-alcohol" style="font-size:12px;margin-bottom:10px;">
                 <label id="ui-alcohol-label" for="alcohol-level">🍺 Alkohol-Pegel: <span id="alcohol-level-value">0%</span></label>
                 <input id="alcohol-level" type="range" min="0" max="100" value="0" step="10" oninput="updateOwnStatusPreview()" onchange="publishOwnStatus()" style="width:100%;">
             </div>
@@ -1379,17 +1404,17 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.13</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.15</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.13"></script>
+    <script src="js/cookie-consent.js?v=2.1.15"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.13"></script>
+    <script src="js/sileo-bundle.js?v=2.1.15"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.13"></script>
+    <script src="js/app.js?v=2.1.15"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
