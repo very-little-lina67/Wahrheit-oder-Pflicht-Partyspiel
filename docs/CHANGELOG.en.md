@@ -1,6 +1,22 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.17] - 2026-12-13
+
+### Features & Improvements
+- **Kids & Family Mode supercharged for both remote multi-device play & local Pass & Play (`js/app.js`, `regelwerk.html`):**
+  - **Expanded Kids Random Ideas (`💡 Random idea` exclusively in Kids Mode):** `kidsTruthIdeas` and `kidsDareIdeas` grew from 15 to **40 truths and 40 dares** across **German, English, and Dutch**—packed with fast-paced challenges tailored for **remote multi-device lobbies** (room object sprints, magic spells, astronaut moonwalk steps, room weather forecasts, and sports-announcer dares) while keeping **local Pass & Play** on one device working seamlessly.
+  - **No-repeat Random Idea cycling:** `fillTaskIdea()` now tracks recently drawn picks (`_recentKidsIdeaPicks`) so repeated taps on **💡 Random idea** avoid duplicates until the pool cycles.
+  - **Expanded Kids Wheel of Fortune (36 standard + 12 Christmas + 12 New Year's Eve tasks):** `kidsWheelSectors` increased from 24 to **36 sectors** (including *Rocket Launch Jump*, *Pirate Captain 2 Turns*, *Air Guitar Solo 15 Sec.*, *Object Sprint 20 Sec.*, *3-Second Emotion*, *Invisible Balloon Keep-Up 15 Sec.*, *Mirror Challenge 15 Sec.*, *Invisible Box Mime*, *Dino Stomp 15 Sec.*, *Superhero Freeze Pose*, *Turbo Shoutout Chat*, and *Tongue-Twister Duel*); `kidsXmasWheelSectors` and `kidsSilvesterWheelSectors` expanded from 8 to **12 non-alcoholic seasonal challenges** each in DE, EN, and NL, rewritten to shine both remotely across devices and locally in one room.
+  - **Clearer creator badge & mode hints:** `setupCreatorUI()` appends the task author (`· by <Name>`) in `#creator-target-info`, and `modeHintKids` / `kidsSubtitle` highlight exciting remote multi-device + local Pass & Play support.
+  - **Removed Party random ideas completely:** Deleted `partyTruthIdeas` and `partyDareIdeas` from all languages in `js/app.js` so random prompt ideas exist exclusively in Kids & Family Mode.
+  - **Updated Rulebook (`regelwerk.html`):** Updated Kids & Family Mode wheel counts (36 / 12 / 12) and 40/40 random-idea details across DE, EN, and NL (`datenschutz.html` left untouched).
+
+### Misc
+- Version **2.1.17** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.17`; SW **`wop-party-v96`**.
+
+---
+
 ## [2.1.16] - 2026-12-13
 
 ### Features & Improvements

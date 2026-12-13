@@ -5,6 +5,23 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.17] - 2026-12-13
+
+### Functies & Verbeteringen
+- **Kinder- & Familiemodus veel spannender & geoptimaliseerd voor meerdere apparaten op afstand (`js/app.js`, `regelwerk.html`):**
+  - **Meer Willekeurige ideeën (`💡 Willekeurig idee`) exclusief in de Kinder- & Familiemodus:** `kidsTruthIdeas` en `kidsDareIdeas` zijn uitgebreid van 15 naar **40 waarheden en 40 opdrachten** in het **Duits, Engels en Nederlands** – boordevol actieve challenges voor **online lobby's op meerdere apparaten op afstand** (voorwerp-sprints in je kamer, toverspreuken, astronautenstappen, kamer-weerberichten en sportcommentator-opdrachten) terwijl **lokaal Pass & Play** op één apparaat precies zo blijft werken.
+  - **Geen directe herhalingen bij Willekeurig idee:** `fillTaskIdea()` onthoudt onlangs gekozen kinderideeën (`_recentKidsIdeaPicks`), zodat herhaaldelijk klikken op **💡 Willekeurig idee** steeds verse opdrachten oplevert.
+  - **Uitgebreid Kinderrad (36 basis- + telkens 12 seizoensopdrachten):** `kidsWheelSectors` is gegroeid van 24 naar **36 vakken** (o.a. *Raketlancering-sprong*, *Piratenkapitein 2 beurten*, *Luchtgitaar-solo 15 sec.*, *Voorwerp-sprint 20 sec.*, *3-seconden-emotie*, *Onzichtbare ballon 15 sec.*, *Spiegel-challenge 15 sec.*, *Onzichtbare-doos pantomime*, *Dino-gestamp 15 sec.*, *Superhelden-standbeeld*, *Turbo-complimentenchat* en *Tongbreker-duel*); `kidsXmasWheelSectors` en `kidsSilvesterWheelSectors` zijn uitgebreid van 8 naar **12 alcoholvrije seizoensopdrachten** in DE, EN en NL, afgestemd op zowel online spelen op afstand als lokaal samen spelen.
+  - **Duidelijkere afzender & modus-uitleg:** `setupCreatorUI()` toont nu ook de bedenker (`· van <Naam>`) en `modeHintKids` / `kidsSubtitle` benadrukken zowel het spelen op meerdere apparaten op afstand als lokaal Pass & Play.
+  - **Party-ideeën volledig verwijderd:** `partyTruthIdeas` en `partyDareIdeas` zijn in alle talen uit `js/app.js` verwijderd – willekeurige ideeën bestaan nu uitsluitend nog in de Kinder- & Familiemodus.
+  - **Spelregels bijgewerkt (`regelwerk.html`):** De aantallen voor het Kinderrad (36 / 12 / 12) en de 40/40 willekeurige ideeën zijn in DE, EN en NL bijgewerkt (`datenschutz.html` is ongewijzigd gebleven).
+
+### Overig
+- Versie **2.1.17** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.17`; SW **`wop-party-v96`**.
+
+---
+
+
 ## [2.1.16] - 2026-12-13
 
 ### Functies & Verbeteringen

@@ -5,6 +5,23 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.17] - 2026-12-13
+
+### Features & Improvements
+- **Kinder- & Familienmodus deutlich spannender & für Mehrgeräte-Runden aus der Ferne optimiert (`js/app.js`, `regelwerk.html`):**
+  - **Mehr Zufalls-Ideen (`💡 Zufalls-Idee`) exklusiv im Kinder- & Familienmodus:** Die Kinder-Pools (`kidsTruthIdeas` und `kidsDareIdeas`) wurden von je 15 auf je **40 abwechslungsreiche Wahrheiten & Pflichten** in **Deutsch, Englisch und Niederländisch** ausgebaut – ideal für **Online-Lobbys über mehrere Geräte aus der Ferne** (z. B. Gegenstand-Sprints im eigenen Zimmer, Zaubersprüche, Astronautenschritte, Wetterbericht- und Sportkommentator-Challenges) bei vollem Erhalt des **lokalen Pass-&-Play-Modus** auf einem Gerät.
+  - **Wiederholungsschutz bei Zufalls-Ideen:** `fillTaskIdea()` merkt sich zuletzt gezogene Kinder-Ideen (`_recentKidsIdeaPicks`), sodass beim mehrfachen Klicken auf **💡 Zufalls-Idee** keine direkten Wiederholungen auftreten, bis der Pool durchrotiert ist.
+  - **Erweitertes Kinder-Glücksrad (36 Basis- + je 12 Saison-Aufgaben):** `kidsWheelSectors` wurde von 24 auf **36 Sektoren** erweitert (u. a. *Raketenstart-Sprung*, *Piraten-Kapitän 2 Runden*, *Luftgitarren-Solo 15 Sek.*, *Gegenstand-Sprint 20 Sek.*, *3-Sekunden-Gefühl*, *Unsichtbarer Luftballon 15 Sek.*, *Spiegel-Challenge 15 Sek.*, *Unsichtbare-Box-Pantomime*, *Dino-Stampfen 15 Sek.*, *Superhelden-Standbild*, *Turbo-Lob-Runde* und *Zungenbrecher-Duell*); `kidsXmasWheelSectors` und `kidsSilvesterWheelSectors` wuchsen von je 8 auf je **12 alkoholfreie Saison-Aufgaben** in DE, EN und NL, mit klarer Ausrichtung auf Online-Mehrgeräte-Spiel und lokales Pass & Play.
+  - **Klare Aufgaben-Zuweisung (`setupCreatorUI()`):** Im Aufgaben-Header wird zusätzlich der Ersteller (`· von <Name>`) angezeigt, und `modeHintKids` / `kidsSubtitle` beschreiben nun explizit das Zusammenspiel aus Online-Geräten aus der Ferne und lokalem Pass & Play.
+  - **Party-Zufalls-Ideen komplett entfernt:** `partyTruthIdeas` und `partyDareIdeas` wurden aus allen Sprachen in `js/app.js` restlos entfernt – Zufalls-Ideen existieren ausschließlich im Kinder- & Familienmodus.
+  - **Regelwerk aktualisiert (`regelwerk.html`):** Zahlen und Beschreibungen für das erweiterte Kinder-Glücksrad (36 / 12 / 12) und die 40/40 Zufalls-Ideen in DE, EN und NL angepasst (`datenschutz.html` blieb unverändert).
+
+### Misc
+- Version **2.1.17** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.17`; SW **`wop-party-v96`**.
+
+---
+
+
 ## [2.1.16] - 2026-12-13
 
 ### Features & Improvements
