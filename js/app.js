@@ -2500,30 +2500,6 @@ appealTitle: "⚖️ Bezwaar indienen",
                     "Fluister je volgende zin als een geheime detective!",
                     "Klap het ritme van een bekend liedje en laat de rest raden!"
                 ],
-                partyTruthIdeas: [
-                    "Wat was je gênantste date- of flirtervaring?",
-                    "Met wie uit de groep zou je als eerste op een onbewoond eiland belanden?",
-                    "Wat was de meest gedurfde beslissing in jouw leven?",
-                    "Welke eigenschap maakt iemand meteen aantrekkelijk voor jou?",
-                    "Wat heb je ooit stiekem gedaan dat niemand hier weet?",
-                    "Wat was je meest spontane avontuur ooit?",
-                    "Welk compliment hoor je het allerliefst?",
-                    "Wanneer was je voor het laatst echt verliefd?",
-                    "Welke kleine zwakke plek geef je liever niet toe?",
-                    "Wat staat bovenaan jouw bucketlist?"
-                ],
-                partyDareIdeas: [
-                    "Geef de persoon links of rechts van je een supercharmant compliment!",
-                    "Houd 15 seconden lang intens oogcontact met iemand naar keuze!",
-                    "Laat 15 seconden lang je beste partymove zien!",
-                    "Praat tot de volgende ronde met een overdreven filmtrailer-stem!",
-                    "Ruil 2 beurten een accessoire of kledingstuk (jas, pet, horloge, sjaal) met iemand!",
-                    "Doe meteen 15 nette squats!",
-                    "Stuur iemand in de lobbychat een grappig of lief emoji-berichtje!",
-                    "Vertel je slechtste grap met een totaal uitgestreken gezicht!",
-                    "Balanceer 20 seconden lang op één been!",
-                    "Neem een grote slok van je drankje en proost op iedereen!"
-                ],
             }
         };
 
