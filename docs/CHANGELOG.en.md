@@ -1,6 +1,23 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.13] - 2026-12-13
+
+### Features & Improvements
+- **12 new spicy, flirty & horny-vibe wheel tasks in all languages (`js/app.js`):**
+  - Expanded `wheelSectors` from 18 to **30 tasks**, adding 12 playful spicy/flirty dares & confessions (*Eye contact 15 sec*, *Blow-a-kiss round*, *Flirty compliment*, *Neck or collarbone trace*, *Last spicy thought*, *Lip-bite challenge*, *Flirt pick*, *Horny check*, *Slow-motion body roll*, *Seductive whisper*, *Loosen a layer*, and *Secret turn-on*) fully localized across **German, English, and Dutch**.
+
+### Bug Fixes
+- **Fixed wheel task & wheel UI localization across DE/EN/NL (`js/app.js`):**
+  - Added `resolveWheelSector()` and `findWheelSectorIndexByTitle()` so synced `lastWheelResult` payloads always render in **each player's own selected language** even after reload, reconnect, or when host and clients use different languages.
+  - Switching languages via `changeLanguage()` now immediately updates the active wheel result title/description, wheel badge (`ERGEBNIS!` / `RESULT!` / `RESULTAAT!`), ready labels (`Rad bereit!` / `Wheel ready!` / `Rad is klaar!`), and spin/next-round buttons.
+  - Added missing Dutch wheel-phase button/status translations and cleaned up mixed-language wording in seasonal/standard wheel sectors.
+
+### Misc
+- Version **2.1.13** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.13`; SW **`wop-party-v92`**.
+
+---
+
 ## [2.1.12] - 2026-12-13
 
 ### Features & Improvements

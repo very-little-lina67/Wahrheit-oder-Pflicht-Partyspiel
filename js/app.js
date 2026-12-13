@@ -604,8 +604,12 @@
                 wheelHead: "🎡 RAD-MODUS: Alle müssen handeln!",
                 wheelDesc: "Jeder hat Wahrheit/Pflicht gespielt. Jetzt wird das Schicksals-Rad für alle gedreht!",
                 wheelReady: "Rad bereit!",
+                wheelResultBadge: "ERGEBNIS!",
                 spinBtn: "Glücksrad jetzt drehen 🎡",
+                wheelSpinningBtn: "🎡 Glücksrad dreht sich automatisch...",
+                wheelRoundFinishedBtn: "🎡 Runde beendet",
                 nextRoundBtn: "➡ Weiter zur nächsten Runde!",
+                wheelNextConfirmedBtn: "✅ Bestätigt (Warte auf Mitspieler…)",
                 chatPlaceholder: "Schreibe eine Nachricht...",
                 chatSend: "Senden",
                 chatToLabel: "An:",
@@ -811,7 +815,19 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "⏱️ 30 Sek. Planke", desc: "Alle halten 30 Sekunden Unterarmstütz / Planke. Wer früher aufhört: 1 Schluck (TRINKEN)." },
                     { title: "🦵 Einbein-Stand 20 Sek.", desc: "Jeder steht 20 Sekunden auf einem Bein (Seite frei wählbar). Bei Verlust des Gleichgewichts: 1 Schluck (TRINKEN)." },
                     { title: "🔄 Plätze tauschen", desc: "Alle stehen kurz auf und setzen sich auf einen anderen Platz / tauschen die Sitzposition." },
-                    { title: "🎯 Zeigefinger-Stirn 15 Sek.", desc: "15 Sekunden lang den Zeigefinger an die Stirn halten und dabei nicht lachen – wer lacht: 1 Schluck (TRINKEN)." }
+                    { title: "🎯 Zeigefinger-Stirn 15 Sek.", desc: "15 Sekunden lang den Zeigefinger an die Stirn halten und dabei nicht lachen – wer lacht: 1 Schluck (TRINKEN)." },
+                    { title: "🔥 Blickkontakt 15 Sek.", desc: "Jeder sucht sich eine Person gegenüber (oder im Video/Blickfeld) aus und hält 15 Sekunden intensiven, verführerischen Blickkontakt ohne zu lachen. Wer zuerst wegschaut: 1 Schluck (TRINKEN)." },
+                    { title: "💋 Luftkuss-Runde", desc: "Jeder schaut die Person in der Runde an, die er gerade am attraktivsten findet, und wirft ihr einen langsamen, frechen Luftkuss zu. Wer kneift: 2 Schlucke (TRINKEN)." },
+                    { title: "🔥 Heißes Kompliment", desc: "Jeder macht einem anderen Spieler seiner Wahl mit verführerischem Blick ein ehrliches, leicht versautes oder heißes Kompliment. Verweigern: 2 Schlucke (TRINKEN)." },
+                    { title: "❤️ Nacken- oder Schlüsselbein-Kribbeln", desc: "Jeder streicht sich 15 Sekunden lang ganz langsam mit den Fingerspitzen über Hals, Nacken oder Schlüsselbein (oder lässt es einvernehmlich am Handgelenk machen). Wer lacht: 1 Schluck (TRINKEN)." },
+                    { title: "🌶️ Beichte: Letzter heißer Gedanke", desc: "Jeder verrät in einem Satz, wann er das letzte Mal richtig horny war oder was ihn sofort anmacht. Wer passen will: 2 Schlucke (TRINKEN)." },
+                    { title: "🔥 Lippenbiss-Challenge 15 Sek.", desc: "Alle beißen sich 15 Sekunden lang langsam auf die Unterlippe und setzen ihren besten „Ich will dich“-Blick auf. Wer zuerst grinst oder lacht: 1 Schluck (TRINKEN)." },
+                    { title: "💘 Flirt-Voting", desc: "Bei 3 zeigen alle gleichzeitig auf die Person in der Runde, mit der sie heute Abend am ehesten flirten oder knutschen würden. Wer getroffen wird, nimmt 1 Schluck (TRINKEN)." },
+                    { title: "🔥 [TRINKEN] Horny-Check", desc: "TRINKEN: Alle, deren Horny-Level im Spieler-Status (oder in echt!) über 30 % liegt, trinken 2 Schlucke – alle anderen nehmen 1 Schluck." },
+                    { title: "💃 Slow-Motion Body-Roll 15 Sek.", desc: "Alle stehen auf (oder lehnen sich vor) und machen 15 Sekunden lang eine langsame, übertrieben sexy Hüft-/Körperwelle. Wer sich drückt: 2 Schlucke (TRINKEN)." },
+                    { title: "🔥 Verführerisches Flüstern", desc: "Jeder flüstert mit seiner tiefsten oder sanftesten Stimme einen frechen Satz (z. B. „Komm noch ein Stück näher…“) ins Mikro oder dem Nachbarn zu. Kneifen: 1 Schluck (TRINKEN)." },
+                    { title: "👙 Kleidungsstück lockern (Harmlos)", desc: "Alle öffnen einen Knopf, legen Uhr/Pullover/Jacke/Socken ab oder lassen die Haare offen fallen. Wer nichts ablegt oder verweigert: 1 Schluck (TRINKEN)." },
+                    { title: "🔥 [TRINKEN] Geheime Schwäche", desc: "TRINKEN: Jeder nennt eine Sache, die ihn sofort schwach werden lässt (z. B. tiefe Stimme, Nackenküsse, Blickkontakt) – oder trinkt stattdessen 2 große Schlucke." }
                 ],
                 xmasWheelSectors: [
                     { title: "🎄 [TRINKEN] Glühwein-Schluck", desc: "TRINKEN: Alle nehmen einen großen Schluck – wer keinen Glühwein hat, nimmt sein eigenes Getränk." },
@@ -829,7 +845,7 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "❄️ Schneesturm-Schweigen", desc: "2 Runden lang möglichst leise und „eingefroren“ – keine lauten Geräusche." },
                     { title: "🍻 [TRINKEN] Weihnachts-Prosit", desc: "TRINKEN: Alle stoßen an und trinken gemeinsam einen normalen Schluck – „Frohe Weihnachten!“." },
                     { title: "🍻 [TRINKEN] Doppel-Glühwein", desc: "TRINKEN: Jeder vergibt 2 Schlucke an eine andere Person – die muss trinken." },
-                    { title: "💧 [TRINKEN] Wasser-Ersatz Xmas", desc: "TRINKEN: Wer kein alkoholisches Getränk hat, trinkt ein Glas Wasser auf Ex." },
+                    { title: "💧 [TRINKEN] Weihnachts-Wasser-Ersatz", desc: "TRINKEN: Wer kein alkoholisches Getränk hat, trinkt ein Glas Wasser auf Ex." },
                     { title: "⏱️ 12 Kniebeugen (Advent)", desc: "Alle machen sofort 12 Kniebeugen (wie die 12 Tage Weihnachten)." },
                     { title: "🦵 Einbein-Engel 15 Sek.", desc: "15 Sekunden auf einem Bein stehen (Engel-Pose). Gleichgewicht verloren: 1 Schluck (TRINKEN)." }
                 ],
@@ -844,7 +860,7 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "💧 [TRINKEN] Mitternachts-Wasser", desc: "TRINKEN: Wer kein alkoholisches Getränk hat, trinkt ein Glas Wasser auf Ex." },
                     { title: "🎊 Glücksbringer-Tausch", desc: "Alle tauschen die Sitzplätze oder drehen sich einmal im Kreis. Langsamster: 1 Schluck (TRINKEN)." },
                     { title: "🧨 Raketen-Start 15 Sek.", desc: "Alle gehen in die Hocke und springen nach 5 Sekunden wie eine Rakete hoch. Spätzünder: 1 Schluck." },
-                    { title: "🍸 Party-Drink Schwache Hand", desc: "TRINKEN: Alle nehmen in dieser Runde ihren nächsten Schluck nur mit der schwächeren Hand." },
+                    { title: "🍸 [TRINKEN] Silvester-Drink (schwache Hand)", desc: "TRINKEN: Alle nehmen in dieser Runde ihren nächsten Schluck nur mit der schwächeren Hand." },
                     { title: "🪩 Neujahrs-Pose 20 Sek.", desc: "Alle halten 20 Sekunden lang ihre beste Party-Pose eingefroren. Wer wackelt: 1 Schluck (TRINKEN)." }
                 ],
 
@@ -1221,8 +1237,12 @@ appealTitle: "⚖️ Einspruch einlegen",
                 wheelHead: "🎡 WHEEL MODE: Everyone acts!",
                 wheelDesc: "Everyone played truth or dare. Now the wheel spins for everyone!",
                 wheelReady: "Wheel ready!",
+                wheelResultBadge: "RESULT!",
                 spinBtn: "Spin the wheel now 🎡",
+                wheelSpinningBtn: "🎡 Wheel spinning automatically...",
+                wheelRoundFinishedBtn: "🎡 Round finished",
                 nextRoundBtn: "➡️ Next Round!",
+                wheelNextConfirmedBtn: "✅ Confirmed (Waiting for players…)",
                 chatPlaceholder: "Type a message...",
                 chatSend: "Send",
                 chatToLabel: "To:",
@@ -1427,7 +1447,19 @@ appealTitle: "⚖️ File an appeal",
                     { title: "⏱️ 30 sec plank", desc: "Everyone holds a forearm plank for 30 seconds. Stop early: 1 sip (DRINK)." },
                     { title: "🦵 One-leg stand 20 sec", desc: "Everyone stands on one leg for 20 seconds (side of choice). Lose balance: 1 sip (DRINK)." },
                     { title: "🔄 Swap seats", desc: "Everyone stands up briefly and switches to a different seat/position." },
-                    { title: "🎯 Finger-to-forehead 15 sec", desc: "Hold your index finger to your forehead for 15 seconds without laughing – if you laugh: 1 sip (DRINK)." }
+                    { title: "🎯 Finger-to-forehead 15 sec", desc: "Hold your index finger to your forehead for 15 seconds without laughing – if you laugh: 1 sip (DRINK)." },
+                    { title: "🔥 Eye contact 15 sec", desc: "Everyone picks someone across from them (or on screen) and holds intense, seductive eye contact for 15 seconds without laughing. First to look away: 1 sip (DRINK)." },
+                    { title: "💋 Blow-a-kiss round", desc: "Everyone looks at the person they find most attractive right now and blows them a slow, cheeky kiss. Chicken out: 2 sips (DRINK)." },
+                    { title: "🔥 Flirty compliment", desc: "Everyone gives another player of their choice a genuine, slightly spicy/flirty compliment with a seductive look. Refuse: 2 sips (DRINK)." },
+                    { title: "❤️ Neck or collarbone trace 15 sec", desc: "Everyone slowly traces their fingertips along their own neck or collarbone for 15 seconds (or lets a consenting neighbor trace their wrist). Anyone who laughs: 1 sip (DRINK)." },
+                    { title: "🌶️ Confession: Last spicy thought", desc: "Everyone shares in one sentence the last time they felt super horny or what instantly turns them on. Want to skip: 2 sips (DRINK)." },
+                    { title: "🔥 Lip-bite challenge 15 sec", desc: "Everyone slowly bites their lower lip for 15 seconds and gives their best “I want you” look. First to grin or laugh: 1 sip (DRINK)." },
+                    { title: "💘 Flirt pick", desc: "On 3, everyone points at the player in the group they would most likely flirt or make out with tonight. Everyone pointed at takes 1 sip (DRINK)." },
+                    { title: "🔥 [DRINK] Horny check", desc: "DRINK: Everyone whose Horny Level in the status panel (or in real life!) is over 30% takes 2 sips – everyone else takes 1 sip." },
+                    { title: "💃 Slow-motion body roll 15 sec", desc: "Everyone stands up (or leans forward) and does a slow, exaggeratedly sexy 15-second body roll. Skip it: 2 sips (DRINK)." },
+                    { title: "🔥 Seductive whisper", desc: "Everyone whispers a cheeky, flirty line (e.g. “Come a little closer…”) into the mic or to their neighbor in their softest or deepest voice. Skip: 1 sip (DRINK)." },
+                    { title: "👙 Loosen a layer (Harmless)", desc: "Everyone unbuttons one button, takes off a jacket/sweater/watch/sock, or lets their hair down. Nothing to take off or refuse: 1 sip (DRINK)." },
+                    { title: "🔥 [DRINK] Secret turn-on", desc: "DRINK: Everyone names one thing that instantly makes them weak in the knees (e.g. a deep voice, neck kisses, eye contact) – or takes 2 big sips instead." }
                 ],
                 xmasWheelSectors: [
                     { title: "🎄 [DRINK] Mulled-wine sip", desc: "DRINK: Everyone takes a big sip – if you have no mulled wine, use your own drink." },
@@ -1847,8 +1879,12 @@ appealTitle: "⚖️ File an appeal",
                 wheelHead: "🎡 RADMODUS: Iedereen speelt!",
                 wheelDesc: "Iedereen heeft waarheid of opdracht gespeeld. Nu draait het rad voor iedereen!",
                 wheelReady: "Rad is klaar!",
+                wheelResultBadge: "RESULTAAT!",
                 spinBtn: "Draai nu het rad 🎡",
+                wheelSpinningBtn: "🎡 Het rad draait automatisch...",
+                wheelRoundFinishedBtn: "🎡 Ronde afgelopen",
                 nextRoundBtn: "➡️ Volgende ronde!",
+                wheelNextConfirmedBtn: "✅ Bevestigd (Wachten op spelers…)",
                 chatPlaceholder: "Typ een bericht...",
                 chatSend: "Sturen",
                 chatToLabel: "Aan:",
@@ -2034,13 +2070,44 @@ appealTitle: "⚖️ Bezwaar indienen",
                 alcoholShort: "Alcohol",
                 thirstShort: "Dorst",
                 energyShort: "Moe",
-                wheelSectors: [{"title":"🍻 [DRINKEN] 500 ml in één teug","desc":"DRINKEN: Iedereen drinkt meteen ca. 500 ml (een halve liter) van zijn drankje – bij voorkeur in één teug."},{"title":"🍻 [DRINKEN] Grote slok","desc":"DRINKEN: Iedereen neemt meteen één duidelijk grote slok (minstens 3 seconden aan het glas)."},{"title":"🍻 [DRINKEN] 2 slokken geven","desc":"DRINKEN: Iedereen kiest iemand anders en geeft 2 slokken – die persoon moet drinken."},{"title":"💧 [DRINKEN] Glas water leeg","desc":"DRINKEN: Iedereen drinkt een vol glas water (of non-alcoholisch) zo zonder pauze mogelijk leeg."},{"title":"💧 [DRINKEN] Water-vervanging","desc":"DRINKEN: Wie geen alcoholisch drankje heeft, drinkt in plaats daarvan een glas water leeg."},{"title":"🍻 [DRINKEN] Proost-ronde","desc":"DRINKEN: Iedereen stoot aan en neemt samen één normale slok."},{"title":"🍻 [DRINKEN] Zwakke-hand-slok","desc":"DRINKEN: Iedereen neemt een slok alleen met de niet-dominante hand."},{"title":"🚫 Toiletverbod 3 rondes","desc":"Niemand mag de komende 3 radrondes / beurten naar het toilet. (Blijf fair – bij echte nood de lek-knop.)"},{"title":"🤫 2 beurten stilte","desc":"Niemand mag de komende 2 spelersbeurten praten. Alleen knikken/gebaren."},{"title":"🤫 2 beurten stil","desc":"Geen harde geluiden, geen hard lachen – blijf zo stil mogelijk 2 beurten."},{"title":"⚡ Blaasdruk 30 sec.","desc":"Iedereen legt 30 seconden de platte hand op de onderbuik en drukt licht – blijf stil staan of zitten."},{"title":"⚡ Blaasdruk 45 sec.","desc":"Zelfde als blaasdruk, maar 45 seconden. Stop je eerder: neem één slok (DRINKEN)."},{"title":"⏱️ Huppelen 30 seconden","desc":"Iedereen huppelt 30 seconden op de plaats (kleine huppels zijn oké)."},{"title":"🏋️ 15 squats","desc":"Iedereen doet meteen 15 langzame, nette squats."},{"title":"⏱️ 30 sec plank","desc":"Iedereen houdt 30 seconden een onderarmplank. Stop je eerder: 1 slok (DRINKEN)."},{"title":"🦵 Eénbeenstand 20 sec.","desc":"Iedereen staat 20 seconden op één been (kant naar keuze). Evenwicht verliezen: 1 slok (DRINKEN)."},{"title":"🔄 Plaatsen wisselen","desc":"Iedereen staat kort op en wisselt van stoel/positie."},{"title":"🎯 Vinger-op-voorhoofd 15 sec.","desc":"Houd 15 seconden je wijsvinger op je voorhoofd zonder te lachen – wie lacht: 1 slok (DRINKEN)."}],
+                wheelSectors: [
+                    {"title":"🍻 [DRINKEN] 500 ml in één teug","desc":"DRINKEN: Iedereen drinkt meteen ca. 500 ml (een halve liter) van zijn drankje – bij voorkeur in één teug."},
+                    {"title":"🍻 [DRINKEN] Grote slok","desc":"DRINKEN: Iedereen neemt meteen één duidelijk grote slok (minstens 3 seconden aan het glas)."},
+                    {"title":"🍻 [DRINKEN] 2 slokken geven","desc":"DRINKEN: Iedereen kiest iemand anders en geeft 2 slokken – die persoon moet drinken."},
+                    {"title":"💧 [DRINKEN] Glas water leeg","desc":"DRINKEN: Iedereen drinkt een vol glas water (of non-alcoholisch) zo zonder pauze mogelijk leeg."},
+                    {"title":"💧 [DRINKEN] Water-vervanging","desc":"DRINKEN: Wie geen alcoholisch drankje heeft, drinkt in plaats daarvan een glas water leeg."},
+                    {"title":"🍻 [DRINKEN] Proost-ronde","desc":"DRINKEN: Iedereen stoot aan en neemt samen één normale slok."},
+                    {"title":"🍻 [DRINKEN] Zwakke-hand-slok","desc":"DRINKEN: Iedereen neemt een slok alleen met de niet-dominante hand."},
+                    {"title":"🚫 Toiletverbod 3 rondes","desc":"Niemand mag de komende 3 radrondes / beurten naar het toilet. (Blijf fair – bij echte nood de lek-knop.)"},
+                    {"title":"🤫 2 beurten stilte","desc":"Niemand mag de komende 2 spelersbeurten praten. Alleen knikken/gebaren."},
+                    {"title":"🤫 2 beurten stil","desc":"Geen harde geluiden, geen hard lachen – blijf zo stil mogelijk 2 beurten."},
+                    {"title":"⚡ Blaasdruk 30 sec.","desc":"Iedereen legt 30 seconden de platte hand op de onderbuik en drukt licht – blijf stil staan of zitten."},
+                    {"title":"⚡ Blaasdruk 45 sec.","desc":"Zelfde als blaasdruk, maar 45 seconden. Stop je eerder: neem één slok (DRINKEN)."},
+                    {"title":"⏱️ Huppelen 30 seconden","desc":"Iedereen huppelt 30 seconden op de plaats (kleine huppels zijn oké)."},
+                    {"title":"🏋️ 15 kniebuigingen (squats)","desc":"Iedereen doet meteen 15 langzame, nette kniebuigingen."},
+                    {"title":"⏱️ 30 sec plank","desc":"Iedereen houdt 30 seconden een onderarmplank vol. Stop je eerder: 1 slok (DRINKEN)."},
+                    {"title":"🦵 Eénbeenstand 20 sec.","desc":"Iedereen staat 20 seconden op één been (kant naar keuze). Evenwicht verliezen: 1 slok (DRINKEN)."},
+                    {"title":"🔄 Plaatsen wisselen","desc":"Iedereen staat kort op en wisselt van stoel/positie."},
+                    {"title":"🎯 Vinger-op-voorhoofd 15 sec.","desc":"Houd 15 seconden je wijsvinger op je voorhoofd zonder te lachen – wie lacht: 1 slok (DRINKEN)."},
+                    {"title":"🔥 Oogcontact 15 sec.","desc":"Iedereen kiest iemand tegenover zich (of in beeld) en houdt 15 seconden intens, verleidelijk oogcontact zonder te lachen. Wie het eerst wegkijkt: 1 slok (DRINKEN)."},
+                    {"title":"💋 Handkus-ronde","desc":"Iedereen kijkt naar de persoon die hij/zij nu het aantrekkelijkst vindt en geeft een langzame, ondeugende handkus. Durf je niet: 2 slokken (DRINKEN)."},
+                    {"title":"🔥 Spannend compliment","desc":"Iedereen geeft een andere speler naar keuze met een verleidelijke blik een oprecht, licht pikant of flirterig compliment. Weigeren: 2 slokken (DRINKEN)."},
+                    {"title":"❤️ Nek- of sleutelbeen-kriebel","desc":"Iedereen strijkt 15 seconden lang heel langzaam met de vingertoppen over eigen nek of sleutelbeen (of laat dit met instemming op de pols doen). Wie lacht: 1 slok (DRINKEN)."},
+                    {"title":"🌶️ Bekentenis: Laatste hete gedachte","desc":"Iedereen vertelt in één zin wanneer hij/zij zich voor het laatst echt geil voelde of wat hem/haar meteen opwindt. Overslaan: 2 slokken (DRINKEN)."},
+                    {"title":"🔥 Lipbijt-challenge 15 sec.","desc":"Iedereen bijt 15 seconden langzaam op de onderlip en zet zijn beste ‘ik wil jou’-blik op. Wie het eerst grijnst of lacht: 1 slok (DRINKEN)."},
+                    {"title":"💘 Flirt-keuze","desc":"Op 3 wijst iedereen tegelijk naar de speler in de groep met wie hij/zij vanavond het liefst zou flirten of zoenen. Iedereen naar wie gewezen wordt neemt 1 slok (DRINKEN)."},
+                    {"title":"🔥 [DRINKEN] Geilheids-check","desc":"DRINKEN: Iedereen bij wie het geilheidsniveau in de spelerstatus (of in het echt!) boven de 30% ligt, neemt 2 slokken – alle anderen nemen 1 slok."},
+                    {"title":"💃 Slow-motion body-roll 15 sec.","desc":"Iedereen gaat staan (of leunt naar voren) en maakt 15 seconden lang een langzame, overdreven sexy heup- of lichaamsgolf. Overslaan: 2 slokken (DRINKEN)."},
+                    {"title":"🔥 Verleidelijk fluisteren","desc":"Iedereen fluistert met zijn zachtste of diepste stem een ondeugend zinnetje (bijv. ‘Kom nog iets dichterbij…’) in de microfoon of naar zijn buurman/buurvrouw. Durf je niet: 1 slok (DRINKEN)."},
+                    {"title":"👙 Kledingstuk iets losser (Onschuldig)","desc":"Iedereen maakt één knoopje los, doet een jas/trui/horloge/sok uit of laat het haar loshangen. Niets om uit te doen of weigeren: 1 slok (DRINKEN)."},
+                    {"title":"🔥 [DRINKEN] Geheime zwakke plek","desc":"DRINKEN: Iedereen noemt één ding waar hij/zij meteen zwak van wordt (bijv. een diepe stem, nekzoenen, oogcontact) – of neemt in plaats daarvan 2 grote slokken."}
+                ],
                 xmasWheelSectors: [
                     {"title":"🎄 [DRINKEN] Glühwein-slok","desc":"DRINKEN: Iedereen neemt een grote slok – wie geen glühwein heeft, neemt zijn eigen drankje."},
                     {"title":"🎅 Ho-Ho-Ho ronde","desc":"Iedereen zegt luid en overdreven „Ho-Ho-Ho!“ en neemt daarna één slok (DRINKEN)."},
                     {"title":"🦌 Rendier-huppel 20 sec.","desc":"Iedereen huppelt 20 seconden als rendieren (handen als gewei). Stop je eerder: 1 slok (DRINKEN)."},
                     {"title":"🎁 Cadeau-wissel","desc":"Iedereen wijst iemand anders aan en „geeft“ een slok cadeau – die persoon drinkt (DRINKEN)."},
-                    {"title":"🍪 Koekje-pantomime","desc":"Iedereen mimt 15 seconden koekjes eten – wie lacht: 1 slok (DRINKEN)."},
+                    {"title":"🍪 Koekje-pantomime","desc":"Iedereen beeldt 15 seconden lang uit hoe je koekjes eet – wie lacht: 1 slok (DRINKEN)."},
                     {"title":"❄️ Sneeuwbal-gebaar","desc":"Iedereen gooit 10 seconden denkbeeldige sneeuwballen. Daarna samen een proost-slok."},
                     {"title":"🔔 Bel-klappen","desc":"Iedereen klapt 15 seconden in belritme. Verkeerd ritme: 1 slok (DRINKEN)."},
                     {"title":"🌟 Ster-houding 15 sec.","desc":"Iedereen staat 15 seconden met gespreide armen (ster). Armen zakken: 1 slok (DRINKEN)."},
@@ -2051,9 +2118,9 @@ appealTitle: "⚖️ Bezwaar indienen",
                     {"title":"❄️ Sneeuwstorm-stilte","desc":"Blijf 2 beurten zo stil en „bevroren“ mogelijk – geen harde geluiden."},
                     {"title":"🍻 [DRINKEN] Kerst-proost","desc":"DRINKEN: Iedereen stoot aan en neemt samen één normale slok – „Vrolijk kerstfeest!“."},
                     {"title":"🍻 [DRINKEN] Dubbele glühwein","desc":"DRINKEN: Iedereen geeft 2 slokken aan iemand anders – die moet drinken."},
-                    {"title":"💧 [DRINKEN] Water-vervanging Xmas","desc":"DRINKEN: Wie geen alcoholisch drankje heeft, drinkt een glas water leeg."},
-                    {"title":"⏱️ 12 squats (Advent)","desc":"Iedereen doet meteen 12 squats (zoals de 12 dagen van Kerst)."},
-                    {"title":"🦵 Éénbeen-engel 15 sec.","desc":"15 seconden op één been staan (engel-houding). Evenwicht verliezen: 1 slok (DRINKEN)."}
+                    {"title":"💧 [DRINKEN] Kerst-watervervanging","desc":"DRINKEN: Wie geen alcoholisch drankje heeft, drinkt een glas water leeg."},
+                    {"title":"⏱️ 12 kniebuigingen (Advent)","desc":"Iedereen doet meteen 12 kniebuigingen (zoals de 12 dagen van Kerst)."},
+                    {"title":"🦵 Eénbeen-engel 15 sec.","desc":"15 seconden op één been staan (engel-houding). Evenwicht verliezen: 1 slok (DRINKEN)."}
                 ],
                 silvesterWheelSectors: [
                     {"title":"🥂 [DRINKEN] Oud & Nieuw-proost","desc":"DRINKEN: Iedereen proost samen op het nieuwe jaar en neemt één grote slok!"},
@@ -2062,11 +2129,11 @@ appealTitle: "⚖️ Bezwaar indienen",
                     {"title":"🎇 Sterretjes-zwaai 15 sec.","desc":"Iedereen zwaait 15 seconden als met sterretjes door de lucht. Eerder stoppen: 1 slok (DRINKEN)."},
                     {"title":"🎉 Confetti-sprong 20 sec.","desc":"Iedereen huppelt 20 seconden als onder een confettiregen. Eerder stoppen: 1 slok (DRINKEN)."},
                     {"title":"🕛 Middernacht-stilte","desc":"2 beurten lang stil zijn zoals vlak voor middernacht – alleen gebaren toegestaan."},
-                    {"title":"🥂 [DRINKEN] Dubbele toast 2027","desc":"DRINKEN: Iedereen geeft 2 slokken aan iemand anders – die persoon moet drinken."},
+                    {"title":"🥂 [DRINKEN] Dubbele proost 2027","desc":"DRINKEN: Iedereen geeft 2 slokken aan iemand anders – die persoon moet drinken."},
                     {"title":"💧 [DRINKEN] Middernacht-water","desc":"DRINKEN: Wie geen alcoholisch drankje heeft, drinkt een glas water leeg."},
                     {"title":"🎊 Geluksbrenger-wissel","desc":"Iedereen wisselt van plek of draait één rondje. Langzaamste persoon: 1 slok (DRINKEN)."},
                     {"title":"🧨 Vuurpijl-start 15 sec.","desc":"Iedereen hurkt en springt na 5 seconden als een vuurpijl omhoog. Laatste: 1 slok."},
-                    {"title":"🍸 Zwakke-hand-slok","desc":"DRINKEN: Iedereen neemt de volgende slok deze ronde alleen met de niet-dominante hand."},
+                    {"title":"🍸 [DRINKEN] Oud & Nieuw-slok (zwakke hand)","desc":"DRINKEN: Iedereen neemt de volgende slok deze ronde alleen met de niet-dominante hand."},
                     {"title":"🪩 Nieuwjaars-pose 20 sec.","desc":"Iedereen houdt 20 seconden lang zijn beste feestpose stil vast. Bewegen: 1 slok (DRINKEN)."}
                 ],
 
@@ -2692,15 +2759,33 @@ appealTitle: "⚖️ Bezwaar indienen",
             const wheelHead = document.getElementById("ui-wheel-head"); if (wheelHead) wheelHead.innerText = t.wheelHead;
             const wheelDesc = document.getElementById("ui-wheel-desc"); if (wheelDesc) wheelDesc.innerText = t.wheelDesc;
             const wheelCont = document.getElementById("wheel-container");
-            if (wheelCont && (wheelCont.innerText === "Rad bereit!" || wheelCont.innerText === "Wheel ready!")) {
-                wheelCont.innerText = t.wheelReady;
+            const spinBtn = document.getElementById("spin-btn");
+            if (gamePhase === "wheel" && lastWheelResult) {
+                if (wheelCont) wheelCont.innerText = t.wheelResultBadge || "RESULT!";
+                const resolvedWheel = resolveWheelSector(lastWheelResult.sectorIndex, lastWheelResult);
+                const wheelTitleEl = document.getElementById("wheel-action-title");
+                const wheelDescEl = document.getElementById("wheel-action-desc");
+                if (wheelTitleEl) wheelTitleEl.innerText = resolvedWheel.title || "";
+                if (wheelDescEl) wheelDescEl.innerText = resolvedWheel.desc || "";
+                if (spinBtn) spinBtn.innerText = t.wheelRoundFinishedBtn || "🎡 Round finished";
+            } else {
+                if (wheelCont) {
+                    const txt = (wheelCont.innerText || "").trim();
+                    if (gamePhase !== "wheel" || !txt || txt === "Rad bereit!" || txt === "Wheel ready!" || txt === "Rad is klaar!") {
+                        wheelCont.innerText = t.wheelReady;
+                    }
+                }
+                if (spinBtn) {
+                    spinBtn.innerText = (gamePhase === "wheel" && spinBtn.disabled)
+                        ? (t.wheelSpinningBtn || "🎡 Wheel spinning automatically...")
+                        : t.spinBtn;
+                }
             }
-            const spinBtn = document.getElementById("spin-btn"); if (spinBtn) spinBtn.innerText = t.spinBtn;
             const nextRoundBtn = document.getElementById("next-round-btn");
             if (nextRoundBtn) {
                 const hasUnvoted = getNextControllableUnvotedName(nextRoundVotedPlayers);
                 if (!hasUnvoted && nextRoundVotedPlayers.length > 0) {
-                    nextRoundBtn.innerText = currentLang === 'de' ? "✅ Bestätigt (Warte auf Mitspieler…)" : "✅ Confirmed (Waiting for players…)";
+                    nextRoundBtn.innerText = t.wheelNextConfirmedBtn || "✅ Confirmed (Waiting for players…)";
                 } else {
                     nextRoundBtn.innerText = t.nextRoundBtn;
                 }
@@ -12323,34 +12408,36 @@ function openAdminApplyModal() {
                         updateWopTurn();
                     }
                 } else if (phase === "wheel") {
+                    const wt = translations[currentLang] || translations.de;
                     document.getElementById("woP-phase")?.classList.add("hidden");
                     document.getElementById("wheel-phase")?.classList.remove("hidden");
                     const spinBtn = document.getElementById("spin-btn");
                     const wheel = document.getElementById("wheel-container");
                     const resultBox = document.getElementById("wheel-result-box");
                     if (lastWheelResult) {
+                        const resolvedWheel = resolveWheelSector(lastWheelResult.sectorIndex, lastWheelResult);
                         if (wheel) {
                             const rot = Number(lastWheelResult.rotation != null ? lastWheelResult.rotation : currentRotation) || 0;
                             wheel.style.transform = `rotate(-${rot}deg)`;
-                            wheel.innerText = currentLang === 'de' ? "ERGEBNIS!" : "RESULT!";
+                            wheel.innerText = wt.wheelResultBadge || "RESULT!";
                         }
                         const titleEl = document.getElementById("wheel-action-title");
                         const descEl = document.getElementById("wheel-action-desc");
-                        if (titleEl) titleEl.innerText = String(lastWheelResult.title || "");
-                        if (descEl) descEl.innerText = String(lastWheelResult.desc || "");
+                        if (titleEl) titleEl.innerText = resolvedWheel.title || "";
+                        if (descEl) descEl.innerText = resolvedWheel.desc || "";
                         if (resultBox) resultBox.classList.remove("hidden");
                         if (spinBtn) {
                             spinBtn.disabled = true;
-                            spinBtn.innerText = currentLang === 'de' ? "🎡 Runde beendet" : "🎡 Round finished";
+                            spinBtn.innerText = wt.wheelRoundFinishedBtn || "🎡 Round finished";
                         }
                         const nextRoundBtn = document.getElementById("next-round-btn");
                         if (nextRoundBtn) {
                             const hasUnvoted = getNextControllableUnvotedName(nextRoundVotedPlayers);
                             nextRoundBtn.disabled = isSpectator || !hasUnvoted;
                             if (!hasUnvoted && nextRoundVotedPlayers.length > 0) {
-                                nextRoundBtn.innerText = currentLang === 'de' ? "✅ Bestätigt (Warte auf Mitspieler…)" : "✅ Confirmed (Waiting for players…)";
+                                nextRoundBtn.innerText = wt.wheelNextConfirmedBtn || "✅ Confirmed (Waiting for players…)";
                             } else {
-                                nextRoundBtn.innerText = currentLang === 'de' ? "➡️ Nächste Runde!" : "➡️ Next Round!";
+                                nextRoundBtn.innerText = wt.nextRoundBtn || "➡️ Next Round!";
                             }
                         }
                         const countEl = document.getElementById("round-votes-count");
@@ -12359,10 +12446,11 @@ function openAdminApplyModal() {
                         if (countEl) countEl.innerText = String((nextRoundVotedPlayers || []).length);
                         if (totalEl) totalEl.innerText = String(activeCount);
                     } else {
+                        if (wheel) wheel.innerText = wt.wheelReady || "Rad bereit!";
                         if (resultBox) resultBox.classList.add("hidden");
                         if (spinBtn) {
                             spinBtn.disabled = true;
-                            spinBtn.innerText = currentLang === 'de' ? "🎡 Glücksrad dreht sich automatisch..." : "🎡 Wheel spinning automatically...";
+                            spinBtn.innerText = wt.wheelSpinningBtn || "🎡 Wheel spinning automatically...";
                         }
                         if (isHost && !window.__wheelSpinScheduled) {
                             window.__wheelSpinScheduled = true;
@@ -13460,10 +13548,11 @@ function resetSessionStats() {
                 gamePhase = "wheel";
                 document.getElementById("woP-phase").classList.add("hidden");
                 document.getElementById("wheel-phase").classList.remove("hidden");
+                const wt = translations[currentLang] || translations.de;
                 const spinBtn = document.getElementById("spin-btn");
                 if (spinBtn) {
                     spinBtn.disabled = true;
-                    spinBtn.innerText = currentLang === 'de' ? "🎡 Glücksrad dreht sich automatisch..." : "🎡 Wheel spinning automatically...";
+                    spinBtn.innerText = wt.wheelSpinningBtn || "🎡 Wheel spinning automatically...";
                 }
                 const wheelResult = document.getElementById("wheel-result-box");
                 if (wheelResult) wheelResult.classList.add("hidden");
@@ -14740,13 +14829,51 @@ function resetSessionStats() {
             return base;
         }
 
+        function findWheelSectorIndexByTitle(title) {
+            const clean = String(title || "").trim();
+            if (!clean) return -1;
+            const langs = ["de", "en", "nl"];
+            for (const l of langs) {
+                const lt = translations[l];
+                if (!lt) continue;
+                let pool = Array.isArray(lt.wheelSectors) ? lt.wheelSectors.slice() : [];
+                if (typeof isChristmasDefaultSeason === "function" && isChristmasDefaultSeason() && Array.isArray(lt.xmasWheelSectors)) {
+                    pool = pool.concat(lt.xmasWheelSectors);
+                }
+                if (typeof isSilvesterSeason === "function" && isSilvesterSeason() && Array.isArray(lt.silvesterWheelSectors)) {
+                    pool = pool.concat(lt.silvesterWheelSectors);
+                }
+                const idx = pool.findIndex(item => item && String(item.title || "").trim() === clean);
+                if (idx >= 0) return idx;
+            }
+            return -1;
+        }
+
+        function resolveWheelSector(sectorIndex, fallbackResult) {
+            const sectors = getActiveWheelSectors();
+            let idx = Number(sectorIndex);
+            if (!Number.isInteger(idx) || idx < 0 || idx >= sectors.length) {
+                if (fallbackResult && fallbackResult.title) {
+                    idx = findWheelSectorIndexByTitle(fallbackResult.title);
+                }
+            }
+            if (Number.isInteger(idx) && idx >= 0 && idx < sectors.length && sectors[idx]) {
+                return sectors[idx];
+            }
+            if (fallbackResult && (fallbackResult.title || fallbackResult.desc)) {
+                return { title: String(fallbackResult.title || ""), desc: String(fallbackResult.desc || "") };
+            }
+            return sectors[0] || { title: "", desc: "" };
+        }
+
         function spinWheel() {
             if (isSpectator) return;
             window.__wheelSpinScheduled = false;
+            const wt = translations[currentLang] || translations.de;
             const button = document.getElementById("spin-btn");
             if (button) {
                 button.disabled = true;
-                button.innerText = currentLang === 'de' ? "🎡 Glücksrad dreht sich automatisch..." : "🎡 Wheel spinning automatically...";
+                button.innerText = wt.wheelSpinningBtn || "🎡 Wheel spinning automatically...";
             }
 
             let sectors = getActiveWheelSectors();
@@ -14758,28 +14885,29 @@ function resetSessionStats() {
         function runWheelAnimation(sectorIndex, rotationVal) {
             window.__wheelSpinScheduled = false;
             const spinLobbyCode = activeLobbyCode;
+            const wt = translations[currentLang] || translations.de;
             const spinBtn = document.getElementById("spin-btn");
             if (spinBtn) {
                 spinBtn.disabled = true;
-                spinBtn.innerText = currentLang === 'de' ? "🎡 Glücksrad dreht sich automatisch..." : "🎡 Wheel spinning automatically...";
+                spinBtn.innerText = wt.wheelSpinningBtn || "🎡 Wheel spinning automatically...";
             }
             let wheel = document.getElementById("wheel-container");
             wheel.style.transform = `rotate(-${rotationVal}deg)`;
             setTimeout(() => {
                 if (!activeLobbyCode || activeLobbyCode !== spinLobbyCode || gamePhase !== "wheel") return;
+                const liveT = translations[currentLang] || translations.de;
                 if (spinBtn) {
                     spinBtn.disabled = true;
-                    spinBtn.innerText = currentLang === 'de' ? "🎡 Runde beendet" : "🎡 Round finished";
+                    spinBtn.innerText = liveT.wheelRoundFinishedBtn || "🎡 Round finished";
                 }
-                const sectors = getActiveWheelSectors();
-                const selected = sectors[sectorIndex] || sectors[0] || { title: "", desc: "" };
+                const selected = resolveWheelSector(sectorIndex, null);
                 lastWheelResult = {
                     sectorIndex,
                     title: selected.title || "",
                     desc: selected.desc || "",
                     rotation: Number(rotationVal) || 0
                 };
-                wheel.innerText = (currentLang === 'de' ? "ERGEBNIS!" : "RESULT!");
+                wheel.innerText = liveT.wheelResultBadge || "RESULT!";
                 document.getElementById("wheel-action-title").innerText = selected.title || "";
                 document.getElementById("wheel-action-desc").innerText = selected.desc || "";
                 document.getElementById("wheel-result-box").classList.remove("hidden");
@@ -14788,9 +14916,9 @@ function resetSessionStats() {
                     const hasUnvoted = getNextControllableUnvotedName(nextRoundVotedPlayers);
                     nextRoundBtn.disabled = isSpectator || !hasUnvoted;
                     if (!hasUnvoted && nextRoundVotedPlayers.length > 0) {
-                        nextRoundBtn.innerText = currentLang === 'de' ? "✅ Bestätigt (Warte auf Mitspieler…)" : "✅ Confirmed (Waiting for players…)";
+                        nextRoundBtn.innerText = liveT.wheelNextConfirmedBtn || "✅ Confirmed (Waiting for players…)";
                     } else {
-                        nextRoundBtn.innerText = currentLang === 'de' ? "➡️ Nächste Runde!" : "➡️ Next Round!";
+                        nextRoundBtn.innerText = liveT.nextRoundBtn || "➡️ Next Round!";
                     }
                 }
                 const countEl = document.getElementById("round-votes-count");
@@ -14844,12 +14972,13 @@ function resetSessionStats() {
 
             const nrb = document.getElementById("next-round-btn");
             if (nrb && !isSpectator) {
+                const wt = translations[currentLang] || translations.de;
                 const hasUnvoted = getNextControllableUnvotedName(nextRoundVotedPlayers);
                 nrb.disabled = !hasUnvoted;
                 if (!hasUnvoted) {
-                    nrb.innerText = currentLang === 'de' ? "✅ Bestätigt (Warte auf Mitspieler…)" : "✅ Confirmed (Waiting for players…)";
+                    nrb.innerText = wt.wheelNextConfirmedBtn || "✅ Confirmed (Waiting for players…)";
                 } else {
-                    nrb.innerText = currentLang === 'de' ? "➡️ Nächste Runde!" : "➡️ Next Round!";
+                    nrb.innerText = wt.nextRoundBtn || "➡️ Next Round!";
                 }
             }
 
@@ -14876,6 +15005,11 @@ function resetSessionStats() {
             const wheelEl = document.getElementById("wheel-container");
             if (wheelEl) {
                 wheelEl.innerText = (translations[currentLang] && translations[currentLang].wheelReady) || "Rad bereit!";
+            }
+            const spinBtnEl = document.getElementById("spin-btn");
+            if (spinBtnEl) {
+                spinBtnEl.disabled = false;
+                spinBtnEl.innerText = (translations[currentLang] && translations[currentLang].spinBtn) || "Glücksrad jetzt drehen 🎡";
             }
             document.getElementById("wheel-result-box").classList.add("hidden");
             document.getElementById("wheel-phase").classList.add("hidden");

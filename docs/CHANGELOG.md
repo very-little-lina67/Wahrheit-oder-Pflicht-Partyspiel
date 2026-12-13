@@ -5,6 +5,24 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.13] - 2026-12-13
+
+### Features & Improvements
+- **12 neue freche & flirty / Horny-Radaufgaben in allen Sprachen (`js/app.js`):**
+  - Das Standard-Glücksrad (`wheelSectors`) wurde von 18 auf **30 Aufgaben** erweitert – neu dabei sind 12 abgestimmte Party-/Flirt- und Horny-Aktionen (z. B. *Blickkontakt 15 Sek.*, *Luftkuss-Runde*, *Heißes Kompliment*, *Nacken- oder Schlüsselbein-Kribbeln*, *Letzter heißer Gedanke*, *Lippenbiss-Challenge*, *Flirt-Voting*, *Horny-Check*, *Slow-Motion Body-Roll*, *Verführerisches Flüstern*, *Kleidungsstück lockern* und *Geheime Schwäche*), vollständig lokalisiert in **Deutsch, Englisch und Niederländisch**.
+
+### Bug Fixes
+- **Radaufgaben & Glücksrad-UI in allen Sprachen (DE/EN/NL) korrigiert (`js/app.js`):**
+  - `resolveWheelSector()` + `findWheelSectorIndexByTitle()` lösen gespeicherte Rad-Ergebnisse (`lastWheelResult`) jetzt immer anhand des `sectorIndex` in der **eigenen gewählten Sprache** des Spielers auf – auch nach Reload, Reconnect oder wenn Host und Mitspieler unterschiedliche Sprachen eingestellt haben.
+  - Beim Wechsel der Sprache über `changeLanguage()` werden angezeigte Radaufgaben (`#wheel-action-title`, `#wheel-action-desc`), Rad-Status (`ERGEBNIS!` / `RESULT!` / `RESULTAAT!`, `Rad bereit!` / `Wheel ready!` / `Rad is klaar!`) sowie alle Rad-Buttons (`#spin-btn`, `#next-round-btn`) sofort in die gewählte Sprache aktualisiert.
+  - Fehlende niederländische UI-Übersetzungen in der Rad-Phase sowie gemischtsprachige Begriffe in den Weihnachts-/Silvester- und Standard-Radsektoren wurden bereinigt.
+
+### Misc
+- Version **2.1.13** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.13`; SW **`wop-party-v92`**.
+
+---
+
+
 ## [2.1.12] - 2026-12-13
 
 ### Features & Improvements

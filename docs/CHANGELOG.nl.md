@@ -5,6 +5,24 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.13] - 2026-12-13
+
+### Functies & Verbeteringen
+- **12 nieuwe spannende, flirterige & horny radopdrachten in alle talen (`js/app.js`):**
+  - Het standaard rad (`wheelSectors`) is uitgebreid van 18 naar **30 opdrachten**, met 12 nieuwe pikante/flirterige groepsacties (o.a. *Oogcontact 15 sec.*, *Handkus-ronde*, *Spannend compliment*, *Nek- of sleutelbeen-kriebel*, *Laatste hete gedachte*, *Lipbijt-challenge*, *Flirt-keuze*, *Geilheids-check*, *Slow-motion body-roll*, *Verleidelijk fluisteren*, *Kledingstuk iets losser* en *Geheime zwakke plek*), volledig vertaald in het **Duits, Engels en Nederlands**.
+
+### Bugfixes
+- **Radopdrachten & rad-interface in alle talen (DE/EN/NL) gecorrigeerd (`js/app.js`):**
+  - `resolveWheelSector()` en `findWheelSectorIndexByTitle()` zetten opgeslagen radresultaten (`lastWheelResult`) nu altijd om naar de **eigen gekozen taal** van elke speler – ook na herladen, opnieuw verbinden of wanneer host en spelers verschillende talen gebruiken.
+  - Bij het wisselen van taal via `changeLanguage()` worden getoonde radopdrachten (`#wheel-action-title`, `#wheel-action-desc`), radstatus (`ERGEBNIS!` / `RESULT!` / `RESULTAAT!`, `Rad bereit!` / `Wheel ready!` / `Rad is klaar!`) en alle radknoppen direct in de gekozen taal bijgewerkt.
+  - Ontbrekende Nederlandse vertalingen in de radfase en gemengde taalresten in seizoens- en standaardradopdrachten zijn opgeschoond.
+
+### Overig
+- Versie **2.1.13** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.13`; SW **`wop-party-v92`**.
+
+---
+
+
 ## [2.1.12] - 2026-12-13
 
 ### Functies & Verbeteringen
