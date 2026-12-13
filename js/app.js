@@ -3957,6 +3957,22 @@ let truthCount = 0;
         async function loadUserDataFromCloud(opts = {}) {
             if (!myEmail) return false;
             try {
+                if (!opts.afterMeRecovery && typeof window.__wopGetSessionToken === "function" && !window.__wopGetSessionToken()) {
+                    const preCheck = await hydrateSessionTokenFromMe();
+                    if (preCheck.ok && preCheck.data && preCheck.data.user) {
+                        myEmail = String(preCheck.data.user.email || myEmail).trim().toLowerCase();
+                        try { window.myEmail = myEmail; } catch (_) {}
+                        try { localStorage.setItem("wop_user_email_v6", myEmail); } catch (_) {}
+                    } else if (preCheck.status === 401) {
+                        console.warn("Sitzung abgelaufen oder ungültig (HTTP 401) - Logout.");
+                        await logoutUser();
+                        return false;
+                    } else if (preCheck.status >= 500 || preCheck.status === 0 || preCheck.status === 429) {
+                        hydrateStateFromLocalBackup();
+                        scheduleCloudProfileRetry();
+                        return false;
+                    }
+                }
                 let docRef = db.collection("users").doc(myEmail);
                 let doc = await docRef.get();
                 if (doc.exists) {
@@ -4062,7 +4078,7 @@ let truthCount = 0;
                     return false;
                 }
                 if (typeof window.__wopGetSessionToken === "function" && !window.__wopGetSessionToken()) {
-                    hydrateSessionTokenFromMe().catch(() => {});
+                    await hydrateSessionTokenFromMe().catch(() => {});
                 }
                 calculateLevel();
                 const badgesBefore = (unlockedBadges || []).slice().sort().join("|");
@@ -4081,6 +4097,7 @@ let truthCount = 0;
                 } else {
                     updateOnlineStatus(true);
                 }
+                try { if (typeof checkHeiligabendReward === "function") checkHeiligabendReward(); } catch (_) {}
                 checkAdminPermissions();
                 startOnlineHeartbeat();
                 return true;
@@ -6749,8 +6766,12 @@ let truthCount = 0;
         window.addEventListener("DOMContentLoaded", async () => {
             startMonthlyResetWatcher();
 
-            const savedEmail = localStorage.getItem("wop_user_email_v6");
-            const savedName = localStorage.getItem("wop_user_name_v6");
+            let savedEmail = "";
+            let savedName = "";
+            try {
+                savedEmail = localStorage.getItem("wop_user_email_v6") || "";
+                savedName = localStorage.getItem("wop_user_name_v6") || "";
+            } catch (_) {}
 
             // Enter-Taste in Login/Registrierung-Feldern unterstützen
             const authEmailEl = document.getElementById("auth-email");
@@ -6846,12 +6867,16 @@ let truthCount = 0;
                     } catch (e) {
                         console.warn("restoreActivePage Fehler:", e);
                     }
-                } else if (localStorage.getItem("wop_user_email_v6")) {
-                    // Transienten Fehler beim Laden abfangen ohne leeren Screen zu hinterlassen
-                    hydrateStateFromLocalBackup();
-                    showLoggedInState();
-                    checkAdminPermissions();
-                    startOnlineHeartbeat();
+                } else {
+                    let stillHasEmail = "";
+                    try { stillHasEmail = localStorage.getItem("wop_user_email_v6") || ""; } catch (_) {}
+                    if (stillHasEmail) {
+                        // Transienten Fehler beim Laden abfangen ohne leeren Screen zu hinterlassen
+                        hydrateStateFromLocalBackup();
+                        showLoggedInState();
+                        checkAdminPermissions();
+                        startOnlineHeartbeat();
+                    }
                 }
             }
 
@@ -6972,8 +6997,10 @@ let truthCount = 0;
                     return;
                 }
 
-                localStorage.setItem("wop_user_email_v6", myEmail);
-                localStorage.setItem("wop_user_name_v6", myName);
+                try {
+                    localStorage.setItem("wop_user_email_v6", myEmail);
+                    localStorage.setItem("wop_user_name_v6", myName);
+                } catch (_) {}
                 if (window.wopIdentify) {
                     window.wopIdentify(myEmail, myName);
                     try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
@@ -7111,8 +7138,10 @@ let truthCount = 0;
                     if (data.sessionToken && typeof window.__wopSetSessionToken === "function") {
                         window.__wopSetSessionToken(data.sessionToken);
                     }
-                    localStorage.setItem("wop_user_email_v6", email);
-                    localStorage.setItem("wop_user_name_v6", myName || "");
+                    try {
+                        localStorage.setItem("wop_user_email_v6", email);
+                        localStorage.setItem("wop_user_name_v6", myName || "");
+                    } catch (_) {}
                     if (window.wopIdentify) window.wopIdentify(email, myName || "");
                     userDataHydrated = true;
                     saveProgressBackup();
@@ -7411,8 +7440,8 @@ let truthCount = 0;
 
         async function checkAdventReward() {
             try {
-                const email = (typeof myEmail !== "undefined" && myEmail) || localStorage.getItem("wop_user_email_v6") || "";
-                if (!email) return;
+                if (typeof myEmail === "undefined" || !myEmail || !userDataHydrated) return;
+                const email = myEmail;
                 const dayKey = adventLocalDayKey();
                 // Client-Hinweis: schon heute bestätigt (zusätzlich Server-Check)
                 try {
@@ -7467,7 +7496,9 @@ let truthCount = 0;
 
         async function claimAdventReward() {
             const btn = document.getElementById("advent-confirm-btn");
-            const email = (typeof myEmail !== "undefined" && myEmail) || localStorage.getItem("wop_user_email_v6") || "";
+            let storedEmail = "";
+            try { storedEmail = localStorage.getItem("wop_user_email_v6") || ""; } catch (_) {}
+            const email = (typeof myEmail !== "undefined" && myEmail) || storedEmail || "";
             if (!email) return;
             if (btn) btn.disabled = true;
             try {
@@ -7479,15 +7510,12 @@ let truthCount = 0;
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.success) {
                     try { localStorage.setItem("wop_advent_claimed", data.dayKey || adventLocalDayKey()); } catch (_) {}
-                    // XP lokal spiegeln falls Profil geladen
-                    try {
-                        if (typeof playerData !== "undefined" && playerData) {
-                            playerData.xp = data.xp;
-                        }
-                        if (typeof myXp !== "undefined") myXp = data.xp;
-                        if (typeof updateProfileXpBar === "function") updateProfileXpBar();
-                        if (typeof refreshHudStats === "function") refreshHudStats();
-                    } catch (_) {}
+                    if (typeof data.xp === "number") userXP = Math.max(Number(userXP) || 0, data.xp);
+                    calculateLevel();
+                    checkBadges();
+                    updateHUD();
+                    updateProfileModal();
+                    saveProgressBackup();
                     const modal = document.getElementById("advent-modal");
                     if (modal) modal.classList.add("hidden");
                     const lang = (typeof currentLang !== "undefined" && currentLang) || "de";
@@ -7576,8 +7604,8 @@ let truthCount = 0;
                     document.getElementById("heiligabend-modal")?.classList.add("hidden");
                     return;
                 }
-                const email = (typeof myEmail !== "undefined" && myEmail) || localStorage.getItem("wop_user_email_v6") || "";
-                if (!email) return;
+                if (typeof myEmail === "undefined" || !myEmail || !userDataHydrated) return;
+                const email = myEmail;
                 const res = await fetch("/api/user/heiligabend-status?email=" + encodeURIComponent(String(email).trim().toLowerCase()));
                 if (!res.ok) return;
                 const data = await res.json();
@@ -7605,7 +7633,9 @@ let truthCount = 0;
                 closeHeiligabendModal();
                 return;
             }
-            const email = (typeof myEmail !== "undefined" && myEmail) || localStorage.getItem("wop_user_email_v6") || "";
+            let storedEmail = "";
+            try { storedEmail = localStorage.getItem("wop_user_email_v6") || ""; } catch (_) {}
+            const email = (typeof myEmail !== "undefined" && myEmail) || storedEmail || "";
             if (!email) return;
             const btn = document.getElementById("heiligabend-confirm-btn");
             if (btn) btn.disabled = true;
@@ -7708,7 +7738,9 @@ let truthCount = 0;
                 if (res.status === 403 && data.needsVerification) {
                     const verifyEmail = (data.email || rawIdentifier).trim().toLowerCase();
                     myEmail = verifyEmail;
-                    myName = (data.user && data.user.name) || localStorage.getItem("wop_user_name_v6") || "Spieler";
+                    let savedLoginName = "";
+                    try { savedLoginName = localStorage.getItem("wop_user_name_v6") || ""; } catch (_) {}
+                    myName = (data.user && data.user.name) || savedLoginName || "Spieler";
                     showEmailVerifyModal(verifyEmail);
                     return;
                 }
@@ -7733,7 +7765,9 @@ let truthCount = 0;
                 const user = data.user || {};
                 const email = String(user.email || rawIdentifier).trim().toLowerCase();
                 myEmail = email;
-                myName = getUserDisplayName(user, localStorage.getItem("wop_user_name_v6") || "Spieler");
+                let cachedUserName = "";
+                try { cachedUserName = localStorage.getItem("wop_user_name_v6") || ""; } catch (_) {}
+                myName = getUserDisplayName(user, cachedUserName || "Spieler");
                 try { window.myEmail = myEmail; window.myName = myName; } catch (_) {}
                 myRole = resolveRole(email, user.role);
                 myPresenceStatus = normalizePresenceClient(user.presenceStatus || "online");
@@ -9659,7 +9693,7 @@ let truthCount = 0;
         
         async function adminWarnUser(email) {
             const t = translations[currentLang] || translations.de || {};
-            const note = prompt(t.adminWarnPrompt || "Verwarnungsgrund (optional):", "");
+            const note = await customPrompt(t.adminWarnPrompt || "Verwarnungsgrund (optional):", "");
             if (note === null) return;
             try {
                 const res = await fetch("/api/admin/user/warn", {
@@ -9802,7 +9836,7 @@ let truthCount = 0;
 
         async function adminUnbanUser(email) {
             const t = translations[currentLang] || translations.de || {};
-            if (!confirm(t.adminUnbanConfirm || "Bann aufheben?")) return;
+            if (!await customConfirm(t.adminUnbanConfirm || "Bann aufheben?")) return;
             try {
                 const res = await fetch("/api/admin/user/unban", {
                     method: "POST",
@@ -9844,7 +9878,7 @@ let truthCount = 0;
                     : currentLang === "nl"
                     ? "XP-bedrag invoeren (positief = geven, negatief = aftrekken):"
                     : "Enter XP amount (positive = grant, negative = remove):";
-                const raw = prompt(promptMsg, "50");
+                const raw = await customPrompt(promptMsg, "50");
                 if (raw === null) return;
                 amount = Number(raw);
             }
@@ -9864,7 +9898,9 @@ let truthCount = 0;
                 : `Really grant ${amount > 0 ? "+" : ""}${amount} XP to ${clean}?`;
             if (!await customConfirm(confirmMsg)) return;
             try {
-                const requester = String(myEmail || localStorage.getItem("wop_user_email_v6") || "").trim().toLowerCase();
+                let storedReq = "";
+                try { storedReq = localStorage.getItem("wop_user_email_v6") || ""; } catch (_) {}
+                const requester = String(myEmail || storedReq || "").trim().toLowerCase();
                 const res = await fetch("/api/admin/user/grant-xp", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -9889,10 +9925,12 @@ let truthCount = 0;
                 }
                 // Wenn Master sich selbst XP gibt, lokalen Stand anpassen
                 if (clean === String(myEmail || "").trim().toLowerCase()) {
-                    userXP = Number(data.xp) || userXP;
-                    if (typeof updateHUD === "function") updateHUD();
-                    if (typeof updateProfileStats === "function") updateProfileStats();
-                    else if (typeof refreshProfileUI === "function") refreshProfileUI();
+                    if (typeof data.xp === "number") userXP = Math.max(0, data.xp);
+                    calculateLevel();
+                    checkBadges();
+                    updateHUD();
+                    updateProfileModal();
+                    saveProgressBackup();
                     if (typeof saveUserDataToCloud === "function") {
                         try { await saveUserDataToCloud(); } catch (e) {}
                     }
@@ -15972,7 +16010,7 @@ function resetSessionStats() {
                     ? `Wer hat geleakt / aufgegeben?\n\nAktive Spieler:\n• ${activeNames.join("\n• ")}\n\nGenauen Namen eingeben:`
                     : `Who leaked / gave up?\n\nActive players:\n• ${activeNames.join("\n• ")}\n\nEnter exact name:`);
 
-            const targetName = prompt(promptMsg);
+            const targetName = await customPrompt(promptMsg, "");
             if (targetName === null) return; // Abbrechen
 
             const target = findPlayerByNameInput(targetName);

@@ -3070,6 +3070,23 @@ body:not(.wop-authed) #app-bottom-nav {
     white-space: pre-wrap;
     word-break: break-word;
 }
+.wop-dialog-input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: -8px 0 18px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(15, 23, 42, 0.85);
+    color: #f8fafc;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.wop-dialog-input:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
+}
 .wop-dialog-buttons {
     display: flex;
     gap: 10px;

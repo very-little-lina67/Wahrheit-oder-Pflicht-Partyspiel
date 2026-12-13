@@ -944,16 +944,20 @@ app.get('/api/lobby/:code', requireAuth, async (req, res) => {
 });
 
 app.get('/api/auth/me', requireAuth, async (req, res) => {
-    const freshToken = req.refreshedSessionToken || signSessionToken({
-        email: req.authUser.email,
-        role: req.authUser.role
-    });
-    setSessionCookie(req, res, freshToken);
-    res.json({
-        success: true,
-        sessionToken: freshToken,
-        user: stripSensitiveUserFields(req.authDbUser)
-    });
+    try {
+        const freshToken = req.refreshedSessionToken || signSessionToken({
+            email: req.authUser.email,
+            role: req.authUser.role
+        });
+        setSessionCookie(req, res, freshToken);
+        res.json({
+            success: true,
+            sessionToken: freshToken,
+            user: stripSensitiveUserFields(req.authDbUser)
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
 app.post('/api/auth/logout', (req, res) => {

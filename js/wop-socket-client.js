@@ -11,6 +11,14 @@
 
 (function () {
     let inMemorySessionToken = "";
+    function safeLsGet(key, fallback = "") {
+        try {
+            const val = localStorage.getItem(key);
+            return val === null || val === undefined ? fallback : val;
+        } catch (_) {
+            return fallback;
+        }
+    }
     function normalizeClientPresenceValue(val) {
         const v = String(val || "").toLowerCase().trim();
         if (v === "away" || v === "dnd" || v === "offline" || v === "online") return v;
@@ -58,8 +66,8 @@
                 socket.auth = { token: inMemorySessionToken };
                 if (changed && inMemorySessionToken && socket.connected) {
                     try {
-                        const email = (typeof myEmail !== "undefined" && myEmail) || window.myEmail || localStorage.getItem("wop_user_email_v6") || "";
-                        const name = (typeof myName !== "undefined" && myName) || window.myName || localStorage.getItem("wop_user_name_v6") || "Spieler";
+                        const email = (typeof myEmail !== "undefined" && myEmail) || window.myEmail || safeLsGet("wop_user_email_v6");
+                        const name = (typeof myName !== "undefined" && myName) || window.myName || safeLsGet("wop_user_name_v6", "Spieler");
                         if (email) {
                             const isVisible = typeof document === "undefined"
                                 ? true
@@ -155,8 +163,8 @@
                 const transportName = (socket.io && socket.io.engine && socket.io.engine.transport && socket.io.engine.transport.name) || "?";
                 lastTransport = transportName;
                 console.log("✅ WebSocket verbunden mit WOP-Server [ID:", socket.id, "| Transport:", transportName + "]");
-                const email = (pendingIdentify && pendingIdentify.email) || (typeof window !== "undefined" && window.myEmail) || localStorage.getItem("wop_user_email_v6");
-                const name = (pendingIdentify && pendingIdentify.name) || (typeof window !== "undefined" && window.myName) || localStorage.getItem("wop_user_name_v6");
+                const email = (pendingIdentify && pendingIdentify.email) || (typeof window !== "undefined" && window.myEmail) || safeLsGet("wop_user_email_v6");
+                const name = (pendingIdentify && pendingIdentify.name) || (typeof window !== "undefined" && window.myName) || safeLsGet("wop_user_name_v6");
                 const currentLobby = (pendingIdentify && pendingIdentify.currentLobby) || window.activeLobbyCode || "";
                 if (email) {
                     socket.emit("auth:identify", {
@@ -173,7 +181,7 @@
                     const savedLobby = (typeof window.getSavedLobbySession === "function") ? window.getSavedLobbySession() : null;
                     const isHostRole = savedLobby ? (savedLobby.role === "host") : !!window.isHost;
                     const isSpec = !isHostRole && savedLobby ? (savedLobby.isSpectator || savedLobby.role === "spectator") : false;
-                    const accessory = localStorage.getItem("wop_equipped_accessory") || "";
+                    const accessory = safeLsGet("wop_equipped_accessory");
                     if (isHostRole) {
                         socket.emit("lobby:create", {
                             code: currentLobby,
@@ -236,8 +244,8 @@
             window.addEventListener("pageshow", () => {
                 reportVisibility();
                 if (socket && socket.connected && !blockedByAuthKick) {
-                    const email = (typeof myEmail !== "undefined" && myEmail) || (typeof window !== "undefined" && window.myEmail) || localStorage.getItem("wop_user_email_v6");
-                    const name = (typeof myName !== "undefined" && myName) || (typeof window !== "undefined" && window.myName) || localStorage.getItem("wop_user_name_v6") || "Spieler";
+                    const email = (typeof myEmail !== "undefined" && myEmail) || (typeof window !== "undefined" && window.myEmail) || safeLsGet("wop_user_email_v6");
+                    const name = (typeof myName !== "undefined" && myName) || (typeof window !== "undefined" && window.myName) || safeLsGet("wop_user_name_v6", "Spieler");
                     if (email) {
                         socket.emit("auth:identify", {
                             email,
@@ -414,7 +422,7 @@
     // Periodischer Heartbeat hält Socket-Status und In-App-Aktivität auf dem Server synchron
     setInterval(() => {
         if (socket && socket.connected) {
-            const email = (typeof myEmail !== "undefined" && myEmail) || (typeof window !== "undefined" && window.myEmail) || localStorage.getItem("wop_user_email_v6");
+            const email = (typeof myEmail !== "undefined" && myEmail) || (typeof window !== "undefined" && window.myEmail) || safeLsGet("wop_user_email_v6");
             if (email) {
                 const isVisible = typeof document === "undefined"
                     ? true
@@ -690,7 +698,7 @@
 
             if (this.name === "invites") {
                 if (!cleanData.fromEmail) {
-                    cleanData.fromEmail = localStorage.getItem("wop_user_email_v6") || "";
+                    cleanData.fromEmail = safeLsGet("wop_user_email_v6");
                 }
                 const res = await fetch("/api/social/invite", {
                     method: "POST",
@@ -829,7 +837,7 @@
             }
 
             if (this.name === "feedback") {
-                const requester = localStorage.getItem("wop_user_email_v6") || "";
+                const requester = safeLsGet("wop_user_email_v6");
                 const res = await fetch(`/api/admin/feedback?requester=${encodeURIComponent(requester)}`);
                 if (res.ok) {
                     const list = await res.json();
@@ -844,7 +852,7 @@
 
             if (this.name === "friendRequests") {
                 const toEmailFilter = this.queryFilters.find(f => f.field === "toEmail");
-                const email = toEmailFilter ? toEmailFilter.value : (localStorage.getItem("wop_user_email_v6") || "");
+                const email = toEmailFilter ? toEmailFilter.value : safeLsGet("wop_user_email_v6");
                 const res = await fetch(`/api/social/requests?email=${encodeURIComponent(email)}`);
                 if (res.ok) {
                     const list = await res.json();
@@ -858,7 +866,7 @@
             }
 
             if (this.name === "directMessages") {
-                const me = (localStorage.getItem("wop_user_email_v6") || "").trim().toLowerCase();
+                const me = safeLsGet("wop_user_email_v6").trim().toLowerCase();
                 const toFilter = this.queryFilters.find(f => f.field === "toEmail");
                 const fromFilter = this.queryFilters.find(f => f.field === "fromEmail");
                 const readFilter = this.queryFilters.find(f => f.field === "read");
@@ -920,7 +928,7 @@
                 listeners.invites.add(callback);
                 // Initialer Abruf
                 const toEmailFilter = this.queryFilters.find(f => f.field === "toEmail");
-                const email = toEmailFilter ? toEmailFilter.value : (localStorage.getItem("wop_user_email_v6") || "");
+                const email = toEmailFilter ? toEmailFilter.value : safeLsGet("wop_user_email_v6");
                 if (email) {
                     fetch(`/api/social/invites?email=${encodeURIComponent(email)}`)
                         .then(r => r.json())
@@ -1086,7 +1094,7 @@
                 return;
             }
             if (this.collectionName === "feedback") {
-                const requester = localStorage.getItem("wop_user_email_v6") || "";
+                const requester = safeLsGet("wop_user_email_v6");
                 await fetch(`/api/admin/feedback/${encodeURIComponent(this.id)}?requester=${encodeURIComponent(requester)}`, { method: "DELETE" });
                 return;
             }
@@ -1101,7 +1109,7 @@
             if (this.collectionName === "users") {
                 const requester = String(
                     (typeof window !== "undefined" && window.myEmail)
-                    || localStorage.getItem("wop_user_email_v6")
+                    || safeLsGet("wop_user_email_v6")
                     || ""
                 ).trim().toLowerCase();
                 const res = await fetch("/api/admin/user", {
@@ -1187,12 +1195,13 @@
         return isConfirm ? "❓" : "ℹ️";
     }
 
-    function detectTitle(msg, isConfirm) {
-        const isEn = (window.currentLang === "en");
-        if (isConfirm) return isEn ? "Confirmation" : "Bestätigung";
-        if (msg && (msg.includes("Fehler") || msg.includes("Error"))) return isEn ? "Error" : "Hinweis";
-        if (msg && (msg.includes("Erfolgreich") || msg.includes("Success"))) return isEn ? "Success" : "Erfolg";
-        return isEn ? "Notification" : "Hinweis";
+    function detectTitle(msg, isConfirm, isPrompt) {
+        const lang = window.currentLang === "nl" ? "nl" : (window.currentLang === "en" ? "en" : "de");
+        if (isPrompt) return lang === "en" ? "Input" : lang === "nl" ? "Invoer" : "Eingabe";
+        if (isConfirm) return lang === "en" ? "Confirmation" : lang === "nl" ? "Bevestiging" : "Bestätigung";
+        if (msg && (msg.includes("Fehler") || msg.includes("Error"))) return lang === "en" ? "Error" : lang === "nl" ? "Fout" : "Hinweis";
+        if (msg && (msg.includes("Erfolgreich") || msg.includes("Success"))) return lang === "en" ? "Success" : lang === "nl" ? "Succes" : "Erfolg";
+        return lang === "en" ? "Notification" : lang === "nl" ? "Melding" : "Hinweis";
     }
 
     window.customAlert = function (message, customTitle) {
@@ -1219,6 +1228,20 @@
         });
     };
 
+    window.customPrompt = function (message, defaultValue, customTitle, placeholder) {
+        return new Promise((resolve) => {
+            dialogQueue.push({
+                type: "prompt",
+                message: String(message || ""),
+                defaultValue: defaultValue !== undefined && defaultValue !== null ? String(defaultValue) : "",
+                placeholder: placeholder !== undefined && placeholder !== null ? String(placeholder) : "",
+                title: customTitle,
+                resolve
+            });
+            processNextDialog();
+        });
+    };
+
     // Globalen alert überschreiben
     window.alert = function (msg) {
         window.customAlert(msg);
@@ -1233,33 +1256,48 @@
         const iconEl = document.getElementById("wop-dialog-icon");
         const titleEl = document.getElementById("wop-dialog-title");
         const msgEl = document.getElementById("wop-dialog-msg");
+        const inputEl = document.getElementById("wop-dialog-input");
         const okBtn = document.getElementById("wop-dialog-ok");
         const cancelBtn = document.getElementById("wop-dialog-cancel");
 
         if (!overlay || !msgEl || !okBtn) {
             console.log("Dialog fallback:", current.message);
             isDialogOpen = false;
-            current.resolve(true);
+            current.resolve(current.type === "prompt" ? (current.defaultValue ?? null) : true);
             return;
         }
 
         const isConfirm = current.type === "confirm";
-        const isEn = (window.currentLang === "en");
+        const isPrompt = current.type === "prompt";
+        const lang = window.currentLang === "nl" ? "nl" : (window.currentLang === "en" ? "en" : "de");
 
-        if (iconEl) iconEl.textContent = detectIcon(current.message, isConfirm);
-        if (titleEl) titleEl.textContent = current.title || detectTitle(current.message, isConfirm);
+        if (iconEl) iconEl.textContent = detectIcon(current.message, isConfirm || isPrompt);
+        if (titleEl) titleEl.textContent = current.title || detectTitle(current.message, isConfirm, isPrompt);
         msgEl.textContent = current.message;
 
-        if (isConfirm) {
+        if (inputEl) {
+            if (isPrompt) {
+                inputEl.style.display = "block";
+                inputEl.value = current.defaultValue || "";
+                inputEl.placeholder = current.placeholder || "";
+            } else {
+                inputEl.style.display = "none";
+                inputEl.value = "";
+            }
+        }
+
+        if (isConfirm || isPrompt) {
             if (cancelBtn) {
                 cancelBtn.style.display = "block";
-                cancelBtn.textContent = isEn ? "Cancel" : "Abbrechen";
+                cancelBtn.textContent = lang === "en" ? "Cancel" : lang === "nl" ? "Annuleren" : "Abbrechen";
             }
-            okBtn.textContent = isEn ? "Confirm" : "Bestätigen";
+            okBtn.textContent = isPrompt
+                ? (lang === "en" ? "Submit" : lang === "nl" ? "Bevestigen" : "OK")
+                : (lang === "en" ? "Confirm" : lang === "nl" ? "Bevestigen" : "Bestätigen");
             okBtn.className = "wop-dialog-btn wop-dialog-btn-primary";
         } else {
             if (cancelBtn) cancelBtn.style.display = "none";
-            okBtn.textContent = isEn ? "OK" : "Verstanden";
+            okBtn.textContent = lang === "en" ? "OK" : lang === "nl" ? "Begrepen" : "Verstanden";
             okBtn.className = "wop-dialog-btn wop-dialog-btn-primary";
         }
 
@@ -1267,7 +1305,9 @@
         overlay.classList.add("active");
         overlay.setAttribute("aria-hidden", "false");
 
-        const cleanup = (result) => {
+        const cleanup = (accepted) => {
+            const promptVal = isPrompt ? (accepted ? (inputEl ? inputEl.value : "") : null) : accepted;
+            if (inputEl) inputEl.style.display = "none";
             overlay.classList.remove("active");
             overlay.setAttribute("aria-hidden", "true");
             overlay.style.display = "none";
@@ -1275,7 +1315,7 @@
             if (cancelBtn) cancelBtn.onclick = null;
             document.removeEventListener("keydown", keyHandler);
             isDialogOpen = false;
-            current.resolve(result);
+            current.resolve(promptVal);
             setTimeout(processNextDialog, 80);
         };
 
@@ -1283,6 +1323,7 @@
             if (e.key === "Escape") {
                 cleanup(false);
             } else if (e.key === "Enter") {
+                e.preventDefault();
                 cleanup(true);
             }
         };
@@ -1290,7 +1331,16 @@
         okBtn.onclick = () => cleanup(true);
         if (cancelBtn) cancelBtn.onclick = () => cleanup(false);
         document.addEventListener("keydown", keyHandler);
-        okBtn.focus();
+        if (isPrompt && inputEl) {
+            setTimeout(() => {
+                try {
+                    inputEl.focus();
+                    inputEl.select();
+                } catch (_) {}
+            }, 30);
+        } else {
+            okBtn.focus();
+        }
     }
 })();
 
