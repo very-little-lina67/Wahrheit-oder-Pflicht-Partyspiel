@@ -11,9 +11,8 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 - **Eén-klik-bevestiging voor alle spelers op hetzelfde apparaat (`js/app.js`, `regelwerk.html`):**
   - Op één apparaat (zowel in de Offline Modus als bij online Pass & Play met meerdere lokale spelers zoals Alina & Emma) is voortaan **één enkele klik op „Ik bevestig“** voldoende om aan het einde van een beurt (`voteNextTurn()`) én na het Rad van fortuin (`voteNextRound()`) alle lokale actieve spelers op dat apparaat direct samen te bevestigen.
   - De host-logica stelt het doorstarten via `{ deferExecute }` uit tot de laatste lokale speler uit de batch is verwerkt.
-- **Duidelijke emoji-knoppen voor Waarheid (`🗣️`) & Opdracht (`🕺🏻`) in de Kinder- & familiemodus (`index.html`, `css/style.css`, `js/app.js`, `regelwerk.html`):**
-  - Alleen in de **Kinder- & familiemodus (`lobbyMode === "kids"`)** vervangt een overzichtelijk raster met **`🗣️ Waarheid`** (groene knop voor duidelijk contrast met de emoji) en **`🕺🏻 Opdracht`** (in DE/EN/NL) het keuzemenu, zodat ook jongere kinderen direct aan de emoji’s zien wat ze kiezen.
-  - In de reguliere **Partymodus** blijft de vertrouwde keuzelijst behouden.
+- **Duidelijke emoji-knoppen voor Waarheid (`🗣️`) & Opdracht (`🕺🏻`) in alle spelmodi (`index.html`, `css/style.css`, `js/app.js`, `regelwerk.html`):**
+  - Zowel in de **Partymodus (18+)** als in de **Kinder- & familiemodus** vervangt een overzichtelijk raster met **`🗣️ Waarheid`** (groene knop voor duidelijk contrast met de emoji) en **`🕺🏻 Opdracht`** (in DE/EN/NL) in dezelfde kleuren het keuzemenu.
 - **Live-chat direct boven de Spelerstatus (`index.html`, `css/style.css`):**
   - De **Live-chat** (`#chat-box-container`) staat nu direct **boven het statuspaneel** (`#player-status-panel`, `order: -1` verwijderd) met een compactere berichtenhoogte (`min(28vh, 210px)`), zodat je niet steeds op en neer hoeft te scrollen om de chat te lezen.
 - **Offline Modus direct als keuze in de Spelmodus-selectie (`index.html`, `css/style.css`, `js/app.js`):**

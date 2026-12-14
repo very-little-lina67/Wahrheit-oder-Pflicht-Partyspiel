@@ -11,9 +11,8 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 - **Ein-Klick-Bestätigung für alle Spieler auf demselben Gerät (`js/app.js`, `regelwerk.html`):**
   - Auf einem Gerät (Offline-Einzelgerät-Modus sowie Online-Pass-&-Play mit mehreren lokalen Sitzen wie z. B. Alina & Emma) reicht ab sofort **ein einziger Klick auf „Ich bestätige“**, um sowohl am Zug-Ende (`voteNextTurn()`) als auch nach dem Glücksrad (`voteNextRound()`) alle noch unbestätigten aktiven Spieler auf diesem Gerät direkt gemeinsam zu bestätigen – kein separates Durchklicken pro lokalem Mitspieler mehr nötig.
   - Host-Logik koordiniert dabei die letzte lokale Stimme über `{ deferExecute }`, sodass `EXECUTE_NEXT_TURN` bzw. `NEXT_ROUND` erst nach Verbuchen aller lokalen Stimmen ausgelöst wird.
-- **Große Emoji-Buttons für „Wahrheit“ (`🗣️`) & „Pflicht“ (`🕺🏻`) im Kinder- & Familienmodus (`index.html`, `css/style.css`, `js/app.js`, `regelwerk.html`):**
-  - Exklusiv im **Kinder- & Familienmodus (`lobbyMode === "kids"`)** ersetzt ein klar erkennbares Zwei-Button-Raster mit **`🗣️ Wahrheit`** (grüner Button für optimalen Kontrast zum blauen Emoji) und **`🕺🏻 Pflicht`** (in DE/EN/NL lokalisiert) das kleine Dropdown, damit auch jüngere Kinder sofort sehen und antippen können, was sie wählen möchten.
-  - Im regulären **Partymodus** bleibt unverändert die klassische Auswahl erhalten.
+- **Große Emoji-Buttons für „Wahrheit“ (`🗣️`) & „Pflicht“ (`🕺🏻`) in allen Spielmodi (`index.html`, `css/style.css`, `js/app.js`, `regelwerk.html`):**
+  - Sowohl im **Partymodus (18+)** als auch im **Kinder- & Familienmodus** ersetzt ein klar erkennbares Zwei-Button-Raster mit **`🗣️ Wahrheit`** (grüner Button für optimalen Kontrast zum blauen Emoji) und **`🕺🏻 Pflicht`** (in DE/EN/NL lokalisiert) das kleine Dropdown.
 - **Live-Chat direkt über dem Spieler-Status (`index.html`, `css/style.css`):**
   - Der **Live-Chat** (`#chat-box-container`) steht nun direkt **über dem Status-Bereich** (`#player-status-panel`, `order: -1` entfernt) und nutzt eine kompaktere Nachrichten-Höhe (`min(28vh, 210px)`), sodass Spieler Nachrichten sofort lesen und beantworten können, ohne erst nach oben oder unten scrollen zu müssen.
 - **Offline-Modus direkt als Option in der Modus-Auswahl (`index.html`, `css/style.css`, `js/app.js`):**

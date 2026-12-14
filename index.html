@@ -1255,7 +1255,7 @@
             
             <div class="box-section" id="wop-choice-area">
                 <label id="ui-choice-label" style="font-size: 13px;">Wähle deine Kategorie:</label>
-                <div id="wop-choice-classic">
+                <div id="wop-choice-classic" class="hidden">
                     <select id="wop-choice" style="font-size: 13px; padding: 8px;">
                         <option value="truth" id="ui-opt-truth">Wahrheit (+XP / +4 Coins)</option>
                         <option value="dare" id="ui-opt-dare">Pflicht (+XP / +8 Coins)</option>
@@ -1264,7 +1264,7 @@
                         <button onclick="submitWopChoice()" id="ui-select-btn" style="width: 100%; font-size: 14px; padding: 10px;">Auswählen 🎲</button>
                     </div>
                 </div>
-                <div id="wop-choice-kids-buttons" class="wop-kids-choice-grid hidden">
+                <div id="wop-choice-kids-buttons" class="wop-kids-choice-grid">
                     <button type="button" id="wop-kids-truth-btn" class="wop-kids-choice-btn wop-kids-choice-btn--truth" onclick="submitWopChoice('truth')">
                         <span class="wop-kids-choice-emoji" aria-hidden="true">🗣️</span>
                         <span class="wop-kids-choice-title" id="ui-kids-truth-title">Wahrheit</span>

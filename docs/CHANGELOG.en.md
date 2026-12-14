@@ -7,9 +7,8 @@
 - **One-Click Confirmation for All Seats on the Same Device (`js/app.js`, `regelwerk.html`):**
   - When playing on one device (Offline Single-Device Mode or online Pass & Play with multiple local players such as Alina & Emma), **one single tap on “I confirm”** now confirms all remaining unvoted active seats controlled on that device together—both at the end of a turn (`voteNextTurn()`) and after the Wheel (`voteNextRound()`).
   - Host batch processing defers round advancement via `{ deferExecute }` until the final local seat in the batch is recorded.
-- **Kids & Family Mode Emoji Buttons for Truth (`🗣️`) & Dare (`🕺🏻`) (`index.html`, `css/style.css`, `js/app.js`, `regelwerk.html`):**
-  - Exclusively in **Kids & Family Mode (`lobbyMode === "kids"`)**, a visual two-button grid featuring **`🗣️ Truth`** (green button for crisp contrast with the emoji) and **`🕺🏻 Dare`** (localized in DE/EN/NL) replaces the small dropdown so kids can immediately recognize and tap their choice.
-  - Classic Party Mode retains the standard selector unchanged.
+- **Emoji Buttons for Truth (`🗣️`) & Dare (`🕺🏻`) in All Game Modes (`index.html`, `css/style.css`, `js/app.js`, `regelwerk.html`):**
+  - In both **Party Mode (18+)** and **Kids & Family Mode**, a visual two-button grid featuring **`🗣️ Truth`** (green button for crisp contrast with the emoji) and **`🕺🏻 Dare`** (localized in DE/EN/NL) replaces the small dropdown with identical colors and styling.
 - **Live Chat Placed Directly Above Player Status (`index.html`, `css/style.css`):**
   - Moved `#chat-box-container` directly **above `#player-status-panel`** (removing CSS `order: -1` on `#player-status-panel`) with a compact message height (`min(28vh, 210px)`), eliminating unnecessary scrolling up and down to check chat.
 - **Offline Mode Added Directly to the Mode Selector Dropdown (`index.html`, `css/style.css`, `js/app.js`):**

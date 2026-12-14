@@ -13426,9 +13426,9 @@ function openAdminApplyModal() {
             if (ideaBtn) ideaBtn.classList.toggle("hidden", !kids);
 
             const classicChoiceWrap = document.getElementById("wop-choice-classic");
-            if (classicChoiceWrap) classicChoiceWrap.classList.toggle("hidden", kids);
+            if (classicChoiceWrap) classicChoiceWrap.classList.add("hidden");
             const kidsChoiceWrap = document.getElementById("wop-choice-kids-buttons");
-            if (kidsChoiceWrap) kidsChoiceWrap.classList.toggle("hidden", !kids);
+            if (kidsChoiceWrap) kidsChoiceWrap.classList.remove("hidden");
             const kidsTruthTitle = document.getElementById("ui-kids-truth-title");
             if (kidsTruthTitle) kidsTruthTitle.innerText = currentLang === "de" ? "Wahrheit" : currentLang === "nl" ? "Waarheid" : "Truth";
             const kidsTruthSub = document.getElementById("ui-kids-truth-sub");
