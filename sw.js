@@ -5,6 +5,7 @@ const PRECACHE = [
   "./index.html",
   "./css/style.css",
   "./js/app.js",
+  "./js/content-filter.js",
   "./js/cookie-consent.js",
   "./js/wop-socket-client.js",
   "./js/sileo-bundle.js",

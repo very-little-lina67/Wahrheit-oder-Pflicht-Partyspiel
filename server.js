@@ -111,6 +111,12 @@ import {
     markRecapSeen,
     getOrComputeDailyGlobalAverages
 } from './database.js';
+import {
+    normalizeLobbyMode,
+    getLobbyMode,
+    evaluateLobbyDataPolicy,
+    sanitizeLobbyStateForPolicy
+} from './lib/lobby-policy.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -3411,7 +3417,9 @@ io.on('connection', (socket) => {
             lobbyObj.hostSocketId = socket.id;
             lobbyObj.hostEmail = authEmail;
             if (settings && typeof settings === 'object' && (!lobbyObj.settings || !lobbyObj.settings.lobbyMode)) {
-                lobbyObj.settings = { ...(lobbyObj.settings || {}), ...settings };
+                const mode = normalizeLobbyMode(settings.lobbyMode);
+                lobbyObj.settings = { ...(lobbyObj.settings || {}), ...settings, lobbyMode: mode };
+                lobbyObj.state = { ...(lobbyObj.state || {}), lobbyMode: mode };
             }
             if (safeHostPlayer.name) {
                 lobbyObj.hostName = safeHostPlayer.name;
@@ -3425,17 +3433,22 @@ io.on('connection', (socket) => {
             }
             lobbyObj.updatedAt = Date.now();
         } else {
+            const normalizedSettings = (settings && typeof settings === 'object') ? { ...settings } : {};
+            const initialMode = normalizeLobbyMode(normalizedSettings.lobbyMode);
+            normalizedSettings.lobbyMode = initialMode;
             lobbyObj = {
                 code: cleanCode,
                 hostEmail: authEmail,
                 hostName: safeHostPlayer.name || 'Host',
                 hostSocketId: socket.id,
-                settings: settings || {},
+                settings: normalizedSettings,
                 players: safeHostPlayer ? [safeHostPlayer] : [],
                 spectators: [],
                 chatMessages: [],
                 state: {
                     started: false,
+                    gameStarted: false,
+                    lobbyMode: initialMode,
                     currentPlayerIndex: 0,
                     currentTask: null,
                     gameState: {}
@@ -3479,20 +3492,29 @@ io.on('connection', (socket) => {
             const persisted = await getLobbyState(cleanCode);
             if (persisted) {
                 const hostUser = persisted.hostEmail ? await getUserByEmail(persisted.hostEmail).catch(() => null) : null;
-                lobby = {
+                const restoredMode = normalizeLobbyMode(
+                    (persisted.settings && persisted.settings.lobbyMode) || persisted.state?.lobbyMode || 'adult'
+                );
+                const restoredSettings = (persisted.settings && Object.keys(persisted.settings).length)
+                    ? { ...persisted.settings, lobbyMode: restoredMode }
+                    : { lobbyMode: restoredMode };
+                const baseLobby = {
                     code: cleanCode,
                     hostEmail: persisted.hostEmail,
                     hostName: persisted.state?.hostName || persisted.hostName || hostUser?.name || 'Host',
                     hostSocketId: (persisted.hostEmail && authEmail === String(persisted.hostEmail).trim().toLowerCase()) ? socket.id : null,
-                    settings: (persisted.settings && Object.keys(persisted.settings).length)
-                        ? persisted.settings
-                        : (persisted.state?.lobbyMode ? { lobbyMode: persisted.state.lobbyMode } : {}),
+                    settings: restoredSettings,
                     players: persisted.state?.players || [],
                     spectators: [],
                     chatMessages: persisted.state?.chatMessages || [],
                     state: persisted.state || {},
                     updatedAt: Date.now()
                 };
+                baseLobby.state = sanitizeLobbyStateForPolicy(baseLobby, baseLobby.state);
+                if (Array.isArray(baseLobby.state.chatMessages)) {
+                    baseLobby.chatMessages = baseLobby.state.chatMessages;
+                }
+                lobby = baseLobby;
                 activeLobbies.set(cleanCode, lobby);
             }
         }
@@ -3683,7 +3705,7 @@ io.on('connection', (socket) => {
     });
 
     // Universeller Spiel-Event-Kanal (Latenz < 15ms) mit optionalem Ack-Callback
-    socket.on('lobby:data', ({ code, data, targetEmail } = {}, ack) => {
+    socket.on('lobby:data', async ({ code, data, targetEmail } = {}, ack) => {
         const cleanCode = String(code || '').trim().toLowerCase();
         if (!cleanCode || !data) {
             if (typeof ack === 'function') ack({ ok: false, error: 'Ungültige Anfrage.' });
@@ -3697,13 +3719,20 @@ io.on('connection', (socket) => {
             return;
         }
 
+        const isHostSender = Boolean(
+            lobby && (
+                lobby.hostEmail
+                    ? (authEmail === String(lobby.hostEmail).trim().toLowerCase())
+                    : (lobby.hostSocketId && lobby.hostSocketId === socket.id)
+            )
+        );
+
         // Chat-Filter: Nur Spieler/Zuschauer, die wirklich in dieser Lobby sind, dürfen darin chatten
         if (data && data.type === 'CHAT_MSG' && data.sender) {
             if (!lobby) {
                 if (typeof ack === 'function') ack({ ok: false, error: 'Lobby nicht gefunden.' });
                 return;
             }
-            const senderLower = String(data.sender).trim().toLowerCase();
             const senderInLobby =
                 (lobby.hostEmail && authEmail === String(lobby.hostEmail).trim().toLowerCase()) ||
                 (lobby.players || []).some(p => p.email && String(p.email).trim().toLowerCase() === authEmail) ||
@@ -3713,19 +3742,6 @@ io.on('connection', (socket) => {
                 if (typeof ack === 'function') ack({ ok: false, error: 'Nicht in dieser Lobby.' });
                 return;
             }
-            if (!lobby.chatMessages) lobby.chatMessages = [];
-            const msgObj = {
-                id: data.id || `chat_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-                type: 'CHAT_MSG',
-                sender: data.sender || senderLower,
-                text: data.text,
-                timestamp: data.timestamp || Date.now()
-            };
-            data.id = msgObj.id;
-            lobby.chatMessages.push(msgObj);
-            if (lobby.chatMessages.length > 100) lobby.chatMessages.shift();
-            lobby.state = { ...(lobby.state || {}), chatMessages: lobby.chatMessages };
-            saveLobbyState(cleanCode, lobby.hostEmail, lobby.settings, lobby.state).catch(() => {});
         } else if (lobby && !socket.rooms.has(roomName)) {
             const memberInLobby =
                 (lobby.hostEmail && authEmail === String(lobby.hostEmail).trim().toLowerCase()) ||
@@ -3736,32 +3752,69 @@ io.on('connection', (socket) => {
             }
         }
 
-        if (lobby && data && (data.type === 'SET_LOBBY_MODE' || data.type === 'START_GAME') && data.lobbyMode) {
-            const isHostSender = lobby.hostEmail
-                ? (authEmail === String(lobby.hostEmail).trim().toLowerCase())
-                : (lobby.hostSocketId && lobby.hostSocketId === socket.id);
-            if (isHostSender) {
-                const normalizedMode = String(data.lobbyMode).trim().toLowerCase() === 'kids' ? 'kids' : 'adult';
-                lobby.settings = { ...(lobby.settings || {}), lobbyMode: normalizedMode };
-                lobby.state = {
-                    ...(lobby.state || {}),
-                    lobbyMode: normalizedMode,
-                    ...(data.type === 'START_GAME' ? { started: true, gameStarted: true } : {})
-                };
-                lobby.updatedAt = Date.now();
-                saveLobbyState(cleanCode, lobby.hostEmail, lobby.settings, lobby.state).catch(() => {});
+        let isAdminSender = false;
+        if (data && data.type === 'CHAT_FILTER_SET') {
+            const dbUser = await getUserByEmail(authEmail).catch(() => null);
+            isAdminSender = Boolean(dbUser && isAdminOrMaster(dbUser.role, authEmail));
+        }
+
+        const policyResult = evaluateLobbyDataPolicy(lobby, data, { isHostSender, isAdminSender });
+        if (!policyResult.allowed) {
+            if (typeof ack === 'function') {
+                ack({
+                    ok: false,
+                    blocked: Boolean(policyResult.blocked),
+                    reason: policyResult.reason,
+                    error: policyResult.error
+                });
             }
+            return;
+        }
+        const safeData = policyResult.data;
+
+        if (lobby && safeData.type === 'CHAT_MSG' && safeData.sender) {
+            const senderLower = String(safeData.sender).trim().toLowerCase();
+            if (!lobby.chatMessages) lobby.chatMessages = [];
+            const msgObj = {
+                id: safeData.id || `chat_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                type: 'CHAT_MSG',
+                sender: safeData.sender || senderLower,
+                text: safeData.text,
+                timestamp: safeData.timestamp || Date.now()
+            };
+            safeData.id = msgObj.id;
+            lobby.chatMessages.push(msgObj);
+            if (lobby.chatMessages.length > 100) lobby.chatMessages.shift();
+            lobby.state = { ...(lobby.state || {}), chatMessages: lobby.chatMessages };
+            saveLobbyState(cleanCode, lobby.hostEmail, lobby.settings, lobby.state).catch(() => {});
+        }
+
+        if (lobby && (safeData.type === 'SET_LOBBY_MODE' || safeData.type === 'START_GAME') && safeData.lobbyMode && isHostSender) {
+            const normalizedMode = normalizeLobbyMode(safeData.lobbyMode);
+            lobby.settings = { ...(lobby.settings || {}), lobbyMode: normalizedMode };
+            lobby.state = {
+                ...(lobby.state || {}),
+                lobbyMode: normalizedMode,
+                ...(safeData.type === 'START_GAME' ? { started: true, gameStarted: true } : {})
+            };
+            lobby.updatedAt = Date.now();
+            saveLobbyState(cleanCode, lobby.hostEmail, lobby.settings, lobby.state).catch(() => {});
+        }
+
+        if (lobby && safeData.type === 'CHAT_FILTER_SET' && typeof safeData.enabled === 'boolean') {
+            lobby.state = { ...(lobby.state || {}), chatFilterEnabled: safeData.enabled };
+            lobby.updatedAt = Date.now();
         }
 
         if (targetEmail) {
             // Gezielt an einen Spieler
-            emitToUser(targetEmail, 'lobby:data', data);
+            emitToUser(targetEmail, 'lobby:data', safeData);
         } else {
             // An alle im Raum (exklusive Sender)
-            socket.to(roomName).emit('lobby:data', data);
+            socket.to(roomName).emit('lobby:data', safeData);
         }
         if (typeof ack === 'function') {
-            ack({ ok: true, id: (data && data.id) || null });
+            ack({ ok: true, id: (safeData && safeData.id) || null });
         }
     });
 
@@ -3778,7 +3831,9 @@ io.on('connection', (socket) => {
                 : (lobby.hostSocketId && lobby.hostSocketId === socket.id);
             if (!isAuthorizedHost) return;
 
-            lobby.state = { ...lobby.state, ...state };
+            const mergedState = { ...lobby.state, ...state };
+            lobby.state = sanitizeLobbyStateForPolicy(lobby, mergedState);
+            lobby.settings = { ...(lobby.settings || {}), lobbyMode: getLobbyMode(lobby) };
             lobby.updatedAt = Date.now();
             socket.to(roomName).emit('lobby:state', lobby.state);
 

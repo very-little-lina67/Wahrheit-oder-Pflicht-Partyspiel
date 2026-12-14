@@ -14329,23 +14329,36 @@ function resetSessionStats() {
                 pendingChoice = data.choice;
                 setupCreatorUI(data.targetPlayer, data.choice, data.creatorName);
             } else if (data.type === 'SHOW_TASK') {
-                currentTaskText = data.taskText;
-                displayTaskScreen(data.targetPlayer, data.choice, data.taskText, data.creator);
+                const incomingTask = String(data.taskText || "");
+                if (textContainsProfanity(incomingTask) || (isKidsMode() && textContainsKidsBlockedTerms(incomingTask))) {
+                    return;
+                }
+                currentTaskText = incomingTask;
+                displayTaskScreen(data.targetPlayer, data.choice, incomingTask, data.creator);
                 if (isHost) {
                     scheduleSaveGameState();
                 }
             } else if (data.type === 'SHOW_RESULT') {
+                const incomingTask = String(data.taskText || "");
+                const incomingResult = String(data.resultText || "");
+                if (
+                    textContainsProfanity(incomingTask) ||
+                    textContainsProfanity(incomingResult) ||
+                    (isKidsMode() && (textContainsKidsBlockedTerms(incomingTask) || textContainsKidsBlockedTerms(incomingResult)))
+                ) {
+                    return;
+                }
                 currentSharedResult = {
                     targetPlayer: data.targetPlayer,
                     choice: data.choice,
-                    taskText: data.taskText,
-                    resultText: data.resultText
+                    taskText: incomingTask,
+                    resultText: incomingResult
                 };
                 showFeedbackScreen(
                     data.targetPlayer,
                     data.choice,
-                    data.taskText,
-                    data.resultText
+                    incomingTask,
+                    incomingResult
                 );
                 if (isHost) scheduleSaveGameState();
             } else if (data.type === 'FORCE_SKIP') {
@@ -14424,10 +14437,11 @@ function resetSessionStats() {
             } else if (data.type === 'PLAYER_STATUS') {
                 if (data.playerName && data.playerName !== 'undefined') {
                     const clamp = v => Math.max(0, Math.min(100, Number(v) || 0));
+                    const kids = isKidsMode();
                     playerStatuses[data.playerName] = {
                         toilet: clamp(data.toilet),
-                        horny: clamp(data.horny),
-                        alcohol: clamp(data.alcohol),
+                        horny: kids ? 0 : clamp(data.horny),
+                        alcohol: kids ? 0 : clamp(data.alcohol),
                         thirst: clamp(data.thirst),
                         energy: clamp(data.energy)
                     };
@@ -15337,7 +15351,14 @@ function resetSessionStats() {
                 autoResizeTaskField(customTaskEl);
             }
             const creatorName = currentTaskCreator || myName;
-            sendData({ type: 'SHOW_TASK', targetPlayer: targetPlayer, choice: pendingChoice, taskText: taskText, creator: creatorName });
+            sendData(
+                { type: 'SHOW_TASK', targetPlayer: targetPlayer, choice: pendingChoice, taskText: taskText, creator: creatorName },
+                (res) => {
+                    if (res && res.blocked) {
+                        notifyChatBlocked();
+                    }
+                }
+            );
             if (!isHost) {
                 displayTaskScreen(targetPlayer, pendingChoice, taskText, creatorName);
             } else {
@@ -15443,10 +15464,13 @@ function resetSessionStats() {
             };
 
             // Zuerst über WebSocket verteilen, dann sofort UI umschalten
+            const onResultAck = (res) => {
+                if (res && res.blocked) notifyChatBlocked();
+            };
             if (!isHost) {
-                sendClientLobbyData(resultData);
+                sendClientLobbyData(resultData, onResultAck);
             } else {
-                broadcastLobbyData(resultData);
+                broadcastLobbyData(resultData, onResultAck);
                 scheduleSaveGameState();
             }
             handleIncomingData(resultData);
@@ -16280,64 +16304,33 @@ function resetSessionStats() {
         }
 
 
-        const PROFANITY_WORDS = [
-            "arschloch", "arsch", "wichser", "hurensohn", "hure", "schlampe", "fotze", "ficken", "gefickt",
-            "scheisse", "scheiße", "scheiß", "idiot", "vollidiot", "drecksau", "bastard", "spast", "spasti",
-            "nigger", "neger", "schwuchtel", "fuck", "fucker", "fucking", "motherfucker", "shit", "bitch",
-            "asshole", "cunt", "dickhead", "whore", "slut", "faggot", "retard", "nazi"
-        ];
+        const _wopContentFilter = (typeof window !== "undefined" && window.WopContentFilter) || {};
         function normalizeProfanityText(text) {
-            let s = String(text || "").toLowerCase();
-            s = s.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
-            s = s.replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/\$/g, "s");
-            s = s.replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim();
-            return s;
+            if (typeof _wopContentFilter.normalizeProfanityText === "function") {
+                return _wopContentFilter.normalizeProfanityText(text);
+            }
+            return String(text || "").toLowerCase().trim();
         }
         function textContainsProfanity(text) {
-            const n = " " + normalizeProfanityText(text) + " ";
-            for (let i = 0; i < PROFANITY_WORDS.length; i++) {
-                if (PROFANITY_WORDS[i] && n.indexOf(PROFANITY_WORDS[i]) !== -1) return true;
+            if (typeof _wopContentFilter.textContainsProfanity === "function") {
+                return _wopContentFilter.textContainsProfanity(text);
             }
             return false;
         }
-        const KIDS_BLOCKED_WHOLE_WORDS = new Set([
-            "alkohol", "alcohol", "bier", "beer", "wein", "wine", "wijn", "vodka", "wodka", "tequila",
-            "whiskey", "whisky", "rum", "gin", "schnaps", "likoer", "likor", "sekt", "champagner",
-            "champagne", "prosecco", "gluehwein", "cocktail", "cocktails", "saufen", "besoffen",
-            "betrunken", "drunk", "dronken", "shot", "shots", "promille", "kater", "sex", "sexy",
-            "horny", "geil", "porn", "porno", "nackt", "naked", "naakt", "nude", "nudes", "brust",
-            "brueste", "boobs", "titten", "penis", "vagina", "dick", "cock", "pussy", "dildo",
-            "vibrator", "orgasmus", "orgasm", "blasen", "blowjob", "handjob", "fick", "ficken",
-            "fuck", "strip", "strippen", "dessous", "unterwaesche", "lingerie", "knutschen",
-            "fummeln", "petting", "fetisch", "fetish", "bdsm", "swinger", "kondom", "condom",
-            "twerk", "lapdance", "saufspiel", "komasaufen", "zigarette", "cigarette", "zigarre",
-            "shisha", "joint", "weed", "kiffen", "cannabis", "kokain", "cocaine", "drogen", "drugs"
-        ]);
-        const KIDS_BLOCKED_STEMS = [
-            "alkohol", "alcohol", "gluehwein", "gluhwein", "horny", "porno", "masturb",
-            "onani", "blowjob", "handjob", "saufspiel", "komasaufen", "lapdance", "vibrator"
-        ];
         function textContainsKidsBlockedTerms(text) {
-            const norm = normalizeProfanityText(text);
-            if (!norm) return false;
-            const words = norm.split(" ").filter(Boolean);
-            for (let i = 0; i < words.length; i++) {
-                if (KIDS_BLOCKED_WHOLE_WORDS.has(words[i])) return true;
-            }
-            for (let j = 0; j < KIDS_BLOCKED_STEMS.length; j++) {
-                if (norm.indexOf(KIDS_BLOCKED_STEMS[j]) !== -1) return true;
+            if (typeof _wopContentFilter.textContainsKidsBlockedTerms === "function") {
+                return _wopContentFilter.textContainsKidsBlockedTerms(text);
             }
             return false;
         }
         function passChatFilter(text, opts) {
-            opts = opts || {};
-            if (opts.system) return true;
-            if (isKidsMode()) {
-                if (textContainsProfanity(text) || textContainsKidsBlockedTerms(text)) return false;
-                return true;
+            if (typeof _wopContentFilter.passChatFilter === "function") {
+                return _wopContentFilter.passChatFilter(text, Object.assign({
+                    isKidsMode: isKidsMode(),
+                    chatFilterEnabled: !!chatFilterEnabled
+                }, opts || {}));
             }
-            if (!chatFilterEnabled) return true;
-            return !textContainsProfanity(text);
+            return true;
         }
         function notifyChatBlocked() {
             if (isKidsMode()) {

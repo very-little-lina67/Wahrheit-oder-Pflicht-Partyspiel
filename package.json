@@ -8,7 +8,8 @@
     "start": "node server.js",
     "dev": "node server.js",
     "build": "node --check server.js && node --check database.js",
-    "lint": "node --check server.js && node --check database.js && node --check js/wop-socket-client.js && node --check js/app.js",
+    "lint": "node --check server.js && node --check database.js && node --check js/content-filter.js && node --check lib/content-filter.mjs && node --check lib/lobby-policy.mjs && node --check js/wop-socket-client.js && node --check js/app.js",
+    "test": "node --test tests/*.test.mjs",
     "build:sileo": "esbuild src/sileo-entry.js --bundle --minify --format=iife --outfile=js/sileo-bundle.js",
     "migrate:firebase": "node scripts/migrate-from-firebase.js"
   },
