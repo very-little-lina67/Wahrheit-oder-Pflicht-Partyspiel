@@ -1,6 +1,56 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.20] - 2026-12-14
+
+### Features & Improvements
+- **Added pee/restroom & drink tasks to the post-round Wheel (`js/app.js`, `regelwerk.html`):**
+  - Expanded both Party Mode (`wheelSectors`) and Kids & Family Mode (`kidsWheelSectors`) wheels from 36 to **42 sectors** across **German, English, and Dutch**.
+  - **Party Mode additions:** 3 new pee/restroom tasks (*Pee Check & Honesty Sip*, *Restroom Door Challenge*, *Gotta-Pee Penguin Waddle*) plus 3 new **`[DRINK]`** tasks (*Waterfall Countdown*, *Thirst & Glass Check*, *Eye-Contact Cheers*).
+  - **Kids & Family Mode additions:** 3 playful, strictly kid-safe pee tasks (*Gotta-Pee Penguin Dance*, *Restroom Knock-Knock Joke*, *Pee Meter & Waterfall Check*) plus 3 alcohol-free **`[DRINK]`** challenges using water, juice, tea, or cocoa (*Water & Juice Waterfall*, *Weak-Hand Sip*, *Hydration Cheers*).
+- **Expanded Kids & Family Mode `💡 Random idea` with alcohol-free drinking truths & dares (`js/app.js`, `regelwerk.html`):**
+  - Grew `kidsTruthIdeas` and `kidsDareIdeas` from 52 to **60 truths and 60 dares** per language (DE, EN, NL).
+  - Added **8 drinking questions** (favorite drink/mix, daily water intake, slushie brain-freeze, cocoa mustache mishaps) and **8 drinking dares** (weak-hand sips, flamingo-balance sip, royal tea-party pinky sip, drink commercial pitch, status thirst update + sip)—100% under-18/alcohol-free and verified against the Kids content filter.
+- **Expanded "Apply as Admin / Moderator" questionnaire (`index.html`, `js/app.js`):**
+  - Upgraded the application modal and Admin Panel review cards in **German, English, and Dutch** to **8 detailed questions**.
+  - In addition to motivation, activity, moderation background, and toxic-player handling, applicants now share their **programming & technical skills** (e.g., JS, HTML/CSS, Node.js, SQL, Python, Git, QA testing), **coding projects or ways they can help technically/creatively**, **personal strengths, languages & bio**, and **weekly availability / optional Discord handle**.
+  - `renderAdminApplicationsList()` renders all new fields cleanly with localized labels while remaining backward-compatible with older applications.
+
+### Bug Fixes
+- **Clean UI reset on blocked Pass & Play task submission (`js/app.js`):**
+  - `sendCustomTask()` now explicitly hides `#active-task-area` inside its `res.blocked` fallback handler so no stale task container remains visible behind `#creator-input-area`.
+
+### Misc
+- Version **2.1.20** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.20`; SW **`wop-party-v99`**.
+
+---
+
+## [2.1.19] - 2026-12-14
+
+### Features & Improvements
+- **Expanded Kids & Family Mode `💡 Random idea` with playful, under-18 pee & restroom prompts (`js/app.js`, `regelwerk.html`):**
+  - Grew `kidsTruthIdeas` and `kidsDareIdeas` from 40 to **52 truths and 52 dares** across **German, English, and Dutch**.
+  - Added 12 family-friendly, strictly **under-18 / SFW** (zero 18+ or alcohol content) pee and bathroom-themed truths and dares per language—covering holding-it-during-movies moments, honest pee-meter check-ins, closest-bathroom hallway sprints, "Occupied!" stall mimes, penguin waddles, and trickling-water sound tests.
+  - Built for both **remote multi-device rooms** and **local Pass & Play**; updated `regelwerk.html` idea counts in DE, EN, and NL to **52 / 52** (`datenschutz.html` untouched).
+
+### Bug Fixes
+- **Fixed turn softlocks & phantom rewards on server-blocked submissions (`js/app.js`):**
+  - When the server content filter rejects (`blocked: true`) a custom task in `sendCustomTask()`, `currentTaskText` is cleared, `setupCreatorUI()` reopens the prompt input, and the previous draft text is restored instead of stalling the turn.
+  - When `submitAnswer()` is blocked (`blocked: true`), `finishTaskAndReward()` is cancelled instead of awarding phantom coins/XP, shared result state is reset, and `#active-task-area` reopens with the player's previous draft intact.
+- **Cleared stale turn/round state and task drafts (`js/app.js`):**
+  - `START_GAME`, `START_WHEEL`, `executeProceedToNextTurn()`, `nextRound()`, and `kickEliminatedPlayerToSetup()` now reliably reset `currentSharedResultKey`, `lastWheelResult`, `currentTaskCreator`, and `#custom-task-input` (`value`, `dataset.activeTarget`, `dataset.activeChoice`) so two-player games and new rounds never carry over stale drafts.
+- **Live `nextTurnVotedPlayers` sync (`js/app.js`):**
+  - `applyGameStateFromFirebase()` now syncs `nextTurnVotedPlayers` (including controllable local Pass & Play votes) live onto `#next-votes-count`, `#next-votes-total`, and `#next-turn-btn`.
+- **Prevented async Joker & host turn race conditions (`js/app.js`):**
+  - `useSkipJoker()` and `useForceSkipJoker()` re-validate phase, turn target, result state, and joker count after `await customConfirm(...)`; the host ignores stale/duplicate `SUBMIT_CHOICE` and `FORCE_SKIP` events whose turn has already moved on.
+- **Fixed turn-index shift when a spectator leaves (`js/app.js`):**
+  - `handlePlayerLeaving()` now adjusts `currentPlayerIndex` if a departing spectator entry resided in `players[]` prior to the active turn index.
+
+### Misc
+- Version **2.1.19** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.19`; SW **`wop-party-v98`**.
+
+---
+
 ## [2.1.18] - 2026-12-13
 
 ### Features & Improvements

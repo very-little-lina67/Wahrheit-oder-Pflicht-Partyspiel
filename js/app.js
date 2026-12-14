@@ -683,25 +683,36 @@
                 reportReasonOther: "Sonstiges",
                 
                 adminTabApplications: "📋 Bewerbungen",
-                adminApplicationsHead: "📋 Admin-Bewerbungen",
+                adminApplicationsHead: "📋 Admin- / Moderator-Bewerbungen",
                 adminApplicationsDesc: "Abstimmung läuft 3 Tage oder bis alle Admins/Masters abgestimmt haben. Master-Stimme zählt doppelt.",
                 adminAppApprove: "Annehmen",
                 adminAppReject: "Ablehnen",
                 adminAppNoOpen: "Keine offenen Bewerbungen.",
-                adminAppVotePromptTitle: "📋 Admin-Bewerbung – bitte abstimmen",
+                adminAppVotePromptTitle: "📋 Admin- / Moderator-Bewerbung – bitte abstimmen",
                 adminAppVotePromptDesc: "Offene Bewerbungen brauchen deine Stimme. Frist: 3 Tage oder bis alle abgestimmt haben.",
-                adminApplyBtn: "📋 Als Admin bewerben",
-                adminApplyTitle: "📋 Als Admin bewerben",
-                adminApplyDesc: "Beantworte die Fragen. Admins und Masters stimmen ab (max. 3 Tage).",
+                adminApplyBtn: "📋 Als Admin/Mod bewerben",
+                adminApplyTitle: "📋 Als Admin / Moderator bewerben",
+                adminApplyDesc: "Beantworte die Fragen ehrlich & ausführlich. Admins und Masters stimmen ab (max. 3 Tage).",
                 adminApplySuccess: "Bewerbung eingereicht. Entscheidung folgt nach der Abstimmung.",
                 adminApplyFail: "Bewerbung fehlgeschlagen.",
                 adminApplyNeedAnswers: "Bitte alle Fragen beantworten und die Regeln akzeptieren.",
-                aaQ1: "1. Warum möchtest du Admin werden?",
+                aaQ1: "1. Warum möchtest du Admin oder Moderator werden?",
                 aaQ2: "2. Seit wann spielst du aktiv / wie viele Spiele?",
-                aaQ3: "3. Erfahrung mit Moderation oder Community-Management?",
-                aaQ4: "4. Wie würdest du mit einem toxischen Spieler umgehen?",
-                aaQ5: "5. Verfügbarkeit (Stunden pro Woche)?",
-                aaQ6: "Ich akzeptiere die Regeln und behandle Moderationsdaten vertraulich.",
+                aaQ3: "3. Erfahrung mit Moderation, Support oder Community-Management?",
+                aaQ4: "4. Wie würdest du mit einem toxischen Spieler oder Regelverstoß umgehen?",
+                aaQ5: "5. Programmierkenntnisse & Technik (Sprachen, Tools, Web/Backend – oder „noch keine“):",
+                aaQ6: "6. Was hast du schon programmiert oder wie könntest du WOP technisch/inhaltlich helfen?",
+                aaQ7: "7. Über dich (Sprachen wie DE/EN/NL, Stärken, Geduld & Teamfähigkeit):",
+                aaQ8: "8. Verfügbarkeit (Stunden/Woche, typische Uhrzeiten & optional Discord-Name)?",
+                aaPh1: "Was motiviert dich für die Rolle als Admin oder Moderator?",
+                aaPh2: "z. B. spiele seit 3 Monaten regelmäßig am Abend / ~40 Runden",
+                aaPh3: "z. B. Discord-Mod, Forum-Support, Teamerfahrung – oder noch neu darin",
+                aaPh4: "Ruhig deeskalieren, verwarnen, Fakten prüfen...",
+                aaPh5: "z. B. JavaScript, HTML/CSS, Node.js, SQLite/SQL, Python, Git, UI-Testing – oder keine Coding-Erfahrung",
+                aaPh6: "z. B. kleine Web-Tools, Discord-Bots, Bug-Suche, Ideen für neue Modi oder Design",
+                aaPh7: "z. B. Deutsch & Englisch, geduldig, fair bei Konflikten, spiele gern mit Freunden...",
+                aaPh8: "z. B. ca. 6–8 Std./Woche abends (18–23 Uhr), Discord: @name",
+                aaRules: "Ich akzeptiere die Regeln, handle fair und behandle Moderations- & Teamdaten vertraulich.",
 appealTitle: "⚖️ Einspruch einlegen",
                 appealDesc: "Dein Konto ist gesperrt. Du kannst einen Einspruch einreichen. Admins und Master stimmen ab.",
                 appealMsgLabel: "Deine Begründung",
@@ -833,7 +844,13 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🧥 Kleidungswechsel: Jacken- & Pulli-Tausch", desc: "Wechselt die äußere Schicht! Männer: Jacke, Sakko oder Hoodie mit der Person links tauschen. Frauen: Blazer, Cardigan oder Kuschelpulli mit jemandem tauschen. Divers/Alle: Überzieh-Layer (Hoodie, Weste, Schal) rundum tauschen. Falls Kinder dabei sind (harmlos): Lieblingsjacke oder Kuschelpulli mit jemandem aus der Runde tauschen. Keine Schicht übrig: 1 Schluck (TRINKEN)." },
                     { title: "🧢 Kleidungswechsel: Hut-, Schal- & Accessoire-Tausch", desc: "Style-Wechsel für 3 Runden! Männer: Cap, Uhr, Krawatte oder Gürtel tauschen. Frauen: Haarspange, Kette/Armband, Tuch oder Brille tauschen. Divers/Alle: Beliebiges Accessoire (Mütze, Brille, Armband, Schal) weitertauschen. Falls Kinder dabei sind (harmlos): Lustige Mütze, Cap, Haarreif oder Schal tauschen. Nichts dabei: 1 Schluck (TRINKEN)." },
                     { title: "💃 Kleidungswechsel: Party- & Flirt-Look", desc: "Zeit für einen neuen Look! Männer: Hemd etwas weiter aufknöpfen oder Ärmel hochkrempeln (oder Krawatte/Shirt locker stylen). Frauen: Schulterfrei stylen, Top/Cardigan neu kombinieren oder Schal/Tuch locker binden. Divers/Alle: Outfit bewusst frech, lässig oder extravagant umstylen (z. B. Ärmel hoch, Jacke über die Schulter). Falls Kinder dabei sind (harmlos): Coolen Superhelden- oder Model-Look aus Jacke, Schal oder Cap basteln. Verweigern: 2 Schlucke (TRINKEN)." },
-                    { title: "🔄 Kleidungswechsel: Kompletter Doppel-Tausch", desc: "Tauscht 2 Teile gleichzeitig mit einer Person eurer Wahl! Männer: Z. B. Pullover + Cap/Socken tauschen. Frauen: Z. B. Jacke/Cardigan + Haarband/Schal tauschen. Divers/Alle: Beliebige 2 harmlose Kleidungsstücke oder Accessoires (Pulli, Socken, Uhr, Mütze) tauschen. Falls Kinder dabei sind (harmlos): Mütze + Jacke oder 2 bunte Socken/Accessoires tauschen. Passt niemand: 2 Schlucke (TRINKEN)." }
+                    { title: "🔄 Kleidungswechsel: Kompletter Doppel-Tausch", desc: "Tauscht 2 Teile gleichzeitig mit einer Person eurer Wahl! Männer: Z. B. Pullover + Cap/Socken tauschen. Frauen: Z. B. Jacke/Cardigan + Haarband/Schal tauschen. Divers/Alle: Beliebige 2 harmlose Kleidungsstücke oder Accessoires (Pulli, Socken, Uhr, Mütze) tauschen. Falls Kinder dabei sind (harmlos): Mütze + Jacke oder 2 bunte Socken/Accessoires tauschen. Passt niemand: 2 Schlucke (TRINKEN)." },
+                    { title: "💧 Pipi-Check & Ehrlichkeits-Schluck", desc: "Jeder prüft ehrlich seine aktuelle Blasen-Anzeige im Kopf (oder Spieler-Status): Wer über 50 % liegt, macht 10 Sekunden den lustigen „Ich-muss-mal“-Zappeltanz – alle anderen nehmen 1 Schluck (TRINKEN)." },
+                    { title: "🚽 Toiletten-Tür-Challenge", desc: "Alle klopfen gleichzeitig 10 Sekunden lang auf den Tisch oder in die Luft und rufen dramatisch „Besetzt! Noch 2 Minuten!“ – wer zuletzt ruft oder lacht, trinkt 1 Schluck (TRINKEN)." },
+                    { title: "🐧 Pipi-Pinguin-Gang 15 Sek.", desc: "Alle stehen auf und machen 15 Sekunden lang mit zusammengekniffenen Knien den lustigen „Ich halte durch!“-Pinguin-Gang auf der Stelle. Wer aufhört: 2 Schlucke (TRINKEN)." },
+                    { title: "🍻 [TRINKEN] Wasserfall-Countdown", desc: "TRINKEN: Alle setzen gleichzeitig ihr Glas an – der aktuelle Rad-Dreher zählt langsam bis 4, erst danach darf man absetzen (ohne Alkohol: Wasser/Saft)." },
+                    { title: "🥤 [TRINKEN] Durst- & Glas-Check", desc: "TRINKEN: Alle stoßen an! Wer weniger als ein halb volles Glas hat (oder Durst > 50 % im Status), füllt kurz nach und trinkt 2 Schlucke." },
+                    { title: "🥂 [TRINKEN] Prost mit Augenkontakt", desc: "TRINKEN: Jeder sucht sich eine Person aus der Runde (am Tisch oder per Namen im Chat), hält Blickkontakt und trinkt gleichzeitig 2 Schlucke – wer zuerst wegschaut: noch 1 Schluck!" }
                 ],
                 xmasWheelSectors: [
                     { title: "🎄 [TRINKEN] Glühwein-Schluck", desc: "TRINKEN: Alle nehmen einen großen Schluck – wer keinen Glühwein hat, nimmt sein eigenes Getränk." },
@@ -923,7 +940,13 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🦖 Dino-Stampfen 15 Sek.", desc: "Alle verwandeln sich 15 Sekunden lang in einen freundlichen T-Rex mit kurzen Ärmchen und stampfen fröhlich auf der Stelle!" },
                     { title: "📸 Superhelden-Standbild", desc: "Bei „3!“ frieren alle 10 Sekunden lang in ihrer coolsten Superhelden- oder Detektiv-Pose ein – wer zuerst wackelt, macht ein Dino-Brüllen!" },
                     { title: "🌟 Turbo-Lob-Runde", desc: "Jeder schreibt im Live-Chat (oder sagt laut) eine Sache, die jemand anderes aus der Runde heute besonders lustig oder toll gemacht hat!" },
-                    { title: "🐌 Zungenbrecher-Duell", desc: "Alle sagen gleichzeitig 3× schnell „Schnecken erschrecken, wenn Schnecken an Schnecken schlecken“ – wer stolpert, macht ein fröhliches „Miau!“" }
+                    { title: "🐌 Zungenbrecher-Duell", desc: "Alle sagen gleichzeitig 3× schnell „Schnecken erschrecken, wenn Schnecken an Schnecken schlecken“ – wer stolpert, macht ein fröhliches „Miau!“" },
+                    { title: "🐧 Pipi-Pinguin-Tanz 10 Sek.", desc: "Alle machen 10 Sekunden lang den lustigsten „Ich-muss-mal-Pipi!“-Pinguin-Zappeltanz mit zusammenkneifenden Knien auf der Stelle!" },
+                    { title: "🚽 Toiletten-Klopf-Spaß", desc: "Alle klopfen 10 Sekunden lang in die Luft und rufen dramatisch wie hinter einer verschlossenen Klotür: „Besetzt! Ich bin gleich fertig!“" },
+                    { title: "🌊 Pipi-Anzeige & Plätscher-Test", desc: "Alle machen 8 Sekunden lang ein sanftes Wasserfall-„Psssshh…“-Geräusch und aktualisieren ehrlich ihren „Pipi-Pause“-Wert bei ⚙️ Status einstellen (oder schicken 💧/🚽 in den Chat)!" },
+                    { title: "🥤 [TRINKEN] Wasser- & Saft-Wasserfall", desc: "Alkoholfrei anstoßen! Alle nehmen ihr Wasser, ihren Saft oder Kakao, zählen gemeinsam bis 3 und trinken gleichzeitig 3 große Schlucke!" },
+                    { title: "🧃 [TRINKEN] Linke-Hand-Schluck", desc: "Alle nehmen 2 Schlucke Wasser, Saft oder Limo mit der schwächeren Hand (und machen dabei ihr stolzestes „Lecker!“-Grinsen)!" },
+                    { title: "💧 [TRINKEN] Erfrischungs-Prost", desc: "Zeit für Power-Hydration! Alle trinken einen kräftigen Schluck Wasser, Tee oder Schorle und schicken ein „🥤 Prost!“ in den Live-Chat!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Kakao- oder Kinderpunsch-Pause", desc: "Alle trinken einen großen Schluck Kakao, warmen Apfelsaft oder Wasser – „Frohe Weihnachten!“" },
@@ -993,7 +1016,27 @@ appealTitle: "⚖️ Einspruch einlegen",
                     "Wenn du mit einer Person aus dieser Runde für einen Tag tauschen müsstest: Was würdest du als Erstes ausprobieren?",
                     "Was war das Netteste, das jemand diese Woche für dich getan hat?",
                     "Welches Abenteuer willst du diesen Monat unbedingt noch erleben?",
-                    "Wenn du eine eigene TV-Show oder einen Podcast mit der Runde starten würdest: Worum ginge es?"
+                    "Wenn du eine eigene TV-Show oder einen Podcast mit der Runde starten würdest: Worum ginge es?",
+                    "Musstest du schon mal bei einem spannenden Film, Spiel oder auf einer langen Autofahrt ganz dringend pinkeln – wie lange hast du durchgehalten?",
+                    "Wie sieht dein lustigster „Ich-muss-mal-Pipi“-Zappeltanz aus, wenn du eigentlich noch kurz warten willst?",
+                    "Wie hoch steht deine Pipi-Anzeige im Spieler-Status gerade wirklich – und wer aus der Runde muss deiner Meinung nach als Nächstes aufs Klo?",
+                    "Was war der knappste Sprint zur Toilette, den du jemals hingelegt hast, weil du vor lauter Spielen oder Lachen die Zeit vergessen hast?",
+                    "Bist du eher Team „Lieber schnell vor dem Film noch mal Pipi machen“ oder Team „Ach, das hält schon noch die ganze Stunde“?",
+                    "Musstest du schon mal so sehr lachen, dass dir fast ein kleines Pipi-Missgeschick passiert wäre – worüber habt ihr damals gelacht?",
+                    "Was würdest du tun, wenn du ganz dringend pinkeln müsstest, aber ausgerechnet dein Lieblingslied oder der Endboss gerade läuft?",
+                    "Wie viele Gläser Wasser oder Saft hast du heute schon getrunken – und glaubst du, du schaffst noch 2 Runden ohne Klo-Pause?",
+                    "Welcher Trick hilft dir am besten, wenn du auf einer Fahrt oder im Spiel noch ein paar Minuten aufs Klo warten musst (z. B. Beine überkreuzen oder Ablenkung)?",
+                    "Wenn eine Toilette plötzlich sprechen könnte: Welchen lustigen Spruch würde das Klo bei dir zu Hause als Erstes sagen?",
+                    "Wie lange hältst du es meistens aus, nachdem du das erste kleine „Ich müsste eigentlich mal“-Gefühl spürst?",
+                    "Was ist das Verrückteste oder Lustigste, das du schon mal auf einem Schild an einer Toilettentür gesehen oder gehört hast?",
+                    "Was ist dein allerliebstes Getränk – und welche verrückte Saft- oder Limo-Mischung hast du dir schon mal selbst zusammengebraut?",
+                    "Wie viele Gläser oder Flaschen Wasser trinkst du an einem normalen Tag – vergisst du beim Spielen manchmal komplett zu trinken?",
+                    "Was war dein lustigstes Missgeschick beim Trinken (z. B. Kakao-Schnurrbart, verschüttetes Glas oder falschen Becher erwischt)?",
+                    "Hattest du schon mal richtig starken Hirnfrost vom zu schnellen Trinken eines eiskalten Slushs oder Milchshakes – wie war dein Gesicht dabei?",
+                    "Trinkst du lieber mit buntem Strohhalm, aus der großen Lieblingstasse oder direkt aus der Trinkflasche?",
+                    "Heißer Kakao und Früchtetee im Winter oder eiskalte Apfelschorle und Zitronenlimo im Sommer – was gewinnt bei dir?",
+                    "Wenn du eine eigene magische Kinder-Limo oder Smoothie-Sorte erfinden dürftest: Wie hieße sie und welche 3 Zutaten wären drin?",
+                    "Musstest du nach einem besonders großen Schluck Wasser oder Saft schon mal sofort loslachen und hast einen witzigen Schluckauf bekommen?"
                 ],
                 kidsDareIdeas: [
                     "Mache 10 Sekunden lang das Geräusch deines Lieblingstiers!",
@@ -1035,7 +1078,27 @@ appealTitle: "⚖️ Einspruch einlegen",
                     "Gib einen spannenden Wetterbericht aus deinem Zimmer („Heute 90 % Chance auf Kissen-Lawinen!“)!",
                     "Klopfe 3 verschiedene Geheim-Rhythmen auf den Tisch oder in die Hände – die Runde sucht den coolsten aus!",
                     "Stehe auf, mache 5 Zeitlupen-Astronautenschritte auf dem Mond und setze dich danach mit einem stolzen Salut wieder hin!",
-                    "Schreibe in 15 Sekunden einen 3-Wort-Slogan für unser Team-Spiel heute in den Live-Chat!"
+                    "Schreibe in 15 Sekunden einen 3-Wort-Slogan für unser Team-Spiel heute in den Live-Chat!",
+                    "Führe 10 Sekunden lang deinen lustigsten „Ich-muss-dringend-pinkeln“-Zappeltanz auf der Stelle vor!",
+                    "Trinke ein kleines Glas Wasser oder Saft und halte danach 15 Sekunden lang tapfer die Beine überkreuzt wie bei der Pipi-Wache!",
+                    "Stelle 10 Sekunden lang in Zeitlupe nach, wie du durch den Flur zur Toilette sprintest, weil es gleich nicht mehr geht!",
+                    "Aktualisiere ehrlich deinen „Pipi-Pause“-Wert im Spieler-Status-Menü (oben bei ⚙️ Status einstellen) auf deinen echten Stand!",
+                    "Spiele 10 Sekunden lang eine verschlossene Toilettentür nach: Klopfe in die Luft und rufe dramatisch „Besetzt! Ich bin gleich fertig!“",
+                    "Tippe in den Live-Chat mit 3 Emojis, wie voll deine Pipi-Anzeige gerade ist (z. B. 💧😌 bis 🚽🏃💨)!",
+                    "Sprich deinen nächsten Satz wie ein aufgeregter Nachrichtensprecher, der eine „Eilmeldung: Mega-Pipi-Pause auf der Autobahn!“ vorliest!",
+                    "Mache 10 Sekunden lang ein sanftes Wasserfall- oder Plätscher-Geräusch („Psssshh…“) und schau, wer in der Runde sofort grinsen oder zappeln muss!",
+                    "Hüpfe 10 Sekunden lang wie ein Känguru mit zusammenkneifenden Knien auf der Stelle – das ultimative „Ich halte noch durch!“-Training!",
+                    "Erfinde in 10 Sekunden ein witziges Warnschild für deine Zimmertür, falls du eine Pipi-Pause brauchst (und lies es laut vor oder schreib es in den Chat)!",
+                    "Stehe auf, mache 5 lustige „Ich-muss-mal“-Entenschritte auf der Stelle und setze dich danach mit einem erleichterten „Puh, geschafft!“ wieder hin!",
+                    "Nimm 3 große Schlucke Wasser oder Saft und halte danach 10 Sekunden lang die Hände ans Kinn, als würdest du konzentriert testen, ob du bald pinkeln musst!",
+                    "Schnappe dir Wasser, Saft oder Tee und trinke 3 große Schlucke nur mit deiner schwächeren Hand, ohne etwas zu verschütten!",
+                    "Nimm einen ordentlichen Schluck Wasser oder Saft, mache dabei 5 Sekunden ein extrem ernstes Pokerface und rufe dann fröhlich: „Erfrischend!“",
+                    "Halte in 10 Sekunden einen lustigen TV-Werbespot für dein aktuelles Getränk (oder deinen Lieblingssaft) und nimm danach 2 Siegerschlucke!",
+                    "Stoße in Richtung Bildschirm oder Tischnachbar an, zählt gemeinsam 3-2-1 und trinke 4 schnelle Mini-Schlucke Wasser oder Saft hintereinander!",
+                    "Halte dein Glas sicher auf Höhe deines Bauchs, stehe 5 Sekunden wie ein Flamingo auf einem Bein, nimm dann einen Schluck Wasser/Saft und rufe „Wasser-Champion!“",
+                    "Trinke einen Schluck Wasser, Tee oder Saft im übertrieben vornehmen „Königliche Teeparty“-Stil (mit abgespreiztem kleinem Finger) und sage „Wohl bekomm's!“",
+                    "Trinke 2 Schlucke Wasser oder Saft und mache direkt danach 5 fröhliche Hüpfer wie ein Akku, der auf 100 % aufgeladen wurde!",
+                    "Aktualisiere deinen „Durst“-Wert bei ⚙️ Status einstellen, poste dein Lieblingsgetränk-Emoji (🥤🧃💧☕) in den Chat und trinke 1 großen Schluck!"
                 ],
 
             },
@@ -1509,25 +1572,36 @@ appealTitle: "⚖️ Einspruch einlegen",
                 reportReasonOther: "Other",
                 
                 adminTabApplications: "📋 Applications",
-                adminApplicationsHead: "📋 Admin applications",
+                adminApplicationsHead: "📋 Admin / Moderator applications",
                 adminApplicationsDesc: "Voting lasts 3 days or until all Admins/Masters have voted. Master vote counts double.",
                 adminAppApprove: "Approve",
                 adminAppReject: "Reject",
                 adminAppNoOpen: "No open applications.",
-                adminAppVotePromptTitle: "📋 Admin application – please vote",
+                adminAppVotePromptTitle: "📋 Admin / Moderator application – please vote",
                 adminAppVotePromptDesc: "Open applications need your vote. Deadline: 3 days or until everyone has voted.",
-                adminApplyBtn: "📋 Apply as Admin",
-                adminApplyTitle: "📋 Apply as Admin",
-                adminApplyDesc: "Answer the questions. Admins and Masters will vote (max. 3 days).",
+                adminApplyBtn: "📋 Apply as Admin/Mod",
+                adminApplyTitle: "📋 Apply as Admin / Moderator",
+                adminApplyDesc: "Answer the questions openly & thoroughly. Admins and Masters will vote (max. 3 days).",
                 adminApplySuccess: "Application submitted. Decision follows after voting.",
                 adminApplyFail: "Application failed.",
                 adminApplyNeedAnswers: "Please answer all questions and accept the rules.",
-                aaQ1: "1. Why do you want to become an Admin?",
+                aaQ1: "1. Why do you want to become an Admin or Moderator?",
                 aaQ2: "2. How long have you been playing / how many games?",
-                aaQ3: "3. Experience with moderation or community management?",
-                aaQ4: "4. How would you handle a toxic player?",
-                aaQ5: "5. Availability (hours per week)?",
-                aaQ6: "I accept the rules and will treat moderation data confidentially.",
+                aaQ3: "3. Experience with moderation, support, or community management?",
+                aaQ4: "4. How would you handle a toxic player or rule violation?",
+                aaQ5: "5. Programming & technical skills (languages, tools, web/backend – or “none yet”):",
+                aaQ6: "6. What have you built/coded so far or how could you help WOP technically/creatively?",
+                aaQ7: "7. About yourself (languages like DE/EN/NL, strengths, patience & teamwork):",
+                aaQ8: "8. Availability (hours/week, usual times & optional Discord handle)?",
+                aaPh1: "What motivates you to help as an Admin or Moderator?",
+                aaPh2: "e.g., playing regularly for 3 months in the evenings / ~40 games",
+                aaPh3: "e.g., Discord mod, support helper, team lead – or still learning",
+                aaPh4: "Stay calm, de-escalate, check facts, warn if needed...",
+                aaPh5: "e.g., JavaScript, HTML/CSS, Node.js, SQLite/SQL, Python, Git, QA testing – or no coding yet",
+                aaPh6: "e.g., small web tools, Discord bots, bug hunting, new mode/UI ideas",
+                aaPh7: "e.g., English & German, patient, fair in disputes, love party games...",
+                aaPh8: "e.g., 6–8 hrs/week evenings (CET), Discord: @name",
+                aaRules: "I accept the rules, will act fairly, and treat moderation & team data confidentially.",
 appealTitle: "⚖️ File an appeal",
                 appealDesc: "Your account is banned. You can file an appeal. Admins and Masters will vote.",
                 appealMsgLabel: "Your statement",
@@ -1639,7 +1713,13 @@ appealTitle: "⚖️ File an appeal",
                     { title: "🧥 Outfit swap: Jacket & hoodie trade", desc: "Swap your outer layer! Men: trade a jacket, blazer, or hoodie with the person on your left. Women: trade a cardigan, blazer, or cozy sweater with someone. Non-binary/All: pass around and swap an outer layer (hoodie, vest, scarf). If kids are playing (harmless): swap a cozy sweater or jacket with someone in the group. No extra layer: 1 sip (DRINK)." },
                     { title: "🧢 Outfit swap: Hat, scarf & accessory switch", desc: "Style switch for 3 turns! Men: trade a cap, watch, tie, or belt. Women: trade a hair clip, necklace/bracelet, scarf, or sunglasses. Non-binary/All: swap any accessory (beanie, glasses, wristband, scarf). If kids are playing (harmless): swap a fun hat, cap, headband, or scarf. Nothing to swap: 1 sip (DRINK)." },
                     { title: "💃 Outfit twist: Party & flirty restyle", desc: "Time for a fresh look! Men: roll up your sleeves, loosen your collar, or restyle your shirt/tie. Women: try an off-shoulder styling, restyle a top/jacket, or re-tie a scarf. Non-binary/All: give your outfit a bold, cheeky, or runway twist (sleeves rolled, jacket draped over shoulders). If kids are playing (harmless): create a fun superhero or fashion-show look using a jacket, scarf, or cap. Skip: 2 sips (DRINK)." },
-                    { title: "🔄 Outfit swap: Double-item switch", desc: "Swap 2 items at once with a player of your choice! Men: e.g., swap a sweater + cap/socks. Women: e.g., swap a jacket/cardigan + headband/scarf. Non-binary/All: trade any 2 harmless clothing items or accessories (hoodie, socks, watch, beanie). If kids are playing (harmless): swap a beanie + jacket or 2 fun socks/accessories. Can't swap: 2 sips (DRINK)." }
+                    { title: "🔄 Outfit swap: Double-item switch", desc: "Swap 2 items at once with a player of your choice! Men: e.g., swap a sweater + cap/socks. Women: e.g., swap a jacket/cardigan + headband/scarf. Non-binary/All: trade any 2 harmless clothing items or accessories (hoodie, socks, watch, beanie). If kids are playing (harmless): swap a beanie + jacket or 2 fun socks/accessories. Can't swap: 2 sips (DRINK)." },
+                    { title: "💧 Pee Check & Honesty Sip", desc: "Everyone honestly checks their current bladder level in their head (or Player Status): over 50% does a funny 10-second “gotta pee” wiggle dance – everyone else takes 1 sip (DRINK)." },
+                    { title: "🚽 Restroom Door Challenge", desc: "Everyone knocks on the table or in the air for 10 seconds and shouts dramatically “Occupied! 2 more minutes!” – last one or anyone who laughs takes 1 sip (DRINK)." },
+                    { title: "🐧 Gotta-Pee Penguin Waddle 15 sec", desc: "Everyone stands up and does a funny 15-second “holding it in!” penguin waddle in place with knees squeezed together. Stop early: 2 sips (DRINK)." },
+                    { title: "🍻 [DRINK] Waterfall Countdown", desc: "DRINK: Everyone lifts their glass at once – the wheel spinner slowly counts to 4 before anyone can stop sipping (non-alcoholic: water/juice)." },
+                    { title: "🥤 [DRINK] Thirst & Glass Check", desc: "DRINK: Cheers everyone! Anyone whose glass is less than half full (or Thirst > 50% in status) tops up and takes 2 sips." },
+                    { title: "🥂 [DRINK] Eye-Contact Cheers", desc: "DRINK: Everyone picks another player (at the table or by name in chat), holds eye contact, and drinks 2 sips together – first to look away takes 1 more sip!" }
                 ],
                 xmasWheelSectors: [
                     { title: "🎄 [DRINK] Mulled-wine sip", desc: "DRINK: Everyone takes a big sip – if you have no mulled wine, use your own drink." },
@@ -1729,7 +1809,13 @@ appealTitle: "⚖️ File an appeal",
                     { title: "🦖 Dino stomp 15 sec", desc: "Everyone turns into a friendly T-Rex with tiny arms for 15 seconds and stomps happily in place!" },
                     { title: "📸 Superhero freeze frame", desc: "On “3!”, everyone freezes in their coolest superhero or detective pose for 10 seconds – first to wobble lets out a dinosaur roar!" },
                     { title: "🌟 Turbo shoutout chat", desc: "Everyone types in live chat (or says aloud) one awesome or funny thing another player did today!" },
-                    { title: "🐌 Tongue-twister duel", desc: "Everyone says “Red lorry, yellow lorry” 3 times fast at once – anyone who trips up gives a happy “Meow!”" }
+                    { title: "🐌 Tongue-twister duel", desc: "Everyone says “Red lorry, yellow lorry” 3 times fast at once – anyone who trips up gives a happy “Meow!”" },
+                    { title: "🐧 Gotta-Pee Penguin Dance 10 sec", desc: "Everyone does their funniest 10-second “I gotta pee!” penguin wiggle dance in place with knees squeezed together!" },
+                    { title: "🚽 Restroom Knock-Knock Joke", desc: "Everyone knocks in the air for 10 seconds and calls out dramatically like behind a locked bathroom door: “Occupied! Almost done!”" },
+                    { title: "🌊 Pee Meter & Waterfall Check", desc: "Everyone makes a gentle 8-second waterfall “Psssshh…” sound and updates their honest “Restroom” slider in ⚙️ Set Status (or drops 💧/🚽 in chat)!" },
+                    { title: "🥤 [DRINK] Water & Juice Waterfall", desc: "Alcohol-free cheers! Everyone grabs their water, juice, or cocoa, counts to 3 together, and takes 3 big sips at the same time!" },
+                    { title: "🧃 [DRINK] Weak-Hand Sip", desc: "Everyone takes 2 sips of water, juice, or lemonade using only their non-dominant hand (while pulling their proudest “Yummy!” grin)!" },
+                    { title: "💧 [DRINK] Hydration Cheers", desc: "Power hydration time! Everyone takes a hearty sip of water, tea, or juice and sends a cheerful “🥤 Cheers!” in live chat!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Hot cocoa or apple cider break", desc: "Everyone takes a big sip of hot cocoa, apple juice, or water – “Merry Christmas!”" },
@@ -1799,7 +1885,27 @@ appealTitle: "⚖️ File an appeal",
                     "If you swapped places with someone in this game for one day, what would you try first?",
                     "What is the kindest thing someone did for you this week?",
                     "What fun adventure do you definitely want to try this month?",
-                    "If this group started a TV show or podcast together, what would it be about?"
+                    "If this group started a TV show or podcast together, what would it be about?",
+                    "Have you ever really needed to pee during an exciting movie, game, or long car ride—how long did you hold it?",
+                    "What does your funniest “I gotta pee” wiggle dance look like when you are trying to wait just a little longer?",
+                    "How high is your restroom/pee meter in Player Status right now really—and who in this group do you think will need the bathroom next?",
+                    "What was your closest sprint to the bathroom ever because you were too busy playing or laughing to notice the time?",
+                    "Are you more Team “Better go pee quickly before the movie starts” or Team “Nah, I can totally hold it the whole time”?",
+                    "Have you ever laughed so hard that you almost had to run to the bathroom right away—what made everyone laugh like that?",
+                    "What would you do if you really had to pee right when your favorite song or the final boss battle just started?",
+                    "How many glasses of water or juice have you had today—and do you think you can make it 2 more rounds without a bathroom break?",
+                    "What is your best trick for holding it a few extra minutes on a trip or during a game (like crossing your legs or distracting yourself)?",
+                    "If a toilet could suddenly talk, what funny catchphrase would the bathroom at your house say first?",
+                    "How long can you usually last after you first feel that tiny “hmm, I might need to pee soon” signal?",
+                    "What is the funniest or weirdest sign or joke you have ever seen on a restroom door?",
+                    "What is your absolute favorite drink—and what wacky juice or soda combo have you ever mixed together yourself?",
+                    "How many glasses or bottles of water do you usually drink per day—do you sometimes forget to drink while playing games?",
+                    "What is your funniest drink mishap ever (like a cocoa mustache, spilling a cup, or grabbing someone else's mug)?",
+                    "Have you ever gotten strong brain-freeze from sipping a slushie or cold milkshake too fast—what face did you pull?",
+                    "Do you prefer drinking with a colorful straw, from your favorite giant mug, or straight from a sports bottle?",
+                    "Hot cocoa and fruit tea in winter or ice-cold lemonade and apple spritzer in summer—which one wins for you?",
+                    "If you could invent your own magical kids' soda or smoothie flavor, what would you name it and what 3 ingredients go inside?",
+                    "Have you ever laughed right after taking a big sip of water or juice and ended up with funny hiccups?"
                 ],
                 kidsDareIdeas: [
                     "Make the sound of your favorite animal for 10 seconds!",
@@ -1841,7 +1947,27 @@ appealTitle: "⚖️ File an appeal",
                     "Give a dramatic weather forecast from your room (“Today: 90% chance of pillow avalanches!”)!",
                     "Tap 3 different secret rhythms on your desk or hands—the group votes on the coolest one!",
                     "Stand up, take 5 ultra-slow astronaut moonwalk steps, and sit back down with a proud salute!",
-                    "Type a 3-word team slogan for today's game in live chat within 15 seconds!"
+                    "Type a 3-word team slogan for today's game in live chat within 15 seconds!",
+                    "Perform your funniest “I really need to pee!” wiggle dance in place for 10 seconds!",
+                    "Drink a small glass of water or juice, then stand bravely with your legs crossed on “pee-guard duty” for 15 seconds!",
+                    "Act out a 10-second slow-motion dash down the hallway to the bathroom like you just barely made it in time!",
+                    "Update your “Restroom / Pee” slider in the Player Status menu (via ⚙️ Set Status) to your real current level!",
+                    "Act out a locked bathroom stall for 10 seconds: knock in the air and shout dramatically “Occupied! Almost done!”",
+                    "Send 3 emojis in live chat showing how full your pee meter is right now (from 💧😌 all the way to 🚽🏃💨)!",
+                    "Deliver your next sentence like a breaking-news anchor announcing “Alert: Emergency Restroom Pit Stop Ahead!”",
+                    "Make a gentle waterfall or trickling water sound (“Psssshh…”) for 10 seconds and see who in the group starts wiggling or grinning!",
+                    "Hop in place like a kangaroo with knees squeezed together for 10 seconds—the ultimate “I can still hold it!” workout!",
+                    "Invent a funny warning sign for your room door for when you need a quick pee break in 10 seconds (say it or post it in chat)!",
+                    "Stand up, do 5 silly “gotta-go” penguin waddle steps in place, then sit back down with a relieved “Phew, made it!”",
+                    "Take 3 big sips of water or juice, then hold your hands to your chin for 10 seconds like a scientist checking if you need to pee soon!",
+                    "Grab water, juice, or tea and take 3 big sips using ONLY your weaker (non-dominant) hand without spilling!",
+                    "Take a hearty sip of water or juice, hold an ultra-serious poker face for 5 seconds, then yell proudly: “Refreshing!”",
+                    "Act out a funny 10-second TV commercial for the drink next to you (or your favorite juice/cocoa), then take 2 celebratory sips!",
+                    "Cheers toward the screen or next player, count 3-2-1 together, and take 4 quick mini-sips of water or juice in a row!",
+                    "Keep your cup safely at waist height, balance on one foot like a flamingo for 5 seconds, take a sip of water/juice, and shout “Hydration Champion!”",
+                    "Sip water, tea, or juice in overly fancy “Royal Tea Party” style (pinky finger raised high!) and say “Why thank you kindly!”",
+                    "Drink 2 sips of water or juice, then immediately do 5 joyful hops like a battery recharging to 100%!",
+                    "Update your “Thirst (Water/Juice)” slider in ⚙️ Set Status, drop your favorite drink emoji (🥤🧃💧☕) in live chat, and take 1 big sip!"
                 ],
 
             },
@@ -2324,25 +2450,36 @@ appealTitle: "⚖️ File an appeal",
                 reportReasonOther: "Overig",
                 
                 adminTabApplications: "📋 Sollicitaties",
-                adminApplicationsHead: "📋 Admin-sollicitaties",
+                adminApplicationsHead: "📋 Admin- / Moderator-sollicitaties",
                 adminApplicationsDesc: "Stemming duurt 3 dagen of tot alle Admins/Masters gestemd hebben. Master-stem telt dubbel.",
                 adminAppApprove: "Goedkeuren",
                 adminAppReject: "Afwijzen",
                 adminAppNoOpen: "Geen open sollicitaties.",
-                adminAppVotePromptTitle: "📋 Admin-sollicitatie – graag stemmen",
+                adminAppVotePromptTitle: "📋 Admin- / Moderator-sollicitatie – graag stemmen",
                 adminAppVotePromptDesc: "Open sollicitaties hebben jouw stem nodig. Termijn: 3 dagen of tot iedereen gestemd heeft.",
-                adminApplyBtn: "📋 Solliciteer als Admin",
-                adminApplyTitle: "📋 Solliciteer als Admin",
-                adminApplyDesc: "Beantwoord de vragen. Admins en Masters stemmen (max. 3 dagen).",
+                adminApplyBtn: "📋 Solliciteer als Admin/Mod",
+                adminApplyTitle: "📋 Solliciteer als Admin / Moderator",
+                adminApplyDesc: "Beantwoord de vragen eerlijk en uitgebreid. Admins en Masters stemmen (max. 3 dagen).",
                 adminApplySuccess: "Sollicitatie ingediend. Beslissing volgt na stemming.",
                 adminApplyFail: "Sollicitatie mislukt.",
                 adminApplyNeedAnswers: "Beantwoord alle vragen en accepteer de regels.",
-                aaQ1: "1. Waarom wil je Admin worden?",
+                aaQ1: "1. Waarom wil je Admin of Moderator worden?",
                 aaQ2: "2. Hoe lang speel je actief / hoeveel spellen?",
-                aaQ3: "3. Ervaring met moderatie of community management?",
-                aaQ4: "4. Hoe zou je met een toxische speler omgaan?",
-                aaQ5: "5. Beschikbaarheid (uren per week)?",
-                aaQ6: "Ik accepteer de regels en behandel moderatiegegevens vertrouwelijk.",
+                aaQ3: "3. Ervaring met moderatie, support of community management?",
+                aaQ4: "4. Hoe zou je met een toxische speler of regelovertreding omgaan?",
+                aaQ5: "5. Programmeerkennis & techniek (talen, tools, web/backend – of ‘nog geen’):",
+                aaQ6: "6. Wat heb je al geprogrammeerd of hoe kun je WOP technisch/creatief helpen?",
+                aaQ7: "7. Over jezelf (talen zoals NL/DE/EN, sterke punten, geduld & teamwork):",
+                aaQ8: "8. Beschikbaarheid (uren/week, gebruikelijke tijden & optioneel Discord-naam)?",
+                aaPh1: "Wat motiveert je voor de rol van Admin of Moderator?",
+                aaPh2: "bijv. ik speel al 3 maanden regelmatig 's avonds / ~40 potjes",
+                aaPh3: "bijv. Discord-mod, supporthelper, teamervaring – of nog nieuw hierin",
+                aaPh4: "Rustig de-escaleren, feiten checken, waarschuwen indien nodig...",
+                aaPh5: "bijv. JavaScript, HTML/CSS, Node.js, SQLite/SQL, Python, Git, testen – of nog geen ervaring",
+                aaPh6: "bijv. kleine webtools, Discord-bots, bugs opsporen, ideeën voor modi of design",
+                aaPh7: "bijv. Nederlands, Duits & Engels, geduldig, eerlijk bij ruzies...",
+                aaPh8: "bijv. 6–8 uur/week 's avonds, Discord: @naam",
+                aaRules: "Ik accepteer de regels, handel eerlijk en behandel moderatie- & teamgegevens vertrouwelijk.",
 appealTitle: "⚖️ Bezwaar indienen",
                 appealDesc: "Je account is geblokkeerd. Je kunt bezwaar indienen. Admins en Masters stemmen.",
                 appealMsgLabel: "Jouw toelichting",
@@ -2454,7 +2591,13 @@ appealTitle: "⚖️ Bezwaar indienen",
                     {"title":"🧥 Kledingwissel: Jassen- & truienruil","desc":"Ruil je buitenste laag! Mannen: ruil je jas, colbert of hoodie met de persoon links van je. Vrouwen: ruil een vest, blazer of knusse trui met iemand. Anders/Iedereen: geef een laag (hoodie, bodywarmer, sjaal) door en ruil. Als kinderen meespelen (onschuldig): ruil een lekkere trui of jas met iemand in de groep. Niets over: 1 slok (DRINKEN)."},
                     {"title":"🧢 Kledingwissel: Pet-, sjaal- & accessoireruil","desc":"Stijlwissel voor 3 beurten! Mannen: ruil een pet, horloge, stropdas of riem. Vrouwen: ruil een haarspeld, ketting/armband, sjaal of (zonne)bril. Anders/Iedereen: wissel een willekeurig accessoire (muts, bril, armband, sjaal). Als kinderen meespelen (onschuldig): ruil een grappige muts, pet, haarband of sjaal. Niets bij je: 1 slok (DRINKEN)."},
                     {"title":"💃 Kledingtwist: Party- & flirtstijl","desc":"Tijd voor een nieuwe look! Mannen: rol je mouwen op, maak je kraag los of style je overhemd/stropdas stoer. Vrouwen: draag je top/vest nonchalant over één schouder of knoop een sjaaltje nieuw. Anders/Iedereen: geef je outfit een gedurfde, speelse twist (mouwen opgerold, jas over de schouders). Als kinderen meespelen (onschuldig): maak een coole superhelden- of catwalk-look met een jas, sjaal of pet. Weigeren: 2 slokken (DRINKEN)."},
-                    {"title":"🔄 Kledingwissel: Dubbele kledingruil","desc":"Ruil 2 items tegelijk met iemand naar keuze! Mannen: ruil bijv. een trui + pet/sokken. Vrouwen: ruil bijv. een jasje/vest + haarband/sjaal. Anders/Iedereen: ruil 2 willekeurige onschuldige kledingstukken of accessoires (hoodie, sokken, horloge, muts). Als kinderen meespelen (onschuldig): ruil een muts + jas of 2 vrolijke sokken/accessoires. Lukt het niet: 2 slokken (DRINKEN)."}
+                    {"title":"🔄 Kledingwissel: Dubbele kledingruil","desc":"Ruil 2 items tegelijk met iemand naar keuze! Mannen: ruil bijv. een trui + pet/sokken. Vrouwen: ruil bijv. een jasje/vest + haarband/sjaal. Anders/Iedereen: ruil 2 willekeurige onschuldige kledingstukken of accessoires (hoodie, sokken, horloge, muts). Als kinderen meespelen (onschuldig): ruil een muts + jas of 2 vrolijke sokken/accessoires. Lukt het niet: 2 slokken (DRINKEN)."},
+                    {"title":"💧 Plas-check & Eerlijkheidsslok","desc":"Iedereen checkt eerlijk zijn huidige blaasniveau (of Spelerstatus): wie boven de 50% zit doet 10 seconden een grappige ‘ik-moet-plassen’-wiebeldans – alle anderen nemen 1 slok (DRINKEN)."},
+                    {"title":"🚽 Toiletdeur-challenge","desc":"Iedereen klopt 10 seconden op tafel of in de lucht en roept dramatisch ‘Bezet! Nog 2 minuten!’ – wie het laatst roept of lacht neemt 1 slok (DRINKEN)."},
+                    {"title":"🐧 Plas-pinguïnloopje 15 sec.","desc":"Iedereen staat op en doet 15 seconden lang met geknepen knieën het grappige ‘ik houd het vol!’-pinguïnloopje op zijn plek. Eerder stoppen: 2 slokken (DRINKEN)."},
+                    {"title":"🍻 [DRINKEN] Waterval-countdown","desc":"DRINKEN: Iedereen zet tegelijk zijn glas aan de mond – de speler die het rad draaide telt langzaam tot 4 voordat je mag stoppen (zonder alcohol: water/sap)."},
+                    {"title":"🥤 [DRINKEN] Dorst- & glas-check","desc":"DRINKEN: Proost allemaal! Wie minder dan een half vol glas heeft (of Dorst > 50% in status), schenkt bij en neemt 2 slokken."},
+                    {"title":"🥂 [DRINKEN] Proost met oogcontact","desc":"DRINKEN: Iedereen kiest een medespeler (aan tafel of bij naam in de chat), houdt oogcontact en drinkt tegelijk 2 slokken – wie eerst wegkijkt neemt nog 1 slok!"}
                 ],
                 xmasWheelSectors: [
                     {"title":"🎄 [DRINKEN] Glühwein-slok","desc":"DRINKEN: Iedereen neemt een grote slok – wie geen glühwein heeft, neemt zijn eigen drankje."},
@@ -2548,7 +2691,13 @@ appealTitle: "⚖️ Bezwaar indienen",
                     { title: "🦖 Dino-gestamp 15 sec.", desc: "Iedereen verandert 15 seconden lang in een vrolijke T-Rex met korte armpjes en stampt vrolijk op zijn plek!" },
                     { title: "📸 Superhelden-standbeeld", desc: "Op „3!“ bevriest iedereen 10 seconden in zijn coolste superhelden- of detectivepose – wie eerst wiebelt geeft een dinokreet!" },
                     { title: "🌟 Turbo-complimentenchat", desc: "Iedereen typt in de livechat (of zegt hardop) één tof of grappig ding dat iemand anders vandaag heeft gedaan!" },
-                    { title: "🐌 Tongbreker-duel", desc: "Iedereen zegt tegelijk 3× snel „Liesje leerde Lotje lopen langs de lange Lindenlaan“ – wie struikelt maakt een vrolijk „Miauw!“" }
+                    { title: "🐌 Tongbreker-duel", desc: "Iedereen zegt tegelijk 3× snel „Liesje leerde Lotje lopen langs de lange Lindenlaan“ – wie struikelt maakt een vrolijk „Miauw!“" },
+                    { title: "🐧 Plaspauze-pinguïndans 10 sec.", desc: "Iedereen doet 10 seconden lang zijn grappigste ‘ik-moet-plassen!’-pinguïnwiebeldans op zijn plek met de knieën tegen elkaar!" },
+                    { title: "🚽 Toilet-klop-grap", desc: "Iedereen klopt 10 seconden in de lucht en roept dramatisch alsof hij achter een dichte wc-deur zit: ‘Bezet! Ik ben zo klaar!’" },
+                    { title: "🌊 Plasmeter & waterval-test", desc: "Iedereen maakt 8 seconden lang een zacht waterval-‘Pssssjjj…’-geluid en werkt eerlijk de ‘Toiletpauze’-meter bij via ⚙️ Status instellen (of stuurt 💧/🚽 in de chat)!" },
+                    { title: "🥤 [DRINKEN] Water- & sap-waterval", desc: "Alcoholvrij proosten! Iedereen pakt water, sap of chocomel, telt samen tot 3 en neemt tegelijk 3 grote slokken!" },
+                    { title: "🧃 [DRINKEN] Zwakke-hand-slok", desc: "Iedereen neemt 2 slokken water, sap of limonade met alleen de zwakkere hand (en trekt daarbij zijn trotste ‘Lekker!’-glimlach)!" },
+                    { title: "💧 [DRINKEN] Verfrissings-proost", desc: "Tijd voor power-hydratatie! Iedereen neemt een flinke slok water, thee of sap en stuurt een vrolijk ‘🥤 Proost!’ in de livechat!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Warme choco- of appelsap-pauze", desc: "Iedereen neemt een grote slok warme chocomel, appelsap of water – „Vrolijk kerstfeest!“" },
@@ -2618,7 +2767,27 @@ appealTitle: "⚖️ Bezwaar indienen",
                     "Als je één dag met iemand uit dit spel mocht ruilen, wat zou je als eerste uitproberen?",
                     "Wat is het liefste dat iemand deze week voor jou heeft gedaan?",
                     "Welk avontuur wil je deze maand nog heel graag beleven?",
-                    "Als deze groep samen een tv-show of podcast begon, waar zou die over gaan?"
+                    "Als deze groep samen een tv-show of podcast begon, waar zou die over gaan?",
+                    "Heb je tijdens een spannende film, game of lange autorit wel eens heel nodig moeten plassen – hoe lang hield je het vol?",
+                    "Hoe ziet jouw grappigste ‘ik-moet-plassen’-wiebeldans eruit als je nog heel even wilt wachten?",
+                    "Hoe hoog staat jouw plaspauze-meter in de Spelerstatus nu echt – en wie uit de groep moet volgens jou als eerste naar het toilet?",
+                    "Wat was jouw krapste sprintje ooit naar het toilet omdat je door het spelen of lachen de tijd helemaal vergat?",
+                    "Ben jij meer Team ‘Voor de film nog even snel plassen’ of Team ‘Ach, dat houd ik nog makkelijk vol’?",
+                    "Heb je ooit zo hard moeten lachen dat je meteen moest rennen om te plassen – waar moesten jullie toen zo om lachen?",
+                    "Wat zou je doen als je heel nodig moet plassen precies op het moment dat je lievelingsliedje of de eindbaas begint?",
+                    "Hoeveel glazen water of sap heb je vandaag al gedronken – en denk je dat je nog 2 rondes zonder toiletpauze volhoudt?",
+                    "Wat is jouw beste trucje om het onderweg of tijdens een spelletje nog een paar minuten op te houden (zoals benen kruisen of afleiding zoeken)?",
+                    "Als een toilet ineens kon praten, welke grappige zin zou de wc bij jou thuis dan als eerste zeggen?",
+                    "Hoelang houd je het meestal vol vanaf het allereerste kleine ‘ik moet eigenlijk een beetje plassen’-gevoel?",
+                    "Wat is het grappigste of gekste bordje of grapje dat je ooit op een toiletdeur hebt gezien?",
+                    "Wat is je allerlekkerste drankje – en welke gekke sap- of limonademix heb je zelf wel eens bedacht?",
+                    "Hoeveel glazen of flessen water drink je op een normale dag – vergeet je tijdens het gamen wel eens om te drinken?",
+                    "Wat is je grappigste drinkblunder ooit (zoals een chocomel-snor, drinken omstoten of iemands beker pakken)?",
+                    "Heb je ooit een echte brainfreeze gekregen van een ijskoude slush of milkshake te snel drinken – welk gezicht trok je toen?",
+                    "Drink je liever door een vrolijk rietje, uit je grootste lievelingsmok of rechtstreeks uit een bidon?",
+                    "Warme chocomel en thee in de winter of ijskoude limonade en appelsap in de zomer – wat wint bij jou?",
+                    "Als je een eigen magische kinderlimonade of smoothie mocht bedenken, hoe zou die heten en welke 3 dingen gaan erin?",
+                    "Heb je wel eens meteen moeten lachen vlak na een grote slok water of sap en kreeg je toen grappige hikjes?"
                 ],
                 kidsDareIdeas: [
                     "Maak 10 seconden lang het geluid van je lievelingsdier!",
@@ -2660,7 +2829,27 @@ appealTitle: "⚖️ Bezwaar indienen",
                     "Geef een spannend weerbericht vanuit jouw kamer („Vandaag 90% kans op kussenlawines!“)!",
                     "Tik 3 verschillende geheime ritmes op tafel of in je handen – de groep kiest de coolste!",
                     "Sta op, zet 5 superslome astronauten-stappen op de maan en ga weer zitten met een trotse saluut!",
-                    "Typ binnen 15 seconden een teamslogan van 3 woorden voor het spel van vandaag in de livechat!"
+                    "Typ binnen 15 seconden een teamslogan van 3 woorden voor het spel van vandaag in de livechat!",
+                    "Doe 10 seconden lang jouw grappigste ‘ik-moet-heel-nodig-plassen’-wiebeldans op je plek!",
+                    "Drink een klein glas water of sap en blijf daarna 15 seconden dapper met gekruiste benen staan als een echte plaspauze-bewaker!",
+                    "Speel 10 seconden lang in slow-motion na hoe je door de gang naar het toilet sprint alsof je het maar nét haalt!",
+                    "Werk jouw ‘Toilet / Plaspauze’-meter in het Spelerstatus-menu (via ⚙️ Status instellen) eerlijk bij naar je echte stand!",
+                    "Speel 10 seconden een bezet toilet na: klop in de lucht en roep dramatisch ‘Bezet! Ik ben zo klaar!’",
+                    "Stuur 3 emoji's in de livechat die laten zien hoe vol jouw plasmeter nu zit (van 💧😌 tot 🚽🏃💨)!",
+                    "Spreek je volgende zin uit als een nieuwslezer met een ‘Extra nieuwsbericht: Snelle plaspauze langs de snelweg!’",
+                    "Maak 10 seconden lang een zacht waterval- of klatergeluid (‘Pssssjjj…’) en kijk wie er meteen moet lachen of wiebelen!",
+                    "Huppel 10 seconden als een kangoeroe met je knieën tegen elkaar op de plaats – de ultieme ‘ik houd het vol!’-training!",
+                    "Verzin binnen 10 seconden een grappig waarschuwingsbordje voor op je deur als je even moet plassen (zeg het hardop of zet het in de chat)!",
+                    "Sta op, zet 5 gekke ‘ik-moet-nodig’-pinguïnstapjes op de plaats en ga daarna weer zitten met een opgeluchte ‘Pff, gehaald!’",
+                    "Neem 3 grote slokken water of sap en houd daarna 10 seconden je handen onder je kin alsof je heel serieus test of je straks moet plassen!",
+                    "Pak water, sap of thee en neem 3 grote slokken alleen met je zwakkere hand zonder te morsen!",
+                    "Neem een flinke slok water of sap, houd 5 seconden een super serieus pokerface en roep daarna vrolijk: ‘Verfrissend!’",
+                    "Maak in 10 seconden een grappige tv-reclame voor het drankje naast je (of je lievelingssap) en neem daarna 2 feestelijke slokken!",
+                    "Proost naar het scherm of de speler naast je, tel samen 3-2-1 en neem 4 snelle mini-slokjes water of sap achter elkaar!",
+                    "Houd je beker veilig op buikhoogte, sta 5 seconden als een flamingo op één been, neem een slok water/sap en roep ‘Waterkampioen!’",
+                    "Drink een slok water, thee of sap in overdreven chique ‘Koninklijke Theekransje’-stijl (pink omhoog!) en zeg ‘Op uw gezondheid!’",
+                    "Neem 2 slokken water of sap en maak direct daarna 5 vrolijke sprongetjes alsof je batterij weer op 100% is opgeladen!",
+                    "Werk je ‘Dorst’-waarde bij via ⚙️ Status instellen, stuur je lievelingsdrankje-emoji (🥤🧃💧☕) in de chat en neem 1 grote slok!"
                 ],
             }
         };
@@ -6144,13 +6333,17 @@ let truthCount = 0;
             }
             const currentP = players[currentPlayerIndex];
             if (!currentP || !canControlPlayer(getUserDisplayName(currentP))) return;
-            if (!pendingChoice) return;
+            if (!pendingChoice || gamePhase !== "wop" || currentSharedResult) return;
+            const targetNameSnapshot = getUserDisplayName(currentP);
 
             if (!await customConfirm(currentLang === "de"
                 ? "Skip-Joker verwenden und diese Aufgabe überspringen? (keine XP/Coins)"
                 : "Use Skip Joker and skip this task? (no XP/Coins)")) {
                 return;
             }
+            if (isSpectator || taskCompleted || gamePhase !== "wop" || !gameStarted || currentSharedResult || jokerSkipCount <= 0) return;
+            const liveSkipP = players[currentPlayerIndex];
+            if (!liveSkipP || !namesEqual(liveSkipP, targetNameSnapshot) || !canControlPlayer(getUserDisplayName(liveSkipP))) return;
 
             jokerSkipCount--;
             jokersUsedSkip = (Number(jokersUsedSkip) || 0) + 1;
@@ -6162,7 +6355,7 @@ let truthCount = 0;
 
             const resultData = {
                 type: "SHOW_RESULT",
-                targetPlayer: getUserDisplayName(currentP),
+                targetPlayer: getUserDisplayName(liveSkipP),
                 choice: pendingChoice,
                 taskText: currentTaskText,
                 resultText: currentLang === "de"
@@ -6223,6 +6416,9 @@ let truthCount = 0;
             if (!await customConfirm(confirmMsg)) {
                 return;
             }
+            if (isSpectator || gamePhase !== "wop" || !gameStarted || currentSharedResult || jokerForceCount <= 0) return;
+            const liveForceP = players[currentPlayerIndex];
+            if (!liveForceP || liveForceP.eliminated || liveForceP.isSpectator || !namesEqual(liveForceP, targetName)) return;
 
             jokerForceCount--;
             jokersUsedForce = (Number(jokersUsedForce) || 0) + 1;
@@ -10955,7 +11151,7 @@ let truthCount = 0;
             btn.style.display = (loggedIn && !isStaff) ? "" : "none";
             const lbl = document.getElementById("ui-btn-admin-apply-label");
             const t = translations[currentLang] || translations.de;
-            if (lbl) lbl.textContent = (t.adminApplyBtn || "Als Admin bewerben").replace(/^📋\s*/, "");
+            if (lbl) lbl.textContent = (t.adminApplyBtn || "Als Admin/Mod bewerben").replace(/^📋\s*/, "");
             const tab = document.getElementById("ui-admin-tab-applications");
             if (tab) tab.innerText = t.adminTabApplications || tab.innerText;
         }
@@ -10971,26 +11167,34 @@ function openAdminApplyModal() {
                 alert(currentLang === "de" ? "Du bist bereits Admin/Master." : "You are already Admin/Master.");
                 return;
             }
-            ["aa-q1","aa-q2","aa-q3","aa-q4","aa-q5"].forEach(id => {
+            ["aa-q1","aa-q2","aa-q3","aa-q4","aa-q5","aa-q6","aa-q7","aa-q8"].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = "";
             });
-            const cb = document.getElementById("aa-q6");
+            const cb = document.getElementById("aa-rules");
             if (cb) cb.checked = false;
-            // i18n labels
+            // i18n labels & placeholders
             const t = translations[currentLang] || translations.de;
             const set = (id, key, fallback) => {
                 const el = document.getElementById(id);
                 if (el) el.textContent = t[key] || fallback;
             };
-            set("ui-admin-apply-title", "adminApplyTitle", "📋 Als Admin bewerben");
-            set("ui-admin-apply-desc", "adminApplyDesc", "Beantworte die Fragen.");
-            set("ui-aa-q1", "aaQ1", "1. Warum möchtest du Admin werden?");
+            const setPh = (id, key) => {
+                const el = document.getElementById(id);
+                if (el && t[key]) el.placeholder = t[key];
+            };
+            set("ui-admin-apply-title", "adminApplyTitle", "📋 Als Admin / Moderator bewerben");
+            set("ui-admin-apply-desc", "adminApplyDesc", "Beantworte die Fragen ehrlich & ausführlich.");
+            set("ui-aa-q1", "aaQ1", "1. Warum möchtest du Admin oder Moderator werden?");
             set("ui-aa-q2", "aaQ2", "2. Seit wann spielst du aktiv?");
             set("ui-aa-q3", "aaQ3", "3. Moderationserfahrung?");
             set("ui-aa-q4", "aaQ4", "4. Umgang mit toxischen Spielern?");
-            set("ui-aa-q5", "aaQ5", "5. Verfügbarkeit?");
-            set("ui-aa-q6", "aaQ6", "Regeln akzeptieren");
+            set("ui-aa-q5", "aaQ5", "5. Programmierkenntnisse & Technik?");
+            set("ui-aa-q6", "aaQ6", "6. Projekte oder technische/inhaltliche Hilfe?");
+            set("ui-aa-q7", "aaQ7", "7. Über dich (Sprachen, Stärken, Teamfähigkeit)?");
+            set("ui-aa-q8", "aaQ8", "8. Verfügbarkeit & optional Discord-Name?");
+            set("ui-aa-rules", "aaRules", "Regeln akzeptieren");
+            for (let i = 1; i <= 8; i++) setPh("aa-q" + i, "aaPh" + i);
             const sub = document.getElementById("ui-admin-apply-submit");
             if (sub) sub.textContent = t.adminApplyBtn || "Bewerbung absenden";
             const can = document.getElementById("ui-admin-apply-cancel");
@@ -11011,8 +11215,11 @@ function openAdminApplyModal() {
             const q3 = (document.getElementById("aa-q3")?.value || "").trim();
             const q4 = (document.getElementById("aa-q4")?.value || "").trim();
             const q5 = (document.getElementById("aa-q5")?.value || "").trim();
-            const q6 = !!document.getElementById("aa-q6")?.checked;
-            if (!q1 || !q2 || !q3 || !q4 || !q5 || !q6) {
+            const q6 = (document.getElementById("aa-q6")?.value || "").trim();
+            const q7 = (document.getElementById("aa-q7")?.value || "").trim();
+            const q8 = (document.getElementById("aa-q8")?.value || "").trim();
+            const rulesAccepted = !!document.getElementById("aa-rules")?.checked;
+            if (!q1 || !q2 || !q3 || !q4 || !q5 || !q6 || !q7 || !q8 || !rulesAccepted) {
                 alert(t.adminApplyNeedAnswers || "Bitte alle Fragen beantworten und die Regeln akzeptieren.");
                 return;
             }
@@ -11032,7 +11239,10 @@ function openAdminApplyModal() {
                             experience: q2,
                             moderation: q3,
                             toxicHandling: q4,
-                            availability: q5,
+                            programmingSkills: q5,
+                            codingProjects: q6,
+                            aboutMe: q7,
+                            availability: q8,
                             rulesAccepted: true
                         }
                     })
@@ -11065,6 +11275,38 @@ function openAdminApplyModal() {
                     container.innerHTML = `<span style="font-size:11px;color:#888;">${t.adminAppNoOpen || "Keine offenen Bewerbungen."}</span>`;
                     return;
                 }
+                const fieldLabels = currentLang === "en"
+                    ? {
+                        motivation: "Motivation",
+                        experience: "Activity / Games",
+                        moderation: "Moderation & Support",
+                        toxicHandling: "Conflict / Toxic Handling",
+                        programmingSkills: "Programming & Tech Skills",
+                        codingProjects: "Projects / Tech Help",
+                        aboutMe: "About Me & Strengths",
+                        availability: "Availability & Contact"
+                    }
+                    : currentLang === "nl"
+                    ? {
+                        motivation: "Motivatie",
+                        experience: "Activiteit / Ervaring",
+                        moderation: "Moderatie & Support",
+                        toxicHandling: "Conflicten / Toxisch gedrag",
+                        programmingSkills: "Programmeerkennis & Techniek",
+                        codingProjects: "Projecten / Tech-hulp",
+                        aboutMe: "Over mij & Sterke punten",
+                        availability: "Beschikbaarheid & Contact"
+                    }
+                    : {
+                        motivation: "Motivation",
+                        experience: "Aktivität / Spiele",
+                        moderation: "Moderation & Support",
+                        toxicHandling: "Konflikte / Toxische Spieler",
+                        programmingSkills: "Programmieren & Technik",
+                        codingProjects: "Projekte / Tech-Hilfe",
+                        aboutMe: "Über mich & Stärken",
+                        availability: "Verfügbarkeit & Kontakt"
+                    };
                 const rows = items.map(app => {
                     const answers = app.answers || {};
                     const votes = app.votes || [];
@@ -11075,19 +11317,24 @@ function openAdminApplyModal() {
                     const voteCount = app.voteCount != null ? app.voteCount : votes.length;
                     const myVoted = app.iVoted === true || votes.some(v => String(v.voterEmail || "").toLowerCase() === String(myEmail || "").toLowerCase());
                     const voteHtml = myVoted
-                        ? `<span style="color:#8f8;">✓ ${currentLang === "de" ? "Du hast abgestimmt" : "You voted"}${app.myVote ? " (" + String(app.myVote).replace(/</g,"") + ")" : ""}</span>`
+                        ? `<span style="color:#8f8;">✓ ${currentLang === "de" ? "Du hast abgestimmt" : (currentLang === "nl" ? "Je hebt gestemd" : "You voted")}${app.myVote ? " (" + String(app.myVote).replace(/</g,"") + ")" : ""}</span>`
                         : `<button type="button" class="btn-primary" style="font-size:11px;padding:4px 8px;" onclick="voteAdminApplication(${app.id},'approve')">${t.adminAppApprove || "Annehmen"}</button>
                            <button type="button" class="btn-secondary" style="font-size:11px;padding:4px 8px;" onclick="voteAdminApplication(${app.id},'reject')">${t.adminAppReject || "Ablehnen"}</button>`;
                     const ansLines = [
-                        ["Motivation", answers.motivation],
-                        ["Erfahrung", answers.experience],
-                        ["Moderation", answers.moderation],
-                        ["Toxisch", answers.toxicHandling],
-                        ["Verfügbarkeit", answers.availability]
+                        [fieldLabels.motivation, answers.motivation],
+                        [fieldLabels.experience, answers.experience],
+                        [fieldLabels.moderation, answers.moderation],
+                        [fieldLabels.toxicHandling, answers.toxicHandling],
+                        [fieldLabels.programmingSkills, answers.programmingSkills],
+                        [fieldLabels.codingProjects, answers.codingProjects],
+                        [fieldLabels.aboutMe, answers.aboutMe],
+                        [fieldLabels.availability, answers.availability]
                     ].map(([k, v]) => v ? `<div style="margin:2px 0;"><b>${k}:</b> ${String(v).replace(/</g,"&lt;")}</div>` : "").join("");
                     const progressHint = currentLang === "de"
                         ? `${voteCount}/${staffCount} abgestimmt · Entscheidung wenn alle gestimmt haben oder Frist abläuft`
-                        : `${voteCount}/${staffCount} voted · resolves when all voted or deadline ends`;
+                        : (currentLang === "nl"
+                            ? `${voteCount}/${staffCount} gestemd · beslissing als iedereen gestemd heeft of na de deadline`
+                            : `${voteCount}/${staffCount} voted · resolves when all voted or deadline ends`);
                     return `<div class="admin-list-item" style="border:1px solid #444;border-radius:8px;padding:10px;margin-bottom:8px;">
                         <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
                             <strong>${String(app.name || "—").replace(/</g,"&lt;")}</strong>
@@ -13287,7 +13534,33 @@ function openAdminApplyModal() {
                 try { mergeIncomingLobbyChatHistory(activeLobbyCode, data.chatMessages); } catch (_) {}
             }
             if (Array.isArray(data.nextTurnVotedPlayers)) {
-                nextTurnVotedPlayers = data.nextTurnVotedPlayers;
+                const mergedTurnVotes = [...data.nextTurnVotedPlayers];
+                (nextTurnVotedPlayers || []).forEach(v => {
+                    if (canControlPlayer(v) && !mergedTurnVotes.some(m => namesEqual(m, v))) {
+                        mergedTurnVotes.push(v);
+                    }
+                });
+                nextTurnVotedPlayers = mergedTurnVotes;
+                if (data.currentSharedResult) {
+                    const countEl = document.getElementById("next-votes-count");
+                    const totalEl = document.getElementById("next-votes-total");
+                    const activeCount = (players || []).filter(p => !p.eliminated && !p.isSpectator).length;
+                    if (countEl) countEl.innerText = String(nextTurnVotedPlayers.length);
+                    if (totalEl) totalEl.innerText = String(activeCount);
+                    const ntb = document.getElementById("next-turn-btn");
+                    if (ntb && !isSpectator) {
+                        const hasUnvoted = getNextControllableUnvotedName(nextTurnVotedPlayers);
+                        ntb.disabled = !hasUnvoted;
+                        if (!hasUnvoted) {
+                            const isSelfTarget = canControlPlayer(data.currentSharedResult.targetPlayer);
+                            ntb.innerText = isSelfTarget
+                                ? (currentLang === 'de' ? "✅ Erledigt (Warte auf Mitspieler…)" : currentLang === 'nl' ? "✅ Klaar (Wachten op spelers…)" : "✅ Done (Waiting for players…)")
+                                : (currentLang === 'de' ? "✅ Bestätigt" : currentLang === 'nl' ? "✅ Bevestigd" : "✅ Confirmed");
+                        } else {
+                            ntb.innerText = currentLang === 'de' ? "Weiter" : currentLang === 'nl' ? "Volgende" : "Next";
+                        }
+                    }
+                }
             }
             if (Array.isArray(data.nextRoundVotedPlayers)) {
                 const mergedVotes = [...data.nextRoundVotedPlayers];
@@ -14348,6 +14621,7 @@ function resetSessionStats() {
         function handlePlayerLeaving(leftName) {
             if (!leftName) return;
             const currentList = Array.isArray(players) ? players : [];
+            const anyRemovedIdx = currentList.findIndex(p => namesEqual(p, leftName));
             const removedIdx = currentList.findIndex(p => namesEqual(p, leftName) && !p.isSpectator);
             const wasActivePlayer = removedIdx >= 0;
             const currentTurnPlayer = currentList[currentPlayerIndex];
@@ -14357,7 +14631,10 @@ function resetSessionStats() {
 
             players = currentList.filter(p => !namesEqual(p, leftName));
             if (!wasActivePlayer) {
-                // Zuschauer verlassen lautlos – keine Systemmeldung & kein Playerlist-Spam
+                // Zuschauer verlassen lautlos – Index anpassen falls der Zuschauer in players[] vor dem aktuellen Zug lag
+                if (anyRemovedIdx >= 0 && anyRemovedIdx < currentPlayerIndex && currentPlayerIndex > 0) {
+                    currentPlayerIndex--;
+                }
                 return;
             }
 
@@ -14503,7 +14780,7 @@ function resetSessionStats() {
                         players.push(entry);
                     }
                 });
-                // Frischen Zug erzwingen (kein alter pendingChoice/Creator von vorheriger Runde)
+                // Frischen Zug erzwingen (kein alter pendingChoice/Creator/ResultKey von vorheriger Runde)
                 gamePhase = "wop";
                 currentPlayerIndex = 0;
                 pendingChoice = "";
@@ -14511,13 +14788,29 @@ function resetSessionStats() {
                 currentTaskCreator = "";
                 taskCompleted = false;
                 currentSharedResult = null;
+                currentSharedResultKey = "";
+                lastWheelResult = null;
+                window.__wheelSpinScheduled = false;
                 nextTurnVotedPlayers = [];
                 nextRoundVotedPlayers = [];
+                try {
+                    const customInp = document.getElementById("custom-task-input");
+                    if (customInp) {
+                        customInp.value = "";
+                        delete customInp.dataset.activeTarget;
+                        delete customInp.dataset.activeChoice;
+                    }
+                } catch (_) {}
                 startGameUI();
             } else if (data.type === 'SUBMIT_CHOICE') {
-                pendingChoice = data.choice;
                 if (isHost) {
+                    if (!gameStarted || gamePhase !== "wop" || currentSharedResult || currentTaskText || currentTaskCreator) return;
+                    const curTurnP = players[currentPlayerIndex];
+                    if (curTurnP && data.playerName && !namesEqual(curTurnP, data.playerName)) return;
+                    pendingChoice = data.choice;
                     assignTaskCreator(data.playerName, data.choice);
+                } else {
+                    pendingChoice = data.choice;
                 }
             } else if (data.type === 'ASSIGN_CREATOR') {
                 currentTaskCreator = data.creatorName;
@@ -14558,7 +14851,10 @@ function resetSessionStats() {
             } else if (data.type === 'FORCE_SKIP') {
                 // Nur der Host verarbeitet FORCE_SKIP autoritativ und sendet einmalig SHOW_RESULT an alle
                 if (!isHost) return;
+                if (!gameStarted || gamePhase !== "wop" || currentSharedResult) return;
                 const targetName = data.targetPlayer || "";
+                const activeTurnP = players[currentPlayerIndex];
+                if (targetName && activeTurnP && !namesEqual(activeTurnP, targetName)) return;
                 const byName = data.byPlayer || "";
                 taskCompleted = true;
                 const choiceText = data.choice || pendingChoice || "";
@@ -14585,6 +14881,7 @@ function resetSessionStats() {
                 executeProceedToNextTurn();
             } else if (data.type === 'START_WHEEL') {
                 gamePhase = "wheel";
+                lastWheelResult = null;
                 document.getElementById("woP-phase").classList.add("hidden");
                 document.getElementById("wheel-phase").classList.remove("hidden");
                 const wt = translations[currentLang] || translations.de;
@@ -15541,6 +15838,7 @@ function resetSessionStats() {
             const currentP = players[currentPlayerIndex];
             if (!currentP) return;
             let targetPlayer = getUserDisplayName(currentP);
+            const choiceCopy = pendingChoice;
             currentTaskText = taskText;
             document.getElementById("creator-input-area").classList.add("hidden");
             if (customTaskEl) {
@@ -15549,15 +15847,23 @@ function resetSessionStats() {
             }
             const creatorName = currentTaskCreator || myName;
             sendData(
-                { type: 'SHOW_TASK', targetPlayer: targetPlayer, choice: pendingChoice, taskText: taskText, creator: creatorName },
+                { type: 'SHOW_TASK', targetPlayer: targetPlayer, choice: choiceCopy, taskText: taskText, creator: creatorName },
                 (res) => {
                     if (res && res.blocked) {
+                        currentTaskText = "";
                         notifyChatBlocked(taskText);
+                        document.getElementById("active-task-area")?.classList.add("hidden");
+                        setupCreatorUI(targetPlayer, choiceCopy, creatorName);
+                        const restoreEl = document.getElementById("custom-task-input");
+                        if (restoreEl) {
+                            restoreEl.value = taskText;
+                            autoResizeTaskField(restoreEl);
+                        }
                     }
                 }
             );
             if (!isHost) {
-                displayTaskScreen(targetPlayer, pendingChoice, taskText, creatorName);
+                displayTaskScreen(targetPlayer, choiceCopy, taskText, creatorName);
             } else {
                 scheduleSaveGameState();
             }
@@ -15651,18 +15957,46 @@ function resetSessionStats() {
             if (dareBtn) dareBtn.disabled = true;
 
             const choiceCopy = pendingChoice;
+            const taskCopy = currentTaskText;
+            const creatorCopy = currentTaskCreator;
             const targetPlayerName = getUserDisplayName(currentP);
             const resultData = {
                 type: 'SHOW_RESULT',
                 targetPlayer: targetPlayerName,
                 choice: choiceCopy,
-                taskText: currentTaskText,
+                taskText: taskCopy,
                 resultText: currentLang === 'de' ? `Antwort: "${ans}"` : currentLang === 'nl' ? `Antwoord: "${ans}"` : `Answer: "${ans}"`
             };
 
+            let rewardSettled = false;
+            let blockedByServer = false;
+            const triggerRewardOnce = () => {
+                if (rewardSettled || blockedByServer) return;
+                rewardSettled = true;
+                try { finishTaskAndReward(choiceCopy, targetPlayerName); } catch (e) {}
+            };
+            const fallbackRewardTimer = setTimeout(triggerRewardOnce, 3000);
+
             // Zuerst über WebSocket verteilen, dann sofort UI umschalten
             const onResultAck = (res) => {
-                if (res && res.blocked) notifyChatBlocked(ans);
+                clearTimeout(fallbackRewardTimer);
+                if (res && res.blocked) {
+                    blockedByServer = true;
+                    rewardSettled = true;
+                    taskCompleted = false;
+                    currentSharedResult = null;
+                    currentSharedResultKey = "";
+                    nextTurnVotedPlayers = [];
+                    notifyChatBlocked(ans);
+                    displayTaskScreen(targetPlayerName, choiceCopy, taskCopy, creatorCopy);
+                    const ansInp = document.getElementById("player-answer-input");
+                    if (ansInp) {
+                        ansInp.value = ans;
+                        autoResizeTaskField(ansInp);
+                    }
+                    return;
+                }
+                triggerRewardOnce();
             };
             if (!isHost) {
                 sendClientLobbyData(resultData, onResultAck);
@@ -15671,11 +16005,6 @@ function resetSessionStats() {
                 scheduleSaveGameState();
             }
             handleIncomingData(resultData);
-
-            // Belohnungs-/Cloud-Sync entkoppelt nach dem Frame, damit Umschalten ohne Verzögerung greift
-            setTimeout(() => {
-                try { finishTaskAndReward(choiceCopy, targetPlayerName); } catch (e) {}
-            }, 0);
         }
 
         function submitDareDone() {
@@ -15879,7 +16208,16 @@ function resetSessionStats() {
             currentSharedResultKey = "";
             pendingChoice = "";
             currentTaskText = "";
+            currentTaskCreator = "";
             taskCompleted = false;
+            try {
+                const customInp = document.getElementById("custom-task-input");
+                if (customInp) {
+                    customInp.value = "";
+                    delete customInp.dataset.activeTarget;
+                    delete customInp.dataset.activeChoice;
+                }
+            } catch (_) {}
             document.getElementById("result-feedback-area").classList.add("hidden");
             document.getElementById("active-task-area").classList.add("hidden");
             document.getElementById("creator-input-area").classList.add("hidden");
@@ -16094,11 +16432,20 @@ function resetSessionStats() {
             nextRoundVotedPlayers = [];
             pendingChoice = "";
             currentTaskText = "";
+            currentTaskCreator = "";
             currentSharedResult = null;
             currentSharedResultKey = "";
             lastWheelResult = null;
             taskCompleted = false;
             gamePhase = "wop";
+            try {
+                const customInp = document.getElementById("custom-task-input");
+                if (customInp) {
+                    customInp.value = "";
+                    delete customInp.dataset.activeTarget;
+                    delete customInp.dataset.activeChoice;
+                }
+            } catch (_) {}
             const wheelEl = document.getElementById("wheel-container");
             if (wheelEl) {
                 wheelEl.innerText = (translations[currentLang] && translations[currentLang].wheelReady) || "Rad bereit!";
@@ -16338,6 +16685,8 @@ function resetSessionStats() {
             _lastSavedLobbySessionAt = 0;
                 pendingChoice = "";
                 currentTaskText = "";
+                currentTaskCreator = "";
+                lastWheelResult = null;
                 taskCompleted = false;
 
                 // Alle Spiel-Phasen ausblenden, Setup (Lobby erstellen / Code) einblenden

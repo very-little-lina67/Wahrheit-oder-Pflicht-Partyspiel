@@ -5,6 +5,58 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.20] - 2026-12-14
+
+### Features & Improvements
+- **Glücksrad nach jeder Runde um Pipi-/Toiletten- & Trink-Aufgaben erweitert (`js/app.js`, `regelwerk.html`):**
+  - Das reguläre Partymodus-Glücksrad (`wheelSectors`) sowie das Kinder- & Familienmodus-Glücksrad (`kidsWheelSectors`) wurden in **Deutsch, Englisch und Niederländisch** von 36 auf jeweils **42 Aufgaben** ausgebaut.
+  - **Neu im Partymodus:** 3 zusätzliche Pipi-/Toiletten-Aktionen (*Pipi-Check & Ehrlichkeits-Schluck*, *Toiletten-Tür-Challenge*, *Pipi-Pinguin-Gang*) sowie 3 neue **`[TRINKEN]`**-Aktionen (*Wasserfall-Countdown*, *Durst- & Glas-Check*, *Prost mit Augenkontakt*).
+  - **Neu im Kinder- & Familienmodus:** 3 spielerische, komplett jugendfreie Pipi-Aufgaben (*Pipi-Pinguin-Tanz*, *Toiletten-Klopf-Spaß*, *Pipi-Anzeige & Plätscher-Test*) sowie 3 alkoholfreie **`[TRINKEN]`**-Aufgaben mit Wasser, Saft, Tee oder Kakao (*Wasser- & Saft-Wasserfall*, *Linke-Hand-Schluck*, *Erfrischungs-Prost*).
+- **`💡 Zufalls-Idee` im Kinder- & Familienmodus um alkoholfreie Trink-Fragen & -Aufgaben erweitert (`js/app.js`, `regelwerk.html`):**
+  - `kidsTruthIdeas` und `kidsDareIdeas` wachsen von je 52 auf je **60 Wahrheiten und 60 Pflichten** pro Sprache (DE, EN, NL).
+  - Je **8 neue Trink-Fragen** (z. B. Lieblingssaft-Mix, tägliche Trinkmenge, Hirnfrost, Kakao-Schnurrbart) und **8 neue Trink-Aufgaben** (z. B. Trinken mit der schwächeren Hand, Flamingo-Balance-Schluck, Königliche Teeparty, TV-Werbespot fürs Getränk, Durst-Status im Chat teilen) – streng jugendfrei, alkoholfrei und zu 100 % vom Kinder-Filter zugelassen.
+- **Erweiterte „Als Admin / Moderator bewerben“-Bewerbung (`index.html`, `js/app.js`):**
+  - Das Bewerbungsformular und die Admin-Abstimmungsansicht wurden in **Deutsch, Englisch und Niederländisch** auf **8 ausführliche Fragen** erweitert.
+  - Bewerber teilen nun neben Motivation, Spielaktivität, Moderationserfahrung und Konfliktlösung zusätzlich ihre **Programmier- & Technikkenntnisse** (z. B. JS, HTML/CSS, Node.js, SQL, Python, Git, Testing), **bisherige Projekte bzw. technische/inhaltliche Unterstützungsmöglichkeiten**, **persönliche Stärken, gesprochene Sprachen & Über-mich-Vorstellung** sowie **Verfügbarkeit samt optionalem Discord-Namen** mit.
+  - Im Admin-Panel unter **📋 Bewerbungen** werden alle neuen Antworten sauber lokalisiert angezeigt (rückwärtskompatibel zu bestehenden Bewerbungen).
+
+### Bug Fixes
+- **Saubere UI-Rücksetzung bei blockierter Custom-Aufgabe (`js/app.js`):**
+  - In `sendCustomTask()` wird `#active-task-area` beim `res.blocked`-Fallback nun zusätzlich explizit ausgeblendet, sodass im Pass-&-Play-Modus bei blockierten Eingaben keine halbverdeckte Aufgabenansicht sichtbar bleibt.
+
+### Misc
+- Version **2.1.20** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.20`; SW **`wop-party-v99`**.
+
+---
+
+
+## [2.1.19] - 2026-12-14
+
+### Features & Improvements
+- **Kinder- & Familienmodus bei `💡 Zufalls-Idee` um lustige, familienfreundliche Pipi-/Pinkeln-Fragen & -Aufgaben erweitert (`js/app.js`, `regelwerk.html`):**
+  - Die Kinder-Pools (`kidsTruthIdeas` und `kidsDareIdeas`) wurden von je 40 auf je **52 Wahrheiten und 52 Pflichten** in **Deutsch, Englisch und Niederländisch** ausgebaut.
+  - Die 12 neuen Wahrheits-Fragen und 12 neuen Pflicht-Aufgaben pro Sprache drehen sich spielerisch und ausdrücklich **unter-18- / familienfreundlich** (ohne 18+-, Alkohol- oder unangemessene Inhalte) ums **Pinkeln, Pipi-Anhalten und Toiletten-Abenteuer** – z. B. Pipi-Alarm bei spannenden Filmen oder Autofahrten, ehrlicher Pipi-Meter-Check, schneller Flur-Sprint zur nächsten Toilette, „Besetzt!“-Pantomime, Pinguin-Watscheln und Wasserhahn-Geräuschtest.
+  - Passend für **Online-Mehrgeräte-Runden** und **lokales Pass & Play**; im `regelwerk.html` wurden die Zähler in DE, EN und NL auf **52 / 52** aktualisiert (`datenschutz.html` unverändert).
+
+### Bug Fixes
+- **Gameplay-Softlock & falsche Belohnung bei blockierten Eingaben behoben (`js/app.js`):**
+  - Wenn der Server-Inhaltsfilter in `sendCustomTask()` eine Aufgabe (`SHOW_TASK`) ablehnt (`blocked: true`), wird die Zugansicht nicht mehr gesperrt: `currentTaskText` wird geleert, die Ersteller-Eingabe erneut geöffnet (`setupCreatorUI`) und der vorherige Entwurf im Eingabefeld wiederhergestellt.
+  - Wenn `submitAnswer()` (`SHOW_RESULT`) serverseitig blockiert wird, werden keine Phantom-Coins/XP mehr vergeben (`finishTaskAndReward` erst nach Bestätigung bzw. Fallback-Timeout), die Ergebnisansicht zurückgesetzt und `#active-task-area` samt vorheriger Antwort wieder geöffnet.
+- **Veraltete Runden-/Zugdaten & Eingabe-Entwürfe bereinigt (`js/app.js`):**
+  - `START_GAME`, `START_WHEEL`, `executeProceedToNextTurn()`, `nextRound()` und `kickEliminatedPlayerToSetup()` setzen `currentSharedResultKey`, `lastWheelResult`, `currentTaskCreator` sowie `value` und `dataset` (`activeTarget` / `activeChoice`) von `#custom-task-input` zuverlässig zurück, damit bei 2-Spieler-Runden oder Rundenwechseln keine alten Entwürfe wieder auftauchen.
+- **Live-Synchronisierung der „Weiter“-Bestätigungen (`js/app.js`):**
+  - `applyGameStateFromFirebase()` synchronisiert nun auch `nextTurnVotedPlayers` inklusive lokaler Pass-&-Play-Stimmen live auf `#next-votes-count`, `#next-votes-total` und `#next-turn-btn`.
+- **Race-Conditions bei Joker-Bestätigungen & Host-Zugwechsel verhindert (`js/app.js`):**
+  - `useSkipJoker()` und `useForceSkipJoker()` prüfen Spielphase, aktiven Spieler, fehlendes Ergebnis und Joker-Bestand nach `await customConfirm(...)` erneut; der Host ignoriert verspätete/doppelte `SUBMIT_CHOICE`- und `FORCE_SKIP`-Events für bereits abgeschlossene oder fremde Züge.
+- **Zug-Zeiger bei austretenden Zuschauern korrigiert (`js/app.js`):**
+  - `handlePlayerLeaving()` passt `currentPlayerIndex` sauber an, falls ein Zuschauer-Eintrag noch vor dem aktuellen Spieler im `players`-Array stand.
+
+### Misc
+- Version **2.1.19** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.19`; SW **`wop-party-v98`**.
+
+---
+
+
 ## [2.1.18] - 2026-12-13
 
 ### Features & Improvements

@@ -5,6 +5,58 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.20] - 2026-12-14
+
+### Functies & Verbeteringen
+- **Rad van fortuin na elke ronde uitgebreid met plas- & drinkopdrachten (`js/app.js`, `regelwerk.html`):**
+  - Zowel het Partymodus-rad (`wheelSectors`) als het Kinder- & familiemodus-rad (`kidsWheelSectors`) is in het **Duits, Engels en Nederlands** uitgebreid van 36 naar **42 opdrachten**.
+  - **Nieuw in de Partymodus:** 3 nieuwe plas-/wc-opdrachten (*Plas-check & Eerlijkheidsslok*, *Toiletdeur-challenge*, *Plas-pinguïnloopje*) en 3 nieuwe **`[DRINKEN]`**-opdrachten (*Waterval-countdown*, *Dorst- & glas-check*, *Proost met oogcontact*).
+  - **Nieuw in de Kinder- & familiemodus:** 3 speelse, strikt kindvriendelijke plasopdrachten (*Plaspauze-pinguïndans*, *Toilet-klop-grap*, *Plasmeter & waterval-test*) en 3 alcoholvrije **`[DRINKEN]`**-opdrachten met water, sap, thee of chocomel (*Water- & sap-waterval*, *Zwakke-hand-slok*, *Verfrissings-proost*).
+- **`💡 Willekeurig idee` in Kinder- & familiemodus uitgebreid met alcoholvrije drinkvragen en -opdrachten (`js/app.js`, `regelwerk.html`):**
+  - `kidsTruthIdeas` en `kidsDareIdeas` groeien van 52 naar **60 waarheden en 60 opdrachten** per taal (DE, EN, NL).
+  - Bevat **8 nieuwe drinkvragen** (favoriete sapmix, dagelijkse glazen water, slush-brainfreeze, chocomel-snor) en **8 nieuwe drinkopdrachten** (drinken met zwakkere hand, flamingo-balans-slok, chique theekransje-slok, tv-reclame voor je drankje, dorstmeter bijwerken + slok) – 100% onder-18/alcoholvrij en volledig goedgekeurd door het kinderfilter.
+- **Uitgebreide sollicitatie voor „Admin / Moderator“ (`index.html`, `js/app.js`):**
+  - Het sollicitatieformulier en het overzicht in het Adminpaneel zijn in het **Duits, Engels en Nederlands** uitgebreid naar **8 uitgebreide vragen**.
+  - Naast motivatie, spelervaring, moderatieachtergrond en omgang met toxische spelers vullen kandidaten nu ook hun **programmeer- & technische kennis** (bijv. JS, HTML/CSS, Node.js, SQL, Python, Git, testen), **eerdere projecten of technische/creatieve bijdragen**, **persoonlijke sterke punten, gesproken talen & korte voorstelling** en **beschikbaarheid met optionele Discord-naam** in.
+  - Alle nieuwe velden worden overzichtelijk en meertalig weergegeven bij **📋 Sollicitaties** (volledig compatibel met oudere sollicitaties).
+
+### Bugfixes
+- **Schone UI-reset bij geblokkeerde eigen opdracht (`js/app.js`):**
+  - `sendCustomTask()` verbergt `#active-task-area` nu expliciet in de `res.blocked`-afhandeling, zodat in Pass & Play geen oud opdrachtpaneel zichtbaar blijft.
+
+### Overig
+- Versie **2.1.20** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.20`; SW **`wop-party-v99`**.
+
+---
+
+
+## [2.1.19] - 2026-12-14
+
+### Functies & Verbeteringen
+- **Kinder- & Familiemodus bij `💡 Willekeurig idee` uitgebreid met grappige, gezinsvriendelijke plas- & wc-vragen en -opdrachten (`js/app.js`, `regelwerk.html`):**
+  - De kinderpools (`kidsTruthIdeas` en `kidsDareIdeas`) zijn uitgebreid van 40 naar **52 waarheden en 52 opdrachten** in het **Duits, Engels en Nederlands**.
+  - De 12 nieuwe waarheden en 12 nieuwe opdrachten per taal draaien op een luchtige, strikt **onder-18- / gezinsvriendelijke** manier (zonder 18+-, alcohol- of ongepaste inhoud) om **plassen, ophouden en wc-avonturen** – zoals ophouden tijdens een spannende film of autorit, een eerlijke plasmeter-check, een gangsprint naar de dichtstbijzijnde wc, „Bezet!“-pantomime, pinguïnpasjes en een stromend-water-test.
+  - Geschikt voor zowel **online potjes op meerdere apparaten** als **lokaal Pass & Play**; in `regelwerk.html` zijn de aantallen in DE, EN en NL bijgewerkt naar **52 / 52** (`datenschutz.html` ongewijzigd).
+
+### Bugfixes
+- **Beurt-softlocks & onterechte beloningen bij geblokkeerde invoer opgelost (`js/app.js`):**
+  - Als het serverfilter een eigen opdracht in `sendCustomTask()` afwijst (`blocked: true`), loopt de beurt niet meer vast: `currentTaskText` wordt gewist, `setupCreatorUI()` heropent het invoerscherm en de eerdere tekst blijft behouden.
+  - Als `submitAnswer()` wordt geblokkeerd (`blocked: true`), wordt `finishTaskAndReward()` geannuleerd zodat er geen spookmunten/-XP worden toegekend, wordt de resultaatstatus gereset en opent `#active-task-area` opnieuw met het vorige antwoord intact.
+- **Verouderde beurt-/rondestatus & concepttekst opgeschoond (`js/app.js`):**
+  - `START_GAME`, `START_WHEEL`, `executeProceedToNextTurn()`, `nextRound()` en `kickEliminatedPlayerToSetup()` resetten nu betrouwbaar `currentSharedResultKey`, `lastWheelResult`, `currentTaskCreator` en de `value`/`dataset` (`activeTarget` / `activeChoice`) van `#custom-task-input`, zodat bij 2-spelerpotjes of nieuwe rondes geen oude invoer blijft hangen.
+- **Live-synchronisatie van „Volgende beurt“-bevestigingen (`js/app.js`):**
+  - `applyGameStateFromFirebase()` synchroniseert voortaan ook `nextTurnVotedPlayers` (inclusief lokale Pass & Play-stemmen) live naar `#next-votes-count`, `#next-votes-total` en `#next-turn-btn`.
+- **Race-conditions bij joker-bevestigingen & host-beurtwissels voorkomen (`js/app.js`):**
+  - `useSkipJoker()` en `useForceSkipJoker()` controleren spelmodus, beurtspeler, resultaatstatus en jokeraantal opnieuw na `await customConfirm(...)`; de host negeert verlate/dubbele `SUBMIT_CHOICE`- en `FORCE_SKIP`-events waarvan de beurt al voorbij is.
+- **Beurtindex bij vertrekkende toeschouwers hersteld (`js/app.js`):**
+  - `handlePlayerLeaving()` verlaagt `currentPlayerIndex` correct als een vertrekkende toeschouwer nog vóór de actieve speler in `players[]` stond.
+
+### Overig
+- Versie **2.1.19** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.19`; SW **`wop-party-v98`**.
+
+---
+
+
 ## [2.1.18] - 2026-12-13
 
 ### Functies & Verbeteringen

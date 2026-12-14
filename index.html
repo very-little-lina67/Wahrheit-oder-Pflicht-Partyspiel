@@ -22,12 +22,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.18"></script>
+    <script src="js/wop-socket-client.js?v=2.1.20"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.18">
+    <link rel="stylesheet" href="css/style.css?v=2.1.20">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.18">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.20">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -132,7 +132,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.18</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.20</span>
             </div>
         </div>
     </div>
@@ -858,30 +858,39 @@
     </div>
 
     
-    <!-- Admin Application Modal -->
+    <!-- Admin / Moderator Application Modal -->
     <div id="admin-apply-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeAdminApplyModal()" style="z-index:10070;">
-        <div class="modal-box" style="max-width:480px;max-height:90vh;overflow-y:auto;" onclick="event.stopPropagation()">
-            <h3 id="ui-admin-apply-title">📋 Als Admin bewerben</h3>
-            <p id="ui-admin-apply-desc" style="font-size:12px;color:#aaa;margin:0 0 12px 0;">Beantworte die Fragen. Admins und Masters stimmen ab (max. 3 Tage).</p>
+        <div class="modal-box" style="max-width:540px;max-height:90vh;overflow-y:auto;" onclick="event.stopPropagation()">
+            <h3 id="ui-admin-apply-title">📋 Als Admin / Moderator bewerben</h3>
+            <p id="ui-admin-apply-desc" style="font-size:12px;color:#aaa;margin:0 0 12px 0;">Beantworte die Fragen ehrlich &amp; ausführlich. Admins und Masters stimmen ab (max. 3 Tage).</p>
             <div id="admin-apply-form" style="display:flex;flex-direction:column;gap:10px;">
-                <label style="font-size:12px;"><span id="ui-aa-q1">1. Warum möchtest du Admin werden?</span>
+                <label style="font-size:12px;"><span id="ui-aa-q1">1. Warum möchtest du Admin oder Moderator werden?</span>
                     <textarea id="aa-q1" rows="2" style="width:100%;margin-top:4px;" maxlength="500"></textarea>
                 </label>
                 <label style="font-size:12px;"><span id="ui-aa-q2">2. Seit wann spielst du aktiv / wie viele Spiele?</span>
                     <textarea id="aa-q2" rows="2" style="width:100%;margin-top:4px;" maxlength="300"></textarea>
                 </label>
-                <label style="font-size:12px;"><span id="ui-aa-q3">3. Erfahrung mit Moderation oder Community-Management?</span>
+                <label style="font-size:12px;"><span id="ui-aa-q3">3. Erfahrung mit Moderation, Support oder Community-Management?</span>
                     <textarea id="aa-q3" rows="2" style="width:100%;margin-top:4px;" maxlength="400"></textarea>
                 </label>
-                <label style="font-size:12px;"><span id="ui-aa-q4">4. Wie würdest du mit einem toxischen Spieler umgehen?</span>
+                <label style="font-size:12px;"><span id="ui-aa-q4">4. Wie würdest du mit einem toxischen Spieler oder Regelverstoß umgehen?</span>
                     <textarea id="aa-q4" rows="2" style="width:100%;margin-top:4px;" maxlength="400"></textarea>
                 </label>
-                <label style="font-size:12px;"><span id="ui-aa-q5">5. Verfügbarkeit (Stunden pro Woche)?</span>
-                    <input id="aa-q5" type="text" style="width:100%;margin-top:4px;" maxlength="100">
+                <label style="font-size:12px;"><span id="ui-aa-q5">5. Programmierkenntnisse &amp; Technik (z. B. JS, HTML/CSS, Node.js, SQL, Python, Git – oder „noch keine“):</span>
+                    <textarea id="aa-q5" rows="2" style="width:100%;margin-top:4px;" maxlength="400"></textarea>
+                </label>
+                <label style="font-size:12px;"><span id="ui-aa-q6">6. Was hast du schon programmiert oder wie könntest du WOP technisch/inhaltlich helfen?</span>
+                    <textarea id="aa-q6" rows="2" style="width:100%;margin-top:4px;" maxlength="400"></textarea>
+                </label>
+                <label style="font-size:12px;"><span id="ui-aa-q7">7. Über dich (Sprachen wie DE/EN/NL, persönliche Stärken, Geduld &amp; Teamfähigkeit):</span>
+                    <textarea id="aa-q7" rows="2" style="width:100%;margin-top:4px;" maxlength="400"></textarea>
+                </label>
+                <label style="font-size:12px;"><span id="ui-aa-q8">8. Verfügbarkeit (Stunden/Woche, typische Uhrzeiten &amp; optional Discord-Name)?</span>
+                    <input id="aa-q8" type="text" style="width:100%;margin-top:4px;" maxlength="200">
                 </label>
                 <label style="font-size:12px;display:flex;align-items:flex-start;gap:8px;">
-                    <input type="checkbox" id="aa-q6" style="margin-top:3px;">
-                    <span id="ui-aa-q6">Ich akzeptiere die Regeln und behandle Moderationsdaten vertraulich.</span>
+                    <input type="checkbox" id="aa-rules" style="margin-top:3px;">
+                    <span id="ui-aa-rules">Ich akzeptiere die Regeln, handle fair und behandle Moderations- &amp; Teamdaten vertraulich.</span>
                 </label>
             </div>
             <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end;">
@@ -1413,19 +1422,19 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.18</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.20</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.18"></script>
+    <script src="js/cookie-consent.js?v=2.1.20"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.18"></script>
+    <script src="js/sileo-bundle.js?v=2.1.20"></script>
     <!-- Gemeinsamer Inhalts- & Kindermodus-Filter -->
-    <script src="js/content-filter.js?v=2.1.18"></script>
+    <script src="js/content-filter.js?v=2.1.20"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.18"></script>
+    <script src="js/app.js?v=2.1.20"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
