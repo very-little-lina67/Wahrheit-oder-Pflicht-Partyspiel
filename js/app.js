@@ -20,6 +20,12 @@
 
         // Sicherstellen, dass globale Referenzen für den Socket-Client bereitstehen
         window.activeLobbyCode = "";
+        const OFFLINE_LOBBY_CODE = "offline-lokal";
+        const OFFLINE_PROFILE_KEY = "wop_offline_profile_v1";
+        const OFFLINE_SESSION_KEY = "wop_offline_session_v1";
+        const OFFLINE_GUEST_MODE_KEY = "wop_offline_guest_v1";
+        let isOfflineLocalMode = false;
+        let isOfflineGuest = false;
 
         let currentLang = "de";
         try {
@@ -944,9 +950,19 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🐧 Pipi-Pinguin-Tanz 10 Sek.", desc: "Alle machen 10 Sekunden lang den lustigsten „Ich-muss-mal-Pipi!“-Pinguin-Zappeltanz mit zusammenkneifenden Knien auf der Stelle!" },
                     { title: "🚽 Toiletten-Klopf-Spaß", desc: "Alle klopfen 10 Sekunden lang in die Luft und rufen dramatisch wie hinter einer verschlossenen Klotür: „Besetzt! Ich bin gleich fertig!“" },
                     { title: "🌊 Pipi-Anzeige & Plätscher-Test", desc: "Alle machen 8 Sekunden lang ein sanftes Wasserfall-„Psssshh…“-Geräusch und aktualisieren ehrlich ihren „Pipi-Pause“-Wert bei ⚙️ Status einstellen (oder schicken 💧/🚽 in den Chat)!" },
-                    { title: "🥤 [TRINKEN] Wasser- & Saft-Wasserfall", desc: "Alkoholfrei anstoßen! Alle nehmen ihr Wasser, ihren Saft oder Kakao, zählen gemeinsam bis 3 und trinken gleichzeitig 3 große Schlucke!" },
+                    { title: "🥤 [TRINKEN] Wasser- & Saft-Wasserfall", desc: "Mit Wasser & Saft anstoßen! Alle nehmen ihr Wasser, ihren Saft oder Kakao, zählen gemeinsam bis 3 und trinken gleichzeitig 3 große Schlucke!" },
                     { title: "🧃 [TRINKEN] Linke-Hand-Schluck", desc: "Alle nehmen 2 Schlucke Wasser, Saft oder Limo mit der schwächeren Hand (und machen dabei ihr stolzestes „Lecker!“-Grinsen)!" },
-                    { title: "💧 [TRINKEN] Erfrischungs-Prost", desc: "Zeit für Power-Hydration! Alle trinken einen kräftigen Schluck Wasser, Tee oder Schorle und schicken ein „🥤 Prost!“ in den Live-Chat!" }
+                    { title: "💧 [TRINKEN] Erfrischungs-Prost", desc: "Zeit für Power-Hydration! Alle trinken einen kräftigen Schluck Wasser, Tee oder Schorle und schicken ein „🥤 Prost!“ in den Live-Chat!" },
+                    { title: "💦 2 Sek. Pipi-in-die-Hose-Stopp!", desc: "Alle spielen 2 Sekunden lang „Ups, fast Pipi in die Hose gemacht!“: blitzschnell Beine zusammenkneifen, „Oooooh!“ rufen und danach sofort erleichtert lachen!" },
+                    { title: "⚡ 2 Sek. Turbo-Pipi-Halt-Pose", desc: "Alle tun 2 Sekunden so, als müssten sie gaaanz dringend Pipi in die Hose halten: Knie aneinander, Hände an die Hüfte, 1-2-Stopp – und „Puh, geschafft!“" },
+                    { title: "🚰 [TRINKEN] 2-Sekunden-Turbo-Schluck", desc: "Erfrischender Trink-Sprint! Alle nehmen genau 2 Sekunden lang so viele Mini-Schlucke Wasser, Saft oder Schorle wie möglich und zählen mit!" },
+                    { title: "🙈 2 Sek. Pipi-Alarm-Schreck", desc: "Alle tun 2 Sekunden so, als käme ein überraschender Lach-Pipi-Moment: Hände vors Gesicht, „Hilfe, nicht lachen!“ rufen und 2 Sekunden stocksteif anhalten!" },
+                    { title: "🧃 [TRINKEN] Wasser-Wetttrinken 5 Sek.", desc: "Wer trinkt am fröhlichsten? Alle trinken 5 Sekunden lang entspannt Wasser, Apfelsaft oder Tee und zeigen danach mit Daumen hoch „Akku voll!“!" },
+                    { title: "🐧 2 Sek. Pinguin-Pipi-Hüpfer", desc: "Alle stehen auf, machen genau 2 Sekunden lang schnelle Mini-Hüpfer mit zusammengekniffenen Knien wie ein Pinguin vor der Klotür und setzen sich lachend hin!" },
+                    { title: "🥤 [TRINKEN] Strohhalm- oder Schluck-Duell", desc: "Zeit für ein Lieblingsgetränk! Alle nehmen 4 Schlucke Wasser, Kakao oder Saft (wer einen Strohhalm hat, nutzt ihn!) und schicken 🥤 in den Chat!" },
+                    { title: "🏃 2 Sek. Klo-Sprint & Stopp!", desc: "Alle tun 2 Sekunden lang so, als würden sie losrennen, weil es fast in die Hose geht – bei „STOPP!“ sofort einfrieren und „War nur ein Spaß!“ rufen!" },
+                    { title: "💧 [TRINKEN] Trink-Erinnerung & Pipi-Check", desc: "Alle trinken ein halbes Glas Wasser oder Limo und schieben anschließend ehrlich ihre Balken „Pipi-Pause“ und „Durst“ bei ⚙️ Status einstellen zurecht!" },
+                    { title: "🤫 2 Sek. Heimlich-Pipi-Zappeln", desc: "Alle zählen zusammen „1 – 2!“, zappeln genau 2 Sekunden auf dem Stuhl, als müssten sie ganz dringend Pipi anhalten, und sitzen bei „3“ wieder mucksmäuschenstill!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Kakao- oder Kinderpunsch-Pause", desc: "Alle trinken einen großen Schluck Kakao, warmen Apfelsaft oder Wasser – „Frohe Weihnachten!“" },
@@ -1036,7 +1052,17 @@ appealTitle: "⚖️ Einspruch einlegen",
                     "Trinkst du lieber mit buntem Strohhalm, aus der großen Lieblingstasse oder direkt aus der Trinkflasche?",
                     "Heißer Kakao und Früchtetee im Winter oder eiskalte Apfelschorle und Zitronenlimo im Sommer – was gewinnt bei dir?",
                     "Wenn du eine eigene magische Kinder-Limo oder Smoothie-Sorte erfinden dürftest: Wie hieße sie und welche 3 Zutaten wären drin?",
-                    "Musstest du nach einem besonders großen Schluck Wasser oder Saft schon mal sofort loslachen und hast einen witzigen Schluckauf bekommen?"
+                    "Musstest du nach einem besonders großen Schluck Wasser oder Saft schon mal sofort loslachen und hast einen witzigen Schluckauf bekommen?",
+                    "Hast du schon mal beim Lachen oder Niesen kurz das Gefühl gehabt „Ups, fast 2 Sekunden Pipi in die Hose!“ – wann war das zuletzt?",
+                    "Was machst du in den ersten 2 Sekunden, wenn du mitten im Spiel merkst, dass deine Blase plötzlich voll ist – sofort flitzen oder kurz anhalten?",
+                    "Musstest du schon mal auf einer Rutsche, einem Trampolin oder beim Fangen spielen nach 2 Sekunden abbrechen, weil du ganz dringend Pipi musstest?",
+                    "Wie lange hast du als Kind oder vor Kurzem mal gewartet, bis es wirklich allerhöchste Eisenbahn fürs Klo war – warst du noch rechtzeitig?",
+                    "Welche lustige Ausrede oder welchen Code benutzt du, wenn du vor Freunden nicht laut „Ich muss Pipi!“ sagen willst?",
+                    "Welches kalte Getränk (Wasser, Apfelschorle, Saft oder Kakao) trinkst du am schnellsten leer, wenn du richtig Durst hast?",
+                    "Wenn du einen ganzen Tag lang nur eine einzige leckere Getränkesorte trinken dürftest: Wasser, Kakao, Eistee oder Obstsaft?",
+                    "Hast du jemals vergessen, dass du kurz vorher zwei große Gläser Wasser oder Saft getrunken hast, und musstest dann alle 10 Minuten aufs Klo?",
+                    "Welches Trink-Geräusch findest du witziger: lautes Schlürfen mit dem Strohhalm oder Blubberblasen ins Wasserglas pusten?",
+                    "Wie viel Prozent auf deiner Pipi-Anzeige hältst du im echten Leben noch locker 10 Minuten aus, bevor du wirklich losrennst?"
                 ],
                 kidsDareIdeas: [
                     "Mache 10 Sekunden lang das Geräusch deines Lieblingstiers!",
@@ -1098,8 +1124,31 @@ appealTitle: "⚖️ Einspruch einlegen",
                     "Halte dein Glas sicher auf Höhe deines Bauchs, stehe 5 Sekunden wie ein Flamingo auf einem Bein, nimm dann einen Schluck Wasser/Saft und rufe „Wasser-Champion!“",
                     "Trinke einen Schluck Wasser, Tee oder Saft im übertrieben vornehmen „Königliche Teeparty“-Stil (mit abgespreiztem kleinem Finger) und sage „Wohl bekomm's!“",
                     "Trinke 2 Schlucke Wasser oder Saft und mache direkt danach 5 fröhliche Hüpfer wie ein Akku, der auf 100 % aufgeladen wurde!",
-                    "Aktualisiere deinen „Durst“-Wert bei ⚙️ Status einstellen, poste dein Lieblingsgetränk-Emoji (🥤🧃💧☕) in den Chat und trinke 1 großen Schluck!"
+                    "Aktualisiere deinen „Durst“-Wert bei ⚙️ Status einstellen, poste dein Lieblingsgetränk-Emoji (🥤🧃💧☕) in den Chat und trinke 1 großen Schluck!",
+                    "Spiele 2 Sekunden lang „Ups, fast Pipi in die Hose gemacht!“ vor: blitzschnell Knie zusammenkneifen, „Oooooh!“ rufen und danach sofort erleichtert lachen!",
+                    "Trinke 2 große Schlucke Wasser oder Saft, stehe sofort auf und mache 2 Sekunden lang deinen schnellsten „Ich-halt's-noch-aus!“-Zappelschritt auf der Stelle!",
+                    "Stelle dir vor, du wärst 2 Sekunden lang kurz vor der Klotür und sie klemmt: rüttle in der Luft an der Klinke und rufe „Schnell, 2 Sekunden noch!“",
+                    "Mache den ultimativen 2-Sekunden-Pipi-Halt-Check: Beine überkreuzen, tief einatmen, 2 Sekunden still einfrieren und dann fröhlich „Alles sicher!“ rufen!",
+                    "Nimm exakt 2 Sekunden lang so viele schnelle Mini-Schlucke Wasser, Tee oder Saft wie möglich und verrate danach laut, wie viele es waren!",
+                    "Trinke einen großen Schluck Wasser oder Saft, mache dabei ein lustiges „Ah, wie im Urlaub!“-Seufzen und klatsche zweimal fröhlich in die Hände!",
+                    "Halte dein Wasserglas oder deinen Saftbecher 2 Sekunden lang wie einen kostbaren Pokal in die Höhe, trinke 3 Schlucke und verbeuge dich vor der Runde!",
+                    "Spiele 2 Sekunden lang einen Blitz-Toiletten-Stopp auf dem Stuhl vor: kurz hochzucken, Beine zusammen, „Puh, gerettet!“ sagen und sofort weiterspielen!",
+                    "Nimm 2 Schlucke Wasser oder Limo und erzähle danach mit einer lustigen Roboter-Stimme: „Mein Tank ist wieder voll – weiter geht’s!“",
+                    "Trinke ein kleines bisschen Wasser oder Saft, stelle dir vor, du wärst ein Wasserkraftwerk, und rufe nach genau 2 Sekunden Aufladen „100 % Power!“"
                 ],
+                authOfflineDivider: "oder ohne Internet / ohne Konto",
+                authOfflineDesc: "Spiele lokal auf diesem Gerät (Pass & Play) – inklusive Glücksrad, Kinder- & Partymodus, Status, Chat, Shop, Themes & Statistiken.",
+                authOfflineNamePlaceholder: "Dein Spielername (optional)",
+                btnOfflinePlay: "📱 Offline auf diesem Gerät spielen",
+                offlineSetupHint: "📱 Kein Internet oder alle spielen auf einem Gerät? Starte eine lokale Offline-Runde – mit allen Spielmodi, Glücksrad, Status, Chat & Shop.",
+                offlineHostBtn: "📱 Offline spielen (1 Gerät / Pass & Play)",
+                offlineGuestBadge: "📱 Offline-Gast-Modus (lokal gespeichert)",
+                btnGoOnline: "🌐 Online einloggen / Registrieren",
+                offlineNeedLoginFeature: "Für diese Online-Funktion bitte mit einem Konto anmelden – Offline auf 1 Gerät funktioniert aber komplett ohne Login!",
+                offlineNoInternetLobby: "Keine Internetverbindung erkannt. Nutze unten „Offline spielen (1 Gerät)“!",
+                offlineShareCodeHint: "Offline-Modus auf 1 Gerät: Füge unten beliebig viele Mitspieler hinzu und startet sofort!",
+                offlineLobbyBadge: "OFFLINE (1 GERÄT)",
+                offlineDefaultGuestName: "Gast"
 
             },
             en: {
@@ -1813,9 +1862,19 @@ appealTitle: "⚖️ File an appeal",
                     { title: "🐧 Gotta-Pee Penguin Dance 10 sec", desc: "Everyone does their funniest 10-second “I gotta pee!” penguin wiggle dance in place with knees squeezed together!" },
                     { title: "🚽 Restroom Knock-Knock Joke", desc: "Everyone knocks in the air for 10 seconds and calls out dramatically like behind a locked bathroom door: “Occupied! Almost done!”" },
                     { title: "🌊 Pee Meter & Waterfall Check", desc: "Everyone makes a gentle 8-second waterfall “Psssshh…” sound and updates their honest “Restroom” slider in ⚙️ Set Status (or drops 💧/🚽 in chat)!" },
-                    { title: "🥤 [DRINK] Water & Juice Waterfall", desc: "Alcohol-free cheers! Everyone grabs their water, juice, or cocoa, counts to 3 together, and takes 3 big sips at the same time!" },
+                    { title: "🥤 [DRINK] Water & Juice Waterfall", desc: "Juice & water cheers! Everyone grabs their water, juice, or cocoa, counts to 3 together, and takes 3 big sips at the same time!" },
                     { title: "🧃 [DRINK] Weak-Hand Sip", desc: "Everyone takes 2 sips of water, juice, or lemonade using only their non-dominant hand (while pulling their proudest “Yummy!” grin)!" },
-                    { title: "💧 [DRINK] Hydration Cheers", desc: "Power hydration time! Everyone takes a hearty sip of water, tea, or juice and sends a cheerful “🥤 Cheers!” in live chat!" }
+                    { title: "💧 [DRINK] Hydration Cheers", desc: "Power hydration time! Everyone takes a hearty sip of water, tea, or juice and sends a cheerful “🥤 Cheers!” in live chat!" },
+                    { title: "💦 2-Sec Almost-Peed-Pants Freeze!", desc: "Everyone acts out “Whoa, almost peed my pants!” for 2 seconds: squeeze knees together fast, shout “Oooooh!”, then burst out laughing with relief!" },
+                    { title: "⚡ 2-Sec Turbo Pee-Hold Pose", desc: "Everyone holds the ultimate “gotta hold my pee in!” pose for 2 seconds: knees squeezed, hands on hips, 1-2-done – then cheer “Phew, saved it!”" },
+                    { title: "🚰 [DRINK] 2-Second Turbo Sip", desc: "Refreshing drink sprint! Everyone takes as many tiny sips of water, juice, or lemonade as they can for exactly 2 seconds while counting along!" },
+                    { title: "🙈 2-Sec Giggle-Pee Scare", desc: "Everyone pretends a surprise laugh-pee moment hit for 2 seconds: hands over face, shout “Don’t make me laugh!”, and freeze tight for 2 seconds!" },
+                    { title: "🧃 [DRINK] 5-Sec Hydration Challenge", desc: "Power hydration! Everyone happily drinks water, apple juice, or tea for 5 seconds and flashes a thumbs-up showing “Battery full!”" },
+                    { title: "🐧 2-Sec Penguin Pee-Hop", desc: "Everyone stands up, does rapid 2-second mini-hops with knees together like a penguin waiting for the restroom door, then sits down laughing!" },
+                    { title: "🥤 [DRINK] Straw or Big-Sip Duel", desc: "Drink-time boost! Everyone takes 4 sips of water, cocoa, or juice (with a straw if you have one!) and drops 🥤 in the chat!" },
+                    { title: "🏃 2-Sec Bathroom Dash & Freeze!", desc: "Everyone mimes sprinting toward the restroom for 2 seconds like they barely made it—freeze instantly on “STOP!” and yell “Just kidding!”" },
+                    { title: "💧 [DRINK] Drink & Bladder Check-In", desc: "Everyone drinks half a glass of water or lemonade, then honestly updates both their “Restroom” and “Thirst” sliders under ⚙️ Set Status!" },
+                    { title: "🤫 2-Sec Secret Pee-Wiggle", desc: "Everyone counts “1 – 2!” together, does a hilarious 2-second gotta-pee chair wiggle, and freezes dead-still again on “3”!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Hot cocoa or apple cider break", desc: "Everyone takes a big sip of hot cocoa, apple juice, or water – “Merry Christmas!”" },
@@ -1905,7 +1964,17 @@ appealTitle: "⚖️ File an appeal",
                     "Do you prefer drinking with a colorful straw, from your favorite giant mug, or straight from a sports bottle?",
                     "Hot cocoa and fruit tea in winter or ice-cold lemonade and apple spritzer in summer—which one wins for you?",
                     "If you could invent your own magical kids' soda or smoothie flavor, what would you name it and what 3 ingredients go inside?",
-                    "Have you ever laughed right after taking a big sip of water or juice and ended up with funny hiccups?"
+                    "Have you ever laughed right after taking a big sip of water or juice and ended up with funny hiccups?",
+                    "Have you ever laughed or sneezed so hard you got that 2-second “Whoa, almost peed my pants!” scare—when did that happen?",
+                    "What do you do in the very first 2 seconds when you realize mid-game that you suddenly have to pee—dash right away or hold it a bit?",
+                    "Have you ever had to stop after 2 seconds on a slide, trampoline, or during tag because you suddenly really needed to pee?",
+                    "What is the longest you ever waited until it was absolute emergency restroom time—did you still make it in time?",
+                    "What funny excuse or secret code word do you use when you don't want to shout “I gotta pee!” in front of everyone?",
+                    "Which cold drink (water, apple spritzer, juice, or cocoa) do you finish fastest when you're super thirsty?",
+                    "If you could only drink one tasty kid-safe beverage for a whole day—water, hot cocoa, iced tea, or fruit juice—which one wins?",
+                    "Have you ever forgotten you just chugged two big glasses of water or juice and then needed the bathroom every 10 minutes?",
+                    "Which drink sound is funnier to you: loud slurping through a straw or blowing giant bubbles into a glass of water?",
+                    "Up to what percentage on your pee meter can you still hold it comfortably for 10 minutes in real life before making a run for it?"
                 ],
                 kidsDareIdeas: [
                     "Make the sound of your favorite animal for 10 seconds!",
@@ -1967,8 +2036,31 @@ appealTitle: "⚖️ File an appeal",
                     "Keep your cup safely at waist height, balance on one foot like a flamingo for 5 seconds, take a sip of water/juice, and shout “Hydration Champion!”",
                     "Sip water, tea, or juice in overly fancy “Royal Tea Party” style (pinky finger raised high!) and say “Why thank you kindly!”",
                     "Drink 2 sips of water or juice, then immediately do 5 joyful hops like a battery recharging to 100%!",
-                    "Update your “Thirst (Water/Juice)” slider in ⚙️ Set Status, drop your favorite drink emoji (🥤🧃💧☕) in live chat, and take 1 big sip!"
+                    "Update your “Thirst (Water/Juice)” slider in ⚙️ Set Status, drop your favorite drink emoji (🥤🧃💧☕) in live chat, and take 1 big sip!",
+                    "Act out “Whoa, almost peed my pants!” for 2 seconds: squeeze your knees together fast, shout “Oooooh!”, then laugh with relief!",
+                    "Drink 2 big sips of water or juice, stand right up, and do your fastest 2-second “I can hold it!” wiggle step in place!",
+                    "Pretend you are right outside the bathroom door and the handle sticks for 2 seconds: rattle an invisible doorknob and yell “2 more seconds!”",
+                    "Do the ultimate 2-second pee-hold check: cross your legs, take a deep breath, freeze totally still for 2 seconds, then shout “All clear!”",
+                    "Take as many quick mini-sips of water, tea, or juice as you can for exactly 2 seconds and tell everyone your exact sip score!",
+                    "Take a big gulp of water or juice, let out a dramatic “Ahh, vacation vibes!” sigh, and clap twice happily!",
+                    "Hold your water glass or juice cup up high like a golden trophy for 2 seconds, take 3 sips, and take a bow to the group!",
+                    "Act out a 2-second emergency restroom false alarm in your chair: quick jump, squeeze knees, say “Phew, false alarm!”, and keep playing!",
+                    "Take 2 sips of water or lemonade, then announce in a goofy robot voice: “Hydration tank refilled — ready for action!”",
+                    "Take a sip of water or juice, pretend you are a water-powered superhero recharging, and after 2 seconds yell “100% power!”"
                 ],
+                authOfflineDivider: "or without internet / without account",
+                authOfflineDesc: "Play locally on this device (Pass & Play) – including Wheel of Fortune, Kids & Party modes, Status, Chat, Shop, Themes & Stats.",
+                authOfflineNamePlaceholder: "Your player name (optional)",
+                btnOfflinePlay: "📱 Play Offline on this device",
+                offlineSetupHint: "📱 No internet or everyone playing on one device? Start a local offline round – with all modes, wheel, status, chat & shop.",
+                offlineHostBtn: "📱 Play Offline (1 Device / Pass & Play)",
+                offlineGuestBadge: "📱 Offline Guest Mode (saved locally)",
+                btnGoOnline: "🌐 Log in / Register Online",
+                offlineNeedLoginFeature: "Please log in with an account for this online feature – playing offline on 1 device works completely without logging in!",
+                offlineNoInternetLobby: "No internet connection detected. Use “Play Offline (1 Device)” below!",
+                offlineShareCodeHint: "Offline mode on 1 device: add as many players as you like below and start right away!",
+                offlineLobbyBadge: "OFFLINE (1 DEVICE)",
+                offlineDefaultGuestName: "Guest"
 
             },
             nl: {
@@ -2695,9 +2787,19 @@ appealTitle: "⚖️ Bezwaar indienen",
                     { title: "🐧 Plaspauze-pinguïndans 10 sec.", desc: "Iedereen doet 10 seconden lang zijn grappigste ‘ik-moet-plassen!’-pinguïnwiebeldans op zijn plek met de knieën tegen elkaar!" },
                     { title: "🚽 Toilet-klop-grap", desc: "Iedereen klopt 10 seconden in de lucht en roept dramatisch alsof hij achter een dichte wc-deur zit: ‘Bezet! Ik ben zo klaar!’" },
                     { title: "🌊 Plasmeter & waterval-test", desc: "Iedereen maakt 8 seconden lang een zacht waterval-‘Pssssjjj…’-geluid en werkt eerlijk de ‘Toiletpauze’-meter bij via ⚙️ Status instellen (of stuurt 💧/🚽 in de chat)!" },
-                    { title: "🥤 [DRINKEN] Water- & sap-waterval", desc: "Alcoholvrij proosten! Iedereen pakt water, sap of chocomel, telt samen tot 3 en neemt tegelijk 3 grote slokken!" },
+                    { title: "🥤 [DRINKEN] Water- & sap-waterval", desc: "Met water & sap proosten! Iedereen pakt water, sap of chocomel, telt samen tot 3 en neemt tegelijk 3 grote slokken!" },
                     { title: "🧃 [DRINKEN] Zwakke-hand-slok", desc: "Iedereen neemt 2 slokken water, sap of limonade met alleen de zwakkere hand (en trekt daarbij zijn trotste ‘Lekker!’-glimlach)!" },
-                    { title: "💧 [DRINKEN] Verfrissings-proost", desc: "Tijd voor power-hydratatie! Iedereen neemt een flinke slok water, thee of sap en stuurt een vrolijk ‘🥤 Proost!’ in de livechat!" }
+                    { title: "💧 [DRINKEN] Verfrissings-proost", desc: "Tijd voor power-hydratatie! Iedereen neemt een flinke slok water, thee of sap en stuurt een vrolijk ‘🥤 Proost!’ in de livechat!" },
+                    { title: "💦 2 Sec. Bijna-in-je-broek-stop!", desc: "Iedereen speelt 2 seconden lang ‘Oeps, bijna in mijn broek geplast!’: bliksemsnel benen tegen elkaar knijpen, ‘Oooooh!’ roepen en meteen opgelucht lachen!" },
+                    { title: "⚡ 2 Sec. Turbo-ophoud-pose", desc: "Iedereen doet 2 seconden lang de ultieme ‘ik houd mijn plas nog nét op!’-pose: knieën bij elkaar, handen in de zij, 1-2-klaar – en ‘Pff, gered!’" },
+                    { title: "🚰 [DRINKEN] 2-Seconden-turboslok", desc: "Verfrissende drinksprint! Iedereen neemt precies 2 seconden lang zoveel mogelijk mini-slokjes water, sap of limonade en telt mee!" },
+                    { title: "🙈 2 Sec. Lachplas-schrik", desc: "Iedereen doet 2 seconden alsof er een verrassend lachplas-moment aankomt: handen voor je gezicht, ‘Niet laten lachen!’ roepen en 2 seconden stokstijf ophouden!" },
+                    { title: "🧃 [DRINKEN] 5-Sec. Water-challenge", desc: "Power-hydratatie! Iedereen drinkt 5 seconden lang lekker water, appelsap of thee en steekt daarna een duim op voor ‘Batterij vol!’" },
+                    { title: "🐧 2 Sec. Pinguïn-plas-hupje", desc: "Iedereen staat op, maakt precies 2 seconden lang snelle mini-hupjes met geknepen knieën als een pinguïn voor de wc-deur en gaat lachend weer zitten!" },
+                    { title: "🥤 [DRINKEN] Rietjes- of slok-duel", desc: "Tijd voor je lievelingsdrankje! Iedereen neemt 4 slokken water, chocomel of sap (met een rietje als je die hebt!) en stuurt 🥤 in de chat!" },
+                    { title: "🏃 2 Sec. WC-sprint & Stop!", desc: "Iedereen doet 2 seconden alsof hij naar de wc rent omdat het bijna misgaat – op ‘STOP!’ meteen bevriezen en ‘Grapje!’ roepen!" },
+                    { title: "💧 [DRINKEN] Drink- & blaas-check", desc: "Iedereen drinkt een half glas water of limonade en werkt daarna eerlijk zowel ‘Toiletpauze’ als ‘Dorst’ bij via ⚙️ Status instellen!" },
+                    { title: "🤫 2 Sec. Stiekem-plas-wiebelen", desc: "Iedereen telt samen ‘1 – 2!’, wiebelt precies 2 seconden op de stoel alsof hij supernodig moet plassen en zit bij ‘3’ weer muisstil!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Warme choco- of appelsap-pauze", desc: "Iedereen neemt een grote slok warme chocomel, appelsap of water – „Vrolijk kerstfeest!“" },
@@ -2787,7 +2889,17 @@ appealTitle: "⚖️ Bezwaar indienen",
                     "Drink je liever door een vrolijk rietje, uit je grootste lievelingsmok of rechtstreeks uit een bidon?",
                     "Warme chocomel en thee in de winter of ijskoude limonade en appelsap in de zomer – wat wint bij jou?",
                     "Als je een eigen magische kinderlimonade of smoothie mocht bedenken, hoe zou die heten en welke 3 dingen gaan erin?",
-                    "Heb je wel eens meteen moeten lachen vlak na een grote slok water of sap en kreeg je toen grappige hikjes?"
+                    "Heb je wel eens meteen moeten lachen vlak na een grote slok water of sap en kreeg je toen grappige hikjes?",
+                    "Heb je wel eens zo hard gelachen of geniest dat je 2 seconden dacht ‘Oeps, bijna in mijn broek geplast!’ – wanneer was dat?",
+                    "Wat doe je in de eerste 2 seconden als je midden in een spel merkt dat je ineens nodig moet plassen – meteen rennen of even ophouden?",
+                    "Heb je ooit op een glijbaan, trampoline of tijdens tikkertje na 2 seconden moeten stoppen omdat je heel nodig moest plassen?",
+                    "Wat is het langste dat je ooit hebt gewacht tot het echt allerhoogste tijd voor de wc was – was je nog net op tijd?",
+                    "Welk grappig smoesje of geheim codewoord gebruik je als je voor vrienden niet hardop ‘Ik moet plassen!’ wilt roepen?",
+                    "Welk koud drankje (water, appelsap, limonade of chocomel) drink jij het snelst leeg als je heel veel dorst hebt?",
+                    "Als je een hele dag lang maar één lekker drankje mocht kiezen—water, chocomel, ijsthee of vruchtensap—welke wint?",
+                    "Ben je ooit vergeten dat je net twee grote glazen water of sap had gedronken en moest je daarna elke 10 minuten naar de wc?",
+                    "Welk drinkgeluid vind jij grappiger: hard slurpen door een rietje of grote bellen blazen in je glas water?",
+                    "Tot hoeveel procent op jouw plasmeter houd je het in het echt nog makkelijk 10 minuten vol voordat je echt gaat rennen?"
                 ],
                 kidsDareIdeas: [
                     "Maak 10 seconden lang het geluid van je lievelingsdier!",
@@ -2849,8 +2961,31 @@ appealTitle: "⚖️ Bezwaar indienen",
                     "Houd je beker veilig op buikhoogte, sta 5 seconden als een flamingo op één been, neem een slok water/sap en roep ‘Waterkampioen!’",
                     "Drink een slok water, thee of sap in overdreven chique ‘Koninklijke Theekransje’-stijl (pink omhoog!) en zeg ‘Op uw gezondheid!’",
                     "Neem 2 slokken water of sap en maak direct daarna 5 vrolijke sprongetjes alsof je batterij weer op 100% is opgeladen!",
-                    "Werk je ‘Dorst’-waarde bij via ⚙️ Status instellen, stuur je lievelingsdrankje-emoji (🥤🧃💧☕) in de chat en neem 1 grote slok!"
+                    "Werk je ‘Dorst’-waarde bij via ⚙️ Status instellen, stuur je lievelingsdrankje-emoji (🥤🧃💧☕) in de chat en neem 1 grote slok!",
+                    "Speel 2 seconden lang ‘Oeps, bijna in mijn broek geplast!’ na: knijp snel je knieën tegen elkaar, roep ‘Oooooh!’ en lach meteen opgelucht!",
+                    "Neem 2 grote slokken water of sap, sta meteen op en doe 2 seconden lang je snelste ‘ik houd het nog op!’-wiebelpasje op de plaats!",
+                    "Doe 2 seconden alsof je vlak voor de wc-deur staat en de klink klemt: rammel aan een denkbeeldige deurklink en roep ‘Nog 2 seconden!’",
+                    "Doe de ultieme 2-seconden-ophoud-check: kruis je benen, adem diep in, bevries 2 seconden stokstijf en roep daarna vrolijk ‘Alles veilig!’",
+                    "Neem precies 2 seconden lang zoveel mogelijk snelle mini-slokjes water, thee of sap en roep daarna hardop hoeveel het er waren!",
+                    "Neem een grote slok water of sap, slaak een dramatische ‘Aah, vakantiegevoel!’-zucht en klap twee keer vrolijk in je handen!",
+                    "Houd je glas water of beker sap 2 seconden hoog als een gouden trofee, neem 3 slokken en maak een buiging voor de groep!",
+                    "Speel 2 seconden lang een bliksemsnel wc-vals-alarm op je stoel na: even opwippen, knieën bij elkaar, ‘Pff, vals alarm!’ zeggen en vrolijk doorspelen!",
+                    "Neem 2 slokken water of limonade en zeg daarna met een grappige robotstem: ‘Mijn watertank is weer vol – we kunnen door!’",
+                    "Neem een slokje water of sap, doe alsof je een superheld op waterkracht bent die oplaadt, en roep na precies 2 seconden ‘100% power!’"
                 ],
+                authOfflineDivider: "of zonder internet / zonder account",
+                authOfflineDesc: "Speel lokaal op dit apparaat (Pass & Play) – inclusief Rad van Fortuin, Kinder- & Feestmodus, Status, Chat, Shop, Thema’s & Statistieken.",
+                authOfflineNamePlaceholder: "Jouw spelersnaam (optioneel)",
+                btnOfflinePlay: "📱 Offline op dit apparaat spelen",
+                offlineSetupHint: "📱 Geen internet of speelt iedereen op één apparaat? Start een lokale offline ronde – met alle spelmodi, rad, status, chat & shop.",
+                offlineHostBtn: "📱 Offline spelen (1 apparaat / Pass & Play)",
+                offlineGuestBadge: "📱 Offline gastmodus (lokaal opgeslagen)",
+                btnGoOnline: "🌐 Online inloggen / Registreren",
+                offlineNeedLoginFeature: "Log in met een account voor deze online functie – offline spelen op 1 apparaat werkt helemaal zonder account!",
+                offlineNoInternetLobby: "Geen internetverbinding gevonden. Gebruik hieronder ‘Offline spelen (1 apparaat)’!",
+                offlineShareCodeHint: "Offline modus op 1 apparaat: voeg hieronder zoveel spelers toe als je wilt en start meteen!",
+                offlineLobbyBadge: "OFFLINE (1 APPARAAT)",
+                offlineDefaultGuestName: "Gast"
             }
         };
 
@@ -2923,6 +3058,10 @@ appealTitle: "⚖️ Bezwaar indienen",
                 applyDiscordDisabledUI();
                 return;
             }
+            if (typeof navigator !== "undefined" && navigator.onLine === false) {
+                applyDiscordStatusUI("unknown");
+                return;
+            }
             try {
                 const res = await fetch("https://api.lanyard.rest/v1/users/" + DISCORD_USER_ID, { cache: "no-store" });
                 if (!res.ok) throw new Error("http " + res.status);
@@ -2944,6 +3083,10 @@ appealTitle: "⚖️ Bezwaar indienen",
             }
             if (!hasOptionalCookieConsent()) {
                 applyDiscordDisabledUI();
+                return;
+            }
+            if (typeof navigator !== "undefined" && navigator.onLine === false) {
+                applyDiscordStatusUI("unknown");
                 return;
             }
             refreshDiscordStatus();
@@ -3440,27 +3583,53 @@ appealTitle: "⚖️ Bezwaar indienen",
             const lookingLbl = document.getElementById("ui-looking-toggle-label");
             if (lookingLbl) lookingLbl.innerText = t.lookingToggleLabel || (currentLang === "de" ? "🔍 Mitspieler gesucht (öffentlich sichtbar)" : currentLang === "nl" ? "🔍 Spelers gezocht (openbaar zichtbaar)" : "🔍 Looking for players (publicly visible)");
 
+            // Offline-Modus UI
+            const offDiv = document.getElementById("ui-auth-offline-divider");
+            if (offDiv && t.authOfflineDivider) offDiv.innerText = t.authOfflineDivider;
+            const offDesc = document.getElementById("ui-auth-offline-desc");
+            if (offDesc && t.authOfflineDesc) offDesc.innerText = t.authOfflineDesc;
+            const offName = document.getElementById("auth-offline-name");
+            if (offName && t.authOfflineNamePlaceholder) offName.placeholder = t.authOfflineNamePlaceholder;
+            const offBtn = document.getElementById("ui-btn-offline-play");
+            if (offBtn && t.btnOfflinePlay) offBtn.innerText = t.btnOfflinePlay;
+            const offSetupHint = document.getElementById("ui-offline-setup-hint");
+            if (offSetupHint && t.offlineSetupHint) offSetupHint.innerText = t.offlineSetupHint;
+            const offHostBtn = document.getElementById("ui-offline-host-btn");
+            if (offHostBtn && t.offlineHostBtn) offHostBtn.innerText = t.offlineHostBtn;
+            const offBadge = document.getElementById("ui-offline-guest-badge");
+            if (offBadge && t.offlineGuestBadge) offBadge.innerText = t.offlineGuestBadge;
+            const goOnlineBtn = document.getElementById("ui-btn-go-online");
+            if (goOnlineBtn && t.btnGoOnline) goOnlineBtn.innerText = t.btnGoOnline;
+
             // Lobby Wartesaal
-                        const lobbyCodeTitle = document.getElementById("ui-lobby-code-title");
+            const lobbyCodeTitle = document.getElementById("ui-lobby-code-title");
             if (lobbyCodeTitle) {
                 lobbyCodeTitle.textContent = (t.lobbyCodeTitle || "Lobby-Code:").replace(/\s*$/, "");
             }
             const dispEl = document.getElementById("display-code");
-            if (dispEl && activeLobbyCode) dispEl.textContent = String(activeLobbyCode).toUpperCase();
+            if (dispEl && activeLobbyCode) {
+                dispEl.textContent = isOfflineLocalMode
+                    ? (t.offlineLobbyBadge || "OFFLINE")
+                    : String(activeLobbyCode).toUpperCase();
+            }
             const copyBtn = document.getElementById("ui-copy-code-btn");
             if (copyBtn) copyBtn.textContent = t.copyCodeBtn || (currentLang === "de" ? "📋 Code kopieren" : currentLang === "nl" ? "📋 Code kopiëren" : "📋 Copy code");
-            const shareCode = document.getElementById("ui-share-code"); if (shareCode) shareCode.innerText = t.shareCode;
+            const shareCode = document.getElementById("ui-share-code");
+            if (shareCode) shareCode.innerText = isOfflineLocalMode ? (t.offlineShareCodeHint || shareCode.innerText) : t.shareCode;
 
             const startBtn = document.getElementById("start-btn"); if (startBtn) startBtn.innerText = t.startBtn;
             const localDesc = document.getElementById("ui-local-players-desc");
             if (localDesc) localDesc.innerText = currentLang === "de"
                 ? "📱 Mitspieler ohne Gerät? Namen hier hinzufügen – nur du steuerst diese Sitze auf deinem Gerät."
+                : currentLang === "nl"
+                ? "📱 Speler zonder apparaat? Voeg de naam hier toe – alleen jij bestuurt deze speler op jouw apparaat."
                 : "📱 Player without a device? Add their name here – only you control that seat on your device.";
             const addLocalBtn = document.getElementById("ui-add-local-player-btn");
             if (addLocalBtn) addLocalBtn.innerText = currentLang === "de" ? "+ Hinzufügen" : currentLang === "nl" ? "+ Toevoegen" : "+ Add";
             const localInput = document.getElementById("local-player-name-input");
             if (localInput) localInput.placeholder = currentLang === "de" ? "Name des Mitspielers" : currentLang === "nl" ? "Spelersnaam" : "Player name";
             const clientWait = document.getElementById("client-wait-msg"); if (clientWait) clientWait.innerText = t.clientWaitMsg;
+            try { if (typeof updateOfflineGuestUI === "function") updateOfflineGuestUI(); } catch (_) {}
 
             // Wahrheit / Pflicht
             const turnTitleEl = document.getElementById("wop-turn-title");
@@ -4150,7 +4319,7 @@ let truthCount = 0;
                 if (backup.bestMonthlyCoins != null) d.bestMonthlyCoins = backup.bestMonthlyCoins;
                 if (backup.bestMonthlyMonth != null) d.bestMonthlyMonth = backup.bestMonthlyMonth;
                 d.streak = backup.streak;
-                if (backup.gameStreak != null) d.gameStreak = backup.gameStreak;;
+                if (backup.gameStreak != null) d.gameStreak = backup.gameStreak;
                 d.accessory = backup.accessory;
                 d.avatarEmote = backup.avatarEmote;
                 d.items = backup.items;
@@ -4285,8 +4454,311 @@ let truthCount = 0;
             }
         }
 
+        function isNetworkUnavailable() {
+            return typeof navigator !== "undefined" && navigator.onLine === false;
+        }
+
+        function saveOfflineProfile() {
+            try {
+                const payload = {
+                    name: myName || (translations[currentLang]?.offlineDefaultGuestName || "Gast"),
+                    xp: Number(userXP) || 0,
+                    coins: Number(userCoins) || 0,
+                    monthlyCoins: Number(monthlyCoins) || 0,
+                    monthlyCoinsMonth: monthlyCoinsMonth || getCurrentMonthKey(),
+                    bestMonthlyCoins: Number(bestMonthlyCoins) || 0,
+                    bestMonthlyMonth: bestMonthlyMonth || "",
+                    streak: Number(userStreak) || 0,
+                    gameStreak: Number(gameStreak) || 0,
+                    accessory: equippedAccessory || "",
+                    avatarEmote: avatarEmote || "😊",
+                    items: Array.isArray(unlockedItems) ? unlockedItems : [],
+                    themes: Array.isArray(unlockedThemes) ? unlockedThemes : [],
+                    badges: Array.isArray(unlockedBadges) ? unlockedBadges : [],
+                    emotes: Array.isArray(unlockedEmotes) ? unlockedEmotes : [],
+                    totalPlaySeconds: Number(totalPlaySeconds) || 0,
+                    playSessionCount: Number(playSessionCount) || 0,
+                    truthCount: Number(truthCount) || 0,
+                    dareCount: Number(dareCount) || 0,
+                    jokerSkip: Number(jokerSkipCount) || 0,
+                    jokerForce: Number(jokerForceCount) || 0,
+                    jokersUsedSkip: Number(jokersUsedSkip) || 0,
+                    jokersUsedForce: Number(jokersUsedForce) || 0,
+                    lastLoginDate: lastLoginDate || "",
+                    theme: (typeof document !== "undefined" && document.body)
+                        ? (isDefaultThemeName(document.body.className) ? "theme-default" : resolveThemeClass(document.body.className))
+                        : "theme-default",
+                    savedAt: Date.now()
+                };
+                localStorage.setItem(OFFLINE_PROFILE_KEY, JSON.stringify(payload));
+            } catch (_) {}
+        }
+
+        function loadOfflineProfile() {
+            try {
+                const raw = localStorage.getItem(OFFLINE_PROFILE_KEY);
+                if (!raw) return null;
+                const data = JSON.parse(raw);
+                return (data && typeof data === "object") ? data : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function hydrateOfflineGuestState(preferredName = "") {
+            const prof = loadOfflineProfile() || {};
+            const defaultGuest = (translations[currentLang] && translations[currentLang].offlineDefaultGuestName)
+                || (currentLang === "en" ? "Guest" : "Gast");
+            const cleanPreferred = String(preferredName || "").trim().slice(0, 20);
+            isOfflineGuest = true;
+            myEmail = "";
+            myRole = "user";
+            myFriends = [];
+            myName = cleanPreferred || (typeof prof.name === "string" && prof.name.trim()) || defaultGuest;
+            try { window.myEmail = ""; window.myName = myName; } catch (_) {}
+
+            userXP = numOr(prof.xp, 0);
+            userCoins = (prof.coins === undefined || prof.coins === null) ? 50 : numOr(prof.coins, 50);
+            monthlyCoins = numOr(prof.monthlyCoins, 0);
+            monthlyCoinsMonth = prof.monthlyCoinsMonth || getCurrentMonthKey();
+            bestMonthlyCoins = numOr(prof.bestMonthlyCoins, 0);
+            bestMonthlyMonth = prof.bestMonthlyMonth || "";
+            userStreak = numOr(prof.streak, 0);
+            gameStreak = numOr(prof.gameStreak, 0);
+            equippedAccessory = prof.accessory || "";
+            avatarEmote = prof.avatarEmote || "😊";
+            unlockedItems = Array.isArray(prof.items) ? prof.items : [];
+            unlockedThemes = Array.isArray(prof.themes) ? prof.themes : [];
+            unlockedBadges = Array.isArray(prof.badges) ? prof.badges : [];
+            unlockedEmotes = Array.isArray(prof.emotes) ? prof.emotes.filter(Boolean) : [];
+            truthCount = numOr(prof.truthCount, 0);
+            dareCount = numOr(prof.dareCount, 0);
+            totalPlaySeconds = numOr(prof.totalPlaySeconds, 0);
+            playSessionCount = numOr(prof.playSessionCount, 0);
+            jokerSkipCount = numOr(prof.jokerSkip, 0);
+            jokerForceCount = numOr(prof.jokerForce, 0);
+            jokersUsedSkip = numOr(prof.jokersUsedSkip, 0);
+            jokersUsedForce = numOr(prof.jokersUsedForce, 0);
+            lastLoginDate = (typeof prof.lastLoginDate === "string") ? prof.lastLoginDate : "";
+            userCreatedAt = "";
+            applyDailyLoginStreak();
+            if (prof.theme) setTheme(prof.theme);
+            calculateLevel();
+            checkBadges();
+            userDataHydrated = true;
+            updateHUD();
+            updateProfileModal();
+            try { updateThemeShopButtons(); } catch (_) {}
+            saveOfflineProfile();
+        }
+
+        function updateOfflineGuestUI() {
+            const guestSwitchBox = document.getElementById("offline-online-switch-box");
+            if (guestSwitchBox) guestSwitchBox.classList.toggle("hidden", !isOfflineGuest);
+            const delAccBox = document.getElementById("delete-account-box");
+            if (delAccBox) delAccBox.classList.toggle("hidden", !!isOfflineGuest);
+            const pwForm = document.getElementById("change-password-form");
+            if (pwForm && pwForm.closest(".box-section")) {
+                pwForm.closest(".box-section").classList.toggle("hidden", !!isOfflineGuest);
+            }
+            const t = translations[currentLang] || translations.de;
+            const badge = document.getElementById("ui-offline-guest-badge");
+            if (badge && t.offlineGuestBadge) badge.innerText = t.offlineGuestBadge;
+            const goOnlineBtn = document.getElementById("ui-btn-go-online");
+            if (goOnlineBtn && t.btnGoOnline) goOnlineBtn.innerText = t.btnGoOnline;
+            ["ui-btn-friends", "ui-btn-messages", "ui-btn-leaderboard", "ui-btn-feedback", "ui-rate-btn"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.opacity = isOfflineGuest ? "0.65" : "";
+            });
+        }
+
+        async function enterOfflineGuestMode() {
+            const nameInput = document.getElementById("auth-offline-name");
+            const typedName = (nameInput && nameInput.value ? nameInput.value : "").trim();
+            try {
+                localStorage.setItem(OFFLINE_GUEST_MODE_KEY, "1");
+            } catch (_) {}
+            hydrateOfflineGuestState(typedName);
+            checkAdminPermissions();
+            showLoggedInState();
+            updateOfflineGuestUI();
+            changeLanguage(currentLang);
+            const restored = restoreOfflineSession();
+            if (!restored) {
+                try { applyLobbyModeUI(); } catch (_) {}
+            }
+        }
+
+        async function switchOfflineGuestToLogin() {
+            if (activeLobbyCode && typeof _doLeaveLobbyCleanup === "function") {
+                try { _doLeaveLobbyCleanup(true); } catch (_) {}
+            }
+            await logoutUser();
+        }
+
+        function saveOfflineSession() {
+            if (!isOfflineLocalMode || !activeLobbyCode || leavingLobbyManually) return;
+            try {
+                const accruedSec = Math.max(0, (Number(sessionPlaySeconds) || 0) + (typeof getRoundElapsedSeconds === "function" ? getRoundElapsedSeconds() : 0));
+                const payload = {
+                    code: OFFLINE_LOBBY_CODE,
+                    isOfflineLocal: true,
+                    players: Array.isArray(players) ? players : [],
+                    lobbyMode: normalizeLobbyMode(lobbyMode),
+                    phase: gamePhase || (gameStarted ? "wop" : "lobby"),
+                    gameStarted: !!gameStarted,
+                    currentPlayerIndex: Number(currentPlayerIndex) || 0,
+                    pendingChoice: pendingChoice || "",
+                    currentTaskText: currentTaskText || "",
+                    currentTaskCreator: currentTaskCreator || "",
+                    currentRotation: Number(currentRotation) || 0,
+                    nextTurnVotedPlayers: Array.isArray(nextTurnVotedPlayers) ? nextTurnVotedPlayers : [],
+                    nextRoundVotedPlayers: Array.isArray(nextRoundVotedPlayers) ? nextRoundVotedPlayers : [],
+                    currentSharedResult: currentSharedResult || null,
+                    lastWheelResult: lastWheelResult || null,
+                    playerStatuses: (playerStatuses && typeof playerStatuses === "object") ? playerStatuses : {},
+                    recentTaskCreators: Array.isArray(recentTaskCreators) ? recentTaskCreators : [],
+                    lastCreatorForTarget: (lastCreatorForTarget && typeof lastCreatorForTarget === "object") ? lastCreatorForTarget : {},
+                    lastCreatorByTargetAndChoice: (lastCreatorByTargetAndChoice && typeof lastCreatorByTargetAndChoice === "object") ? lastCreatorByTargetAndChoice : {},
+                    creatorCounts: (creatorCounts && typeof creatorCounts === "object") ? creatorCounts : {},
+                    sessionPlaySeconds: accruedSec,
+                    savedAt: Date.now()
+                };
+                localStorage.setItem(OFFLINE_SESSION_KEY, JSON.stringify(payload));
+            } catch (_) {}
+        }
+
+        function clearOfflineSession() {
+            try {
+                localStorage.removeItem(OFFLINE_SESSION_KEY);
+            } catch (_) {}
+        }
+
+        function restoreOfflineSession() {
+            let data = null;
+            try {
+                const raw = localStorage.getItem(OFFLINE_SESSION_KEY);
+                if (raw) data = JSON.parse(raw);
+            } catch (_) {
+                data = null;
+            }
+            if (!data || !Array.isArray(data.players) || data.players.length === 0) return false;
+            if (data.savedAt && (Date.now() - data.savedAt > 12 * 60 * 60 * 1000)) {
+                clearOfflineSession();
+                return false;
+            }
+
+            stopReconnectTimer();
+            destroyPeerOnly();
+            stopFirestoreLobbyTransport();
+            stopLobbyStateListener();
+
+            leavingLobbyManually = false;
+            restoringLobby = false;
+            isOfflineLocalMode = true;
+            isHost = true;
+            isSpectator = false;
+            activeLobbyCode = OFFLINE_LOBBY_CODE;
+            window.activeLobbyCode = OFFLINE_LOBBY_CODE;
+
+            players = data.players.map(p => normalizePlayerEntry(p));
+            lobbyMode = normalizeLobbyMode(data.lobbyMode || lobbyMode);
+            recentTaskCreators = Array.isArray(data.recentTaskCreators) ? data.recentTaskCreators : [];
+            lastCreatorForTarget = (data.lastCreatorForTarget && typeof data.lastCreatorForTarget === "object") ? data.lastCreatorForTarget : {};
+            lastCreatorByTargetAndChoice = (data.lastCreatorByTargetAndChoice && typeof data.lastCreatorByTargetAndChoice === "object") ? data.lastCreatorByTargetAndChoice : {};
+            creatorCounts = (data.creatorCounts && typeof data.creatorCounts === "object") ? data.creatorCounts : {};
+            if (Number(data.sessionPlaySeconds) > 0) {
+                sessionPlaySeconds = Number(data.sessionPlaySeconds);
+            }
+
+            try {
+                document.getElementById("auth-modal")?.classList.add("hidden");
+                document.getElementById("setup")?.classList.add("hidden");
+            } catch (_) {}
+            try { restoreLobbyChat(OFFLINE_LOBBY_CODE); } catch (_) {}
+
+            applyLobbyState(data);
+            if (!data.gameStarted) {
+                updatePlayerList(true);
+            }
+            return true;
+        }
+
+        function startOfflineLocalGame() {
+            stopReconnectTimer();
+            destroyPeerOnly();
+            stopFirestoreLobbyTransport();
+            stopLobbyStateListener();
+
+            if (!myName) {
+                const prof = loadOfflineProfile();
+                myName = (prof && typeof prof.name === "string" && prof.name.trim())
+                    ? prof.name.trim()
+                    : (translations[currentLang]?.offlineDefaultGuestName || "Gast");
+            }
+
+            leavingLobbyManually = false;
+            restoringLobby = false;
+            isOfflineLocalMode = true;
+            isHost = true;
+            isSpectator = false;
+
+            const modeSel = document.getElementById("lobby-mode-select");
+            if (modeSel) {
+                lobbyMode = normalizeLobbyMode(modeSel.value);
+                try { localStorage.setItem(LOBBY_MODE_STORAGE_KEY, lobbyMode); } catch (_) {}
+            }
+
+            activeLobbyCode = OFFLINE_LOBBY_CODE;
+            window.activeLobbyCode = OFFLINE_LOBBY_CODE;
+            players = [{
+                name: getUserDisplayName({ name: myName }, "Spieler"),
+                accessory: equippedAccessory || "",
+                eliminated: false,
+                isSpectator: false,
+                isLocal: false,
+                xp: Number(userXP) || 0,
+                level: Number(userLevel) || 1
+            }];
+            gamePhase = "lobby";
+            gameStarted = false;
+            currentPlayerIndex = 0;
+            pendingChoice = "";
+            currentTaskText = "";
+            currentTaskCreator = "";
+            currentSharedResult = null;
+            currentSharedResultKey = "";
+            lastWheelResult = null;
+            nextTurnVotedPlayers = [];
+            nextRoundVotedPlayers = [];
+            playerStatuses = {};
+            recentTaskCreators = [];
+            lastCreatorForTarget = {};
+            lastCreatorByTargetAndChoice = {};
+            creatorCounts = {};
+
+            showLobbyUI(OFFLINE_LOBBY_CODE, false, { skipCreateEmit: true });
+            updatePlayerList(true);
+            saveLobbyPlayers();
+            saveLobbySession(true);
+            saveOfflineSession();
+        }
+
+        window.enterOfflineGuestMode = enterOfflineGuestMode;
+        window.switchOfflineGuestToLogin = switchOfflineGuestToLogin;
+        window.startOfflineLocalGame = startOfflineLocalGame;
+        window.saveOfflineProfile = saveOfflineProfile;
+        window.saveOfflineSession = saveOfflineSession;
+        window.clearOfflineSession = clearOfflineSession;
+        window.restoreOfflineSession = restoreOfflineSession;
+        window.updateOfflineGuestUI = updateOfflineGuestUI;
+
         async function loadUserDataFromCloud(opts = {}) {
-            if (!myEmail) return false;
+            if (isOfflineGuest || !myEmail) return false;
+            if (isNetworkUnavailable()) {
+                hydrateStateFromLocalBackup();
+                return false;
+            }
             try {
                 if (!opts.afterMeRecovery && typeof window.__wopGetSessionToken === "function" && !window.__wopGetSessionToken()) {
                     const preCheck = await hydrateSessionTokenFromMe();
@@ -4484,7 +4956,13 @@ let truthCount = 0;
         let _cloudSaveInFlight = false;
         let _cloudSaveQueued = false;
         async function saveUserDataToCloud() {
+            if (isOfflineGuest) {
+                saveOfflineProfile();
+                return;
+            }
             if (!myEmail) return;
+            saveProgressBackup();
+            if (isNetworkUnavailable()) return;
             if (_cloudSaveInFlight) {
                 _cloudSaveQueued = true;
                 return;
@@ -4596,7 +5074,7 @@ let truthCount = 0;
         }
      
         async function updateOnlineStatus(status) {
-            if (!myEmail) return;
+            if (isOfflineGuest || !myEmail || isNetworkUnavailable()) return;
             try {
                 if (status) {
                     if (window.wopIdentify) {
@@ -4628,11 +5106,12 @@ let truthCount = 0;
 
         function startOnlineHeartbeat() {
             if (onlineHeartbeatTimer) clearInterval(onlineHeartbeatTimer);
+            if (isOfflineGuest || !myEmail || isNetworkUnavailable()) return;
             if (myEmail && !document.hidden) {
                 updateOnlineStatus(true);
             }
             onlineHeartbeatTimer = setInterval(() => {
-                if (myEmail && !document.hidden) {
+                if (!isOfflineGuest && myEmail && !document.hidden && !isNetworkUnavailable()) {
                     updateOnlineStatus(true);
                 }
             }, ONLINE_HEARTBEAT_MS);
@@ -4709,6 +5188,10 @@ let truthCount = 0;
 
         // --- COIN-RANGLISTE (LEADERBOARD) ---
         async function openLeaderboard() {
+            if (isOfflineGuest || !myEmail || isNetworkUnavailable()) {
+                alert(msg("offlineNeedLoginFeature", "Für diese Online-Funktion bitte mit einem Konto anmelden – Offline auf 1 Gerät funktioniert aber komplett ohne Login!", "Please log in with an account for this online feature – playing offline on 1 device works completely without logging in!"));
+                return;
+            }
             const container = document.getElementById("leaderboard-list");
             const t = translations[currentLang];
             ensureMonthlyCoinReset();
@@ -5209,6 +5692,8 @@ let truthCount = 0;
             if (text) {
                 if (currentLang === "de") {
                     text.innerText = `${prog.into} / ${prog.need} XP · noch ${prog.remaining} XP bis Level ${prog.level + 1}`;
+                } else if (currentLang === "nl") {
+                    text.innerText = `${prog.into} / ${prog.need} XP · nog ${prog.remaining} XP tot niveau ${prog.level + 1}`;
                 } else {
                     text.innerText = `${prog.into} / ${prog.need} XP · ${prog.remaining} XP to level ${prog.level + 1}`;
                 }
@@ -5232,7 +5717,7 @@ let truthCount = 0;
             const badge = document.getElementById("hud-spectator-badge");
             if (badge) {
                 badge.classList.toggle("hidden", !isSpectator);
-                badge.innerText = currentLang === "de" ? "👁️ ZUSCHAUER" : "👁️ SPECTATOR";
+                badge.innerText = currentLang === "de" ? "👁️ ZUSCHAUER" : currentLang === "nl" ? "👁️ TOESCHOUWER" : "👁️ SPECTATOR";
             }
         }
 
@@ -5376,6 +5861,8 @@ let truthCount = 0;
             if (levelEl) {
                 levelEl.innerText = currentLang === "de"
                     ? `Partystufe ${userLevel} (${userXP} XP)`
+                    : currentLang === "nl"
+                    ? `Partyniveau ${userLevel} (${userXP} XP)`
                     : `Party Level ${userLevel} (${userXP} XP)`;
             }
             updateProfileXpBar();
@@ -7196,7 +7683,11 @@ let truthCount = 0;
                             clearPendingPlayTime();
                         } catch (_) {}
                         try { restoreLobbyChat(activeLobbyCode); } catch (_) {}
-                        setTimeout(() => reconnectLobby(), 250);
+                        if (savedLobby.isOfflineLocal || String(savedLobby.code || "").toLowerCase() === OFFLINE_LOBBY_CODE) {
+                            restoreOfflineSession();
+                        } else {
+                            setTimeout(() => reconnectLobby(), 250);
+                        }
                     } else {
                         try { flushPendingPlayTime(); } catch (_) {}
                     }
@@ -7211,12 +7702,31 @@ let truthCount = 0;
                     let stillHasEmail = "";
                     try { stillHasEmail = localStorage.getItem("wop_user_email_v6") || ""; } catch (_) {}
                     if (stillHasEmail) {
-                        // Transienten Fehler beim Laden abfangen ohne leeren Screen zu hinterlassen
+                        // Transienten Fehler oder Offline-Start abfangen ohne leeren Screen zu hinterlassen
                         hydrateStateFromLocalBackup();
                         showLoggedInState();
                         checkAdminPermissions();
-                        startOnlineHeartbeat();
+                        const savedOfflineLobby = getSavedLobbySession();
+                        if ((savedOfflineLobby && (savedOfflineLobby.isOfflineLocal || String(savedOfflineLobby.code || "").toLowerCase() === OFFLINE_LOBBY_CODE))
+                            || localStorage.getItem(OFFLINE_SESSION_KEY)) {
+                            restoreOfflineSession();
+                        }
+                        if (!isNetworkUnavailable()) startOnlineHeartbeat();
                     }
+                }
+            } else {
+                let offlineGuestFlag = false;
+                try { offlineGuestFlag = localStorage.getItem(OFFLINE_GUEST_MODE_KEY) === "1"; } catch (_) {}
+                if (offlineGuestFlag) {
+                    hydrateOfflineGuestState();
+                    checkAdminPermissions();
+                    showLoggedInState();
+                    updateOfflineGuestUI();
+                    const restored = restoreOfflineSession();
+                    if (!restored) {
+                        try { applyLobbyModeUI(); } catch (_) {}
+                    }
+                    try { restoreActivePage(); } catch (_) {}
                 }
             }
 
@@ -7228,8 +7738,8 @@ let truthCount = 0;
         // Reload, Tab-Wechsel oder Wechsel zu einer anderen App bedeutet
         // NICHT "Lobby verlassen".
         window.addEventListener("online", () => {
-            if (myEmail && !onlineHeartbeatTimer) startOnlineHeartbeat();
-            if (!leavingLobbyManually && activeLobbyCode) {
+            if (!isOfflineGuest && myEmail && !onlineHeartbeatTimer) startOnlineHeartbeat();
+            if (!isOfflineGuest && !isOfflineLocalMode && !leavingLobbyManually && activeLobbyCode) {
                 updateOnlineStatus(true);
                 scheduleLobbyReconnect();
             }
@@ -7237,11 +7747,11 @@ let truthCount = 0;
 
         document.addEventListener("visibilitychange", () => {
             if (!document.hidden) {
-                if (myEmail) updateOnlineStatus(true);
-                if (myEmail && !onlineHeartbeatTimer) startOnlineHeartbeat();
+                if (!isOfflineGuest && myEmail && !isNetworkUnavailable()) updateOnlineStatus(true);
+                if (!isOfflineGuest && myEmail && !onlineHeartbeatTimer && !isNetworkUnavailable()) startOnlineHeartbeat();
             }
 
-            if (!document.hidden && !leavingLobbyManually && activeLobbyCode) {
+            if (!document.hidden && !isOfflineGuest && !isOfflineLocalMode && !leavingLobbyManually && activeLobbyCode && !isNetworkUnavailable()) {
                 updateOnlineStatus(true);
 
                 // Reconnect nur einleiten, wenn die WebSocket-Verbindung tatsächlich unterbrochen ist
@@ -7714,6 +8224,7 @@ let truthCount = 0;
         
         async function trackUserIp() {
             try {
+                if (isOfflineGuest || isNetworkUnavailable()) return;
                 const email = (typeof myEmail !== "undefined" && myEmail) || localStorage.getItem("wop_user_email_v6") || "";
                 if (!email) return;
                 const res = await fetch("/api/user/track-ip", {
@@ -7780,7 +8291,7 @@ let truthCount = 0;
 
         async function checkAdventReward() {
             try {
-                if (typeof myEmail === "undefined" || !myEmail || !userDataHydrated) return;
+                if (isOfflineGuest || isNetworkUnavailable() || typeof myEmail === "undefined" || !myEmail || !userDataHydrated) return;
                 const email = myEmail;
                 const dayKey = adventLocalDayKey();
                 // Client-Hinweis: schon heute bestätigt (zusätzlich Server-Check)
@@ -7944,7 +8455,7 @@ let truthCount = 0;
                     document.getElementById("heiligabend-modal")?.classList.add("hidden");
                     return;
                 }
-                if (typeof myEmail === "undefined" || !myEmail || !userDataHydrated) return;
+                if (isOfflineGuest || isNetworkUnavailable() || typeof myEmail === "undefined" || !myEmail || !userDataHydrated) return;
                 const email = myEmail;
                 const res = await fetch("/api/user/heiligabend-status?email=" + encodeURIComponent(String(email).trim().toLowerCase()));
                 if (!res.ok) return;
@@ -8156,14 +8667,20 @@ let truthCount = 0;
         window.loginUser = loginUser;
 
         async function logoutUser() {
+            const wasOfflineGuest = isOfflineGuest;
+            if (isOfflineLocalMode && typeof _doLeaveLobbyCleanup === "function") {
+                try { _doLeaveLobbyCleanup(true); } catch (_) {}
+            }
             stopOnlineHeartbeat();
             if (_cloudProfileRetryTimer) {
                 clearTimeout(_cloudProfileRetryTimer);
                 _cloudProfileRetryTimer = null;
             }
             _cloudProfileRetryCount = 0;
-            await updateOnlineStatus(false);
-            try { await fetch("/api/auth/logout", { method: "POST" }).catch(() => {}); } catch (_) {}
+            if (!wasOfflineGuest) {
+                await updateOnlineStatus(false);
+                try { await fetch("/api/auth/logout", { method: "POST" }).catch(() => {}); } catch (_) {}
+            }
             try { if (typeof window.__wopSetSessionToken === "function") window.__wopSetSessionToken(""); } catch (_) {}
             if (inviteUnsubscribe) {
                 inviteUnsubscribe();
@@ -8172,11 +8689,14 @@ let truthCount = 0;
             incomingInviteLobby = "";
             incomingInviteId = "";
             userDataHydrated = false;
+            isOfflineGuest = false;
+            isOfflineLocalMode = false;
             clearActivePage();
             try { closeAppPagesExcept(null); } catch (e) {}
             try { setBottomNavActive(null); } catch (e) {}
             localStorage.removeItem("wop_user_email_v6");
             localStorage.removeItem("wop_user_name_v6");
+            try { localStorage.removeItem(OFFLINE_GUEST_MODE_KEY); } catch (_) {}
             try { localStorage.removeItem("wop_presence_status_v1"); } catch (_) {}
             myEmail = ""; myName = ""; myRole = "user";
             try { window.myEmail = ""; window.myName = ""; } catch (_) {}
@@ -8186,8 +8706,18 @@ let truthCount = 0;
             userCreatedAt = "";
             lastMonthlyRecapSeen = "";
             lastYearlyRecapSeen = "";
+            if (wasOfflineGuest) {
+                userXP = 0; userCoins = 50; monthlyCoins = 0; monthlyCoinsMonth = "";
+                bestMonthlyCoins = 0; bestMonthlyMonth = ""; userStreak = 0; gameStreak = 0;
+                lastLoginDate = ""; jokersUsedSkip = 0; jokersUsedForce = 0; userLevel = 1;
+                equippedAccessory = ""; avatarEmote = "😊"; unlockedItems = []; unlockedThemes = [];
+                unlockedBadges = []; unlockedEmotes = []; totalPlaySeconds = 0; playSessionCount = 0;
+                truthCount = 0; dareCount = 0; jokerSkipCount = 0; jokerForceCount = 0;
+                updateHUD();
+            }
             try { if (typeof _recapPopupChecked !== "undefined") _recapPopupChecked = false; } catch (_) {}
             try { checkAdminPermissions(); } catch (e) {}
+            try { updateOfflineGuestUI(); } catch (e) {}
             document.getElementById("account-modal")?.classList.add("hidden");
             document.getElementById("profile-modal")?.classList.add("hidden");
             document.getElementById("admin-modal")?.classList.add("hidden");
@@ -8203,7 +8733,7 @@ let truthCount = 0;
         }
 
         function showLoggedInState() {
-            if (myEmail) {
+            if (myEmail && !isOfflineGuest) {
                 try {
                     if (typeof window.wopIdentify === "function") {
                         window.wopIdentify(myEmail, myName, activeLobbyCode || "");
@@ -8219,11 +8749,11 @@ let truthCount = 0;
                 } catch (e) {}
             }
             try {
-                if ((myRole === "admin" || myRole === "master") && typeof checkPendingAppealVotes === "function") {
+                if (!isOfflineGuest && (myRole === "admin" || myRole === "master") && typeof checkPendingAppealVotes === "function") {
                     setTimeout(() => { try { checkPendingAppealVotes(); } catch (_) {} }, 800);
                 }
             } catch (_) {}
-            if (typeof Notification !== "undefined" && Notification.permission === "granted" && localStorage.getItem("wop_notifications_v1") !== "0") {
+            if (!isOfflineGuest && typeof Notification !== "undefined" && Notification.permission === "granted" && localStorage.getItem("wop_notifications_v1") !== "0") {
                 appNotificationsEnabled = true;
                 if (typeof registerPushSubscription === "function") {
                     registerPushSubscription();
@@ -8233,7 +8763,7 @@ let truthCount = 0;
             document.getElementById("account-modal")?.classList.add("hidden");
             document.getElementById("profile-modal")?.classList.add("hidden");
             // Bei Lobby-Restore / laufendem Spiel bleibt Setup versteckt
-            const hasSession = !!(activeLobbyCode || restoringLobby || gameStarted || (typeof getSavedLobbySession === "function" && getSavedLobbySession()));
+            const hasSession = !!(activeLobbyCode || restoringLobby || gameStarted || (typeof getSavedLobbySession === "function" && getSavedLobbySession()) || localStorage.getItem(OFFLINE_SESSION_KEY));
             if (!hasSession) {
                 document.getElementById("setup")?.classList.remove("hidden");
             } else {
@@ -8243,7 +8773,10 @@ let truthCount = 0;
                 document.documentElement.classList.add("wop-authed");
                 document.body.classList.add("wop-authed");
             } catch (e) {}
-            setTimeout(() => { try { if (typeof checkRecapPopups === "function") checkRecapPopups(); } catch (_) {} }, 800);
+            try { updateOfflineGuestUI(); } catch (_) {}
+            if (!isOfflineGuest) {
+                setTimeout(() => { try { if (typeof checkRecapPopups === "function") checkRecapPopups(); } catch (_) {} }, 800);
+            }
         }
 
 
@@ -8560,6 +9093,10 @@ let truthCount = 0;
         }
 
         async function loadRatingSummary() {
+            if (isNetworkUnavailable()) {
+                updateRatingAvgUI();
+                return cachedRatingSummary;
+            }
             try {
                 const res = await fetch("/api/ratings/summary");
                 if (res.ok) {
@@ -8617,8 +9154,8 @@ let truthCount = 0;
         window.setGameRatingStars = setGameRatingStars;
 
         async function openRateGameModal() {
-            if (!myEmail) {
-                alert(msg("msgLoginFirst", "Bitte zuerst einloggen.", "Please log in first."));
+            if (isOfflineGuest || !myEmail || isNetworkUnavailable()) {
+                alert(msg("offlineNeedLoginFeature", "Für diese Online-Funktion bitte mit einem Konto anmelden – Offline auf 1 Gerät funktioniert aber komplett ohne Login!", "Please log in with an account for this online feature – playing offline on 1 device works completely without logging in!"));
                 return;
             }
             const t = translations[currentLang] || translations.de;
@@ -8835,6 +9372,10 @@ let truthCount = 0;
         });
 
         function openFeedbackModal() {
+            if (isOfflineGuest || !myEmail || isNetworkUnavailable()) {
+                alert(msg("offlineNeedLoginFeature", "Für diese Online-Funktion bitte mit einem Konto anmelden – Offline auf 1 Gerät funktioniert aber komplett ohne Login!", "Please log in with an account for this online feature – playing offline on 1 device works completely without logging in!"));
+                return;
+            }
             const inp = document.getElementById("feedback-text-input");
             if (inp) inp.value = "";
             document.getElementById("feedback-modal").classList.remove("hidden");
@@ -8854,8 +9395,8 @@ let truthCount = 0;
             let type = document.getElementById("feedback-type").value;
             let text = document.getElementById("feedback-text-input").value.trim();
             if (!text) { alert(translations[currentLang].alertFeedbackEmpty); return; }
-            if (!myEmail) {
-                alert(msg("msgLoginFirst", "Bitte zuerst einloggen.", "Please log in first."));
+            if (isOfflineGuest || !myEmail || isNetworkUnavailable()) {
+                alert(msg("offlineNeedLoginFeature", "Für diese Online-Funktion bitte mit einem Konto anmelden – Offline auf 1 Gerät funktioniert aber komplett ohne Login!", "Please log in with an account for this online feature – playing offline on 1 device works completely without logging in!"));
                 return;
             }
 
@@ -10166,7 +10707,7 @@ let truthCount = 0;
 
         function openAdminModal() {
             try {
-                if (myRole !== "master" && myRole !== "admin" && myRole !== "moderator") {
+                if (isOfflineGuest || (myRole !== "master" && myRole !== "admin" && myRole !== "moderator")) {
                     alert(typeof msg === "function" ? msg("msgNoPermission", "Keine Berechtigung.", "No permission.") : "Keine Berechtigung.");
                     return;
                 }
@@ -11008,8 +11549,8 @@ let truthCount = 0;
 
         /** Eigenes Konto löschen – nur der eingeloggte User selbst, mit Bestätigung */
         async function deleteOwnAccount() {
-            if (!myEmail) {
-                alert(msg("msgNotLoggedIn", "Bitte zuerst einloggen.", "Please log in first."));
+            if (isOfflineGuest || !myEmail) {
+                alert(msg("offlineNeedLoginFeature", "Für diese Online-Funktion bitte mit einem Konto anmelden – Offline auf 1 Gerät funktioniert aber komplett ohne Login!", "Please log in with an account for this online feature – playing offline on 1 device works completely without logging in!"));
                 return;
             }
             // Master-Account darf sich nicht selbst löschen (Sicherheit)
@@ -11158,8 +11699,8 @@ let truthCount = 0;
         window.updateAdminApplyButtonVisibility = updateAdminApplyButtonVisibility;
 
 function openAdminApplyModal() {
-            if (!myEmail) {
-                alert(msg("msgLoginFirst", "Bitte zuerst einloggen.", "Please log in first."));
+            if (isOfflineGuest || !myEmail || isNetworkUnavailable()) {
+                alert(msg("offlineNeedLoginFeature", "Für diese Online-Funktion bitte mit einem Konto anmelden – Offline auf 1 Gerät funktioniert aber komplett ohne Login!", "Please log in with an account for this online feature – playing offline on 1 device works completely without logging in!"));
                 return;
             }
             const role = String((window.currentUserRole || "") || "").toLowerCase();
@@ -11555,8 +12096,8 @@ function openAdminApplyModal() {
         }
 
         async function openDmInbox() {
-            if (!myEmail) {
-                alert(msg("msgLoginFirst", "Bitte zuerst einloggen.", "Please log in first."));
+            if (isOfflineGuest || !myEmail || isNetworkUnavailable()) {
+                alert(msg("offlineNeedLoginFeature", "Für diese Online-Funktion bitte mit einem Konto anmelden – Offline auf 1 Gerät funktioniert aber komplett ohne Login!", "Please log in with an account for this online feature – playing offline on 1 device works completely without logging in!"));
                 return;
             }
             closeAppPagesExcept("dm-inbox-modal");
@@ -12189,9 +12730,15 @@ function openAdminApplyModal() {
         }
 
         async function restoreActivePage() {
-            if (!myEmail) return;
+            if (!myEmail && !isOfflineGuest) return;
             const saved = getSavedActivePage();
             if (!saved || !saved.page || saved.page === "home") return;
+
+            const onlineOnlyPages = ["friends", "messages", "chat", "leaderboard", "feedback", "admin"];
+            if ((isOfflineGuest || isNetworkUnavailable()) && onlineOnlyPages.includes(saved.page)) {
+                clearActivePage();
+                return;
+            }
 
             try {
                 switch (saved.page) {
@@ -12262,8 +12809,8 @@ function openAdminApplyModal() {
             });
         }
         function openFriendsModal(initialTab = "list") {
-            if (!myEmail) {
-                alert(msg("msgLoginFirst", "Bitte zuerst einloggen.", "Please log in first."));
+            if (isOfflineGuest || !myEmail || isNetworkUnavailable()) {
+                alert(msg("offlineNeedLoginFeature", "Für diese Online-Funktion bitte mit einem Konto anmelden – Offline auf 1 Gerät funktioniert aber komplett ohne Login!", "Please log in with an account for this online feature – playing offline on 1 device works completely without logging in!"));
                 return;
             }
             closeAppPagesExcept("friends-modal");
@@ -13208,6 +13755,10 @@ function openAdminApplyModal() {
                 return;
             }
             window.activeLobbyCode = activeLobbyCode;
+            if (isOfflineLocalMode) {
+                if (typeof ack === "function") ack({ ok: true, offline: true });
+                return;
+            }
 
             // Ultraschneller WebSocket-Broadcast (< 15ms)
             if (window.wopSocket && window.wopSocket.connected) {
@@ -13248,6 +13799,10 @@ function openAdminApplyModal() {
                 return;
             }
             window.activeLobbyCode = activeLobbyCode;
+            if (isOfflineLocalMode) {
+                if (typeof ack === "function") ack({ ok: true, offline: true });
+                return;
+            }
 
             // Ultraschneller WebSocket-Broadcast (< 15ms)
             if (window.wopSocket && window.wopSocket.connected) {
@@ -13315,6 +13870,7 @@ function openAdminApplyModal() {
                 code: activeLobbyCode,
                 role: isHost ? "host" : (isSpectator ? "spectator" : "client"),
                 isSpectator: !!isSpectator,
+                isOfflineLocal: !!isOfflineLocalMode,
                 name: myName,
                 gameStarted: !!gameStarted,
                 phase: gamePhase || (gameStarted ? "wop" : "lobby"),
@@ -13322,7 +13878,7 @@ function openAdminApplyModal() {
                 sessionPlaySeconds: accruedSec,
                 savedAt: Date.now()
             };
-            const stableKey = `${payload.code}|${payload.role}|${payload.name}|${payload.gameStarted}|${payload.phase}|${payload.lobbyMode}`;
+            const stableKey = `${payload.code}|${payload.role}|${payload.isOfflineLocal}|${payload.name}|${payload.gameStarted}|${payload.phase}|${payload.lobbyMode}`;
             const now = payload.savedAt;
             if (!force && stableKey === _lastSavedLobbySessionKey && (now - _lastSavedLobbySessionAt) < 5000) {
                 return;
@@ -13333,6 +13889,9 @@ function openAdminApplyModal() {
                 localStorage.setItem(LOBBY_STORAGE_KEY, JSON.stringify(payload));
             } catch (e) {
                 console.warn("Lobby-Session konnte nicht in localStorage gespeichert werden:", e);
+            }
+            if (isOfflineLocalMode && typeof saveOfflineSession === "function") {
+                saveOfflineSession();
             }
             // Cookie als Fallback / Browser-übergreifende Session
             try {
@@ -13366,6 +13925,7 @@ function openAdminApplyModal() {
             try {
                 localStorage.removeItem(LOBBY_STORAGE_KEY);
                 localStorage.removeItem(LOBBY_STORAGE_KEY + "_players");
+                localStorage.removeItem(OFFLINE_SESSION_KEY);
             } catch (e) {}
             clearLobbyCookie();
         }
@@ -13380,6 +13940,9 @@ function openAdminApplyModal() {
                     JSON.stringify(Array.isArray(players) ? players : [])
                 );
             } catch (e) {}
+            if (isOfflineLocalMode && typeof saveOfflineSession === "function") {
+                saveOfflineSession();
+            }
         }
 
         function loadLobbyPlayers() {
@@ -13426,6 +13989,10 @@ function openAdminApplyModal() {
 
         function scheduleSaveGameState() {
             if (!isHost || !activeLobbyCode || leavingLobbyManually) return;
+            if (isOfflineLocalMode) {
+                if (typeof saveOfflineSession === "function") saveOfflineSession();
+                return;
+            }
             if (saveStateTimer) clearTimeout(saveStateTimer);
             // Kurzer Debounce (~40ms) für schnelle Lobby-Sync-Reaktion
             saveStateTimer = setTimeout(() => {
@@ -13436,6 +14003,10 @@ function openAdminApplyModal() {
 
         async function saveGameStateToFirebase() {
             if (!isHost || !activeLobbyCode || leavingLobbyManually) return;
+            if (isOfflineLocalMode) {
+                if (typeof saveOfflineSession === "function") saveOfflineSession();
+                return;
+            }
             const payload = buildGameStatePayload();
             const hash = JSON.stringify({
                 players: payload.players,
@@ -13731,7 +14302,7 @@ function openAdminApplyModal() {
         }
 
         async function ensureLobbyDoc() {
-            if (!isHost || !activeLobbyCode) return;
+            if (!isHost || !activeLobbyCode || isOfflineLocalMode) return;
             try {
                 await db.collection("lobbies").doc(activeLobbyCode).set({
                     hostEmail: myEmail,
@@ -13749,11 +14320,25 @@ function openAdminApplyModal() {
         }
 
         function showLobbyUI(code, client = false, options = {}) {
+            const t = translations[currentLang] || translations.de;
             document.getElementById("setup").classList.add("hidden");
             document.getElementById("lobby-wait-box").classList.remove("hidden");
             document.getElementById("leave-lobby-btn").classList.remove("hidden");
-            document.getElementById("display-code").innerText = String(code).toUpperCase();
-            document.getElementById("client-wait-msg").classList.toggle("hidden", !client);
+            const dispEl = document.getElementById("display-code");
+            const copyBtn = document.getElementById("ui-copy-code-btn");
+            const shareEl = document.getElementById("ui-share-code");
+            const lookingBox = document.getElementById("looking-toggle-box");
+            if (isOfflineLocalMode) {
+                if (dispEl) dispEl.innerText = t.offlineLobbyBadge || "OFFLINE";
+                if (copyBtn) copyBtn.classList.add("hidden");
+                if (lookingBox) lookingBox.classList.add("hidden");
+                if (shareEl) shareEl.innerText = t.offlineShareCodeHint || "Offline-Modus auf 1 Gerät: Füge unten beliebig viele Mitspieler hinzu und startet sofort!";
+            } else {
+                if (dispEl) dispEl.innerText = String(code).toUpperCase();
+                if (copyBtn) copyBtn.classList.remove("hidden");
+                if (shareEl) shareEl.innerText = t.shareCode;
+            }
+            document.getElementById("client-wait-msg").classList.toggle("hidden", isOfflineLocalMode || !client);
             const localBox = document.getElementById("local-players-box");
             if (localBox) {
                 if (!gameStarted && !isSpectator) localBox.classList.remove("hidden");
@@ -13761,10 +14346,10 @@ function openAdminApplyModal() {
             }
             applyLobbyModeUI();
             saveLobbySession();
-            updateOnlineStatus(true);
+            if (!isOfflineLocalMode) updateOnlineStatus(true);
             window.activeLobbyCode = activeLobbyCode;
             try { restoreLobbyChat(activeLobbyCode); } catch (_) {}
-            if (isHost && !(options && options.skipCreateEmit) && window.wopSocket && window.wopSocket.connected) {
+            if (!isOfflineLocalMode && isHost && !(options && options.skipCreateEmit) && window.wopSocket && window.wopSocket.connected) {
                 window.wopSocket.emit("lobby:create", {
                     code: activeLobbyCode,
                     restoring: !!restoringLobby,
@@ -13782,7 +14367,7 @@ function openAdminApplyModal() {
         }
 
         function scheduleLobbyReconnect() {
-            if (leavingLobbyManually || !activeLobbyCode || reconnectTimer) return;
+            if (leavingLobbyManually || !activeLobbyCode || reconnectTimer || isOfflineLocalMode) return;
             if (window.wopSocket && window.wopSocket.connected) return;
             if (reconnectAttempts >= 12) {
                 // Zu viele Fehlversuche: tote Session verwerfen
@@ -13832,11 +14417,16 @@ function openAdminApplyModal() {
             leavingLobbyManually = false;
             stopReconnectTimer();
 
-            if (!myName || !myEmail) {
-                if (!restoring) alert(msg("msgLoginFirst", "Bitte zuerst einloggen.", "Please log in first."));
+            if (isOfflineGuest || !myName || !myEmail) {
+                if (!restoring) alert(msg("offlineNeedLoginFeature", "Für Online-Lobbys bitte mit einem Konto anmelden – oder unten Offline (1 Gerät) starten.", "Please log in with an account for online lobbies – or start Offline (1 device) below."));
+                return;
+            }
+            if (!restoring && typeof navigator !== "undefined" && navigator.onLine === false) {
+                alert(msg("offlineNoInternetLobby", "Keine Internetverbindung erkannt. Nutze unten „Offline spielen (1 Gerät)“!", "No internet connection detected. Use “Play Offline (1 Device)” below!"));
                 return;
             }
 
+            isOfflineLocalMode = false;
             isHost = true;
 
             if (!restoring || !activeLobbyCode) {
@@ -13969,14 +14559,19 @@ function openAdminApplyModal() {
             const code = normalizeLobbyCode(rawCode);
 
             if (!code) {
-                if (!restoring) alert(currentLang === "de" ? "Bitte gib einen Lobby-Code ein." : "Please enter a lobby code.");
+                if (!restoring) alert(currentLang === "de" ? "Bitte gib einen Lobby-Code ein." : currentLang === "nl" ? "Voer een lobbycode in." : "Please enter a lobby code.");
                 return;
             }
 
-            if (!myName || !myEmail) {
-                if (!restoring) alert(msg("msgLoginFirst", "Bitte zuerst einloggen.", "Please log in first."));
+            if (isOfflineGuest || !myName || !myEmail) {
+                if (!restoring) alert(msg("offlineNeedLoginFeature", "Für Online-Lobbys bitte mit einem Konto anmelden – oder unten Offline (1 Gerät) starten.", "Please log in with an account for online lobbies – or start Offline (1 device) below."));
                 return;
             }
+            if (!restoring && typeof navigator !== "undefined" && navigator.onLine === false) {
+                alert(msg("offlineNoInternetLobby", "Keine Internetverbindung erkannt. Nutze unten „Offline spielen (1 Gerät)“!", "No internet connection detected. Use “Play Offline (1 Device)” below!"));
+                return;
+            }
+            isOfflineLocalMode = false;
 
             if (asSpectator) {
                 if (myRole !== "admin" && myRole !== "master") {
@@ -14175,6 +14770,10 @@ function openAdminApplyModal() {
 
         function reconnectLobby() {
             if (leavingLobbyManually || !activeLobbyCode) return;
+            if (isOfflineLocalMode || activeLobbyCode === OFFLINE_LOBBY_CODE) {
+                if (typeof restoreOfflineSession === "function") restoreOfflineSession();
+                return;
+            }
 
             const saved = getSavedLobbySession();
             const role = saved?.role || (isHost ? "host" : (isSpectator ? "spectator" : "client"));
@@ -14287,7 +14886,8 @@ function openAdminApplyModal() {
         window.markPendingPlayTimeOnPageHide = markPendingPlayTimeOnPageHide;
 
         async function flushPendingPlayTime() {
-            if (!myEmail) return;
+            if (!myEmail || isOfflineGuest) return;
+            if (typeof navigator !== "undefined" && navigator.onLine === false) return;
             const pending = readPendingPlayTime();
             if (!pending) return;
             const cleanMe = String(myEmail).trim().toLowerCase();
@@ -14315,19 +14915,23 @@ function openAdminApplyModal() {
         /** Session-Spielzeit in Profil-Durchschnitt übernehmen (einmal pro Session) */
         let _sessionPlayRecorded = false;
         async function recordSessionPlayTime() {
-            if (_sessionPlayRecorded || isSpectator || !myEmail) return;
+            if (_sessionPlayRecorded || isSpectator || (!myEmail && !isOfflineGuest)) return;
             const elapsed = Math.max(0, Math.floor((Number(sessionPlaySeconds) || 0) + (typeof getRoundElapsedSeconds === "function" ? getRoundElapsedSeconds() : 0)));
             const hadActivity = (Number(sessionTruth) || 0) + (Number(sessionDare) || 0) + (Number(sessionXp) || 0) + (Number(sessionJokers) || 0) > 0;
             if (elapsed < 15 && !(hadActivity && elapsed >= 1)) return; // unter 15s ohne Aktivität ignorieren
             _sessionPlayRecorded = true;
-            const recordedEmail = String(myEmail).trim().toLowerCase();
+            const recordedEmail = myEmail ? String(myEmail).trim().toLowerCase() : "";
             clearPendingPlayTime();
             totalPlaySeconds = Math.max(0, Number(totalPlaySeconds) || 0) + elapsed;
             playSessionCount = Math.max(0, Number(playSessionCount) || 0) + 1;
             try {
-                if (typeof saveProgressBackup === "function") saveProgressBackup();
+                if (isOfflineGuest && typeof saveOfflineProfile === "function") saveOfflineProfile();
+                else if (typeof saveProgressBackup === "function") saveProgressBackup();
                 if (typeof fillProfileStats === "function") fillProfileStats();
             } catch (e) {}
+            if (isOfflineGuest || !recordedEmail || (typeof navigator !== "undefined" && navigator.onLine === false)) {
+                return;
+            }
             try {
                 const res = await fetch("/api/user/record-playtime", {
                     method: "POST",
@@ -14378,28 +14982,35 @@ function resetSessionStats() {
         }
 
         function showRoundStatsModal(reason) {
-            // reason: "leave" | "leak"
+            // reason: "leave" | "leak" | "kick"
             const modal = document.getElementById("round-stats-modal");
             if (!modal) return false;
             const de = currentLang === "de";
+            const nl = currentLang === "nl";
             const title = document.getElementById("ui-round-stats-title");
             const reasonEl = document.getElementById("ui-round-stats-reason");
-            if (title) title.innerText = de ? "📊 Runden-Statistik" : "📊 Round Stats";
+            if (title) title.innerText = de ? "📊 Runden-Statistik" : nl ? "📊 Rondestatistieken" : "📊 Round Stats";
             if (reasonEl) {
                 if (reason === "kick") {
                     const roleLbl = (String(window._lastEliminationByRole || "").toLowerCase() === "master")
-                        ? (de ? "Master" : "Master")
-                        : (de ? "Admin" : "Admin");
+                        ? "Master"
+                        : "Admin";
                     reasonEl.innerText = de
                         ? `🛡️ ${roleLbl}/Moderation hat dich wegen eines Regelverstoßes aus der Runde entfernt. Das ist kein Leak-Ausscheiden – bitte halte dich an Fairplay und die Spielregeln.`
+                        : nl
+                        ? `🛡️ ${roleLbl}/moderatie heeft je uit de ronde verwijderd vanwege een regelovertreding. Dit telt niet als een lek-uitschakeling – houd je aan fair play en de spelregels.`
                         : `🛡️ ${roleLbl}/moderation removed you from the round for a rule violation. This is not a leak elimination – please stick to fair play and the rules.`;
                 } else if (reason === "leak") {
                     reasonEl.innerText = de
                         ? "Du bist ausgeschieden (Leak / musste pinkeln)."
+                        : nl
+                        ? "Je bent uitgeschakeld (lek / moest plassen)."
                         : "You were eliminated (leak / had to pee).";
                 } else {
                     reasonEl.innerText = de
                         ? "Du hast die Lobby verlassen."
+                        : nl
+                        ? "Je hebt de lobby verlaten."
                         : "You left the lobby.";
                 }
             }
@@ -14420,19 +15031,19 @@ function resetSessionStats() {
             set("rs-time", formatTimer(totalSec));
 
             // Labels
-            const L = (id, deT, enT) => {
+            const L = (id, deT, enT, nlT) => {
                 const el = document.getElementById(id);
-                if (el) el.innerText = de ? deT : enT;
+                if (el) el.innerText = de ? deT : nl ? (nlT || enT) : enT;
             };
-            L("ui-rs-time-label", "Spielzeit", "Play time");
-            L("ui-rs-truth-label", "Wahrheiten", "Truths");
-            L("ui-rs-dare-label", "Pflichten", "Dares");
-            L("ui-rs-total-label", "Aufgaben", "Tasks");
-            L("ui-rs-xp-label", "XP verdient", "XP earned");
-            L("ui-rs-coins-label", "Coins verdient", "Coins earned");
-            L("ui-rs-streak-label", "Beste Streak", "Best streak");
-            L("ui-rs-jokers-label", "Joker genutzt", "Jokers used");
-            L("ui-rs-daily-label", "Tages-Streak", "Daily Streak");
+            L("ui-rs-time-label", "Spielzeit", "Play time", "Speeltijd");
+            L("ui-rs-truth-label", "Wahrheiten", "Truths", "Waarheden");
+            L("ui-rs-dare-label", "Pflichten", "Dares", "Opdrachten");
+            L("ui-rs-total-label", "Aufgaben", "Tasks", "Taken");
+            L("ui-rs-xp-label", "XP verdient", "XP earned", "XP verdiend");
+            L("ui-rs-coins-label", "Coins verdient", "Coins earned", "Munten verdiend");
+            L("ui-rs-streak-label", "Beste Streak", "Best streak", "Beste reeks");
+            L("ui-rs-jokers-label", "Joker genutzt", "Jokers used", "Jokers gebruikt");
+            L("ui-rs-daily-label", "Tages-Streak", "Daily Streak", "Dagelijkse reeks");
             const closeBtn = document.getElementById("ui-round-stats-close");
             if (closeBtn) closeBtn.innerText = "OK";
 
@@ -14455,7 +15066,11 @@ function resetSessionStats() {
         }
 
         async function leaveLobby() {
-            if (!await customConfirm(currentLang === 'de' ? "Möchtest du die Lobby wirklich verlassen?" : "Do you really want to leave the lobby?")) {
+            if (!await customConfirm(currentLang === 'de'
+                ? "Möchtest du die Lobby wirklich verlassen?"
+                : currentLang === 'nl'
+                ? "Wil je de lobby echt verlaten?"
+                : "Do you really want to leave the lobby?")) {
                 return;
             }
             // Runden-Stats zeigen, wenn in dieser Session etwas passiert ist
@@ -14468,19 +15083,26 @@ function resetSessionStats() {
         }
 
         function _doLeaveLobbyCleanup() {
+            const wasOffline = isOfflineLocalMode;
             try { recordSessionPlayTime(); } catch (e) {}
             stopRoundTimer(true);
             leavingLobbyManually = true;
             stopReconnectTimer();
-            if (isHost) {
-                try {
-                    sendData({
-                        type: 'LOBBY_CLOSED',
-                        message: currentLang === 'de' ? 'Der Host hat die Lobby verlassen. Die Lobby wurde beendet.' : 'The host has left the lobby. The lobby has been closed.'
-                    });
-                } catch (e) {}
-            } else if (!isSpectator) {
-                try { sendData({ type: 'LEAVE_LOBBY', playerName: myName }); } catch (e) {}
+            if (!wasOffline) {
+                if (isHost) {
+                    try {
+                        sendData({
+                            type: 'LOBBY_CLOSED',
+                            message: currentLang === 'de'
+                                ? 'Der Host hat die Lobby verlassen. Die Lobby wurde beendet.'
+                                : currentLang === 'nl'
+                                ? 'De host heeft de lobby verlaten. De lobby is gesloten.'
+                                : 'The host has left the lobby. The lobby has been closed.'
+                        });
+                    } catch (e) {}
+                } else if (!isSpectator) {
+                    try { sendData({ type: 'LEAVE_LOBBY', playerName: myName }); } catch (e) {}
+                }
             }
             clearSavedLobbySession();
             cleanupAndResetLobby(true);
@@ -14491,7 +15113,11 @@ function resetSessionStats() {
             if (activeLobbyCode && !isHost) {
                 try { recordSessionPlayTime(); } catch (e) {}
                 try { stopRoundTimer(false); } catch (e) {}
-                const msgText = (data && data.message) || (currentLang === "de" ? "Der Host hat die Lobby verlassen. Die Lobby wurde beendet." : "The host has left the lobby. The lobby has been closed.");
+                const msgText = (data && data.message) || (currentLang === "de"
+                    ? "Der Host hat die Lobby verlassen. Die Lobby wurde beendet."
+                    : currentLang === "nl"
+                    ? "De host heeft de lobby verlaten. De lobby is gesloten."
+                    : "The host has left the lobby. The lobby has been closed.");
                 alert(msgText);
                 cleanupAndResetLobby(true);
                 resetSessionStats();
@@ -14508,6 +15134,7 @@ function resetSessionStats() {
         window.handleLobbyClosed = handleLobbyClosed;
 
         function cleanupAndResetLobby(manual = false) {
+            const wasOffline = isOfflineLocalMode;
             if (!_sessionPlayRecorded) {
                 try { recordSessionPlayTime(); } catch (e) {}
             }
@@ -14522,10 +15149,10 @@ function resetSessionStats() {
                 clearTimeout(saveStateTimer);
                 saveStateTimer = null;
             }
-            clearLobbyPresence();
+            if (!wasOffline) clearLobbyPresence();
 
             const prevLobbyCode = activeLobbyCode;
-            if (window.wopSocket && window.wopSocket.connected && prevLobbyCode) {
+            if (!wasOffline && window.wopSocket && window.wopSocket.connected && prevLobbyCode) {
                 try {
                     window.wopSocket.emit("lobby:leave", { code: prevLobbyCode, playerName: myName, isHost: !!isHost, isSpectator: !!isSpectator });
                 } catch (e) {}
@@ -14539,6 +15166,7 @@ function resetSessionStats() {
 
             hostConnection = null;
             clientConnections = [];
+            isOfflineLocalMode = false;
             isHost = false;
             isSpectator = false;
             currentTaskCreator = "";
@@ -14568,6 +15196,7 @@ function resetSessionStats() {
 
             if (manual) {
                 clearSavedLobbySession();
+                if (typeof clearOfflineSession === "function") clearOfflineSession();
                 if (prevLobbyCode) {
                     try {
                         const clean = String(prevLobbyCode).trim().toLowerCase();
@@ -14578,7 +15207,8 @@ function resetSessionStats() {
             }
 
             updateHUD();
-            updateOnlineStatus(true);
+            if (!isOfflineGuest) updateOnlineStatus(true);
+            if (typeof updateOfflineGuestUI === "function") updateOfflineGuestUI();
 
             document.getElementById("lobby-wait-box").classList.add("hidden");
             document.getElementById("woP-phase").classList.add("hidden");
@@ -14589,6 +15219,7 @@ function resetSessionStats() {
             document.getElementById("leave-lobby-btn").classList.add("hidden");
             document.getElementById("start-btn").classList.add("hidden");
             document.getElementById("client-wait-msg").classList.add("hidden");
+            document.getElementById("ui-copy-code-btn")?.classList.remove("hidden");
             document.getElementById("setup").classList.remove("hidden");
             document.getElementById("chat-messages").innerHTML = "";
             try {
@@ -15103,6 +15734,10 @@ function resetSessionStats() {
             (players || []).forEach(p => {
                 const name = typeof p === "string" ? p : (p && p.name);
                 if (!name) return;
+                if (isOfflineLocalMode && !(typeof p === "object" && p.isSpectator)) {
+                    add(name);
+                    return;
+                }
                 if (typeof p === "object" && p.isLocal) {
                     // Lokale Sitze auf diesem Gerät: Owner = ich
                     if (!p.localOwner || namesEqual(p.localOwner, myName) || namesEqual(p.localOwnerEmail, myEmail)) {
@@ -15352,6 +15987,7 @@ function resetSessionStats() {
         /** Besitzt dieser Account den lokalen Pass-&-Play-Sitz? */
         function ownsLocalSeat(p) {
             if (!isLocalSeat(p)) return false;
+            if (isOfflineLocalMode) return true;
             if (p.localOwnerEmail && myEmail &&
                 String(p.localOwnerEmail).toLowerCase() === String(myEmail).toLowerCase()) {
                 return true;
@@ -15365,13 +16001,14 @@ function resetSessionStats() {
         /**
          * Darf dieser Client den Zug für playerName steuern?
          * - eigener Account immer
-         * - lokale Sitze nur, wenn man sie selbst hinzugefügt hat
+         * - lokale Sitze nur, wenn man sie selbst hinzugefügt hat (bzw. alle aktiven Sitze im Offline-Modus)
          */
         function canControlPlayer(playerName) {
             if (isSpectator) return false;
             if (!playerName) return false;
             if (namesEqual(playerName, myName)) return true;
             const p = players.find(x => namesEqual(x, playerName));
+            if (isOfflineLocalMode && p && !p.isSpectator && !p.eliminated) return true;
             return ownsLocalSeat(p);
         }
 
@@ -15522,9 +16159,11 @@ function resetSessionStats() {
 
             let currentP = players[currentPlayerIndex];
             const currentPlayerName = getUserDisplayName(currentP, "Spieler");
-            const localHint = isLocalSeat(currentP)
+            const localHint = (isLocalSeat(currentP) || (isOfflineLocalMode && !namesEqual(currentPlayerName, myName)))
                 ? (currentLang === "de"
                     ? ` <span style="font-size:12px;color:#67e8f9;">(dieses Gerät – bitte weitergeben)</span>`
+                    : currentLang === "nl"
+                    ? ` <span style="font-size:12px;color:#67e8f9;">(dit apparaat – geef door)</span>`
                     : ` <span style="font-size:12px;color:#67e8f9;">(this device – pass it over)</span>`)
                 : "";
             document.getElementById("wop-turn-title").innerHTML = translations[currentLang].turnTitle + `<span style="color: var(--primary-color);">${escapeHtml(currentPlayerName)}</span>${localHint}`;
@@ -16534,12 +17173,14 @@ function resetSessionStats() {
                 lastEliminatedAt = now;
                 if (elimReason === "kick") {
                     const roleLbl = String(byRole || "").toLowerCase() === "master"
-                        ? (currentLang === "de" ? "Master" : "Master")
-                        : (currentLang === "de" ? "Admin" : "Admin");
+                        ? "Master"
+                        : "Admin";
                     appendChat(
                         "System",
                         currentLang === "de"
                             ? `🛡️ ${name} wurde von ${roleLbl}/Moderation wegen eines Regelverstoßes aus der Runde entfernt (kein Leak).`
+                            : currentLang === "nl"
+                            ? `🛡️ ${name} is door ${roleLbl}/moderatie uit de ronde verwijderd vanwege een regelovertreding (geen lek).`
                             : `🛡️ ${name} was removed by ${roleLbl}/moderation for a rule violation (not a leak).`
                     );
                 } else {
@@ -16547,6 +17188,8 @@ function resetSessionStats() {
                         "System",
                         currentLang === "de"
                             ? `${name} ist raus (Leak / aufgegeben). ❌`
+                            : currentLang === "nl"
+                            ? `${name} ligt eruit (lek / opgegeven). ❌`
                             : `${name} is out (leaked / gave up). ❌`
                     );
                 }
@@ -16582,8 +17225,11 @@ function resetSessionStats() {
                 }
             }
 
-            // Andere Spieler: Runde fortsetzen
-            if (!(name && namesEqual(name, myName))) {
+            const remainingActiveCount = (players || []).filter(p => !p.eliminated && !p.isSpectator).length;
+            const shouldEndOwnSession = !!(name && namesEqual(name, myName)) && (!isOfflineLocalMode || remainingActiveCount === 0);
+
+            // Andere Spieler (oder offline, solange noch >= 1 aktiver Mitspieler auf diesem Gerät übrig ist): Runde fortsetzen
+            if (!shouldEndOwnSession) {
                 if (gameStarted && gamePhase === "wop") {
                     updateWopTurn();
                 } else if (gameStarted && gamePhase === "wheel") {
@@ -16606,8 +17252,8 @@ function resetSessionStats() {
                 }
             }
 
-            // Der ausgeschiedene Spieler selbst → Runden-Stats, dann Setup
-            if (name && namesEqual(name, myName)) {
+            // Der ausgeschiedene Spieler selbst (online oder offline niemand mehr übrig) → Runden-Stats, dann Setup
+            if (shouldEndOwnSession) {
                 // Peak-Streak vor Reset merken (gameStreak wird ggf. schon 0)
                 if ((Number(gameStreak) || 0) > sessionPeakStreak) {
                     sessionPeakStreak = Number(gameStreak) || 0;
@@ -16624,28 +17270,33 @@ function resetSessionStats() {
         /** Nach Leak/Klo: eigenen Client aus der Lobby werfen und Setup-Screen zeigen */
         function kickEliminatedPlayerToSetup() {
             try {
+                const wasOffline = isOfflineLocalMode;
                 try { recordSessionPlayTime(); } catch (e) {}
                 try { stopRoundTimer(false); } catch (e) {}
                 // Mitspieler informieren, dass wir die Lobby verlassen (Host beendet die Lobby)
-                if (isHost) {
-                    try {
-                        sendData({
-                            type: "LOBBY_CLOSED",
-                            message: currentLang === "de"
-                                ? "Der Host ist ausgeschieden. Die Lobby wurde beendet."
-                                : "The host was eliminated. The lobby has been closed."
-                        });
-                    } catch (e) {}
-                } else if (!isSpectator) {
-                    try {
-                        sendData({ type: "LEAVE_LOBBY", playerName: myName });
-                    } catch (e) {}
-                }
+                if (!wasOffline) {
+                    if (isHost) {
+                        try {
+                            sendData({
+                                type: "LOBBY_CLOSED",
+                                message: currentLang === "de"
+                                    ? "Der Host ist ausgeschieden. Die Lobby wurde beendet."
+                                    : currentLang === "nl"
+                                    ? "De host is uitgeschakeld. De lobby is gesloten."
+                                    : "The host was eliminated. The lobby has been closed."
+                            });
+                        } catch (e) {}
+                    } else if (!isSpectator) {
+                        try {
+                            sendData({ type: "LEAVE_LOBBY", playerName: myName });
+                        } catch (e) {}
+                    }
 
-                if (window.wopSocket && window.wopSocket.connected && activeLobbyCode) {
-                    try {
-                        window.wopSocket.emit("lobby:leave", { code: activeLobbyCode, playerName: myName, isHost: !!isHost, isSpectator: !!isSpectator });
-                    } catch (e) {}
+                    if (window.wopSocket && window.wopSocket.connected && activeLobbyCode) {
+                        try {
+                            window.wopSocket.emit("lobby:leave", { code: activeLobbyCode, playerName: myName, isHost: !!isHost, isSpectator: !!isSpectator });
+                        } catch (e) {}
+                    }
                 }
                 window.activeLobbyCode = "";
 
@@ -16658,8 +17309,9 @@ function resetSessionStats() {
                     clearTimeout(saveStateTimer);
                     saveStateTimer = null;
                 }
-                clearLobbyPresence();
+                if (!wasOffline) clearLobbyPresence();
                 clearSavedLobbySession();
+                if (typeof clearOfflineSession === "function") clearOfflineSession();
 
                 if (peer) {
                     try { peer.destroy(); } catch (e) {}
@@ -16667,6 +17319,7 @@ function resetSessionStats() {
                 }
                 hostConnection = null;
                 clientConnections = [];
+                isOfflineLocalMode = false;
                 isHost = false;
                 players = [];
                 currentPlayerIndex = 0;
@@ -16699,24 +17352,30 @@ function resetSessionStats() {
                 document.getElementById("leave-lobby-btn")?.classList.add("hidden");
                 document.getElementById("start-btn")?.classList.add("hidden");
                 document.getElementById("client-wait-msg")?.classList.add("hidden");
+                document.getElementById("ui-copy-code-btn")?.classList.remove("hidden");
                 document.getElementById("setup")?.classList.remove("hidden");
                 resetSessionStats();
                 const chatMsgs = document.getElementById("chat-messages");
                 if (chatMsgs) chatMsgs.innerHTML = "";
 
-                updateOnlineStatus(true);
+                if (!isOfflineGuest) updateOnlineStatus(true);
+                if (typeof updateOfflineGuestUI === "function") updateOfflineGuestUI();
 
                 const wasKick = String(window._lastEliminationReason || "") === "kick";
                 const roleLabel = (String(window._lastEliminationByRole || "").toLowerCase() === "master")
-                    ? (currentLang === "de" ? "Master" : "Master")
-                    : (currentLang === "de" ? "Admin" : "Admin");
+                    ? "Master"
+                    : "Admin";
                 alert(
                     wasKick
                         ? (currentLang === "de"
                             ? `🛡️ Entfernung durch ${roleLabel}/Moderation\n\nDu wurdest wegen eines Regelverstoßes aus der laufenden Runde entfernt.\nDas zählt nicht als Leak-Ausscheiden – deine Tages-Streak bleibt erhalten.\nBitte halte dich an Fairplay und die Spielregeln.\n\nDu kannst eine neue Lobby erstellen oder mit einem Code erneut beitreten.`
+                            : currentLang === "nl"
+                            ? `🛡️ Verwijderd door ${roleLabel}/moderatie\n\nJe bent uit de lopende ronde verwijderd vanwege een regelovertreding.\nDit telt niet als een lek-uitschakeling – je dagelijkse reeks blijft behouden.\nHoud je aan fair play en de spelregels.\n\nJe kunt een nieuwe lobby maken of opnieuw meedoen met een code.`
                             : `🛡️ Removed by ${roleLabel}/moderation\n\nYou were removed from the ongoing round for a rule violation.\nThis does not count as a leak elimination – your daily streak stays.\nPlease stick to fair play and the game rules.\n\nYou can create a new lobby or join again with a code.`)
                         : (currentLang === "de"
                             ? "Du bist ausgeschieden (Leak / Klo) und wurdest aus der Runde entfernt.\nDu kannst eine neue Lobby erstellen oder einem Code beitreten."
+                            : currentLang === "nl"
+                            ? "Je bent uitgeschakeld (lek / wc) en uit de ronde verwijderd.\nJe kunt een nieuwe lobby maken of met een code meedoen."
                             : "You are eliminated (leak / restroom) and were removed from the round.\nYou can create a new lobby or join with a code.")
                 );
                 try { window._lastEliminationReason = ""; window._lastEliminationByRole = ""; } catch (_) {}
@@ -17189,11 +17848,11 @@ function resetSessionStats() {
             const sel = document.getElementById("chat-recipient");
             const recipient = sel ? (sel.value || "all") : "all";
             const now = Date.now();
-            const isConnected = Boolean(window.wopSocket && window.wopSocket.connected);
-            const initialStatus = isConnected ? "pending" : "failed";
+            const isConnected = isOfflineLocalMode || Boolean(window.wopSocket && window.wopSocket.connected);
+            const initialStatus = isOfflineLocalMode ? "sent" : (isConnected ? "pending" : "failed");
 
             const watchAckTimeout = (msgId) => {
-                if (!isConnected) return;
+                if (!isConnected || isOfflineLocalMode) return;
                 setTimeout(() => {
                     const els = document.querySelectorAll('.chat-msg-status');
                     for (let i = 0; i < els.length; i++) {

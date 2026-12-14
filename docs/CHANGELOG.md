@@ -5,6 +5,31 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.21] - 2026-12-14
+
+### Features & Improvements
+- **Vollständiger Offline-Einzelgerät-Modus (Pass & Play auf 1 Gerät ohne Internet & ohne Konto) (`index.html`, `css/style.css`, `js/app.js`, `sw.js`, `regelwerk.html`):**
+  - **Direkt auf dem Login-Bildschirm & im Lobby-Setup verfügbar:** Spieler können ab sofort über **„📱 Offline auf diesem Gerät spielen“** komplett ohne Internetverbindung oder Account als Offline-Gast starten oder aus dem Setup heraus mit **„📱 Offline spielen (1 Gerät / Pass & Play)“** eine lokale Einzelgerät-Runde eröffnen – zusätzlich zu allen bestehenden Online-Multiplayer-Funktionen.
+  - **Alle lokalen Features inklusive:** Pass-&-Play-Spielerverwaltung auf 1 Gerät, Wahrheit oder Pflicht, Kinder- & Familienmodus samt **`💡 Zufalls-Idee`** und Inhaltsfilter, Glücksrad nach jeder Runde, individueller Live-Status für alle lokalen Sitze, lokaler Live-Chat (sofort als gesendet markiert), Runden-Timer, In-Game-Shop, Emotes, Accessoires, Themes, Skip-/Force-Skip-Joker und Profil-Statistiken werden vollständig lokal persistiert (`wop_offline_profile_v1`, `wop_offline_session_v1`, `wop_offline_guest_v1`) und überleben Seiten-Reloads.
+  - **Nahtloses Ausscheiden & Weiterspielen:** Scheidet ein lokaler Spieler über den Leak-Button aus, läuft die lokale Offline-Runde direkt auf demselben Gerät weiter, solange noch mindestens 1 aktiver Mitspieler übrig ist; erst wenn niemand mehr aktiv ist, erscheint die Runden-Statistik.
+  - **Offline-PWA-Cache erweitert (`sw.js`):** Service Worker `wop-party-v100` cached zusätzlich alle Unterseiten (`changelog.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `durchschnitt.html`) und Markdown-Changelogs robust über `Promise.allSettled`.
+- **Kinder- & Familienmodus am Glücksrad und bei `💡 Zufalls-Idee` erneut ausgebaut (`js/app.js`, `regelwerk.html`):**
+  - **Glücksrad im Kindermodus (`kidsWheelSectors`):** Von 42 auf **52 Aufgaben** pro Sprache (**Deutsch, Englisch, Niederländisch**) erweitert – mit 10 neuen alkoholfreien **`[TRINKEN]`**- und spielerischen **2-Sekunden-„Pipi in die Hose“-/Halt-Aufgaben** (z. B. *2-Sekunden-Pipi-Halt-Freeze*, *Wasser-Turbo-Schluck*, *Fast-Pipi-Wackler*, *Saft-Mini-Prost*, *Blitz-Klo-Check*, *Kakao-Schnurrbart-Schluck*).
+  - **`💡 Zufalls-Idee` im Kindermodus:** `kidsTruthIdeas` und `kidsDareIdeas` wachsen von je 60 auf je **70 Wahrheiten und 70 Pflichten** pro Sprache (DE, EN, NL) mit 10 neuen Trink- & 2-Sekunden-Pipi-Ideen je Kategorie – komplett unter-18-/familienfreundlich und zu 100 % vom Kinder-Filter geprüft.
+
+### Bug Fixes
+- **Inhaltsfilter-Lücken & Test-Fehler behoben (`js/content-filter.js`, `tests/content-filter.test.mjs`):**
+  - Fehlende Alkohol-Wortstämme (`alkohol`, `alcohol`, `glühwein`, `gluhwein`) sowie Einzelwörter (`bier`, `beer`, `vodka`, u. a.) im Kinder- & Familienfilter ergänzt; alle **8/8 Content-Filter-Tests** bestehen wieder.
+- **Offline-Netzwerk-Guards, Syntax-Bereinigung & Niederländisch-Vervollständigung (`js/app.js`):**
+  - Überflüssiges doppeltes Semikolon in `mergeCloudWithBackup()` entfernt und fehlende niederländische (`nl`) Übersetzungen in HUD, Profil-XP-Leiste, Runden-Statistik, Pass-&-Play-Statusleiste und Ausscheidungs-Dialogen ergänzt.
+  - Cloud-, Präsenz-, Discord-Status-, Ranglisten-, Freundes-, DM-, Feedback- und IP-Tracking-Aufrufe fangen Offline-Zustände und den Offline-Gast-Modus sauber lokal ab.
+
+### Misc
+- Version **2.1.21** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.21`; SW **`wop-party-v100`**.
+
+---
+
+
 ## [2.1.20] - 2026-12-14
 
 ### Features & Improvements

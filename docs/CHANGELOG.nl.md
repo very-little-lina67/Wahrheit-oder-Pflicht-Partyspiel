@@ -5,6 +5,31 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.21] - 2026-12-14
+
+### Functies & Verbeteringen
+- **Volledige Offline Modus voor 1 Apparaat (Pass & Play zonder internet & zonder account) (`index.html`, `css/style.css`, `js/app.js`, `sw.js`, `regelwerk.html`):**
+  - **Direct vanaf inlogscherm & setup:** Spelers kunnen nu via **„📱 Offline op dit apparaat spelen“** zonder internetverbinding of account als offline gast starten, of vanuit het setup-scherm via **„📱 Offline spelen (1 apparaat / Pass & Play)“** een lokale ronde op 1 apparaat starten – naast alle bestaande online multiplayer-functies.
+  - **Alle functies lokaal inbegrepen:** Pass & Play-spelersbeheer op 1 apparaat, Waarheid of Opdracht, Kinder- & familiemodus inclusief **`💡 Willekeurig idee`** en lokaal inhoudsfilter, Rad van fortuin na elke ronde, status-schuiven voor alle lokale spelers, lokale live-chat (meteen als verzonden gemarkeerd), rondetimer, in-game shop, emotes, accessoires, thema’s, Skip-/Force-Skip-jokers en lokale statistieken blijven bewaard in `localStorage` (`wop_offline_profile_v1`, `wop_offline_session_v1`, `wop_offline_guest_v1`).
+  - **Soepele uitschakeling op 1 apparaat:** Als een lokale speler via de lekknop uitvalt, gaat het offline potje op hetzelfde apparaat gewoon door zolang er nog minstens 1 actieve speler over is.
+  - **Uitgebreide offline PWA-cache (`sw.js`):** Service Worker `wop-party-v100` cachet nu ook alle informatiepagina’s (`changelog.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `durchschnitt.html`) en Markdown-changelogs betrouwbaar via `Promise.allSettled`.
+- **Kinder- & familiemodus aan het rad en bij `💡 Willekeurig idee` uitgebreid (`js/app.js`, `regelwerk.html`):**
+  - **Kinderrad (`kidsWheelSectors`):** Uitgebreid van 42 naar **52 opdrachten** per taal (**Duits, Engels, Nederlands**) met 10 nieuwe alcoholvrije **`[DRINKEN]`**-uitdagingen en speelse **2-seconden-„bijna in de broek geplast“-/ophoudopdrachten** (*2-Seconden-Ophoud-Freeze*, *Water-Turbo-Slok*, *Bijna-Plas-Wiebel*, *Mini-Sap-Proost*, *Bliksem-Wc-Check*, *Chocomelsnor-Slok*).
+  - **`💡 Willekeurig idee` in de kindermodus:** `kidsTruthIdeas` en `kidsDareIdeas` groeien van 60 naar **70 waarheden en 70 opdrachten** per taal (DE, EN, NL) met 10 nieuwe drink- & 2-seconden-ophoudideeën per categorie – 100% kindvriendelijk en gecontroleerd door het kinderfilter.
+
+### Bugfixes
+- **Inhoudsfilter & tests hersteld (`js/content-filter.js`, `tests/content-filter.test.mjs`):**
+  - Ontbrekende alcoholstammen (`alkohol`, `alcohol`, `glühwein`, `gluhwein`) en woorden (`bier`, `beer`, `vodka`, e.d.) hersteld in het kinderfilter; alle **8/8 tests** slagen weer.
+- **Offline netwerkbescherming, dubbele puntkomma & Nederlandse teksten (`js/app.js`):**
+  - Overbodige dubbele puntkomma in `mergeCloudWithBackup()` verwijderd en ontbrekende Nederlandse (`nl`) teksten aangevuld in HUD, XP-balk, rondestatistieken, Pass & Play-beurtmeldingen en uitschakeling.
+  - Cloudsync, online status, Discord-status, ranglijsten, vrienden, privéberichten, feedback en IP-tracking vangen offline situaties en de offline gastmodus netjes af.
+
+### Overig
+- Versie **2.1.21** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.21`; SW **`wop-party-v100`**.
+
+---
+
+
 ## [2.1.20] - 2026-12-14
 
 ### Functies & Verbeteringen

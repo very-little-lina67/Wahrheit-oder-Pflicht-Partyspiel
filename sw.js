@@ -1,8 +1,13 @@
 /* Service Worker – macht die App in Chrome installierbar (PWA) */
-const CACHE_NAME = "wop-party-v99";
+const CACHE_NAME = "wop-party-v100";
 const PRECACHE = [
   "./",
   "./index.html",
+  "./changelog.html",
+  "./regelwerk.html",
+  "./impressum.html",
+  "./datenschutz.html",
+  "./durchschnitt.html",
   "./css/style.css",
   "./js/app.js",
   "./js/content-filter.js",
@@ -10,17 +15,29 @@ const PRECACHE = [
   "./js/wop-socket-client.js",
   "./js/sileo-bundle.js",
   "./js/sileo-bundle.css",
+  "./docs/CHANGELOG.md",
+  "./docs/CHANGELOG.en.md",
+  "./docs/CHANGELOG.nl.md",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",
   "./apple-touch-icon-180.png",
-  "./favicon-32.png"
+  "./favicon-32.png",
+  "./favicon-48.png"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE).catch(() => {}))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(
+        PRECACHE.map((url) =>
+          fetch(url, { cache: "no-cache" })
+            .then((res) => (res && res.ok ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      )
+    )
   );
   self.skipWaiting();
 });

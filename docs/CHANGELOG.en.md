@@ -1,6 +1,30 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.21] - 2026-12-14
+
+### Features & Improvements
+- **Full Offline Single-Device Mode (Pass & Play on 1 Device without Internet or Account) (`index.html`, `css/style.css`, `js/app.js`, `sw.js`, `regelwerk.html`):**
+  - **Accessible directly from Sign-In & Setup:** Players can now tap **“📱 Play Offline on this device”** without an internet connection or account, or start **“📱 Play Offline (1 Device / Pass & Play)”** directly from Setup—alongside all existing online multiplayer features.
+  - **Full local feature set:** Pass & Play player management on 1 device, Truth or Dare, Kids & Family Mode with **`💡 Random idea`** and local content filtering, post-round Wheel of Fortune, status sliders for all local seats, local Live Chat (immediately marked sent), round timer, In-Game Shop, emotes, accessories, themes, Skip/Force-Skip jokers, and local stats persist via `localStorage` (`wop_offline_profile_v1`, `wop_offline_session_v1`, `wop_offline_guest_v1`) across reloads.
+  - **Seamless local elimination handling:** If a player leaks/is eliminated during an offline single-device round, play continues cleanly on the same device as long as at least 1 active player remains, showing the round summary only once no active players remain.
+  - **Expanded offline PWA cache (`sw.js`):** Service Worker `wop-party-v100` now resiliently precaches all secondary pages (`changelog.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `durchschnitt.html`) and Markdown changelogs via `Promise.allSettled`.
+- **Expanded Kids & Family Mode Wheel and `💡 Random idea` pools (`js/app.js`, `regelwerk.html`):**
+  - **Kids Wheel (`kidsWheelSectors`):** Grew from 42 to **52 tasks** per language (**German, English, Dutch**) with 10 new alcohol-free **`[DRINK]`** challenges and playful **2-second “almost peed my pants” / pee-hold freeze tasks** (*2-Second Pee-Hold Freeze*, *Turbo Water Gulp*, *Almost-Peed Wiggle*, *Mini Juice Toast*, *Lightning Restroom Check*, *Cocoa Mustache Sip*).
+  - **Kids `💡 Random idea`:** `kidsTruthIdeas` and `kidsDareIdeas` grew from 60 to **70 truths and 70 dares** per language (DE, EN, NL) with 10 new hydration and 2-second pee-hold prompts each—100% under-18/family-safe and verified against the Kids content filter.
+
+### Bug Fixes
+- **Fixed Kids content filter gaps & failing tests (`js/content-filter.js`, `tests/content-filter.test.mjs`):**
+  - Restored missing alcohol stems (`alkohol`, `alcohol`, `glühwein`, `gluhwein`) and whole words (`bier`, `beer`, `vodka`, etc.) in the Kids & Family filter; **8/8 content-filter tests** now pass.
+- **Offline network guards, syntax cleanup & Dutch translations (`js/app.js`):**
+  - Removed a stray double semicolon in `mergeCloudWithBackup()` and completed missing Dutch (`nl`) translations in HUD, profile XP bar, round summary stats, Pass & Play turn hints, and elimination flows.
+  - Guarded cloud sync, online presence, Discord status, leaderboards, friends, DMs, feedback, and IP tracking against offline states and offline guest sessions.
+
+### Misc
+- Version **2.1.21** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.21`; SW **`wop-party-v100`**.
+
+---
+
 ## [2.1.20] - 2026-12-14
 
 ### Features & Improvements

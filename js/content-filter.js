@@ -286,10 +286,13 @@
         "horny", "porno", "masturb",
         "onani", "blowjob", "handjob", "saufspiel", "komasaufen", "lapdance", "vibrator",
         "cocktail", "zigarett", "cigarett", "zigarr", "sexual", "sexuel",
-        "betrunken", "besoffen"
+        "betrunken", "besoffen", "alkohol", "alcohol", "glühwein", "gluhwein"
     ];
 
     const RAW_KIDS_BLOCKED_WHOLE_WORDS = [
+        "bier", "beer", "vodka", "wodka", "schnaps", "wein", "wine",
+        "sekt", "champagner", "prosecco", "likör", "whiskey", "whisky",
+        "tequila", "gin", "rum", "alkopop",
         "saufen", "drunk", "dronken", "shot", "shots", "promille", "kater",
         "sex", "sexy", "sexier", "sexiest", "geil", "geile", "geiler", "geiles", "porn",
         "nackt", "nackte", "nackten", "naked", "naakt", "nude", "nudes",

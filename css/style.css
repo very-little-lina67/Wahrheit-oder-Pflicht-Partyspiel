@@ -4694,4 +4694,60 @@ h1, h2, h3, h4, p, label, a, li,
     box-sizing: border-box;
 }
 
+/* Offline / 1-Gerät Pass & Play Modus */
+.auth-offline-box {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(14, 116, 144, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+}
+.auth-offline-divider {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #67e8f9;
+    text-align: center;
+    margin-bottom: 6px;
+}
+.auth-offline-desc {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    text-align: center;
+    margin: 0 0 8px 0;
+    line-height: 1.4;
+}
+.lobby-action-btn.offline-local {
+    background: linear-gradient(145deg, #0ea5e9, #0d9488) !important;
+    color: #fff !important;
+    border-color: rgba(103, 232, 249, 0.42) !important;
+    box-shadow: 0 8px 24px rgba(13, 148, 136, 0.28);
+}
+.setup-offline-box {
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(14, 116, 144, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+}
+.offline-online-switch-box {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    text-align: center;
+}
+.offline-guest-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #a5f3fc;
+}
+
+
 
