@@ -55,17 +55,6 @@
             background: linear-gradient(145deg, #a78bfa, #7c3aed);
             border-color: rgba(221, 214, 254, 0.4);
         }
-        .version-badge {
-            display: inline-block;
-            margin-top: 10px;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 999px;
-            background: rgba(192, 132, 252, 0.18);
-            color: var(--primary);
-            border: 1px solid rgba(192, 132, 252, 0.4);
-        }
         .nav-back {
             display: inline-flex;
             align-items: center;
@@ -201,7 +190,6 @@
         <header>
             <h1 id="page-title">📊 Genereller Spieler-Durchschnitt</h1>
             <p id="page-subtitle">Durchschnittswerte über alle aktiven Spieler – jede Minute (Europe/Berlin) aktualisiert</p>
-            <span class="version-badge" id="version-badge">Aktuell: v2.1.18</span>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setAveragesLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setAveragesLang('en')">🇬🇧 English</button>
@@ -243,7 +231,6 @@
                 docTitle: "Spieler-Durchschnitt – Wahrheit oder Pflicht Partyspiel",
                 title: "📊 Genereller Spieler-Durchschnitt",
                 subtitle: "Durchschnittswerte über alle aktiven Spieler – jede Minute (Europe/Berlin) aktualisiert",
-                badge: "Aktuell: v2.1.18",
                 back: "← Zurück zum Spiel",
                 loading: "Statistiken werden geladen …",
                 error: "Statistiken konnten aktuell nicht geladen werden.",
@@ -286,7 +273,6 @@
                 docTitle: "Player Averages – Truth or Dare Party Game",
                 title: "📊 Global Player Averages",
                 subtitle: "Average stats across all active players – updated every minute (Europe/Berlin)",
-                badge: "Current: v2.1.18",
                 back: "← Back to game",
                 loading: "Loading statistics …",
                 error: "Could not load statistics right now.",
@@ -329,7 +315,6 @@
                 docTitle: "Spelersgemiddelden – Waarheid of Opdracht Partyspel",
                 title: "📊 Algemeen spelersgemiddelde",
                 subtitle: "Gemiddelden over alle actieve spelers – elke minuut (Europe/Berlin) bijgewerkt",
-                badge: "Actueel: v2.1.18",
                 back: "← Terug naar het spel",
                 loading: "Statistieken laden …",
                 error: "Statistieken konden momenteel niet worden geladen.",
@@ -403,7 +388,6 @@
             document.title = t.docTitle;
             document.getElementById("page-title").textContent = t.title;
             document.getElementById("page-subtitle").textContent = t.subtitle;
-            document.getElementById("version-badge").textContent = t.badge;
             document.getElementById("nav-back").textContent = t.back;
             document.getElementById("ft-game").textContent = t.game;
             document.getElementById("ft-rules").textContent = t.rules;
