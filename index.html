@@ -22,12 +22,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.21"></script>
+    <script src="js/wop-socket-client.js?v=2.1.22"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.21">
+    <link rel="stylesheet" href="css/style.css?v=2.1.22">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.21">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.22">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -140,7 +140,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.21</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.22</span>
             </div>
         </div>
     </div>
@@ -1173,23 +1173,34 @@
                 <select id="lobby-mode-select" onchange="onSetupLobbyModeChange(this.value)" style="font-size: 13px; padding: 8px; margin: 4px 0 6px;">
                     <option value="adult" id="ui-mode-opt-adult">🎉 Partymodus (Erwachsene 18+)</option>
                     <option value="kids" id="ui-mode-opt-kids">🧸 Kinder- &amp; Familienmodus (ab 6 Jahren · ohne Alkohol &amp; 18+)</option>
+                    <option value="offline" id="ui-mode-opt-offline">📱 Offline-Modus (1 Gerät / Pass &amp; Play)</option>
                 </select>
                 <p id="ui-lobby-mode-hint" class="lobby-mode-hint">Partymodus: Klassische Regeln für Erwachsene (18+).</p>
+
+                <div id="offline-submode-wrap" class="offline-submode-wrap hidden">
+                    <label for="offline-submode-select" id="ui-offline-submode-label" class="lobby-mode-label" style="margin-top:8px;">🎭 Altersgruppe im Offline-Modus:</label>
+                    <select id="offline-submode-select" onchange="onOfflineSubmodeChange(this.value)" style="font-size: 13px; padding: 8px; margin: 4px 0 6px;">
+                        <option value="adult" id="ui-offline-submode-adult">🎉 Partymodus (Erwachsene 18+)</option>
+                        <option value="kids" id="ui-offline-submode-kids">🧸 Kinder- &amp; Familienmodus (ab 6 Jahren · ohne Alkohol &amp; 18+)</option>
+                    </select>
+                </div>
+
+                <div id="setup-offline-box" class="setup-offline-box setup-offline-box--in-mode hidden">
+                    <p id="ui-offline-setup-hint" style="font-size:12px; color:#a5f3fc; margin:0 0 8px 0;">📱 Kein Internet oder alle spielen auf einem Gerät? Starte eine lokale Offline-Runde – mit allen Spielmodi, Glücksrad, Status, Chat &amp; Shop.</p>
+                    <button type="button" onclick="startOfflineLocalGame()" id="ui-offline-host-btn" class="lobby-action-btn offline-local">📱 Offline spielen (1 Gerät / Pass &amp; Play)</button>
+                </div>
             </div>
 
-            <button onclick="hostGame()" id="ui-host-btn" class="lobby-action-btn primary-host">🏠 Lobby erstellen (Host)</button>
+            <div id="online-setup-actions">
+                <button onclick="hostGame()" id="ui-host-btn" class="lobby-action-btn primary-host">🏠 Lobby erstellen (Host)</button>
 
-            <hr style="border-color: rgba(255,255,255,0.12); margin: 14px 0;">
-            <label for="lobby-code-input" id="ui-lobby-code-label" style="font-size:12px; color:#bbb; display:block; margin-bottom:4px;">Mit Code beitreten</label>
-            <input type="text" id="lobby-code-input" placeholder="Lobby-Code eingeben..." autocomplete="off" spellcheck="false">
-            <button class="lobby-action-btn join-code" onclick="joinGame()" id="ui-join-btn">🚀 Lobby beitreten</button>
-            <button class="btn-purple hidden" onclick="joinGame({ asSpectator: true })" id="ui-spectate-btn" style="font-size: 13px; padding: 10px; margin-top: 8px; width: 100%; border-radius:12px;">Als Zuschauer beitreten (Admin/Master) 👁️</button>
-
-            <hr style="border-color: rgba(255,255,255,0.12); margin: 14px 0;">
-            <div id="setup-offline-box" class="setup-offline-box">
-                <p id="ui-offline-setup-hint" style="font-size:12px; color:#a5f3fc; margin:0 0 8px 0;">📱 Kein Internet oder alle spielen auf einem Gerät? Starte eine lokale Offline-Runde – mit allen Spielmodi, Glücksrad, Status, Chat &amp; Shop.</p>
-                <button type="button" onclick="startOfflineLocalGame()" id="ui-offline-host-btn" class="lobby-action-btn offline-local">📱 Offline spielen (1 Gerät / Pass &amp; Play)</button>
+                <hr style="border-color: rgba(255,255,255,0.12); margin: 14px 0;">
+                <label for="lobby-code-input" id="ui-lobby-code-label" style="font-size:12px; color:#bbb; display:block; margin-bottom:4px;">Mit Code beitreten</label>
+                <input type="text" id="lobby-code-input" placeholder="Lobby-Code eingeben..." autocomplete="off" spellcheck="false">
+                <button class="lobby-action-btn join-code" onclick="joinGame()" id="ui-join-btn">🚀 Lobby beitreten</button>
+                <button class="btn-purple hidden" onclick="joinGame({ asSpectator: true })" id="ui-spectate-btn" style="font-size: 13px; padding: 10px; margin-top: 8px; width: 100%; border-radius:12px;">Als Zuschauer beitreten (Admin/Master) 👁️</button>
             </div>
+
             <div id="offline-online-switch-box" class="offline-online-switch-box hidden">
                 <span id="ui-offline-guest-badge" class="offline-guest-badge">📱 Offline-Gast-Modus (lokal gespeichert)</span>
                 <button type="button" id="ui-btn-go-online" class="btn-blue" onclick="switchOfflineGuestToLogin()" style="margin-top:8px; padding:8px 12px; font-size:13px;">🌐 Online einloggen / Registrieren</button>
@@ -1244,12 +1255,26 @@
             
             <div class="box-section" id="wop-choice-area">
                 <label id="ui-choice-label" style="font-size: 13px;">Wähle deine Kategorie:</label>
-                <select id="wop-choice" style="font-size: 13px; padding: 8px;">
-                    <option value="truth" id="ui-opt-truth">Wahrheit (+XP / +4 Coins)</option>
-                    <option value="dare" id="ui-opt-dare">Pflicht (+XP / +8 Coins)</option>
-                </select>
-                <div>
-                    <button onclick="submitWopChoice()" id="ui-select-btn" style="width: 100%; font-size: 14px; padding: 10px;">Auswählen 🎲</button>
+                <div id="wop-choice-classic">
+                    <select id="wop-choice" style="font-size: 13px; padding: 8px;">
+                        <option value="truth" id="ui-opt-truth">Wahrheit (+XP / +4 Coins)</option>
+                        <option value="dare" id="ui-opt-dare">Pflicht (+XP / +8 Coins)</option>
+                    </select>
+                    <div>
+                        <button onclick="submitWopChoice()" id="ui-select-btn" style="width: 100%; font-size: 14px; padding: 10px;">Auswählen 🎲</button>
+                    </div>
+                </div>
+                <div id="wop-choice-kids-buttons" class="wop-kids-choice-grid hidden">
+                    <button type="button" id="wop-kids-truth-btn" class="wop-kids-choice-btn wop-kids-choice-btn--truth" onclick="submitWopChoice('truth')">
+                        <span class="wop-kids-choice-emoji" aria-hidden="true">🗣️</span>
+                        <span class="wop-kids-choice-title" id="ui-kids-truth-title">Wahrheit</span>
+                        <span class="wop-kids-choice-sub" id="ui-kids-truth-sub">+XP / +4 Coins</span>
+                    </button>
+                    <button type="button" id="wop-kids-dare-btn" class="wop-kids-choice-btn wop-kids-choice-btn--dare" onclick="submitWopChoice('dare')">
+                        <span class="wop-kids-choice-emoji" aria-hidden="true">🕺🏻</span>
+                        <span class="wop-kids-choice-title" id="ui-kids-dare-title">Pflicht</span>
+                        <span class="wop-kids-choice-sub" id="ui-kids-dare-sub">+XP / +8 Coins</span>
+                    </button>
                 </div>
             </div>
 
@@ -1335,16 +1360,7 @@
             </div>
         </div>
 
-        <!-- LIVE CHAT BEREICH -->
-        <!-- SPIELER-STATUS (über dem Chat / gut erreichbar) – nur Anzeige, Einstellen per Button -->
-        <div id="player-status-panel" class="box-section hidden" style="margin-top:12px;padding:10px;text-align:left;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
-                <h4 id="status-panel-title" style="margin:0; font-size:14px;">📊 Spieler-Status</h4>
-                <button id="ui-btn-status-settings" class="btn-blue" onclick="openStatusSettingsModal()" style="padding:5px 10px; font-size:12px; width:auto; margin:0;">⚙️ Status einstellen</button>
-            </div>
-            <div id="player-status-list" style="display:grid;gap:8px;"></div>
-        </div>
-
+        <!-- LIVE CHAT BEREICH (direkt unter dem Spielbereich, über dem Spieler-Status) -->
         <div id="chat-box-container" class="hidden">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <h4 id="ui-chat-head" style="margin:0; font-size:14px; color:var(--accent-color);">💬 Live-Chat</h4>
@@ -1362,6 +1378,15 @@
                     <button class="btn-blue" style="width: auto; min-width: 72px; flex-shrink: 0; margin:0; padding:10px 12px; font-size: 13px; font-weight:600;" onclick="sendChatMessage()" id="ui-chat-send">Send</button>
                 </div>
             </div>
+        </div>
+
+        <!-- SPIELER-STATUS (unter dem Chat) – nur Anzeige, Einstellen per Button -->
+        <div id="player-status-panel" class="box-section hidden" style="margin-top:12px;padding:10px;text-align:left;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+                <h4 id="status-panel-title" style="margin:0; font-size:14px;">📊 Spieler-Status</h4>
+                <button id="ui-btn-status-settings" class="btn-blue" onclick="openStatusSettingsModal()" style="padding:5px 10px; font-size:12px; width:auto; margin:0;">⚙️ Status einstellen</button>
+            </div>
+            <div id="player-status-list" style="display:grid;gap:8px;"></div>
         </div>
 
     <!-- STATUS-EINSTELLUNGEN MODAL (eigene Slider) -->
@@ -1440,19 +1465,19 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.21</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.22</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.21"></script>
+    <script src="js/cookie-consent.js?v=2.1.22"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.21"></script>
+    <script src="js/sileo-bundle.js?v=2.1.22"></script>
     <!-- Gemeinsamer Inhalts- & Kindermodus-Filter -->
-    <script src="js/content-filter.js?v=2.1.21"></script>
+    <script src="js/content-filter.js?v=2.1.22"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.21"></script>
+    <script src="js/app.js?v=2.1.22"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {

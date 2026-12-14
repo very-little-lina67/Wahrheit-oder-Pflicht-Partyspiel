@@ -895,8 +895,13 @@ appealTitle: "⚖️ Einspruch einlegen",
                 lobbyModeLabel: "🎭 Spielmodus / Altersgruppe:",
                 modeOptAdult: "🎉 Partymodus (Erwachsene 18+)",
                 modeOptKids: "🧸 Kinder- & Familienmodus (ab 6 Jahren · ohne Alkohol & 18+)",
+                modeOptOffline: "📱 Offline-Modus (1 Gerät / Pass & Play)",
                 modeHintAdult: "Partymodus: Klassische Regeln für Erwachsene (18+, Party- & Flirt-Aufgaben).",
                 modeHintKids: "Kinder- & Familienmodus: 100 % jugendfrei, ohne Alkohol & ohne 18+-Inhalte – spannend für mehrere Geräte aus der Ferne & lokal (Pass & Play)!",
+                modeHintOffline: "Offline-Modus: Ohne Internet zusammen auf 1 Gerät spielen – wähle unten noch Partymodus oder Kindermodus.",
+                offlineSubmodeLabel: "🎭 Altersgruppe im Offline-Modus:",
+                offlineSetupHead: "📱 Offline-Modus (1 Gerät)",
+                offlineSetupLead: "📱 Spiele ohne Internet direkt auf diesem Gerät – alle Features inkl. Glücksrad, Status, Chat & Shop bleiben lokal.",
                 lobbyWaitModeLabel: "Spielmodus ändern:",
                 modeBadgeAdult: "🎉 Partymodus (18+)",
                 modeBadgeKids: "🧸 Kinder- & Familienmodus (FSK 0)",
@@ -1807,8 +1812,13 @@ appealTitle: "⚖️ File an appeal",
                 lobbyModeLabel: "🎭 Game Mode / Age Group:",
                 modeOptAdult: "🎉 Party Mode (Adults 18+)",
                 modeOptKids: "🧸 Kids & Family Mode (Ages 6+ · no alcohol or 18+)",
+                modeOptOffline: "📱 Offline Mode (1 Device / Pass & Play)",
                 modeHintAdult: "Party Mode: Classic adult rules (18+, party & flirty tasks).",
                 modeHintKids: "Kids & Family Mode: 100% family-friendly, zero alcohol & zero 18+ content – thrilling across multiple remote devices & locally (Pass & Play)!",
+                modeHintOffline: "Offline Mode: Play together on 1 device without internet – pick Party or Kids Mode below.",
+                offlineSubmodeLabel: "🎭 Age Group in Offline Mode:",
+                offlineSetupHead: "📱 Offline Mode (1 Device)",
+                offlineSetupLead: "📱 Play offline right on this device – Wheel, status sliders, chat & shop work locally.",
                 lobbyWaitModeLabel: "Change game mode:",
                 modeBadgeAdult: "🎉 Party Mode (18+)",
                 modeBadgeKids: "🧸 Kids & Family Mode (All Ages)",
@@ -2732,8 +2742,13 @@ appealTitle: "⚖️ Bezwaar indienen",
                 lobbyModeLabel: "🎭 Spelmodus / Leeftijdsgroep:",
                 modeOptAdult: "🎉 Partymodus (Volwassenen 18+)",
                 modeOptKids: "🧸 Kinder- & familiemodus (6+ jaar · zonder alcohol & 18+)",
+                modeOptOffline: "📱 Offline Modus (1 apparaat / Pass & Play)",
                 modeHintAdult: "Partymodus: Klassieke regels voor volwassenen (18+, party- & flirtopdrachten).",
                 modeHintKids: "Kinder- & familiemodus: 100% kindvriendelijk, zonder alcohol & zonder 18+-inhoud – spannend op meerdere apparaten op afstand én lokaal (Pass & Play)!",
+                modeHintOffline: "Offline Modus: Zonder internet samen op 1 apparaat spelen – kies hieronder Party- of Kindermodus.",
+                offlineSubmodeLabel: "🎭 Leeftijdsgroep in Offline Modus:",
+                offlineSetupHead: "📱 Offline Modus (1 apparaat)",
+                offlineSetupLead: "📱 Speel zonder internet direct op dit apparaat – Rad, status, chat & shop werken lokaal.",
                 lobbyWaitModeLabel: "Spelmodus wijzigen:",
                 modeBadgeAdult: "🎉 Partymodus (18+)",
                 modeBadgeKids: "🧸 Kinder- & familiemodus (Alle leeftijden)",
@@ -3555,6 +3570,10 @@ appealTitle: "⚖️ Bezwaar indienen",
             const lmLbl = document.getElementById("ui-lobby-mode-label"); if (lmLbl && t.lobbyModeLabel) lmLbl.innerText = t.lobbyModeLabel;
             const lmAdult = document.getElementById("ui-mode-opt-adult"); if (lmAdult && t.modeOptAdult) lmAdult.innerText = t.modeOptAdult;
             const lmKids = document.getElementById("ui-mode-opt-kids"); if (lmKids && t.modeOptKids) lmKids.innerText = t.modeOptKids;
+            const lmOffline = document.getElementById("ui-mode-opt-offline"); if (lmOffline && t.modeOptOffline) lmOffline.innerText = t.modeOptOffline;
+            const osmLbl = document.getElementById("ui-offline-submode-label"); if (osmLbl && t.offlineSubmodeLabel) osmLbl.innerText = t.offlineSubmodeLabel;
+            const osmAdult = document.getElementById("ui-offline-submode-adult"); if (osmAdult && t.modeOptAdult) osmAdult.innerText = t.modeOptAdult;
+            const osmKids = document.getElementById("ui-offline-submode-kids"); if (osmKids && t.modeOptKids) osmKids.innerText = t.modeOptKids;
             const lwmLbl = document.getElementById("ui-lobby-wait-mode-label"); if (lwmLbl && t.lobbyWaitModeLabel) lwmLbl.innerText = t.lobbyWaitModeLabel;
             const lwmAdult = document.getElementById("ui-wait-mode-opt-adult"); if (lwmAdult && t.modeOptAdult) lwmAdult.innerText = t.modeOptAdult;
             const lwmKids = document.getElementById("ui-wait-mode-opt-kids"); if (lwmKids && t.modeBadgeKids) lwmKids.innerText = t.modeBadgeKids;
@@ -3641,6 +3660,14 @@ appealTitle: "⚖️ Bezwaar indienen",
             const optTruth = document.getElementById("ui-opt-truth"); if (optTruth) optTruth.innerText = t.optTruth;
             const optDare = document.getElementById("ui-opt-dare"); if (optDare) optDare.innerText = t.optDare;
             const selectBtn = document.getElementById("ui-select-btn"); if (selectBtn) selectBtn.innerText = t.selectBtn;
+            const kidsTruthTitle = document.getElementById("ui-kids-truth-title");
+            if (kidsTruthTitle) kidsTruthTitle.innerText = currentLang === "de" ? "Wahrheit" : currentLang === "nl" ? "Waarheid" : "Truth";
+            const kidsTruthSub = document.getElementById("ui-kids-truth-sub");
+            if (kidsTruthSub) kidsTruthSub.innerText = currentLang === "nl" ? "+XP / +4 Munten" : "+XP / +4 Coins";
+            const kidsDareTitle = document.getElementById("ui-kids-dare-title");
+            if (kidsDareTitle) kidsDareTitle.innerText = currentLang === "de" ? "Pflicht" : currentLang === "nl" ? "Opdracht" : "Dare";
+            const kidsDareSub = document.getElementById("ui-kids-dare-sub");
+            if (kidsDareSub) kidsDareSub.innerText = currentLang === "nl" ? "+XP / +8 Munten" : "+XP / +8 Coins";
             const taskIdeaBtn = document.getElementById("ui-task-idea-btn"); if (taskIdeaBtn && t.taskIdeaBtn) taskIdeaBtn.innerText = t.taskIdeaBtn;
             const kidsSafetyHintEl = document.getElementById("creator-kids-safety-hint"); if (kidsSafetyHintEl && t.kidsSafetyHint) kidsSafetyHintEl.innerText = t.kidsSafetyHint;
             const sendTaskBtn = document.getElementById("ui-send-task-btn"); if (sendTaskBtn) sendTaskBtn.innerText = t.sendTaskBtn;
@@ -4578,6 +4605,7 @@ let truthCount = 0;
             try {
                 localStorage.setItem(OFFLINE_GUEST_MODE_KEY, "1");
             } catch (_) {}
+            isSetupOfflineSelected = true;
             hydrateOfflineGuestState(typedName);
             checkAdminPermissions();
             showLoggedInState();
@@ -4704,8 +4732,12 @@ let truthCount = 0;
             isSpectator = false;
 
             const modeSel = document.getElementById("lobby-mode-select");
+            const subSel = document.getElementById("offline-submode-select");
             if (modeSel) {
-                lobbyMode = normalizeLobbyMode(modeSel.value);
+                const picked = modeSel.value === "offline"
+                    ? (subSel ? subSel.value : lobbyMode)
+                    : modeSel.value;
+                lobbyMode = normalizeLobbyMode(picked);
                 try { localStorage.setItem(LOBBY_MODE_STORAGE_KEY, lobbyMode); } catch (_) {}
             }
 
@@ -7460,6 +7492,10 @@ let truthCount = 0;
                     lobbyHint.innerText = t.privateLobbyHint || lobbyHint.innerText;
                 }
             }
+            if (typeof isSetupOfflineSelected !== "undefined" && isSetupOfflineSelected) {
+                if (setupHead && t.offlineSetupHead) setupHead.innerText = t.offlineSetupHead;
+                if (lobbyHint && t.offlineSetupLead) lobbyHint.innerText = t.offlineSetupLead;
+            }
             updateChristmasCountdown();
             updateSnowToggleUI();
         }
@@ -8691,6 +8727,7 @@ let truthCount = 0;
             userDataHydrated = false;
             isOfflineGuest = false;
             isOfflineLocalMode = false;
+            isSetupOfflineSelected = false;
             clearActivePage();
             try { closeAppPagesExcept(null); } catch (e) {}
             try { setBottomNavActive(null); } catch (e) {}
@@ -8773,7 +8810,11 @@ let truthCount = 0;
                 document.documentElement.classList.add("wop-authed");
                 document.body.classList.add("wop-authed");
             } catch (e) {}
+            if (isOfflineGuest) {
+                isSetupOfflineSelected = true;
+            }
             try { updateOfflineGuestUI(); } catch (_) {}
+            try { if (typeof applyLobbyModeUI === "function") applyLobbyModeUI(); } catch (_) {}
             if (!isOfflineGuest) {
                 setTimeout(() => { try { if (typeof checkRecapPopups === "function") checkRecapPopups(); } catch (_) {} }, 800);
             }
@@ -13324,6 +13365,7 @@ function openAdminApplyModal() {
             return String(mode || "").trim().toLowerCase() === "kids" ? "kids" : "adult";
         }
         let lobbyMode = "adult";
+        let isSetupOfflineSelected = false;
         try {
             lobbyMode = normalizeLobbyMode(localStorage.getItem(LOBBY_MODE_STORAGE_KEY) || "adult");
         } catch (_) {}
@@ -13335,11 +13377,26 @@ function openAdminApplyModal() {
         function applyLobbyModeUI() {
             const t = translations[currentLang] || translations.de;
             const kids = isKidsMode();
+            const offlineModeSelected = !!isSetupOfflineSelected;
 
             const setupSelect = document.getElementById("lobby-mode-select");
-            if (setupSelect && setupSelect.value !== lobbyMode) setupSelect.value = lobbyMode;
+            const expectedSetupVal = offlineModeSelected ? "offline" : lobbyMode;
+            if (setupSelect && setupSelect.value !== expectedSetupVal) setupSelect.value = expectedSetupVal;
+            const subSelect = document.getElementById("offline-submode-select");
+            if (subSelect && subSelect.value !== lobbyMode) subSelect.value = lobbyMode;
+            const subWrap = document.getElementById("offline-submode-wrap");
+            if (subWrap) subWrap.classList.toggle("hidden", !offlineModeSelected);
+            const offlineBox = document.getElementById("setup-offline-box");
+            if (offlineBox) offlineBox.classList.toggle("hidden", !offlineModeSelected);
+            const onlineActions = document.getElementById("online-setup-actions");
+            if (onlineActions) onlineActions.classList.toggle("hidden", offlineModeSelected);
+
             const setupHint = document.getElementById("ui-lobby-mode-hint");
-            if (setupHint) setupHint.innerText = kids ? (t.modeHintKids || "") : (t.modeHintAdult || "");
+            if (setupHint) {
+                setupHint.innerText = offlineModeSelected
+                    ? (t.modeHintOffline || "")
+                    : (kids ? (t.modeHintKids || "") : (t.modeHintAdult || ""));
+            }
 
             const waitSelect = document.getElementById("lobby-wait-mode-select");
             if (waitSelect && waitSelect.value !== lobbyMode) waitSelect.value = lobbyMode;
@@ -13367,6 +13424,19 @@ function openAdminApplyModal() {
             }
             const ideaBtn = document.getElementById("ui-task-idea-btn");
             if (ideaBtn) ideaBtn.classList.toggle("hidden", !kids);
+
+            const classicChoiceWrap = document.getElementById("wop-choice-classic");
+            if (classicChoiceWrap) classicChoiceWrap.classList.toggle("hidden", kids);
+            const kidsChoiceWrap = document.getElementById("wop-choice-kids-buttons");
+            if (kidsChoiceWrap) kidsChoiceWrap.classList.toggle("hidden", !kids);
+            const kidsTruthTitle = document.getElementById("ui-kids-truth-title");
+            if (kidsTruthTitle) kidsTruthTitle.innerText = currentLang === "de" ? "Wahrheit" : currentLang === "nl" ? "Waarheid" : "Truth";
+            const kidsTruthSub = document.getElementById("ui-kids-truth-sub");
+            if (kidsTruthSub) kidsTruthSub.innerText = currentLang === "nl" ? "+XP / +4 Munten" : "+XP / +4 Coins";
+            const kidsDareTitle = document.getElementById("ui-kids-dare-title");
+            if (kidsDareTitle) kidsDareTitle.innerText = currentLang === "de" ? "Pflicht" : currentLang === "nl" ? "Opdracht" : "Dare";
+            const kidsDareSub = document.getElementById("ui-kids-dare-sub");
+            if (kidsDareSub) kidsDareSub.innerText = currentLang === "nl" ? "+XP / +8 Munten" : "+XP / +8 Coins";
 
             const rowHorny = document.getElementById("status-row-horny");
             if (rowHorny) rowHorny.classList.toggle("hidden", kids);
@@ -13407,11 +13477,23 @@ function openAdminApplyModal() {
         window.applyLobbyModeUI = applyLobbyModeUI;
 
         function onSetupLobbyModeChange(mode) {
+            if (String(mode || "").trim().toLowerCase() === "offline") {
+                isSetupOfflineSelected = true;
+            } else {
+                isSetupOfflineSelected = false;
+                lobbyMode = normalizeLobbyMode(mode);
+                try { localStorage.setItem(LOBBY_MODE_STORAGE_KEY, lobbyMode); } catch (_) {}
+            }
+            applyLobbyModeUI();
+        }
+        window.onSetupLobbyModeChange = onSetupLobbyModeChange;
+
+        function onOfflineSubmodeChange(mode) {
             lobbyMode = normalizeLobbyMode(mode);
             try { localStorage.setItem(LOBBY_MODE_STORAGE_KEY, lobbyMode); } catch (_) {}
             applyLobbyModeUI();
         }
-        window.onSetupLobbyModeChange = onSetupLobbyModeChange;
+        window.onOfflineSubmodeChange = onOfflineSubmodeChange;
 
         function hostChangeLobbyMode(mode) {
             if (!isHost || gameStarted) return;
@@ -14431,8 +14513,12 @@ function openAdminApplyModal() {
 
             if (!restoring || !activeLobbyCode) {
                 const modeSel = document.getElementById("lobby-mode-select");
+                const subSel = document.getElementById("offline-submode-select");
                 if (modeSel) {
-                    lobbyMode = normalizeLobbyMode(modeSel.value);
+                    const picked = modeSel.value === "offline"
+                        ? (subSel ? subSel.value : lobbyMode)
+                        : modeSel.value;
+                    lobbyMode = normalizeLobbyMode(picked);
                     try { localStorage.setItem(LOBBY_MODE_STORAGE_KEY, lobbyMode); } catch (_) {}
                 }
                 activeLobbyCode = "vibe" + Math.random().toString(36).slice(2, 8);
@@ -16025,6 +16111,20 @@ function resetSessionStats() {
             return null;
         }
 
+        /** Alle aktiven Sitze auf diesem Gerät, die noch nicht abgestimmt haben (1-Klick-Bestätigung) */
+        function getAllControllableUnvotedNames(votedList) {
+            const voted = Array.isArray(votedList) ? votedList : [];
+            const active = (players || []).filter(p => !p.eliminated && !p.isSpectator);
+            const list = [];
+            for (const p of active) {
+                const n = getUserDisplayName(p);
+                if (!n) continue;
+                if (voted.some(v => namesEqual(v, n))) continue;
+                if (canControlPlayer(n)) list.push(n);
+            }
+            return list;
+        }
+
         function serializePlayersForSync() {
             return (players || []).map(p => {
                 const isMe = typeof namesEqual === "function" && namesEqual(p, myName);
@@ -16213,6 +16313,10 @@ function resetSessionStats() {
             } else if (canControlPlayer(currentPlayerName)) {
                 const selectBtn = document.getElementById("ui-select-btn");
                 if (selectBtn) { selectBtn.disabled = false; selectBtn.style.opacity = ""; selectBtn.style.pointerEvents = ""; }
+                ["wop-kids-truth-btn", "wop-kids-dare-btn"].forEach(id => {
+                    const b = document.getElementById(id);
+                    if (b) { b.disabled = false; b.style.opacity = ""; b.style.pointerEvents = ""; }
+                });
                 document.getElementById("wop-choice-area").classList.remove("hidden");
                 updateForceJokerUI(currentPlayerName);
             } else {
@@ -16261,31 +16365,41 @@ function resetSessionStats() {
         window.copyLobbyCode = copyLobbyCode;
 
         let _wopChoiceLockUntil = 0;
-        function submitWopChoice() {
+        function submitWopChoice(directChoice = null) {
             if (isSpectator) return;
             if (Date.now() < _wopChoiceLockUntil) return;
             const currentP = players[currentPlayerIndex];
             if (!currentP || !canControlPlayer(getUserDisplayName(currentP))) return;
 
             const button = document.getElementById("ui-select-btn");
-            if (button && button.disabled) return;
+            const kidsTruthBtn = document.getElementById("wop-kids-truth-btn");
+            const kidsDareBtn = document.getElementById("wop-kids-dare-btn");
+            if (directChoice && ((kidsTruthBtn && kidsTruthBtn.disabled) || (kidsDareBtn && kidsDareBtn.disabled))) return;
+            if (!directChoice && button && button.disabled) return;
 
-            const choice = document.getElementById("wop-choice").value;
+            const choiceSel = document.getElementById("wop-choice");
+            const choice = (directChoice === "truth" || directChoice === "dare")
+                ? directChoice
+                : (choiceSel ? choiceSel.value : "");
             if (choice !== "truth" && choice !== "dare") return;
+            if (choiceSel) choiceSel.value = choice;
 
-            // Doppelklick-Schutz: 1,2s sperren + Button disable
+            // Doppelklick-Schutz: 1,2s sperren + Buttons disablen
             _wopChoiceLockUntil = Date.now() + 1200;
             pendingChoice = choice;
-            if (button) {
-                button.disabled = true;
-                button.style.opacity = "0.6";
-                button.style.pointerEvents = "none";
-            }
+            [button, kidsTruthBtn, kidsDareBtn].forEach(b => {
+                if (!b) return;
+                b.disabled = true;
+                b.style.opacity = "0.6";
+                b.style.pointerEvents = "none";
+            });
             // Sofort lokal warten, damit kein Doppelklick / kein erneutes Anzeigen der Auswahl
             document.getElementById("wop-choice-area")?.classList.add("hidden");
             document.getElementById("waiting-for-player-box")?.classList.remove("hidden"); updateMinigameVisibility();
             document.getElementById("waiting-info-text").innerText = currentLang === "de"
                 ? "Warte auf die Aufgabe von einem Mitspieler…"
+                : currentLang === "nl"
+                ? "Wachten op een opdracht van een medespeler…"
                 : "Waiting for a task from another player…";
 
             const actingName = getUserDisplayName(currentP);
@@ -16783,26 +16897,27 @@ function resetSessionStats() {
             if (isSpectator) return;
             if (!currentSharedResult) return;
 
-            // Pass & Play: nächster noch offener Sitz auf diesem Gerät
-            const voterName = getNextControllableUnvotedName(nextTurnVotedPlayers);
-            if (!voterName) return;
+            // 1-Klick-Bestätigung für alle steuerbaren aktiven Sitze auf diesem Gerät (Pass & Play / Offline)
+            const voterNames = getAllControllableUnvotedNames(nextTurnVotedPlayers);
+            if (!voterNames.length) return;
 
-            document.getElementById("next-turn-btn").disabled = true;
+            const nextBtn = document.getElementById("next-turn-btn");
+            if (nextBtn) nextBtn.disabled = true;
 
-            const voteData = { type: 'VOTE_NEXT_TURN', playerName: voterName };
-
-            // Eigene Bestätigung sofort lokal registrieren.
-            handleIncomingData(voteData);
-
-            // Host verarbeitet/broadcastet sie; Client sendet sie nur an den Host.
-            if (!isHost) {
-                sendClientLobbyData(voteData);
-            } else {
-                broadcastLobbyData(voteData);
-            }
+            voterNames.forEach((voterName, idx) => {
+                const isLast = idx === voterNames.length - 1;
+                const voteData = { type: 'VOTE_NEXT_TURN', playerName: voterName };
+                if (isHost) {
+                    handleNextTurnVote(voterName, { deferExecute: !isLast });
+                    broadcastLobbyData(voteData);
+                } else {
+                    handleNextTurnVote(voterName, { deferExecute: true });
+                    sendClientLobbyData(voteData);
+                }
+            });
         }
 
-        function handleNextTurnVote(pName) {
+        function handleNextTurnVote(pName, opts = {}) {
             const activePlayers = players.filter(p => !p.eliminated && !p.isSpectator);
             const activeNames = activePlayers.map(p => getUserDisplayName(p));
             if (!activeNames.some(n => namesEqual(n, pName))) return;
@@ -16813,7 +16928,7 @@ function resetSessionStats() {
             document.getElementById("next-votes-count").innerText = nextTurnVotedPlayers.length;
             document.getElementById("next-votes-total").innerText = activePlayers.length;
 
-            // Button wieder freigeben, solange auf diesem Gerät noch Stimmen fehlen (Pass & Play)
+            // Button wieder freigeben, solange auf diesem Gerät noch Stimmen fehlen
             {
                 const nb = document.getElementById("next-turn-btn");
                 if (nb && !isSpectator) {
@@ -16831,7 +16946,7 @@ function resetSessionStats() {
             }
 
             // Erst wenn wirklich jeder aktive Spieler bestätigt hat, geht es weiter.
-            if (isHost && activePlayers.length > 0 && nextTurnVotedPlayers.length >= activePlayers.length) {
+            if (!opts.deferExecute && isHost && activePlayers.length > 0 && nextTurnVotedPlayers.length >= activePlayers.length) {
                 const nextData = { type: 'EXECUTE_NEXT_TURN' };
 
                 // Zuerst an alle Clients senden, damit Umschalten ohne lokale DOM-Verzögerung startet.
@@ -16869,6 +16984,10 @@ function resetSessionStats() {
             }
             const selectBtn = document.getElementById("ui-select-btn");
             if (selectBtn) { selectBtn.disabled = false; selectBtn.style.opacity = ""; selectBtn.style.pointerEvents = ""; }
+            ["wop-kids-truth-btn", "wop-kids-dare-btn"].forEach(id => {
+                const b = document.getElementById(id);
+                if (b) { b.disabled = false; b.style.opacity = ""; b.style.pointerEvents = ""; }
+            });
             nextTurnVotedPlayers = [];
             currentPlayerIndex++;
             updateWopTurn();
@@ -17014,22 +17133,27 @@ function resetSessionStats() {
 
         function voteNextRound() {
             if (isSpectator) return;
-            const voterName = getNextControllableUnvotedName(nextRoundVotedPlayers);
-            if (!voterName) return;
-            const voteData = { type: 'VOTE_NEXT_ROUND', playerName: voterName };
+            // 1-Klick-Bestätigung für alle steuerbaren aktiven Sitze auf diesem Gerät (Pass & Play / Offline)
+            const voterNames = getAllControllableUnvotedNames(nextRoundVotedPlayers);
+            if (!voterNames.length) return;
 
-            // 1) Eigene Bestätigung SOFORT lokal registrieren (analog zu voteNextTurn)
-            handleIncomingData(voteData);
+            const nrb = document.getElementById("next-round-btn");
+            if (nrb) nrb.disabled = true;
 
-            // 2) An Mitspieler / Host verteilen
-            if (!isHost) {
-                sendClientLobbyData(voteData);
-            } else {
-                broadcastLobbyData(voteData);
-            }
+            voterNames.forEach((voterName, idx) => {
+                const isLast = idx === voterNames.length - 1;
+                const voteData = { type: 'VOTE_NEXT_ROUND', playerName: voterName };
+                if (isHost) {
+                    handleNextRoundVote(voterName, { deferExecute: !isLast });
+                    broadcastLobbyData(voteData);
+                } else {
+                    handleNextRoundVote(voterName, { deferExecute: true });
+                    sendClientLobbyData(voteData);
+                }
+            });
         }
 
-        function handleNextRoundVote(pName) {
+        function handleNextRoundVote(pName, opts = {}) {
             const activePlayers = players.filter(p => !p.eliminated && !p.isSpectator);
             const activeNames = activePlayers.map(p => getUserDisplayName(p));
             if (!activeNames.some(n => namesEqual(n, pName))) return;
@@ -17056,7 +17180,7 @@ function resetSessionStats() {
                 }
             }
 
-            if (isHost) {
+            if (!opts.deferExecute && isHost) {
                 scheduleSaveGameState();
                 if (activeCount > 0 && nextRoundVotedPlayers.length >= activeCount) {
                     sendData({ type: 'NEXT_ROUND' });

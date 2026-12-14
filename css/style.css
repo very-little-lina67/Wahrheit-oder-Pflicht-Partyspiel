@@ -426,7 +426,7 @@
         }
 
         #chat-box-container {
-            margin-top: 20px;
+            margin-top: 12px;
             background: rgba(0, 0, 0, 0.4);
             border-radius: 12px;
             padding: 12px;
@@ -437,10 +437,10 @@
             text-align: left;
         }
         #chat-messages {
-            /* Deutlich höher: Nachrichten lesbar, Breite unverändert */
-            height: min(42vh, 320px);
-            min-height: 200px;
-            max-height: 420px;
+            /* Kompakter & gut lesbar direkt über dem Status-Panel */
+            height: min(28vh, 210px);
+            min-height: 130px;
+            max-height: 260px;
             overflow-y: auto;
             font-size: 14px;
             line-height: 1.45;
@@ -3865,13 +3865,12 @@ body.wop-modal-scroll-lock {
   width: min(100%, 420px);
   position: relative;
 }
-/* Spieler-Status-Panel: gut sichtbar, nicht unter dem Chat versteckt */
+/* Spieler-Status-Panel: ordentlich unter dem Live-Chat */
 #player-status-panel {
   position: relative;
   z-index: 5;
-  margin-top: 8px !important;
+  margin-top: 12px !important;
   margin-bottom: 10px !important;
-  order: -1;
 }
 #player-status-panel #ui-btn-status-settings {
   flex-shrink: 0;
@@ -4730,6 +4729,22 @@ h1, h2, h3, h4, p, label, a, li,
     background: rgba(14, 116, 144, 0.14);
     border: 1px solid rgba(56, 189, 248, 0.28);
 }
+.offline-submode-wrap {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.setup-offline-box--in-mode {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(14, 116, 144, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    text-align: center;
+}
+.setup-offline-box--in-mode #ui-offline-host-btn {
+    margin-bottom: 0 !important;
+}
 .offline-online-switch-box {
     margin-top: 12px;
     padding: 10px;
@@ -4747,6 +4762,65 @@ h1, h2, h3, h4, p, label, a, li,
     background: rgba(56, 189, 248, 0.16);
     border: 1px solid rgba(56, 189, 248, 0.35);
     color: #a5f3fc;
+}
+
+/* Kinder- & Familienmodus: große Wahrheit- (🗣️) & Pflicht-Buttons (🕺🏻) */
+.wop-kids-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+.wop-kids-choice-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 14px 10px !important;
+    margin: 0 !important;
+    border-radius: 14px !important;
+    border: 2px solid rgba(255, 255, 255, 0.22) !important;
+    color: #fff !important;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+    text-align: center;
+}
+.wop-kids-choice-btn:active {
+    transform: scale(0.97);
+}
+.wop-kids-choice-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.wop-kids-choice-btn--truth {
+    background: linear-gradient(145deg, #22c55e, #15803d) !important;
+    border-color: rgba(134, 239, 172, 0.65) !important;
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.34);
+}
+.wop-kids-choice-btn--dare {
+    background: linear-gradient(145deg, #ea580c, #db2777) !important;
+    border-color: rgba(253, 186, 116, 0.55) !important;
+    box-shadow: 0 8px 20px rgba(219, 39, 119, 0.28);
+}
+.wop-kids-choice-emoji {
+    font-size: 2rem;
+    line-height: 1.1;
+}
+.wop-kids-choice-title {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+}
+.wop-kids-choice-sub {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+@media (max-width: 340px) {
+    .wop-kids-choice-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 
