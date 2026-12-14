@@ -283,23 +283,21 @@
     ];
 
     const RAW_KIDS_BLOCKED_STEMS = [
-        "alkohol", "alcohol", "glühwein", "gluhwein", "horny", "porno", "masturb",
+        "horny", "porno", "masturb",
         "onani", "blowjob", "handjob", "saufspiel", "komasaufen", "lapdance", "vibrator",
         "cocktail", "zigarett", "cigarett", "zigarr", "sexual", "sexuel",
         "betrunken", "besoffen"
     ];
 
     const RAW_KIDS_BLOCKED_WHOLE_WORDS = [
-        "bier", "beer", "wein", "wine", "wijn", "vodka", "wodka", "tequila",
-        "whiskey", "whisky", "rum", "gin", "schnaps", "likör", "likor", "sekt", "champagner",
-        "champagne", "prosecco", "saufen", "drunk", "dronken", "shot", "shots", "promille", "kater",
+        "saufen", "drunk", "dronken", "shot", "shots", "promille", "kater",
         "sex", "sexy", "sexier", "sexiest", "geil", "geile", "geiler", "geiles", "porn",
         "nackt", "nackte", "nackten", "naked", "naakt", "nude", "nudes",
         "brust", "brüste", "boobs", "titten", "penis", "penisse", "vagina", "vaginas",
         "dick", "cock", "pussy", "dildo", "dildos",
         "orgasmus", "orgasmen", "orgasm", "orgasms", "blasen",
         "fick", "ficken", "fuck", "strip", "strippen", "stripper", "stripping",
-        "dessous", "unterwäsche", "lingerie", "knutschen", "fummeln", "petting",
+        "dessous", "lingerie", "knutschen", "fummeln", "petting",
         "fetisch", "fetish", "bdsm", "swinger", "kondom", "kondome", "condom", "condoms",
         "twerk", "twerken", "twerking", "shisha", "joint", "joints", "weed", "weeds",
         "kiffen", "kiffer", "cannabis", "kokain", "cocaine", "drogen", "drugs"
