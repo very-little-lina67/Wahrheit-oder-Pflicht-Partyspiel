@@ -1,6 +1,26 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.18] - 2026-12-13
+
+### Features & Improvements
+- **Admin/Master toggles for both content filters under Admin Panel → Tools (`index.html`, `js/app.js`, `js/wop-socket-client.js`, `server.js`, `database.js`, `lib/lobby-policy.mjs`, `js/content-filter.js`, `regelwerk.html`):**
+  - Under **Admin Panel → 🛠️ Tools**, **Admin** and **Master** accounts can now individually toggle both the **🛡️ Profanity Filter** and the **🧸 Kids & Family Filter** (alcohol, drugs & 18+) ON and OFF.
+  - The **🛠️ Tools** tab is restricted exclusively to **Admin** and **Master** roles; server endpoints (`/api/admin/content-filters` with `requireAdmin`) and Socket.IO actions (`CHAT_FILTER_SET`, `KIDS_FILTER_SET`, `CONTENT_FILTERS_SET`) verify the sender's DB role authoritatively.
+  - Changes persist in SQLite (`server_settings` → `content_filter_settings`), update all active lobbies immediately, and sync live across clients via Socket.IO (`filters:updated`), `/api/auth/me`, and `/api/content-filters` with full **German, English, and Dutch** localization.
+  - Both filter toggles apply consistently across lobby chat, direct messages, custom tasks, and answers.
+- **Hardened Kids & Family and Profanity filter + server-side policy enforcement (`js/content-filter.js`, `lib/content-filter.mjs`, `lib/lobby-policy.mjs`, `server.js`, `tests/content-filter.test.mjs`):**
+  - **Token-level stem & whole-word matching:** Replaced substring checks with token-level `word.startsWith(stem)` matching for Kids Mode stems and whole-word matching for profanity, eliminating false positives on benign words like *Marsch*, *thorny*, *Scunthorpe*, *Sextant*, *weinen*, *Cockpit*, *Brustschwimmen*, and *condominium*.
+  - **Single-pass normalized blocklists:** Blocklists are normalized once at startup (`ä → ae`, `ö → oe`, `ü → ue`, `ß → ss`, diacritics stripped) and deduplicated so stems and whole words don't overlap redundantly.
+  - **Expanded obfuscation & homoglyph normalization:** Detects evasion via separators (`s.e.x`, `a-l-k-o-h-o-l`, `s e x`), zero-width/invisible characters, Cyrillic/Greek/fullwidth/circled homoglyphs, repeated letters, and extended leetspeak (`@`, `$`, `€`, `£`, `!`, `|`, `+`, digits).
+  - **Server-authoritative enforcement & test suite:** `evaluateLobbyDataPolicy()` and `sanitizeLobbyStateForPolicy()` enforce Kids Mode policies, status sanitization (`horny: 0`, `alcohol: 0`), and admin filter flags on the server so `localStorage` or `lobby:state_sync` tampering cannot bypass them; verified via `npm test`.
+  - **Updated Rulebook (`regelwerk.html`):** Updated Section 9 in DE, EN, and NL to document both default-enabled filters and Admin/Master control under **Admin Panel → Tools** (`datenschutz.html` left untouched).
+
+### Misc
+- Version **2.1.18** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.18`; SW **`wop-party-v97`**.
+
+---
+
 ## [2.1.17] - 2026-12-13
 
 ### Features & Improvements

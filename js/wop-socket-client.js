@@ -642,6 +642,12 @@
                 window.dispatchEvent(new CustomEvent("wop:feedback_pending", { detail: data || {} }));
             } catch (_) {}
         });
+
+        socket.on("filters:updated", (data) => {
+            try {
+                window.dispatchEvent(new CustomEvent("wop:filters_updated", { detail: data || {} }));
+            } catch (_) {}
+        });
     }
 
     // 3. Database Adapter

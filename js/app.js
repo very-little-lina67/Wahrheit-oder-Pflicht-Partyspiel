@@ -3092,6 +3092,7 @@ appealTitle: "⚖️ Bezwaar indienen",
             const admRep = document.getElementById("ui-admin-tab-reports"); if (admRep) admRep.innerText = t.adminTabReports || admRep.innerText;
             const admApp = document.getElementById("ui-admin-tab-appeals"); if (admApp) admApp.innerText = t.adminTabAppeals || admApp.innerText;
             try { updateAdminFeedbackFilterLabels(); } catch (e) {}
+            try { updateAdminChatFilterUI(); } catch (e) {}
             const admClose = document.getElementById("ui-admin-close-btn"); if (admClose) admClose.innerText = t.adminCloseBtn;
 
             // Friends Modal
@@ -4086,6 +4087,9 @@ let truthCount = 0;
                 if (data && data.sessionToken && typeof window.__wopSetSessionToken === "function") {
                     window.__wopSetSessionToken(data.sessionToken);
                 }
+                if (data && data.contentFilters && typeof applyContentFilterSettings === "function") {
+                    applyContentFilterSettings(data.contentFilters);
+                }
                 return { ok: true, status: res.status, data };
             } catch (_) {
                 return { ok: false, status: 0 };
@@ -4237,6 +4241,7 @@ let truthCount = 0;
                 }
                 try { if (typeof checkHeiligabendReward === "function") checkHeiligabendReward(); } catch (_) {}
                 checkAdminPermissions();
+                try { if (typeof syncContentFilterSettingsFromServer === "function") syncContentFilterSettingsFromServer(); } catch (_) {}
                 startOnlineHeartbeat();
                 return true;
             } catch (e) {
@@ -5066,6 +5071,7 @@ let truthCount = 0;
                     kickBtn.classList.add("hidden");
                 }
             }
+            try { updateAdminChatFilterUI(); } catch (_) {}
         }
 
         function updateProfileModal() {
@@ -8765,48 +8771,217 @@ let truthCount = 0;
 
 
         let chatFilterEnabled = true;
+        let kidsFilterEnabled = true;
         try {
-            const saved = localStorage.getItem("wop_chat_filter_v1");
-            if (saved === "0") chatFilterEnabled = false;
-            if (saved === "1") chatFilterEnabled = true;
+            const savedChat = localStorage.getItem("wop_chat_filter_v1");
+            if (savedChat === "0") chatFilterEnabled = false;
+            if (savedChat === "1") chatFilterEnabled = true;
+            const savedKids = localStorage.getItem("wop_kids_filter_v1");
+            if (savedKids === "0") kidsFilterEnabled = false;
+            if (savedKids === "1") kidsFilterEnabled = true;
         } catch (e) {}
+        if (typeof window !== "undefined") {
+            window.chatFilterEnabled = chatFilterEnabled;
+            window.kidsFilterEnabled = kidsFilterEnabled;
+        }
 
         function isAdminOrMaster() {
             return myRole === "master" || myRole === "admin";
         }
 
+        function applyContentFilterSettings(settings) {
+            if (!settings || typeof settings !== "object") return;
+            if (typeof settings.chatFilterEnabled === "boolean") {
+                chatFilterEnabled = settings.chatFilterEnabled;
+                if (typeof window !== "undefined") window.chatFilterEnabled = chatFilterEnabled;
+                try { localStorage.setItem("wop_chat_filter_v1", chatFilterEnabled ? "1" : "0"); } catch (e) {}
+            }
+            if (typeof settings.kidsFilterEnabled === "boolean") {
+                kidsFilterEnabled = settings.kidsFilterEnabled;
+                if (typeof window !== "undefined") window.kidsFilterEnabled = kidsFilterEnabled;
+                try { localStorage.setItem("wop_kids_filter_v1", kidsFilterEnabled ? "1" : "0"); } catch (e) {}
+            }
+            updateAdminChatFilterUI();
+        }
+
+        async function syncContentFilterSettingsFromServer() {
+            try {
+                const res = await fetch("/api/content-filters", { cache: "no-store" });
+                if (!res.ok) return;
+                const data = await res.json().catch(() => null);
+                if (data) applyContentFilterSettings(data);
+            } catch (_) {}
+        }
+
+        if (typeof window !== "undefined") {
+            window.addEventListener("wop:filters_updated", (ev) => {
+                if (ev && ev.detail) applyContentFilterSettings(ev.detail);
+            });
+        }
+
         function updateAdminChatFilterUI() {
             try {
+                const canManage = isAdminOrMaster();
+                const toolsTab = document.getElementById("ui-admin-tab-tools");
+                if (toolsTab) toolsTab.style.display = canManage ? "" : "none";
+                const tools = document.getElementById("admin-tools-box");
+                if (tools) tools.style.display = canManage ? "" : "none";
+
+                const toolsHead = document.getElementById("ui-admin-tools-head");
+                if (toolsHead) {
+                    toolsHead.innerText = currentLang === "de"
+                        ? "🛠️ Admin-Werkzeuge"
+                        : currentLang === "nl"
+                        ? "🛠️ Admin-tools"
+                        : "🛠️ Admin Tools";
+                }
+
+                // 1. Beleidigungsfilter
                 const toggle = document.getElementById("admin-chat-filter-toggle");
-                if (toggle) toggle.checked = !!chatFilterEnabled;
+                if (toggle) {
+                    toggle.checked = !!chatFilterEnabled;
+                    toggle.disabled = !canManage;
+                }
+                const fHead = document.getElementById("ui-admin-filter-head");
+                if (fHead) {
+                    fHead.innerText = currentLang === "de"
+                        ? "🛡️ Beleidigungsfilter (Chat, Aufgaben & Antworten)"
+                        : currentLang === "nl"
+                        ? "🛡️ Scheldwoordenfilter (chat, taken & antwoorden)"
+                        : "🛡️ Profanity Filter (Chat, Tasks & Answers)";
+                }
+                const fDesc = document.getElementById("ui-admin-filter-desc");
+                if (fDesc) {
+                    fDesc.innerText = currentLang === "de"
+                        ? "Filtert deutsche & englische Beleidigungen in Chat, DMs, Aufgaben und Antworten. Steuerung nur für Admin/Master."
+                        : currentLang === "nl"
+                        ? "Filtert Duitse & Engelse beledigingen in chat, DM's, opdrachten en antwoorden. Alleen beheerbaar door Admin/Master."
+                        : "Filters German & English profanity in chat, DMs, tasks, and answers. Controlled by Admin/Master only.";
+                }
+                const lbl = document.getElementById("ui-admin-filter-toggle-label");
+                if (lbl) {
+                    lbl.innerText = currentLang === "de"
+                        ? "Beleidigungsfilter aktiv"
+                        : currentLang === "nl"
+                        ? "Scheldwoordenfilter actief"
+                        : "Profanity filter enabled";
+                }
                 const st = document.getElementById("ui-admin-filter-status");
                 if (st) {
                     st.innerText = chatFilterEnabled
-                        ? (currentLang === "de" ? "Status: aktiv – Beleidigungen werden blockiert." : "Status: on – insults are blocked.")
-                        : (currentLang === "de" ? "Status: aus – Filter deaktiviert." : "Status: off – filter disabled.");
+                        ? (currentLang === "de"
+                            ? "Status: aktiv – Beleidigungen werden blockiert."
+                            : currentLang === "nl"
+                            ? "Status: actief – beledigingen worden geblokkeerd."
+                            : "Status: active – profanity is blocked.")
+                        : (currentLang === "de"
+                            ? "Status: aus – Beleidigungsfilter deaktiviert."
+                            : currentLang === "nl"
+                            ? "Status: uit – scheldwoordenfilter uitgeschakeld."
+                            : "Status: off – profanity filter disabled.");
                     st.style.color = chatFilterEnabled ? "#86efac" : "#fca5a5";
                 }
-                const tools = document.getElementById("admin-tools-box");
-                if (tools) tools.style.display = isAdminOrMaster() ? "" : "none";
-                const lbl = document.getElementById("ui-admin-filter-toggle-label");
-                if (lbl) lbl.innerText = currentLang === "de" ? "Beleidigungsfilter aktiv" : "Insult filter enabled";
+
+                // 2. Kinder- & Familienfilter
+                const kToggle = document.getElementById("admin-kids-filter-toggle");
+                if (kToggle) {
+                    kToggle.checked = !!kidsFilterEnabled;
+                    kToggle.disabled = !canManage;
+                }
+                const kHead = document.getElementById("ui-admin-kids-filter-head");
+                if (kHead) {
+                    kHead.innerText = currentLang === "de"
+                        ? "🧸 Kinder- & Familienfilter (Alkohol, Drogen & 18+)"
+                        : currentLang === "nl"
+                        ? "🧸 Kinder- & familiefilter (alcohol, drugs & 18+)"
+                        : "🧸 Kids & Family Filter (Alcohol, Drugs & 18+)";
+                }
+                const kDesc = document.getElementById("ui-admin-kids-filter-desc");
+                if (kDesc) {
+                    kDesc.innerText = currentLang === "de"
+                        ? "Blockiert im Kinder- & Familienmodus Alkohol-, Drogen- und 18+-Begriffe in Chat, Aufgaben und Antworten. Steuerung nur für Admin/Master."
+                        : currentLang === "nl"
+                        ? "Blokkeert in de Kinder- & familiemodus alcohol-, drugs- en 18+-termen in chat, opdrachten en antwoorden. Alleen beheerbaar door Admin/Master."
+                        : "Blocks alcohol, drug, and 18+ terms in Kids & Family Mode across chat, tasks, and answers. Controlled by Admin/Master only.";
+                }
+                const kLbl = document.getElementById("ui-admin-kids-filter-toggle-label");
+                if (kLbl) {
+                    kLbl.innerText = currentLang === "de"
+                        ? "Kinder- & Familienfilter aktiv"
+                        : currentLang === "nl"
+                        ? "Kinder- & familiefilter actief"
+                        : "Kids & Family filter enabled";
+                }
+                const kSt = document.getElementById("ui-admin-kids-filter-status");
+                if (kSt) {
+                    kSt.innerText = kidsFilterEnabled
+                        ? (currentLang === "de"
+                            ? "Status: aktiv – Alkohol, Drogen & 18+ im Kindermodus blockiert."
+                            : currentLang === "nl"
+                            ? "Status: actief – alcohol, drugs & 18+ in kindermodus geblokkeerd."
+                            : "Status: active – alcohol, drugs & 18+ blocked in Kids Mode.")
+                        : (currentLang === "de"
+                            ? "Status: aus – Kinder- & Familienfilter deaktiviert."
+                            : currentLang === "nl"
+                            ? "Status: uit – kinder- & familiefilter uitgeschakeld."
+                            : "Status: off – Kids & Family filter disabled.");
+                    kSt.style.color = kidsFilterEnabled ? "#86efac" : "#fca5a5";
+                }
             } catch (e) {
                 console.warn("updateAdminChatFilterUI", e);
+            }
+        }
+
+        async function persistAdminFilterSettings(patch, prevState) {
+            try {
+                const res = await fetch("/api/admin/content-filters", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(patch)
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error((data && data.error) || ("HTTP " + res.status));
+                }
+                applyContentFilterSettings(data);
+            } catch (e) {
+                applyContentFilterSettings(prevState);
+                alert((typeof msg === "function"
+                    ? msg("msgFilterSaveFailed", "Filter-Einstellung konnte nicht gespeichert werden: ", "Could not save filter setting: ")
+                    : "Filter-Einstellung konnte nicht gespeichert werden: ") + (e && e.message ? e.message : e));
             }
         }
 
         function adminSetChatFilterEnabled(enabled) {
             if (!isAdminOrMaster()) {
                 alert(typeof msg === "function" ? msg("msgNoPermission", "Keine Berechtigung.", "No permission.") : "Keine Berechtigung.");
+                updateAdminChatFilterUI();
                 return;
             }
-            chatFilterEnabled = !!enabled;
-            try { localStorage.setItem("wop_chat_filter_v1", chatFilterEnabled ? "1" : "0"); } catch (e) {}
+            const prevState = { chatFilterEnabled, kidsFilterEnabled };
+            const nextVal = !!enabled;
+            applyContentFilterSettings({ chatFilterEnabled: nextVal });
             try {
                 if (activeLobbyCode && isHost) scheduleSaveGameState();
-                else if (activeLobbyCode) sendData({ type: "CHAT_FILTER_SET", enabled: chatFilterEnabled, by: myName });
+                else if (activeLobbyCode) sendData({ type: "CHAT_FILTER_SET", enabled: nextVal, by: myName });
             } catch (e) {}
-            updateAdminChatFilterUI();
+            persistAdminFilterSettings({ chatFilterEnabled: nextVal }, prevState);
+        }
+
+        function adminSetKidsFilterEnabled(enabled) {
+            if (!isAdminOrMaster()) {
+                alert(typeof msg === "function" ? msg("msgNoPermission", "Keine Berechtigung.", "No permission.") : "Keine Berechtigung.");
+                updateAdminChatFilterUI();
+                return;
+            }
+            const prevState = { chatFilterEnabled, kidsFilterEnabled };
+            const nextVal = !!enabled;
+            applyContentFilterSettings({ kidsFilterEnabled: nextVal });
+            try {
+                if (activeLobbyCode && isHost) scheduleSaveGameState();
+                else if (activeLobbyCode) sendData({ type: "KIDS_FILTER_SET", enabled: nextVal, by: myName });
+            } catch (e) {}
+            persistAdminFilterSettings({ kidsFilterEnabled: nextVal }, prevState);
         }
 
         function endRoundToLobby(reasonText) {
@@ -8888,6 +9063,14 @@ let truthCount = 0;
             }
             if (adminActiveTab === "applications") {
                 try { renderAdminApplicationsList(); } catch (e) { console.warn(e); }
+            }
+            if (adminActiveTab === "tools") {
+                if (!isAdminOrMaster()) {
+                    switchAdminTab("users");
+                    return;
+                }
+                try { syncContentFilterSettingsFromServer(); } catch (e) { console.warn(e); }
+                try { updateAdminChatFilterUI(); } catch (e) { console.warn(e); }
             }
         }
         window.switchAdminTab = switchAdminTab;
@@ -9792,6 +9975,7 @@ let truthCount = 0;
                     return;
                 }
                 try { updateAdminFeedbackFilterLabels(); } catch (e) { console.warn(e); }
+                try { syncContentFilterSettingsFromServer(); } catch (e) { console.warn(e); }
                 try { updateAdminChatFilterUI(); } catch (e) { console.warn(e); }
                 // Frische User-Liste (Online-Status) – Cache verwerfen
                 adminUserListCache = null;
@@ -9825,7 +10009,9 @@ let truthCount = 0;
             clearActivePage();
         }
         window.closeAdminModal = closeAdminModal;
-                window.adminSetChatFilterEnabled = adminSetChatFilterEnabled;
+        window.adminSetChatFilterEnabled = adminSetChatFilterEnabled;
+        window.adminSetKidsFilterEnabled = adminSetKidsFilterEnabled;
+        window.updateAdminChatFilterUI = updateAdminChatFilterUI;
         if (typeof setAdminFeedbackFilter === "function") window.setAdminFeedbackFilter = setAdminFeedbackFilter;
 
         
@@ -11401,7 +11587,7 @@ function openAdminApplyModal() {
                     return;
                 }
                 if (typeof passChatFilter === "function" && !passChatFilter(text)) {
-                    notifyChatBlocked();
+                    notifyChatBlocked(text);
                     return;
                 }
                 const sendBtn = document.getElementById("ui-dm-send-btn");
@@ -12970,7 +13156,8 @@ function openAdminApplyModal() {
                 phase: gamePhase || "lobby",
                 gameStarted: !!gameStarted,
                 lobbyMode: normalizeLobbyMode(lobbyMode),
-                    chatFilterEnabled: !!chatFilterEnabled,
+                chatFilterEnabled: !!chatFilterEnabled,
+                kidsFilterEnabled: !!kidsFilterEnabled,
                 lookingForPlayers: false,
                 currentPlayerIndex: Number(currentPlayerIndex) || 0,
                 pendingChoice: pendingChoice || "",
@@ -13163,9 +13350,11 @@ function openAdminApplyModal() {
                     document.getElementById("lobby-wait-box")?.classList.remove("hidden");
                 } catch (_) {}
             }
-            if (typeof data.chatFilterEnabled === "boolean") {
-                chatFilterEnabled = data.chatFilterEnabled;
-                try { localStorage.setItem("wop_chat_filter_v1", chatFilterEnabled ? "1" : "0"); } catch (e) {}
+            if (typeof data.chatFilterEnabled === "boolean" || typeof data.kidsFilterEnabled === "boolean") {
+                applyContentFilterSettings({
+                    chatFilterEnabled: data.chatFilterEnabled,
+                    kidsFilterEnabled: data.kidsFilterEnabled
+                });
             }
 
             const turnStateChanged = (prevPhase !== phase)
@@ -13557,6 +13746,9 @@ function openAdminApplyModal() {
                                 lobbyMode = normalizeLobbyMode(lData.lobby.settings.lobbyMode);
                                 applyLobbyModeUI();
                             }
+                            if (lData.lobby.state) {
+                                applyContentFilterSettings(lData.lobby.state);
+                            }
                         }
                     }
                 } catch (_) {}
@@ -13579,6 +13771,9 @@ function openAdminApplyModal() {
                                     if (cb.lobby.settings && cb.lobby.settings.lobbyMode) {
                                         lobbyMode = normalizeLobbyMode(cb.lobby.settings.lobbyMode);
                                         applyLobbyModeUI();
+                                    }
+                                    if (cb.lobby.state) {
+                                        applyContentFilterSettings(cb.lobby.state);
                                     }
                                     resolve(true);
                                 } else {
@@ -14330,7 +14525,7 @@ function resetSessionStats() {
                 setupCreatorUI(data.targetPlayer, data.choice, data.creatorName);
             } else if (data.type === 'SHOW_TASK') {
                 const incomingTask = String(data.taskText || "");
-                if (textContainsProfanity(incomingTask) || (isKidsMode() && textContainsKidsBlockedTerms(incomingTask))) {
+                if (typeof passChatFilter === "function" && !passChatFilter(incomingTask)) {
                     return;
                 }
                 currentTaskText = incomingTask;
@@ -14342,9 +14537,8 @@ function resetSessionStats() {
                 const incomingTask = String(data.taskText || "");
                 const incomingResult = String(data.resultText || "");
                 if (
-                    textContainsProfanity(incomingTask) ||
-                    textContainsProfanity(incomingResult) ||
-                    (isKidsMode() && (textContainsKidsBlockedTerms(incomingTask) || textContainsKidsBlockedTerms(incomingResult)))
+                    typeof passChatFilter === "function" &&
+                    (!passChatFilter(incomingTask) || !passChatFilter(incomingResult))
                 ) {
                     return;
                 }
@@ -14469,10 +14663,15 @@ function resetSessionStats() {
             } else if (data.type === 'CHAT_FILTER_SET') {
                 // Nur von Admin/Master-Steuerung – Clients übernehmen den Schalter
                 if (typeof data.enabled === "boolean") {
-                    chatFilterEnabled = data.enabled;
-                    try { localStorage.setItem("wop_chat_filter_v1", chatFilterEnabled ? "1" : "0"); } catch (e) {}
-                    updateAdminChatFilterUI();
+                    applyContentFilterSettings({ chatFilterEnabled: data.enabled });
                 }
+            } else if (data.type === 'KIDS_FILTER_SET') {
+                // Nur von Admin/Master-Steuerung – Clients übernehmen den Schalter
+                if (typeof data.enabled === "boolean") {
+                    applyContentFilterSettings({ kidsFilterEnabled: data.enabled });
+                }
+            } else if (data.type === 'CONTENT_FILTERS_SET') {
+                applyContentFilterSettings(data);
             } else if (data.type === 'PRIVATE_MSG') {
                 // Privatnachricht: nur Absender und Empfänger sehen sie in der UI.
                 // (Übertragung läuft weiterhin über den Host – Filter ist clientseitig.)
@@ -15335,10 +15534,8 @@ function resetSessionStats() {
             let taskText = (customTaskEl ? customTaskEl.value : "").trim();
             const t = translations[currentLang] || translations.de;
             if (!taskText) { alert(t.alertTask); return; }
-            if (textContainsProfanity(taskText) || (isKidsMode() && textContainsKidsBlockedTerms(taskText))) {
-                alert(isKidsMode()
-                    ? (t.kidsTaskBlocked || "🧸 Im Kinder- & Familienmodus sind nur freundliche, alkoholfreie und jugendfreie Fragen & Aufgaben erlaubt!")
-                    : (typeof msg === "function" ? msg("msgChatBlocked", "Nachricht blockiert: Beleidigungen sind nicht erlaubt.", "Message blocked: insults are not allowed.") : "Nachricht blockiert."));
+            if (typeof passChatFilter === "function" && !passChatFilter(taskText)) {
+                notifyChatBlocked(taskText);
                 return;
             }
             const currentP = players[currentPlayerIndex];
@@ -15355,7 +15552,7 @@ function resetSessionStats() {
                 { type: 'SHOW_TASK', targetPlayer: targetPlayer, choice: pendingChoice, taskText: taskText, creator: creatorName },
                 (res) => {
                     if (res && res.blocked) {
-                        notifyChatBlocked();
+                        notifyChatBlocked(taskText);
                     }
                 }
             );
@@ -15442,8 +15639,8 @@ function resetSessionStats() {
 
             const ans = document.getElementById("player-answer-input").value.trim();
             if (!ans) { alert(translations[currentLang].alertAnswer); return; }
-            if (textContainsProfanity(ans) || (isKidsMode() && textContainsKidsBlockedTerms(ans))) {
-                notifyChatBlocked();
+            if (typeof passChatFilter === "function" && !passChatFilter(ans)) {
+                notifyChatBlocked(ans);
                 return;
             }
 
@@ -15465,7 +15662,7 @@ function resetSessionStats() {
 
             // Zuerst über WebSocket verteilen, dann sofort UI umschalten
             const onResultAck = (res) => {
-                if (res && res.blocked) notifyChatBlocked();
+                if (res && res.blocked) notifyChatBlocked(ans);
             };
             if (!isHost) {
                 sendClientLobbyData(resultData, onResultAck);
@@ -16327,13 +16524,18 @@ function resetSessionStats() {
             if (typeof _wopContentFilter.passChatFilter === "function") {
                 return _wopContentFilter.passChatFilter(text, Object.assign({
                     isKidsMode: isKidsMode(),
-                    chatFilterEnabled: !!chatFilterEnabled
+                    chatFilterEnabled: !!chatFilterEnabled,
+                    kidsFilterEnabled: !!kidsFilterEnabled
                 }, opts || {}));
             }
             return true;
         }
-        function notifyChatBlocked() {
-            if (isKidsMode()) {
+        function notifyChatBlocked(blockedText) {
+            const txt = String(blockedText || "");
+            const isKidsTerm = isKidsMode() && kidsFilterEnabled && (
+                !txt || textContainsKidsBlockedTerms(txt) || !chatFilterEnabled || !textContainsProfanity(txt)
+            );
+            if (isKidsTerm && isKidsMode() && kidsFilterEnabled) {
                 const t = translations[currentLang] || translations.de;
                 alert(t.kidsTaskBlocked || "🧸 Im Kinder- & Familienmodus sind nur freundliche, alkoholfreie und jugendfreie Nachrichten erlaubt!");
                 return;
@@ -16631,7 +16833,7 @@ function resetSessionStats() {
             const text = input.value.trim();
             if (!text) return;
             if (typeof passChatFilter === "function" && !passChatFilter(text)) {
-                notifyChatBlocked();
+                notifyChatBlocked(text);
                 return;
             }
 

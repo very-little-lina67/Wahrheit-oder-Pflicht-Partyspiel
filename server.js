@@ -109,7 +109,9 @@ import {
     getBerlinDateParts,
     getUserPeriodRecap,
     markRecapSeen,
-    getOrComputeDailyGlobalAverages
+    getOrComputeDailyGlobalAverages,
+    getContentFilterSettings,
+    setContentFilterSettings
 } from './database.js';
 import {
     normalizeLobbyMode,
@@ -117,6 +119,9 @@ import {
     evaluateLobbyDataPolicy,
     sanitizeLobbyStateForPolicy
 } from './lib/lobby-policy.mjs';
+import {
+    textContainsProfanity
+} from './lib/content-filter.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -913,7 +918,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.17',
+        version: '2.1.18',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -949,6 +954,19 @@ app.get('/api/lobby/:code', requireAuth, async (req, res) => {
     }
 });
 
+app.get('/api/content-filters', requireAuth, async (req, res) => {
+    try {
+        const filters = await getContentFilterSettings();
+        res.json({
+            success: true,
+            chatFilterEnabled: filters.chatFilterEnabled,
+            kidsFilterEnabled: filters.kidsFilterEnabled
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 app.get('/api/auth/me', requireAuth, async (req, res) => {
     try {
         const freshToken = req.refreshedSessionToken || signSessionToken({
@@ -956,10 +974,15 @@ app.get('/api/auth/me', requireAuth, async (req, res) => {
             role: req.authUser.role
         });
         setSessionCookie(req, res, freshToken);
+        const filters = await getContentFilterSettings();
         res.json({
             success: true,
             sessionToken: freshToken,
-            user: stripSensitiveUserFields(req.authDbUser)
+            user: stripSensitiveUserFields(req.authDbUser),
+            contentFilters: {
+                chatFilterEnabled: filters.chatFilterEnabled,
+                kidsFilterEnabled: filters.kidsFilterEnabled
+            }
         });
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -2264,6 +2287,14 @@ app.post('/api/dm/send', requireAuth, async (req, res) => {
         const cleanFrom = String(fromEmail || req.authUser.email).trim().toLowerCase();
         if (cleanFrom !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         if (!toEmail || !text) return res.status(400).json({ error: 'Parameter unvollständig.' });
+        const filters = await getContentFilterSettings();
+        if (filters.chatFilterEnabled && textContainsProfanity(String(text))) {
+            return res.status(400).json({
+                blocked: true,
+                reason: 'profanity',
+                error: 'Nachricht blockiert: Beleidigungen sind nicht erlaubt.'
+            });
+        }
         const senderName = fromName || req.authDbUser.name || '';
         const msg = await saveDirectMessage(cleanFrom, senderName, toEmail, text);
 
@@ -2466,6 +2497,49 @@ app.get('/api/admin/status', requireAuth, requireAdmin, async (req, res) => {
             activeConnections: typeof socketUsers !== 'undefined' ? socketUsers.size : 0,
             activeLobbies: typeof activeLobbies !== 'undefined' ? activeLobbies.size : 0
         });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/admin/content-filters', requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const filters = await getContentFilterSettings();
+        res.json({ success: true, ...filters });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/admin/content-filters', requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const body = req.body || {};
+        const patch = { updatedBy: req.authUser.email };
+        if (typeof body.chatFilterEnabled === 'boolean') {
+            patch.chatFilterEnabled = body.chatFilterEnabled;
+        }
+        if (typeof body.kidsFilterEnabled === 'boolean') {
+            patch.kidsFilterEnabled = body.kidsFilterEnabled;
+        }
+        const updated = await setContentFilterSettings(patch);
+
+        // Alle aktiven Lobbys sofort aktualisieren und synchronisieren
+        const filterPayload = {
+            chatFilterEnabled: updated.chatFilterEnabled,
+            kidsFilterEnabled: updated.kidsFilterEnabled
+        };
+        for (const [code, lobby] of activeLobbies.entries()) {
+            if (!lobby) continue;
+            lobby.state = {
+                ...(lobby.state || {}),
+                ...filterPayload
+            };
+            lobby.updatedAt = Date.now();
+            saveLobbyState(code, lobby.hostEmail, lobby.settings, lobby.state).catch(() => {});
+        }
+        io.emit('filters:updated', filterPayload);
+
+        res.json({ success: true, ...updated });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
@@ -3259,6 +3333,14 @@ io.on('connection', (socket) => {
         });
 
         try {
+            const filters = await getContentFilterSettings();
+            socket.emit('filters:updated', {
+                chatFilterEnabled: filters.chatFilterEnabled,
+                kidsFilterEnabled: filters.kidsFilterEnabled
+            });
+        } catch (_) {}
+
+        try {
             const pendingFb = await getPendingFeedbackNotifications(email);
             if (Array.isArray(pendingFb) && pendingFb.length > 0) {
                 socket.emit('feedback:pending_notifications', { items: pendingFb });
@@ -3436,6 +3518,7 @@ io.on('connection', (socket) => {
             const normalizedSettings = (settings && typeof settings === 'object') ? { ...settings } : {};
             const initialMode = normalizeLobbyMode(normalizedSettings.lobbyMode);
             normalizedSettings.lobbyMode = initialMode;
+            const globalFilters = await getContentFilterSettings().catch(() => ({ chatFilterEnabled: true, kidsFilterEnabled: true }));
             lobbyObj = {
                 code: cleanCode,
                 hostEmail: authEmail,
@@ -3449,6 +3532,8 @@ io.on('connection', (socket) => {
                     started: false,
                     gameStarted: false,
                     lobbyMode: initialMode,
+                    chatFilterEnabled: globalFilters.chatFilterEnabled,
+                    kidsFilterEnabled: globalFilters.kidsFilterEnabled,
                     currentPlayerIndex: 0,
                     currentTask: null,
                     gameState: {}
@@ -3498,6 +3583,7 @@ io.on('connection', (socket) => {
                 const restoredSettings = (persisted.settings && Object.keys(persisted.settings).length)
                     ? { ...persisted.settings, lobbyMode: restoredMode }
                     : { lobbyMode: restoredMode };
+                const globalFilters = await getContentFilterSettings().catch(() => ({ chatFilterEnabled: true, kidsFilterEnabled: true }));
                 const baseLobby = {
                     code: cleanCode,
                     hostEmail: persisted.hostEmail,
@@ -3507,7 +3593,11 @@ io.on('connection', (socket) => {
                     players: persisted.state?.players || [],
                     spectators: [],
                     chatMessages: persisted.state?.chatMessages || [],
-                    state: persisted.state || {},
+                    state: {
+                        chatFilterEnabled: globalFilters.chatFilterEnabled,
+                        kidsFilterEnabled: globalFilters.kidsFilterEnabled,
+                        ...(persisted.state || {})
+                    },
                     updatedAt: Date.now()
                 };
                 baseLobby.state = sanitizeLobbyStateForPolicy(baseLobby, baseLobby.state);
@@ -3753,7 +3843,7 @@ io.on('connection', (socket) => {
         }
 
         let isAdminSender = false;
-        if (data && data.type === 'CHAT_FILTER_SET') {
+        if (data && (data.type === 'CHAT_FILTER_SET' || data.type === 'KIDS_FILTER_SET' || data.type === 'CONTENT_FILTERS_SET')) {
             const dbUser = await getUserByEmail(authEmail).catch(() => null);
             isAdminSender = Boolean(dbUser && isAdminOrMaster(dbUser.role, authEmail));
         }
@@ -3801,9 +3891,25 @@ io.on('connection', (socket) => {
             saveLobbyState(cleanCode, lobby.hostEmail, lobby.settings, lobby.state).catch(() => {});
         }
 
-        if (lobby && safeData.type === 'CHAT_FILTER_SET' && typeof safeData.enabled === 'boolean') {
-            lobby.state = { ...(lobby.state || {}), chatFilterEnabled: safeData.enabled };
+        if (lobby && isAdminSender && (safeData.type === 'CHAT_FILTER_SET' || safeData.type === 'KIDS_FILTER_SET' || safeData.type === 'CONTENT_FILTERS_SET')) {
+            const filterPatch = { updatedBy: authEmail };
+            if (safeData.type === 'CHAT_FILTER_SET' && typeof safeData.enabled === 'boolean') {
+                filterPatch.chatFilterEnabled = safeData.enabled;
+            } else if (safeData.type === 'KIDS_FILTER_SET' && typeof safeData.enabled === 'boolean') {
+                filterPatch.kidsFilterEnabled = safeData.enabled;
+            } else if (safeData.type === 'CONTENT_FILTERS_SET') {
+                if (typeof safeData.chatFilterEnabled === 'boolean') filterPatch.chatFilterEnabled = safeData.chatFilterEnabled;
+                if (typeof safeData.kidsFilterEnabled === 'boolean') filterPatch.kidsFilterEnabled = safeData.kidsFilterEnabled;
+            }
+            const updatedFilters = await setContentFilterSettings(filterPatch).catch(() => null);
+            const filterState = {
+                chatFilterEnabled: updatedFilters ? updatedFilters.chatFilterEnabled : (typeof filterPatch.chatFilterEnabled === 'boolean' ? filterPatch.chatFilterEnabled : (lobby.state?.chatFilterEnabled ?? true)),
+                kidsFilterEnabled: updatedFilters ? updatedFilters.kidsFilterEnabled : (typeof filterPatch.kidsFilterEnabled === 'boolean' ? filterPatch.kidsFilterEnabled : (lobby.state?.kidsFilterEnabled ?? true))
+            };
+            lobby.state = { ...(lobby.state || {}), ...filterState };
             lobby.updatedAt = Date.now();
+            saveLobbyState(cleanCode, lobby.hostEmail, lobby.settings, lobby.state).catch(() => {});
+            io.emit('filters:updated', filterState);
         }
 
         if (targetEmail) {

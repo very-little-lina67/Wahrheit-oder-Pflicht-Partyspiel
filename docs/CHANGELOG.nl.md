@@ -5,6 +5,27 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.18] - 2026-12-13
+
+### Functies & Verbeteringen
+- **Admin/Master-bediening voor beide inhoudsfilters in Adminpaneel → Tools (`index.html`, `js/app.js`, `js/wop-socket-client.js`, `server.js`, `database.js`, `lib/lobby-policy.mjs`, `js/content-filter.js`, `regelwerk.html`):**
+  - Onder **Adminpaneel → 🛠️ Tools** kunnen accounts met de rol **Admin** of **Master** nu zowel het **🛡️ Scheldwoordenfilter** als het **🧸 Kinder- & familiefilter** (alcohol, drugs & 18+) afzonderlijk aan- en uitzetten.
+  - Het tabblad **🛠️ Tools** wordt uitsluitend voor **Admin** en **Master** weergegeven; de server controleert zowel bij `/api/admin/content-filters` (`requireAdmin`) als bij Socket-events (`CHAT_FILTER_SET`, `KIDS_FILTER_SET`, `CONTENT_FILTERS_SET`) autoritatief de rol in de database.
+  - Wijzigingen worden blijvend opgeslagen in SQLite (`server_settings` → `content_filter_settings`), direct toegepast op alle actieve lobby's en live via Socket.IO (`filters:updated`), `/api/auth/me` en `/api/content-filters` gesynchroniseerd in het **Duits, Engels en Nederlands**.
+  - Beide filterschakelaars werken consequent voor lobbychat, privéberichten/DM's, eigen opdrachten en antwoorden.
+- **Verbeterd kinder- & familie- en scheldwoordenfilter + server-side afdwinging (`js/content-filter.js`, `lib/content-filter.mjs`, `lib/lobby-policy.mjs`, `server.js`, `tests/content-filter.test.mjs`):**
+  - **Token- & hele-woordcontrole in plaats van substring-matches:** De kinderstammen controleren nu op woordniveau met `word.startsWith(stem)` en scheldwoorden worden op hele woorden gecontroleerd, waardoor onterechte blokkades bij normale woorden zoals *Marsch*, *thorny*, *Scunthorpe*, *Sextant*, *weinen*, *Cockpit*, *Brustschwimmen* en *condominium* verdwijnen.
+  - **Eenmalig genormaliseerde blokkeerlijsten:** Alle lijsten worden bij opstarten één keer genormaliseerd (`ä → ae`, `ö → oe`, `ü → ue`, `ß → ss`, diakritische tekens) en ontdubbeld.
+  - **Uitgebreide obfuscatie- & homogliefherkenning:** Herkent omzeilingspogingen met scheidingstekens (`s.e.x`, `a-l-k-o-h-o-l`, `s e x`), onzichtbare tekens, Cyrillische/Griekse/fullwidth-/omcirkelde homogliefen, herhaalde letters en uitgebreid leetspeak (`@`, `$`, `€`, `£`, `!`, `|`, `+`, cijfers).
+  - **Server-side lobbybeleid & unit-tests:** `evaluateLobbyDataPolicy()` en `sanitizeLobbyStateForPolicy()` dwingen kindermodus-regels, statuslimieten (`horny: 0`, `alcohol: 0`) en filterschakelaars op de server af tegen manipulatie van `localStorage` of `lobby:state_sync`; getest via `npm test`.
+  - **Spelregels bijgewerkt (`regelwerk.html`):** Sectie 9 in DE, EN en NL beschrijft nu beide standaard actieve filters en de aan-/uit-bediening door Admin/Master onder **Adminpaneel → Tools** (`datenschutz.html` is ongewijzigd gebleven).
+
+### Overig
+- Versie **2.1.18** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.18`; SW **`wop-party-v97`**.
+
+---
+
+
 ## [2.1.17] - 2026-12-13
 
 ### Functies & Verbeteringen

@@ -347,18 +347,22 @@
     function passChatFilter(text, opts) {
         opts = opts || {};
         if (opts.system) return true;
+        const profanityEnabled = typeof opts.chatFilterEnabled === "boolean"
+            ? opts.chatFilterEnabled
+            : (typeof root !== "undefined" && typeof root.chatFilterEnabled === "boolean" ? root.chatFilterEnabled : true);
+        if (profanityEnabled && textContainsProfanity(text)) {
+            return false;
+        }
         const kidsMode = typeof opts.isKidsMode === "boolean"
             ? opts.isKidsMode
             : (typeof root !== "undefined" && typeof root.isKidsMode === "function" ? Boolean(root.isKidsMode()) : false);
-        if (kidsMode) {
-            if (textContainsProfanity(text) || textContainsKidsBlockedTerms(text)) return false;
-            return true;
+        const kidsContentFilterEnabled = typeof opts.kidsFilterEnabled === "boolean"
+            ? opts.kidsFilterEnabled
+            : (typeof root !== "undefined" && typeof root.kidsFilterEnabled === "boolean" ? root.kidsFilterEnabled : true);
+        if (kidsMode && kidsContentFilterEnabled && textContainsKidsBlockedTerms(text)) {
+            return false;
         }
-        const filterEnabled = typeof opts.chatFilterEnabled === "boolean"
-            ? opts.chatFilterEnabled
-            : (typeof root !== "undefined" && typeof root.chatFilterEnabled === "boolean" ? root.chatFilterEnabled : true);
-        if (!filterEnabled) return true;
-        return !textContainsProfanity(text);
+        return true;
     }
 
     const api = {

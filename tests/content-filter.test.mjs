@@ -286,3 +286,74 @@ test('server-side lobby policy prevents localStorage and socket bypasses in kids
     assert.equal(sanitized.playerStatuses.Kid.alcohol, 0);
     assert.equal(sanitized.chatMessages.length, 2);
 });
+
+test('admin/master filter toggles independently control profanity and kids filters while blocking non-admins', () => {
+    // Independent passChatFilter flags
+    assert.equal(passChatFilter('idiot', { isKidsMode: true, chatFilterEnabled: false, kidsFilterEnabled: true }), true);
+    assert.equal(passChatFilter('Bier', { isKidsMode: true, chatFilterEnabled: false, kidsFilterEnabled: true }), false);
+    assert.equal(passChatFilter('Bier', { isKidsMode: true, chatFilterEnabled: true, kidsFilterEnabled: false }), true);
+    assert.equal(passChatFilter('idiot', { isKidsMode: true, chatFilterEnabled: true, kidsFilterEnabled: false }), false);
+    assert.equal(passChatFilter('fuck', { isKidsMode: true, chatFilterEnabled: false, kidsFilterEnabled: false }), true);
+    assert.equal(passChatFilter('fuck', { isKidsMode: false, chatFilterEnabled: false, kidsFilterEnabled: true }), true);
+
+    const kidsLobby = {
+        code: 'kidsadmin',
+        hostEmail: 'host@example.com',
+        settings: { lobbyMode: 'kids' },
+        state: { started: true, gameStarted: true, lobbyMode: 'kids', chatFilterEnabled: true, kidsFilterEnabled: true }
+    };
+
+    // Non-admins cannot toggle either filter
+    assert.equal(
+        evaluateLobbyDataPolicy(kidsLobby, { type: 'CHAT_FILTER_SET', enabled: false }, { isAdminSender: false, isHostSender: true }).allowed,
+        false
+    );
+    assert.equal(
+        evaluateLobbyDataPolicy(kidsLobby, { type: 'KIDS_FILTER_SET', enabled: false }, { isAdminSender: false, isHostSender: true }).allowed,
+        false
+    );
+    assert.equal(
+        evaluateLobbyDataPolicy(kidsLobby, { type: 'CONTENT_FILTERS_SET', chatFilterEnabled: false, kidsFilterEnabled: false }, { isAdminSender: false }).allowed,
+        false
+    );
+
+    // Admins/Masters CAN toggle both filters
+    assert.equal(
+        evaluateLobbyDataPolicy(kidsLobby, { type: 'CHAT_FILTER_SET', enabled: false }, { isAdminSender: true }).allowed,
+        true
+    );
+    assert.equal(
+        evaluateLobbyDataPolicy(kidsLobby, { type: 'KIDS_FILTER_SET', enabled: false }, { isAdminSender: true }).allowed,
+        true
+    );
+    assert.equal(
+        evaluateLobbyDataPolicy(kidsLobby, { type: 'CONTENT_FILTERS_SET', chatFilterEnabled: false, kidsFilterEnabled: true }, { isAdminSender: true }).allowed,
+        true
+    );
+
+    // When admin disables kidsFilterEnabled but keeps chatFilterEnabled on:
+    const lobbyKidsFilterOff = {
+        ...kidsLobby,
+        state: { ...kidsLobby.state, chatFilterEnabled: true, kidsFilterEnabled: false }
+    };
+    assert.equal(
+        evaluateLobbyDataPolicy(lobbyKidsFilterOff, { type: 'SHOW_TASK', taskText: 'Trinke ein Bier' }).allowed,
+        true
+    );
+    assert.equal(
+        evaluateLobbyDataPolicy(lobbyKidsFilterOff, { type: 'SHOW_TASK', taskText: 'Du Idiot' }).allowed,
+        false
+    );
+
+    // Host state_sync cannot tamper server-authoritative filter flags
+    const tamperedSync = sanitizeLobbyStateForPolicy(kidsLobby, {
+        lobbyMode: 'kids',
+        chatFilterEnabled: false,
+        kidsFilterEnabled: false,
+        currentTaskText: 'Trink einen Schnaps'
+    });
+    assert.equal(tamperedSync.chatFilterEnabled, true);
+    assert.equal(tamperedSync.kidsFilterEnabled, true);
+    assert.equal(tamperedSync.currentTaskText, '');
+});
+

@@ -1454,6 +1454,46 @@ export async function getOrInitSessionSecret() {
     return secret;
 }
 
+const DEFAULT_CONTENT_FILTER_SETTINGS = {
+    chatFilterEnabled: true,
+    kidsFilterEnabled: true,
+    updatedAt: null,
+    updatedBy: ''
+};
+
+export async function getContentFilterSettings() {
+    try {
+        const row = await dbGet("SELECT value FROM server_settings WHERE key = 'content_filter_settings'");
+        if (!row?.value) {
+            return { ...DEFAULT_CONTENT_FILTER_SETTINGS };
+        }
+        const parsed = safeJsonParse(row.value, {});
+        return {
+            chatFilterEnabled: typeof parsed.chatFilterEnabled === 'boolean' ? parsed.chatFilterEnabled : true,
+            kidsFilterEnabled: typeof parsed.kidsFilterEnabled === 'boolean' ? parsed.kidsFilterEnabled : true,
+            updatedAt: parsed.updatedAt || null,
+            updatedBy: parsed.updatedBy || ''
+        };
+    } catch (_) {
+        return { ...DEFAULT_CONTENT_FILTER_SETTINGS };
+    }
+}
+
+export async function setContentFilterSettings(patch = {}) {
+    const current = await getContentFilterSettings();
+    const next = {
+        chatFilterEnabled: typeof patch.chatFilterEnabled === 'boolean' ? patch.chatFilterEnabled : current.chatFilterEnabled,
+        kidsFilterEnabled: typeof patch.kidsFilterEnabled === 'boolean' ? patch.kidsFilterEnabled : current.kidsFilterEnabled,
+        updatedAt: new Date().toISOString(),
+        updatedBy: String(patch.updatedBy || current.updatedBy || '').trim().toLowerCase()
+    };
+    await dbRun(
+        "INSERT INTO server_settings (key, value) VALUES ('content_filter_settings', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+        [JSON.stringify(next)]
+    );
+    return next;
+}
+
 export async function savePushSubscription(email, subscription) {
     if (!email || !subscription || !subscription.endpoint) return;
     const cleanEmail = String(email).trim().toLowerCase();

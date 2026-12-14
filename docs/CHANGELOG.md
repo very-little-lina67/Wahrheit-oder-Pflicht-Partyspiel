@@ -5,6 +5,27 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.18] - 2026-12-13
+
+### Features & Improvements
+- **Admin/Master-Steuerung für beide Inhaltsfilter im Admin-Panel unter „Tools“ (`index.html`, `js/app.js`, `js/wop-socket-client.js`, `server.js`, `database.js`, `lib/lobby-policy.mjs`, `js/content-filter.js`, `regelwerk.html`):**
+  - Im **Admin-Panel → 🛠️ Tools** können Accounts mit Rolle **Admin** oder **Master** jetzt sowohl den **🛡️ Beleidigungsfilter** als auch den **🧸 Kinder- & Familienfilter** (Alkohol, Drogen & 18+) einzeln ein- und ausschalten.
+  - Der Tab **🛠️ Tools** wird ausschließlich für **Admin** und **Master** angezeigt; serverseitig prüfen `/api/admin/content-filters` (`requireAdmin`) sowie die Socket-Events (`CHAT_FILTER_SET`, `KIDS_FILTER_SET`, `CONTENT_FILTERS_SET`) die Rolle direkt gegen die Datenbank.
+  - Änderungen werden dauerhaft in SQLite (`server_settings` → `content_filter_settings`) gespeichert, automatisch auf alle aktiven Lobbys angewendet und per Socket.IO (`filters:updated`) sowie beim Login (`/api/auth/me`, `/api/content-filters`) live in **Deutsch, Englisch und Niederländisch** synchronisiert.
+  - Beide Filter-Schalter greifen durchgängig für Chat-Nachrichten, Privatnachrichten/DMs, eigene Fragen/Pflichten und Antworten.
+- **Präziser, manipulationssicherer Kinder- & Familien- und Beleidigungsfilter (`js/content-filter.js`, `lib/content-filter.mjs`, `lib/lobby-policy.mjs`, `server.js`, `tests/content-filter.test.mjs`):**
+  - **Wortgrenzen & Token-Stämme statt Substring-Suche:** Die Kinder-Stammliste prüft nun auf Token-Ebene mit `word.startsWith(stem)`, und Schimpfwörter werden per Ganzwort-Abgleich geprüft – dadurch gehören Fehlalarme bei harmlosen Wörtern wie *Marsch*, *Barsch*, *thorny*, *Scunthorpe*, *Sextant*, *weinen*, *Cockpit*, *Brustschwimmen* oder *Condominium* der Vergangenheit an.
+  - **Einmalig normalisierte Blocklisten ohne Redundanz:** Alle Blocklisten werden beim Modulstart genau einmal normalisiert (`ä → ae`, `ö → oe`, `ü → ue`, `ß → ss`, Diakritika) und bereinigt, sodass doppelte Wort/Stamm-Einträge vermieden werden.
+  - **Erweiterte Obfuskations- & Homoglyph-Normalisierung:** Erkennt verdeckte Schreibweisen über Trennzeichen (`s.e.x`, `a-l-k-o-h-o-l`, `s e x`), Zero-Width-/Steuerzeichen, kyrillische/griechische/Fullwidth-/Circled-Homoglyphen, wiederholte Buchstaben (`fuuuuck`, `seeeex`) sowie erweitertes Leetspeak (`@`, `$`, `€`, `£`, `!`, `|`, `+`, Ziffern).
+  - **Serverseitige Lobby-Policy & Unit-Tests:** `evaluateLobbyDataPolicy()` und `sanitizeLobbyStateForPolicy()` setzen Kinder-Modus-Regeln, Status-Bereinigung (`horny: 0`, `alcohol: 0`) und Filter-Schalter direkt auf dem Server durch, sodass Manipulationen an `localStorage` oder `lobby:state_sync` wirkungslos bleiben; abgesichert durch automatisierte Tests (`npm test`).
+  - **Regelwerk aktualisiert (`regelwerk.html`):** Abschnitt 9 in DE, EN und NL beschreibt nun beide standardmäßig aktiven Filter inklusive Admin/Master-Steuerung unter **Admin-Panel → Tools** (`datenschutz.html` blieb unverändert).
+
+### Misc
+- Version **2.1.18** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.18`; SW **`wop-party-v97`**.
+
+---
+
+
 ## [2.1.17] - 2026-12-13
 
 ### Features & Improvements

@@ -22,12 +22,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.17"></script>
+    <script src="js/wop-socket-client.js?v=2.1.18"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.17">
+    <link rel="stylesheet" href="css/style.css?v=2.1.18">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.17">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.18">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -132,7 +132,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.17</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.18</span>
             </div>
         </div>
     </div>
@@ -998,13 +998,22 @@
             <div class="box-section admin-tools-box admin-panel hidden" data-admin-panel="tools" id="admin-tools-box">
                 <h4 id="ui-admin-tools-head" style="margin:0 0 8px 0; color:#f87171; font-size: 13px;">🛠️ Admin-Werkzeuge</h4>
                 <div id="admin-filter-panel">
-                    <h4 id="ui-admin-filter-head" style="margin:8px 0 6px 0; color:#c084fc; font-size: 13px;">🛡️ Chat-Filter (Beleidigungen)</h4>
-                    <p id="ui-admin-filter-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Filtert deutsche &amp; englische Beleidigungen, bevor sie im Chat erscheinen. Steuerung nur für Admin/Master.</p>
+                    <h4 id="ui-admin-filter-head" style="margin:8px 0 6px 0; color:#c084fc; font-size: 13px;">🛡️ Beleidigungsfilter (Chat, Aufgaben &amp; Antworten)</h4>
+                    <p id="ui-admin-filter-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Filtert deutsche &amp; englische Beleidigungen in Chat, DMs, Aufgaben und Antworten. Steuerung nur für Admin/Master.</p>
                     <label class="admin-filter-toggle-row" style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
                         <input type="checkbox" id="admin-chat-filter-toggle" onchange="adminSetChatFilterEnabled(this.checked)" checked>
                         <span id="ui-admin-filter-toggle-label">Beleidigungsfilter aktiv</span>
                     </label>
                     <p id="ui-admin-filter-status" style="font-size:11px;color:#86efac;margin:6px 0 0 0;">Status: aktiv</p>
+                </div>
+                <div id="admin-kids-filter-panel" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);">
+                    <h4 id="ui-admin-kids-filter-head" style="margin:0 0 6px 0; color:#67e8f9; font-size: 13px;">🧸 Kinder- &amp; Familienfilter (Alkohol, Drogen &amp; 18+)</h4>
+                    <p id="ui-admin-kids-filter-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Blockiert im Kinder- &amp; Familienmodus Alkohol-, Drogen- und 18+-Begriffe in Chat, Aufgaben und Antworten. Steuerung nur für Admin/Master.</p>
+                    <label class="admin-filter-toggle-row" style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+                        <input type="checkbox" id="admin-kids-filter-toggle" onchange="adminSetKidsFilterEnabled(this.checked)" checked>
+                        <span id="ui-admin-kids-filter-toggle-label">Kinder- &amp; Familienfilter aktiv</span>
+                    </label>
+                    <p id="ui-admin-kids-filter-status" style="font-size:11px;color:#86efac;margin:6px 0 0 0;">Status: aktiv</p>
                 </div>
             </div>
 
@@ -1404,19 +1413,19 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.17</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.18</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.17"></script>
+    <script src="js/cookie-consent.js?v=2.1.18"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.17"></script>
+    <script src="js/sileo-bundle.js?v=2.1.18"></script>
     <!-- Gemeinsamer Inhalts- & Kindermodus-Filter -->
-    <script src="js/content-filter.js?v=2.1.17"></script>
+    <script src="js/content-filter.js?v=2.1.18"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.17"></script>
+    <script src="js/app.js?v=2.1.18"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
