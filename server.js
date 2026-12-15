@@ -122,6 +122,9 @@ import {
 import {
     textContainsProfanity
 } from './lib/content-filter.mjs';
+import {
+    translateKidsText
+} from './lib/kids-translate.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -962,7 +965,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.24',
+        version: '2.1.25',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -2638,6 +2641,82 @@ app.get('/api/global-averages', async (req, res) => {
     }
 });
 
+// ==============================================================================
+// KINDER- & FAMILIENMODUS: LIVE-ÜBERSETZUNG (DE / EN / NL)
+// ==============================================================================
+const kidsTranslateRateWindows = new Map();
+const KIDS_TRANSLATE_RATE_MAX = 100;
+const KIDS_TRANSLATE_RATE_WINDOW_MS = 60 * 1000;
+
+function checkKidsTranslateRateLimit(req) {
+    const ip = getClientIp(req) || 'unknown';
+    const now = Date.now();
+    let entry = kidsTranslateRateWindows.get(ip);
+    if (!entry || now - entry.windowStart > KIDS_TRANSLATE_RATE_WINDOW_MS) {
+        entry = { windowStart: now, count: 0 };
+    }
+    entry.count += 1;
+    kidsTranslateRateWindows.set(ip, entry);
+    if (kidsTranslateRateWindows.size > 2000) {
+        for (const [k, v] of kidsTranslateRateWindows.entries()) {
+            if (now - v.windowStart > KIDS_TRANSLATE_RATE_WINDOW_MS) kidsTranslateRateWindows.delete(k);
+        }
+    }
+    return entry.count <= KIDS_TRANSLATE_RATE_MAX;
+}
+
+async function authorizeKidsTranslateRequest(req, res, next) {
+    try {
+        if (!checkKidsTranslateRateLimit(req)) {
+            return res.status(429).json({ ok: false, error: 'Zu viele Übersetzungsanfragen in kurzer Zeit. Bitte warte einen Moment.' });
+        }
+        const { token } = extractSessionToken(req);
+        const payload = token ? verifySessionToken(token) : null;
+        if (payload && payload.email) {
+            const dbUser = await getUserByEmail(payload.email).catch(() => null);
+            if (dbUser && dbUser.banned && !isMasterEmail(dbUser.email)) {
+                return res.status(403).json({ ok: false, error: 'Dieses Konto ist gesperrt.' });
+            }
+            if (dbUser) {
+                req.kidsTranslateUser = dbUser;
+            }
+        } else if (!verifyCookieCsrf(req)) {
+            return res.status(403).json({ ok: false, error: 'Ungültige Anfragequelle.' });
+        }
+
+        const body = (req.body && typeof req.body === 'object') ? req.body : {};
+        const cleanCode = String(body.lobbyCode || '').trim().toLowerCase();
+        if (cleanCode) {
+            const lobby = activeLobbies.get(cleanCode);
+            if (lobby && getLobbyMode(lobby) !== 'kids') {
+                return res.status(400).json({ ok: false, error: 'Die Live-Übersetzung steht nur im Kinder- & Familienmodus zur Verfügung.' });
+            }
+        }
+        if (body.lobbyMode && normalizeLobbyMode(body.lobbyMode) !== 'kids') {
+            return res.status(400).json({ ok: false, error: 'Die Live-Übersetzung steht nur im Kinder- & Familienmodus zur Verfügung.' });
+        }
+        next();
+    } catch (err) {
+        res.status(500).json({ ok: false, error: err.message || 'Interner Fehler bei der Übersetzungsprüfung.' });
+    }
+}
+
+app.post('/api/kids-translate', authorizeKidsTranslateRequest, async (req, res) => {
+    try {
+        const { text, sourceHint } = req.body || {};
+        const result = await translateKidsText({ text, sourceHint });
+        res.json({ ok: true, ...result });
+    } catch (err) {
+        const status = Number(err && err.statusCode) || 502;
+        res.status(status).json({
+            ok: false,
+            blocked: Boolean(err && err.blocked),
+            reason: (err && err.reason) || '',
+            error: (err && err.message) || 'Übersetzung fehlgeschlagen.'
+        });
+    }
+});
+
 app.get('/api/admin/users', requireAuth, requireAdmin, async (req, res) => {
     try {
         const users = await getAllUsers();
@@ -3932,7 +4011,11 @@ io.on('connection', (socket) => {
                 type: 'CHAT_MSG',
                 sender: safeData.sender || senderLower,
                 text: safeData.text,
-                timestamp: safeData.timestamp || Date.now()
+                timestamp: safeData.timestamp || Date.now(),
+                ...(safeData.originalText ? { originalText: String(safeData.originalText) } : {}),
+                ...(safeData.detectedLang ? { detectedLang: String(safeData.detectedLang) } : {}),
+                ...(safeData.translations && typeof safeData.translations === 'object' ? { translations: safeData.translations } : {}),
+                ...(safeData.isVoice ? { isVoice: true } : {})
             };
             safeData.id = msgObj.id;
             lobby.chatMessages.push(msgObj);

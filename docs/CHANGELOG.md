@@ -5,6 +5,21 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.25] - 2026-12-15
+
+### Features & Improvements
+- **Live-Sprach- & Text-Übersetzer (DE / EN / NL) im Kinder- & Familienmodus (`lib/kids-translate.mjs`, `server.js`, `index.html`, `css/style.css`, `js/app.js`, `regelwerk.html`):**
+  - **Live-Textübersetzung (DE / EN / NL):** Im **Kinder- & Familienmodus** werden öffentliche und private Chat-Nachrichten, selbst geschriebene Wahrheit-/Pflicht-Aufgaben sowie Wahrheit-Antworten direkt serverseitig über `/api/kids-translate` in alle drei Spielsprachen (`de`, `en`, `nl`) übersetzt und jedem Mitspieler automatisch in seiner gewählten Sprache angezeigt (inkl. Sprach-Badge wie `🌐 NL → DE` und Umschalt-Button für den Originaltext).
+  - **Live-Spracherkennung & Übersetzung (`🎤 Sprechen`):** Kinder können Fragen, Aufgaben, Antworten und Chat-Nachrichten über die Web-Speech-Erkennung des Browsers direkt einsprechen (mit wählbarer Mikrofon-Sprache `🎤 DE / EN / NL`, z. B. Niederländisch); das Gesprochene wird sofort in **Deutsch, Englisch und Niederländisch** für alle Mitspieler übersetzt.
+  - **Vorlesen (`🔊 Vorlesen`):** Aufgaben, Ergebnisse, Chat-Nachrichten sowie Antworten lassen sich im Kinder- & Familienmodus wahlweise einzeln per `🔊`-Button oder automatisch (`🔊 Vorlesen: AN`) über die Browser-Sprachausgabe (`speechSynthesis`) vorlesen.
+  - **Kindersicherheitsfilter bleibt unverändert:** Alle Eingaben und Übersetzungen prüfen weiterhin die bestehenden Filterregeln; `js/content-filter.js` und `lib/content-filter.mjs` bleiben vollständig unverändert. Der **Partymodus (18+)** bleibt unverändert ohne Übersetzungs-Leiste.
+
+### Misc
+- Version **2.1.25** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.25`; SW **`wop-party-v104`**.
+
+---
+
+
 ## [2.1.24] - 2026-12-15
 
 ### Bug Fixes & Improvements

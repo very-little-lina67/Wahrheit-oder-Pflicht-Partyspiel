@@ -919,6 +919,19 @@ appealTitle: "⚖️ Einspruch einlegen",
                 kidsLeakBtn: "🚽 Ich musste auf Toilette / Aufgeben",
                 kidsSafetyHint: "🧸 Kindermodus: Bitte nur freundliche, altersgerechte Fragen & Aufgaben ohne Alkohol oder 18+-Inhalte stellen.",
                 taskIdeaBtn: "💡 Zufalls-Idee",
+                kidsMicBtn: "🎤 Sprechen",
+                kidsMicRecBtn: "⏹️ Stopp",
+                kidsTranslateWaitDesc: "🌐 Live-Übersetzer im Kinder- & Familienmodus: Gesprochene (🎤) & geschriebene Nachrichten, Aufgaben & Antworten werden live zwischen DE / EN / NL übersetzt.",
+                kidsTranslateOn: "🌐 Übersetzer: AN",
+                kidsTranslateOff: "🌐 Übersetzer: AUS",
+                kidsAutoTtsOn: "🔊 Vorlesen: AN",
+                kidsAutoTtsOff: "🔊 Vorlesen: AUS",
+                kidsSpeakBtn: "🔊 Vorlesen",
+                kidsSpeakingBtn: "⏹️ Stopp",
+                kidsOrigBtn: "Original",
+                kidsTransBtn: "Übersetzung",
+                kidsVoiceBannerRec: "🔴 Mikrofon aktiv… Sprich jetzt in der gewählten Sprache (🎤 DE/EN/NL)!",
+                kidsVoiceBannerProc: "⏳ Text wird in DE / EN / NL übersetzt…",
                 kidsTaskBlocked: "🧸 Im Kinder- & Familienmodus sind nur freundliche, alkoholfreie und jugendfreie Fragen & Aufgaben erlaubt!",
                 kidsToiletLabel: "💧 Pipi-Pause / Toilette",
                 kidsToiletShort: "Pipi-Pause",
@@ -1872,6 +1885,19 @@ appealTitle: "⚖️ File an appeal",
                 kidsLeakBtn: "🚽 Restroom break / Step out",
                 kidsSafetyHint: "🧸 Kids Mode: Please only ask kind, age-appropriate questions & dares without alcohol or 18+ topics.",
                 taskIdeaBtn: "💡 Random idea",
+                kidsMicBtn: "🎤 Speak",
+                kidsMicRecBtn: "⏹️ Stop",
+                kidsTranslateWaitDesc: "🌐 Live Translator in Kids & Family Mode: Spoken (🎤) and written messages, tasks & answers are translated live between DE / EN / NL.",
+                kidsTranslateOn: "🌐 Translate: ON",
+                kidsTranslateOff: "🌐 Translate: OFF",
+                kidsAutoTtsOn: "🔊 Read aloud: ON",
+                kidsAutoTtsOff: "🔊 Read aloud: OFF",
+                kidsSpeakBtn: "🔊 Listen",
+                kidsSpeakingBtn: "⏹️ Stop",
+                kidsOrigBtn: "Original",
+                kidsTransBtn: "Translation",
+                kidsVoiceBannerRec: "🔴 Microphone active… Speak now in the selected language (🎤 DE/EN/NL)!",
+                kidsVoiceBannerProc: "⏳ Translating into DE / EN / NL…",
                 kidsTaskBlocked: "🧸 In Kids & Family Mode, only friendly, alcohol-free and kid-safe questions & dares are allowed!",
                 kidsToiletLabel: "💧 Restroom / Pee",
                 kidsToiletShort: "Restroom",
@@ -2838,6 +2864,19 @@ appealTitle: "⚖️ Bezwaar indienen",
                 kidsLeakBtn: "🚽 Toiletpauze / Stoppen",
                 kidsSafetyHint: "🧸 Kindermodus: Alleen vriendelijke, leeftijdsgeschikte vragen & opdrachten zonder alcohol of 18+.",
                 taskIdeaBtn: "💡 Willekeurig idee",
+                kidsMicBtn: "🎤 Spreek in",
+                kidsMicRecBtn: "⏹️ Stop",
+                kidsTranslateWaitDesc: "🌐 Live-Vertaler in de Kinder- & familiemodus: Gesproken (🎤) & geschreven berichten, opdrachten & antwoorden worden live vertaald tussen NL / DE / EN.",
+                kidsTranslateOn: "🌐 Vertaler: AAN",
+                kidsTranslateOff: "🌐 Vertaler: UIT",
+                kidsAutoTtsOn: "🔊 Voorlezen: AAN",
+                kidsAutoTtsOff: "🔊 Voorlezen: UIT",
+                kidsSpeakBtn: "🔊 Voorlezen",
+                kidsSpeakingBtn: "⏹️ Stop",
+                kidsOrigBtn: "Origineel",
+                kidsTransBtn: "Vertaling",
+                kidsVoiceBannerRec: "🔴 Microfoon actief… Spreek nu in de gekozen taal (🎤 DE/EN/NL)!",
+                kidsVoiceBannerProc: "⏳ Bezig met vertalen naar NL / DE / EN…",
                 kidsTaskBlocked: "🧸 In de Kinder- & familiemodus zijn alleen vriendelijke, alcoholvrije en kindvriendelijke vragen & opdrachten toegestaan!",
                 kidsToiletLabel: "💧 Toilet / Plaspauze",
                 kidsToiletShort: "Toiletpauze",
@@ -3901,14 +3940,33 @@ appealTitle: "⚖️ Bezwaar indienen",
                         : `${currentSharedResult.targetPlayer} finished!`;
                 }
                 const fbTask = document.getElementById("feedback-task-info");
+                const locTask = resolveKidsLocalizedText(
+                    currentSharedResult.taskTranslations || currentTaskTranslations,
+                    currentSharedResult.taskText
+                );
                 if (fbTask) {
                     fbTask.innerText = currentLang === 'de'
-                        ? `Aufgabe: "${currentSharedResult.taskText}"`
+                        ? `Aufgabe: "${locTask}"`
                         : currentLang === 'nl'
-                        ? `Opdracht: "${currentSharedResult.taskText}"`
-                        : `Task: "${currentSharedResult.taskText}"`;
+                        ? `Opdracht: "${locTask}"`
+                        : `Task: "${locTask}"`;
                 }
+                const fbRes = document.getElementById("feedback-result-box");
+                if (fbRes) {
+                    fbRes.innerText = getKidsDisplayResultText(currentSharedResult);
+                }
+                try { updateKidsResultDisplayBar(); } catch (_) {}
             }
+            if (currentTaskText && !document.getElementById("active-task-area")?.classList.contains("hidden")) {
+                const descEl = document.getElementById("task-content-desc");
+                if (descEl) descEl.innerText = getKidsDisplayTaskText();
+                try { updateKidsTaskDisplayBar(); } catch (_) {}
+            }
+            if (currentTaskText && !document.getElementById("waiting-for-player-box")?.classList.contains("hidden")) {
+                try { updateKidsWaitingTaskTextDisplay(); } catch (_) {}
+            }
+            try { updateKidsTranslateUI(); } catch (_) {}
+            try { if (activeLobbyCode && gameStarted) restoreLobbyChat(activeLobbyCode); } catch (_) {}
 
             updatePlayerList(true);
         }
@@ -13571,6 +13629,668 @@ function openAdminApplyModal() {
         }
         window.isKidsMode = isKidsMode;
 
+        // ==============================================================================
+        // KINDER- & FAMILIENMODUS: LIVE-ÜBERSETZUNG (SPRACHE & TEXT) + VORLESEN
+        // ==============================================================================
+        const KIDS_TRANSLATE_KEY = "wop_kids_translate_v1";
+        const KIDS_AUTOTTS_KEY = "wop_kids_autotts_v1";
+        const KIDS_VOICE_LANG_KEY = "wop_kids_voice_lang_v1";
+        let kidsTranslateEnabled = true;
+        let kidsAutoTtsEnabled = false;
+        let kidsVoiceLang = "";
+        try {
+            if (localStorage.getItem(KIDS_TRANSLATE_KEY) === "0") kidsTranslateEnabled = false;
+            if (localStorage.getItem(KIDS_AUTOTTS_KEY) === "1") kidsAutoTtsEnabled = true;
+            const savedVoiceLang = String(localStorage.getItem(KIDS_VOICE_LANG_KEY) || "").trim().toLowerCase();
+            if (savedVoiceLang === "de" || savedVoiceLang === "en" || savedVoiceLang === "nl") {
+                kidsVoiceLang = savedVoiceLang;
+            }
+        } catch (_) {}
+
+        let currentTaskTranslations = null;
+        let currentTaskDetectedLang = "";
+        let currentTaskOriginalText = "";
+        let _kidsTaskShowOriginal = false;
+
+        let currentResultTranslations = null;
+        let currentResultDetectedLang = "";
+        let currentResultOriginalText = "";
+        let _kidsResultShowOriginal = false;
+
+        let _kidsTranslateTaskDraft = null;
+        let _kidsTranslateAnswerDraft = null;
+        let _kidsChatSending = false;
+        let _kidsVoiceRecorder = null;
+        let _kidsVoiceProcessing = false;
+        let _kidsActiveTtsBtn = null;
+        let _kidsActiveUtterance = null;
+
+        function toBcp47VoiceLang(langCode) {
+            const clean = String(langCode || "de").trim().toLowerCase().slice(0, 2);
+            if (clean === "nl") return "nl-NL";
+            if (clean === "en") return "en-US";
+            return "de-DE";
+        }
+
+        function onKidsVoiceLangChange(val) {
+            const clean = String(val || "").trim().toLowerCase();
+            if (clean === "de" || clean === "en" || clean === "nl") {
+                kidsVoiceLang = clean;
+                try { localStorage.setItem(KIDS_VOICE_LANG_KEY, clean); } catch (_) {}
+            }
+        }
+        window.onKidsVoiceLangChange = onKidsVoiceLangChange;
+
+        function resolveKidsLocalizedText(translationsObj, fallbackText) {
+            const fb = String(fallbackText || "");
+            if (!isKidsMode() || !kidsTranslateEnabled) return fb;
+            if (translationsObj && typeof translationsObj === "object") {
+                const candidate = String(translationsObj[currentLang] || "").trim();
+                if (candidate) return candidate;
+            }
+            return fb;
+        }
+
+        function formatKidsLangRouteLabel(detectedLang) {
+            const src = String(detectedLang || "").trim().toLowerCase().slice(0, 2);
+            const cur = String(currentLang || "de").trim().toLowerCase().slice(0, 2);
+            if (!src || src === cur) return "";
+            return `🌐 ${src.toUpperCase()} → ${cur.toUpperCase()}`;
+        }
+
+        function getKidsDisplayTaskText() {
+            if (_kidsTaskShowOriginal && currentTaskOriginalText) return currentTaskOriginalText;
+            return resolveKidsLocalizedText(currentTaskTranslations, currentTaskText);
+        }
+
+        function getKidsDisplayResultText(resObj) {
+            const obj = resObj || currentSharedResult || {};
+            if (_kidsResultShowOriginal && (obj.resultOriginalText || currentResultOriginalText)) {
+                return obj.resultOriginalText || currentResultOriginalText;
+            }
+            const tMap = obj.resultTranslations || currentResultTranslations;
+            return resolveKidsLocalizedText(tMap, obj.resultText || "");
+        }
+
+        function updateKidsTranslateUI() {
+            const kids = isKidsMode();
+            const t = translations[currentLang] || translations.de;
+
+            const waitBox = document.getElementById("kids-translate-wait-box");
+            if (waitBox) waitBox.classList.toggle("hidden", !kids);
+            const waitDesc = document.getElementById("ui-kids-translate-wait-desc");
+            if (waitDesc && t.kidsTranslateWaitDesc) waitDesc.innerText = t.kidsTranslateWaitDesc;
+
+            const chatBar = document.getElementById("kids-chat-translate-bar");
+            if (chatBar) chatBar.classList.toggle("hidden", !kids);
+
+            const transChip = document.getElementById("kids-chat-translate-toggle");
+            if (transChip) {
+                transChip.classList.toggle("active", kidsTranslateEnabled);
+                transChip.innerText = kidsTranslateEnabled
+                    ? (t.kidsTranslateOn || "🌐 Übersetzer: AN")
+                    : (t.kidsTranslateOff || "🌐 Übersetzer: AUS");
+            }
+            const autoTtsChip = document.getElementById("kids-chat-autotts-toggle");
+            if (autoTtsChip) {
+                autoTtsChip.classList.toggle("active", kidsAutoTtsEnabled);
+                autoTtsChip.innerText = kidsAutoTtsEnabled
+                    ? (t.kidsAutoTtsOn || "🔊 Vorlesen: AN")
+                    : (t.kidsAutoTtsOff || "🔊 Vorlesen: AUS");
+            }
+            const voiceLangSel = document.getElementById("kids-voice-lang-select");
+            if (voiceLangSel) {
+                const effectiveVoiceLang = kidsVoiceLang || (currentLang === "nl" || currentLang === "en" ? currentLang : "de");
+                if (voiceLangSel.value !== effectiveVoiceLang) voiceLangSel.value = effectiveVoiceLang;
+            }
+
+            const taskMicBtn = document.getElementById("ui-task-mic-btn");
+            if (taskMicBtn) {
+                taskMicBtn.classList.toggle("hidden", !kids);
+                const isRecTask = _kidsVoiceRecorder && _kidsVoiceRecorder.target === "task";
+                taskMicBtn.classList.toggle("recording", Boolean(isRecTask));
+                taskMicBtn.innerText = isRecTask
+                    ? (t.kidsMicRecBtn || "⏹️ Stopp")
+                    : (t.kidsMicBtn || "🎤 Sprechen");
+            }
+            const answerMicBtn = document.getElementById("ui-answer-mic-btn");
+            if (answerMicBtn) {
+                answerMicBtn.classList.toggle("hidden", !kids);
+                const isRecAns = _kidsVoiceRecorder && _kidsVoiceRecorder.target === "answer";
+                answerMicBtn.classList.toggle("recording", Boolean(isRecAns));
+                answerMicBtn.innerText = isRecAns
+                    ? (t.kidsMicRecBtn || "⏹️ Stopp")
+                    : (t.kidsMicBtn || "🎤 Sprechen");
+            }
+            const chatMicBtn = document.getElementById("ui-chat-mic-btn");
+            if (chatMicBtn) {
+                chatMicBtn.classList.toggle("hidden", !kids);
+                const isRecChat = _kidsVoiceRecorder && _kidsVoiceRecorder.target === "chat";
+                chatMicBtn.classList.toggle("recording", Boolean(isRecChat));
+                chatMicBtn.innerText = isRecChat ? "⏹️" : "🎤";
+            }
+
+            const banner = document.getElementById("kids-voice-status-banner");
+            if (banner) {
+                if (!kids || (!_kidsVoiceRecorder && !_kidsVoiceProcessing)) {
+                    banner.classList.add("hidden");
+                    banner.classList.remove("processing");
+                } else if (_kidsVoiceProcessing) {
+                    banner.classList.remove("hidden");
+                    banner.classList.add("processing");
+                    banner.innerText = t.kidsVoiceBannerProc || "⏳ Text wird in DE / EN / NL übersetzt…";
+                } else {
+                    banner.classList.remove("hidden");
+                    banner.classList.remove("processing");
+                    banner.innerText = t.kidsVoiceBannerRec || "🔴 Mikrofon aktiv… Sprich jetzt!";
+                }
+            }
+
+            updateKidsTaskDisplayBar();
+            updateKidsWaitingDisplayBar();
+            updateKidsResultDisplayBar();
+        }
+        window.updateKidsTranslateUI = updateKidsTranslateUI;
+
+        function updateKidsTaskDisplayBar() {
+            const bar = document.getElementById("kids-task-translate-bar");
+            if (!bar) return;
+            const kids = isKidsMode();
+            const showBar = kids && Boolean(currentTaskText);
+            bar.classList.toggle("hidden", !showBar);
+            if (!showBar) return;
+
+            const t = translations[currentLang] || translations.de;
+            const route = formatKidsLangRouteLabel(currentTaskDetectedLang);
+            const hasTranslatedAlt = Boolean(
+                route && currentTaskTranslations && currentTaskTranslations[currentLang]
+                && currentTaskOriginalText && currentTaskTranslations[currentLang] !== currentTaskOriginalText
+            );
+            const badge = document.getElementById("kids-task-lang-badge");
+            if (badge) {
+                badge.classList.toggle("hidden", !hasTranslatedAlt);
+                if (hasTranslatedAlt) badge.innerText = route;
+            }
+            const origBtn = document.getElementById("kids-task-orig-toggle");
+            if (origBtn) {
+                origBtn.classList.toggle("hidden", !hasTranslatedAlt);
+                origBtn.innerText = _kidsTaskShowOriginal
+                    ? (t.kidsTransBtn || "Übersetzung")
+                    : (t.kidsOrigBtn || "Original");
+            }
+            const ttsBtn = document.getElementById("kids-task-tts-btn");
+            if (ttsBtn && !ttsBtn.classList.contains("speaking") && t.kidsSpeakBtn) {
+                ttsBtn.innerText = t.kidsSpeakBtn;
+            }
+        }
+
+        function updateKidsWaitingDisplayBar() {
+            const bar = document.getElementById("kids-waiting-tts-bar");
+            if (!bar) return;
+            const kids = isKidsMode();
+            const showBar = kids && Boolean(currentTaskText);
+            bar.classList.toggle("hidden", !showBar);
+            if (!showBar) return;
+            const t = translations[currentLang] || translations.de;
+            const route = formatKidsLangRouteLabel(currentTaskDetectedLang);
+            const badge = document.getElementById("kids-waiting-lang-badge");
+            if (badge) {
+                badge.classList.toggle("hidden", !route);
+                if (route) badge.innerText = route;
+            }
+            const ttsBtn = document.getElementById("kids-waiting-tts-btn");
+            if (ttsBtn && !ttsBtn.classList.contains("speaking") && t.kidsSpeakBtn) {
+                ttsBtn.innerText = t.kidsSpeakBtn;
+            }
+        }
+
+        function updateKidsWaitingTaskTextDisplay() {
+            const waitBox = document.getElementById("waiting-for-player-box");
+            const waitInfo = document.getElementById("waiting-info-text");
+            if (!waitBox || !waitInfo || waitBox.classList.contains("hidden")) return;
+            const currentP = players[currentPlayerIndex];
+            if (!currentP || !currentTaskText) return;
+            const tp = getUserDisplayName(currentP, "Spieler");
+            const displayTask = resolveKidsLocalizedText(currentTaskTranslations, currentTaskText);
+            const rolePrefix = isSpectator ? (currentLang === 'de' ? "[Zuschauer] " : currentLang === 'nl' ? "[Toeschouwer] " : "[Spectator] ") : "";
+            waitInfo.innerText = currentLang === 'de'
+                ? `${rolePrefix}${tp} führt aus: „${displayTask}“`
+                : currentLang === 'nl'
+                ? `${rolePrefix}${tp} voert uit: „${displayTask}“`
+                : `${rolePrefix}${tp}'s task: "${displayTask}"`;
+            updateKidsWaitingDisplayBar();
+        }
+
+        function updateKidsResultDisplayBar() {
+            const bar = document.getElementById("kids-result-lang-bar");
+            if (!bar) return;
+            const kids = isKidsMode();
+            const showBar = kids && Boolean(currentSharedResult);
+            bar.classList.toggle("hidden", !showBar);
+            if (!showBar) return;
+
+            const t = translations[currentLang] || translations.de;
+            const detected = (currentSharedResult && currentSharedResult.resultDetectedLang) || currentResultDetectedLang;
+            const origText = (currentSharedResult && currentSharedResult.resultOriginalText) || currentResultOriginalText;
+            const resMap = (currentSharedResult && currentSharedResult.resultTranslations) || currentResultTranslations;
+            const route = formatKidsLangRouteLabel(detected);
+            const hasAlt = Boolean(route && resMap && resMap[currentLang] && origText && resMap[currentLang] !== origText);
+            const badge = document.getElementById("kids-result-lang-badge");
+            if (badge) {
+                badge.classList.toggle("hidden", !hasAlt);
+                if (hasAlt) badge.innerText = route;
+            }
+            const origBtn = document.getElementById("kids-result-orig-toggle");
+            if (origBtn) {
+                origBtn.classList.toggle("hidden", !hasAlt);
+                origBtn.innerText = _kidsResultShowOriginal
+                    ? (t.kidsTransBtn || "Übersetzung")
+                    : (t.kidsOrigBtn || "Original");
+            }
+            const ttsBtn = document.getElementById("kids-result-tts-btn");
+            if (ttsBtn && !ttsBtn.classList.contains("speaking") && t.kidsSpeakBtn) {
+                ttsBtn.innerText = t.kidsSpeakBtn;
+            }
+        }
+
+        function toggleKidsOriginalText(kind) {
+            if (kind === "task") {
+                _kidsTaskShowOriginal = !_kidsTaskShowOriginal;
+                const el = document.getElementById("task-content-desc");
+                if (el) el.innerText = getKidsDisplayTaskText();
+                updateKidsTaskDisplayBar();
+            } else if (kind === "result") {
+                _kidsResultShowOriginal = !_kidsResultShowOriginal;
+                const el = document.getElementById("feedback-result-box");
+                if (el) el.innerText = getKidsDisplayResultText(currentSharedResult);
+                updateKidsResultDisplayBar();
+            }
+        }
+        window.toggleKidsOriginalText = toggleKidsOriginalText;
+
+        function toggleKidsTranslate() {
+            kidsTranslateEnabled = !kidsTranslateEnabled;
+            try { localStorage.setItem(KIDS_TRANSLATE_KEY, kidsTranslateEnabled ? "1" : "0"); } catch (_) {}
+            updateKidsTranslateUI();
+            try {
+                if (activeLobbyCode) restoreLobbyChat(activeLobbyCode);
+                if (currentTaskText) {
+                    const descEl = document.getElementById("task-content-desc");
+                    if (descEl) descEl.innerText = getKidsDisplayTaskText();
+                    updateKidsWaitingTaskTextDisplay();
+                }
+                if (currentSharedResult) {
+                    const resEl = document.getElementById("feedback-result-box");
+                    if (resEl) resEl.innerText = getKidsDisplayResultText(currentSharedResult);
+                }
+            } catch (_) {}
+        }
+        window.toggleKidsTranslate = toggleKidsTranslate;
+
+        function toggleKidsAutoTts() {
+            kidsAutoTtsEnabled = !kidsAutoTtsEnabled;
+            try { localStorage.setItem(KIDS_AUTOTTS_KEY, kidsAutoTtsEnabled ? "1" : "0"); } catch (_) {}
+            updateKidsTranslateUI();
+        }
+        window.toggleKidsAutoTts = toggleKidsAutoTts;
+
+        function showKidsTranslateError(message) {
+            const fallbackMsg = currentLang === "nl"
+                ? "Vertaling is momenteel niet beschikbaar."
+                : currentLang === "en"
+                ? "Translation is currently unavailable."
+                : "Übersetzung ist gerade nicht verfügbar.";
+            const msgText = String(message || fallbackMsg);
+            const titleText = currentLang === "nl" ? "🌐 Vertaler" : currentLang === "en" ? "🌐 Translator" : "🌐 Übersetzer";
+            if (window.sileo && typeof window.sileo.error === "function") {
+                try {
+                    window.sileo.error({ title: titleText, description: msgText });
+                    return;
+                } catch (_) {}
+            }
+            alert(`${titleText}: ${msgText}`);
+        }
+
+        async function translateKidsClientText(rawText, explicitSourceHint) {
+            const res = await fetch("/api/kids-translate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Requested-With": "WOP-Client"
+                },
+                body: JSON.stringify({
+                    text: String(rawText || "").trim(),
+                    sourceHint: explicitSourceHint || currentLang,
+                    lobbyCode: activeLobbyCode || "",
+                    lobbyMode: normalizeLobbyMode(lobbyMode)
+                })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data || data.ok === false) {
+                const err = new Error((data && data.error) || `HTTP ${res.status}`);
+                err.blocked = Boolean(data && data.blocked);
+                err.reason = (data && data.reason) || "";
+                err.statusCode = res.status;
+                throw err;
+            }
+            return data;
+        }
+
+        function stopActiveKidsTts() {
+            try {
+                if (typeof window !== "undefined" && window.speechSynthesis) {
+                    window.speechSynthesis.cancel();
+                }
+            } catch (_) {}
+            _kidsActiveUtterance = null;
+            if (_kidsActiveTtsBtn) {
+                _kidsActiveTtsBtn.classList.remove("speaking");
+                if (_kidsActiveTtsBtn.dataset.origLabel) {
+                    _kidsActiveTtsBtn.innerText = _kidsActiveTtsBtn.dataset.origLabel;
+                }
+                _kidsActiveTtsBtn = null;
+            }
+        }
+
+        function speakKidsText(text, triggerBtn = null, opts = {}) {
+            if (!isKidsMode()) return;
+            const clean = String(text || "").trim();
+            if (!clean) return;
+            const t = translations[currentLang] || translations.de;
+
+            if (triggerBtn && _kidsActiveTtsBtn === triggerBtn && _kidsActiveUtterance) {
+                stopActiveKidsTts();
+                return;
+            }
+            stopActiveKidsTts();
+
+            if (typeof window === "undefined" || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance !== "function") {
+                if (!opts.silent) {
+                    showKidsTranslateError(
+                        currentLang === "nl"
+                            ? "Voorlezen wordt helaas niet ondersteund in deze browser."
+                            : currentLang === "en"
+                            ? "Read aloud is not supported in this browser."
+                            : "Vorlesen wird in diesem Browser leider nicht unterstützt."
+                    );
+                }
+                return;
+            }
+
+            if (triggerBtn) {
+                if (!triggerBtn.dataset.origLabel) triggerBtn.dataset.origLabel = triggerBtn.innerText;
+                triggerBtn.classList.add("speaking");
+                triggerBtn.innerText = t.kidsSpeakingBtn || "⏹️ Stopp";
+                _kidsActiveTtsBtn = triggerBtn;
+            }
+
+            try {
+                const targetLocale = toBcp47VoiceLang(currentLang);
+                const utter = new SpeechSynthesisUtterance(clean);
+                utter.lang = targetLocale;
+                utter.rate = 0.98;
+                try {
+                    const voices = window.speechSynthesis.getVoices() || [];
+                    const prefix = targetLocale.slice(0, 2).toLowerCase();
+                    const bestVoice = voices.find(v => String(v.lang || "").toLowerCase() === targetLocale.toLowerCase())
+                        || voices.find(v => String(v.lang || "").toLowerCase().startsWith(prefix));
+                    if (bestVoice) utter.voice = bestVoice;
+                } catch (_) {}
+                _kidsActiveUtterance = utter;
+                utter.onend = () => {
+                    if (_kidsActiveUtterance === utter) stopActiveKidsTts();
+                };
+                utter.onerror = () => {
+                    if (_kidsActiveUtterance === utter) stopActiveKidsTts();
+                };
+                window.speechSynthesis.speak(utter);
+            } catch (err) {
+                stopActiveKidsTts();
+                if (!opts.silent) {
+                    showKidsTranslateError((err && err.message) || "");
+                }
+            }
+        }
+        window.speakKidsText = speakKidsText;
+
+        function speakKidsTaskText() {
+            const btn = document.getElementById("kids-task-tts-btn");
+            speakKidsText(getKidsDisplayTaskText(), btn);
+        }
+        window.speakKidsTaskText = speakKidsTaskText;
+
+        function speakKidsWaitingTaskText() {
+            const btn = document.getElementById("kids-waiting-tts-btn");
+            speakKidsText(resolveKidsLocalizedText(currentTaskTranslations, currentTaskText), btn);
+        }
+        window.speakKidsWaitingTaskText = speakKidsWaitingTaskText;
+
+        function speakKidsResultText() {
+            const btn = document.getElementById("kids-result-tts-btn");
+            speakKidsText(getKidsDisplayResultText(currentSharedResult), btn);
+        }
+        window.speakKidsResultText = speakKidsResultText;
+
+        function stopKidsVoiceRecording() {
+            if (!_kidsVoiceRecorder) return;
+            const activeRec = _kidsVoiceRecorder;
+            try {
+                if (activeRec.autoStopTimer) clearTimeout(activeRec.autoStopTimer);
+                if (activeRec.recognition && typeof activeRec.recognition.stop === "function") {
+                    activeRec.recognition.stop();
+                }
+            } catch (_) {
+                _kidsVoiceRecorder = null;
+                updateKidsTranslateUI();
+            }
+        }
+
+        async function toggleKidsVoiceRecording(target) {
+            if (!isKidsMode() || _kidsVoiceProcessing) return;
+            if (_kidsVoiceRecorder) {
+                stopKidsVoiceRecording();
+                return;
+            }
+            const SpeechRec = (typeof window !== "undefined") && (window.SpeechRecognition || window.webkitSpeechRecognition);
+            if (!SpeechRec) {
+                showKidsTranslateError(
+                    currentLang === "nl"
+                        ? "Spraakherkenning via microfoon wordt niet ondersteund in deze browser (gebruik Chrome, Edge of Safari)."
+                        : currentLang === "en"
+                        ? "Microphone speech recognition is not supported in this browser (please use Chrome, Edge, or Safari)."
+                        : "Spracherkennung über Mikrofon wird in diesem Browser leider nicht unterstützt (bitte Chrome, Edge oder Safari nutzen)."
+                );
+                return;
+            }
+
+            try {
+                const selectedSourceLang = kidsVoiceLang || (currentLang === "nl" || currentLang === "en" ? currentLang : "de");
+                const recognition = new SpeechRec();
+                recognition.lang = toBcp47VoiceLang(selectedSourceLang);
+                recognition.interimResults = false;
+                recognition.continuous = false;
+                recognition.maxAlternatives = 1;
+
+                let capturedTranscript = "";
+                let errorOccurred = false;
+
+                recognition.onresult = (ev) => {
+                    try {
+                        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+                            const res = ev.results[i];
+                            if (res && res[0] && res[0].transcript) {
+                                capturedTranscript += (capturedTranscript ? " " : "") + String(res[0].transcript).trim();
+                            }
+                        }
+                    } catch (_) {}
+                };
+
+                recognition.onerror = (ev) => {
+                    errorOccurred = true;
+                    const errCode = (ev && ev.error) || "";
+                    if (_kidsVoiceRecorder && _kidsVoiceRecorder.autoStopTimer) {
+                        clearTimeout(_kidsVoiceRecorder.autoStopTimer);
+                    }
+                    _kidsVoiceRecorder = null;
+                    updateKidsTranslateUI();
+                    if (errCode === "not-allowed" || errCode === "service-not-allowed") {
+                        showKidsTranslateError(
+                            currentLang === "nl"
+                                ? "Microfoontoegang is geblokkeerd. Geef eerst toestemming in je browser."
+                                : currentLang === "en"
+                                ? "Microphone access is blocked. Please allow microphone permission in your browser."
+                                : "Mikrofon-Zugriff ist blockiert. Bitte im Browser erlauben."
+                        );
+                    } else if (errCode === "no-speech") {
+                        showKidsTranslateError(
+                            currentLang === "nl"
+                                ? "Ik hoorde niets – spreek iets dichter bij de microfoon."
+                                : currentLang === "en"
+                                ? "No speech detected – please speak a bit closer to the microphone."
+                                : "Ich konnte nichts verstehen – bitte sprich etwas deutlicher ins Mikrofon."
+                        );
+                    } else if (errCode && errCode !== "aborted") {
+                        showKidsTranslateError(
+                            currentLang === "nl"
+                                ? `Spraakherkenning mislukt (${errCode}).`
+                                : currentLang === "en"
+                                ? `Speech recognition failed (${errCode}).`
+                                : `Spracherkennung fehlgeschlagen (${errCode}).`
+                        );
+                    }
+                };
+
+                recognition.onend = async () => {
+                    if (_kidsVoiceRecorder && _kidsVoiceRecorder.autoStopTimer) {
+                        clearTimeout(_kidsVoiceRecorder.autoStopTimer);
+                    }
+                    _kidsVoiceRecorder = null;
+
+                    const transcript = String(capturedTranscript || "").trim();
+                    if (!transcript) {
+                        updateKidsTranslateUI();
+                        if (!errorOccurred) {
+                            showKidsTranslateError(
+                                currentLang === "nl"
+                                    ? "Ik hoorde niets – spreek iets dichter bij de microfoon."
+                                    : currentLang === "en"
+                                    ? "No speech detected – please speak a bit closer to the microphone."
+                                    : "Ich konnte nichts verstehen – bitte sprich etwas deutlicher ins Mikrofon."
+                            );
+                        }
+                        return;
+                    }
+
+                    if (typeof passChatFilter === "function" && !passChatFilter(transcript)) {
+                        updateKidsTranslateUI();
+                        notifyChatBlocked(transcript);
+                        return;
+                    }
+
+                    _kidsVoiceProcessing = true;
+                    updateKidsTranslateUI();
+                    try {
+                        const res = await translateKidsClientText(transcript, selectedSourceLang);
+                        const localized = resolveKidsLocalizedText(res.translations, res.originalText || transcript);
+                        const detected = res.detectedLang || selectedSourceLang;
+                        if (target === "task") {
+                            const inp = document.getElementById("custom-task-input");
+                            if (inp) {
+                                inp.value = localized;
+                                _kidsTranslateTaskDraft = {
+                                    text: localized,
+                                    originalText: res.originalText || transcript,
+                                    detectedLang: detected,
+                                    translations: res.translations || null
+                                };
+                                autoResizeTaskField(inp);
+                                inp.focus();
+                            }
+                        } else if (target === "answer") {
+                            const inp = document.getElementById("player-answer-input");
+                            if (inp) {
+                                inp.value = localized;
+                                _kidsTranslateAnswerDraft = {
+                                    text: localized,
+                                    originalText: res.originalText || transcript,
+                                    detectedLang: detected,
+                                    translations: res.translations || null
+                                };
+                                autoResizeTaskField(inp);
+                                inp.focus();
+                            }
+                        } else {
+                            await dispatchKidsVoiceChatMessage({
+                                transcript: res.originalText || transcript,
+                                detectedLang: detected,
+                                translations: res.translations || null
+                            });
+                        }
+                    } catch (err) {
+                        if (err && err.blocked) {
+                            notifyChatBlocked(transcript);
+                        } else {
+                            showKidsTranslateError((err && err.message) || "");
+                        }
+                    } finally {
+                        _kidsVoiceProcessing = false;
+                        updateKidsTranslateUI();
+                    }
+                };
+
+                const autoStopTimer = setTimeout(() => {
+                    stopKidsVoiceRecording();
+                }, 25000);
+                _kidsVoiceRecorder = {
+                    recognition,
+                    target,
+                    autoStopTimer,
+                    startedAt: Date.now()
+                };
+                recognition.start();
+                updateKidsTranslateUI();
+            } catch (err) {
+                _kidsVoiceRecorder = null;
+                updateKidsTranslateUI();
+                showKidsTranslateError((err && err.message) || "");
+            }
+        }
+        window.toggleKidsVoiceRecording = toggleKidsVoiceRecording;
+
+        async function dispatchKidsVoiceChatMessage(speechResult) {
+            if (!activeLobbyCode || !speechResult || !speechResult.transcript) return;
+            const myPlayer = (players || []).find(p => namesEqual(p, myName));
+            if (myPlayer && myPlayer.eliminated) return;
+            const localized = resolveKidsLocalizedText(speechResult.translations, speechResult.transcript);
+            const sel = document.getElementById("chat-recipient");
+            const recipient = sel ? (sel.value || "all") : "all";
+            const now = Date.now();
+            const isConnected = isOfflineLocalMode || Boolean(window.wopSocket && window.wopSocket.connected);
+            const initialStatus = isOfflineLocalMode ? "sent" : (isConnected ? "pending" : "failed");
+            const meta = {
+                originalText: speechResult.transcript,
+                detectedLang: speechResult.detectedLang || currentLang,
+                translations: speechResult.translations || null,
+                isVoice: true
+            };
+
+            if (recipient === "all") {
+                const msgId = "chat_" + now + "_" + Math.random().toString(36).slice(2, 6);
+                appendChat(myName, localized, false, { id: msgId, isOwn: true, status: initialStatus, timestamp: now, ...meta });
+                sendData(
+                    { id: msgId, type: "CHAT_MSG", sender: myName, text: localized, timestamp: now, ...meta },
+                    (res) => updateChatMessageStatus(msgId, (res && res.ok) ? "sent" : "failed")
+                );
+            } else if (!namesEqual(recipient, myName)) {
+                const msgId = "pm_" + now + "_" + Math.random().toString(36).slice(2, 6);
+                appendPrivateChat(myName, recipient, localized, true, false, { id: msgId, status: initialStatus, timestamp: now, ...meta });
+                sendData(
+                    { id: msgId, type: "PRIVATE_MSG", sender: myName, to: recipient, text: localized, timestamp: now, ...meta },
+                    (res) => updateChatMessageStatus(msgId, (res && res.ok) ? "sent" : "failed")
+                );
+            }
+        }
+
         function applyLobbyModeUI() {
             const t = translations[currentLang] || translations.de;
             const kids = isKidsMode();
@@ -13670,6 +14390,7 @@ function openAdminApplyModal() {
             }
             try { applyChristmasSeasonTexts(); } catch (_) {}
             try { renderPlayerStatuses(); } catch (_) {}
+            try { updateKidsTranslateUI(); } catch (_) {}
         }
         window.applyLobbyModeUI = applyLobbyModeUI;
 
@@ -14251,6 +14972,9 @@ function openAdminApplyModal() {
                 currentPlayerIndex: Number(currentPlayerIndex) || 0,
                 pendingChoice: pendingChoice || "",
                 currentTaskText: currentTaskText || "",
+                currentTaskTranslations: currentTaskTranslations || null,
+                currentTaskDetectedLang: currentTaskDetectedLang || "",
+                currentTaskOriginalText: currentTaskOriginalText || "",
                 currentTaskCreator: currentTaskCreator || "",
                 currentRotation: Number(currentRotation) || 0,
                 nextTurnVotedPlayers: Array.isArray(nextTurnVotedPlayers) ? nextTurnVotedPlayers : [],
@@ -14443,9 +15167,17 @@ function openAdminApplyModal() {
             currentPlayerIndex = Number(data.currentPlayerIndex) || 0;
             pendingChoice = data.pendingChoice || "";
             currentTaskText = data.currentTaskText || "";
+            currentTaskTranslations = (data.currentTaskTranslations && typeof data.currentTaskTranslations === "object") ? data.currentTaskTranslations : null;
+            currentTaskDetectedLang = data.currentTaskDetectedLang || "";
+            currentTaskOriginalText = data.currentTaskOriginalText || currentTaskText || "";
             currentTaskCreator = data.currentTaskCreator || "";
             currentRotation = Number(data.currentRotation) || 0;
             currentSharedResult = data.currentSharedResult || null;
+            if (currentSharedResult && currentSharedResult.resultTranslations) {
+                currentResultTranslations = currentSharedResult.resultTranslations;
+                currentResultDetectedLang = currentSharedResult.resultDetectedLang || "";
+                currentResultOriginalText = currentSharedResult.resultOriginalText || currentSharedResult.resultText || "";
+            }
             lastWheelResult = (data.lastWheelResult && typeof data.lastWheelResult === "object") ? data.lastWheelResult : null;
             if (currentSharedResult) {
                 currentSharedResultKey = [
@@ -15427,6 +16159,8 @@ function resetSessionStats() {
             }
             clearTimeout(window.__autoNextTurnTimer);
             window.__autoNextTurnTimer = null;
+            try { stopActiveKidsTts(); } catch (_) {}
+            try { stopKidsVoiceRecording(); } catch (_) {}
             if (manual) leavingLobbyManually = true;
             stopReconnectTimer();
             clearLobbyJoinTimeout();
@@ -15457,6 +16191,14 @@ function resetSessionStats() {
             isHost = false;
             isSpectator = false;
             currentTaskCreator = "";
+            currentTaskOriginalText = "";
+            currentTaskTranslations = null;
+            _kidsTaskShowOriginal = false;
+            currentResultOriginalText = "";
+            currentResultTranslations = null;
+            _kidsResultShowOriginal = false;
+            _kidsTranslateTaskDraft = null;
+            _kidsTranslateAnswerDraft = null;
             hostMessageBuffer = [];
             clientMessageBuffer = [];
             players = [];
@@ -15740,7 +16482,11 @@ function resetSessionStats() {
                     return;
                 }
                 currentTaskText = incomingTask;
-                displayTaskScreen(data.targetPlayer, data.choice, incomingTask, data.creator);
+                currentTaskTranslations = (data.taskTranslations && typeof data.taskTranslations === "object") ? data.taskTranslations : null;
+                currentTaskDetectedLang = data.taskDetectedLang || "";
+                currentTaskOriginalText = data.taskOriginalText || incomingTask;
+                _kidsTaskShowOriginal = false;
+                displayTaskScreen(data.targetPlayer, data.choice, incomingTask, data.creator, data);
                 if (isHost) {
                     scheduleSaveGameState();
                 }
@@ -15757,13 +16503,20 @@ function resetSessionStats() {
                     targetPlayer: data.targetPlayer,
                     choice: data.choice,
                     taskText: incomingTask,
-                    resultText: incomingResult
+                    taskTranslations: data.taskTranslations || currentTaskTranslations || null,
+                    taskDetectedLang: data.taskDetectedLang || currentTaskDetectedLang || "",
+                    taskOriginalText: data.taskOriginalText || currentTaskOriginalText || incomingTask,
+                    resultText: incomingResult,
+                    resultTranslations: (data.resultTranslations && typeof data.resultTranslations === "object") ? data.resultTranslations : null,
+                    resultDetectedLang: data.resultDetectedLang || "",
+                    resultOriginalText: data.resultOriginalText || incomingResult
                 };
                 showFeedbackScreen(
                     data.targetPlayer,
                     data.choice,
                     incomingTask,
-                    incomingResult
+                    incomingResult,
+                    currentSharedResult
                 );
                 if (isHost) scheduleSaveGameState();
             } else if (data.type === 'FORCE_SKIP') {
@@ -15863,7 +16616,11 @@ function resetSessionStats() {
                 appendChat(data.sender, data.text, false, {
                     id: msgId,
                     isOwn: namesEqual(data.sender, myName),
-                    timestamp: data.timestamp || Date.now()
+                    timestamp: data.timestamp || Date.now(),
+                    originalText: data.originalText || "",
+                    detectedLang: data.detectedLang || "",
+                    translations: (data.translations && typeof data.translations === "object") ? data.translations : null,
+                    isVoice: !!data.isVoice
                 });
             } else if (data.type === 'ADMIN_END_ROUND') {
                 if (gameStarted || (gamePhase && gamePhase !== "lobby")) {
@@ -15901,7 +16658,11 @@ function resetSessionStats() {
                     if (typeof chatSeenIds !== "undefined" && chatSeenIds.has(pmId)) return;
                     appendPrivateChat(fromName, toName, data.text, false, false, {
                         id: pmId,
-                        timestamp: data.timestamp || Date.now()
+                        timestamp: data.timestamp || Date.now(),
+                        originalText: data.originalText || "",
+                        detectedLang: data.detectedLang || "",
+                        translations: (data.translations && typeof data.translations === "object") ? data.translations : null,
+                        isVoice: !!data.isVoice
                     });
                 }
             }
@@ -15928,6 +16689,7 @@ function resetSessionStats() {
                 ].join(":"))
             ].join("|");
             if (!force && listKey === _lastPlayerListKey && list.children.length === (players || []).length) {
+                try { updateKidsTranslateUI(); } catch (_) {}
                 return;
             }
             _lastPlayerListKey = listKey;
@@ -15971,6 +16733,7 @@ function resetSessionStats() {
             }
             renderPlayerStatuses();
             refreshChatRecipientSelect();
+            try { updateKidsTranslateUI(); } catch (_) {}
         }
 
         /** Dropdown „An:“ im Chat mit aktuellen Mitspielern füllen (ohne sich selbst). */
@@ -16212,7 +16975,17 @@ function resetSessionStats() {
             pendingChoice = "";
             currentTaskText = "";
             currentTaskCreator = "";
+            currentTaskOriginalText = "";
+            currentTaskTranslations = null;
+            _kidsTaskShowOriginal = false;
+            currentResultOriginalText = "";
+            currentResultTranslations = null;
+            _kidsResultShowOriginal = false;
+            _kidsTranslateTaskDraft = null;
+            _kidsTranslateAnswerDraft = null;
             taskCompleted = false;
+            try { stopActiveKidsTts(); } catch (_) {}
+            try { stopKidsVoiceRecording(); } catch (_) {}
             saveLobbyPlayers();
             sendData({ type: 'START_GAME', players: serializePlayersForSync(), lobbyMode: normalizeLobbyMode(lobbyMode) });
             // startGameUI wird über sendData→handleIncomingData(START_GAME) einmal ausgeführt (Host)
@@ -16237,6 +17010,7 @@ function resetSessionStats() {
             startRoundTimer();
             updateWopTurn();
             try { restoreLobbyChat(activeLobbyCode); } catch (_) {}
+            try { updateKidsTranslateUI(); } catch (_) {}
             if (isHost) scheduleSaveGameState();
         }
 
@@ -16293,8 +17067,8 @@ function resetSessionStats() {
         function canControlPlayer(playerName) {
             if (isSpectator) return false;
             if (!playerName) return false;
-            if (namesEqual(playerName, myName)) return true;
             const p = players.find(x => namesEqual(x, playerName));
+            if (namesEqual(playerName, myName)) return true;
             if (isOfflineLocalMode && p && !p.isSpectator && !p.eliminated) return true;
             return ownsLocalSeat(p);
         }
@@ -16777,10 +17551,12 @@ function resetSessionStats() {
                     : (isSpectator ? `[Spectating] Waiting for ${creatorName}...` : `Waiting for ${creatorName}...`));
             }
             updateForceJokerUI(targetPlayer);
+            try { updateKidsTranslateUI(); } catch (_) {}
         }
 
-        function sendCustomTask() {
-            if (isSpectator) return;
+        let _sendingCustomTaskLock = false;
+        async function sendCustomTask() {
+            if (isSpectator || _sendingCustomTaskLock) return;
             const customTaskEl = document.getElementById("custom-task-input");
             let taskText = (customTaskEl ? customTaskEl.value : "").trim();
             const t = translations[currentLang] || translations.de;
@@ -16793,18 +17569,74 @@ function resetSessionStats() {
             if (!currentP) return;
             let targetPlayer = getUserDisplayName(currentP);
             const choiceCopy = pendingChoice;
-            currentTaskText = taskText;
+            const creatorName = currentTaskCreator || myName;
+
+            let taskMeta = {
+                taskOriginalText: taskText,
+                taskDetectedLang: currentLang,
+                taskTranslations: null
+            };
+            if (isKidsMode() && kidsTranslateEnabled) {
+                if (_kidsTranslateTaskDraft && _kidsTranslateTaskDraft.text === taskText && _kidsTranslateTaskDraft.translations) {
+                    taskMeta = {
+                        taskOriginalText: _kidsTranslateTaskDraft.originalText || taskText,
+                        taskDetectedLang: _kidsTranslateTaskDraft.detectedLang || currentLang,
+                        taskTranslations: _kidsTranslateTaskDraft.translations
+                    };
+                } else {
+                    const sendBtn = document.getElementById("ui-send-task-btn");
+                    _sendingCustomTaskLock = true;
+                    if (sendBtn) sendBtn.disabled = true;
+                    try {
+                        const tr = await translateKidsClientText(taskText);
+                        taskMeta = {
+                            taskOriginalText: tr.originalText || taskText,
+                            taskDetectedLang: tr.detectedLang || currentLang,
+                            taskTranslations: tr.translations || null
+                        };
+                    } catch (err) {
+                        if (err && err.blocked) {
+                            notifyChatBlocked(taskText);
+                            return;
+                        }
+                        if (!(isOfflineLocalMode && typeof navigator !== "undefined" && navigator.onLine === false)) {
+                            showKidsTranslateError((err && err.message) || "Übersetzung fehlgeschlagen.");
+                            return;
+                        }
+                    } finally {
+                        _sendingCustomTaskLock = false;
+                        if (sendBtn) sendBtn.disabled = false;
+                    }
+                }
+            }
+            _kidsTranslateTaskDraft = null;
+
+            const localizedTask = resolveKidsLocalizedText(taskMeta.taskTranslations, taskText);
+            currentTaskText = localizedTask;
+            currentTaskTranslations = taskMeta.taskTranslations;
+            currentTaskDetectedLang = taskMeta.taskDetectedLang;
+            currentTaskOriginalText = taskMeta.taskOriginalText;
+            _kidsTaskShowOriginal = false;
+
             document.getElementById("creator-input-area").classList.add("hidden");
             if (customTaskEl) {
                 customTaskEl.value = "";
                 autoResizeTaskField(customTaskEl);
             }
-            const creatorName = currentTaskCreator || myName;
+            const showPayload = {
+                type: 'SHOW_TASK',
+                targetPlayer: targetPlayer,
+                choice: choiceCopy,
+                taskText: localizedTask,
+                creator: creatorName,
+                ...taskMeta
+            };
             sendData(
-                { type: 'SHOW_TASK', targetPlayer: targetPlayer, choice: choiceCopy, taskText: taskText, creator: creatorName },
+                showPayload,
                 (res) => {
                     if (res && res.blocked) {
                         currentTaskText = "";
+                        currentTaskTranslations = null;
                         notifyChatBlocked(taskText);
                         document.getElementById("active-task-area")?.classList.add("hidden");
                         setupCreatorUI(targetPlayer, choiceCopy, creatorName);
@@ -16817,17 +17649,27 @@ function resetSessionStats() {
                 }
             );
             if (!isHost) {
-                displayTaskScreen(targetPlayer, choiceCopy, taskText, creatorName);
+                displayTaskScreen(targetPlayer, choiceCopy, localizedTask, creatorName, showPayload);
             } else {
                 scheduleSaveGameState();
             }
         }
 
-        function displayTaskScreen(targetPlayer, choice, taskText, creator) {
+        function displayTaskScreen(targetPlayer, choice, taskText, creator, meta = null) {
             pendingChoice = choice || pendingChoice || "";
             currentTaskText = taskText || currentTaskText || "";
             currentTaskCreator = creator || currentTaskCreator || "";
+            if (meta && typeof meta === "object") {
+                if (meta.taskTranslations !== undefined) currentTaskTranslations = meta.taskTranslations || null;
+                if (meta.taskDetectedLang !== undefined) currentTaskDetectedLang = meta.taskDetectedLang || "";
+                if (meta.taskOriginalText !== undefined) currentTaskOriginalText = meta.taskOriginalText || currentTaskText;
+                _kidsTaskShowOriginal = false;
+            } else if (!currentTaskOriginalText) {
+                currentTaskOriginalText = currentTaskText;
+            }
             taskCompleted = false;
+
+            const displayTask = getKidsDisplayTaskText();
 
             const ansBtn = document.getElementById("ui-submit-answer-btn");
             const dareBtn = document.getElementById("ui-dare-done-btn");
@@ -16847,7 +17689,7 @@ function resetSessionStats() {
                 document.getElementById("task-assigner-info").innerText = creator
                     ? ((currentLang === 'de' ? "Von: " : currentLang === 'nl' ? "Van: " : "From: ") + creator)
                     : "";
-                document.getElementById("task-content-desc").innerText = taskText;
+                document.getElementById("task-content-desc").innerText = displayTask;
                 
                 if (choice === "truth") {
                     document.getElementById("answer-box").classList.remove("hidden");
@@ -16855,6 +17697,7 @@ function resetSessionStats() {
                     const ansInp = document.getElementById("player-answer-input");
                     if (ansInp) {
                         ansInp.value = "";
+                        _kidsTranslateAnswerDraft = null;
                         autoResizeTaskField(ansInp);
                     }
                 } else {
@@ -16881,18 +17724,23 @@ function resetSessionStats() {
                 const tp = getUserDisplayName({ name: targetPlayer }, targetPlayer);
                 const rolePrefix = isSpectator ? (currentLang === 'de' ? "[Zuschauer] " : currentLang === 'nl' ? "[Toeschouwer] " : "[Spectator] ") : "";
                 document.getElementById("waiting-info-text").innerText = currentLang === 'de'
-                    ? `${rolePrefix}${tp} führt aus: „${taskText}“`
+                    ? `${rolePrefix}${tp} führt aus: „${displayTask}“`
                     : currentLang === 'nl'
-                    ? `${rolePrefix}${tp} voert uit: „${taskText}“`
-                    : `${rolePrefix}${tp}'s task: "${taskText}"`;
+                    ? `${rolePrefix}${tp} voert uit: „${displayTask}“`
+                    : `${rolePrefix}${tp}'s task: "${displayTask}"`;
 
                 updateForceJokerUI(targetPlayer);
                 document.getElementById("joker-skip-box")?.classList.add("hidden");
             }
+            try { updateKidsTranslateUI(); } catch (_) {}
+            if (isKidsMode() && kidsAutoTtsEnabled && displayTask && canControlPlayer(targetPlayer) && !isSpectator) {
+                try { speakKidsText(displayTask, document.getElementById("kids-task-tts-btn"), { silent: true }); } catch (_) {}
+            }
         }
 
-        function submitAnswer() {
-            if (isSpectator || taskCompleted) return;
+        let _sendingAnswerLock = false;
+        async function submitAnswer() {
+            if (isSpectator || taskCompleted || _sendingAnswerLock) return;
             const currentP = players[currentPlayerIndex];
             if (!currentP || !canControlPlayer(getUserDisplayName(currentP))) return;
             if (!pendingChoice || pendingChoice !== "truth") return;
@@ -16904,9 +17752,54 @@ function resetSessionStats() {
                 return;
             }
 
-            taskCompleted = true;
             const ansBtn = document.getElementById("ui-submit-answer-btn");
             const dareBtn = document.getElementById("ui-dare-done-btn");
+
+            let resultTranslations = null;
+            let resultDetectedLang = currentLang;
+            let resultOriginalText = currentLang === 'de' ? `Antwort: "${ans}"` : currentLang === 'nl' ? `Antwoord: "${ans}"` : `Answer: "${ans}"`;
+
+            if (isKidsMode() && kidsTranslateEnabled) {
+                if (_kidsTranslateAnswerDraft && _kidsTranslateAnswerDraft.text === ans && _kidsTranslateAnswerDraft.translations) {
+                    const trMap = _kidsTranslateAnswerDraft.translations;
+                    resultDetectedLang = _kidsTranslateAnswerDraft.detectedLang || currentLang;
+                    resultOriginalText = `„${_kidsTranslateAnswerDraft.originalText || ans}“`;
+                    resultTranslations = {
+                        de: `Antwort: "${trMap.de || ans}"`,
+                        en: `Answer: "${trMap.en || ans}"`,
+                        nl: `Antwoord: "${trMap.nl || ans}"`
+                    };
+                } else {
+                    _sendingAnswerLock = true;
+                    if (ansBtn) ansBtn.disabled = true;
+                    try {
+                        const tr = await translateKidsClientText(ans);
+                        const trMap = tr.translations || {};
+                        resultDetectedLang = tr.detectedLang || currentLang;
+                        resultOriginalText = `„${tr.originalText || ans}“`;
+                        resultTranslations = {
+                            de: `Antwort: "${trMap.de || ans}"`,
+                            en: `Answer: "${trMap.en || ans}"`,
+                            nl: `Antwoord: "${trMap.nl || ans}"`
+                        };
+                    } catch (err) {
+                        if (err && err.blocked) {
+                            notifyChatBlocked(ans);
+                            return;
+                        }
+                        if (!(isOfflineLocalMode && typeof navigator !== "undefined" && navigator.onLine === false)) {
+                            showKidsTranslateError((err && err.message) || "Übersetzung fehlgeschlagen.");
+                            return;
+                        }
+                    } finally {
+                        _sendingAnswerLock = false;
+                        if (ansBtn) ansBtn.disabled = false;
+                    }
+                }
+            }
+            _kidsTranslateAnswerDraft = null;
+
+            taskCompleted = true;
             if (ansBtn) ansBtn.disabled = true;
             if (dareBtn) dareBtn.disabled = true;
 
@@ -16914,12 +17807,22 @@ function resetSessionStats() {
             const taskCopy = currentTaskText;
             const creatorCopy = currentTaskCreator;
             const targetPlayerName = getUserDisplayName(currentP);
+            const localizedResultText = resolveKidsLocalizedText(
+                resultTranslations,
+                currentLang === 'de' ? `Antwort: "${ans}"` : currentLang === 'nl' ? `Antwoord: "${ans}"` : `Answer: "${ans}"`
+            );
             const resultData = {
                 type: 'SHOW_RESULT',
                 targetPlayer: targetPlayerName,
                 choice: choiceCopy,
                 taskText: taskCopy,
-                resultText: currentLang === 'de' ? `Antwort: "${ans}"` : currentLang === 'nl' ? `Antwoord: "${ans}"` : `Answer: "${ans}"`
+                taskTranslations: currentTaskTranslations,
+                taskDetectedLang: currentTaskDetectedLang,
+                taskOriginalText: currentTaskOriginalText,
+                resultText: localizedResultText,
+                resultTranslations,
+                resultDetectedLang,
+                resultOriginalText
             };
 
             let rewardSettled = false;
@@ -16975,12 +17878,23 @@ function resetSessionStats() {
 
             const choiceCopy = pendingChoice;
             const targetPlayerName = getUserDisplayName(currentP);
+            const dareDoneTranslations = {
+                de: "Erfolgreich erfüllt! ✅",
+                en: "Successfully completed! ✅",
+                nl: "Succesvol voltooid! ✅"
+            };
             const resultData = {
                 type: 'SHOW_RESULT',
                 targetPlayer: targetPlayerName,
                 choice: choiceCopy,
                 taskText: currentTaskText,
-                resultText: (currentLang === 'de' ? "Erfolgreich erfüllt! ✅" : currentLang === 'nl' ? "Succesvol voltooid! ✅" : "Successfully completed! ✅")
+                taskTranslations: currentTaskTranslations,
+                taskDetectedLang: currentTaskDetectedLang,
+                taskOriginalText: currentTaskOriginalText,
+                resultText: dareDoneTranslations[currentLang] || dareDoneTranslations.de,
+                resultTranslations: dareDoneTranslations,
+                resultDetectedLang: currentLang,
+                resultOriginalText: dareDoneTranslations[currentLang] || dareDoneTranslations.de
             };
 
             // Zuerst über WebSocket verteilen, dann sofort UI umschalten
@@ -17006,7 +17920,8 @@ function resetSessionStats() {
             }
         }
 
-        function showFeedbackScreen(targetPlayer, choice, taskText, resultText) {
+        function showFeedbackScreen(targetPlayer, choice, taskText, resultText, meta = null) {
+            const mObj = (meta && typeof meta === "object") ? meta : {};
             const resultKey = [
                 String(targetPlayer || ""),
                 String(choice || ""),
@@ -17015,11 +17930,27 @@ function resetSessionStats() {
             ].join("|");
 
             const isNewResult = resultKey !== currentSharedResultKey;
+            const tTranslations = mObj.taskTranslations || currentTaskTranslations || null;
+            const rTranslations = mObj.resultTranslations || currentResultTranslations || null;
+            const rDetected = mObj.resultDetectedLang || currentResultDetectedLang || "";
+            const rOriginal = mObj.resultOriginalText || currentResultOriginalText || resultText;
+
+            currentResultTranslations = rTranslations;
+            currentResultDetectedLang = rDetected;
+            currentResultOriginalText = rOriginal;
+            if (isNewResult) _kidsResultShowOriginal = false;
+
             currentSharedResult = {
                 targetPlayer,
                 choice,
                 taskText,
-                resultText
+                taskTranslations: tTranslations,
+                taskDetectedLang: mObj.taskDetectedLang || currentTaskDetectedLang || "",
+                taskOriginalText: mObj.taskOriginalText || currentTaskOriginalText || taskText,
+                resultText,
+                resultTranslations: rTranslations,
+                resultDetectedLang: rDetected,
+                resultOriginalText: rOriginal
             };
             currentSharedResultKey = resultKey;
 
@@ -17051,14 +17982,17 @@ function resetSessionStats() {
                     ? `${targetPlayer} is klaar!`
                     : `${targetPlayer} finished!`;
 
+            const displayTask = resolveKidsLocalizedText(tTranslations, taskText);
             document.getElementById("feedback-task-info").innerText =
                 currentLang === 'de'
-                    ? (taskText ? `Aufgabe: "${taskText}"` : "Vor Aufgabenwahl mit Force-Skip ausgesetzt")
+                    ? (displayTask ? `Aufgabe: "${displayTask}"` : "Vor Aufgabenwahl mit Force-Skip ausgesetzt")
                     : currentLang === 'nl'
-                    ? (taskText ? `Opdracht: "${taskText}"` : "Overgeslagen met Force-Skip vóór taakkeuze")
-                    : (taskText ? `Task: "${taskText}"` : "Skipped with Force-Skip before task selection");
+                    ? (displayTask ? `Opdracht: "${displayTask}"` : "Overgeslagen met Force-Skip vóór taakkeuze")
+                    : (displayTask ? `Task: "${displayTask}"` : "Skipped with Force-Skip before task selection");
 
-            document.getElementById("feedback-result-box").innerText = resultText;
+            const displayResult = getKidsDisplayResultText(currentSharedResult);
+            document.getElementById("feedback-result-box").innerText = displayResult;
+            try { updateKidsResultDisplayBar(); } catch (_) {}
 
             const nextBtn = document.getElementById("next-turn-btn");
             const hasControllableUnvoted = getNextControllableUnvotedName(nextTurnVotedPlayers);
@@ -17087,10 +18021,15 @@ function resetSessionStats() {
             document.getElementById("next-votes-count").innerText = String(nextTurnVotedPlayers.length);
             document.getElementById("next-votes-total").innerText = String(activeCount);
 
+            if (isNewResult && isKidsMode() && kidsAutoTtsEnabled && displayResult && !canControlPlayer(targetPlayer)) {
+                try { speakKidsText(displayResult, document.getElementById("kids-result-tts-btn"), { silent: true }); } catch (_) {}
+            }
+
             if (isHost && activeCount > 0 && nextTurnVotedPlayers.length >= activeCount) {
                 const nextData = { type: 'EXECUTE_NEXT_TURN' };
                 broadcastLobbyData(nextData);
                 handleIncomingData(nextData);
+                return;
             }
         }
 
@@ -17163,6 +18102,16 @@ function resetSessionStats() {
             currentSharedResultKey = "";
             pendingChoice = "";
             currentTaskText = "";
+            currentTaskTranslations = null;
+            currentTaskDetectedLang = "";
+            currentTaskOriginalText = "";
+            _kidsTaskShowOriginal = false;
+            currentResultTranslations = null;
+            currentResultDetectedLang = "";
+            currentResultOriginalText = "";
+            _kidsResultShowOriginal = false;
+            _kidsTranslateTaskDraft = null;
+            _kidsTranslateAnswerDraft = null;
             currentTaskCreator = "";
             taskCompleted = false;
             try {
@@ -17397,11 +18346,20 @@ function resetSessionStats() {
             pendingChoice = "";
             currentTaskText = "";
             currentTaskCreator = "";
+            currentTaskOriginalText = "";
+            currentTaskTranslations = null;
+            _kidsTaskShowOriginal = false;
             currentSharedResult = null;
             currentSharedResultKey = "";
+            currentResultOriginalText = "";
+            currentResultTranslations = null;
+            _kidsResultShowOriginal = false;
+            _kidsTranslateTaskDraft = null;
+            _kidsTranslateAnswerDraft = null;
             lastWheelResult = null;
             taskCompleted = false;
             gamePhase = "wop";
+            try { stopActiveKidsTts(); } catch (_) {}
             try {
                 const customInp = document.getElementById("custom-task-input");
                 if (customInp) {
@@ -17427,6 +18385,7 @@ function resetSessionStats() {
             const selectBtn = document.getElementById("ui-select-btn");
             if (selectBtn) { selectBtn.disabled = false; selectBtn.style.opacity = ""; selectBtn.style.pointerEvents = ""; }
             updateWopTurn();
+            try { updateKidsTranslateUI(); } catch (_) {}
             if (isHost) scheduleSaveGameState();
         }
 
@@ -17925,6 +18884,10 @@ function resetSessionStats() {
                     sender: raw.sender,
                     to: raw.to,
                     text: raw.text,
+                    originalText: raw.originalText || "",
+                    detectedLang: raw.detectedLang || "",
+                    translations: (raw.translations && typeof raw.translations === "object") ? raw.translations : null,
+                    isVoice: !!raw.isVoice,
                     isPrivate: !!raw.isPrivate,
                     timestamp: raw.timestamp || Date.now()
                 };
@@ -17950,10 +18913,19 @@ function resetSessionStats() {
             added.forEach(msg => {
                 if (chatSeenIds.has(msg.id)) return;
                 const isOwnMsg = Boolean(msg.sender && typeof namesEqual === "function" && namesEqual(msg.sender, myName));
+                const extraOpts = {
+                    id: msg.id,
+                    status: isOwnMsg ? "sent" : "",
+                    timestamp: msg.timestamp,
+                    originalText: msg.originalText || "",
+                    detectedLang: msg.detectedLang || "",
+                    translations: msg.translations || null,
+                    isVoice: !!msg.isVoice
+                };
                 if (msg.isPrivate) {
-                    appendPrivateChat(msg.sender, msg.to, msg.text, isOwnMsg, true, { id: msg.id, status: isOwnMsg ? "sent" : "", timestamp: msg.timestamp });
+                    appendPrivateChat(msg.sender, msg.to, msg.text, isOwnMsg, true, extraOpts);
                 } else {
-                    appendChat(msg.sender, msg.text, true, { id: msg.id, isOwn: isOwnMsg, status: isOwnMsg ? "sent" : "", timestamp: msg.timestamp });
+                    appendChat(msg.sender, msg.text, true, { ...extraOpts, isOwn: isOwnMsg });
                 }
             });
         }
@@ -17974,10 +18946,20 @@ function resetSessionStats() {
                 const msgId = msg.id || ("chat_" + (msg.timestamp || Date.now()) + "_" + Math.random().toString(36).slice(2, 6));
                 chatSeenIds.add(msgId);
                 const isOwnMsg = Boolean(msg.sender && String(msg.sender).toLowerCase() !== "system" && typeof namesEqual === "function" && namesEqual(msg.sender, myName));
+                const extraOpts = {
+                    id: msgId,
+                    status: isOwnMsg ? "sent" : "",
+                    container: frag,
+                    timestamp: msg.timestamp,
+                    originalText: msg.originalText || "",
+                    detectedLang: msg.detectedLang || "",
+                    translations: msg.translations || null,
+                    isVoice: !!msg.isVoice
+                };
                 if (msg.isPrivate) {
-                    appendPrivateChat(msg.sender, msg.to, msg.text, isOwnMsg, true, { id: msgId, status: isOwnMsg ? "sent" : "", container: frag, timestamp: msg.timestamp });
+                    appendPrivateChat(msg.sender, msg.to, msg.text, isOwnMsg, true, extraOpts);
                 } else {
-                    appendChat(msg.sender, msg.text, true, { id: msgId, isOwn: isOwnMsg, status: isOwnMsg ? "sent" : "", container: frag, timestamp: msg.timestamp });
+                    appendChat(msg.sender, msg.text, true, { ...extraOpts, isOwn: isOwnMsg });
                 }
             });
             box.appendChild(frag);
@@ -18034,12 +19016,54 @@ function resetSessionStats() {
             }
         }
 
+        function attachKidsChatEnhancements(div, textNode, rawText, displayText, opts, isSystem, isOwnMsg, isRestoring) {
+            if (!isKidsMode() || isSystem) return;
+            const originalText = String((opts && opts.originalText) || rawText || "");
+            const route = formatKidsLangRouteLabel(opts && opts.detectedLang);
+            const hasAltTranslation = Boolean(route && displayText && originalText && displayText !== originalText);
+
+            if (hasAltTranslation) {
+                let showingOrig = false;
+                const langTag = document.createElement("button");
+                langTag.type = "button";
+                langTag.className = "chat-msg-lang-tag";
+                langTag.textContent = route;
+                langTag.title = originalText;
+                langTag.onclick = () => {
+                    showingOrig = !showingOrig;
+                    textNode.textContent = " " + (showingOrig ? originalText : displayText);
+                    langTag.textContent = showingOrig ? "Original" : route;
+                };
+                div.appendChild(langTag);
+            }
+
+            if (opts && opts.isVoice) {
+                const micTag = document.createElement("span");
+                micTag.className = "chat-msg-lang-tag";
+                micTag.textContent = "🎤";
+                div.appendChild(micTag);
+            }
+
+            const ttsBtn = document.createElement("button");
+            ttsBtn.type = "button";
+            ttsBtn.className = "chat-msg-inline-btn";
+            ttsBtn.textContent = "🔊";
+            ttsBtn.title = (translations[currentLang] && translations[currentLang].kidsSpeakBtn) || "🔊 Vorlesen";
+            ttsBtn.onclick = () => speakKidsText(displayText, ttsBtn);
+            div.appendChild(ttsBtn);
+
+            if (!isRestoring && kidsAutoTtsEnabled && !isOwnMsg) {
+                try { speakKidsText(displayText, ttsBtn, { silent: true }); } catch (_) {}
+            }
+        }
+
         function appendChat(sender, text, isRestoring = false, opts = {}) {
             const box = document.getElementById("chat-messages");
             const targetContainer = (opts && opts.container) || box;
             if (!targetContainer) return;
             const isSystem = String(sender || "").toLowerCase() === "system";
-            if (!isSystem && typeof passChatFilter === "function" && !passChatFilter(text)) {
+            const displayText = resolveKidsLocalizedText(opts && opts.translations, text);
+            if (!isSystem && typeof passChatFilter === "function" && !passChatFilter(displayText)) {
                 return;
             }
             const msgId = (opts && opts.id) || ("chat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6));
@@ -18054,6 +19078,10 @@ function resetSessionStats() {
                     id: msgId,
                     sender: sender,
                     text: text,
+                    originalText: (opts && opts.originalText) || "",
+                    detectedLang: (opts && opts.detectedLang) || "",
+                    translations: (opts && opts.translations) || null,
+                    isVoice: Boolean(opts && opts.isVoice),
                     timestamp: (opts && opts.timestamp) || Date.now()
                 });
             }
@@ -18063,7 +19091,10 @@ function resetSessionStats() {
             const bold = document.createElement("b");
             bold.textContent = `${String(sender || "")}:`;
             div.appendChild(bold);
-            div.appendChild(document.createTextNode(" " + String(text || "")));
+            const textNode = document.createTextNode(" " + String(displayText || ""));
+            div.appendChild(textNode);
+
+            attachKidsChatEnhancements(div, textNode, text, displayText, opts, isSystem, isOwnMsg, isRestoring);
 
             if (isOwnMsg && opts && opts.status) {
                 const meta = getChatStatusMeta(opts.status);
@@ -18096,7 +19127,8 @@ function resetSessionStats() {
             const box = document.getElementById("chat-messages");
             const targetContainer = (opts && opts.container) || box;
             if (!targetContainer) return;
-            if (typeof passChatFilter === "function" && !passChatFilter(text)) {
+            const displayText = resolveKidsLocalizedText(opts && opts.translations, text);
+            if (typeof passChatFilter === "function" && !passChatFilter(displayText)) {
                 return;
             }
             const msgId = (opts && opts.id) || ("pm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6));
@@ -18112,6 +19144,10 @@ function resetSessionStats() {
                     sender: fromName,
                     to: toName,
                     text: text,
+                    originalText: (opts && opts.originalText) || "",
+                    detectedLang: (opts && opts.detectedLang) || "",
+                    translations: (opts && opts.translations) || null,
+                    isVoice: Boolean(opts && opts.isVoice),
                     isPrivate: true,
                     timestamp: (opts && opts.timestamp) || Date.now()
                 });
@@ -18128,7 +19164,10 @@ function resetSessionStats() {
             const bold = document.createElement("b");
             bold.textContent = `${label}:`;
             div.appendChild(bold);
-            div.appendChild(document.createTextNode(" " + String(text || "")));
+            const textNode = document.createTextNode(" " + String(displayText || ""));
+            div.appendChild(textNode);
+
+            attachKidsChatEnhancements(div, textNode, text, displayText, opts, false, isOwn, isRestoring);
 
             if (isOwn && opts && opts.status) {
                 const meta = getChatStatusMeta(opts.status);
@@ -18150,8 +19189,8 @@ function resetSessionStats() {
 
         const chatSeenIds = (window.__wopChatSeenIds = window.__wopChatSeenIds || new Set());
 
-        function sendChatMessage() {
-            if (!activeLobbyCode) return;
+        async function sendChatMessage() {
+            if (!activeLobbyCode || _kidsChatSending) return;
             const myPlayer = (players || []).find(p => namesEqual(p, myName));
             if (myPlayer && myPlayer.eliminated) {
                 alert(currentLang === "de"
@@ -18172,32 +19211,9 @@ function resetSessionStats() {
 
             const sel = document.getElementById("chat-recipient");
             const recipient = sel ? (sel.value || "all") : "all";
-            const now = Date.now();
-            const isConnected = isOfflineLocalMode || Boolean(window.wopSocket && window.wopSocket.connected);
-            const initialStatus = isOfflineLocalMode ? "sent" : (isConnected ? "pending" : "failed");
+            const sendBtn = document.getElementById("ui-chat-send");
 
-            const watchAckTimeout = (msgId) => {
-                if (!isConnected || isOfflineLocalMode) return;
-                setTimeout(() => {
-                    const els = document.querySelectorAll('.chat-msg-status');
-                    for (let i = 0; i < els.length; i++) {
-                        if (els[i].getAttribute("data-chat-id") === msgId && els[i].classList.contains("chat-status-pending")) {
-                            updateChatMessageStatus(msgId, "failed");
-                        }
-                    }
-                }, 5000);
-            };
-
-            if (recipient === "all") {
-                const msgId = "chat_" + now + "_" + Math.random().toString(36).slice(2, 6);
-                appendChat(myName, text, false, { id: msgId, isOwn: true, status: initialStatus, timestamp: now });
-                sendData(
-                    { id: msgId, type: "CHAT_MSG", sender: myName, text: text, timestamp: now },
-                    (res) => updateChatMessageStatus(msgId, (res && res.ok) ? "sent" : "failed")
-                );
-                watchAckTimeout(msgId);
-            } else {
-                // Privatnachricht an einen Mitspieler
+            if (recipient !== "all") {
                 if (namesEqual(recipient, myName)) {
                     alert(currentLang === "de"
                         ? "Du kannst dir keine private Nachricht an dich selbst schicken."
@@ -18216,10 +19232,68 @@ function resetSessionStats() {
                     refreshChatRecipientSelect();
                     return;
                 }
-                const msgId = "pm_" + now + "_" + Math.random().toString(36).slice(2, 6);
-                appendPrivateChat(myName, recipient, text, true, false, { id: msgId, status: initialStatus, timestamp: now });
+            }
+
+            let meta = {
+                originalText: text,
+                detectedLang: currentLang,
+                translations: null
+            };
+            if (isKidsMode() && kidsTranslateEnabled) {
+                _kidsChatSending = true;
+                if (sendBtn) sendBtn.disabled = true;
+                try {
+                    const tr = await translateKidsClientText(text);
+                    meta = {
+                        originalText: tr.originalText || text,
+                        detectedLang: tr.detectedLang || currentLang,
+                        translations: tr.translations || null
+                    };
+                } catch (err) {
+                    if (err && err.blocked) {
+                        notifyChatBlocked(text);
+                        return;
+                    }
+                    if (!(isOfflineLocalMode && typeof navigator !== "undefined" && navigator.onLine === false)) {
+                        showKidsTranslateError((err && err.message) || "Übersetzung fehlgeschlagen.");
+                        return;
+                    }
+                } finally {
+                    _kidsChatSending = false;
+                    if (sendBtn) sendBtn.disabled = false;
+                }
+            }
+
+            const localizedText = resolveKidsLocalizedText(meta.translations, text);
+            const now = Date.now();
+            const isConnected = isOfflineLocalMode || Boolean(window.wopSocket && window.wopSocket.connected);
+            const initialStatus = isOfflineLocalMode ? "sent" : (isConnected ? "pending" : "failed");
+
+            const watchAckTimeout = (msgId) => {
+                if (!isConnected || isOfflineLocalMode) return;
+                setTimeout(() => {
+                    const els = document.querySelectorAll('.chat-msg-status');
+                    for (let i = 0; i < els.length; i++) {
+                        if (els[i].getAttribute("data-chat-id") === msgId && els[i].classList.contains("chat-status-pending")) {
+                            updateChatMessageStatus(msgId, "failed");
+                        }
+                    }
+                }, 5000);
+            };
+
+            if (recipient === "all") {
+                const msgId = "chat_" + now + "_" + Math.random().toString(36).slice(2, 6);
+                appendChat(myName, localizedText, false, { id: msgId, isOwn: true, status: initialStatus, timestamp: now, ...meta });
                 sendData(
-                    { id: msgId, type: "PRIVATE_MSG", sender: myName, to: recipient, text: text, timestamp: now },
+                    { id: msgId, type: "CHAT_MSG", sender: myName, text: localizedText, timestamp: now, ...meta },
+                    (res) => updateChatMessageStatus(msgId, (res && res.ok) ? "sent" : "failed")
+                );
+                watchAckTimeout(msgId);
+            } else {
+                const msgId = "pm_" + now + "_" + Math.random().toString(36).slice(2, 6);
+                appendPrivateChat(myName, recipient, localizedText, true, false, { id: msgId, status: initialStatus, timestamp: now, ...meta });
+                sendData(
+                    { id: msgId, type: "PRIVATE_MSG", sender: myName, to: recipient, text: localizedText, timestamp: now, ...meta },
                     (res) => updateChatMessageStatus(msgId, (res && res.ok) ? "sent" : "failed")
                 );
                 watchAckTimeout(msgId);

@@ -1,6 +1,21 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.25] - 2026-12-15
+
+### Features & Improvements
+- **Live Speech & Text Translator (DE / EN / NL) in Kids & Family Mode (`lib/kids-translate.mjs`, `server.js`, `index.html`, `css/style.css`, `js/app.js`, `regelwerk.html`):**
+  - **Live Text Translation (DE / EN / NL):** In **Kids & Family Mode**, public and private chat messages, custom Truth/Dare prompts, and Truth answers are automatically translated via `/api/kids-translate` into all three supported languages (`de`, `en`, `nl`) and shown to every player in their configured language (including a language badge such as `🌐 NL → EN` and an “Original” toggle).
+  - **Live Voice Input & Speech Translation (`🎤 Speak`):** Kids can speak questions, dares, answers, and chat messages into the microphone via browser SpeechRecognition (with a selectable `🎤 DE / EN / NL` input language, e.g., Dutch) and have them immediately translated into **German, English, and Dutch** for all players.
+  - **Voice Read-Aloud (`🔊 Read aloud`):** Tasks, answers/results, and chat messages can be read aloud in the player's own language using browser `speechSynthesis` via the `🔊` button or optional `🔊 Read aloud: ON` toggle.
+  - **Unchanged Kids Safety Filter:** All inputs and translations pass the existing Kids & Family safety checks while `js/content-filter.js` and `lib/content-filter.mjs` remain completely untouched. **Party Mode (18+)** stays unchanged.
+
+### Misc
+- Version **2.1.25** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.25`; SW **`wop-party-v104`**.
+
+---
+
+
 ## [2.1.24] - 2026-12-15
 
 ### Bug Fixes & Improvements

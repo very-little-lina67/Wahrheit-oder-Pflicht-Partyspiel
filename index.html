@@ -22,12 +22,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.24"></script>
+    <script src="js/wop-socket-client.js?v=2.1.25"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.24">
+    <link rel="stylesheet" href="css/style.css?v=2.1.25">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.24">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.25">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -140,7 +140,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.24</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.25</span>
             </div>
         </div>
     </div>
@@ -1224,6 +1224,9 @@
                         <option value="kids" id="ui-wait-mode-opt-kids">🧸 Kinder- &amp; Familienmodus (FSK 0)</option>
                     </select>
                 </div>
+                <div id="kids-translate-wait-box" class="kids-translate-wait-box hidden">
+                    <div id="ui-kids-translate-wait-desc" class="kids-translate-wait-desc">🌐 Live-Übersetzer im Kinder- &amp; Familienmodus: Gesprochene (🎤) &amp; geschriebene Nachrichten, Aufgaben &amp; Antworten werden live zwischen DE / EN / NL übersetzt.</div>
+                </div>
             </div>
             <ul id="player-list" style="list-style: none; padding: 0; text-align: left; font-size: 13px;"></ul>
 
@@ -1285,6 +1288,7 @@
                 <textarea id="custom-task-input" rows="2" placeholder="Type your question or dare here..." style="font-size: 13px; padding: 8px 10px;"></textarea>
                 <div class="creator-btn-row">
                     <button type="button" class="btn-purple hidden" onclick="fillTaskIdea()" id="ui-task-idea-btn" style="font-size: 12px; padding: 8px;">💡 Zufalls-Idee</button>
+                    <button type="button" class="kids-mic-btn hidden" onclick="toggleKidsVoiceRecording('task')" id="ui-task-mic-btn" title="Sprechen &amp; übersetzen">🎤 Sprechen</button>
                     <button class="btn-blue" onclick="sendCustomTask()" id="ui-send-task-btn" style="font-size: 13px; padding: 8px;">An Spieler senden 🚀</button>
                 </div>
                 <div id="creator-joker-force-box" class="hidden" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(255,121,94,0.4);">
@@ -1298,11 +1302,19 @@
                 <h3 id="task-title-text" style="color: var(--accent-color); font-size: 14px; margin-top:0;"></h3>
                 <p style="font-size: 12px; color: #ffcc00;" id="task-assigner-info"></p>
                 <p id="task-content-desc" style="font-size: 15px; font-weight: bold; background: rgba(0,0,0,0.3); padding: 8px; border-radius: 6px;"></p>
+                <div id="kids-task-translate-bar" class="kids-translate-meta-bar hidden">
+                    <span id="kids-task-lang-badge" class="kids-translate-lang-info hidden"></span>
+                    <button type="button" id="kids-task-orig-toggle" class="kids-mini-btn hidden" onclick="toggleKidsOriginalText('task')">Original</button>
+                    <button type="button" id="kids-task-tts-btn" class="kids-mini-btn" onclick="speakKidsTaskText()">🔊 Vorlesen</button>
+                </div>
                 
                 <div id="answer-box" class="hidden" style="margin-top: 8px;">
                     <label id="ui-answer-label" style="font-size: 12px;">Your Answer:</label>
                     <textarea id="player-answer-input" rows="2" placeholder="Type your answer here..." style="font-size: 13px;"></textarea>
-                    <button class="btn-green" onclick="submitAnswer()" style="margin-top: 6px; font-size: 13px; padding: 8px;" id="ui-submit-answer-btn">✅ Antwort abschicken</button>
+                    <div class="kids-answer-btn-row">
+                        <button type="button" class="kids-mic-btn hidden" onclick="toggleKidsVoiceRecording('answer')" id="ui-answer-mic-btn" title="Sprechen &amp; übersetzen">🎤 Sprechen</button>
+                        <button class="btn-green" onclick="submitAnswer()" style="font-size: 13px; padding: 8px;" id="ui-submit-answer-btn">✅ Antwort abschicken</button>
+                    </div>
                 </div>
 
                 <div id="dare-box" class="hidden" style="margin-top: 8px;">
@@ -1322,6 +1334,11 @@
                 <p id="feedback-player-name" style="font-weight: bold; font-size: 14px; color: #ffcc00;"></p>
                 <p id="feedback-task-info" style="font-style: italic; color: #ccc; font-size: 12px;"></p>
                 <div id="feedback-result-box" style="background: rgba(0,0,0,0.4); padding: 10px; border-radius: 8px; font-size: 15px; margin: 8px 0;"></div>
+                <div id="kids-result-lang-bar" class="kids-translate-meta-bar hidden" style="justify-content:center;">
+                    <span id="kids-result-lang-badge" class="kids-translate-lang-info hidden"></span>
+                    <button type="button" id="kids-result-orig-toggle" class="kids-mini-btn hidden" onclick="toggleKidsOriginalText('result')">Original</button>
+                    <button type="button" id="kids-result-tts-btn" class="kids-mini-btn" onclick="speakKidsResultText()">🔊 Vorlesen</button>
+                </div>
                 
                 <button class="btn-blue" id="next-turn-btn" disabled onclick="voteNextTurn()" style="margin-top: 8px; font-size: 13px; padding: 8px;">✅ Ich bestätige</button>
                 <p id="waiting-next-msg" style="color: var(--accent-color); font-size: 12px; margin-top: 6px;"><span id="ui-waiting-other">Warte auf die Bestätigungen aller aktiven Spieler…</span> (<span id="next-votes-count">0</span>/<span id="next-votes-total">0</span>)</p>
@@ -1329,6 +1346,10 @@
 
             <div class="box-section hidden" id="waiting-for-player-box" style="border-left-color: #666;">
                 <p id="waiting-info-text" style="color: #ccc; font-weight: bold; font-size: 13px; margin:0;"></p>
+                <div id="kids-waiting-tts-bar" class="kids-translate-meta-bar hidden" style="margin-top:6px;">
+                    <span id="kids-waiting-lang-badge" class="kids-translate-lang-info hidden"></span>
+                    <button type="button" id="kids-waiting-tts-btn" class="kids-mini-btn" onclick="speakKidsWaitingTaskText()">🔊 Vorlesen</button>
+                </div>
                 <!-- Force-Skip-Joker: aktuellen Spieler aussetzen -->
                 <div id="joker-force-box" class="hidden" style="margin-top: 10px;">
                     <button class="btn-joker-force" onclick="useForceSkipJoker()" id="ui-joker-force-btn" style="width:100%; font-size: 12px; padding: 8px;">
@@ -1362,10 +1383,20 @@
 
         <!-- LIVE CHAT BEREICH (direkt unter dem Spielbereich, über dem Spieler-Status) -->
         <div id="chat-box-container" class="hidden">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
                 <h4 id="ui-chat-head" style="margin:0; font-size:14px; color:var(--accent-color);">💬 Live-Chat</h4>
+                <div id="kids-chat-translate-bar" class="kids-chat-translate-bar hidden">
+                    <button type="button" id="kids-chat-translate-toggle" class="kids-translate-chip active" onclick="toggleKidsTranslate()">🌐 Übersetzer: AN</button>
+                    <button type="button" id="kids-chat-autotts-toggle" class="kids-translate-chip" onclick="toggleKidsAutoTts()">🔊 Vorlesen: AUS</button>
+                    <select id="kids-voice-lang-select" class="kids-voice-lang-select" onchange="onKidsVoiceLangChange(this.value)" title="Sprache beim Einsprechen (🎤)" aria-label="Mikrofon-Sprache">
+                        <option value="de">🎤 DE</option>
+                        <option value="en">🎤 EN</option>
+                        <option value="nl">🎤 NL</option>
+                    </select>
+                </div>
             </div>
             <div id="chat-messages"></div>
+            <div id="kids-voice-status-banner" class="kids-voice-status-banner hidden"></div>
             <div style="display: flex; flex-direction: column; gap: 8px;">
                 <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
                     <label id="ui-chat-to-label" for="chat-recipient" style="font-size: 12px; color: #aaa; white-space: nowrap;">An:</label>
@@ -1375,6 +1406,7 @@
                 </div>
                 <div class="chat-input-row" style="display: flex; gap: 6px; align-items: stretch;">
                     <input type="text" id="chat-input" placeholder="Nachricht eingeben…" style="flex: 1 1 0; min-width: 0; margin:0; font-size: 14px; padding: 10px;" onkeydown="if(event.key === 'Enter') sendChatMessage()">
+                    <button type="button" id="ui-chat-mic-btn" class="kids-mic-btn kids-mic-btn--chat hidden" onclick="toggleKidsVoiceRecording('chat')" title="Sprechen &amp; automatisch übersetzen">🎤</button>
                     <button class="btn-blue" style="width: auto; min-width: 72px; flex-shrink: 0; margin:0; padding:10px 12px; font-size: 13px; font-weight:600;" onclick="sendChatMessage()" id="ui-chat-send">Send</button>
                 </div>
             </div>
@@ -1465,19 +1497,19 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.24</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.25</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.24"></script>
+    <script src="js/cookie-consent.js?v=2.1.25"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.24"></script>
+    <script src="js/sileo-bundle.js?v=2.1.25"></script>
     <!-- Gemeinsamer Inhalts- & Kindermodus-Filter -->
-    <script src="js/content-filter.js?v=2.1.24"></script>
+    <script src="js/content-filter.js?v=2.1.25"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.24"></script>
+    <script src="js/app.js?v=2.1.25"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
