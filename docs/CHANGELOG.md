@@ -5,6 +5,26 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.23] - 2026-12-15
+
+### Features & Improvements
+- **Verständlichere Fragen & Aufgaben im Kinder- & Familienmodus (`js/app.js`, `regelwerk.html`):**
+  - Bestehende Fragen (`kidsTruthIdeas`), Pflichten (`kidsDareIdeas`) und Glücksrad-Aufgaben (`kidsWheelSectors`) im **Kinder- & Familienmodus** wurden in **Deutsch, Englisch und Niederländisch** sprachlich präzisiert und mit anschaulichen Beispielen bzw. kurzen Erklärungen versehen, sodass alle Aufgaben sofort verständlich bleiben und gleichzeitig ihren gewohnten Charakter behalten.
+- **Ausbau von „Wahrheit“ & „Pflicht“ im Kinder- & Familienmodus auf je 80 Ideen (`js/app.js`, `regelwerk.html`):**
+  - **`💡 Zufalls-Idee` (70 → 80 Wahrheiten & 80 Pflichten pro Sprache in DE/EN/NL):**
+  - **10 neue Wahrheit-Fragen:** Ehrliche Pipi-Prozent-Skala (0–100 %), wie stark die Blase gerade drückt, ob beim Lachen/Toben/Warten schon einmal fast oder wirklich ein kleines Tröpfchen in die Hose gegangen ist und woran man merkt, dass man bald aufs Klo muss.
+  - **10 neue Pflicht-Aufgaben:** Lustige, harmlose Schauspiel- & Comedy-Challenges rund ums „in die Hose pinkeln“ / „Gerade noch gehalten!“ (z. B. *5 Sek. „In die Hose gepinkelt!“-Fehlalarm*, *Pfützen-Schreck-Sketch*, *Kitzel-Zeitlupe*, *10-Sek.-Lach-und-Halt-Test*, *Zehenspitzen-Balance*, *Status-Regler-Ehrlichkeitscheck*).
+  - Der **Kinder- & Familienmodus-Filter (`js/content-filter.js`, `lib/content-filter.mjs`)** bleibt vollständig unverändert; alle neuen und angepassten Aufgaben passieren die Filterregeln unverändert.
+- **Glücksrad in beiden Spielmodi erweitert (`js/app.js`, `regelwerk.html`):**
+  - **Partymodus-Glücksrad (`wheelSectors`):** Von 42 auf **50 Aufgaben** in DE/EN/NL erweitert – u. a. *Ehrliche Pipi-Skala (0–100 %)*, *„Fast in die Hose!“-Lach-Freeze*, *Doppel-Schluck & Status-Check*, *15 Sek. Atem- & Baucheinzieh-Test*, *Party-Beichte in 1 Satz*, *Reaktions-Check*, *10 Sek. Klotür-Panik-Sprint* und *Wasser-Rettungsglas*.
+  - **Kinder- & Familienmodus-Glücksrad (`kidsWheelSectors`):** Von 52 auf **60 Aufgaben** in DE/EN/NL erweitert – u. a. *Ehrliche Pipi-Zahl (0–100 %)*, *„Fast in die Hose!“-Standbild 5 Sek.*, *Kicher-Halt-Challenge 10 Sek.*, *3-Schluck-Test*, *Pinguin-Wackel-Runde 10 Sek.*, *Lieblings-Getränk im Chat*, *Superhelden-Toiletten-Sprint* und *Applaus & Status-Check*.
+
+### Misc
+- Version **2.1.23** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.23`; SW **`wop-party-v102`**.
+
+---
+
+
 ## [2.1.22] - 2026-12-14
 
 ### Features & Improvements

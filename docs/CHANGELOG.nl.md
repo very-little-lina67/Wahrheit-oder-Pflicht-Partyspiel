@@ -5,6 +5,26 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.23] - 2026-12-15
+
+### Functies & Verbeteringen
+- **Duidelijker uitgelegde vragen & opdrachten in de Kinder- & familiemodus (`js/app.js`, `regelwerk.html`):**
+  - Bestaande vragen (`kidsTruthIdeas`), opdrachten (`kidsDareIdeas`) en radopdrachten (`kidsWheelSectors`) in de **Kinder- & familiemodus** zijn in het **Duits, Engels en Nederlands** duidelijker geformuleerd en aangevuld met heldere voorbeelden, met behoud van de oorspronkelijke onderwerpen.
+- **Waarheid & Opdracht in de Kinder- & familiemodus uitgebreid naar elk 80 ideeën (`js/app.js`, `regelwerk.html`):**
+  - **`💡 Willekeurig idee` (70 → 80 waarheden & 80 opdrachten per taal in DE/EN/NL):**
+  - **10 nieuwe Waarheid-vragen:** Eerlijke plas-schaal (0–100%), hoe vol de blaas nu aanvoelt, of er bij lachen/spelen/wachten wel eens bijna of echt een klein druppeltje in de broek ging en waaraan je als eerste merkt dat je moet plassen.
+  - **10 nieuwe Opdracht-uitdagingen:** Grappige, kindvriendelijke toneel- en komedieopdrachten rond „in je broek plassen“ / „net op tijd opgehouden“ (o.a. *5-sec. „In mijn broek geplast!“-schrik*, *Plasje-op-de-vloer-grap*, *Kietel-slow-motion*, *10-sec. lach-en-ophoud-test*, *Tenen-balanstest*, *Water-check + eerlijkheid*).
+  - Het **Kinder- & familiemodus-filter (`js/content-filter.js`, `lib/content-filter.mjs`)** blijft volledig onaangeroerd; alle teksten voldoen ongewijzigd aan het filter.
+- **Rad van fortuin in beide spelmodi uitgebreid (`js/app.js`, `regelwerk.html`):**
+  - **Partymodus-rad (`wheelSectors`):** Uitgebreid van 42 naar **50 opdrachten** in DE/EN/NL—met o.a. *Eerlijke plas-schaal (0–100%)*, *„Bijna in mijn broek!“-lach-freeze*, *Dubbele slok & status-check*, *15 sec. adem- & buikinhoud-test*, *Party-biecht in 1 zin*, *Reactiesnelheid-check*, *10 sec. wc-deur-panieksprint* en *Reddingsglas water*.
+  - **Kinder- & familierad (`kidsWheelSectors`):** Uitgebreid van 52 naar **60 opdrachten** in DE/EN/NL—met o.a. *Eerlijk plas-cijfer (0–100%)*, *„Bijna in mijn broek!“ standbeeld 5 sec.*, *Giechel-ophoud-challenge 10 sec.*, *3-slokken-blaastest*, *Pinguïn-waggelronde 10 sec.*, *Lievelingsdrankje in de chat*, *Superhelden-wc-sprint* en *Groepsapplaus & status-check*.
+
+### Overig
+- Versie **2.1.23** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.23`; SW **`wop-party-v102`**.
+
+---
+
+
 ## [2.1.22] - 2026-12-14
 
 ### Functies & Verbeteringen

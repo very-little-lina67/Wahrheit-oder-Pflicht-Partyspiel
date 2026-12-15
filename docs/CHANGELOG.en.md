@@ -1,6 +1,25 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.23] - 2026-12-15
+
+### Features & Improvements
+- **Clearer & Better-Explained Kids & Family Mode Questions & Dares (`js/app.js`, `regelwerk.html`):**
+  - Clarified existing `kidsTruthIdeas`, `kidsDareIdeas`, and `kidsWheelSectors` across **German, English, and Dutch** with clear examples and intuitive phrasing while preserving their original themes and tone.
+- **Expanded Kids & Family Truth & Dare Pools to 80 Ideas Each (`js/app.js`, `regelwerk.html`):**
+  - **`💡 Random idea` (70 → 80 Truths & 80 Dares per language in DE/EN/NL):**
+  - **10 new Truth questions:** Honest pee-urgency scale (0–100%), how full the bladder feels right now, whether laughing/playing/waiting ever caused an almost-mishap or tiny drop in the pants, and first signs of needing the restroom.
+  - **10 new Dare challenges:** Playful, family-friendly comedy acting dares around “peed my pants” / “barely held it in” (*5-sec “Peed My Pants!” False Alarm*, *Puddle Scare Sketch*, *Tickle Slow-Motion Act*, *10-sec Laugh-and-Hold Test*, *Tiptoe Pee-Hold Balance*, *Water & Honesty Check*).
+  - The **Kids & Family Mode safety filter (`js/content-filter.js`, `lib/content-filter.mjs`)** remains completely untouched; all updated and new prompts pass it cleanly.
+- **Expanded Wheel of Fortune Tasks in Both Modes (`js/app.js`, `regelwerk.html`):**
+  - **Party Mode Wheel (`wheelSectors`):** Expanded from 42 to **50 tasks** in DE/EN/NL—including *Honest Pee Scale (0–100%)*, *“Almost Peed!” Laugh Freeze*, *Double Sip & Status Check*, *15-Sec Breath & Belly Hold*, *Party Confession in 1 Sentence*, *Reaction Speed Check*, *10-Sec Locked-Door Panic Sprint*, and *Rescue Glass of Water*.
+  - **Kids & Family Wheel (`kidsWheelSectors`):** Expanded from 52 to **60 tasks** in DE/EN/NL—including *Honest Pee Number (0–100%)*, *“Almost Peed My Pants!” Freeze 5 sec*, *Giggle-Hold Challenge 10 sec*, *3-Sip Bladder Test*, *Penguin Waddle Round 10 sec*, *Favorite Drink in Live Chat*, *Superhero Restroom Sprint*, and *Group Clap & Status Check*.
+
+### Misc
+- Version **2.1.23** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.23`; SW **`wop-party-v102`**.
+
+---
+
 ## [2.1.22] - 2026-12-14
 
 ### Features & Improvements
