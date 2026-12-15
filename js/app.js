@@ -4394,6 +4394,7 @@ let truthCount = 0;
                     jokersUsedSkip: jokersUsedSkip,
                     jokersUsedForce: jokersUsedForce,
                     lastLoginDate: lastLoginDate || "",
+                    createdAt: userCreatedAt || "",
                     theme: (typeof document !== "undefined" && document.body) ? (isDefaultThemeName(document.body.className) ? "theme-default" : resolveThemeClass(document.body.className)) : "",
                     savedAt: Date.now()
                 };
@@ -4470,6 +4471,7 @@ let truthCount = 0;
                 d.jokersUsedSkip = backup.jokersUsedSkip;
                 d.jokersUsedForce = backup.jokersUsedForce;
                 if (backup.lastLoginDate) d.lastLoginDate = backup.lastLoginDate;
+                if (backup.createdAt && !d.createdAt) d.createdAt = backup.createdAt;
                 if (backup.theme) d.theme = backup.theme;
                 if (backup.name && !d.name) d.name = backup.name;
                 return d;
@@ -4479,6 +4481,7 @@ let truthCount = 0;
             if (numOr(backup.xp, 0) > cloudXp) {
                 d.xp = backup.xp;
             }
+            if (backup.createdAt && !d.createdAt) d.createdAt = backup.createdAt;
             return d;
         }
 
@@ -4549,6 +4552,7 @@ let truthCount = 0;
             if (backup.jokersUsedSkip != null) jokersUsedSkip = numOr(backup.jokersUsedSkip, jokersUsedSkip);
             if (backup.jokersUsedForce != null) jokersUsedForce = numOr(backup.jokersUsedForce, jokersUsedForce);
             if (backup.lastLoginDate) lastLoginDate = backup.lastLoginDate;
+            if (backup.createdAt && !userCreatedAt) userCreatedAt = backup.createdAt;
             if (backup.theme) setTheme(backup.theme);
             if (backup.name && (!myName || myName === "Spieler")) myName = backup.name;
             calculateLevel();
@@ -4620,6 +4624,7 @@ let truthCount = 0;
                     jokersUsedSkip: Number(jokersUsedSkip) || 0,
                     jokersUsedForce: Number(jokersUsedForce) || 0,
                     lastLoginDate: lastLoginDate || "",
+                    createdAt: userCreatedAt || "",
                     theme: (typeof document !== "undefined" && document.body)
                         ? (isDefaultThemeName(document.body.className) ? "theme-default" : resolveThemeClass(document.body.className))
                         : "theme-default",
@@ -4675,7 +4680,9 @@ let truthCount = 0;
             jokersUsedSkip = numOr(prof.jokersUsedSkip, 0);
             jokersUsedForce = numOr(prof.jokersUsedForce, 0);
             lastLoginDate = (typeof prof.lastLoginDate === "string") ? prof.lastLoginDate : "";
-            userCreatedAt = "";
+            userCreatedAt = (typeof prof.createdAt === "string" && prof.createdAt.trim())
+                ? prof.createdAt
+                : new Date().toISOString();
             applyDailyLoginStreak();
             if (prof.theme) setTheme(prof.theme);
             calculateLevel();
@@ -5921,13 +5928,20 @@ let truthCount = 0;
             setStat("stat-badges", (unlockedBadges || []).length);
             setStat("stat-items", (unlockedItems || []).length);
             setStat("stat-themes", (unlockedThemes || []).length);
+            // Live-Anteil der aktuell noch laufenden, noch nicht verbuchten Spielsession einbeziehen
+            const liveRoundSec = (!_sessionPlayRecorded && activeLobbyCode && !isSpectator)
+                ? Math.max(0, Math.floor((Number(sessionPlaySeconds) || 0) + (typeof getRoundElapsedSeconds === "function" ? getRoundElapsedSeconds() : 0)))
+                : 0;
+            const hasLiveSessionActivity = (!_sessionPlayRecorded && activeLobbyCode && !isSpectator)
+                && (liveRoundSec > 0 || ((Number(sessionTruth) || 0) + (Number(sessionDare) || 0) + (Number(sessionXp) || 0) + (Number(sessionJokers) || 0) > 0));
+            const sessions = Math.max(0, Number(playSessionCount) || 0) + (hasLiveSessionActivity ? 1 : 0);
+            const totalSec = Math.max(0, Number(totalPlaySeconds) || 0) + liveRoundSec;
+
             // Ø Spielzeit
             const avgEl = document.getElementById("stat-avg-play");
             if (avgEl) {
-                const sessions = Math.max(0, Number(playSessionCount) || 0);
-                const totalSec = Math.max(0, Number(totalPlaySeconds) || 0);
                 if (sessions > 0 && totalSec > 0) {
-                    const avg = Math.floor(totalSec / sessions);
+                    const avg = Math.max(1, Math.round(totalSec / sessions));
                     avgEl.innerText = (typeof formatPlayDuration === "function" ? formatPlayDuration(avg) : formatTimer(avg));
                 } else {
                     avgEl.innerText = "—";
@@ -5941,8 +5955,6 @@ let truthCount = 0;
             // Persönliche Durchschnitte im Profil
             {
                 const round1 = (n) => Math.round((Number(n) || 0) * 10) / 10;
-                const sessions = Math.max(0, Number(playSessionCount) || 0);
-                const totalSec = Math.max(0, Number(totalPlaySeconds) || 0);
                 const tCnt = Math.max(0, Number(truthCount) || 0);
                 const dCnt = Math.max(0, Number(dareCount) || 0);
                 const totalTasks = tCnt + dCnt;
@@ -5951,22 +5963,24 @@ let truthCount = 0;
 
                 let daysSinceSignup = Math.max(1, Number(userStreak) || 1);
                 let monthsSinceSignup = 1;
-                if (userCreatedAt) {
-                    const createdMs = Date.parse(userCreatedAt);
-                    if (Number.isFinite(createdMs)) {
-                        daysSinceSignup = Math.max(1, Math.floor((Date.now() - createdMs) / 86400000) + 1);
-                        const startD = new Date(createdMs);
-                        const nowD = new Date();
-                        monthsSinceSignup = Math.max(
-                            1,
-                            (nowD.getFullYear() - startD.getFullYear()) * 12 + (nowD.getMonth() - startD.getMonth()) + 1
-                        );
-                    }
+                const createdMs = userCreatedAt ? getLastActiveMillis(userCreatedAt) : 0;
+                if (createdMs > 0) {
+                    daysSinceSignup = Math.max(1, Math.floor(Math.max(0, Date.now() - createdMs) / 86400000) + 1);
+                    const startD = new Date(createdMs);
+                    const nowD = new Date();
+                    monthsSinceSignup = Math.max(
+                        1,
+                        (nowD.getFullYear() - startD.getFullYear()) * 12 + (nowD.getMonth() - startD.getMonth()) + 1
+                    );
                 }
 
                 setStat(
                     "stat-avg-play-day",
-                    totalSec > 0 ? (typeof formatPlayDuration === "function" ? formatPlayDuration(Math.round(totalSec / daysSinceSignup)) : formatTimer(Math.round(totalSec / daysSinceSignup))) : "—"
+                    totalSec > 0
+                        ? (typeof formatPlayDuration === "function"
+                            ? formatPlayDuration(Math.max(1, Math.round(totalSec / daysSinceSignup)))
+                            : formatTimer(Math.max(1, Math.round(totalSec / daysSinceSignup))))
+                        : "—"
                 );
                 setStat("stat-avg-xp-session", sessions > 0 ? round1(xpVal / sessions) : "—");
                 setStat("stat-avg-xp-day", round1(xpVal / daysSinceSignup));
@@ -6366,6 +6380,79 @@ let truthCount = 0;
         reportAppVisibilityToSw();
 
 
+        let _profileRefreshInFlight = false;
+        async function refreshMyProfileStatsFromServer(force = false) {
+            if (isOfflineGuest || !myEmail || isNetworkUnavailable()) return;
+            if (!force && (_cloudSaveInFlight || _cloudSaveQueued)) return;
+            if (_profileRefreshInFlight) return;
+            _profileRefreshInFlight = true;
+            try {
+                const emailSnapshot = String(myEmail || "").trim().toLowerCase();
+                const res = await fetch(`/api/user/profile?email=${encodeURIComponent(emailSnapshot)}&t=${Date.now()}`, {
+                    cache: "no-store"
+                });
+                if (!res.ok) return;
+                const data = await res.json().catch(() => null);
+                if (!data || String(myEmail || "").trim().toLowerCase() !== emailSnapshot) return;
+                if (!force && (_cloudSaveInFlight || _cloudSaveQueued)) return;
+
+                if (typeof data.xp === "number") userXP = Math.max(0, Number(data.xp) || 0);
+                if (typeof data.coins === "number") userCoins = Math.max(0, Number(data.coins) || 0);
+                if (typeof data.monthlyCoins === "number") monthlyCoins = Math.max(0, Number(data.monthlyCoins) || 0);
+                if (data.monthlyCoinsMonth) monthlyCoinsMonth = data.monthlyCoinsMonth;
+                if (typeof data.bestMonthlyCoins === "number") bestMonthlyCoins = Math.max(0, Number(data.bestMonthlyCoins) || 0);
+                if (data.bestMonthlyMonth) bestMonthlyMonth = data.bestMonthlyMonth;
+                if (typeof data.streak === "number") userStreak = Math.max(0, Number(data.streak) || 0);
+                if (typeof data.gameStreak === "number") gameStreak = Math.max(0, Number(data.gameStreak) || 0);
+                if (typeof data.truthCount === "number") truthCount = Math.max(0, Number(data.truthCount) || 0);
+                if (typeof data.dareCount === "number") dareCount = Math.max(0, Number(data.dareCount) || 0);
+                if (typeof data.totalPlaySeconds === "number") totalPlaySeconds = Math.max(0, Number(data.totalPlaySeconds) || 0);
+                if (typeof data.playSessionCount === "number") playSessionCount = Math.max(0, Number(data.playSessionCount) || 0);
+                if (typeof data.jokerSkip === "number") jokerSkipCount = Math.max(0, Number(data.jokerSkip) || 0);
+                if (typeof data.jokerForce === "number") jokerForceCount = Math.max(0, Number(data.jokerForce) || 0);
+                if (typeof data.jokersUsedSkip === "number") jokersUsedSkip = Math.max(0, Number(data.jokersUsedSkip) || 0);
+                if (typeof data.jokersUsedForce === "number") jokersUsedForce = Math.max(0, Number(data.jokersUsedForce) || 0);
+                if (Array.isArray(data.badges)) unlockedBadges = data.badges;
+                if (typeof data.createdAt === "string" && data.createdAt) userCreatedAt = data.createdAt;
+
+                calculateLevel();
+                checkBadges();
+                updateHUD();
+                fillProfileStats();
+                saveProgressBackup();
+            } catch (_) {
+            } finally {
+                _profileRefreshInFlight = false;
+            }
+        }
+
+        if (typeof window !== "undefined") {
+            window.addEventListener("wop:user_profile_updated", (ev) => {
+                if (isOfflineGuest || !myEmail) return;
+                const detail = (ev && ev.detail) || {};
+                if (detail.email && String(detail.email).trim().toLowerCase() !== String(myEmail).trim().toLowerCase()) {
+                    return;
+                }
+                if (_cloudSaveInFlight || _cloudSaveQueued) return;
+                if (typeof detail.xp === "number") userXP = Math.max(0, Number(detail.xp) || 0);
+                if (typeof detail.coins === "number") userCoins = Math.max(0, Number(detail.coins) || 0);
+                if (typeof detail.monthlyCoins === "number") monthlyCoins = Math.max(0, Number(detail.monthlyCoins) || 0);
+                if (detail.monthlyCoinsMonth) monthlyCoinsMonth = detail.monthlyCoinsMonth;
+                if (typeof detail.truthCount === "number") truthCount = Math.max(0, Number(detail.truthCount) || 0);
+                if (typeof detail.dareCount === "number") dareCount = Math.max(0, Number(detail.dareCount) || 0);
+                if (typeof detail.totalPlaySeconds === "number") totalPlaySeconds = Math.max(0, Number(detail.totalPlaySeconds) || 0);
+                if (typeof detail.playSessionCount === "number") playSessionCount = Math.max(0, Number(detail.playSessionCount) || 0);
+                if (typeof detail.jokersUsedSkip === "number") jokersUsedSkip = Math.max(0, Number(detail.jokersUsedSkip) || 0);
+                if (typeof detail.jokersUsedForce === "number") jokersUsedForce = Math.max(0, Number(detail.jokersUsedForce) || 0);
+                if (Array.isArray(detail.badges)) unlockedBadges = detail.badges;
+                calculateLevel();
+                checkBadges();
+                updateHUD();
+                updateProfileModal();
+                saveProgressBackup();
+            });
+        }
+
         function openProfileModal() {
             closeAppPagesExcept("profile-modal");
             setBottomNavActive("ui-btn-profile");
@@ -6376,6 +6463,7 @@ let truthCount = 0;
             const modal = document.getElementById("profile-modal");
             if (modal) modal.classList.remove("hidden");
             saveActivePage({ page: "profile" });
+            refreshMyProfileStatsFromServer(false);
         }
 
         function closeProfileModal() {
@@ -6628,6 +6716,7 @@ let truthCount = 0;
             calculateLevel();
             checkBadges();
             updateHUD();
+            updateProfileModal();
             // Rangliste-Cache leeren, damit Monatscoins sofort sichtbar werden
             leaderboardCache = null;
             leaderboardCacheTime = 0;
@@ -15011,6 +15100,10 @@ function openAdminApplyModal() {
             const el = document.getElementById("hud-round-timer");
             const total = Math.max(0, (Number(sessionPlaySeconds) || 0) + getRoundElapsedSeconds());
             if (el) el.innerText = formatTimer(total);
+            const profileModal = document.getElementById("profile-modal");
+            if (profileModal && !profileModal.classList.contains("hidden") && typeof fillProfileStats === "function") {
+                fillProfileStats();
+            }
         }
 
         function startRoundTimer() {

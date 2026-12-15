@@ -189,7 +189,7 @@
 
         <header>
             <h1 id="page-title">📊 Genereller Spieler-Durchschnitt</h1>
-            <p id="page-subtitle">Durchschnittswerte über alle aktiven Spieler – jede Minute (Europe/Berlin) aktualisiert</p>
+            <p id="page-subtitle">Live-Durchschnittswerte über alle aktiven Spieler – werden bei jeder Änderung sofort in Echtzeit aktualisiert</p>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setAveragesLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setAveragesLang('en')">🇬🇧 English</button>
@@ -216,7 +216,8 @@
         </footer>
     </div>
 
-    <script src="js/cookie-consent.js?v=2.1.23"></script>
+    <script src="js/cookie-consent.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
 
     <script>
     (function () {
@@ -224,13 +225,12 @@
         var currentLang = "de";
         var cachedSnap = null;
         var hasError = false;
-        var lastFetchAt = 0;
 
         var i18n = {
             de: {
                 docTitle: "Spieler-Durchschnitt – Wahrheit oder Pflicht Partyspiel",
                 title: "📊 Genereller Spieler-Durchschnitt",
-                subtitle: "Durchschnittswerte über alle aktiven Spieler – jede Minute (Europe/Berlin) aktualisiert",
+                subtitle: "Live-Durchschnittswerte über alle aktiven Spieler – werden bei jeder Änderung sofort in Echtzeit aktualisiert",
                 back: "← Zurück zum Spiel",
                 loading: "Statistiken werden geladen …",
                 error: "Statistiken konnten aktuell nicht geladen werden.",
@@ -238,7 +238,8 @@
                 avgHead: "📈 Durchschnitt pro Spieler",
                 totalsHead: "🌍 Community-Gesamtwerte",
                 lastCalc: "Stand",
-                nextCalc: "Nächstes Update",
+                nextCalc: "Aktualisierung",
+                liveMode: "⚡ Sofort (Echtzeit)",
                 players: "Spieler gesamt",
                 verified: "Verifiziert",
                 active7: "Aktiv (7T)",
@@ -272,7 +273,7 @@
             en: {
                 docTitle: "Player Averages – Truth or Dare Party Game",
                 title: "📊 Global Player Averages",
-                subtitle: "Average stats across all active players – updated every minute (Europe/Berlin)",
+                subtitle: "Live averages across all active players – updated immediately in real time on every change",
                 back: "← Back to game",
                 loading: "Loading statistics …",
                 error: "Could not load statistics right now.",
@@ -280,7 +281,8 @@
                 avgHead: "📈 Averages per Player",
                 totalsHead: "🌍 Community Totals",
                 lastCalc: "Updated",
-                nextCalc: "Next update",
+                nextCalc: "Updates",
+                liveMode: "⚡ Instant (Real-time)",
                 players: "Total players",
                 verified: "Verified",
                 active7: "Active (7d)",
@@ -314,7 +316,7 @@
             nl: {
                 docTitle: "Spelersgemiddelden – Waarheid of Opdracht Partyspel",
                 title: "📊 Algemeen spelersgemiddelde",
-                subtitle: "Gemiddelden over alle actieve spelers – elke minuut (Europe/Berlin) bijgewerkt",
+                subtitle: "Live gemiddelden over alle actieve spelers – bij elke wijziging direct in realtime bijgewerkt",
                 back: "← Terug naar het spel",
                 loading: "Statistieken laden …",
                 error: "Statistieken konden momenteel niet worden geladen.",
@@ -322,7 +324,8 @@
                 avgHead: "📈 Gemiddelden per speler",
                 totalsHead: "🌍 Community-totalen",
                 lastCalc: "Stand",
-                nextCalc: "Volgende update",
+                nextCalc: "Updates",
+                liveMode: "⚡ Direct (Realtime)",
                 players: "Spelers totaal",
                 verified: "Geverifieerd",
                 active7: "Actief (7d)",
@@ -484,7 +487,7 @@
                     '<div class="meta-bar">' +
                         '<div class="meta-row">' +
                             '<span><strong>' + escapeHtml(t.lastCalc) + ':</strong> ' + escapeHtml(cachedSnap.computedAtBerlin || cachedSnap.dayKey || "—") + '</span>' +
-                            '<span><strong>' + escapeHtml(t.nextCalc) + ':</strong> ' + escapeHtml(cachedSnap.nextRefreshAtBerlin || cachedSnap.nextRefreshDayKey || "—") + '</span>' +
+                            '<span><strong>' + escapeHtml(t.nextCalc) + ':</strong> ' + escapeHtml(t.liveMode) + '</span>' +
                         '</div>' +
                         '<div class="meta-row">' +
                             '<span><strong>' + escapeHtml(t.players) + ':</strong> ' + escapeHtml(formatNum(cachedSnap.totalPlayers || 0)) + '</span>' +
@@ -513,26 +516,52 @@
                 '</div>';
         }
 
+        function applyIncomingSnapshot(snap) {
+            if (!snap || typeof snap !== "object" || !snap.averages) return;
+            if (cachedSnap && cachedSnap.computedAt && snap.computedAt) {
+                var prevMs = Date.parse(cachedSnap.computedAt);
+                var nextMs = Date.parse(snap.computedAt);
+                if (Number.isFinite(prevMs) && Number.isFinite(nextMs) && nextMs < prevMs) {
+                    return;
+                }
+            }
+            cachedSnap = snap;
+            hasError = false;
+            renderSnapshot();
+        }
+
+        var fetchInFlight = false;
+        var fetchQueued = false;
         function fetchAverages(silent) {
             if (!silent || !cachedSnap) {
                 hasError = false;
                 renderSnapshot();
             }
-            fetch("/api/global-averages", { cache: "no-store" })
+            if (fetchInFlight) {
+                fetchQueued = true;
+                return;
+            }
+            fetchInFlight = true;
+            fetchQueued = false;
+            fetch("/api/global-averages?t=" + Date.now(), { cache: "no-store" })
                 .then(function (res) {
                     if (!res.ok) throw new Error("HTTP " + res.status);
                     return res.json();
                 })
                 .then(function (snap) {
-                    cachedSnap = snap;
-                    hasError = false;
-                    lastFetchAt = Date.now();
-                    renderSnapshot();
+                    applyIncomingSnapshot(snap);
                 })
                 .catch(function () {
                     if (!cachedSnap) {
                         hasError = true;
                         renderSnapshot();
+                    }
+                })
+                .finally(function () {
+                    fetchInFlight = false;
+                    if (fetchQueued) {
+                        fetchQueued = false;
+                        fetchAverages(true);
                     }
                 });
         }
@@ -559,14 +588,34 @@
         applyChrome(currentLang);
         fetchAverages(false);
 
-        setInterval(function () {
-            if (!document.hidden) fetchAverages(true);
-        }, 60000);
+        try {
+            if (typeof io === "function") {
+                var liveSocket = io({
+                    path: "/socket.io/",
+                    transports: ["polling", "websocket"],
+                    upgrade: true,
+                    reconnection: true,
+                    reconnectionAttempts: Infinity,
+                    reconnectionDelay: 800,
+                    reconnectionDelayMax: 10000
+                });
+                liveSocket.on("global-averages:updated", function (snap) {
+                    applyIncomingSnapshot(snap);
+                });
+                liveSocket.on("connect", function () {
+                    fetchAverages(true);
+                });
+            }
+        } catch (e) {}
 
         document.addEventListener("visibilitychange", function () {
-            if (!document.hidden && (Date.now() - lastFetchAt >= 60000)) {
-                fetchAverages(true);
-            }
+            if (!document.hidden) fetchAverages(true);
+        });
+        window.addEventListener("focus", function () {
+            fetchAverages(true);
+        });
+        window.addEventListener("pageshow", function () {
+            fetchAverages(true);
         });
     })();
     </script>

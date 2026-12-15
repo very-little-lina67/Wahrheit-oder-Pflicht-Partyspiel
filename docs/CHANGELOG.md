@@ -5,6 +5,25 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.24] - 2026-12-15
+
+### Bug Fixes & Improvements
+- **Community-Durchschnitte (`durchschnitt.html`, `server.js`, `database.js`) auf sofortige Echtzeit-Aktualisierung umgestellt:**
+  - Der bisherige 60-Sekunden-Server-Cache (`GLOBAL_AVERAGES_TTL_MS`), das minütliche Hintergrund-Intervall sowie der 60-Sekunden-Client-Timer bzw. die 60-Sekunden-Drosselung in `durchschnitt.html` wurden vollständig entfernt.
+  - `/api/global-averages` liefert ab sofort bei jedem Abruf frische Werte direkt aus SQLite (inkl. `Cache-Control: no-store`) und normalisiert SQLite-Zeitstempel (`lastActive`) sauber für die 7-Tage- und 30-Tage-Aktivzählung.
+  - Nach jeder relevanten Konto- oder Statistikänderung (Profil-Save, Spielzeit-Erfassung, Registrierung/Verifizierung, Login, Advents-/Heiligabend-Reward, Master-XP-Vergabe, Ban/Unban/Löschung) berechnet der Server die Durchschnitte sofort neu und pusht sie per Socket.IO-Event `global-averages:updated` unmittelbar an alle geöffneten `durchschnitt.html`-Clients.
+  - Die Status-Metadaten in `durchschnitt.html` zeigen in DE/EN/NL statt „Nächstes Update“ ab sofort **„⚡ Sofort (Echtzeit)“** an.
+- **Persönliche Profil-Durchschnitte (`js/app.js`, `js/wop-socket-client.js`, `regelwerk.html`) repariert & live gemacht:**
+  - `fillProfileStats()` rechnet nun laufende, noch nicht beendete Spielsessions (Runden-Timer & Aktivität in der aktuellen Lobby) sofort mit ein und nutzt `getLastActiveMillis(userCreatedAt)`, sodass auch SQLite-Zeitstempel in Safari/iOS korrekt geparst werden und offline erstellte Profile ein sauber persistiertes Startdatum erhalten.
+  - `addRewards()` aktualisiert nun sofort `updateProfileModal()`; solange das Profil-Fenster während einer laufenden Runde geöffnet ist, ticken `Ø Spielzeit` und `Ø Spielzeit / Tag` sekündlich live mit.
+  - Beim Öffnen des Profils sowie über das neue Socket-Event `user:profile_updated` synchronisiert der Client serverseitige Profilwerte und Durchschnitte ohne Verzögerung nach.
+
+### Misc
+- Version **2.1.24** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.24`; SW **`wop-party-v103`**.
+
+---
+
+
 ## [2.1.23] - 2026-12-15
 
 ### Features & Improvements

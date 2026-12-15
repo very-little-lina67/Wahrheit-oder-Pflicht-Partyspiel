@@ -1,6 +1,24 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.24] - 2026-12-15
+
+### Bug Fixes & Improvements
+- **Switched Community Averages (`durchschnitt.html`, `server.js`, `database.js`) to Immediate Real-Time Updates:**
+  - Removed the 60-second server cache (`GLOBAL_AVERAGES_TTL_MS`), the 1-minute server background timer, and the 60-second polling/throttle in `durchschnitt.html`.
+  - `GET /api/global-averages` now always computes fresh values directly from SQLite (with `Cache-Control: no-store`) and normalizes SQLite `lastActive` timestamps so 7-day and 30-day active counts stay accurate.
+  - Immediately after any account or stat mutation (profile save, playtime recording, registration/verification, sign-in, Advent/Christmas Eve rewards, Master XP grants, bans/deletions), the server recomputes averages and pushes `global-averages:updated` over Socket.IO to all connected `durchschnitt.html` pages.
+  - Updated the `durchschnitt.html` status bar across DE/EN/NL to display **“⚡ Instant (Real-time)”** instead of a 1-minute next-update countdown.
+- **Fixed & Live-Enabled Personal Profile Averages (`js/app.js`, `js/wop-socket-client.js`, `regelwerk.html`):**
+  - `fillProfileStats()` now includes live elapsed time and activity from the active unrecorded round and parses `userCreatedAt` with `getLastActiveMillis()` (fixing Safari/iOS SQLite timestamp parsing and persisting `createdAt` for backups/offline profiles).
+  - `addRewards()` now immediately invokes `updateProfileModal()`, and open profile modals update `Avg play time` & `Avg play time / day` every second while a round timer is running.
+  - Opening the profile modal or receiving a `user:profile_updated` Socket.IO event immediately refreshes server-backed profile stats and averages.
+
+### Misc
+- Version **2.1.24** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.24`; SW **`wop-party-v103`**.
+
+---
+
 ## [2.1.23] - 2026-12-15
 
 ### Features & Improvements

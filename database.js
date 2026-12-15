@@ -2635,8 +2635,18 @@ function calcLevelFromXpServer(xpVal) {
     return Math.floor(Math.sqrt(xp / 30)) + 1;
 }
 
-const GLOBAL_AVERAGES_TTL_MS = 60 * 1000;
-let _globalAveragesInFlight = null;
+function parseTimestampMs(val) {
+    if (!val) return NaN;
+    if (typeof val === 'number') return val < 1e12 ? val * 1000 : val;
+    let clean = String(val).trim();
+    if (!clean) return NaN;
+    // SQLite "YYYY-MM-DD HH:MM:SS" -> ISO UTC
+    if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}/.test(clean)) {
+        clean = clean.replace(' ', 'T');
+        if (!/[zZ]|[+-]\d{2}:?\d{2}$/.test(clean)) clean += 'Z';
+    }
+    return Date.parse(clean);
+}
 
 function formatBerlinDateTimeShort(date) {
     try {
@@ -2650,27 +2660,8 @@ function formatBerlinDateTimeShort(date) {
     }
 }
 
-export async function getOrComputeDailyGlobalAverages(forceRefresh = false) {
+export async function getOrComputeDailyGlobalAverages() {
     const parts = getBerlinDateParts();
-    if (!forceRefresh) {
-        try {
-            const cachedRow = await dbGet("SELECT value FROM server_settings WHERE key = 'daily_global_averages'");
-            if (cachedRow?.value) {
-                const parsed = safeJsonParse(cachedRow.value, null);
-                const computedMs = parsed?.computedAt ? Date.parse(parsed.computedAt) : NaN;
-                const isFresh = Number.isFinite(computedMs) && (Date.now() - computedMs) < GLOBAL_AVERAGES_TTL_MS;
-                if (parsed && parsed.refreshSchedule === 'minute' && parsed.dayKey === parts.dayKey && parsed.averages && isFresh) {
-                    return parsed;
-                }
-            }
-        } catch (_) {}
-    }
-
-    if (_globalAveragesInFlight) {
-        return _globalAveragesInFlight;
-    }
-
-    _globalAveragesInFlight = (async () => {
 
     const rows = await dbAll(
         `SELECT xp, coins, monthlyCoins, monthlyCoinsMonth, streak, gameStreak,
@@ -2723,7 +2714,7 @@ export async function getOrComputeDailyGlobalAverages(forceRefresh = false) {
         sumSessions += sessions;
         if (u.emailVerified) verifiedPlayers += 1;
         if (u.lastActive) {
-            const ts = Date.parse(u.lastActive);
+            const ts = parseTimestampMs(u.lastActive);
             if (Number.isFinite(ts)) {
                 const ageDays = (nowMs - ts) / 86400000;
                 if (ageDays <= 7) activeLast7Days += 1;
@@ -2737,22 +2728,14 @@ export async function getOrComputeDailyGlobalAverages(forceRefresh = false) {
     const totalTasks = sumTruth + sumDare;
     const now = new Date();
     const computedAtBerlin = formatBerlinDateTimeShort(now);
-    const nextRefreshAt = new Date(now.getTime() + GLOBAL_AVERAGES_TTL_MS);
-    const nextRefreshAtBerlin = formatBerlinDateTimeShort(nextRefreshAt);
-
-    const tomorrow = new Date(Date.UTC(parts.year, parts.month - 1, parts.day + 1, 12, 0, 0));
-    const nextRefreshDayKey = getBerlinDateParts(tomorrow).dayKey;
 
     const snapshot = {
         dayKey: parts.dayKey,
         monthKey: parts.monthKey,
         computedAt: now.toISOString(),
         computedAtBerlin,
-        nextRefreshAt: nextRefreshAt.toISOString(),
-        nextRefreshAtBerlin,
-        nextRefreshDayKey,
-        refreshSchedule: 'minute',
-        refreshIntervalSeconds: 60,
+        refreshSchedule: 'realtime',
+        refreshIntervalSeconds: 0,
         totalAccounts: rows.length,
         totalPlayers: playerCount,
         bannedAccounts,
@@ -2799,10 +2782,5 @@ export async function getOrComputeDailyGlobalAverages(forceRefresh = false) {
     } catch (_) {}
 
     return snapshot;
-    })().finally(() => {
-        _globalAveragesInFlight = null;
-    });
-
-    return _globalAveragesInFlight;
 }
 

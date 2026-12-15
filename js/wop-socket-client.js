@@ -515,6 +515,12 @@
             });
         });
 
+        socket.on("user:profile_updated", (payload) => {
+            try {
+                window.dispatchEvent(new CustomEvent("wop:user_profile_updated", { detail: payload || {} }));
+            } catch (e) { /* ignore */ }
+        });
+
         socket.on("dm:incoming", (msg) => {
             listeners.directMessages.forEach(cb => {
                 try {

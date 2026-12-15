@@ -909,6 +909,50 @@ function isAdminOrMaster(role, email) {
     return isMasterEmail(cleanEmail) || r === 'admin' || r === 'master';
 }
 
+function formatGlobalAveragesPayload(snapshot) {
+    if (!snapshot || typeof snapshot !== 'object') return null;
+    return {
+        dayKey: snapshot.dayKey,
+        monthKey: snapshot.monthKey,
+        computedAt: snapshot.computedAt,
+        computedAtBerlin: snapshot.computedAtBerlin,
+        refreshSchedule: snapshot.refreshSchedule || 'realtime',
+        refreshIntervalSeconds: Number(snapshot.refreshIntervalSeconds) || 0,
+        totalPlayers: Number(snapshot.totalPlayers) || 0,
+        verifiedPlayers: Number(snapshot.verifiedPlayers) || 0,
+        activeLast7Days: Number(snapshot.activeLast7Days) || 0,
+        activeLast30Days: Number(snapshot.activeLast30Days) || 0,
+        averages: snapshot.averages || {},
+        totals: snapshot.totals || {}
+    };
+}
+
+let _avgBroadcastRunning = false;
+let _avgBroadcastQueued = false;
+async function broadcastGlobalAveragesUpdate() {
+    if (_avgBroadcastRunning) {
+        _avgBroadcastQueued = true;
+        return;
+    }
+    _avgBroadcastRunning = true;
+    try {
+        do {
+            _avgBroadcastQueued = false;
+            const snapshot = await getOrComputeDailyGlobalAverages();
+            const payload = formatGlobalAveragesPayload(snapshot);
+            if (payload) {
+                io.emit('global-averages:updated', payload);
+            }
+        } while (_avgBroadcastQueued);
+    } catch (_) {
+    } finally {
+        _avgBroadcastRunning = false;
+        if (_avgBroadcastQueued) {
+            setImmediate(() => { broadcastGlobalAveragesUpdate(); });
+        }
+    }
+}
+
 // ==============================================================================
 // REST API ROUTES
 // ==============================================================================
@@ -918,7 +962,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.23',
+        version: '2.1.24',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -1046,6 +1090,7 @@ app.post('/api/auth/register', async (req, res) => {
                 }
                 const sessionToken = signSessionToken({ email: cleanEmail, role: verifiedResumed?.role || 'user' });
                 setSessionCookie(req, res, sessionToken);
+                broadcastGlobalAveragesUpdate();
                 return res.status(200).json({
                     success: true,
                     resumed: true,
@@ -1126,6 +1171,7 @@ app.post('/api/auth/register', async (req, res) => {
             setSessionCookie(req, res, sessionToken);
         }
 
+        broadcastGlobalAveragesUpdate();
         res.status(201).json({
             success: true,
             needsVerification: !emailVerified,
@@ -1178,6 +1224,7 @@ app.post('/api/auth/verify-email', async (req, res) => {
         const verifiedUser = await markEmailVerified(cleanEmail);
         const sessionToken = signSessionToken({ email: cleanEmail, role: verifiedUser?.role || 'user' });
         setSessionCookie(req, res, sessionToken);
+        broadcastGlobalAveragesUpdate();
         res.json({
             success: true,
             sessionToken,
@@ -1339,6 +1386,7 @@ app.post('/api/auth/login', async (req, res) => {
 
         const sessionToken = signSessionToken({ email: cleanEmail, role: user.role || 'user' });
         setSessionCookie(req, res, sessionToken);
+        broadcastGlobalAveragesUpdate();
         res.json({ success: true, sessionToken, user: stripSensitiveUserFields(user) });
     } catch (err) {
         console.error('Login-Fehler:', err);
@@ -1603,6 +1651,8 @@ app.post('/api/user/advent-claim', requireAuth, async (req, res) => {
             }
             return res.status(400).json({ error: result.error || 'Claim fehlgeschlagen.' });
         }
+        broadcastGlobalAveragesUpdate();
+        emitToUser(email, 'user:profile_updated', { email, xp: result.xp });
         res.json({ success: true, xpGain: result.xpGain, xp: result.xp, dayKey, sundayIndex: getAdventSundayIndex(dayKey) });
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -1661,6 +1711,17 @@ app.post('/api/user/heiligabend-claim', requireAuth, async (req, res) => {
             }
             return res.status(400).json({ error: result.error || 'Claim fehlgeschlagen.' });
         }
+        broadcastGlobalAveragesUpdate();
+        emitToUser(email, 'user:profile_updated', {
+            email,
+            xp: result.xp,
+            coins: result.coins,
+            monthlyCoins: result.monthlyCoins,
+            monthlyCoinsMonth: result.monthlyCoinsMonth,
+            jokerSkip: result.jokerSkip,
+            jokerForce: result.jokerForce,
+            badges: result.badges
+        });
         res.json({
             success: true,
             xpGain: result.xpGain,
@@ -1824,6 +1885,12 @@ app.post('/api/user/record-playtime', requireAuth, async (req, res) => {
             const status = result.error === 'not_found' ? 404 : 400;
             return res.status(status).json({ error: result.error || 'Speichern fehlgeschlagen.' });
         }
+        broadcastGlobalAveragesUpdate();
+        emitToUser(email, 'user:profile_updated', {
+            email,
+            totalPlaySeconds: result.totalPlaySeconds,
+            playSessionCount: result.playSessionCount
+        });
         res.json({
             success: true,
             addedSeconds: result.addedSeconds,
@@ -1971,7 +2038,10 @@ app.put('/api/user/profile', requireAuth, async (req, res) => {
             }
         }
         const updated = await updateUserProfile(cleanEmail, safePatch);
-        res.json({ success: true, user: stripSensitiveUserFields(updated), needsVerification: updated && !updated.emailVerified });
+        const cleanUser = stripSensitiveUserFields(updated);
+        broadcastGlobalAveragesUpdate();
+        emitToUser(cleanEmail, 'user:profile_updated', cleanUser);
+        res.json({ success: true, user: cleanUser, needsVerification: updated && !updated.emailVerified });
     } catch (err) {
         console.error('Update-Fehler:', err);
         res.status(500).json({ error: err.message });
@@ -2558,24 +2628,11 @@ function formatUptime(sec) {
 
 app.get('/api/global-averages', async (req, res) => {
     try {
-        const snapshot = await getOrComputeDailyGlobalAverages(false);
-        res.json({
-            dayKey: snapshot.dayKey,
-            monthKey: snapshot.monthKey,
-            computedAt: snapshot.computedAt,
-            computedAtBerlin: snapshot.computedAtBerlin,
-            nextRefreshAt: snapshot.nextRefreshAt,
-            nextRefreshAtBerlin: snapshot.nextRefreshAtBerlin,
-            nextRefreshDayKey: snapshot.nextRefreshDayKey,
-            refreshSchedule: snapshot.refreshSchedule || 'minute',
-            refreshIntervalSeconds: Number(snapshot.refreshIntervalSeconds) || 60,
-            totalPlayers: Number(snapshot.totalPlayers) || 0,
-            verifiedPlayers: Number(snapshot.verifiedPlayers) || 0,
-            activeLast7Days: Number(snapshot.activeLast7Days) || 0,
-            activeLast30Days: Number(snapshot.activeLast30Days) || 0,
-            averages: snapshot.averages || {},
-            totals: snapshot.totals || {}
-        });
+        res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+        res.set('Pragma', 'no-cache');
+        res.set('Expires', '0');
+        const snapshot = await getOrComputeDailyGlobalAverages();
+        res.json(formatGlobalAveragesPayload(snapshot));
     } catch (err) {
         res.status(500).json({ error: 'Statistiken konnten nicht geladen werden.' });
     }
@@ -2732,6 +2789,7 @@ app.delete('/api/admin/user', requireAuth, async (req, res) => {
             clearSessionCookie(req, res);
         }
 
+        broadcastGlobalAveragesUpdate();
         res.json({ success: true, message: 'Konto erfolgreich gelöscht.' });
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -2811,6 +2869,7 @@ app.post('/api/admin/user/ban', requireAuth, requireAdmin, async (req, res) => {
             userSockets.delete(cleanEmail);
         }
         broadcastPresence(cleanEmail, false, 'offline');
+        broadcastGlobalAveragesUpdate();
 
         res.json({
             success: true,
@@ -2836,6 +2895,7 @@ app.post('/api/admin/user/unban', requireAuth, requireAdmin, async (req, res) =>
         const alsoIp = doUnbanIp !== false;
         const updated = await unbanUser(cleanEmail, alsoIp);
         if (!updated) return res.status(404).json({ error: 'Benutzer nicht gefunden.' });
+        broadcastGlobalAveragesUpdate();
         res.json({ success: true, user: { email: updated.email, banned: false } });
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -2867,6 +2927,8 @@ app.post('/api/admin/user/grant-xp', requireAuth, requireAdmin, async (req, res)
             }
             return res.status(400).json({ error: result.error || 'XP-Vergabe fehlgeschlagen.' });
         }
+        broadcastGlobalAveragesUpdate();
+        emitToUser(cleanEmail, 'user:profile_updated', { email: cleanEmail, xp: result.xp });
         res.json({
             success: true,
             email: result.email,
@@ -4013,13 +4075,8 @@ initializeDatabase().then(async () => {
     }
 
     try {
-        await getOrComputeDailyGlobalAverages(true);
+        await getOrComputeDailyGlobalAverages();
     } catch (_) {}
-
-    // Globale Spieler-Durchschnitte jede Minute aktualisieren
-    setInterval(() => {
-        getOrComputeDailyGlobalAverages(true).catch(() => {});
-    }, 60 * 1000);
 
     // Periodischer Bereinigungs-Sweep für getrennte / zombifizierte Sockets (alle 15 Sek.)
     setInterval(() => {

@@ -5,6 +5,25 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.24] - 2026-12-15
+
+### Bugfixes & Verbeteringen
+- **Community-gemiddelden (`durchschnitt.html`, `server.js`, `database.js`) omgezet naar directe realtime-updates:**
+  - De eerdere servercache van 60 seconden (`GLOBAL_AVERAGES_TTL_MS`), het achtergrondinterval van 1 minuut en de client-polling/-beperking van 60 seconden in `durchschnitt.html` zijn verwijderd.
+  - `GET /api/global-averages` berekent voortaan bij elk verzoek direct verse waarden uit SQLite (met `Cache-Control: no-store`) en normaliseert SQLite-tijdstempels (`lastActive`) correct voor de telling van actieve spelers (7d/30d).
+  - Direct na elke relevante account- of statistiekwijziging (profiel opslaan, speeltijd registreren, registratie/verificatie, login, Advents-/Kerstavond-beloning, Master-XP-toekenning, ban/verwijdering) herberekent de server meteen alle gemiddelden en pusht het Socket.IO-event `global-averages:updated` naar alle openstaande `durchschnitt.html`-pagina’s.
+  - De statusbalk van `durchschnitt.html` toont in DE/EN/NL nu **„⚡ Direct (Realtime)“** in plaats van een minuut-countdown.
+- **Persoonlijke profielgemiddelden (`js/app.js`, `js/wop-socket-client.js`, `regelwerk.html`) hersteld en live gemaakt:**
+  - `fillProfileStats()` telt voortaan de lopende speeltijd en activiteit van het huidige actieve potje direct mee en verwerkt `userCreatedAt` via `getLastActiveMillis()` (lost Safari/iOS-datumfouten op en bewaart `createdAt` ook in back-ups/offline profielen).
+  - `addRewards()` roept nu meteen `updateProfileModal()` aan; zolang het profielvenster openstaat tijdens een lopend potje, worden `Gem. speeltijd` en `Gem. speeltijd / dag` elke seconde live bijgewerkt.
+  - Bij het openen van het profiel en via het nieuwe Socket.IO-event `user:profile_updated` worden servergegevens en profielgemiddelden direct gesynchroniseerd.
+
+### Overig
+- Versie **2.1.24** (`package.json`, `server.js`, `index.html`, `changelog.html`, `durchschnitt.html`); `?v=2.1.24`; SW **`wop-party-v103`**.
+
+---
+
+
 ## [2.1.23] - 2026-12-15
 
 ### Functies & Verbeteringen
