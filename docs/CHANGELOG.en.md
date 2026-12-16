@@ -9,9 +9,13 @@
   - **Live Voice Input & Speech Translation (`🎤 Speak`):** Kids can speak questions, dares, answers, and chat messages into the microphone via browser SpeechRecognition (with a selectable `🎤 DE / EN / NL` input language, e.g., Dutch) and have them immediately translated into **German, English, and Dutch** for all players.
   - **Voice Read-Aloud (`🔊 Read aloud`):** Tasks, answers/results, and chat messages can be read aloud in the player's own language using browser `speechSynthesis` via the `🔊` button or optional `🔊 Read aloud: ON` toggle.
   - **Unchanged Kids Safety Filter:** All inputs and translations pass the existing Kids & Family safety checks while `js/content-filter.js` and `lib/content-filter.mjs` remain completely untouched. **Party Mode (18+)** stays unchanged.
+- **Button-Gated Login/Register Screen & Live Community Stats (`server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **Button-Gated Auth Flow:** The start screen now presents clean entry buttons first (**🔐 Log In**, **✨ Register**, plus **Offline Pass & Play**). Clicking **Log In** or **Register** reveals the matching form view with a **← Back** button and quick mode tabs to switch cleanly between sign-in and registration.
+  - **Live Activity & Rounds Counter on the Start Screen:** Placed right alongside the entry buttons, the new **Live Community & Rounds** panel displays in real time how many **players are currently playing in lobbies**, active **online accounts & lobbies**, **total rounds played so far** (plus active games right now), **completed Truth/Dare tasks**, total **community players / 7-day actives / total playtime**, and the live **Truth vs. Dare** split bar (with a direct link to `durchschnitt.html`).
+  - **Instant Pre-Login Socket.IO Updates:** `server.js` attaches a real-time `live` snapshot to `/api/global-averages` and broadcasts `live-stats:updated` & `global-averages:updated` immediately on connect, identify, logout, lobby create/join/leave, game start, and disconnect.
 
 ### Misc
-- Version **2.1.25** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.25`; SW **`wop-party-v104`**.
+- Version **2.1.25** (`server.js`, `index.html`, `css/style.css`, `js/app.js`, `docs/CHANGELOG*.md`); `?v=2.1.25`; SW **`wop-party-v104`**.
 
 ---
 

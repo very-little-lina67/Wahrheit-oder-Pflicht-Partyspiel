@@ -912,6 +912,73 @@ function isAdminOrMaster(role, email) {
     return isMasterEmail(cleanEmail) || r === 'admin' || r === 'master';
 }
 
+function computeLiveLobbySnapshot() {
+    let activeLobbiesCount = 0;
+    let activeGameLobbiesCount = 0;
+    const lobbyPlayerKeys = new Set();
+    const activeGamePlayerKeys = new Set();
+
+    for (const [code, lobby] of activeLobbies.entries()) {
+        if (!lobby) continue;
+        activeLobbiesCount += 1;
+        const started = Boolean(lobby.state && (lobby.state.started || lobby.state.gameStarted));
+        if (started) activeGameLobbiesCount += 1;
+
+        const addPlayerKey = (raw) => {
+            if (!raw || raw.isSpectator) return;
+            const mail = String(raw.email || '').trim().toLowerCase();
+            const name = String(raw.name || '').trim().toLowerCase();
+            const key = mail ? `e:${mail}` : (name ? `l:${code}:n:${name}` : '');
+            if (!key) return;
+            lobbyPlayerKeys.add(key);
+            if (started) activeGamePlayerKeys.add(key);
+        };
+
+        if (Array.isArray(lobby.players)) {
+            lobby.players.forEach(addPlayerKey);
+        }
+    }
+
+    let onlineAccountsCount = 0;
+    for (const [, sockets] of userSockets.entries()) {
+        if (!sockets || sockets.size === 0) continue;
+        let anyConnected = false;
+        for (const sId of sockets) {
+            const s = io.sockets.sockets.get(sId);
+            if (s && s.connected) {
+                anyConnected = true;
+                break;
+            }
+        }
+        if (anyConnected) onlineAccountsCount += 1;
+    }
+
+    const connectedSocketsCount = (io && io.engine && Number.isFinite(io.engine.clientsCount))
+        ? io.engine.clientsCount
+        : socketUsers.size;
+
+    return {
+        playersInLobbies: lobbyPlayerKeys.size,
+        playersCurrentlyPlaying: activeGamePlayerKeys.size,
+        onlineAccounts: onlineAccountsCount,
+        onlineSockets: connectedSocketsCount,
+        activeLobbies: activeLobbiesCount,
+        activeGames: activeGameLobbiesCount,
+        updatedAt: Date.now()
+    };
+}
+
+let _liveStatsTimer = null;
+function broadcastLiveStatsUpdate(delayMs = 180) {
+    if (_liveStatsTimer) return;
+    _liveStatsTimer = setTimeout(() => {
+        _liveStatsTimer = null;
+        try {
+            io.emit('live-stats:updated', { live: computeLiveLobbySnapshot() });
+        } catch (_) {}
+    }, delayMs);
+}
+
 function formatGlobalAveragesPayload(snapshot) {
     if (!snapshot || typeof snapshot !== 'object') return null;
     return {
@@ -926,7 +993,8 @@ function formatGlobalAveragesPayload(snapshot) {
         activeLast7Days: Number(snapshot.activeLast7Days) || 0,
         activeLast30Days: Number(snapshot.activeLast30Days) || 0,
         averages: snapshot.averages || {},
-        totals: snapshot.totals || {}
+        totals: snapshot.totals || {},
+        live: computeLiveLobbySnapshot()
     };
 }
 
@@ -1991,6 +2059,7 @@ app.post('/api/user/offline', requireAuth, async (req, res) => {
                 currentLobby: ''
             });
         }
+        broadcastLiveStatsUpdate();
         res.json({ success: true });
     } catch (_) {
         res.status(200).json({ success: false });
@@ -3427,6 +3496,11 @@ io.use((socket, next) => {
 });
 
 io.on('connection', (socket) => {
+    try {
+        socket.emit('live-stats:updated', { live: computeLiveLobbySnapshot() });
+    } catch (_) {}
+    broadcastLiveStatsUpdate();
+
     // 1. Identifikation & Online-Status
     socket.on('auth:identify', async (data) => {
         if (!data) return;
@@ -3487,6 +3561,7 @@ io.on('connection', (socket) => {
                 socket.emit('feedback:pending_notifications', { items: pendingFb });
             }
         } catch (_) {}
+        broadcastLiveStatsUpdate();
     });
 
     // Sauberer Logout auf bestehendem Socket (ohne Socket-Disconnect zu erzwingen)
@@ -3495,7 +3570,10 @@ io.on('connection', (socket) => {
         const email = String((userInfo && userInfo.email) || getSocketAuthEmail(socket) || '').trim().toLowerCase();
         socketUsers.delete(socket.id);
         if (socket.data) socket.data.authEmail = '';
-        if (!email) return;
+        if (!email) {
+            broadcastLiveStatsUpdate();
+            return;
+        }
         socket.leave(`user:${email}`);
         const sockets = userSockets.get(email);
         if (sockets) {
@@ -3512,6 +3590,7 @@ io.on('connection', (socket) => {
                 });
             }
         }
+        broadcastLiveStatsUpdate();
     });
 
     // Client meldet Änderung der Sichtbarkeit (App im Vordergrund vs. Hintergrund/Minimiert)
@@ -3695,6 +3774,7 @@ io.on('connection', (socket) => {
             currentLobby: cleanCode
         });
 
+        broadcastLiveStatsUpdate();
         if (typeof callback === 'function') {
             callback({ success: true, code: cleanCode, lobby: lobbyObj });
         }
@@ -3839,6 +3919,7 @@ io.on('connection', (socket) => {
         // Broadcast an alle in der Lobby (nur reguläre Spieler)
         io.to(roomName).emit('lobby:player_joined', { player: normalizedPlayer || player, isSpectator: false, players: lobby.players });
         io.to(roomName).emit('lobby:players_updated', { players: lobby.players });
+        broadcastLiveStatsUpdate();
 
         if (typeof callback === 'function') {
             callback({ success: true, lobby });
@@ -3903,6 +3984,7 @@ io.on('connection', (socket) => {
                 activeLobbies.delete(cleanCode);
                 deleteLobbyState(cleanCode).catch(() => {});
                 await clearLobbyForUsers(cleanCode).catch(() => {});
+                broadcastLiveStatsUpdate();
                 return;
             }
 
@@ -3922,6 +4004,7 @@ io.on('connection', (socket) => {
             } else {
                 saveLobbyState(cleanCode, lobby.hostEmail, lobby.settings, { ...lobby.state, players: lobby.players }).catch(() => {});
             }
+            broadcastLiveStatsUpdate();
         } else if (userEmail && !isSpectator) {
             await setUserCurrentLobby(userEmail, '').catch(() => {});
             const dbU = await getUserByEmail(userEmail).catch(() => null);
@@ -3932,6 +4015,7 @@ io.on('connection', (socket) => {
                 presenceStatus: st,
                 currentLobby: ''
             });
+            broadcastLiveStatsUpdate();
         }
     });
 
@@ -4034,6 +4118,7 @@ io.on('connection', (socket) => {
             };
             lobby.updatedAt = Date.now();
             saveLobbyState(cleanCode, lobby.hostEmail, lobby.settings, lobby.state).catch(() => {});
+            if (safeData.type === 'START_GAME') broadcastLiveStatsUpdate();
         }
 
         if (lobby && isAdminSender && (safeData.type === 'CHAT_FILTER_SET' || safeData.type === 'KIDS_FILTER_SET' || safeData.type === 'CONTENT_FILTERS_SET')) {
@@ -4132,6 +4217,7 @@ io.on('connection', (socket) => {
                 }
             }
         }
+        broadcastLiveStatsUpdate();
     });
 });
 
@@ -4163,12 +4249,14 @@ initializeDatabase().then(async () => {
 
     // Periodischer Bereinigungs-Sweep für getrennte / zombifizierte Sockets (alle 15 Sek.)
     setInterval(() => {
+        let cleanedAny = false;
         for (const [email, socketIds] of userSockets.entries()) {
             for (const sId of Array.from(socketIds)) {
                 const s = io.sockets.sockets.get(sId);
                 if (!s || !s.connected) {
                     socketIds.delete(sId);
                     socketUsers.delete(sId);
+                    cleanedAny = true;
                 }
             }
             if (socketIds.size === 0) {
@@ -4181,8 +4269,10 @@ initializeDatabase().then(async () => {
                     presenceStatus: 'offline',
                     currentLobby: liveLobby || ''
                 });
+                cleanedAny = true;
             }
         }
+        if (cleanedAny) broadcastLiveStatsUpdate();
     }, 15000);
 
     server.listen(PORT, '0.0.0.0', () => {

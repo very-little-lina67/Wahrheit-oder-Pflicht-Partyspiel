@@ -13,9 +13,13 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
   - **Live-Spracherkennung & Übersetzung (`🎤 Sprechen`):** Kinder können Fragen, Aufgaben, Antworten und Chat-Nachrichten über die Web-Speech-Erkennung des Browsers direkt einsprechen (mit wählbarer Mikrofon-Sprache `🎤 DE / EN / NL`, z. B. Niederländisch); das Gesprochene wird sofort in **Deutsch, Englisch und Niederländisch** für alle Mitspieler übersetzt.
   - **Vorlesen (`🔊 Vorlesen`):** Aufgaben, Ergebnisse, Chat-Nachrichten sowie Antworten lassen sich im Kinder- & Familienmodus wahlweise einzeln per `🔊`-Button oder automatisch (`🔊 Vorlesen: AN`) über die Browser-Sprachausgabe (`speechSynthesis`) vorlesen.
   - **Kindersicherheitsfilter bleibt unverändert:** Alle Eingaben und Übersetzungen prüfen weiterhin die bestehenden Filterregeln; `js/content-filter.js` und `lib/content-filter.mjs` bleiben vollständig unverändert. Der **Partymodus (18+)** bleibt unverändert ohne Übersetzungs-Leiste.
+- **Startbildschirm mit Button-gesteuertem Login/Registrieren & Live-Community-Statistik (`server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **Button-gesteuertes Login-/Registrierungssystem:** Beim Öffnen der Anmeldeseite erscheinen zuerst übersichtliche Aktions-Buttons (**🔐 Einloggen**, **✨ Registrieren** sowie der **Offline Pass-&-Play-Modus**). Erst nach Klick auf einen Button öffnet sich das passende Formular (inkl. **← Zurück**-Button und direktem Modus-Wechsel-Tab zwischen Einloggen und Registrieren).
+  - **Live-Aktivität & Gespielte Runden direkt auf der Startseite:** Direkt über den Buttons zeigt ein Echtzeit-Panel mit Live-Punkt (**Live-Community & Runden**) sofort an, wie viele **Spieler aktuell in Lobbys spielen**, wie viele **Online-Konten & Lobbys** aktiv sind, wie viele **Runden bisher insgesamt gespielt wurden** (inkl. laufender Spiele), wie viele **Wahrheit-/Pflicht-Aufgaben** erfüllt wurden, wie groß die **Community** inklusive **7-Tage-Aktiven** und **Gesamtspielzeit** ist sowie das Live-Verhältnis von **Wahrheit vs. Pflicht** (inkl. Direktlink zu `durchschnitt.html`).
+  - **Sofortige WebSocket-Updates vor dem Login:** `server.js` erweitert `/api/global-averages` um das Live-Objekt `live` und pusht `live-stats:updated` sowie `global-averages:updated` unmittelbar bei Connect, Identify, Logout, Lobby-Erstellung/-Beitritt/-Austritt, Spielstart und Disconnect.
 
 ### Misc
-- Version **2.1.25** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.25`; SW **`wop-party-v104`**.
+- Version **2.1.25** (`server.js`, `index.html`, `css/style.css`, `js/app.js`, `docs/CHANGELOG*.md`); `?v=2.1.25`; SW **`wop-party-v104`**.
 
 ---
 

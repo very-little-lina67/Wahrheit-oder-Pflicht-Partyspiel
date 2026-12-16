@@ -101,29 +101,96 @@
                 </div>
             </div>
             <p id="ui-auth-desc" style="font-size: 12px; color: #bbb; text-align: center; margin-bottom: 12px;">Log in to use your XP, coins and the shop!</p>
-            
-            <label id="ui-label-email" style="font-size: 12px; color: #ccc;">Email Address:</label>
-            <input type="email" id="auth-email" placeholder="name@example.com">
-            
-            <label id="ui-label-username" style="font-size: 12px; color: #ccc; margin-top: 6px; display: block;">Username:</label>
-            <input type="text" id="auth-username" placeholder="Dein Spielername">
 
-            <label id="ui-label-pass" style="font-size: 12px; color: #ccc; margin-top: 6px; display: block;">Password:</label>
-            <input type="password" id="auth-password" placeholder="Dein Passwort">
-            
-            <div style="display: flex; gap: 8px; margin-top: 12px;">
-                <button id="ui-btn-register" onclick="registerUser()" style="padding: 10px; font-size: 14px;">Register</button>
-                <button id="ui-btn-login" onclick="loginUser()" style="padding: 10px; font-size: 14px;">Log In</button>
-            </div>
-            <div class="auth-forgot-row">
-                <button type="button" id="ui-btn-forgot-pass" class="auth-forgot-link" onclick="openForgotPasswordModal()">Passwort vergessen?</button>
+            <!-- EINSTIEGS-ANSICHT: LIVE-STATISTIK & LOGIN/REGISTRIER-BUTTONS -->
+            <div id="auth-entry-view" class="auth-entry-view">
+                <div id="auth-live-stats-panel" class="auth-live-stats-panel" aria-live="polite">
+                    <div class="auth-live-header">
+                        <div class="auth-live-title-wrap">
+                            <span class="auth-live-dot" aria-hidden="true"></span>
+                            <span id="ui-auth-live-heading" class="auth-live-heading">Live-Community &amp; Runden</span>
+                        </div>
+                        <a id="ui-auth-live-more" href="durchschnitt.html" class="auth-live-more-link">Statistiken ↗</a>
+                    </div>
+
+                    <div id="auth-live-stats-grid" class="auth-live-stats-grid">
+                        <div class="auth-live-card auth-live-card--playing">
+                            <span id="ui-auth-stat-playing-lbl" class="auth-live-label">🎮 Aktuell im Spiel</span>
+                            <strong id="auth-stat-playing" class="auth-live-value">–</strong>
+                            <span id="auth-stat-playing-sub" class="auth-live-sub">0 Online · 0 Lobbys</span>
+                        </div>
+                        <div class="auth-live-card auth-live-card--rounds">
+                            <span id="ui-auth-stat-rounds-lbl" class="auth-live-label">🎡 Gespielte Runden</span>
+                            <strong id="auth-stat-rounds" class="auth-live-value">–</strong>
+                            <span id="auth-stat-rounds-sub" class="auth-live-sub">0 aktive Spiele</span>
+                        </div>
+                        <div class="auth-live-card auth-live-card--tasks">
+                            <span id="ui-auth-stat-tasks-lbl" class="auth-live-label">⚡ Aufgaben erfüllt</span>
+                            <strong id="auth-stat-tasks" class="auth-live-value">–</strong>
+                            <span id="auth-stat-tasks-sub" class="auth-live-sub">0 W · 0 P</span>
+                        </div>
+                        <div class="auth-live-card auth-live-card--players">
+                            <span id="ui-auth-stat-players-lbl" class="auth-live-label">👥 Community-Spieler</span>
+                            <strong id="auth-stat-players" class="auth-live-value">–</strong>
+                            <span id="auth-stat-players-sub" class="auth-live-sub">0 aktiv (7T) · 0 Min.</span>
+                        </div>
+                    </div>
+
+                    <div id="auth-stat-split-wrap" class="auth-stat-split-wrap">
+                        <div class="auth-stat-split-bar" aria-hidden="true">
+                            <span id="auth-stat-truth-bar" class="auth-stat-split-truth" style="width: 50%;"></span>
+                            <span id="auth-stat-dare-bar" class="auth-stat-split-dare" style="width: 50%;"></span>
+                        </div>
+                        <div id="auth-stat-split-caption" class="auth-stat-split-caption">50% Wahrheit · 50% Pflicht · 0 Min. Spielzeit</div>
+                    </div>
+                </div>
+
+                <div id="auth-entry-actions" class="auth-entry-actions">
+                    <button type="button" id="ui-btn-open-login" class="auth-entry-btn auth-entry-btn--login" onclick="openAuthForm('login')">🔐 Einloggen</button>
+                    <button type="button" id="ui-btn-open-register" class="auth-entry-btn auth-entry-btn--register" onclick="openAuthForm('register')">✨ Registrieren</button>
+                </div>
+                <p id="ui-auth-entry-hint" class="auth-entry-hint">Wähle Einloggen oder Registrieren, um dein Konto zu öffnen – oder spiele direkt lokal.</p>
+
+                <div id="auth-offline-box" class="auth-offline-box">
+                    <div id="ui-auth-offline-divider" class="auth-offline-divider">oder ohne Internet / ohne Konto</div>
+                    <p id="ui-auth-offline-desc" class="auth-offline-desc">Spiele lokal auf diesem Gerät (Pass &amp; Play) – inklusive Glücksrad, Kinder- &amp; Partymodus, Status, Chat, Shop, Themes &amp; Statistiken.</p>
+                    <input type="text" id="auth-offline-name" maxlength="20" placeholder="Dein Spielername (optional)">
+                    <button type="button" id="ui-btn-offline-play" class="lobby-action-btn offline-local" onclick="enterOfflineGuestMode()">📱 Offline auf diesem Gerät spielen</button>
+                </div>
             </div>
 
-            <div id="auth-offline-box" class="auth-offline-box">
-                <div id="ui-auth-offline-divider" class="auth-offline-divider">oder ohne Internet / ohne Konto</div>
-                <p id="ui-auth-offline-desc" class="auth-offline-desc">Spiele lokal auf diesem Gerät (Pass &amp; Play) – inklusive Glücksrad, Kinder- &amp; Partymodus, Status, Chat, Shop, Themes &amp; Statistiken.</p>
-                <input type="text" id="auth-offline-name" maxlength="20" placeholder="Dein Spielername (optional)">
-                <button type="button" id="ui-btn-offline-play" class="lobby-action-btn offline-local" onclick="enterOfflineGuestMode()">📱 Offline auf diesem Gerät spielen</button>
+            <!-- LOGIN- & REGISTRIERUNGS-FORMULAR (wird erst nach Button-Klick angezeigt) -->
+            <div id="auth-form-view" class="auth-form-view hidden">
+                <div class="auth-form-topbar">
+                    <button type="button" id="ui-btn-auth-back" class="auth-back-btn" onclick="showAuthEntryView()">← Zurück</button>
+                    <div class="auth-mode-tabs" role="tablist">
+                        <button type="button" id="auth-tab-login" class="auth-mode-tab active" onclick="openAuthForm('login')">Einloggen</button>
+                        <button type="button" id="auth-tab-register" class="auth-mode-tab" onclick="openAuthForm('register')">Registrieren</button>
+                    </div>
+                </div>
+
+                <div id="auth-email-group" class="auth-field-group">
+                    <label id="ui-label-email" for="auth-email" style="font-size: 12px; color: #ccc;">Email Address:</label>
+                    <input type="email" id="auth-email" autocomplete="username" placeholder="name@example.com">
+                </div>
+
+                <div id="auth-username-group" class="auth-field-group hidden">
+                    <label id="ui-label-username" for="auth-username" style="font-size: 12px; color: #ccc; margin-top: 6px; display: block;">Username:</label>
+                    <input type="text" id="auth-username" autocomplete="nickname" placeholder="Dein Spielername">
+                </div>
+
+                <div id="auth-password-group" class="auth-field-group">
+                    <label id="ui-label-pass" for="auth-password" style="font-size: 12px; color: #ccc; margin-top: 6px; display: block;">Password:</label>
+                    <input type="password" id="auth-password" autocomplete="current-password" placeholder="Dein Passwort">
+                </div>
+
+                <div id="auth-submit-row" style="display: flex; gap: 8px; margin-top: 12px;">
+                    <button type="button" id="ui-btn-login" onclick="loginUser()" style="padding: 11px; font-size: 14px; width: 100%;">Log In</button>
+                    <button type="button" id="ui-btn-register" onclick="registerUser()" class="hidden" style="padding: 11px; font-size: 14px; width: 100%;">Register</button>
+                </div>
+                <div id="auth-forgot-row" class="auth-forgot-row">
+                    <button type="button" id="ui-btn-forgot-pass" class="auth-forgot-link" onclick="openForgotPasswordModal()">Passwort vergessen?</button>
+                </div>
             </div>
 
             <!-- Rechtliche Links direkt auf der Login-Seite -->

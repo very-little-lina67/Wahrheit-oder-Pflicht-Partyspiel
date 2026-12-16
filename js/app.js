@@ -241,7 +241,21 @@
             de: {
                 authTitle: "Benutzer-Konto & Vibe",
                 authDesc: "Logge dich ein, um XP, Coins und den Shop zu nutzen!",
+                authEntryHint: "Wähle Einloggen oder Registrieren, um dein Konto zu öffnen – oder spiele direkt lokal.",
+                btnOpenLogin: "🔐 Einloggen",
+                btnOpenRegister: "✨ Registrieren",
+                btnAuthBack: "← Zurück",
+                authTabLogin: "Einloggen",
+                authTabRegister: "Registrieren",
+                authLiveHeading: "Live-Community & Runden",
+                authLiveMore: "Statistiken ↗",
+                authStatPlayingLbl: "🎮 Aktuell im Spiel",
+                authStatRoundsLbl: "🎡 Gespielte Runden",
+                authStatTasksLbl: "⚡ Aufgaben erfüllt",
+                authStatPlayersLbl: "👥 Community-Spieler",
                 labelEmail: "E-Mail-Adresse:",
+                labelEmailOrUser: "E-Mail oder Benutzername:",
+                authEmailOrUserPlaceholder: "name@example.com oder Spielername",
                 labelUsername: "Benutzername:",
                 labelPass: "Passwort:",
                 authUsernamePlaceholder: "Dein Spielername",
@@ -1208,7 +1222,21 @@ appealTitle: "⚖️ Einspruch einlegen",
             en: {
                 authTitle: "User Account & Vibe",
                 authDesc: "Log in to use your XP, coins and the shop!",
+                authEntryHint: "Choose Log In or Register to open your account – or jump right into local play.",
+                btnOpenLogin: "🔐 Log In",
+                btnOpenRegister: "✨ Register",
+                btnAuthBack: "← Back",
+                authTabLogin: "Log In",
+                authTabRegister: "Register",
+                authLiveHeading: "Live Community & Rounds",
+                authLiveMore: "Full Stats ↗",
+                authStatPlayingLbl: "🎮 Playing Right Now",
+                authStatRoundsLbl: "🎡 Rounds Played",
+                authStatTasksLbl: "⚡ Tasks Completed",
+                authStatPlayersLbl: "👥 Community Players",
                 labelEmail: "Email Address:",
+                labelEmailOrUser: "Email or Username:",
+                authEmailOrUserPlaceholder: "name@example.com or Username",
                 labelUsername: "Username:",
                 labelPass: "Password:",
                 authUsernamePlaceholder: "Your Player Name",
@@ -2174,7 +2202,21 @@ appealTitle: "⚖️ File an appeal",
             nl: {
                 authTitle: "Gebruikersaccount & Vibe",
                 authDesc: "Log in om XP, munten en de shop te gebruiken!",
+                authEntryHint: "Kies Inloggen of Registreren om je account te openen – of speel meteen lokaal.",
+                btnOpenLogin: "🔐 Inloggen",
+                btnOpenRegister: "✨ Registreren",
+                btnAuthBack: "← Terug",
+                authTabLogin: "Inloggen",
+                authTabRegister: "Registreren",
+                authLiveHeading: "Live Community & Ronden",
+                authLiveMore: "Statistieken ↗",
+                authStatPlayingLbl: "🎮 Nu aan het spelen",
+                authStatRoundsLbl: "🎡 Gespeelde ronden",
+                authStatTasksLbl: "⚡ Taken voltooid",
+                authStatPlayersLbl: "👥 Community-spelers",
                 labelEmail: "E-mailadres:",
+                labelEmailOrUser: "E-mailadres of gebruikersnaam:",
+                authEmailOrUserPlaceholder: "naam@voorbeeld.nl of Spelersnaam",
                 labelUsername: "Gebruikersnaam:",
                 labelPass: "Wachtwoord:",
                 authUsernamePlaceholder: "Jouw spelersnaam",
@@ -3322,14 +3364,38 @@ appealTitle: "⚖️ Bezwaar indienen",
             // Auth Modal
             const authTitle = document.getElementById("ui-auth-title"); if (authTitle) authTitle.innerText = t.authTitle;
             const authDesc = document.getElementById("ui-auth-desc"); if (authDesc) authDesc.innerText = t.authDesc;
-            const labelEmail = document.getElementById("ui-label-email"); if (labelEmail) labelEmail.innerText = t.labelEmail;
+            const authEntryHint = document.getElementById("ui-auth-entry-hint"); if (authEntryHint && t.authEntryHint) authEntryHint.innerText = t.authEntryHint;
+            const btnOpenLogin = document.getElementById("ui-btn-open-login"); if (btnOpenLogin && t.btnOpenLogin) btnOpenLogin.innerText = t.btnOpenLogin;
+            const btnOpenReg = document.getElementById("ui-btn-open-register"); if (btnOpenReg && t.btnOpenRegister) btnOpenReg.innerText = t.btnOpenRegister;
+            const btnAuthBack = document.getElementById("ui-btn-auth-back"); if (btnAuthBack && t.btnAuthBack) btnAuthBack.innerText = t.btnAuthBack;
+            const authTabLog = document.getElementById("auth-tab-login"); if (authTabLog && t.authTabLogin) authTabLog.innerText = t.authTabLogin;
+            const authTabReg = document.getElementById("auth-tab-register"); if (authTabReg && t.authTabRegister) authTabReg.innerText = t.authTabRegister;
+            const liveHeading = document.getElementById("ui-auth-live-heading"); if (liveHeading && t.authLiveHeading) liveHeading.innerText = t.authLiveHeading;
+            const liveMore = document.getElementById("ui-auth-live-more"); if (liveMore && t.authLiveMore) liveMore.innerText = t.authLiveMore;
+            const statPlayingLbl = document.getElementById("ui-auth-stat-playing-lbl"); if (statPlayingLbl && t.authStatPlayingLbl) statPlayingLbl.innerText = t.authStatPlayingLbl;
+            const statRoundsLbl = document.getElementById("ui-auth-stat-rounds-lbl"); if (statRoundsLbl && t.authStatRoundsLbl) statRoundsLbl.innerText = t.authStatRoundsLbl;
+            const statTasksLbl = document.getElementById("ui-auth-stat-tasks-lbl"); if (statTasksLbl && t.authStatTasksLbl) statTasksLbl.innerText = t.authStatTasksLbl;
+            const statPlayersLbl = document.getElementById("ui-auth-stat-players-lbl"); if (statPlayersLbl && t.authStatPlayersLbl) statPlayersLbl.innerText = t.authStatPlayersLbl;
+            const authEmailElLang = document.getElementById("auth-email");
+            const labelEmail = document.getElementById("ui-label-email");
+            if (labelEmail) {
+                labelEmail.innerText = (_authFormMode === "login" && t.labelEmailOrUser) ? t.labelEmailOrUser : t.labelEmail;
+            }
+            if (authEmailElLang) {
+                authEmailElLang.placeholder = (_authFormMode === "login" && t.authEmailOrUserPlaceholder)
+                    ? t.authEmailOrUserPlaceholder
+                    : (t.forgotEmailPlaceholder || "name@example.com");
+            }
             const labelUser = document.getElementById("ui-label-username"); if (labelUser) labelUser.innerText = t.labelUsername;
             const labelPass = document.getElementById("ui-label-pass"); if (labelPass) labelPass.innerText = t.labelPass;
             const authUserInp = document.getElementById("auth-username"); if (authUserInp) authUserInp.placeholder = t.authUsernamePlaceholder;
             const authPassInp = document.getElementById("auth-password"); if (authPassInp) authPassInp.placeholder = t.authPasswordPlaceholder;
-            const btnReg = document.getElementById("ui-btn-register"); if (btnReg) btnReg.innerText = t.btnRegister;
-            const btnLog = document.getElementById("ui-btn-login"); if (btnLog) btnLog.innerText = t.btnLogin;
+            const btnReg = document.getElementById("ui-btn-register"); if (btnReg && !btnReg.disabled) btnReg.innerText = t.btnRegister;
+            const btnLog = document.getElementById("ui-btn-login"); if (btnLog && !btnLog.disabled) btnLog.innerText = t.btnLogin;
             const btnForgot = document.getElementById("ui-btn-forgot-pass"); if (btnForgot && t.btnForgotPass) btnForgot.innerText = t.btnForgotPass;
+            if (typeof updateAuthLiveStatsUI === "function" && _lastAuthLiveStatsData) {
+                updateAuthLiveStatsUI(_lastAuthLiveStatsData);
+            }
 
             // Forgot Password Modal
             const fgTitle = document.getElementById("ui-forgot-title"); if (fgTitle && t.forgotTitle) fgTitle.innerText = t.forgotTitle;
@@ -7899,7 +7965,11 @@ let truthCount = 0;
                 authEmailEl.addEventListener("keydown", (ev) => {
                     if (ev.key === "Enter") {
                         ev.preventDefault();
-                        if (authPassEl) authPassEl.focus();
+                        if (_authFormMode === "register" && authUserEl && !authUserEl.value.trim()) {
+                            authUserEl.focus();
+                        } else if (authPassEl) {
+                            authPassEl.focus();
+                        }
                     }
                 });
             }
@@ -7915,13 +7985,13 @@ let truthCount = 0;
                 authPassEl.addEventListener("keydown", (ev) => {
                     if (ev.key === "Enter") {
                         ev.preventDefault();
-                        const hasEmail = Boolean(authEmailEl && authEmailEl.value.trim());
-                        const hasUsername = Boolean(authUserEl && authUserEl.value.trim());
-                        if (hasEmail && hasUsername) registerUser();
+                        if (_authFormMode === "register") registerUser();
                         else loginUser();
                     }
                 });
             }
+
+            try { initAuthLiveStats(); } catch (_) {}
 
             if (savedEmail && savedEmail.trim()) {
                 myEmail = savedEmail.trim();
@@ -8053,8 +8123,208 @@ let truthCount = 0;
         });
 
 // ==============================================================================
-// 9. BENUTZER-AUTHENTIFIZIERUNG (REGISTER / LOGIN / LOGOUT)
+// 9. BENUTZER-AUTHENTIFIZIERUNG (ENTRY-GATE / LIVE-STATS / REGISTER / LOGIN)
 // ==============================================================================
+        let _authFormMode = "login";
+        let _lastAuthLiveStatsData = null;
+        let _authLiveStatsTimer = null;
+        let _authLiveSocketBound = false;
+
+        function formatAuthCompactDuration(seconds, lang) {
+            const sec = Math.max(0, Math.round(Number(seconds) || 0));
+            const mins = Math.round(sec / 60);
+            if (mins < 60) {
+                return lang === "en" ? `${mins} min` : `${mins} Min.`;
+            }
+            const hrs = sec / 3600;
+            const num = hrs >= 100 ? Math.round(hrs).toString() : hrs.toFixed(1).replace(".", lang === "en" ? "." : ",");
+            return lang === "de" ? `${num} Std.` : lang === "nl" ? `${num} uur` : `${num} hrs`;
+        }
+
+        function updateAuthLiveStatsUI(payload) {
+            if (!payload || typeof payload !== "object") return;
+            const merged = _lastAuthLiveStatsData ? { ..._lastAuthLiveStatsData } : {};
+            if (payload.live && typeof payload.live === "object") {
+                merged.live = { ...(merged.live || {}), ...payload.live };
+            }
+            if (payload.totals && typeof payload.totals === "object") {
+                merged.totals = payload.totals;
+                merged.totalPlayers = payload.totalPlayers;
+                merged.verifiedPlayers = payload.verifiedPlayers;
+                merged.activeLast7Days = payload.activeLast7Days;
+                merged.activeLast30Days = payload.activeLast30Days;
+            }
+            _lastAuthLiveStatsData = merged;
+
+            const lang = currentLang === "de" || currentLang === "nl" ? currentLang : "en";
+            const locale = lang === "de" ? "de-DE" : lang === "nl" ? "nl-NL" : "en-US";
+            const fmtNum = (n) => (Number(n) || 0).toLocaleString(locale);
+
+            const live = merged.live || {};
+            const totals = merged.totals || {};
+            const playersInLobbies = Number(live.playersInLobbies) || 0;
+            const onlineAccounts = Number(live.onlineAccounts) || 0;
+            const activeLobbies = Number(live.activeLobbies) || 0;
+            const activeGames = Number(live.activeGames) || 0;
+            const roundsPlayed = Number(totals.playSessionCount) || 0;
+            const totalTasks = Number(totals.totalTasks) || 0;
+            const truthCountTotal = Number(totals.truthCount) || 0;
+            const dareCountTotal = Number(totals.dareCount) || 0;
+            const truthPct = Number.isFinite(Number(totals.truthSharePct)) ? Number(totals.truthSharePct) : 50;
+            const darePct = Number.isFinite(Number(totals.dareSharePct)) ? Number(totals.dareSharePct) : 50;
+            const totalPlayers = Number(merged.totalPlayers) || 0;
+            const active7d = Number(merged.activeLast7Days) || 0;
+            const playDurationText = formatAuthCompactDuration(totals.totalPlaySeconds || 0, lang);
+
+            const elPlaying = document.getElementById("auth-stat-playing");
+            const elPlayingSub = document.getElementById("auth-stat-playing-sub");
+            const elRounds = document.getElementById("auth-stat-rounds");
+            const elRoundsSub = document.getElementById("auth-stat-rounds-sub");
+            const elTasks = document.getElementById("auth-stat-tasks");
+            const elTasksSub = document.getElementById("auth-stat-tasks-sub");
+            const elPlayers = document.getElementById("auth-stat-players");
+            const elPlayersSub = document.getElementById("auth-stat-players-sub");
+            const elTruthBar = document.getElementById("auth-stat-truth-bar");
+            const elDareBar = document.getElementById("auth-stat-dare-bar");
+            const elSplitCaption = document.getElementById("auth-stat-split-caption");
+
+            if (elPlaying) elPlaying.innerText = fmtNum(playersInLobbies);
+            if (elPlayingSub) {
+                elPlayingSub.innerText = lang === "de"
+                    ? `${fmtNum(onlineAccounts)} Online · ${fmtNum(activeLobbies)} Lobbys`
+                    : lang === "nl"
+                    ? `${fmtNum(onlineAccounts)} online · ${fmtNum(activeLobbies)} lobby’s`
+                    : `${fmtNum(onlineAccounts)} online · ${fmtNum(activeLobbies)} lobbies`;
+            }
+
+            if (elRounds) elRounds.innerText = fmtNum(roundsPlayed);
+            if (elRoundsSub) {
+                elRoundsSub.innerText = lang === "de"
+                    ? `${fmtNum(activeGames)} aktive Spiele gerade`
+                    : lang === "nl"
+                    ? `${fmtNum(activeGames)} actieve spellen nu`
+                    : `${fmtNum(activeGames)} active games now`;
+            }
+
+            if (elTasks) elTasks.innerText = fmtNum(totalTasks);
+            if (elTasksSub) {
+                elTasksSub.innerText = lang === "de"
+                    ? `${fmtNum(truthCountTotal)} W · ${fmtNum(dareCountTotal)} P`
+                    : lang === "nl"
+                    ? `${fmtNum(truthCountTotal)} W · ${fmtNum(dareCountTotal)} O`
+                    : `${fmtNum(truthCountTotal)} T · ${fmtNum(dareCountTotal)} D`;
+            }
+
+            if (elPlayers) elPlayers.innerText = fmtNum(totalPlayers);
+            if (elPlayersSub) {
+                elPlayersSub.innerText = lang === "de"
+                    ? `${fmtNum(active7d)} aktiv (7T) · ${playDurationText}`
+                    : lang === "nl"
+                    ? `${fmtNum(active7d)} actief (7d) · ${playDurationText}`
+                    : `${fmtNum(active7d)} active (7d) · ${playDurationText}`;
+            }
+
+            if (elTruthBar) elTruthBar.style.width = `${Math.max(0, Math.min(100, truthPct))}%`;
+            if (elDareBar) elDareBar.style.width = `${Math.max(0, Math.min(100, darePct))}%`;
+            if (elSplitCaption) {
+                elSplitCaption.innerText = lang === "de"
+                    ? `${truthPct}% Wahrheit · ${darePct}% Pflicht · ${playDurationText} Spielzeit`
+                    : lang === "nl"
+                    ? `${truthPct}% Waarheid · ${darePct}% Opdracht · ${playDurationText} speeltijd`
+                    : `${truthPct}% Truth · ${darePct}% Dare · ${playDurationText} played`;
+            }
+        }
+
+        async function loadAuthLiveStats() {
+            const modal = document.getElementById("auth-modal");
+            if (!modal || modal.classList.contains("hidden")) return;
+            try {
+                const res = await fetch("/api/global-averages?_t=" + Date.now(), { cache: "no-store" });
+                if (!res.ok) return;
+                const data = await res.json();
+                updateAuthLiveStatsUI(data);
+            } catch (_) {}
+        }
+
+        function initAuthLiveStats() {
+            if (window.wopSocket && !_authLiveSocketBound) {
+                _authLiveSocketBound = true;
+                try {
+                    window.wopSocket.on("live-stats:updated", (payload) => {
+                        if (payload) updateAuthLiveStatsUI(payload);
+                    });
+                    window.wopSocket.on("global-averages:updated", (payload) => {
+                        if (payload) updateAuthLiveStatsUI(payload);
+                    });
+                } catch (_) {}
+            }
+            loadAuthLiveStats();
+            if (!_authLiveStatsTimer) {
+                _authLiveStatsTimer = setInterval(() => {
+                    const modal = document.getElementById("auth-modal");
+                    if (modal && !modal.classList.contains("hidden")) {
+                        loadAuthLiveStats();
+                    }
+                }, 12000);
+            }
+        }
+
+        function openAuthForm(mode = "login") {
+            _authFormMode = mode === "register" ? "register" : "login";
+            const entryView = document.getElementById("auth-entry-view");
+            const formView = document.getElementById("auth-form-view");
+            if (entryView) entryView.classList.add("hidden");
+            if (formView) formView.classList.remove("hidden");
+
+            const isRegister = _authFormMode === "register";
+            const tabLogin = document.getElementById("auth-tab-login");
+            const tabReg = document.getElementById("auth-tab-register");
+            if (tabLogin) tabLogin.classList.toggle("active", !isRegister);
+            if (tabReg) tabReg.classList.toggle("active", isRegister);
+
+            const userGroup = document.getElementById("auth-username-group");
+            const btnLogin = document.getElementById("ui-btn-login");
+            const btnReg = document.getElementById("ui-btn-register");
+            const forgotRow = document.getElementById("auth-forgot-row");
+            if (userGroup) userGroup.classList.toggle("hidden", !isRegister);
+            if (btnLogin) btnLogin.classList.toggle("hidden", isRegister);
+            if (btnReg) btnReg.classList.toggle("hidden", !isRegister);
+            if (forgotRow) forgotRow.classList.toggle("hidden", isRegister);
+
+            const t = translations[currentLang] || translations.de;
+            const emailLabel = document.getElementById("ui-label-email");
+            const emailInput = document.getElementById("auth-email");
+            const passInput = document.getElementById("auth-password");
+            if (emailLabel) {
+                emailLabel.innerText = (!isRegister && t.labelEmailOrUser) ? t.labelEmailOrUser : t.labelEmail;
+            }
+            if (emailInput) {
+                emailInput.type = isRegister ? "email" : "text";
+                emailInput.placeholder = (!isRegister && t.authEmailOrUserPlaceholder)
+                    ? t.authEmailOrUserPlaceholder
+                    : (t.forgotEmailPlaceholder || "name@example.com");
+            }
+            if (passInput) {
+                passInput.autocomplete = isRegister ? "new-password" : "current-password";
+            }
+
+            setTimeout(() => {
+                try {
+                    if (emailInput) emailInput.focus();
+                } catch (_) {}
+            }, 40);
+        }
+        window.openAuthForm = openAuthForm;
+
+        function showAuthEntryView() {
+            const entryView = document.getElementById("auth-entry-view");
+            const formView = document.getElementById("auth-form-view");
+            if (formView) formView.classList.add("hidden");
+            if (entryView) entryView.classList.remove("hidden");
+            loadAuthLiveStats();
+        }
+        window.showAuthEntryView = showAuthEntryView;
+
         let _registerInFlight = false;
         async function registerUser() {
             if (_registerInFlight) return;
@@ -9018,6 +9288,7 @@ let truthCount = 0;
             document.getElementById("email-verify-overlay")?.remove();
             document.getElementById("auth-modal")?.classList.remove("hidden");
             document.getElementById("setup")?.classList.add("hidden");
+            try { showAuthEntryView(); } catch (_) {}
             try {
                 document.documentElement.classList.remove("wop-authed");
                 document.body.classList.remove("wop-authed");
@@ -11940,6 +12211,7 @@ let truthCount = 0;
                 document.getElementById("profile-modal")?.classList.add("hidden");
                 document.getElementById("auth-modal")?.classList.remove("hidden");
                 document.getElementById("setup")?.classList.add("hidden");
+                try { showAuthEntryView(); } catch (_) {}
                 try {
                     document.documentElement.classList.remove("wop-authed");
                     document.body.classList.remove("wop-authed");
