@@ -5,6 +5,20 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.26] - 2026-12-16
+
+### Functies & Verbeteringen
+- **Startscherm met knopgestuurd inloggen/registreren & Live Community-statistieken (`server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **Knopgestuurde Login- & Registratiestroom:** Het startscherm toont eerst overzichtelijke actieknoppen (**🔐 Inloggen**, **✨ Registreren** en **Offline Pass & Play**). Pas na een klik op Inloggen of Registreren opent het bijbehorende formulier, inclusief **← Terug**-knop en tabbladen om direct te wisselen.
+  - **Live Activiteit & Gespeelde Ronden op het Startscherm:** Boven de knoppen toont het paneel **Live Community & Ronden** direct hoeveel **spelers er nu in lobby’s spelen**, hoeveel **online accounts en lobby’s** actief zijn, het totaal aantal **gespeelde ronden** tot nu toe (inclusief actieve spellen), het aantal **voltooide Waarheid-/Opdracht-taken**, de **communitygrootte / 7-daagse activiteit / speeltijd** en de live verhouding **Waarheid vs. Opdracht** (met link naar `durchschnitt.html`).
+  - **Directe Socket.IO-updates vóór het inloggen:** `server.js` voegt het live-object `live` toe aan `/api/global-averages` en verstuurt `live-stats:updated` en `global-averages:updated` direct bij verbinden, identificeren, uitloggen, lobby-aanmaak/-deelname/-vertrek, spelstart en disconnect.
+
+### Overig
+- Versie **2.1.26** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.26`; SW **`wop-party-v105`**.
+
+---
+
+
 ## [2.1.25] - 2026-12-15
 
 ### Functies & Verbeteringen
@@ -13,13 +27,9 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
   - **Live Spraakherkenning & Spraakvertaling (`🎤 Spreken`):** Kinderen kunnen vragen, opdrachten, antwoorden en chatberichten rechtstreeks inspreken via de spraakherkenning van de browser (met keuze uit `🎤 DE / EN / NL`, bijv. Nederlands) en direct laten vertalen naar **Duits, Engels en Nederlands** voor alle medespelers.
   - **Voorlezen (`🔊 Voorlezen`):** Taken, resultaten en chatberichten kunnen in de eigen gekozen taal worden voorgelezen via de browser (`speechSynthesis`) met de `🔊`-knop of de optionele schakelaar `🔊 Voorlezen: AAN`.
   - **Kindveiligheidsfilter blijft ongewijzigd:** Alle invoer en vertalingen worden gecontroleerd door het bestaande veiligheidsfilter; `js/content-filter.js` en `lib/content-filter.mjs` blijven volledig onaangeroerd. De **Partymodus (18+)** blijft ongewijzigd.
-- **Startscherm met knopgestuurd inloggen/registreren & Live Community-statistieken (`server.js`, `index.html`, `css/style.css`, `js/app.js`):**
-  - **Knopgestuurde Login- & Registratiestroom:** Het startscherm toont eerst overzichtelijke actieknoppen (**🔐 Inloggen**, **✨ Registreren** en **Offline Pass & Play**). Pas na een klik op Inloggen of Registreren opent het bijbehorende formulier, inclusief **← Terug**-knop en tabbladen om direct te wisselen.
-  - **Live Activiteit & Gespeelde Ronden op het Startscherm:** Boven de knoppen toont het paneel **Live Community & Ronden** direct hoeveel **spelers er nu in lobby’s spelen**, hoeveel **online accounts en lobby’s** actief zijn, het totaal aantal **gespeelde ronden** tot nu toe (inclusief actieve spellen), het aantal **voltooide Waarheid-/Opdracht-taken**, de **communitygrootte / 7-daagse activiteit / speeltijd** en de live verhouding **Waarheid vs. Opdracht** (met link naar `durchschnitt.html`).
-  - **Directe Socket.IO-updates vóór het inloggen:** `server.js` voegt het live-object `live` toe aan `/api/global-averages` en verstuurt `live-stats:updated` en `global-averages:updated` direct bij verbinden, identificeren, uitloggen, lobby-aanmaak/-deelname/-vertrek, spelstart en disconnect.
 
 ### Overig
-- Versie **2.1.25** (`server.js`, `index.html`, `css/style.css`, `js/app.js`, `docs/CHANGELOG*.md`); `?v=2.1.25`; SW **`wop-party-v104`**.
+- Versie **2.1.25** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.25`; SW **`wop-party-v104`**.
 
 ---
 
