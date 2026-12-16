@@ -5,6 +5,36 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.28] - 2026-12-16
+
+### Features & Improvements
+- **Anspruchsvolleres Button-Design, Aktivitäts- & Modus-Leiste sowie vollständige Live-Übersetzung (`database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **Hochwertigere Login- & Registrieren-Buttons:** Beide Einstiegs-Buttons besitzen nun eine feine Glas-Optik mit separatem Icon-Badge, Titel, Untertitel („Konto, XP & Freunde“ / „Kostenlos starten“) und animiertem Pfeil – ausgewogen zwischen Amethyst-Violett und Teal-Cyan.
+  - **Letzte Aktivität & Beliebtester Modus heute:** Unterhalb der Fortschrittsleiste zeigt das Live-Panel ab sofort zwei Echtzeit-Infos an: **🕒 Letzte Aktivität (vor X Min./Std.)** aus echten Nutzer- & Lobby-Zeitstempeln sowie **🔥 Beliebtester Modus heute (Partymodus / Kinder & Familie)** aus den heutigen Spielrunden und Lobbys (`daily_mode_stats`).
+  - **Sofortige & vollständige Sprachumschaltung (DE / EN / NL):** Beim Wechsel der Sprache werden ab sofort sämtliche Buttons, Live-Statistik-Texte, relative Zeitangaben, Rechtstext-Links im Start-Modal, Status-Badges sowie alle Tooltips (`title`) unmittelbar und lückenlos mitübersetzt.
+
+### Misc
+- Version **2.1.28** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.28`; SW **`wop-party-v107`**.
+
+---
+
+
+## [2.1.27] - 2026-12-16
+
+### Features & Improvements
+- **Startbildschirm-Feinschliff, Party-Offline-Box & Discord-Support (`database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **Mehr Party-Feeling im Offline-Bereich:** Das Namensfeld (`#auth-offline-name`) und der Button **„🎉 Offline auf diesem Gerät spielen“** (`#ui-btn-offline-play`) erstrahlen in einem lebendigen Party-Design mit leuchtendem Cyan-/Pink-Fokus und animiertem Farbverlauf.
+  - **Ausgewogene Login- & Registrieren-Buttons:** Der **🔐 Einloggen**-Button wurde optisch etwas sanfter abgestimmt, während **✨ Registrieren** mit einem klaren Indigo-/Cyan-Akzent aufgewertet wurde, damit beide Aktionen harmonisch nebeneinander stehen.
+  - **Animierte Wahrheit-/Pflicht-Fortschrittsleiste:** Ändern sich die Community-Anteile, fährt ein sanfter Licht-Impuls über die geteilte Fortschrittsleiste (`#auth-stat-split-bar`) und die Breitenübergänge gleiten flüssig.
+  - **Wochentrend-Pfeile (`↑` / `↓` zur Vorwoche):** `database.js` berechnet 7-Tage-Vergleiche und speichert tägliche Community-Snapshots (`global_daily_history`); auf den Karten für Runden, erfüllte Aufgaben und Community-Spieler zeigen kompakte Trend-Pfeile direkt die Veränderung gegenüber der Vorwoche.
+  - **Discord-Support direkt auf der Login-/Registrierungsseite:** Die Startseite enthält nun ebenfalls die **Discord Support**-Karte (`#discord-card-auth`) mit Live-Status-Synchronisation und direktem Profil-Link.
+
+### Misc
+- Version **2.1.27** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.27`; SW **`wop-party-v106`**.
+
+---
+
+
 ## [2.1.26] - 2026-12-16
 
 ### Features & Improvements

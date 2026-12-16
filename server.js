@@ -110,6 +110,7 @@ import {
     getUserPeriodRecap,
     markRecapSeen,
     getOrComputeDailyGlobalAverages,
+    recordDailyModeUsage,
     getContentFilterSettings,
     setContentFilterSettings
 } from './database.js';
@@ -915,6 +916,9 @@ function isAdminOrMaster(role, email) {
 function computeLiveLobbySnapshot() {
     let activeLobbiesCount = 0;
     let activeGameLobbiesCount = 0;
+    let activePartyCount = 0;
+    let activeKidsCount = 0;
+    let latestLobbyActivityMs = 0;
     const lobbyPlayerKeys = new Set();
     const activeGamePlayerKeys = new Set();
 
@@ -923,6 +927,10 @@ function computeLiveLobbySnapshot() {
         activeLobbiesCount += 1;
         const started = Boolean(lobby.state && (lobby.state.started || lobby.state.gameStarted));
         if (started) activeGameLobbiesCount += 1;
+        if (getLobbyMode(lobby) === 'kids') activeKidsCount += 1;
+        else activePartyCount += 1;
+        const upd = Number(lobby.updatedAt) || 0;
+        if (upd > latestLobbyActivityMs) latestLobbyActivityMs = upd;
 
         const addPlayerKey = (raw) => {
             if (!raw || raw.isSpectator) return;
@@ -964,6 +972,8 @@ function computeLiveLobbySnapshot() {
         onlineSockets: connectedSocketsCount,
         activeLobbies: activeLobbiesCount,
         activeGames: activeGameLobbiesCount,
+        activeModeCounts: { party: activePartyCount, kids: activeKidsCount },
+        latestActivityAtMs: latestLobbyActivityMs > 0 ? latestLobbyActivityMs : null,
         updatedAt: Date.now()
     };
 }
@@ -981,6 +991,19 @@ function broadcastLiveStatsUpdate(delayMs = 180) {
 
 function formatGlobalAveragesPayload(snapshot) {
     if (!snapshot || typeof snapshot !== 'object') return null;
+    const live = computeLiveLobbySnapshot();
+    const dbLastMs = Number(snapshot.lastUserActivityAtMs) || 0;
+    const liveLastMs = Number(live.latestActivityAtMs) || 0;
+    const lastActivityAtMs = Math.max(dbLastMs, liveLastMs) || null;
+    const dbTodayMode = snapshot.todayModeStats || { dayKey: snapshot.dayKey, party: 0, kids: 0 };
+    const partyToday = Math.max(Number(dbTodayMode.party) || 0, Number(live.activeModeCounts?.party) || 0);
+    const kidsToday = Math.max(Number(dbTodayMode.kids) || 0, Number(live.activeModeCounts?.kids) || 0);
+    let popularModeToday = null;
+    if (partyToday > 0 || kidsToday > 0) {
+        if (partyToday > kidsToday) popularModeToday = 'party';
+        else if (kidsToday > partyToday) popularModeToday = 'kids';
+        else popularModeToday = 'tie';
+    }
     return {
         dayKey: snapshot.dayKey,
         monthKey: snapshot.monthKey,
@@ -991,10 +1014,19 @@ function formatGlobalAveragesPayload(snapshot) {
         totalPlayers: Number(snapshot.totalPlayers) || 0,
         verifiedPlayers: Number(snapshot.verifiedPlayers) || 0,
         activeLast7Days: Number(snapshot.activeLast7Days) || 0,
+        activePrev7Days: Number(snapshot.activePrev7Days) || 0,
         activeLast30Days: Number(snapshot.activeLast30Days) || 0,
+        lastActivityAtMs,
+        todayModeStats: {
+            dayKey: snapshot.dayKey,
+            party: partyToday,
+            kids: kidsToday,
+            popularMode: popularModeToday
+        },
+        trends: snapshot.trends || null,
         averages: snapshot.averages || {},
         totals: snapshot.totals || {},
-        live: computeLiveLobbySnapshot()
+        live
     };
 }
 
@@ -1033,7 +1065,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.26',
+        version: '2.1.28',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -1955,6 +1987,9 @@ app.post('/api/user/record-playtime', requireAuth, async (req, res) => {
         if (!result.ok) {
             const status = result.error === 'not_found' ? 404 : 400;
             return res.status(status).json({ error: result.error || 'Speichern fehlgeschlagen.' });
+        }
+        if (body && (body.mode === 'kids' || body.mode === 'party')) {
+            await recordDailyModeUsage(body.mode).catch(() => {});
         }
         broadcastGlobalAveragesUpdate();
         emitToUser(email, 'user:profile_updated', {
@@ -3762,6 +3797,8 @@ io.on('connection', (socket) => {
             };
             activeLobbies.set(cleanCode, lobbyObj);
             await saveLobbyState(cleanCode, lobbyObj.hostEmail, lobbyObj.settings, lobbyObj.state);
+            await recordDailyModeUsage(initialMode).catch(() => {});
+            broadcastGlobalAveragesUpdate();
         }
 
         await setUserCurrentLobby(authEmail, cleanCode).catch(() => {});
@@ -4118,7 +4155,10 @@ io.on('connection', (socket) => {
             };
             lobby.updatedAt = Date.now();
             saveLobbyState(cleanCode, lobby.hostEmail, lobby.settings, lobby.state).catch(() => {});
-            if (safeData.type === 'START_GAME') broadcastLiveStatsUpdate();
+            if (safeData.type === 'START_GAME') {
+                recordDailyModeUsage(normalizedMode).then(() => broadcastGlobalAveragesUpdate()).catch(() => {});
+                broadcastLiveStatsUpdate();
+            }
         }
 
         if (lobby && isAdminSender && (safeData.type === 'CHAT_FILTER_SET' || safeData.type === 'KIDS_FILTER_SET' || safeData.type === 'CONTENT_FILTERS_SET')) {

@@ -243,12 +243,20 @@
                 authDesc: "Logge dich ein, um XP, Coins und den Shop zu nutzen!",
                 authEntryHint: "Wähle Einloggen oder Registrieren, um dein Konto zu öffnen – oder spiele direkt lokal.",
                 btnOpenLogin: "🔐 Einloggen",
+                btnOpenLoginTitle: "Einloggen",
+                btnOpenLoginSub: "Konto, XP & Freunde",
+                btnOpenLoginTooltip: "Mit deinem bestehenden Konto anmelden",
                 btnOpenRegister: "✨ Registrieren",
+                btnOpenRegisterTitle: "Registrieren",
+                btnOpenRegisterSub: "Kostenlos starten",
+                btnOpenRegisterTooltip: "Kostenloses Spielkonto erstellen",
                 btnAuthBack: "← Zurück",
+                btnAuthBackTooltip: "Zurück zur Auswahl",
                 authTabLogin: "Einloggen",
                 authTabRegister: "Registrieren",
                 authLiveHeading: "Live-Community & Runden",
                 authLiveMore: "Statistiken ↗",
+                authLiveMoreTooltip: "Ausführliche Community-Durchschnitte öffnen",
                 authStatPlayingLbl: "🎮 Aktuell im Spiel",
                 authStatRoundsLbl: "🎡 Gespielte Runden",
                 authStatTasksLbl: "⚡ Aufgaben erfüllt",
@@ -1206,8 +1214,8 @@ appealTitle: "⚖️ Einspruch einlegen",
                 ],
                 authOfflineDivider: "oder ohne Internet / ohne Konto",
                 authOfflineDesc: "Spiele lokal auf diesem Gerät (Pass & Play) – inklusive Glücksrad, Kinder- & Partymodus, Status, Chat, Shop, Themes & Statistiken.",
-                authOfflineNamePlaceholder: "Dein Spielername (optional)",
-                btnOfflinePlay: "📱 Offline auf diesem Gerät spielen",
+                authOfflineNamePlaceholder: "🎉 Dein Party-Name (optional)",
+                btnOfflinePlay: "🎉📱 Offline auf diesem Gerät spielen",
                 offlineSetupHint: "📱 Kein Internet oder alle spielen auf einem Gerät? Starte eine lokale Offline-Runde – mit allen Spielmodi, Glücksrad, Status, Chat & Shop.",
                 offlineHostBtn: "📱 Offline spielen (1 Gerät / Pass & Play)",
                 offlineGuestBadge: "📱 Offline-Gast-Modus (lokal gespeichert)",
@@ -1224,12 +1232,20 @@ appealTitle: "⚖️ Einspruch einlegen",
                 authDesc: "Log in to use your XP, coins and the shop!",
                 authEntryHint: "Choose Log In or Register to open your account – or jump right into local play.",
                 btnOpenLogin: "🔐 Log In",
+                btnOpenLoginTitle: "Log In",
+                btnOpenLoginSub: "Account, XP & Friends",
+                btnOpenLoginTooltip: "Sign in with your existing account",
                 btnOpenRegister: "✨ Register",
+                btnOpenRegisterTitle: "Register",
+                btnOpenRegisterSub: "Start for free",
+                btnOpenRegisterTooltip: "Create a free game account",
                 btnAuthBack: "← Back",
+                btnAuthBackTooltip: "Back to start options",
                 authTabLogin: "Log In",
                 authTabRegister: "Register",
                 authLiveHeading: "Live Community & Rounds",
                 authLiveMore: "Full Stats ↗",
+                authLiveMoreTooltip: "Open detailed community averages",
                 authStatPlayingLbl: "🎮 Playing Right Now",
                 authStatRoundsLbl: "🎡 Rounds Played",
                 authStatTasksLbl: "⚡ Tasks Completed",
@@ -2186,8 +2202,8 @@ appealTitle: "⚖️ File an appeal",
                 ],
                 authOfflineDivider: "or without internet / without account",
                 authOfflineDesc: "Play locally on this device (Pass & Play) – including Wheel of Fortune, Kids & Party modes, Status, Chat, Shop, Themes & Stats.",
-                authOfflineNamePlaceholder: "Your player name (optional)",
-                btnOfflinePlay: "📱 Play Offline on this device",
+                authOfflineNamePlaceholder: "🎉 Your party name (optional)",
+                btnOfflinePlay: "🎉📱 Play Offline on this device",
                 offlineSetupHint: "📱 No internet or everyone playing on one device? Start a local offline round – with all modes, wheel, status, chat & shop.",
                 offlineHostBtn: "📱 Play Offline (1 Device / Pass & Play)",
                 offlineGuestBadge: "📱 Offline Guest Mode (saved locally)",
@@ -2204,12 +2220,20 @@ appealTitle: "⚖️ File an appeal",
                 authDesc: "Log in om XP, munten en de shop te gebruiken!",
                 authEntryHint: "Kies Inloggen of Registreren om je account te openen – of speel meteen lokaal.",
                 btnOpenLogin: "🔐 Inloggen",
+                btnOpenLoginTitle: "Inloggen",
+                btnOpenLoginSub: "Account, XP & Vrienden",
+                btnOpenLoginTooltip: "Inloggen met je bestaande account",
                 btnOpenRegister: "✨ Registreren",
+                btnOpenRegisterTitle: "Registreren",
+                btnOpenRegisterSub: "Gratis starten",
+                btnOpenRegisterTooltip: "Maak een gratis spelaccount aan",
                 btnAuthBack: "← Terug",
+                btnAuthBackTooltip: "Terug naar keuzemenu",
                 authTabLogin: "Inloggen",
                 authTabRegister: "Registreren",
                 authLiveHeading: "Live Community & Ronden",
                 authLiveMore: "Statistieken ↗",
+                authLiveMoreTooltip: "Open uitgebreide community-gemiddelden",
                 authStatPlayingLbl: "🎮 Nu aan het spelen",
                 authStatRoundsLbl: "🎡 Gespeelde ronden",
                 authStatTasksLbl: "⚡ Taken voltooid",
@@ -3179,8 +3203,8 @@ appealTitle: "⚖️ Bezwaar indienen",
                 ],
                 authOfflineDivider: "of zonder internet / zonder account",
                 authOfflineDesc: "Speel lokaal op dit apparaat (Pass & Play) – inclusief Rad van Fortuin, Kinder- & Feestmodus, Status, Chat, Shop, Thema’s & Statistieken.",
-                authOfflineNamePlaceholder: "Jouw spelersnaam (optioneel)",
-                btnOfflinePlay: "📱 Offline op dit apparaat spelen",
+                authOfflineNamePlaceholder: "🎉 Jouw partynaam (optioneel)",
+                btnOfflinePlay: "🎉📱 Offline op dit apparaat spelen",
                 offlineSetupHint: "📱 Geen internet of speelt iedereen op één apparaat? Start een lokale offline ronde – met alle spelmodi, rad, status, chat & shop.",
                 offlineHostBtn: "📱 Offline spelen (1 apparaat / Pass & Play)",
                 offlineGuestBadge: "📱 Offline gastmodus (lokaal opgeslagen)",
@@ -3221,13 +3245,13 @@ appealTitle: "⚖️ Bezwaar indienen",
                 : currentLang === "nl"
                 ? "Livestatus uitgeschakeld (Cookies)"
                 : "Live status disabled (Cookies)";
-            ["discord-status-footer", "discord-status-feedback"].forEach(id => {
+            ["discord-status-footer", "discord-status-feedback", "discord-status-auth"].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 el.className = "discord-status-badge discord-status-unknown";
                 el.title = "Discord: " + label;
             });
-            ["discord-status-footer-text", "discord-status-feedback-text"].forEach(id => {
+            ["discord-status-footer-text", "discord-status-feedback-text", "discord-status-auth-text"].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.innerText = label;
             });
@@ -3245,13 +3269,13 @@ appealTitle: "⚖️ Bezwaar indienen",
                     : "unknown"
             );
             const label = discordStatusLabel(lastDiscordStatus);
-            ["discord-status-footer", "discord-status-feedback"].forEach(id => {
+            ["discord-status-footer", "discord-status-feedback", "discord-status-auth"].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 el.className = "discord-status-badge " + cls;
                 el.title = "Discord: " + label;
             });
-            ["discord-status-footer-text", "discord-status-feedback-text"].forEach(id => {
+            ["discord-status-footer-text", "discord-status-feedback-text", "discord-status-auth-text"].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.innerText = label;
             });
@@ -3365,17 +3389,49 @@ appealTitle: "⚖️ Bezwaar indienen",
             const authTitle = document.getElementById("ui-auth-title"); if (authTitle) authTitle.innerText = t.authTitle;
             const authDesc = document.getElementById("ui-auth-desc"); if (authDesc) authDesc.innerText = t.authDesc;
             const authEntryHint = document.getElementById("ui-auth-entry-hint"); if (authEntryHint && t.authEntryHint) authEntryHint.innerText = t.authEntryHint;
-            const btnOpenLogin = document.getElementById("ui-btn-open-login"); if (btnOpenLogin && t.btnOpenLogin) btnOpenLogin.innerText = t.btnOpenLogin;
-            const btnOpenReg = document.getElementById("ui-btn-open-register"); if (btnOpenReg && t.btnOpenRegister) btnOpenReg.innerText = t.btnOpenRegister;
-            const btnAuthBack = document.getElementById("ui-btn-auth-back"); if (btnAuthBack && t.btnAuthBack) btnAuthBack.innerText = t.btnAuthBack;
+            const btnOpenLogin = document.getElementById("ui-btn-open-login");
+            const btnOpenLoginTitle = document.getElementById("ui-btn-open-login-title");
+            const btnOpenLoginSub = document.getElementById("ui-btn-open-login-sub");
+            if (btnOpenLoginTitle && t.btnOpenLoginTitle) btnOpenLoginTitle.innerText = t.btnOpenLoginTitle;
+            else if (btnOpenLogin && t.btnOpenLogin) btnOpenLogin.innerText = t.btnOpenLogin;
+            if (btnOpenLoginSub && t.btnOpenLoginSub) btnOpenLoginSub.innerText = t.btnOpenLoginSub;
+            if (btnOpenLogin && t.btnOpenLoginTooltip) btnOpenLogin.title = t.btnOpenLoginTooltip;
+
+            const btnOpenReg = document.getElementById("ui-btn-open-register");
+            const btnOpenRegTitle = document.getElementById("ui-btn-open-register-title");
+            const btnOpenRegSub = document.getElementById("ui-btn-open-register-sub");
+            if (btnOpenRegTitle && t.btnOpenRegisterTitle) btnOpenRegTitle.innerText = t.btnOpenRegisterTitle;
+            else if (btnOpenReg && t.btnOpenRegister) btnOpenReg.innerText = t.btnOpenRegister;
+            if (btnOpenRegSub && t.btnOpenRegisterSub) btnOpenRegSub.innerText = t.btnOpenRegisterSub;
+            if (btnOpenReg && t.btnOpenRegisterTooltip) btnOpenReg.title = t.btnOpenRegisterTooltip;
+
+            const btnAuthBack = document.getElementById("ui-btn-auth-back");
+            if (btnAuthBack && t.btnAuthBack) {
+                btnAuthBack.innerText = t.btnAuthBack;
+                if (t.btnAuthBackTooltip) btnAuthBack.title = t.btnAuthBackTooltip;
+            }
             const authTabLog = document.getElementById("auth-tab-login"); if (authTabLog && t.authTabLogin) authTabLog.innerText = t.authTabLogin;
             const authTabReg = document.getElementById("auth-tab-register"); if (authTabReg && t.authTabRegister) authTabReg.innerText = t.authTabRegister;
             const liveHeading = document.getElementById("ui-auth-live-heading"); if (liveHeading && t.authLiveHeading) liveHeading.innerText = t.authLiveHeading;
-            const liveMore = document.getElementById("ui-auth-live-more"); if (liveMore && t.authLiveMore) liveMore.innerText = t.authLiveMore;
+            const liveMore = document.getElementById("ui-auth-live-more");
+            if (liveMore && t.authLiveMore) {
+                liveMore.innerText = t.authLiveMore;
+                if (t.authLiveMoreTooltip) liveMore.title = t.authLiveMoreTooltip;
+            }
             const statPlayingLbl = document.getElementById("ui-auth-stat-playing-lbl"); if (statPlayingLbl && t.authStatPlayingLbl) statPlayingLbl.innerText = t.authStatPlayingLbl;
             const statRoundsLbl = document.getElementById("ui-auth-stat-rounds-lbl"); if (statRoundsLbl && t.authStatRoundsLbl) statRoundsLbl.innerText = t.authStatRoundsLbl;
             const statTasksLbl = document.getElementById("ui-auth-stat-tasks-lbl"); if (statTasksLbl && t.authStatTasksLbl) statTasksLbl.innerText = t.authStatTasksLbl;
             const statPlayersLbl = document.getElementById("ui-auth-stat-players-lbl"); if (statPlayersLbl && t.authStatPlayersLbl) statPlayersLbl.innerText = t.authStatPlayersLbl;
+
+            const cardPlaying = document.getElementById("auth-card-playing");
+            if (cardPlaying) cardPlaying.title = currentLang === "de" ? "Spieler in aktiven Online-Lobbys" : currentLang === "nl" ? "Spelers in actieve online lobby’s" : "Players currently in active online lobbies";
+            const cardRounds = document.getElementById("auth-card-rounds");
+            if (cardRounds) cardRounds.title = currentLang === "de" ? "Gesamtzahl bisher gespielter Runden" : currentLang === "nl" ? "Totaal aantal gespeelde ronden tot nu toe" : "Total rounds played across the community";
+            const cardTasks = document.getElementById("auth-card-tasks");
+            if (cardTasks) cardTasks.title = currentLang === "de" ? "Insgesamt abgeschlossene Wahrheit- und Pflicht-Aufgaben" : currentLang === "nl" ? "Totaal voltooide Waarheid- en Opdracht-taken" : "Total Truth and Dare tasks completed";
+            const cardPlayers = document.getElementById("auth-card-players");
+            if (cardPlayers) cardPlayers.title = currentLang === "de" ? "Registrierte Community-Spieler & Aktivität" : currentLang === "nl" ? "Geregistreerde community-spelers & activiteit" : "Registered community players & activity";
+
             const authEmailElLang = document.getElementById("auth-email");
             const labelEmail = document.getElementById("ui-label-email");
             if (labelEmail) {
@@ -3393,8 +3449,8 @@ appealTitle: "⚖️ Bezwaar indienen",
             const btnReg = document.getElementById("ui-btn-register"); if (btnReg && !btnReg.disabled) btnReg.innerText = t.btnRegister;
             const btnLog = document.getElementById("ui-btn-login"); if (btnLog && !btnLog.disabled) btnLog.innerText = t.btnLogin;
             const btnForgot = document.getElementById("ui-btn-forgot-pass"); if (btnForgot && t.btnForgotPass) btnForgot.innerText = t.btnForgotPass;
-            if (typeof updateAuthLiveStatsUI === "function" && _lastAuthLiveStatsData) {
-                updateAuthLiveStatsUI(_lastAuthLiveStatsData);
+            if (typeof updateAuthLiveStatsUI === "function") {
+                updateAuthLiveStatsUI(_lastAuthLiveStatsData || { totals: {}, live: {}, trends: {} });
             }
 
             // Forgot Password Modal
@@ -3588,15 +3644,18 @@ appealTitle: "⚖️ Bezwaar indienen",
             const fbTitle = document.getElementById("ui-fb-title"); if (fbTitle) fbTitle.innerText = t.fbTitle;
             const fbDesc = document.getElementById("ui-fb-desc"); if (fbDesc) fbDesc.innerText = t.fbDesc;
             const discordBtnLabel = currentLang === "de" ? "Profil öffnen" : currentLang === "nl" ? "Profiel openen" : "Open profile";
+            const discordBtnTitle = currentLang === "de" ? "Discord-Support-Profil in neuem Tab öffnen" : currentLang === "nl" ? "Open Discord-supportprofiel in nieuw tabblad" : "Open Discord support profile in new tab";
             const fbDiscord = document.getElementById("ui-fb-discord-link");
-            if (fbDiscord) fbDiscord.innerText = t.fbDiscordLink || discordBtnLabel;
+            if (fbDiscord) { fbDiscord.innerText = t.fbDiscordLink || discordBtnLabel; fbDiscord.title = discordBtnTitle; }
             const footDiscord = document.getElementById("ui-footer-discord");
-            if (footDiscord) footDiscord.innerText = t.footerDiscord || discordBtnLabel;
-            const titles = document.querySelectorAll("#ui-discord-card-title, #ui-discord-card-title-fb");
+            if (footDiscord) { footDiscord.innerText = t.footerDiscord || discordBtnLabel; footDiscord.title = discordBtnTitle; }
+            const authDiscordBtn = document.getElementById("ui-auth-discord-btn");
+            if (authDiscordBtn) { authDiscordBtn.innerText = t.footerDiscord || discordBtnLabel; authDiscordBtn.title = discordBtnTitle; }
+            const titles = document.querySelectorAll("#ui-discord-card-title, #ui-discord-card-title-fb, #ui-discord-card-title-auth");
             titles.forEach(el => {
                 el.innerText = t.discordCardTitle || (currentLang === "de" ? "Discord Support" : currentLang === "nl" ? "Discord Support" : "Discord Support");
             });
-            const subs = document.querySelectorAll("#ui-discord-card-sub, #ui-discord-card-sub-fb");
+            const subs = document.querySelectorAll("#ui-discord-card-sub, #ui-discord-card-sub-fb, #ui-discord-card-sub-auth");
             subs.forEach(el => {
                 el.innerText = t.discordCardSub || (currentLang === "de"
                     ? "Fragen zum Spiel? Schreib mir auf Discord."
@@ -3821,9 +3880,15 @@ appealTitle: "⚖️ Bezwaar indienen",
             const offDesc = document.getElementById("ui-auth-offline-desc");
             if (offDesc && t.authOfflineDesc) offDesc.innerText = t.authOfflineDesc;
             const offName = document.getElementById("auth-offline-name");
-            if (offName && t.authOfflineNamePlaceholder) offName.placeholder = t.authOfflineNamePlaceholder;
+            if (offName && t.authOfflineNamePlaceholder) {
+                offName.placeholder = t.authOfflineNamePlaceholder;
+                offName.title = currentLang === "de" ? "Optionaler Spielername für lokales Spiel" : currentLang === "nl" ? "Optionele spelersnaam voor lokaal spel" : "Optional player name for local play";
+            }
             const offBtn = document.getElementById("ui-btn-offline-play");
-            if (offBtn && t.btnOfflinePlay) offBtn.innerText = t.btnOfflinePlay;
+            if (offBtn && t.btnOfflinePlay) {
+                offBtn.innerText = t.btnOfflinePlay;
+                offBtn.title = currentLang === "de" ? "Sofort ohne Konto lokal auf diesem Gerät spielen" : currentLang === "nl" ? "Direct zonder account lokaal op dit apparaat spelen" : "Start playing locally on this device right away without an account";
+            }
             const offSetupHint = document.getElementById("ui-offline-setup-hint");
             if (offSetupHint && t.offlineSetupHint) offSetupHint.innerText = t.offlineSetupHint;
             const offHostBtn = document.getElementById("ui-offline-host-btn");
@@ -3986,12 +4051,22 @@ appealTitle: "⚖️ Bezwaar indienen",
             const pwShowLbl = document.getElementById("ui-pw-show-label"); if (pwShowLbl && t.pwShowLabel) pwShowLbl.innerText = t.pwShowLabel;
             const pwSaveBtn = document.getElementById("ui-pw-save-btn"); if (pwSaveBtn && t.pwSaveBtn && !pwSaveBtn.disabled) pwSaveBtn.innerText = t.pwSaveBtn;
             try { updateSnowToggleUI(); } catch (_) {}
-            const footerRules = document.getElementById("ui-footer-rules"); if (footerRules) footerRules.innerText = t.footerRules || (currentLang === "de" ? "Regelwerk" : currentLang === "nl" ? "Regelwerk" : "Rules");
-            const footerImp = document.getElementById("ui-footer-imprint"); if (footerImp) footerImp.innerText = t.footerImprint;
-            const footerPriv = document.getElementById("ui-footer-privacy"); if (footerPriv) footerPriv.innerText = t.footerPrivacy;
+            const rulesLbl = t.footerRules || (currentLang === "de" ? "Regelwerk" : currentLang === "nl" ? "Spelregels" : "Rules");
+            const impLbl = t.footerImprint || (currentLang === "de" ? "Impressum" : currentLang === "nl" ? "Colofon" : "Legal Notice");
+            const privLbl = t.footerPrivacy || (currentLang === "de" ? "Datenschutz" : currentLang === "nl" ? "Privacy" : "Privacy");
             const avgLbl = t.footerAverages || (currentLang === "en" ? "Averages" : currentLang === "nl" ? "Gemiddelden" : "Durchschnitt");
+            const verTitle = currentLang === "de" ? "App-Version" : currentLang === "nl" ? "App-versie" : "App version";
+
+            const footerRules = document.getElementById("ui-footer-rules"); if (footerRules) footerRules.innerText = rulesLbl;
+            const authRules = document.getElementById("auth-link-rules"); if (authRules) authRules.innerText = rulesLbl;
+            const footerImp = document.getElementById("ui-footer-imprint"); if (footerImp) footerImp.innerText = impLbl;
+            const authImp = document.getElementById("auth-link-imprint"); if (authImp) authImp.innerText = impLbl;
+            const footerPriv = document.getElementById("ui-footer-privacy"); if (footerPriv) footerPriv.innerText = privLbl;
+            const authPriv = document.getElementById("auth-link-privacy"); if (authPriv) authPriv.innerText = privLbl;
             const footerAvg = document.getElementById("ui-footer-averages"); if (footerAvg) footerAvg.innerText = avgLbl;
             const authAvg = document.getElementById("auth-link-averages"); if (authAvg) authAvg.innerText = avgLbl;
+            const footerVer = document.getElementById("ui-footer-version"); if (footerVer) footerVer.title = verTitle;
+            const authVer = document.getElementById("auth-version"); if (authVer) authVer.title = verTitle;
 
             if (myName) {
                 try { updateProfileModal(); } catch (e) {}
@@ -8141,6 +8216,86 @@ let truthCount = 0;
             return lang === "de" ? `${num} Std.` : lang === "nl" ? `${num} uur` : `${num} hrs`;
         }
 
+        let _lastAuthSplitState = { truthPct: null, totalTasks: null };
+        let _authSplitAnimTimer = null;
+
+        function applyAuthTrendBadge(el, trend, lang, fmtNum) {
+            if (!el) return;
+            if (!trend || typeof trend !== "object") {
+                el.classList.add("hidden");
+                return;
+            }
+            const dir = trend.dir === "up" ? "up" : trend.dir === "down" ? "down" : "flat";
+            const arrow = dir === "up" ? "↑" : dir === "down" ? "↓" : "→";
+            const cur = fmtNum(trend.current || 0);
+            const prev = fmtNum(trend.previous || 0);
+            el.textContent = arrow;
+            el.className = `auth-trend-badge auth-trend--${dir}`;
+            el.title = lang === "de"
+                ? `Trend zur Vorwoche: ${arrow} (aktuell ${cur}, Vorwoche ${prev})`
+                : lang === "nl"
+                ? `Trend t.o.v. vorige week: ${arrow} (nu ${cur}, vorige week ${prev})`
+                : `Trend vs. last week: ${arrow} (now ${cur}, last week ${prev})`;
+        }
+
+        function formatAuthRelativeActivity(tsMs, lang, locale) {
+            const ms = Number(tsMs);
+            if (!Number.isFinite(ms) || ms <= 0) {
+                return {
+                    label: lang === "de" ? "🕒 Letzte Aktivität: –" : lang === "nl" ? "🕒 Laatste activiteit: –" : "🕒 Last activity: –",
+                    title: lang === "de" ? "Noch keine Aktivitätsdaten" : lang === "nl" ? "Nog geen activiteitsgegevens" : "No activity recorded yet"
+                };
+            }
+            const diffMin = Math.max(0, Math.floor((Date.now() - ms) / 60000));
+            let relText = "";
+            if (diffMin < 1) {
+                relText = lang === "de" ? "gerade eben" : lang === "nl" ? "zojuist" : "just now";
+            } else if (diffMin < 60) {
+                relText = lang === "de" ? `vor ${diffMin} Min.` : lang === "nl" ? `${diffMin} min geleden` : `${diffMin} min ago`;
+            } else {
+                const diffHours = Math.floor(diffMin / 60);
+                if (diffHours < 24) {
+                    relText = lang === "de" ? `vor ${diffHours} Std.` : lang === "nl" ? `${diffHours} uur geleden` : `${diffHours}h ago`;
+                } else {
+                    const diffDays = Math.floor(diffHours / 24);
+                    relText = lang === "de" ? `vor ${diffDays} T.` : lang === "nl" ? `${diffDays} d geleden` : `${diffDays}d ago`;
+                }
+            }
+            const exact = new Date(ms).toLocaleString(locale);
+            return {
+                label: lang === "de" ? `🕒 Letzte Aktivität: ${relText}` : lang === "nl" ? `🕒 Laatste activiteit: ${relText}` : `🕒 Last activity: ${relText}`,
+                title: lang === "de" ? `Zuletzt aktiv am ${exact}` : lang === "nl" ? `Laatst actief op ${exact}` : `Last active at ${exact}`
+            };
+        }
+
+        function formatAuthPopularModeMeta(modeStats, lang, fmtNum) {
+            const m = (modeStats && typeof modeStats === "object") ? modeStats : {};
+            const pop = m.popularMode || null;
+            const partyN = Number(m.party) || 0;
+            const kidsN = Number(m.kids) || 0;
+            let valText = "";
+            if (pop === "party") {
+                valText = lang === "de" ? "Partymodus" : lang === "nl" ? "Partymodus" : "Party Mode";
+            } else if (pop === "kids") {
+                valText = lang === "de" ? "Kinder & Familie" : lang === "nl" ? "Kinderen & Familie" : "Kids & Family";
+            } else if (pop === "tie") {
+                valText = lang === "de" ? "Ausgeglichen" : lang === "nl" ? "Gelijk" : "Tied";
+            } else {
+                valText = lang === "de" ? "Noch offen" : lang === "nl" ? "Nog open" : "None yet";
+            }
+            const label = lang === "de"
+                ? `🔥 Beliebtester Modus heute: ${valText}`
+                : lang === "nl"
+                ? `🔥 Populairste modus vandaag: ${valText}`
+                : `🔥 Top mode today: ${valText}`;
+            const title = lang === "de"
+                ? `Heutige Runden/Lobbys – Party: ${fmtNum(partyN)} · Kinder & Familie: ${fmtNum(kidsN)}`
+                : lang === "nl"
+                ? `Vandaag gespeeld – Party: ${fmtNum(partyN)} · Kinderen & Familie: ${fmtNum(kidsN)}`
+                : `Today's sessions – Party: ${fmtNum(partyN)} · Kids & Family: ${fmtNum(kidsN)}`;
+            return { label, title };
+        }
+
         function updateAuthLiveStatsUI(payload) {
             if (!payload || typeof payload !== "object") return;
             const merged = _lastAuthLiveStatsData ? { ..._lastAuthLiveStatsData } : {};
@@ -8152,16 +8307,29 @@ let truthCount = 0;
                 merged.totalPlayers = payload.totalPlayers;
                 merged.verifiedPlayers = payload.verifiedPlayers;
                 merged.activeLast7Days = payload.activeLast7Days;
+                merged.activePrev7Days = payload.activePrev7Days;
                 merged.activeLast30Days = payload.activeLast30Days;
+            }
+            if (payload.trends && typeof payload.trends === "object") {
+                merged.trends = payload.trends;
+            }
+            if (payload.lastActivityAtMs !== undefined) {
+                merged.lastActivityAtMs = payload.lastActivityAtMs;
+            }
+            if (payload.todayModeStats && typeof payload.todayModeStats === "object") {
+                merged.todayModeStats = payload.todayModeStats;
             }
             _lastAuthLiveStatsData = merged;
 
             const lang = currentLang === "de" || currentLang === "nl" ? currentLang : "en";
             const locale = lang === "de" ? "de-DE" : lang === "nl" ? "nl-NL" : "en-US";
             const fmtNum = (n) => (Number(n) || 0).toLocaleString(locale);
+            const hasFullData = Boolean(_lastAuthLiveStatsData && _lastAuthLiveStatsData.totals && typeof _lastAuthLiveStatsData.totalPlayers === "number");
 
             const live = merged.live || {};
+            const hasLiveData = Boolean(live && typeof live.updatedAt === "number");
             const totals = merged.totals || {};
+            const trends = merged.trends || {};
             const playersInLobbies = Number(live.playersInLobbies) || 0;
             const onlineAccounts = Number(live.onlineAccounts) || 0;
             const activeLobbies = Number(live.activeLobbies) || 0;
@@ -8170,8 +8338,8 @@ let truthCount = 0;
             const totalTasks = Number(totals.totalTasks) || 0;
             const truthCountTotal = Number(totals.truthCount) || 0;
             const dareCountTotal = Number(totals.dareCount) || 0;
-            const truthPct = Number.isFinite(Number(totals.truthSharePct)) ? Number(totals.truthSharePct) : 50;
-            const darePct = Number.isFinite(Number(totals.dareSharePct)) ? Number(totals.dareSharePct) : 50;
+            const truthPct = hasFullData && Number.isFinite(Number(totals.truthSharePct)) ? Number(totals.truthSharePct) : 50;
+            const darePct = hasFullData && Number.isFinite(Number(totals.dareSharePct)) ? Number(totals.dareSharePct) : 50;
             const totalPlayers = Number(merged.totalPlayers) || 0;
             const active7d = Number(merged.activeLast7Days) || 0;
             const playDurationText = formatAuthCompactDuration(totals.totalPlaySeconds || 0, lang);
@@ -8184,11 +8352,14 @@ let truthCount = 0;
             const elTasksSub = document.getElementById("auth-stat-tasks-sub");
             const elPlayers = document.getElementById("auth-stat-players");
             const elPlayersSub = document.getElementById("auth-stat-players-sub");
+            const elSplitBar = document.getElementById("auth-stat-split-bar");
             const elTruthBar = document.getElementById("auth-stat-truth-bar");
             const elDareBar = document.getElementById("auth-stat-dare-bar");
             const elSplitCaption = document.getElementById("auth-stat-split-caption");
+            const elLastActivity = document.getElementById("auth-meta-last-activity");
+            const elPopularMode = document.getElementById("auth-meta-popular-mode");
 
-            if (elPlaying) elPlaying.innerText = fmtNum(playersInLobbies);
+            if (elPlaying) elPlaying.innerText = (hasFullData || hasLiveData) ? fmtNum(playersInLobbies) : "–";
             if (elPlayingSub) {
                 elPlayingSub.innerText = lang === "de"
                     ? `${fmtNum(onlineAccounts)} Online · ${fmtNum(activeLobbies)} Lobbys`
@@ -8197,7 +8368,8 @@ let truthCount = 0;
                     : `${fmtNum(onlineAccounts)} online · ${fmtNum(activeLobbies)} lobbies`;
             }
 
-            if (elRounds) elRounds.innerText = fmtNum(roundsPlayed);
+            if (elRounds) elRounds.innerText = hasFullData ? fmtNum(roundsPlayed) : "–";
+            applyAuthTrendBadge(document.getElementById("auth-trend-rounds"), trends.rounds, lang, fmtNum);
             if (elRoundsSub) {
                 elRoundsSub.innerText = lang === "de"
                     ? `${fmtNum(activeGames)} aktive Spiele gerade`
@@ -8206,7 +8378,8 @@ let truthCount = 0;
                     : `${fmtNum(activeGames)} active games now`;
             }
 
-            if (elTasks) elTasks.innerText = fmtNum(totalTasks);
+            if (elTasks) elTasks.innerText = hasFullData ? fmtNum(totalTasks) : "–";
+            applyAuthTrendBadge(document.getElementById("auth-trend-tasks"), trends.tasks, lang, fmtNum);
             if (elTasksSub) {
                 elTasksSub.innerText = lang === "de"
                     ? `${fmtNum(truthCountTotal)} W · ${fmtNum(dareCountTotal)} P`
@@ -8215,23 +8388,60 @@ let truthCount = 0;
                     : `${fmtNum(truthCountTotal)} T · ${fmtNum(dareCountTotal)} D`;
             }
 
-            if (elPlayers) elPlayers.innerText = fmtNum(totalPlayers);
+            if (elPlayers) elPlayers.innerText = hasFullData ? fmtNum(totalPlayers) : "–";
+            applyAuthTrendBadge(document.getElementById("auth-trend-players"), trends.players, lang, fmtNum);
             if (elPlayersSub) {
-                elPlayersSub.innerText = lang === "de"
-                    ? `${fmtNum(active7d)} aktiv (7T) · ${playDurationText}`
+                const activeTrend = trends.active7d || null;
+                const aDir = activeTrend ? (activeTrend.dir === "up" ? "up" : activeTrend.dir === "down" ? "down" : "flat") : "";
+                const aArrow = aDir === "up" ? "↑" : aDir === "down" ? "↓" : aDir === "flat" ? "→" : "";
+                const aTitle = lang === "de" ? "Aktive Spieler vs. Vorwoche" : lang === "nl" ? "Actieve spelers t.o.v. vorige week" : "Active players vs. last week";
+                const aHtml = aArrow
+                    ? ` <span class="auth-inline-trend auth-trend--${aDir}" title="${aTitle}">${aArrow}</span>`
+                    : "";
+                elPlayersSub.innerHTML = lang === "de"
+                    ? `${fmtNum(active7d)} aktiv (7T)${aHtml} · ${playDurationText}`
                     : lang === "nl"
-                    ? `${fmtNum(active7d)} actief (7d) · ${playDurationText}`
-                    : `${fmtNum(active7d)} active (7d) · ${playDurationText}`;
+                    ? `${fmtNum(active7d)} actief (7d)${aHtml} · ${playDurationText}`
+                    : `${fmtNum(active7d)} active (7d)${aHtml} · ${playDurationText}`;
             }
 
+            const splitChanged = hasFullData && (_lastAuthSplitState.truthPct !== truthPct || _lastAuthSplitState.totalTasks !== totalTasks);
+            if (hasFullData) _lastAuthSplitState = { truthPct, totalTasks };
             if (elTruthBar) elTruthBar.style.width = `${Math.max(0, Math.min(100, truthPct))}%`;
             if (elDareBar) elDareBar.style.width = `${Math.max(0, Math.min(100, darePct))}%`;
+            if (elSplitBar) {
+                elSplitBar.title = lang === "de"
+                    ? `Verhältnis: ${truthPct}% Wahrheit vs. ${darePct}% Pflicht`
+                    : lang === "nl"
+                    ? `Verhouding: ${truthPct}% Waarheid vs. ${darePct}% Opdracht`
+                    : `Split: ${truthPct}% Truth vs. ${darePct}% Dare`;
+            }
+            if (splitChanged && elSplitBar) {
+                elSplitBar.classList.remove("is-updating");
+                void elSplitBar.offsetWidth;
+                elSplitBar.classList.add("is-updating");
+                if (_authSplitAnimTimer) clearTimeout(_authSplitAnimTimer);
+                _authSplitAnimTimer = setTimeout(() => {
+                    try { elSplitBar.classList.remove("is-updating"); } catch (_) {}
+                }, 950);
+            }
             if (elSplitCaption) {
                 elSplitCaption.innerText = lang === "de"
                     ? `${truthPct}% Wahrheit · ${darePct}% Pflicht · ${playDurationText} Spielzeit`
                     : lang === "nl"
                     ? `${truthPct}% Waarheid · ${darePct}% Opdracht · ${playDurationText} speeltijd`
                     : `${truthPct}% Truth · ${darePct}% Dare · ${playDurationText} played`;
+            }
+
+            if (elLastActivity) {
+                const act = formatAuthRelativeActivity(merged.lastActivityAtMs || live.updatedAt, lang, locale);
+                elLastActivity.innerText = act.label;
+                elLastActivity.title = act.title;
+            }
+            if (elPopularMode) {
+                const pop = formatAuthPopularModeMeta(merged.todayModeStats, lang, fmtNum);
+                elPopularMode.innerText = pop.label;
+                elPopularMode.title = pop.title;
             }
         }
 
@@ -16228,7 +16438,11 @@ function openAdminApplyModal() {
                     method: "POST",
                     keepalive: true,
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ email: recordedEmail, elapsedSeconds: elapsed })
+                    body: JSON.stringify({
+                        email: recordedEmail,
+                        elapsedSeconds: elapsed,
+                        mode: (typeof isKidsMode === "function" && isKidsMode()) ? "kids" : "party"
+                    })
                 });
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.success && myEmail && String(myEmail).trim().toLowerCase() === recordedEmail) {

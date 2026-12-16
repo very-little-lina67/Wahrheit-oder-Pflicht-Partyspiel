@@ -22,12 +22,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.26"></script>
+    <script src="js/wop-socket-client.js?v=2.1.28"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.26">
+    <link rel="stylesheet" href="css/style.css?v=2.1.28">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.26">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.28">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -114,48 +114,76 @@
                     </div>
 
                     <div id="auth-live-stats-grid" class="auth-live-stats-grid">
-                        <div class="auth-live-card auth-live-card--playing">
+                        <div id="auth-card-playing" class="auth-live-card auth-live-card--playing" title="Spieler in aktiven Online-Lobbys">
                             <span id="ui-auth-stat-playing-lbl" class="auth-live-label">🎮 Aktuell im Spiel</span>
                             <strong id="auth-stat-playing" class="auth-live-value">–</strong>
                             <span id="auth-stat-playing-sub" class="auth-live-sub">0 Online · 0 Lobbys</span>
                         </div>
-                        <div class="auth-live-card auth-live-card--rounds">
+                        <div id="auth-card-rounds" class="auth-live-card auth-live-card--rounds" title="Gesamtzahl bisher gespielter Runden">
                             <span id="ui-auth-stat-rounds-lbl" class="auth-live-label">🎡 Gespielte Runden</span>
-                            <strong id="auth-stat-rounds" class="auth-live-value">–</strong>
+                            <div class="auth-live-value-row">
+                                <strong id="auth-stat-rounds" class="auth-live-value">–</strong>
+                                <span id="auth-trend-rounds" class="auth-trend-badge hidden" aria-hidden="true"></span>
+                            </div>
                             <span id="auth-stat-rounds-sub" class="auth-live-sub">0 aktive Spiele</span>
                         </div>
-                        <div class="auth-live-card auth-live-card--tasks">
+                        <div id="auth-card-tasks" class="auth-live-card auth-live-card--tasks" title="Insgesamt abgeschlossene Wahrheit- und Pflicht-Aufgaben">
                             <span id="ui-auth-stat-tasks-lbl" class="auth-live-label">⚡ Aufgaben erfüllt</span>
-                            <strong id="auth-stat-tasks" class="auth-live-value">–</strong>
+                            <div class="auth-live-value-row">
+                                <strong id="auth-stat-tasks" class="auth-live-value">–</strong>
+                                <span id="auth-trend-tasks" class="auth-trend-badge hidden" aria-hidden="true"></span>
+                            </div>
                             <span id="auth-stat-tasks-sub" class="auth-live-sub">0 W · 0 P</span>
                         </div>
-                        <div class="auth-live-card auth-live-card--players">
+                        <div id="auth-card-players" class="auth-live-card auth-live-card--players" title="Registrierte Community-Spieler &amp; Aktivität">
                             <span id="ui-auth-stat-players-lbl" class="auth-live-label">👥 Community-Spieler</span>
-                            <strong id="auth-stat-players" class="auth-live-value">–</strong>
+                            <div class="auth-live-value-row">
+                                <strong id="auth-stat-players" class="auth-live-value">–</strong>
+                                <span id="auth-trend-players" class="auth-trend-badge hidden" aria-hidden="true"></span>
+                            </div>
                             <span id="auth-stat-players-sub" class="auth-live-sub">0 aktiv (7T) · 0 Min.</span>
                         </div>
                     </div>
 
                     <div id="auth-stat-split-wrap" class="auth-stat-split-wrap">
-                        <div class="auth-stat-split-bar" aria-hidden="true">
+                        <div id="auth-stat-split-bar" class="auth-stat-split-bar" aria-hidden="true">
                             <span id="auth-stat-truth-bar" class="auth-stat-split-truth" style="width: 50%;"></span>
                             <span id="auth-stat-dare-bar" class="auth-stat-split-dare" style="width: 50%;"></span>
                         </div>
                         <div id="auth-stat-split-caption" class="auth-stat-split-caption">50% Wahrheit · 50% Pflicht · 0 Min. Spielzeit</div>
                     </div>
+
+                    <div id="auth-live-meta-row" class="auth-live-meta-row">
+                        <span id="auth-meta-last-activity" class="auth-live-meta-chip" title="Zeitpunkt der letzten Community-Aktivität">🕒 Letzte Aktivität: –</span>
+                        <span id="auth-meta-popular-mode" class="auth-live-meta-chip" title="Meistgespielter Spielmodus heute">🔥 Beliebtester Modus heute: –</span>
+                    </div>
                 </div>
 
                 <div id="auth-entry-actions" class="auth-entry-actions">
-                    <button type="button" id="ui-btn-open-login" class="auth-entry-btn auth-entry-btn--login" onclick="openAuthForm('login')">🔐 Einloggen</button>
-                    <button type="button" id="ui-btn-open-register" class="auth-entry-btn auth-entry-btn--register" onclick="openAuthForm('register')">✨ Registrieren</button>
+                    <button type="button" id="ui-btn-open-login" class="auth-entry-btn auth-entry-btn--login" onclick="openAuthForm('login')" title="Mit deinem bestehenden Konto anmelden">
+                        <span class="auth-btn-icon" aria-hidden="true">🔐</span>
+                        <span class="auth-btn-copy">
+                            <span id="ui-btn-open-login-title" class="auth-btn-title">Einloggen</span>
+                            <span id="ui-btn-open-login-sub" class="auth-btn-sub">Konto, XP &amp; Freunde</span>
+                        </span>
+                        <span class="auth-btn-arrow" aria-hidden="true">→</span>
+                    </button>
+                    <button type="button" id="ui-btn-open-register" class="auth-entry-btn auth-entry-btn--register" onclick="openAuthForm('register')" title="Kostenloses Spielkonto erstellen">
+                        <span class="auth-btn-icon" aria-hidden="true">✨</span>
+                        <span class="auth-btn-copy">
+                            <span id="ui-btn-open-register-title" class="auth-btn-title">Registrieren</span>
+                            <span id="ui-btn-open-register-sub" class="auth-btn-sub">Kostenlos starten</span>
+                        </span>
+                        <span class="auth-btn-arrow" aria-hidden="true">→</span>
+                    </button>
                 </div>
                 <p id="ui-auth-entry-hint" class="auth-entry-hint">Wähle Einloggen oder Registrieren, um dein Konto zu öffnen – oder spiele direkt lokal.</p>
 
                 <div id="auth-offline-box" class="auth-offline-box">
                     <div id="ui-auth-offline-divider" class="auth-offline-divider">oder ohne Internet / ohne Konto</div>
                     <p id="ui-auth-offline-desc" class="auth-offline-desc">Spiele lokal auf diesem Gerät (Pass &amp; Play) – inklusive Glücksrad, Kinder- &amp; Partymodus, Status, Chat, Shop, Themes &amp; Statistiken.</p>
-                    <input type="text" id="auth-offline-name" maxlength="20" placeholder="Dein Spielername (optional)">
-                    <button type="button" id="ui-btn-offline-play" class="lobby-action-btn offline-local" onclick="enterOfflineGuestMode()">📱 Offline auf diesem Gerät spielen</button>
+                    <input type="text" id="auth-offline-name" maxlength="20" placeholder="🎉 Dein Party-Name (optional)">
+                    <button type="button" id="ui-btn-offline-play" class="lobby-action-btn offline-local" onclick="enterOfflineGuestMode()">🎉📱 Offline auf diesem Gerät spielen</button>
                 </div>
             </div>
 
@@ -193,6 +221,24 @@
                 </div>
             </div>
 
+            <!-- Discord Support auf der Login-/Registrierseite -->
+            <div class="discord-contact-card discord-contact-card--stacked discord-contact-card--auth" id="discord-card-auth">
+                <div class="discord-contact-main">
+                    <div class="discord-contact-icon" aria-hidden="true">💬</div>
+                    <div class="discord-contact-meta">
+                        <div class="discord-contact-title" id="ui-discord-card-title-auth">Discord Support</div>
+                        <div class="discord-contact-sub" id="ui-discord-card-sub-auth">Fragen zum Spiel? Schreib mir auf Discord.</div>
+                        <span id="discord-status-auth" class="discord-status-badge discord-status-unknown" title="Discord-Status">
+                            <span class="discord-status-dot"></span>
+                            <span id="discord-status-auth-text">…</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="discord-contact-right">
+                    <a id="ui-auth-discord-btn" class="discord-contact-btn" href="https://discord.com/users/1098681560426881096" target="_blank" rel="noopener noreferrer">Profil öffnen</a>
+                </div>
+            </div>
+
             <!-- Rechtliche Links direkt auf der Login-Seite -->
             <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 11px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 12px;">
                 <a id="auth-link-rules" href="regelwerk.html" style="color: #94a3b8; text-decoration: none;">Regelwerk</a>
@@ -207,7 +253,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.26</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.28</span>
             </div>
         </div>
     </div>
@@ -1564,19 +1610,19 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.26</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.28</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.26"></script>
+    <script src="js/cookie-consent.js?v=2.1.28"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.26"></script>
+    <script src="js/sileo-bundle.js?v=2.1.28"></script>
     <!-- Gemeinsamer Inhalts- & Kindermodus-Filter -->
-    <script src="js/content-filter.js?v=2.1.26"></script>
+    <script src="js/content-filter.js?v=2.1.28"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.26"></script>
+    <script src="js/app.js?v=2.1.28"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {

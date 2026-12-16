@@ -2660,13 +2660,35 @@ function formatBerlinDateTimeShort(date) {
     }
 }
 
+export async function recordDailyModeUsage(mode) {
+    const parts = getBerlinDateParts();
+    const cleanMode = String(mode || '').trim().toLowerCase() === 'kids' ? 'kids' : 'party';
+    let current = { dayKey: parts.dayKey, party: 0, kids: 0 };
+    try {
+        const row = await dbGet("SELECT value FROM server_settings WHERE key = 'daily_mode_stats'");
+        if (row && row.value) {
+            const parsed = JSON.parse(row.value);
+            if (parsed && typeof parsed === 'object' && parsed.dayKey === parts.dayKey) {
+                current.party = Math.max(0, Number(parsed.party) || 0);
+                current.kids = Math.max(0, Number(parsed.kids) || 0);
+            }
+        }
+        current[cleanMode] += 1;
+        await dbRun(
+            "INSERT INTO server_settings (key, value) VALUES ('daily_mode_stats', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+            [JSON.stringify(current)]
+        );
+    } catch (_) {}
+    return current;
+}
+
 export async function getOrComputeDailyGlobalAverages() {
     const parts = getBerlinDateParts();
 
     const rows = await dbAll(
         `SELECT xp, coins, monthlyCoins, monthlyCoinsMonth, streak, gameStreak,
                 truthCount, dareCount, jokersUsedSkip, jokersUsedForce,
-                totalPlaySeconds, playSessionCount, emailVerified, banned, lastActive
+                totalPlaySeconds, playSessionCount, emailVerified, banned, lastActive, createdAt
          FROM users`
     );
 
@@ -2687,7 +2709,11 @@ export async function getOrComputeDailyGlobalAverages() {
     let sumSessions = 0;
     let verifiedPlayers = 0;
     let activeLast7Days = 0;
+    let activePrev7Days = 0;
     let activeLast30Days = 0;
+    let newPlayersLast7Days = 0;
+    let newPlayersPrev7Days = 0;
+    let maxLastActiveMs = 0;
 
     for (const u of activePool) {
         const xp = Math.max(0, Number(u.xp) || 0);
@@ -2716,9 +2742,22 @@ export async function getOrComputeDailyGlobalAverages() {
         if (u.lastActive) {
             const ts = parseTimestampMs(u.lastActive);
             if (Number.isFinite(ts)) {
+                const clampedTs = Math.min(ts, nowMs);
+                if (clampedTs > maxLastActiveMs) maxLastActiveMs = clampedTs;
                 const ageDays = (nowMs - ts) / 86400000;
-                if (ageDays <= 7) activeLast7Days += 1;
-                if (ageDays <= 30) activeLast30Days += 1;
+                if (ageDays >= 0 && ageDays <= 7) activeLast7Days += 1;
+                else if (ageDays > 7 && ageDays <= 14) activePrev7Days += 1;
+                if (ageDays >= 0 && ageDays <= 30) activeLast30Days += 1;
+            }
+        }
+        if (u.createdAt) {
+            const cts = parseTimestampMs(u.createdAt);
+            if (Number.isFinite(cts)) {
+                const clampedCts = Math.min(cts, nowMs);
+                if (!u.lastActive && clampedCts > maxLastActiveMs) maxLastActiveMs = clampedCts;
+                const createdAgeDays = (nowMs - cts) / 86400000;
+                if (createdAgeDays >= 0 && createdAgeDays <= 7) newPlayersLast7Days += 1;
+                else if (createdAgeDays > 7 && createdAgeDays <= 14) newPlayersPrev7Days += 1;
             }
         }
     }
@@ -2728,6 +2767,97 @@ export async function getOrComputeDailyGlobalAverages() {
     const totalTasks = sumTruth + sumDare;
     const now = new Date();
     const computedAtBerlin = formatBerlinDateTimeShort(now);
+
+    // Rollende Tages-Historie (für präzise Vorwochen-Vergleiche)
+    let dailyHistory = {};
+    try {
+        const histRow = await dbGet("SELECT value FROM server_settings WHERE key = 'global_daily_history'");
+        if (histRow && histRow.value) {
+            const parsed = JSON.parse(histRow.value);
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                dailyHistory = parsed;
+            }
+        }
+    } catch (_) {}
+
+    dailyHistory[parts.dayKey] = {
+        totalPlayers: playerCount,
+        playSessionCount: sumSessions,
+        totalTasks,
+        totalPlaySeconds: sumPlaySec,
+        activeLast7Days
+    };
+    const sortedDayKeys = Object.keys(dailyHistory).sort();
+    if (sortedDayKeys.length > 45) {
+        for (const oldKey of sortedDayKeys.slice(0, sortedDayKeys.length - 45)) {
+            delete dailyHistory[oldKey];
+        }
+    }
+
+    const dayKeyToMs = (dk) => Date.parse(dk + 'T12:00:00Z');
+    const todayNoonMs = dayKeyToMs(parts.dayKey);
+    const findClosestHistory = (minDays, maxDays) => {
+        let best = null;
+        let bestDist = Infinity;
+        const targetDays = (minDays + maxDays) / 2;
+        for (const dk of Object.keys(dailyHistory)) {
+            if (dk === parts.dayKey) continue;
+            const diffDays = (todayNoonMs - dayKeyToMs(dk)) / 86400000;
+            if (diffDays >= minDays && diffDays <= maxDays) {
+                const dist = Math.abs(diffDays - targetDays);
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    best = dailyHistory[dk];
+                }
+            }
+        }
+        return best;
+    };
+
+    const hist7d = findClosestHistory(6, 9);
+    const hist14d = findClosestHistory(13, 16);
+
+    const makeTrend = (currentVal, prevVal, basis) => {
+        const cur = Number(currentVal) || 0;
+        const prev = Number(prevVal) || 0;
+        const delta = cur - prev;
+        const dir = delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat';
+        return { current: cur, previous: prev, delta, dir, basis };
+    };
+
+    const active7dTrend = makeTrend(activeLast7Days, activePrev7Days, 'weekly_active');
+    const playersTrend = makeTrend(newPlayersLast7Days, newPlayersPrev7Days, 'weekly_signups');
+    const roundsTrend = (hist7d && hist14d)
+        ? makeTrend(
+            Math.max(0, sumSessions - (Number(hist7d.playSessionCount) || 0)),
+            Math.max(0, (Number(hist7d.playSessionCount) || 0) - (Number(hist14d.playSessionCount) || 0)),
+            'weekly_rounds'
+        )
+        : hist7d
+        ? makeTrend(Math.max(0, sumSessions - (Number(hist7d.playSessionCount) || 0)), 0, 'weekly_rounds')
+        : { ...active7dTrend, basis: 'weekly_active' };
+    const tasksTrend = (hist7d && hist14d)
+        ? makeTrend(
+            Math.max(0, totalTasks - (Number(hist7d.totalTasks) || 0)),
+            Math.max(0, (Number(hist7d.totalTasks) || 0) - (Number(hist14d.totalTasks) || 0)),
+            'weekly_tasks'
+        )
+        : hist7d
+        ? makeTrend(Math.max(0, totalTasks - (Number(hist7d.totalTasks) || 0)), 0, 'weekly_tasks')
+        : { ...active7dTrend, basis: 'weekly_active' };
+
+    let todayPartyCount = 0;
+    let todayKidsCount = 0;
+    try {
+        const modeRow = await dbGet("SELECT value FROM server_settings WHERE key = 'daily_mode_stats'");
+        if (modeRow && modeRow.value) {
+            const parsedMode = JSON.parse(modeRow.value);
+            if (parsedMode && typeof parsedMode === 'object' && parsedMode.dayKey === parts.dayKey) {
+                todayPartyCount = Math.max(0, Number(parsedMode.party) || 0);
+                todayKidsCount = Math.max(0, Number(parsedMode.kids) || 0);
+            }
+        }
+    } catch (_) {}
 
     const snapshot = {
         dayKey: parts.dayKey,
@@ -2741,7 +2871,22 @@ export async function getOrComputeDailyGlobalAverages() {
         bannedAccounts,
         verifiedPlayers,
         activeLast7Days,
+        activePrev7Days,
         activeLast30Days,
+        newPlayersLast7Days,
+        newPlayersPrev7Days,
+        lastUserActivityAtMs: maxLastActiveMs > 0 ? maxLastActiveMs : null,
+        todayModeStats: {
+            dayKey: parts.dayKey,
+            party: todayPartyCount,
+            kids: todayKidsCount
+        },
+        trends: {
+            active7d: active7dTrend,
+            players: playersTrend,
+            rounds: roundsTrend,
+            tasks: tasksTrend
+        },
         averages: {
             level: div(sumLevel),
             xp: div(sumXp),
@@ -2775,6 +2920,10 @@ export async function getOrComputeDailyGlobalAverages() {
     };
 
     try {
+        await dbRun(
+            "INSERT INTO server_settings (key, value) VALUES ('global_daily_history', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+            [JSON.stringify(dailyHistory)]
+        );
         await dbRun(
             "INSERT INTO server_settings (key, value) VALUES ('daily_global_averages', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
             [JSON.stringify(snapshot)]

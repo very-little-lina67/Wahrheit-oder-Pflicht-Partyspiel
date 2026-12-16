@@ -5,6 +5,36 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.28] - 2026-12-16
+
+### Functies & Verbeteringen
+- **Verfijnde Inlog-/Registreerknoppen, Activiteits- & Modusbalk en Volledige Live-Vertaling (`database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **Verfijnde Inloggen- & Registreren-knoppen:** Beide startknoppen hebben nu een luxe glas-design met subtiel icoon-medaillon, titel + ondertitel en een vloeiend bewegende pijl bij hover.
+  - **Laatste Activiteit & Populairste Modus Vandaag:** Onder de voortgangsbalk toont het paneel nu live **🕒 Laatste activiteit (X min geleden)** op basis van echte gebruikers-/lobbytijdstempels en **🔥 Populairste modus vandaag (Partymodus / Kinderen & Familie)** via `daily_mode_stats`.
+  - **Directe & Volledige Taalwissel (DE / EN / NL):** Bij het wisselen van taal worden alle knoppen, live statistieken, voettekstlinks, statusmeldingen en tooltips (`title`) op het startscherm meteen volledig vertaald.
+
+### Overig
+- Versie **2.1.28** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.28`; SW **`wop-party-v107`**.
+
+---
+
+
+## [2.1.27] - 2026-12-16
+
+### Functies & Verbeteringen
+- **Startscherm-afwerking, Party Offline-vak & Discord-ondersteuning (`database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **Meer party-gevoel voor Offline-invoer & -knop:** Het naamveld (`#auth-offline-name`) en de knop **„🎉 Offline op dit apparaat spelen“** (`#ui-btn-offline-play`) hebben nu een feestelijk neon-kleurverloop en opvallende focusgloed.
+  - **Gebalanceerde Inloggen- & Registreren-knoppen:** De dominante roze-paarse **🔐 Inloggen**-knop is subtieler gemaakt en **✨ Registreren** is opgewaardeerd met een helder cyaan-indigo accent voor een betere balans.
+  - **Geanimeerde Waarheid-/Opdracht-voortgangsbalk:** `#auth-stat-split-bar` animeert voortaan vloeiend met een glanseffect en overgang zodra de verhouding of aantallen wijzigen.
+  - **Wekelijkse trendpijlen (`↑` / `↓` t.o.v. vorige week):** `database.js` en `/api/global-averages` houden dagelijkse snapshots (`global_daily_history`) en 7-daagse vergelijkingen bij en tonen compacte trendpijlen naast Ronden, Taken en Community-spelers.
+  - **Discord Support op de login-/registratiepagina:** De kaart **Discord Support** (`#discord-card-auth`) met live-statusindicator en directe link is nu ook zichtbaar op het startscherm.
+
+### Overig
+- Versie **2.1.27** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.27`; SW **`wop-party-v106`**.
+
+---
+
+
 ## [2.1.26] - 2026-12-16
 
 ### Functies & Verbeteringen

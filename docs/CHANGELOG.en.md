@@ -1,6 +1,36 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.28] - 2026-12-16
+
+### Features & Improvements
+- **Refined Entry Buttons, Activity & Top-Mode Row & Full Instant Translation (`database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **Sophisticated Login & Register Buttons:** Upgraded `#ui-btn-open-login` and `#ui-btn-open-register` with a frosted glass surface, specular top highlight, icon medallion, title + subtitle hierarchy, and animated hover arrow.
+  - **Last Activity & Top Mode Today:** Added a compact live meta strip beneath the split bar displaying real-time **🕒 Last activity (X min ago)** from user/lobby timestamps and **🔥 Top mode today (Party Mode / Kids & Family)** tracked via `daily_mode_stats` + active lobbies.
+  - **Complete Live Language Switching (DE / EN / NL):** Switching languages now immediately updates every button subtitle, live stat chip, auth footer link, Discord status text, and `title` tooltip on the start screen.
+
+### Misc
+- Version **2.1.28** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.28`; SW **`wop-party-v107`**.
+
+---
+
+
+## [2.1.27] - 2026-12-16
+
+### Features & Improvements
+- **Start Screen Polish, Party Offline Mode & Discord Support (`database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **Party Vibe for Offline Input & Button:** Gave the offline player-name input (`#auth-offline-name`) and **“🎉 Play offline on this device”** (`#ui-btn-offline-play`) a festive gradient look and vibrant focus glow.
+  - **Balanced Login & Register Buttons:** Softened the dominant pink-violet **🔐 Log In** button and elevated **✨ Register** with a vibrant cyan-indigo accent so both options feel equally inviting.
+  - **Animated Truth/Dare Progress Bar:** Smoothly animates `#auth-stat-split-bar` with a sheen sweep and width transition whenever Truth/Dare percentages or task counts update.
+  - **Weekly Trend Arrows (`↑` / `↓` vs. Previous Week):** Added 7-day comparison & rolling daily snapshot tracking (`global_daily_history`) in `database.js` and `/api/global-averages`, surfacing compact trend arrows next to Rounds, Tasks, and Community Players.
+  - **Discord Support on the Login/Register Page:** Added the **Discord Support** card (`#discord-card-auth`) with live status badge and direct profile link directly inside the start/auth screen.
+
+### Misc
+- Version **2.1.27** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.27`; SW **`wop-party-v106`**.
+
+---
+
+
 ## [2.1.26] - 2026-12-16
 
 ### Features & Improvements
