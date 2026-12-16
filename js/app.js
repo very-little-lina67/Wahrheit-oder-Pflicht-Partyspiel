@@ -8025,6 +8025,50 @@ let truthCount = 0;
         window.addEventListener("DOMContentLoaded", async () => {
             startMonthlyResetWatcher();
 
+            const privacyConsentModal = document.getElementById("privacy-policy-consent-modal");
+            const privacyConsentAccept = document.getElementById("privacy-policy-consent-accept");
+            const privacyConsentLogout = document.getElementById("privacy-policy-consent-logout");
+            privacyConsentAccept?.addEventListener("click", async () => {
+                const button = privacyConsentAccept;
+                const error = document.getElementById("privacy-policy-consent-error");
+                const copy = setPrivacyPolicyConsentCopy();
+                if (button.disabled) return;
+                button.disabled = true;
+                if (error) error.classList.add("hidden");
+                try {
+                    const res = await fetch("/api/privacy-consent", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ version: "1.1" })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.success) {
+                        throw new Error(data.error || copy.error);
+                    }
+                    privacyConsentChecked = true;
+                    privacyConsentModal?.classList.add("hidden");
+                } catch (err) {
+                    if (error) {
+                        error.textContent = err.message || copy.error;
+                        error.classList.remove("hidden");
+                    }
+                } finally {
+                    button.disabled = false;
+                }
+            });
+            privacyConsentLogout?.addEventListener("click", () => {
+                void logoutUser();
+            });
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && privacyConsentModal && !privacyConsentModal.classList.contains("hidden")) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            }, true);
+            window.addEventListener("online", () => {
+                void checkPrivacyPolicyConsent();
+            });
+
             let savedEmail = "";
             let savedName = "";
             try {
@@ -9439,6 +9483,8 @@ let truthCount = 0;
 
         async function logoutUser() {
             const wasOfflineGuest = isOfflineGuest;
+            privacyConsentChecked = false;
+            document.getElementById("privacy-policy-consent-modal")?.classList.add("hidden");
             if (isOfflineLocalMode && typeof _doLeaveLobbyCleanup === "function") {
                 try { _doLeaveLobbyCleanup(true); } catch (_) {}
             }
@@ -9505,6 +9551,120 @@ let truthCount = 0;
             } catch (e) {}
         }
 
+        let privacyConsentCheckPromise = null;
+        let privacyConsentChecked = false;
+
+        function setPrivacyPolicyConsentCopy() {
+            const copy = {
+                de: {
+                    title: "Datenschutzerklärung aktualisiert · Version 1.1",
+                    intro: "Bitte lies die Zusammenfassung der Änderungen und bestätige, dass du die aktualisierte Datenschutzerklärung zur Kenntnis genommen hast.",
+                    bullets: [
+                        "Live-Übersetzungen im Kinder- & Familienmodus nutzen Google Translate; bei Fehlern kann MyMemory als Ersatzdienst verwendet werden.",
+                        "Wenn du die Übersetzung verwendest, werden die dafür eingegebenen Texte an diese externen Dienste übermittelt. Sie erhalten dabei die Server-IP; eine Verarbeitung außerhalb des EWR ist möglich.",
+                        "Die Übersetzung lässt sich in der App ausschalten. Weitere Informationen findest du in der Datenschutzerklärung."
+                    ],
+                    policyLink: "Aktualisierte Datenschutzerklärung lesen",
+                    accept: "Zustimmen und fortfahren",
+                    logout: "Abmelden",
+                    error: "Deine Zustimmung konnte nicht gespeichert werden. Bitte versuche es erneut.",
+                    checkError: "Die aktuelle Zustimmung konnte nicht geprüft werden. Bitte prüfe deine Verbindung oder melde dich ab."
+                },
+                en: {
+                    title: "Privacy policy updated · Version 1.1",
+                    intro: "Please review the changes below and confirm that you have read the updated privacy policy.",
+                    bullets: [
+                        "Live translations in Kids & Family mode use Google Translate; MyMemory may be used as a fallback if translation fails.",
+                        "When you use translation, the submitted text is sent to these external services. They receive the server IP address; processing outside the EEA may occur.",
+                        "You can turn translation off in the app. See the privacy policy for details."
+                    ],
+                    policyLink: "Read the updated privacy policy",
+                    accept: "Agree and continue",
+                    logout: "Log out",
+                    error: "Your acknowledgement could not be saved. Please try again.",
+                    checkError: "Your current acknowledgement could not be checked. Check your connection or log out."
+                },
+                nl: {
+                    title: "Privacyverklaring bijgewerkt · Versie 1.1",
+                    intro: "Lees de samenvatting hieronder en bevestig dat je de bijgewerkte privacyverklaring hebt gelezen.",
+                    bullets: [
+                        "Livevertalingen in de Kinder- en familiemodus gebruiken Google Translate; bij een fout kan MyMemory als alternatieve dienst worden gebruikt.",
+                        "Wanneer je vertaling gebruikt, wordt de ingevoerde tekst naar deze externe diensten gestuurd. Zij ontvangen het IP-adres van de server; verwerking buiten de EER is mogelijk.",
+                        "Je kunt vertaling in de app uitschakelen. Meer informatie vind je in de privacyverklaring."
+                    ],
+                    policyLink: "Lees de bijgewerkte privacyverklaring",
+                    accept: "Akkoord en doorgaan",
+                    logout: "Afmelden",
+                    error: "Je bevestiging kon niet worden opgeslagen. Probeer het opnieuw.",
+                    checkError: "Je huidige bevestiging kon niet worden gecontroleerd. Controleer je verbinding of meld je af."
+                }
+            }[currentLang] || {
+                title: "Privacy policy updated · Version 1.1",
+                intro: "Please review the changes below and confirm that you have read the updated privacy policy.",
+                bullets: [
+                    "Live translations in Kids & Family mode use Google Translate; MyMemory may be used as a fallback if translation fails.",
+                    "When you use translation, the submitted text is sent to these external services. They receive the server IP address; processing outside the EEA may occur.",
+                    "You can turn translation off in the app. See the privacy policy for details."
+                ],
+                policyLink: "Read the updated privacy policy",
+                accept: "Agree and continue",
+                logout: "Log out",
+                error: "Your acknowledgement could not be saved. Please try again.",
+                checkError: "Your current acknowledgement could not be checked. Check your connection or log out."
+            };
+            const title = document.getElementById("privacy-policy-consent-title");
+            const intro = document.getElementById("privacy-policy-consent-intro");
+            const summary = document.getElementById("privacy-policy-consent-summary");
+            const policyLink = document.getElementById("privacy-policy-consent-link");
+            const accept = document.getElementById("privacy-policy-consent-accept");
+            const logout = document.getElementById("privacy-policy-consent-logout");
+            if (title) title.textContent = copy.title;
+            if (intro) intro.textContent = copy.intro;
+            if (summary) {
+                summary.querySelectorAll("li").forEach((item, index) => {
+                    if (copy.bullets[index]) item.textContent = copy.bullets[index];
+                });
+            }
+            if (policyLink) policyLink.textContent = copy.policyLink;
+            if (accept) accept.textContent = copy.accept;
+            if (logout) logout.textContent = copy.logout;
+            return copy;
+        }
+
+        async function checkPrivacyPolicyConsent() {
+            if (!myEmail || isOfflineGuest || isNetworkUnavailable() || privacyConsentChecked) return;
+            if (privacyConsentCheckPromise) return privacyConsentCheckPromise;
+            privacyConsentCheckPromise = (async () => {
+                const modal = document.getElementById("privacy-policy-consent-modal");
+                try {
+                    const res = await fetch("/api/privacy-consent", { cache: "no-store" });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) throw new Error(data.error || "Could not check privacy policy acknowledgement.");
+                    privacyConsentChecked = true;
+                    if (data.requiredVersion === "1.1" && data.acceptedVersion === data.requiredVersion) {
+                        modal?.classList.add("hidden");
+                        return;
+                    }
+                    setPrivacyPolicyConsentCopy();
+                    modal?.classList.remove("hidden");
+                    document.getElementById("privacy-policy-consent-error")?.classList.add("hidden");
+                    document.getElementById("privacy-policy-consent-accept")?.focus();
+                } catch (err) {
+                    console.warn("Datenschutzzustimmung konnte nicht geprüft werden:", err);
+                    const copy = setPrivacyPolicyConsentCopy();
+                    modal?.classList.remove("hidden");
+                    const error = document.getElementById("privacy-policy-consent-error");
+                    if (error) {
+                        error.textContent = copy.checkError;
+                        error.classList.remove("hidden");
+                    }
+                } finally {
+                    privacyConsentCheckPromise = null;
+                }
+            })();
+            return privacyConsentCheckPromise;
+        }
+
         function showLoggedInState() {
             if (myEmail && !isOfflineGuest) {
                 try {
@@ -9551,6 +9711,7 @@ let truthCount = 0;
             }
             try { updateOfflineGuestUI(); } catch (_) {}
             try { if (typeof applyLobbyModeUI === "function") applyLobbyModeUI(); } catch (_) {}
+            void checkPrivacyPolicyConsent();
             if (!isOfflineGuest) {
                 setTimeout(() => { try { if (typeof checkRecapPopups === "function") checkRecapPopups(); } catch (_) {} }, 800);
             }

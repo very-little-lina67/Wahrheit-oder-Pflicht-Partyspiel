@@ -258,6 +258,25 @@
         </div>
     </div>
 
+    <!-- Updated privacy policy acknowledgement -->
+    <div id="privacy-policy-consent-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="privacy-policy-consent-title" aria-describedby="privacy-policy-consent-summary" style="z-index: 12000;">
+        <div class="modal-content" style="max-width: 520px;">
+            <h2 id="privacy-policy-consent-title" style="color: var(--primary-color); margin-top: 0;">Datenschutzerklärung aktualisiert · Version 1.1</h2>
+            <p id="privacy-policy-consent-intro" style="color: #cbd5e1;">Bitte lies die Zusammenfassung der Änderungen und bestätige, dass du die aktualisierte Datenschutzerklärung zur Kenntnis genommen hast.</p>
+            <ul id="privacy-policy-consent-summary" style="color: #e2e8f0; padding-left: 22px; line-height: 1.5;">
+                <li>Live-Übersetzungen im Kinder- &amp; Familienmodus nutzen Google Translate; bei Fehlern kann MyMemory als Ersatzdienst verwendet werden.</li>
+                <li>Wenn du die Übersetzung verwendest, werden die dafür eingegebenen Texte an diese externen Dienste übermittelt. Sie erhalten dabei die Server-IP; eine Verarbeitung außerhalb des EWR ist möglich.</li>
+                <li>Die Übersetzung lässt sich in der App ausschalten.</li>
+            </ul>
+            <p style="margin-bottom: 0;"><a id="privacy-policy-consent-link" href="datenschutz.html" target="_blank" rel="noopener noreferrer" style="color: #67e8f9;">Aktualisierte Datenschutzerklärung lesen</a></p>
+            <p id="privacy-policy-consent-error" class="hidden" role="alert" style="color: #fca5a5;"></p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 16px;">
+                <button type="button" id="privacy-policy-consent-logout" class="btn-danger">Abmelden</button>
+                <button type="button" id="privacy-policy-consent-accept" class="btn-green">Zustimmen und fortfahren</button>
+            </div>
+        </div>
+    </div>
+
     <!-- PASSWORT ZURÜCKSETZEN MODAL -->
     <div id="forgot-password-modal" class="modal-overlay hidden" style="z-index: 10050;">
         <div class="modal-content" style="max-width: 400px;">

@@ -443,6 +443,8 @@ export async function initializeDatabase() {
         ['resetAttempts', 'INTEGER DEFAULT 0'],
         ['lastMonthlyRecapSeen', "TEXT DEFAULT ''"],
         ['lastYearlyRecapSeen', "TEXT DEFAULT ''"],
+        ['privacyPolicyVersion', "TEXT DEFAULT ''"],
+        ['privacyPolicyAcceptedAt', "TEXT DEFAULT ''"],
         ['lastActive', 'DATETIME DEFAULT CURRENT_TIMESTAMP']
     ]);
 
@@ -530,6 +532,17 @@ export async function getUserByEmail(email) {
     const cleanEmail = String(email).trim().toLowerCase();
     const row = await dbGet('SELECT * FROM users WHERE email = ?', [cleanEmail]);
     return formatUser(row);
+}
+
+export async function setPrivacyPolicyConsent(email, version) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) throw new Error('E-Mail-Adresse fehlt.');
+    const acceptedAt = new Date().toISOString();
+    await dbRun(
+        'UPDATE users SET privacyPolicyVersion = ?, privacyPolicyAcceptedAt = ?, updatedAt = ? WHERE email = ?',
+        [String(version), acceptedAt, acceptedAt, cleanEmail]
+    );
+    return acceptedAt;
 }
 
 export async function getUsersByEmailOrName(identifier) {

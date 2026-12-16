@@ -19,6 +19,7 @@ import {
     getUserByEmailOrName,
     getUsersByEmailOrName,
     createUser,
+    setPrivacyPolicyConsent,
     updateUserProfile,
     setOnlineStatus,
     setPresenceStatus,
@@ -129,6 +130,7 @@ import {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const PRIVACY_POLICY_VERSION = '1.1';
 
 // .env zuverlässig laden (sowohl aus Verzeichnis der server.js als auch process.cwd())
 dotenv.config({ path: path.join(__dirname, '.env') });
@@ -378,6 +380,8 @@ function stripSensitiveUserFields(user) {
     delete copy.resetExpires;
     delete copy.resetAttempts;
     delete copy.lastIp;
+    delete copy.privacyPolicyVersion;
+    delete copy.privacyPolicyAcceptedAt;
     return copy;
 }
 
@@ -1133,6 +1137,29 @@ app.get('/api/auth/me', requireAuth, async (req, res) => {
         });
     } catch (err) {
         res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/privacy-consent', requireAuth, (req, res) => {
+    const user = req.authDbUser;
+    res.json({
+        requiredVersion: PRIVACY_POLICY_VERSION,
+        acceptedVersion: user?.privacyPolicyVersion || '',
+        acceptedAt: user?.privacyPolicyAcceptedAt || ''
+    });
+});
+
+app.post('/api/privacy-consent', requireAuth, async (req, res) => {
+    const version = String(req.body?.version || '').trim();
+    if (version !== PRIVACY_POLICY_VERSION) {
+        return res.status(400).json({ error: 'Die angegebene Datenschutzerklärung ist nicht aktuell.' });
+    }
+    try {
+        const acceptedAt = await setPrivacyPolicyConsent(req.authUser.email, PRIVACY_POLICY_VERSION);
+        res.json({ success: true, acceptedVersion: PRIVACY_POLICY_VERSION, acceptedAt });
+    } catch (err) {
+        console.error('Datenschutzzustimmung konnte nicht gespeichert werden:', err);
+        res.status(500).json({ error: 'Die Zustimmung konnte nicht gespeichert werden. Bitte versuche es erneut.' });
     }
 });
 
@@ -2780,6 +2807,13 @@ async function authorizeKidsTranslateRequest(req, res, next) {
             const dbUser = await getUserByEmail(payload.email).catch(() => null);
             if (dbUser && dbUser.banned && !isMasterEmail(dbUser.email)) {
                 return res.status(403).json({ ok: false, error: 'Dieses Konto ist gesperrt.' });
+            }
+            if (dbUser && dbUser.privacyPolicyVersion !== PRIVACY_POLICY_VERSION) {
+                return res.status(403).json({
+                    ok: false,
+                    privacyConsentRequired: true,
+                    error: 'Bitte bestätige zuerst die aktuelle Datenschutzerklärung.'
+                });
             }
             if (dbUser) {
                 req.kidsTranslateUser = dbUser;

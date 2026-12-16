@@ -237,6 +237,7 @@
                 <button type="button" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
                 <button type="button" id="btn-nl" onclick="setLang('nl')">🇳🇱 Netherlands</button>
             </div>
+            <p id="policy-version-line">Version 1.1 · Zuletzt geändert am 16.12.2026</p>
         </header>
 
         <!-- DEUTSCH -->
@@ -276,6 +277,12 @@
                         Im Admin-Bereich werden berechtigten Moderatoren <strong>keine IP-Adressen oder IP-Hashes</strong> angezeigt – sie sehen ausschließlich, <em>ob</em> Konten dieselbe Netzwerk-Kennung teilen (Hinweis „Selbe IP wie …“).
                     </li>
                 </ul>
+            </div>
+
+            <div class="card">
+                <h2>Live-Übersetzung im Kinder- &amp; Familienmodus</h2>
+                <p>Wenn die Übersetzung aktiviert und verwendet wird, verarbeitet unser Server den eingegebenen Text (z. B. Chatnachrichten, Aufgaben, Antworten oder Spracheingaben) und leitet ihn zur Übersetzung an Google Translate weiter. Bei einem Fehler kann MyMemory als Ersatzdienst angefragt werden. Die Anbieter erhalten den Text, Sprachcodes sowie technisch bedingt die IP-Adresse unseres Servers; die IP-Adresse der Nutzer wird nicht direkt an diese Übersetzungsdienste übermittelt. Die Anbieter können Daten nach ihren eigenen Datenschutzbestimmungen verarbeiten; eine Verarbeitung außerhalb des EWR ist möglich. Die Übersetzung kann in der App ausgeschaltet werden.</p>
+                <p>Bei deiner Zustimmung speichern wir außerdem die Version der Datenschutzerklärung und den Zeitpunkt der Zustimmung am Benutzerkonto.</p>
             </div>
 
             <div class="card">
@@ -416,6 +423,7 @@
             <div class="card">
                 <h2>5. Externe Dienste, E-Mail-Verifizierung &amp; Web-Push</h2>
                 <ul>
+                    <li><strong>Live-Übersetzung (Google Translate &amp; MyMemory):</strong> Im Kinder- &amp; Familienmodus werden Texte nur bei aktivierter Übersetzungsfunktion an unseren Server gesendet und von dort zur Übersetzung an <code>translate.googleapis.com</code> (Google Translate) übermittelt. Falls dieser Dienst fehlschlägt, kann der Server den Text an <code>api.mymemory.translated.net</code> (MyMemory) senden. Übermittelt werden der Text und die Sprachcodes; die Dienste erhalten technisch die IP-Adresse unseres Servers. Die Übersetzungspartner verarbeiten Anfragen nach ihren eigenen Datenschutz- und Nutzungsbedingungen und können Daten außerhalb des EWR verarbeiten. Uns liegen keine verlässlichen Angaben zu deren Speicherdauer vor. Schalte die Übersetzung in der App aus, wenn du keine Texte zur Übersetzung übermitteln möchtest.</li>
                     <li><strong>Discord Support &amp; Live-Status:</strong> Sofern du im Cookie-Banner „Alle akzeptieren“ wählst, ruft die App alle 30 Sekunden den Online-Status über <code>api.lanyard.rest</code> ab (Übertragung deiner IP-Adresse an den API-Betreiber). Bei „Nur notwendige Cookies“ findet kein Abruf statt. Beim aktiven Anklicken des Support-Links („Profil öffnen“) verlässt du unsere Seite in Richtung Discord (Discord Inc., USA).</li>
                     <li><strong>Web-Push-Benachrichtigungen (VAPID):</strong> Aktivierst du Benachrichtigungen freiwillig in den Einstellungen (Profil → Einstellungen), werden ein Push-Endpunkt und kryptografische Schlüssel (VAPID) auf unserem Server gespeichert. Die Zustellung erfolgt über den Push-Dienst deines Browsers (z. B. Google FCM, Mozilla Push, Apple APNs). Du kannst Push-Benachrichtigungen jederzeit unter Profil → Einstellungen oder in den Browsereinstellungen widerrufen.</li>
                     <li><strong>E-Mail-Verifizierung &amp; Passwort-Reset (SMTP &amp; DNS/MX-Prüfung):</strong> Bei der Registrierung prüfen wir die E-Mail-Domain per DNS/MX-Abfrage (Blockierung von Wegwerf-Adressen) und senden einen 6-stelligen Bestätigungscode über unseren Mailserver (SMTP) an deine Adresse. Bei Nutzung der Funktion „Passwort vergessen?“ senden wir auf Wunsch einen 6-stelligen Einmal-Code per SMTP (15 Minuten gültig, auf dem Server ausschließlich als SHA-256-Hash gespeichert).</li>
@@ -446,6 +454,8 @@
                 <p>
                     Es findet <strong>keine Übertragung von Konto- oder Spieldaten an Drittanbieter-Cloud-Datenbanken (wie Google Firebase oder AWS)</strong> statt. Sämtliche Datenbank-Inhalte verbleiben unter unserer direkten Kontrolle in der Europäischen Union.
                 </p>
+                <p>Davon zu unterscheiden sind die oben beschriebenen Übersetzungsanfragen: Die dafür eingegebenen Texte werden zur Übersetzung an Google Translate und gegebenenfalls MyMemory übermittelt. Für diese externen Dienste kann eine Verarbeitung außerhalb des EWR nicht ausgeschlossen werden.</p>
+                <p>Davon zu unterscheiden sind die oben beschriebenen Übersetzungsanfragen: Die dafür eingegebenen Texte werden zur Übersetzung an Google Translate und gegebenenfalls MyMemory übermittelt. Für diese externen Dienste kann eine Verarbeitung außerhalb des EWR nicht ausgeschlossen werden.</p>
             </div>
 
             <div class="card">
@@ -513,6 +523,12 @@
                         In the admin panel, moderators see <strong>no IP addresses or IP hashes</strong> — only whether accounts share the same network identifier (“Same IP as …”).
                     </li>
                 </ul>
+            </div>
+
+            <div class="card">
+                <h2>Live Translation in Kids &amp; Family Mode</h2>
+                <p>When translation is enabled and used, our server processes the submitted text (e.g. chat messages, tasks, answers, or voice input) and sends it to Google Translate. If that service fails, MyMemory may be used as a fallback. These providers receive the text, language codes, and, for technical reasons, our server's IP address; a user's IP address is not sent directly to the translation providers. Providers may process data under their own privacy policies, potentially outside the EEA. Translation can be turned off in the app.</p>
+                <p>When you acknowledge the policy, we also store its version and the acknowledgement timestamp on your account.</p>
             </div>
 
             <div class="card">
@@ -651,6 +667,7 @@
             <div class="card">
                 <h2>5. External Services, Email Verification &amp; Web Push</h2>
                 <ul>
+                    <li><strong>Live translation (Google Translate &amp; MyMemory):</strong> In Kids &amp; Family mode, text is sent to our server only when translation is enabled. Our server sends it to <code>translate.googleapis.com</code> (Google Translate) and may send it to <code>api.mymemory.translated.net</code> (MyMemory) if the first service fails. The text and language codes are transmitted; the providers technically receive our server's IP address, not the user's IP address directly. The providers process requests under their own privacy and usage terms and may process data outside the EEA. We do not have reliable information about their retention periods. Turn translation off in the app if you do not want text sent for translation.</li>
                     <li><strong>Discord Support &amp; Live Status:</strong> Only if you choose “Accept all” in the cookie banner, the app queries <code>api.lanyard.rest</code> every 30 seconds (transmitting your IP address to the API operator). If you choose “Necessary cookies only”, no external request is made. Clicking the Discord support link opens Discord (Discord Inc., USA).</li>
                     <li><strong>Web Push Notifications (VAPID):</strong> If you opt in via profile settings, a push endpoint and cryptographic VAPID keys are stored on our server. Delivery uses your browser's push provider (e.g. Google FCM, Mozilla Push, Apple APNs). You can revoke this anytime in settings or browser preferences.</li>
                     <li><strong>Email Verification &amp; Password Reset (SMTP &amp; DNS/MX check):</strong> During registration we verify the email domain via DNS/MX lookup (blocking disposable addresses) and send a 6-digit verification code via our SMTP mail server. When you use “Forgot password?”, we send a 6-digit one-time reset code via SMTP (valid for 15 minutes, stored server-side strictly as a SHA-256 hash).</li>
@@ -678,6 +695,7 @@
                 <p>
                     The entire service (frontend, backend, WebSockets, and SQLite database) is self-hosted on a <strong>dedicated server in Germany</strong> with TLS/HTTPS/WSS encryption. <strong>No account or game data is transferred to external US cloud databases (such as Google Firebase or AWS)</strong>.
                 </p>
+                <p>This does not include translation requests described above: text submitted for translation is sent to Google Translate and, where applicable, MyMemory. Processing by these external services outside the EEA cannot be ruled out.</p>
             </div>
 
             <div class="card">
@@ -730,6 +748,12 @@
                         In het adminpaneel worden <strong>geen IP-adressen of IP-hashes</strong> getoond – moderators zien alleen <em>of</em> accounts dezelfde netwerkidentificatie delen („Zelfde IP als …“).
                     </li>
                 </ul>
+            </div>
+
+            <div class="card">
+                <h2>Livevertaling in de Kinder- en familiemodus</h2>
+                <p>Wanneer vertaling is ingeschakeld en wordt gebruikt, verwerkt onze server de ingevoerde tekst (zoals chatberichten, opdrachten, antwoorden of spraakinput) en stuurt deze naar Google Translate. Als deze dienst niet werkt, kan MyMemory als alternatief worden gebruikt. Deze aanbieders ontvangen de tekst, taalcodes en om technische redenen het IP-adres van onze server; het IP-adres van de gebruiker wordt niet rechtstreeks naar de vertaaldiensten gestuurd. De aanbieders kunnen gegevens verwerken volgens hun eigen privacybeleid, mogelijk buiten de EER. Vertaling kan in de app worden uitgeschakeld.</p>
+                <p>Wanneer je de verklaring bevestigt, slaan we ook de versie en het tijdstip van bevestiging op bij je account.</p>
             </div>
 
             <div class="card">
@@ -865,6 +889,7 @@
             <div class="card">
                 <h2>5. Externe diensten, e-mailverificatie &amp; Web Push</h2>
                 <ul>
+                    <li><strong>Livevertaling (Google Translate &amp; MyMemory):</strong> In de Kinder- en familiemodus wordt tekst alleen naar onze server gestuurd als vertaling is ingeschakeld. Onze server stuurt de tekst naar <code>translate.googleapis.com</code> (Google Translate) en kan de tekst naar <code>api.mymemory.translated.net</code> (MyMemory) sturen als de eerste dienst niet werkt. De tekst en taalcodes worden verstuurd; de aanbieders ontvangen technisch het IP-adres van onze server, niet rechtstreeks het IP-adres van de gebruiker. De aanbieders verwerken verzoeken volgens hun eigen privacy- en gebruiksvoorwaarden en kunnen gegevens buiten de EER verwerken. We hebben geen betrouwbare informatie over hun bewaartermijnen. Schakel vertaling uit in de app als je geen tekst wilt versturen voor vertaling.</li>
                     <li><strong>Discord Support &amp; Live Status:</strong> Alleen als je kiest voor „Alles accepteren“, haalt de app elke 30 seconden de live-status op via <code>api.lanyard.rest</code>. Bij „Alleen noodzakelijke cookies“ wordt geen externe aanvraag gedaan. Als je op de supportlink klikt, ga je naar Discord (Discord Inc., VS).</li>
                     <li><strong>Web Push-meldingen (VAPID):</strong> Na vrijwillige activering in de profielinstellingen worden je push-endpoint en VAPID-sleutels op onze server opgeslagen; bezorging verloopt via de pushdienst van je browser (Google FCM / Mozilla / Apple APNs).</li>
                     <li><strong>E-mailverificatie &amp; wachtwoordreset (SMTP &amp; DNS/MX):</strong> Bij registratie controleren wij het domein via DNS/MX en sturen een 6-cijferige code via onze SMTP-server. Wanneer je „Wachtwoord vergeten?“ gebruikt, sturen wij eenmalig een 6-cijferige resetcode per SMTP (15 minuten geldig, op de server uitsluitend opgeslagen als SHA-256-hash).</li>
@@ -892,6 +917,7 @@
                 <p>
                     De gehele applicatie, SQLite-database en WebSockets draaien met TLS/HTTPS/WSS-versleuteling op een <strong>eigen server in Duitsland</strong>. Er worden geen account- of spelgegevens overgedragen aan Amerikaanse cloudproviders (zoals Firebase of AWS).
                 </p>
+                <p>Dit geldt niet voor de hierboven beschreven vertaalverzoeken: ingevoerde teksten worden voor vertaling naar Google Translate en eventueel MyMemory gestuurd. Verwerking door deze externe diensten buiten de EER kan niet worden uitgesloten.</p>
             </div>
 
             <div class="card">
@@ -922,6 +948,7 @@
             const de = document.getElementById('content-de');
             const en = document.getElementById('content-en');
             const nl = document.getElementById('content-nl');
+            const versionLine = document.getElementById('policy-version-line');
             const bDe = document.getElementById('btn-de');
             const bEn = document.getElementById('btn-en');
             const bNl = document.getElementById('btn-nl');
@@ -939,6 +966,13 @@
                 if (de) de.classList.add('visible');
                 if (bDe) bDe.classList.add('active');
                 document.documentElement.lang = 'de';
+            }
+            if (versionLine) {
+                versionLine.textContent = lang === 'en'
+                    ? 'Version 1.1 · Last updated December 16, 2026'
+                    : lang === 'nl'
+                    ? 'Versie 1.1 · Laatst gewijzigd op 16 december 2026'
+                    : 'Version 1.1 · Zuletzt geändert am 16.12.2026';
             }
             try { localStorage.setItem('wop_legal_lang', lang); } catch (e) {}
             try { if (window.wopCookieConsent) window.wopCookieConsent.updateLang(lang); } catch (e) {}
