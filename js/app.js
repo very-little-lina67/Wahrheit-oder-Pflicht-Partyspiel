@@ -892,7 +892,23 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "💧 15 Sek. In-die-Hose-pinkel-Challenge", desc: "Alle trinken 3 Schlucke, stehen auf, drücken leicht auf den Unterbauch und tun 15 Sekunden so, als würden sie sich gleich vor aller Augen in die Hose pinkeln, weil das Klo besetzt ist – wer lacht: 2 Schlucke (TRINKEN)!" },
                     { title: "🌊 Hose-trocken-Check & Pipi-Wette", desc: "Alle nennen ihre aktuelle Blasenfüllung (0–100 %): Wer über 70 % liegt oder zugibt, dass fast ein Tröpfchen in die Hose ging, muss 20 Sekunden durchhalten ohne aufs Klo zu rennen – Rest: 1 Schluck (TRINKEN)." },
                     { title: "🚿 „Es läuft in die Hose!“-Alarm", desc: "Alle zählen bis 3, kreuzen die Beine, greifen sich erschrocken an die Hose und rufen „Oh nein, ich pinkel mir gleich in die Hose!“ – der Langsamste nimmt 2 Schlucke (TRINKEN)." },
-                    { title: "💦 [TRINKEN] Blasen-Voll-Bis-Zum-Pinkeln", desc: "TRINKEN: Alle nehmen 3 große Schlucke und stellen danach ihren Blasen-Regler bei ⚙️ Status einstellen ehrlich höher – wer sich traut, beschreibt in 1 Satz, wie knapp es vor dem In-die-Hose-pinkeln gerade ist!" }
+                    { title: "💦 [TRINKEN] Blasen-Voll-Bis-Zum-Pinkeln", desc: "TRINKEN: Alle nehmen 3 große Schlucke und stellen danach ihren Blasen-Regler bei ⚙️ Status einstellen ehrlich höher – wer sich traut, beschreibt in 1 Satz, wie knapp es vor dem In-die-Hose-pinkeln gerade ist!" },
+                    { title: "🎤 10 Sek. Akzent-Runde", desc: "Alle sprechen für die nächste ganze Spielrunde mit einem übertriebenen Dialekt oder Akzent (z. B. Bayerisch, Französisch oder Roboter) – wer vergisst: 1 Schluck (TRINKEN)." },
+                    { title: "📱 Letztes-Emoji-Beichte", desc: "Alle posten sofort ihr zuletzt benutztes Emoji unkommentiert in den Live-Chat und erklären in einem Satz, warum es da ist – wer kneift: 2 Schlucke (TRINKEN)." },
+                    { title: "🍻 [TRINKEN] Alphabet-Prost", desc: "TRINKEN: Der Rad-Dreher nennt einen Buchstaben – jeder, dessen Vorname oder Spitzname diesen Buchstaben enthält, trinkt 2 Schlucke!" },
+                    { title: "🙃 20 Sek. Keine-Zähne-Zeigen", desc: "Alle sprechen 20 Sekunden oder lachen über einen Witz, ohne dass man die Zähne sieht (Lippen über die Zähne ziehen) – wer zuerst Zähne zeigt: 1 Schluck (TRINKEN)." },
+                    { title: "🎭 Synchron-Grimasse", desc: "Bei „3!“ ziehen alle gleichzeitig ihre übertriebenste Party-Grimasse und halten sie 5 Sekunden ein – die Person, die zuerst lacht, nimmt 2 Schlucke (TRINKEN)." },
+                    { title: "⏱️ 10-Sekunden-Zeitgefühl-Test", desc: "Alle schließen die Augen, zählen still bis 10 Sekunden und heben die Hand (oder tippen „10!“ im Chat) – wer am weitesten danebenliegt, trinkt 1 Schluck (TRINKEN)." },
+                    { title: "🕺 15 Sek. Unsichtbarer-Hula-Hoop", desc: "Alle stehen auf und kreisen 15 Sekunden lang die Hüften wie bei einem unsichtbaren Hula-Hoop-Reifen – wer aufhört: 2 Schlucke (TRINKEN)." },
+                    { title: "🔥 [TRINKEN] Schwarz-oder-Weiß-Check", desc: "TRINKEN: Alle, die gerade etwas Schwarzes oder Dunkelblaues tragen, stoßen miteinander an und trinken 2 Schlucke – alle anderen nehmen 1 Schluck!" },
+                    { title: "🎶 Refrain-Ohrwurm 10 Sek.", desc: "Jeder summt oder singt 10 Sekunden lang spontan den Refrain seines aktuellen Ohrwurms (oder postet den Songtitel im Chat) – verweigern: 2 Schlucke (TRINKEN)." },
+                    { title: "🤝 2-Wort-Komplimente-Blitz", desc: "Jeder macht seinem nächsten Mitspieler ein blitzschnelles Kompliment aus genau 2 Wörtern (z. B. „Super Ausstrahlung!“) – wer zu lange überlegt: 1 Schluck (TRINKEN)." },
+                    { title: "🪑 Wand-Sitz-Challenge 20 Sek.", desc: "Alle lehnen sich 20 Sekunden an eine Wand in Sitzposition (oder halten tiefe Kniebeuge ohne Wand) – wer vorher hochkommt, nimmt 2 Schlucke (TRINKEN)." },
+                    { title: "📸 Freeze-Selfie-Pose 10 Sek.", desc: "Alle frieren 10 Sekunden lang in ihrer dramatischsten „Album-Cover“-Pose ein, ohne zu blinzeln – wer zuerst wackelt: 1 Schluck (TRINKEN)." },
+                    { title: "🍻 [TRINKEN] Geburtstag-Monat-Toast", desc: "TRINKEN: Alle, die in der ersten Jahreshälfte (Jan–Jun) Geburtstag haben, trinken 2 Schlucke – danach alle aus der zweiten Hälfte (Jul–Dez)!" },
+                    { title: "🤫 1 Runde ohne „Ich“ & „Ja“", desc: "Für die nächste ganze Runde darf niemand die Wörter „Ich“ oder „Ja“ sagen (auch nicht im Chat!) – wer erwischt wird, nimmt 1 Schluck (TRINKEN)." },
+                    { title: "🎲 Schnell-Abstimmung: Wer am ehesten…", desc: "Der Rad-Dreher fragt „Wer würde am ehesten verschlafen?“ (oder eine eigene Frage) – bei 3 zeigen alle auf eine Person. Die gewählte Person trinkt 2 Schlucke (TRINKEN)!" },
+                    { title: "💧 [TRINKEN] Eiswürfel- oder Frischwasser-Boost", desc: "TRINKEN: Alle nehmen 2 große Schlucke Wasser oder ihr Getränk mit beiden Händen gleichzeitig am Glas wie ein Königskelch!" }
                 ],
                 xmasWheelSectors: [
                     { title: "🎄 [TRINKEN] Glühwein-Schluck", desc: "TRINKEN: Alle nehmen einen großen Schluck – wer keinen Glühwein hat, nimmt sein eigenes Getränk." },
@@ -1027,7 +1043,23 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🖐️ Applaus & Status-Check", desc: "Alle klatschen 3× kräftig in die Hände, nehmen 1 kleinen Schluck Wasser oder Saft und prüfen kurz ihre Regler bei ⚙️ Status einstellen!" },
                     { title: "💦 „Ich pinkel mir fast in die Hose!“-Alarm", desc: "Alle zählen bis 3, kneifen blitzschnell die Beine zusammen, halten sich die Hände an den Bauch und rufen lachend „Oh nein, ich pinkel mir gleich in die Hose – schnell aufs Klo!“" },
                     { title: "👖 In-die-Hose-pinkeln-Sketch 10 Sek.", desc: "Alle spielen 10 Sekunden lustiges Theater, als hätten sie gerade vor lauter Lachen ein bisschen in die Hose gepinkelt: erschrocken nach unten schauen, kichern und dann „Zum Glück alles trocken!“ rufen!" },
-                    { title: "💧 Wasser trinken + In-die-Hose-Test", desc: "Alle nehmen 3 Schlucke Wasser oder Saft, hüpfen 5× mit zusammengekniffenen Knien und verraten lachend, ob es sich schon nach „gleich in die Hose pinkeln“ anfühlt!" }
+                    { title: "💧 Wasser trinken + In-die-Hose-Test", desc: "Alle nehmen 3 Schlucke Wasser oder Saft, hüpfen 5× mit zusammengekniffenen Knien und verraten lachend, ob es sich schon nach „gleich in die Hose pinkeln“ anfühlt!" },
+                    { title: "🐼 Panda-Rolle-Stand 15 Sek.", desc: "Alle stellen sich breitbeinig hin, legen die Hände auf den Kopf wie Panda-Ohren und wackeln 15 Sekunden wie ein verschlafener Panda!" },
+                    { title: "🧠 Reim-Blitz-Runde", desc: "Der aktive Spieler nennt ein kurzes Wort (z. B. „Haus“ oder „Ball“) – alle anderen rufen (oder schreiben im Chat) blitzschnell einen passenden Reim!" },
+                    { title: "🛸 Alien-Sprache 15 Sek.", desc: "Alle reden 15 Sekunden lang nur noch in lustiger Fantasie-Alien-Sprache („Blib-blub-zorp!“) und winken dabei mit beiden Händen!" },
+                    { title: "🦀 Krabben-Seitwärts-Gang 10 Sek.", desc: "Alle stehen auf und laufen 10 Sekunden lang seitwärts wie kleine Strand-Krabben mit Scheren-Händen („Knips, knips!“)!" },
+                    { title: "✋ Schnick-Schnack-Schnuck-Blitz", desc: "Alle zählen bis 3 und zeigen gleichzeitig ✊, ✋ oder ✌️ (in der Runde oder direkt im Live-Chat) – alle Scheren jubeln gemeinsam!" },
+                    { title: "📖 3-Wort-Märchen", desc: "Alle erfinden gemeinsam ein kurzes Märchen: Jeder sagt (oder schreibt im Chat) genau 3 Wörter, bis eine lustige Geschichte entsteht!" },
+                    { title: "🧊 Eiswürfel-Zittern 10 Sek.", desc: "Alle tun 10 Sekunden lang so, als stünden sie mitten im Schneesturm, klappern lustig mit den Zähnen und wärmen sich danach mit einer Gruppen-Umarmung (in die Luft)!" },
+                    { title: "🤸 Schulter-Antipp-Balance 15 Sek.", desc: "Alle stehen auf einem Bein und tippen abwechselnd mit der linken und rechten Hand auf die eigenen Schultern, ohne abzusetzen!" },
+                    { title: "🎤 Sportreporter-Runde", desc: "Alle kommentieren 10 Sekunden lang das aktuelle Spiel so aufgeregt wie ein Fußball-Kommentator beim Siegtor!" },
+                    { title: "🐡 Kugelfisch-Backen-Duell 10 Sek.", desc: "Alle pusten 10 Sekunden lang beide Backen so rund auf wie ein Kugelfisch und versuchen dabei, nicht zu prusten!" },
+                    { title: "🧩 Buchstaben-Jagd", desc: "Der Rad-Dreher ruft einen Buchstaben – alle finden in 15 Sekunden einen Gegenstand im Zimmer, der damit beginnt (oder tippen ein Tier mit diesem Anfangsbuchstaben in den Chat)!" },
+                    { title: "🕵️ Geheimagenten-Schleichen 10 Sek.", desc: "Alle schleichen 10 Sekunden lang auf Zehenspitzen durchs Zimmer (oder auf der Stelle) wie Meisterdetektive auf geheimer Mission!" },
+                    { title: "🌊 Wellen-La-Ola", desc: "Alle starten gemeinsam eine riesige Stadion-La-Ola-Welle mit beiden Armen nach oben und rufen „Juhuuu!“!" },
+                    { title: "🧦 Socken- & Schuh-Farbcheck", desc: "Alle schauen auf ihre Füße und schreiben oder rufen, welche Farbe ihre Socken (oder Hausschuhe) gerade haben – gleiche Farben geben sich ein High-Five!" },
+                    { title: "🦉 Nachteulen-Blick 15 Sek.", desc: "Alle machen 15 Sekunden lang riesige Kulleraugen wie eine neugierige Eule und drehen langsam den Kopf nach links und rechts!" },
+                    { title: "🎵 Klatschen-im-Kanon", desc: "Alle zählen „1, 2, 3, LOS!“ und klatschen 10 Sekunden lang genau im Takt eines bekannten Lieds (z. B. „Alle meine Entchen“ oder „Happy Birthday“)!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Kakao- oder Kinderpunsch-Pause", desc: "Alle trinken einen großen Schluck Kakao, warmen Apfelsaft oder Wasser – „Frohe Weihnachten!“" },
@@ -1928,7 +1960,23 @@ appealTitle: "⚖️ File an appeal",
                     { title: "💧 15-Sec Pee-Your-Pants Challenge", desc: "Everyone takes 3 sips, stands up, presses lightly on their lower belly, and acts for 15 seconds like they're about to pee their pants right there because the bathroom is locked – laugh: 2 sips (DRINK)!" },
                     { title: "🌊 Dry-Pants Check & Pee Bet", desc: "Everyone states their real bladder level (0–100%): anyone over 70% or admitting a drop nearly hit their pants must hold out for 20 seconds without running to the bathroom – everyone else: 1 sip (DRINK)." },
                     { title: "🚿 “I'm Peeing My Pants!” Alarm", desc: "Everyone counts to 3, crosses their legs, grabs their pants in shock, and yells “Oh no, I'm about to pee my pants!” – slowest person takes 2 sips (DRINK)." },
-                    { title: "💦 [DRINK] Bladder-About-To-Burst", desc: "DRINK: Everyone takes 3 big sips and honestly raises their bladder slider under ⚙️ Set Status – whoever dares describes in 1 sentence how close they are to peeing their pants right now!" }
+                    { title: "💦 [DRINK] Bladder-About-To-Burst", desc: "DRINK: Everyone takes 3 big sips and honestly raises their bladder slider under ⚙️ Set Status – whoever dares describes in 1 sentence how close they are to peeing their pants right now!" },
+                    { title: "🎤 10-Sec Accent Round", desc: "Everyone speaks with an exaggerated accent or funny voice for the entire next round (e.g. French, cowboy, or robot) – forget and slip up: 1 sip (DRINK)." },
+                    { title: "📱 Last-Emoji Confession", desc: "Everyone drops their most recently used emoji in live chat with zero warning and explains in one sentence why it's there – skip: 2 sips (DRINK)." },
+                    { title: "🍻 [DRINK] Alphabet Cheers", desc: "DRINK: The wheel spinner picks a letter – everyone whose first name or nickname contains that letter takes 2 sips!" },
+                    { title: "🙃 20-Sec No-Teeth Laugh", desc: "Everyone talks or laughs at a joke for 20 seconds without showing any teeth (curl lips over teeth) – first to show teeth: 1 sip (DRINK)." },
+                    { title: "🎭 Sync Silly Face", desc: "On “3!”, everyone pulls their wildest party face at the exact same time and holds it for 5 seconds – first to crack up takes 2 sips (DRINK)." },
+                    { title: "⏱️ 10-Second Inner-Clock Test", desc: "Everyone closes their eyes, silently counts 10 seconds, and raises a hand (or types “10!” in chat) – person farthest off takes 1 sip (DRINK)." },
+                    { title: "🕺 15-Sec Invisible Hula Hoop", desc: "Everyone stands up and spins their hips for 15 seconds like keeping up an invisible hula hoop – stop early: 2 sips (DRINK)." },
+                    { title: "🔥 [DRINK] Dark-Outfit Check", desc: "DRINK: Everyone wearing anything black or dark blue clinks glasses together and takes 2 sips – everyone else takes 1 sip!" },
+                    { title: "🎶 Chorus Earworm 10 sec", desc: "Everyone spontaneously hums or sings 10 seconds of the chorus stuck in their head (or drops the song title in chat) – chicken out: 2 sips (DRINK)." },
+                    { title: "🤝 2-Word Compliment Blitz", desc: "Everyone gives the next player a lightning-fast compliment in exactly 2 words (e.g. “Awesome energy!”) – hesitate too long: 1 sip (DRINK)." },
+                    { title: "🪑 Wall-Sit Challenge 20 sec", desc: "Everyone holds a 20-second wall sit (or deep squat if no wall nearby) – first to stand up takes 2 sips (DRINK)." },
+                    { title: "📸 Album-Cover Freeze 10 sec", desc: "Everyone freezes for 10 seconds in their most dramatic “album cover” pose without blinking – first to wobble: 1 sip (DRINK)." },
+                    { title: "🍻 [DRINK] Birth-Half Toast", desc: "DRINK: Everyone born in the first half of the year (Jan–Jun) takes 2 sips – then everyone born Jul–Dec follows!" },
+                    { title: "🤫 1 Round Without “I” or “Yes”", desc: "For one full round, nobody may say the words “I” or “Yes” (even in live chat!) – caught slipping: 1 sip (DRINK)." },
+                    { title: "🎲 Quick Vote: Most Likely To…", desc: "The spinner asks “Who is most likely to oversleep?” (or makes up a question) – on 3 everyone points! The chosen player takes 2 sips (DRINK)." },
+                    { title: "💧 [DRINK] Royal Goblet Hydration", desc: "DRINK: Everyone takes 2 big sips of water or their drink holding the glass with BOTH hands like a royal chalice!" }
                 ],
                 xmasWheelSectors: [
                     { title: "🎄 [DRINK] Mulled-wine sip", desc: "DRINK: Everyone takes a big sip – if you have no mulled wine, use your own drink." },
@@ -2063,7 +2111,23 @@ appealTitle: "⚖️ File an appeal",
                     { title: "🖐️ Group Clap & Status Check", desc: "Everyone gives 3 big claps, takes 1 small sip of water or juice, and checks their sliders under ⚙️ Set Status!" },
                     { title: "💦 “Almost Peeing My Pants!” Alarm", desc: "Everyone counts to 3, squeezes their legs together fast, holds their belly, and laughs yelling “Oh no, I’m about to pee my pants – quick to the bathroom!”" },
                     { title: "👖 Pee-My-Pants Comedy Sketch 10 sec", desc: "Everyone acts out a funny 10-second comedy bit like they laughed so hard they peed their pants a tiny bit: look down shocked, giggle, then yell “Good thing I'm all dry!”" },
-                    { title: "💧 Sip Water + Pee-Pants Test", desc: "Everyone takes 3 sips of water or juice, does 5 hops with knees squeezed tight, and laughs sharing whether it already feels like “about to pee my pants”!" }
+                    { title: "💧 Sip Water + Pee-Pants Test", desc: "Everyone takes 3 sips of water or juice, does 5 hops with knees squeezed tight, and laughs sharing whether it already feels like “about to pee my pants”!" },
+                    { title: "🐼 Sleepy Panda Waddle 15 sec", desc: "Everyone stands with feet wide, puts hands on their head like panda ears, and waddles gently like a sleepy panda for 15 seconds!" },
+                    { title: "🧠 Rhyme-Time Lightning", desc: "The active player says one short word (like “cat” or “ball”) – everyone else shouts (or types in chat) a rhyming word as fast as possible!" },
+                    { title: "🛸 Alien Language 15 sec", desc: "Everyone speaks only in goofy space-alien gibberish (“Bleep-blorp-zorp!”) for 15 seconds while waving both hands!" },
+                    { title: "🦀 Beach Crab Side-Walk 10 sec", desc: "Everyone stands up and walks sideways in place for 10 seconds like little beach crabs snapping pincer hands (“Snip, snip!”)!" },
+                    { title: "✋ Rock-Paper-Scissors Blitz", desc: "Everyone counts to 3 and throws ✊, ✋, or ✌️ at the same time (in person or in live chat) – everyone who picked scissors cheers together!" },
+                    { title: "📖 3-Word Fairy Tale", desc: "Everyone builds one mini story together: each player says (or posts in chat) exactly 3 words until a hilarious tale is born!" },
+                    { title: "🧊 Snowstorm Shiver 10 sec", desc: "Everyone pretends for 10 seconds they're shivering in a snowy blizzard with chattering teeth, then gives the air a big warm group hug!" },
+                    { title: "🤸 Shoulder-Tap Balance 15 sec", desc: "Everyone balances on one foot and alternates tapping left and right shoulders without putting their raised foot down!" },
+                    { title: "🎤 Sports Announcer Mode", desc: "Everyone narrates the current game for 10 seconds as excitedly as a championship announcer calling a last-second goal!" },
+                    { title: "🎈 Pufferfish Cheek Contest 10 sec", desc: "Everyone puffs both cheeks out as big as a pufferfish for 10 seconds while trying not to burst out laughing!" },
+                    { title: "🧩 Letter Scavenger Hunt", desc: "The spinner calls out a letter – everyone has 15 seconds to spot an item starting with that letter (or type an animal starting with it in chat)!" },
+                    { title: "🕵️ Secret Agent Sneak 10 sec", desc: "Everyone tiptoes silently around their spot for 10 seconds like master detectives on a top-secret mission!" },
+                    { title: "🌊 Stadium La-Ola Wave", desc: "Everyone launches a giant stadium wave together throwing both arms up high and cheering “Woohoo!”!" },
+                    { title: "🧦 Sock & Slipper Color Check", desc: "Everyone peeks at their feet and calls out or types what color socks (or slippers) they're wearing – matching colors share a virtual high-five!" },
+                    { title: "🦉 Curious Night-Owl Stare 15 sec", desc: "Everyone opens their eyes super wide like a curious owl for 15 seconds and slowly turns their head left and right!" },
+                    { title: "🎵 Group Rhythm Clap", desc: "Everyone counts “1, 2, 3, GO!” and claps along together for 10 seconds to the beat of a classic tune like “Happy Birthday”!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Hot cocoa or apple cider break", desc: "Everyone takes a big sip of hot cocoa, apple juice, or water – “Merry Christmas!”" },
@@ -2973,7 +3037,23 @@ appealTitle: "⚖️ Bezwaar indienen",
                     {"title":"💧 15 Sec. In-je-broek-plas-challenge","desc":"Iedereen neemt 3 slokken, staat op, drukt zacht op de onderbuik en doet 15 seconden alsof hij/zij zo meteen in zijn/haar broek plast omdat de wc op slot zit – wie lacht: 2 slokken (DRINKEN)!"},
                     {"title":"🌊 Droge-broek-check & Plas-weddenschap","desc":"Iedereen noemt zijn/haar echte blaasniveau (0–100%): wie boven 70% zit of toegeeft dat er bijna een druppeltje in de broek ging, moet het 20 seconden ophouden zonder naar de wc te rennen – rest: 1 slok (DRINKEN)."},
                     {"title":"🚿 „Het loopt in mijn broek!“-alarm","desc":"Iedereen telt tot 3, kruist de benen, grijpt geschrokken naar zijn/haar broek en roept „Oh nee, ik plas zo in mijn broek!“ – de langzaamste neemt 2 slokken (DRINKEN)."},
-                    {"title":"💦 [DRINKEN] Blaas-op-knappen","desc":"DRINKEN: Iedereen neemt 3 grote slokken en zet daarna de blaasschuif bij ⚙️ Status instellen eerlijk hoger – wie durft beschrijft in 1 zin hoe dicht hij/zij nu bij in de broek plassen zit!"}
+                    {"title":"💦 [DRINKEN] Blaas-op-knappen","desc":"DRINKEN: Iedereen neemt 3 grote slokken en zet daarna de blaasschuif bij ⚙️ Status instellen eerlijk hoger – wie durft beschrijft in 1 zin hoe dicht hij/zij nu bij in de broek plassen zit!"},
+                    {"title":"🎤 10 Sec. Accent-ronde","desc":"Iedereen praat de hele volgende spelronde met een overdreven dialect of gek stemmetje (bijv. Frans, cowboy of robot) – vergeten: 1 slok (DRINKEN)."},
+                    {"title":"📱 Laatste-emoji-biecht","desc":"Iedereen stuurt meteen zijn/haar laatst gebruikte emoji in de livechat en legt in één zin uit waarom die daar staat – weigeren: 2 slokken (DRINKEN)."},
+                    {"title":"🍻 [DRINKEN] Alfabet-proost","desc":"DRINKEN: De draaier noemt een letter – iedereen bij wie die letter in de voornaam of bijnaam zit neemt 2 slokken!"},
+                    {"title":"🙃 20 Sec. Zonder-tanden-lachen","desc":"Iedereen praat of lacht 20 seconden zonder dat iemand tanden ziet (lippen over de tanden) – wie eerst tanden laat zien: 1 slok (DRINKEN)."},
+                    {"title":"🎭 Synchroon-bekkentrekken","desc":"Op „3!“ trekt iedereen tegelijk zijn gekste feestgezicht en houdt dat 5 seconden vast – wie het eerst lacht neemt 2 slokken (DRINKEN)."},
+                    {"title":"⏱️ 10-Seconden-gevoelstest","desc":"Iedereen sluit de ogen, telt stil tot 10 seconden en steekt een hand op (of typt „10!“ in de chat) – wie er het verst naast zit neemt 1 slok (DRINKEN)."},
+                    {"title":"🕺 15 Sec. Onzichtbare hoelahoep","desc":"Iedereen staat op en draait 15 seconden met de heupen alsof hij/zij een onzichtbare hoelahoep hooghoudt – eerder stoppen: 2 slokken (DRINKEN)."},
+                    {"title":"🔥 [DRINKEN] Donkere-outfit-check","desc":"DRINKEN: Iedereen die nu iets zwarts of donkerblauws draagt proost samen en neemt 2 slokken – de rest neemt 1 slok!"},
+                    {"title":"🎶 Refrein-oorwurm 10 sec.","desc":"Iedereen neuriet of zingt 10 seconden spontaan het refrein van een liedje dat in zijn hoofd zit (of zet de titel in de chat) – weigeren: 2 slokken (DRINKEN)."},
+                    {"title":"🤝 2-Woorden-complimentenflits","desc":"Iedereen geeft de volgende speler razendsnel een compliment in precies 2 woorden (bijv. „Top energie!“) – te lang twijfelen: 1 slok (DRINKEN)."},
+                    {"title":"🪑 Muurzit-challenge 20 sec.","desc":"Iedereen doet 20 seconden een muurzit (of blijft 20 seconden in een diepe squat zitten) – wie eerder stopt neemt 2 slokken (DRINKEN)."},
+                    {"title":"📸 Albumcover-freeze 10 sec.","desc":"Iedereen bevriest 10 seconden in zijn meest dramatische ‘albumcover’-pose zonder te knipperen – wie eerst wiebelt: 1 slok (DRINKEN)."},
+                    {"title":"🍻 [DRINKEN] Verjaardag-helft-proost","desc":"DRINKEN: Iedereen die in de eerste helft van het jaar (jan–jun) jarig is neemt 2 slokken – daarna iedereen uit jul–dec!"},
+                    {"title":"🤫 1 Ronde zonder „Ik“ & „Ja“","desc":"De komende hele ronde mag niemand de woorden „Ik“ of „Ja“ gebruiken (ook niet in de chat!) – betrapt: 1 slok (DRINKEN)."},
+                    {"title":"🎲 Snelle stemming: Wie het eerst…","desc":"De draaier vraagt „Wie verslaapt zich het snelst?“ (of verzint een vraag) – op 3 wijst iedereen! De gekozen speler neemt 2 slokken (DRINKEN)."},
+                    {"title":"💧 [DRINKEN] Koninklijke beker-slok","desc":"DRINKEN: Iedereen neemt 2 grote slokken water of zijn drankje terwijl hij/zij het glas met BEIDE handen tegelijk vasthoudt als een gouden kelk!"}
                 ],
                 xmasWheelSectors: [
                     {"title":"🎄 [DRINKEN] Glühwein-slok","desc":"DRINKEN: Iedereen neemt een grote slok – wie geen glühwein heeft, neemt zijn eigen drankje."},
@@ -3112,7 +3192,23 @@ appealTitle: "⚖️ Bezwaar indienen",
                     { title: "🖐️ Groepsapplaus & status-check", desc: "Iedereen klapt 3× stevig in de handen, neemt 1 klein slokje water of sap en checkt even zijn/haar schuiven bij ⚙️ Status instellen!" },
                     { title: "💦 „Ik plas bijna in mijn broek!“-alarm", desc: "Iedereen telt tot 3, knijpt razendsnel de benen bij elkaar, houdt zijn buik vast en roept lachend „Oh nee, ik plas zo in mijn broek – snel naar de wc!“" },
                     { title: "👖 In-je-broek-plas-sketch 10 sec.", desc: "Iedereen speelt 10 seconden grappig toneel alsof hij/zij van het lachen een klein beetje in de broek heeft geplast: geschrokken omlaag kijken, giechelen en daarna roepen „Gelukkig alles droog!“" },
-                    { title: "💧 Water drinken + In-je-broek-test", desc: "Iedereen neemt 3 slokken water of sap, huppelt 5× met geknepen knieën en vertelt lachend of het al voelt als „bijna in je broek plassen“!" }
+                    { title: "💧 Water drinken + In-je-broek-test", desc: "Iedereen neemt 3 slokken water of sap, huppelt 5× met geknepen knieën en vertelt lachend of het al voelt als „bijna in je broek plassen“!" },
+                    { title: "🐼 Slaperige panda-waggel 15 sec.", desc: "Iedereen gaat breed staan, legt de handen op het hoofd als panda-oortjes en wiebelt 15 seconden lang als een slaperige panda!" },
+                    { title: "🧠 Rijm-bliksemronde", desc: "De actieve speler noemt één kort woord (bijv. „huis“ of „bal“) – iedereen roept (of typt in de chat) zo snel mogelijk een rijmwoord!" },
+                    { title: "🛸 Alien-taal 15 sec.", desc: "Iedereen praat 15 seconden lang alleen nog maar in grappige buitenaardse fantasietaal („Bliep-bloep-zorp!“) en zwaait met beide handen!" },
+                    { title: "🦀 Krabben-zijstap 10 sec.", desc: "Iedereen staat op en loopt 10 seconden zijwaarts op zijn plek als een strandkrab met scharen („Knip, knip!“)!" },
+                    { title: "✋ Steen-papier-schaar-flits", desc: "Iedereen telt tot 3 en laat tegelijk ✊, ✋ of ✌️ zien (aan tafel of in de livechat) – iedereen met schaar juicht samen!" },
+                    { title: "📖 3-Woorden-sprookje", desc: "Iedereen verzint samen één kort sprookje: om de beurt zegt (of typt in de chat) iedereen precies 3 woorden tot er een gek verhaal ontstaat!" },
+                    { title: "🧊 Sneeuwstorm-bibber 10 sec.", desc: "Iedereen doet 10 seconden alsof hij/zij bibbert in een sneeuwstorm met klapperende tanden en geeft daarna een dikke lucht-groepsknuffel!" },
+                    { title: "🤸 Schoudertik-balans 15 sec.", desc: "Iedereen staat op één been en tikt om en om met de linker- en rechterhand op de eigen schouders zonder een voet neer te zetten!" },
+                    { title: "🎤 Sportcommentator-ronde", desc: "Iedereen geeft 10 seconden lang enthousiast commentaar op het spel alsof er net in de laatste seconde is gescoord!" },
+                    { title: "🎈 Kogelvis-wangen-duel 10 sec.", desc: "Iedereen blaast 10 seconden lang beide wangen zo bol op als een kogelvis zonder in lachen uit te barsten!" },
+                    { title: "🧩 Letter-speurtocht", desc: "De draaier roept een letter – iedereen vindt binnen 15 seconden iets in de kamer met die beginletter (of typt een dier met die letter in de chat)!" },
+                    { title: "🕵️ Geheimagent-sluip 10 sec.", desc: "Iedereen sluipt 10 seconden lang op zijn tenen rond zijn plek als een meesterdetective op een geheime missie!" },
+                    { title: "🌊 Stadion-La-Ola", desc: "Iedereen maakt samen een enorme stadion-wave door beide armen hoog de lucht in te gooien en „Joehoe!“ te roepen!" },
+                    { title: "🧦 Sokken- & sloffen-kleurcheck", desc: "Iedereen kijkt naar zijn voeten en roept of typt welke kleur sokken (of sloffen) hij/zij draagt – dezelfde kleuren geven een virtuele high-five!" },
+                    { title: "🦉 Nieuwsgierige uil-blik 15 sec.", desc: "Iedereen zet 15 seconden lang supergrote uilenogen op en draait langzaam zijn hoofd naar links en rechts!" },
+                    { title: "🎵 Groepsritme-klappen", desc: "Iedereen telt „1, 2, 3, START!“ en klapt 10 seconden samen op het ritme van een bekend liedje zoals „Lang zal ze leven“!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Warme choco- of appelsap-pauze", desc: "Iedereen neemt een grote slok warme chocomel, appelsap of water – „Vrolijk kerstfeest!“" },
@@ -4099,7 +4195,24 @@ appealTitle: "⚖️ Bezwaar indienen",
             const submitAnsBtn = document.getElementById("ui-submit-answer-btn"); if (submitAnsBtn) submitAnsBtn.innerText = t.submitAnswerBtn;
             const dareDoneBtn = document.getElementById("ui-dare-done-btn"); if (dareDoneBtn) dareDoneBtn.innerText = t.dareDoneBtn;
             const doneHead = document.getElementById("ui-done-head"); if (doneHead) doneHead.innerText = t.doneHead;
-            const nextTurnBtn = document.getElementById("next-turn-btn"); if (nextTurnBtn) nextTurnBtn.innerText = t.nextTurnBtn;
+            const nextTurnBtn = document.getElementById("next-turn-btn");
+            if (nextTurnBtn) {
+                if (isSpectator) {
+                    nextTurnBtn.innerText = currentLang === "de" ? "👁️ [Zuschauer]" : currentLang === "nl" ? "👁️ [Toeschouwer]" : "👁️ [Spectator]";
+                } else if (currentSharedResult) {
+                    const hasUnvotedTurn = getNextControllableUnvotedName(nextTurnVotedPlayers);
+                    if (!hasUnvotedTurn) {
+                        const isSelfTarget = canControlPlayer(currentSharedResult.targetPlayer);
+                        nextTurnBtn.innerText = isSelfTarget
+                            ? (currentLang === "de" ? "✅ Erledigt (Warte auf Mitspieler…)" : currentLang === "nl" ? "✅ Klaar (Wachten op spelers…)" : "✅ Done (Waiting for players…)")
+                            : (currentLang === "de" ? "✅ Bestätigt" : currentLang === "nl" ? "✅ Bevestigd" : "✅ Confirmed");
+                    } else {
+                        nextTurnBtn.innerText = t.nextTurnBtn;
+                    }
+                } else {
+                    nextTurnBtn.innerText = t.nextTurnBtn;
+                }
+            }
             const waitOther = document.getElementById("ui-waiting-other"); if (waitOther) waitOther.innerText = t.waitingOther;
 
             // Rad / Chat / Notfall
@@ -5096,6 +5209,9 @@ let truthCount = 0;
                     currentPlayerIndex: Number(currentPlayerIndex) || 0,
                     pendingChoice: pendingChoice || "",
                     currentTaskText: currentTaskText || "",
+                    currentTaskTranslations: currentTaskTranslations || null,
+                    currentTaskDetectedLang: currentTaskDetectedLang || "",
+                    currentTaskOriginalText: currentTaskOriginalText || "",
                     currentTaskCreator: currentTaskCreator || "",
                     currentRotation: Number(currentRotation) || 0,
                     nextTurnVotedPlayers: Array.isArray(nextTurnVotedPlayers) ? nextTurnVotedPlayers : [],
@@ -5107,6 +5223,8 @@ let truthCount = 0;
                     lastCreatorForTarget: (lastCreatorForTarget && typeof lastCreatorForTarget === "object") ? lastCreatorForTarget : {},
                     lastCreatorByTargetAndChoice: (lastCreatorByTargetAndChoice && typeof lastCreatorByTargetAndChoice === "object") ? lastCreatorByTargetAndChoice : {},
                     creatorCounts: (creatorCounts && typeof creatorCounts === "object") ? creatorCounts : {},
+                    recentWheelSectors: Array.isArray(recentWheelSectors) ? recentWheelSectors : [],
+                    lastWheelSectorIdx: Number.isInteger(lastWheelSectorIdx) ? lastWheelSectorIdx : -1,
                     sessionPlaySeconds: accruedSec,
                     savedAt: Date.now()
                 };
@@ -5153,6 +5271,8 @@ let truthCount = 0;
             lastCreatorForTarget = (data.lastCreatorForTarget && typeof data.lastCreatorForTarget === "object") ? data.lastCreatorForTarget : {};
             lastCreatorByTargetAndChoice = (data.lastCreatorByTargetAndChoice && typeof data.lastCreatorByTargetAndChoice === "object") ? data.lastCreatorByTargetAndChoice : {};
             creatorCounts = (data.creatorCounts && typeof data.creatorCounts === "object") ? data.creatorCounts : {};
+            recentWheelSectors = Array.isArray(data.recentWheelSectors) ? data.recentWheelSectors : [];
+            lastWheelSectorIdx = Number.isInteger(data.lastWheelSectorIdx) ? data.lastWheelSectorIdx : -1;
             if (Number(data.sessionPlaySeconds) > 0) {
                 sessionPlaySeconds = Number(data.sessionPlaySeconds);
             }
@@ -5163,7 +5283,7 @@ let truthCount = 0;
             } catch (_) {}
             try { restoreLobbyChat(OFFLINE_LOBBY_CODE); } catch (_) {}
 
-            applyLobbyState(data);
+            applyGameStateFromFirebase(data);
             if (!data.gameStarted) {
                 updatePlayerList(true);
             }
@@ -5226,6 +5346,8 @@ let truthCount = 0;
             lastCreatorForTarget = {};
             lastCreatorByTargetAndChoice = {};
             creatorCounts = {};
+            recentWheelSectors = [];
+            lastWheelSectorIdx = -1;
 
             showLobbyUI(OFFLINE_LOBBY_CODE, false, { skipCreateEmit: true });
             updatePlayerList(true);
@@ -7349,6 +7471,7 @@ let truthCount = 0;
                 }
             }
             await saveUserDataToCloud();
+            updateHUD();
             updateProfileModal();
         }
 
@@ -15302,6 +15425,8 @@ function openAdminApplyModal() {
         let lastCreatorForTarget = {};
         let lastCreatorByTargetAndChoice = {};
         let creatorCounts = {};
+        let recentWheelSectors = [];
+        let lastWheelSectorIdx = -1;
 
         let taskCompleted = false;
         let activeLobbyCode = "";
@@ -15781,6 +15906,8 @@ function openAdminApplyModal() {
                 lastCreatorForTarget: (lastCreatorForTarget && typeof lastCreatorForTarget === 'object') ? lastCreatorForTarget : {},
                 lastCreatorByTargetAndChoice: (lastCreatorByTargetAndChoice && typeof lastCreatorByTargetAndChoice === 'object') ? lastCreatorByTargetAndChoice : {},
                 creatorCounts: (creatorCounts && typeof creatorCounts === 'object') ? creatorCounts : {},
+                recentWheelSectors: Array.isArray(recentWheelSectors) ? recentWheelSectors : [],
+                lastWheelSectorIdx: Number.isInteger(lastWheelSectorIdx) ? lastWheelSectorIdx : -1,
                 updatedAt: Date.now()
             };
         }
@@ -15898,6 +16025,12 @@ function openAdminApplyModal() {
             }
             if (data.creatorCounts && typeof data.creatorCounts === 'object') {
                 creatorCounts = data.creatorCounts;
+            }
+            if (Array.isArray(data.recentWheelSectors)) {
+                recentWheelSectors = data.recentWheelSectors;
+            }
+            if (Number.isInteger(data.lastWheelSectorIdx)) {
+                lastWheelSectorIdx = data.lastWheelSectorIdx;
             }
             if (Array.isArray(data.chatMessages) && data.chatMessages.length) {
                 try { mergeIncomingLobbyChatHistory(activeLobbyCode, data.chatMessages); } catch (_) {}
@@ -17016,6 +17149,8 @@ function resetSessionStats() {
             lastCreatorForTarget = {};
             lastCreatorByTargetAndChoice = {};
             creatorCounts = {};
+            recentWheelSectors = [];
+            lastWheelSectorIdx = -1;
             lastSavedStateHash = "";
             _lastPlayerListKey = "";
             _lastPlayerStatusKey = "";
@@ -17769,6 +17904,8 @@ function resetSessionStats() {
             lastCreatorForTarget = {};
             lastCreatorByTargetAndChoice = {};
             creatorCounts = {};
+            recentWheelSectors = [];
+            lastWheelSectorIdx = -1;
             // Wichtig: Zug-Zustand leeren – sonst bleibt pendingChoice/Creator vom letzten Spiel
             // und alle hängen sofort in „Warte auf Aufgabe…“
             pendingChoice = "";
@@ -19008,6 +19145,73 @@ function resetSessionStats() {
             return sectors[0] || { title: "", desc: "" };
         }
 
+        const WHEEL_RECENT_LS_KEY = "wop_recent_wheel_v1";
+        function getDeviceRecentWheelHistory(modeKey, maxLen) {
+            try {
+                const raw = localStorage.getItem(WHEEL_RECENT_LS_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                const arr = Array.isArray(parsed[modeKey]) ? parsed[modeKey] : [];
+                return arr.filter(n => Number.isInteger(n) && n >= 0 && n < maxLen);
+            } catch (_) {
+                return [];
+            }
+        }
+        function recordWheelSectorHistory(idx, totalLen) {
+            if (!Number.isInteger(idx) || idx < 0 || idx >= totalLen) return;
+            lastWheelSectorIdx = idx;
+            if (!Array.isArray(recentWheelSectors)) recentWheelSectors = [];
+            recentWheelSectors = recentWheelSectors.filter(n => Number.isInteger(n) && n >= 0 && n < totalLen && n !== idx);
+            recentWheelSectors.push(idx);
+            const modeKey = isKidsMode() ? "kids" : "party";
+            try {
+                const raw = localStorage.getItem(WHEEL_RECENT_LS_KEY);
+                const parsed = (raw && typeof JSON.parse(raw) === "object") ? JSON.parse(raw) : {};
+                const prev = Array.isArray(parsed[modeKey]) ? parsed[modeKey] : [];
+                const next = prev.filter(n => Number.isInteger(n) && n >= 0 && n < totalLen && n !== idx);
+                next.push(idx);
+                const keepLimit = Math.min(35, Math.max(10, Math.floor(totalLen * 0.5)));
+                while (next.length > keepLimit) next.shift();
+                parsed[modeKey] = next;
+                localStorage.setItem(WHEEL_RECENT_LS_KEY, JSON.stringify(parsed));
+            } catch (_) {}
+        }
+        function pickNextWheelSectorIndex(sectors) {
+            const total = Array.isArray(sectors) ? sectors.length : 0;
+            if (total <= 1) return 0;
+            const modeKey = isKidsMode() ? "kids" : "party";
+            const usedInLobby = new Set(
+                (Array.isArray(recentWheelSectors) ? recentWheelSectors : [])
+                    .filter(n => Number.isInteger(n) && n >= 0 && n < total)
+            );
+            const allIndices = Array.from({ length: total }, (_, i) => i);
+            let candidates = allIndices.filter(i => !usedInLobby.has(i));
+
+            // Wenn alle Rad-Aufgaben einmal dran waren, Zyklus sauber zurücksetzen,
+            // aber niemals sofort dieselbe oder gerade erst gespielte Aufgabe erneut ziehen
+            if (!candidates.length) {
+                recentWheelSectors = [];
+                const deviceRecent = getDeviceRecentWheelHistory(modeKey, total);
+                const coolDownSet = new Set(deviceRecent.slice(-Math.min(12, Math.floor(total / 3))));
+                if (Number.isInteger(lastWheelSectorIdx) && lastWheelSectorIdx >= 0) {
+                    coolDownSet.add(lastWheelSectorIdx);
+                }
+                candidates = allIndices.filter(i => !coolDownSet.has(i));
+                if (!candidates.length) {
+                    candidates = allIndices.filter(i => i !== lastWheelSectorIdx);
+                }
+            } else if (usedInLobby.size < 10) {
+                // Zu Beginn einer neuen Lobby zusätzlich kürzlich auf diesem Gerät gespielte Sektoren meiden
+                const deviceRecentSet = new Set(getDeviceRecentWheelHistory(modeKey, total));
+                const freshCandidates = candidates.filter(i => !deviceRecentSet.has(i) && i !== lastWheelSectorIdx);
+                if (freshCandidates.length > 0) {
+                    candidates = freshCandidates;
+                }
+            }
+
+            if (!candidates.length) candidates = allIndices;
+            return candidates[Math.floor(Math.random() * candidates.length)];
+        }
+
         function spinWheel() {
             if (isSpectator) return;
             window.__wheelSpinScheduled = false;
@@ -19019,13 +19223,18 @@ function resetSessionStats() {
             }
 
             let sectors = getActiveWheelSectors();
-            let idx = Math.floor(Math.random() * sectors.length);
+            let idx = pickNextWheelSectorIndex(sectors);
+            recordWheelSectorHistory(idx, sectors.length);
             currentRotation += 1800 + (idx * (360 / sectors.length));
             sendData({ type: 'SPIN_WHEEL', sector: idx, rotation: currentRotation });
         }
 
         function runWheelAnimation(sectorIndex, rotationVal) {
             window.__wheelSpinScheduled = false;
+            try {
+                const sectors = getActiveWheelSectors();
+                recordWheelSectorHistory(Number(sectorIndex), sectors.length);
+            } catch (_) {}
             const spinLobbyCode = activeLobbyCode;
             const wt = translations[currentLang] || translations.de;
             const spinBtn = document.getElementById("spin-btn");

@@ -291,6 +291,8 @@
 
     const RAW_KIDS_BLOCKED_WHOLE_WORDS = [
         "saufen", "drunk", "dronken", "shot", "shots", "promille", "kater",
+        "bier", "beer", "wein", "wine", "vodka", "wodka", "schnaps", "sekt",
+        "prosecco", "champagner", "whisky", "whiskey", "tequila", "likör", "rum", "gin",
         "sex", "sexy", "sexier", "sexiest", "geil", "geile", "geiler", "geiles", "porn",
         "nackt", "nackte", "nackten", "naked", "naakt", "nude", "nudes",
         "brust", "brüste", "boobs", "titten", "penis", "penisse", "vagina", "vaginas",
