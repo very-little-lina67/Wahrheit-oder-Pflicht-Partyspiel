@@ -886,7 +886,13 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🔥 Party-Beichte in 1 Satz", desc: "Jeder sagt laut (oder schreibt in den Live-Chat), was heute Abend bisher am lustigsten oder peinlichsten war – wer kneift, nimmt 2 Schlucke (TRINKEN)." },
                     { title: "🥂 [TRINKEN] Reaktions-Check", desc: "TRINKEN: Alle schicken gleichzeitig ein 👍 in den Live-Chat (oder legen den Daumen auf den Tisch) – wer als Letzter reagiert, nimmt 2 Schlucke!" },
                     { title: "🐧 10 Sek. Klotür-Panik-Sprint", desc: "Alle stehen auf und tun 10 Sekunden lang auf der Stelle so, als müssten sie extrem dringend pinkeln und die Klotür wäre abgeschlossen – danach 1 Schluck (TRINKEN)." },
-                    { title: "💧 [TRINKEN] Wasser-Rettungsglas", desc: "TRINKEN: Alle nehmen gemeinsam 3 große Schlucke pures Wasser (oder alkoholfrei), damit jeder fit und wach für die nächste Runde bleibt!" }
+                    { title: "💧 [TRINKEN] Wasser-Rettungsglas", desc: "TRINKEN: Alle nehmen gemeinsam 3 große Schlucke pures Wasser (oder alkoholfrei), damit jeder fit und wach für die nächste Runde bleibt!" },
+                    { title: "💦 In die Hose pinkeln (Tröpfchen-Check)", desc: "Alle trinken 2 große Schlucke, kneifen 10 Sekunden die Beine zusammen und tun so, als hätten sie sich gerade fast (oder ein kleines bisschen) in die Hose gepinkelt – wer am überzeugendsten schaut oder wirklich muss, gibt’s ehrlich zu oder trinkt 2 Schlucke (TRINKEN)!" },
+                    { title: "👖 Hose-nass-Beichte", desc: "Jeder verrät ehrlich, wann er sich zuletzt fast oder tatsächlich in die Hose gepinkelt hat (z. B. vor Lachen, beim Trinken oder auf dem Heimweg) – wer kneift, trinkt 3 Schlucke (TRINKEN)." },
+                    { title: "💧 15 Sek. In-die-Hose-pinkel-Challenge", desc: "Alle trinken 3 Schlucke, stehen auf, drücken leicht auf den Unterbauch und tun 15 Sekunden so, als würden sie sich gleich vor aller Augen in die Hose pinkeln, weil das Klo besetzt ist – wer lacht: 2 Schlucke (TRINKEN)!" },
+                    { title: "🌊 Hose-trocken-Check & Pipi-Wette", desc: "Alle nennen ihre aktuelle Blasenfüllung (0–100 %): Wer über 70 % liegt oder zugibt, dass fast ein Tröpfchen in die Hose ging, muss 20 Sekunden durchhalten ohne aufs Klo zu rennen – Rest: 1 Schluck (TRINKEN)." },
+                    { title: "🚿 „Es läuft in die Hose!“-Alarm", desc: "Alle zählen bis 3, kreuzen die Beine, greifen sich erschrocken an die Hose und rufen „Oh nein, ich pinkel mir gleich in die Hose!“ – der Langsamste nimmt 2 Schlucke (TRINKEN)." },
+                    { title: "💦 [TRINKEN] Blasen-Voll-Bis-Zum-Pinkeln", desc: "TRINKEN: Alle nehmen 3 große Schlucke und stellen danach ihren Blasen-Regler bei ⚙️ Status einstellen ehrlich höher – wer sich traut, beschreibt in 1 Satz, wie knapp es vor dem In-die-Hose-pinkeln gerade ist!" }
                 ],
                 xmasWheelSectors: [
                     { title: "🎄 [TRINKEN] Glühwein-Schluck", desc: "TRINKEN: Alle nehmen einen großen Schluck – wer keinen Glühwein hat, nimmt sein eigenes Getränk." },
@@ -1018,7 +1024,10 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🚶‍♂️ Pinguin-Wackel-Runde 10 Sek.", desc: "Alle stehen auf, watscheln 10 Sekunden lang mit gekreuzten oder eng zusammenstehenden Beinen auf der Stelle und setzen sich lachend wieder hin!" },
                     { title: "💬 Lieblings-Getränk im Chat", desc: "Alle schicken sofort ein Emoji (💧 Wasser, 🧃 Saft, ☕ Kakao) in den Live-Chat und verraten dazu, wie viele Gläser sie heute schon getrunken haben!" },
                     { title: "🦸 Superhelden-Toiletten-Sprint", desc: "Auf „Los!“ tun alle 5 Sekunden lang in Zeitlupe so, als würden sie als Superheld durch die Luft zur Toilette fliegen, und rufen am Ziel „Gerettet!“!" },
-                    { title: "🖐️ Applaus & Status-Check", desc: "Alle klatschen 3× kräftig in die Hände, nehmen 1 kleinen Schluck Wasser oder Saft und prüfen kurz ihre Regler bei ⚙️ Status einstellen!" }
+                    { title: "🖐️ Applaus & Status-Check", desc: "Alle klatschen 3× kräftig in die Hände, nehmen 1 kleinen Schluck Wasser oder Saft und prüfen kurz ihre Regler bei ⚙️ Status einstellen!" },
+                    { title: "💦 „Ich pinkel mir fast in die Hose!“-Alarm", desc: "Alle zählen bis 3, kneifen blitzschnell die Beine zusammen, halten sich die Hände an den Bauch und rufen lachend „Oh nein, ich pinkel mir gleich in die Hose – schnell aufs Klo!“" },
+                    { title: "👖 In-die-Hose-pinkeln-Sketch 10 Sek.", desc: "Alle spielen 10 Sekunden lustiges Theater, als hätten sie gerade vor lauter Lachen ein bisschen in die Hose gepinkelt: erschrocken nach unten schauen, kichern und dann „Zum Glück alles trocken!“ rufen!" },
+                    { title: "💧 Wasser trinken + In-die-Hose-Test", desc: "Alle nehmen 3 Schlucke Wasser oder Saft, hüpfen 5× mit zusammengekniffenen Knien und verraten lachend, ob es sich schon nach „gleich in die Hose pinkeln“ anfühlt!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Kakao- oder Kinderpunsch-Pause", desc: "Alle trinken einen großen Schluck Kakao, warmen Apfelsaft oder Wasser – „Frohe Weihnachten!“" },
@@ -1128,7 +1137,9 @@ appealTitle: "⚖️ Einspruch einlegen",
                     "Hast du schon mal bis zur allerletzten Sekunde gewartet, obwohl du längst wusstest, dass du sehr dringend pinkeln musst – ging am Ende alles gut oder ein Mini-Tröpfchen daneben?",
                     "Woran merkst du bei dir zuerst, dass du pinkeln musst (z. B. Kribbeln im Bauch, Herumzappeln oder immer wieder auf die Uhr schauen)?",
                     "Wenn du vor dem Schlafengehen oder vor einer Autofahrt „sicherheitshalber“ aufs Klo geschickt wirst: Gehst du ehrlich pinkeln – und merkst du dann plötzlich, dass du doch ganz schön musst?",
-                    "Wer aus dieser Runde sieht gerade so aus, als müsste er am dringendsten pinkeln – und wie hoch ist deine eigene ehrliche Pipi-Prozentzahl gerade?"
+                    "Wer aus dieser Runde sieht gerade so aus, als müsste er am dringendsten pinkeln – und wie hoch ist deine eigene ehrliche Pipi-Prozentzahl gerade?",
+                    "Hast du dir schon mal vor lauter Lachen, Toben oder Kitzeln ein kleines bisschen in die Hose gepinkelt – wie habt ihr darüber gelacht?",
+                    "Wie oft warst du schon so knapp vor der Toilette, dass du dachtest „Jetzt pinkle ich mir gleich wirklich in die Hose!“?"
                 ],
                 kidsDareIdeas: [
                     "Mache 10 Sekunden lang laut das Geräusch deines Lieblingstiers (oder schreib den Tierlaut groß in den Live-Chat)!",
@@ -1210,7 +1221,44 @@ appealTitle: "⚖️ Einspruch einlegen",
                     "Mach den 10-Sekunden-Lach-und-Halt-Test: Zähle laut bis 10, während die anderen versuchen, dich mit Grimassen oder Chat-Emojis zum Lachen zu bringen – halt dabei tapfer die Knie zusammen!",
                     "Schreibe in den Live-Chat (oder sag laut), wie viele Minuten du gerade noch durchhalten könntest, bevor du wirklich aufs Klo musst – und mach dazu 3 lustige Pinguin-Wackelschritte!",
                     "Spiele 5 Sekunden lang in Zeitlupe nach, wie jemand beim Kitzeln fast in die Hose pinkelt: langsam leicht in die Hocke gehen, kichern, „Hilfe, Stopp!“ rufen und wieder aufrecht hinsetzen!",
-                    "Mach den „Wasser-Check + Ehrlichkeit“: Nimm 2 Schlucke Wasser oder Saft, prüfe 3 Sekunden ganz ruhig, wie voll sich dein Bauch anfühlt, und sag der Runde ehrlich, ob deine Pipi-Anzeige gestiegen ist!"
+                    "Mach den „Wasser-Check + Ehrlichkeit“: Nimm 2 Schlucke Wasser oder Saft, prüfe 3 Sekunden ganz ruhig, wie voll sich dein Bauch anfühlt, und sag der Runde ehrlich, ob deine Pipi-Anzeige gestiegen ist!",
+                    "Spiele 5 Sekunden lang lustig nach, dass du dir beim Spielen ein kleines Tröpfchen in die Hose gepinkelt hast: Beine zusammenkneifen, erschrocken nach unten schauen und dann „War nur Spaß – alles trocken!“ rufen!",
+                    "Nimm 3 Schlucke Wasser, stell dich auf Zehenspitzen und ruf so dramatisch wie im Film: „Wenn wir jetzt nicht weiterspielen, pinkel ich mir gleich vor Lachen in die Hose!“"
+                ],
+                partyTruthIdeas: [
+                    "Hast du dir schon mal als Teenager oder Erwachsener vor Lachen, beim Trinken oder unterwegs in die Hose gepinkelt – wann war das und wie bist du damit umgegangen?",
+                    "Wie knapp warst du auf einer Party, im Club oder auf dem Heimweg schon mal davor, dir wirklich in die Hose zu pinkeln?",
+                    "Wie hoch steht deine echte Blasenfüllung gerade in Prozent (0–100 %) – und wie viele Runden hältst du es noch aus, ohne dass es in die Hose geht?",
+                    "Hast du schon mal beim Niesen, Husten oder extremen Lachanfall gemerkt, dass ein Tröpfchen in die Hose gegangen ist?",
+                    "Hast du schon mal irgendwo heimlich gepinkelt, wo es eigentlich gar nicht erlaubt war (z. B. draußen, im Pool oder im Gebüsch)?",
+                    "Wer aus unserer Runde sieht gerade so aus, als würde er sich beim nächsten Lachanfall fast in die Hose pinkeln?",
+                    "Was war der peinlichste Moment deines Lebens rund ums Thema Toilette, Blase oder in die Hose pinkeln?",
+                    "Wie lange hast du es maximal schon ausgehalten, als du extrem dringend pinkeln musstest – und hast du es noch trocken geschafft?",
+                    "Wenn du heute noch 2 große Gläser trinkst und 3 Runden nicht aufs Klo darfst: Wie hoch ist die Chance, dass etwas in die Hose geht?",
+                    "Hast du schon mal so getan, als wärst du nur kurz Hände waschen oder hättest Wasser verschüttet, obwohl ein paar Tropfen in die Hose gegangen sind?",
+                    "Was war deine bislang gewagteste oder peinlichste Aktion auf einer Party?",
+                    "Auf wen in dieser Runde hattest du schon mal heimlich einen Crush oder findest du heute Abend am anziehendsten?",
+                    "Was ist das Peinlichste, das jemals passiert ist, als du zu viel getrunken hattest?",
+                    "Hast du schon mal eine Nachricht an die komplett falsche Person geschickt – was stand drin?",
+                    "Was ist dein geheimstes Turn-on oder eine Sache, bei der du sofort schwach wirst?",
+                    "Welches Gerücht über dich stimmt eigentlich gar nicht – oder welches stimmt doch?",
+                    "Wen aus dieser Runde würdest du für eine Nacht auf einer einsamen Insel mitnehmen?"
+                ],
+                partyDareIdeas: [
+                    "Tu 15 Sekunden lang so überzeugend wie möglich so, als würdest du dir gerade mitten im Raum fast in die Hose pinkeln: Beine zusammenpressen, auf den Unterbauch drücken, stöhnen und dramatisch „Ich halt’s nicht mehr aus!“ rufen!",
+                    "Trinke 3 große Schlucke deines Getränks, zähle laut bis 10 mit fest zusammengekniffenen Beinen und verrate ehrlich, wie nah du am In-die-Hose-pinkeln bist!",
+                    "Gib mit 1–2 Tropfen Wasser aus deinem Glas einen winzigen „Ups, in die Hose gepinkelt“-Fleck auf deinem Hosenbein oder T-Shirt vor – oder trinke stattdessen 3 Schlucke!",
+                    "Spiele 10 Sekunden lang einen kompletten „Oh nein, jetzt läuft’s mir wirklich in die Hose!“-Schock-Moment vor und schick danach 💦👖 in den Live-Chat!",
+                    "Stell deinen Blasen-/Pipi-Regler bei ⚙️ Status einstellen ehrlich auf deinen aktuellen Stand (oder mindestens +15 % höher), trinke 2 Schlucke und mach 10 Sekunden den Pipi-Pinguin-Tanz!",
+                    "Schreibe eine völlig ehrliche 1-Satz-Beichte in den Live-Chat darüber, wann du dir zuletzt fast oder wirklich in die Hose gepinkelt hast – kneifen kostet 3 Schlucke!",
+                    "Mach 15 Sekunden lang 10 Kniebeugen mit fest zusammengepressten Knien, als dürftest du beim kleinsten Fehler in die Hose pinkeln!",
+                    "Trinke ein halbes Glas Wasser auf Ex und verzichte die nächsten 2 Runden freiwillig auf den Toilettengang (bei echtem Notfall gilt natürlich der Leak-Button)!",
+                    "Sprich deinen nächsten Satz wie eine dramatische Eilmeldung: „Eilmeldung: Ich stehe kurz davor, mir hier in die Hose zu pinkeln!“",
+                    "Schau einer Person deiner Wahl 15 Sekunden lang tief in die Augen, ohne zu blinzeln oder zu lachen – wer zuerst wegschaut, trinkt 2 Schlucke!",
+                    "Mache einem Mitspieler deiner Wahl das heißeste oder frechste Kompliment des Abends!",
+                    "Trinke einen großen Schluck nur mit deiner schwächeren Hand und halte danach 15 Sekunden lang eine Planke!",
+                    "Flüstere dem Spieler links von dir (oder ins Mikro) einen richtig frechen Satz zu!",
+                    "Ziehe ein Kleidungsstück (z. B. Jacke, Pulli oder Socken) aus oder tausche ein Accessoire mit einem Mitspieler für 3 Runden!"
                 ],
                 authOfflineDivider: "oder ohne Internet / ohne Konto",
                 authOfflineDesc: "Spiele lokal auf diesem Gerät (Pass & Play) – inklusive Glücksrad, Kinder- & Partymodus, Status, Chat, Shop, Themes & Statistiken.",
@@ -1874,7 +1922,13 @@ appealTitle: "⚖️ File an appeal",
                     { title: "🔥 Party Confession in 1 Sentence", desc: "Everyone says out loud (or types in live chat) the funniest or most embarrassing moment of the night so far – skip: 2 sips (DRINK)." },
                     { title: "🥂 [DRINK] Reaction Speed Check", desc: "DRINK: Everyone sends 👍 in live chat (or puts a thumb on the table) at the same time – last person to react takes 2 sips!" },
                     { title: "🐧 10-Sec Locked-Door Panic Sprint", desc: "Everyone stands up and pretends in place for 10 seconds that they desperately need to pee and the bathroom door is locked – then 1 sip (DRINK)." },
-                    { title: "💧 [DRINK] Rescue Glass of Water", desc: "DRINK: Everyone takes 3 big sips of plain water (or a non-alcoholic drink) together to stay hydrated and sharp for the next round!" }
+                    { title: "💧 [DRINK] Rescue Glass of Water", desc: "DRINK: Everyone takes 3 big sips of plain water (or a non-alcoholic drink) together to stay hydrated and sharp for the next round!" },
+                    { title: "💦 Pee Your Pants (Drop Check)", desc: "Everyone takes 2 big sips, squeezes their legs together for 10 seconds, and acts like they just almost (or slightly) peed their pants – whoever sells it best or really has to go admits it honestly or takes 2 sips (DRINK)!" },
+                    { title: "👖 Wet-Pants Confession", desc: "Everyone honestly shares the last time they almost or actually peed their pants (e.g. from laughing, drinking, or on the way home) – skip: 3 sips (DRINK)." },
+                    { title: "💧 15-Sec Pee-Your-Pants Challenge", desc: "Everyone takes 3 sips, stands up, presses lightly on their lower belly, and acts for 15 seconds like they're about to pee their pants right there because the bathroom is locked – laugh: 2 sips (DRINK)!" },
+                    { title: "🌊 Dry-Pants Check & Pee Bet", desc: "Everyone states their real bladder level (0–100%): anyone over 70% or admitting a drop nearly hit their pants must hold out for 20 seconds without running to the bathroom – everyone else: 1 sip (DRINK)." },
+                    { title: "🚿 “I'm Peeing My Pants!” Alarm", desc: "Everyone counts to 3, crosses their legs, grabs their pants in shock, and yells “Oh no, I'm about to pee my pants!” – slowest person takes 2 sips (DRINK)." },
+                    { title: "💦 [DRINK] Bladder-About-To-Burst", desc: "DRINK: Everyone takes 3 big sips and honestly raises their bladder slider under ⚙️ Set Status – whoever dares describes in 1 sentence how close they are to peeing their pants right now!" }
                 ],
                 xmasWheelSectors: [
                     { title: "🎄 [DRINK] Mulled-wine sip", desc: "DRINK: Everyone takes a big sip – if you have no mulled wine, use your own drink." },
@@ -2006,7 +2060,10 @@ appealTitle: "⚖️ File an appeal",
                     { title: "🚶‍♂️ Penguin Waddle Round 10 sec", desc: "Everyone stands up, waddles in place for 10 seconds with knees pressed tight together, and sits back down laughing!" },
                     { title: "💬 Favorite Drink in Live Chat", desc: "Everyone immediately drops an emoji (💧 water, 🧃 juice, ☕ cocoa) in live chat and shares how many glasses they drank today!" },
                     { title: "🦸 Superhero Restroom Sprint", desc: "On “Go!”, everyone mimes flying in slow motion like a superhero straight to the bathroom for 5 seconds and shouts “Saved!” at the finish!" },
-                    { title: "🖐️ Group Clap & Status Check", desc: "Everyone gives 3 big claps, takes 1 small sip of water or juice, and checks their sliders under ⚙️ Set Status!" }
+                    { title: "🖐️ Group Clap & Status Check", desc: "Everyone gives 3 big claps, takes 1 small sip of water or juice, and checks their sliders under ⚙️ Set Status!" },
+                    { title: "💦 “Almost Peeing My Pants!” Alarm", desc: "Everyone counts to 3, squeezes their legs together fast, holds their belly, and laughs yelling “Oh no, I’m about to pee my pants – quick to the bathroom!”" },
+                    { title: "👖 Pee-My-Pants Comedy Sketch 10 sec", desc: "Everyone acts out a funny 10-second comedy bit like they laughed so hard they peed their pants a tiny bit: look down shocked, giggle, then yell “Good thing I'm all dry!”" },
+                    { title: "💧 Sip Water + Pee-Pants Test", desc: "Everyone takes 3 sips of water or juice, does 5 hops with knees squeezed tight, and laughs sharing whether it already feels like “about to pee my pants”!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Hot cocoa or apple cider break", desc: "Everyone takes a big sip of hot cocoa, apple juice, or water – “Merry Christmas!”" },
@@ -2116,7 +2173,9 @@ appealTitle: "⚖️ File an appeal",
                     "Have you ever waited until the very last second even though you knew you had to pee badly – did everything stay dry or did a tiny drop slip out?",
                     "What is the very first sign you notice when you need to pee (like a tingly belly, fidgeting feet, or checking the clock)?",
                     "When someone tells you to go pee “just in case” before bed or a car ride, do you honestly go – and suddenly realize you really had to?",
-                    "Who in this group looks like they need to pee the most right now – and what is your own honest pee percentage at this moment?"
+                    "Who in this group looks like they need to pee the most right now – and what is your own honest pee percentage at this moment?",
+                    "Have you ever peed your pants just a tiny bit from laughing, jumping, or getting tickled – how did you laugh it off?",
+                    "How many times have you cut it so close to the bathroom that you thought “Oh no, I'm really about to pee my pants right now!”?"
                 ],
                 kidsDareIdeas: [
                     "Make the sound of your favorite animal out loud for 10 seconds (or type the animal sound big in live chat)!",
@@ -2198,7 +2257,44 @@ appealTitle: "⚖️ File an appeal",
                     "Do the 10-second laugh-and-hold test: count out loud to 10 while everyone tries to make you laugh with silly faces or chat emojis – keep your knees squeezed together!",
                     "Type in live chat (or say aloud) how many minutes you could still hold it before really needing the restroom – and do 3 goofy penguin waddle steps!",
                     "Act out in slow motion for 5 seconds how someone almost pees their pants from tickling: slowly crouch a little, giggle, shout “Help, stop!”, and sit upright again!",
-                    "Do the “Water Check + Honesty”: take 2 sips of water or juice, pause calmly for 3 seconds to check how full your belly feels, and tell everyone honestly if your pee meter went up!"
+                    "Do the “Water Check + Honesty”: take 2 sips of water or juice, pause calmly for 3 seconds to check how full your belly feels, and tell everyone honestly if your pee meter went up!",
+                    "Playfully act out for 5 seconds that a tiny drop went in your pants while playing: squeeze your legs, look down shocked, then yell “Just kidding – all dry!”",
+                    "Take 3 sips of water, stand on tiptoes, and shout dramatically like in a movie: “If we don't keep playing right now, I'm gonna pee my pants laughing!”"
+                ],
+                partyTruthIdeas: [
+                    "Have you ever peed your pants as a teen or adult from laughing, drinking, or on the way home – when was it and how did you handle it?",
+                    "How close have you ever come at a party, club, or on the ride home to actually peeing your pants?",
+                    "What is your real bladder fullness percentage right now (0–100%) – and how many more rounds can you hold it before risking your pants?",
+                    "Have you ever sneezed, coughed, or laughed so hard that you felt a drop slip into your pants?",
+                    "Have you ever secretly peed somewhere you definitely weren't supposed to (outdoors, in a pool, behind bushes)?",
+                    "Who in this group looks most like they're one laugh away from peeing their pants right now?",
+                    "What is the most embarrassing moment of your life involving a bathroom, holding it in, or peeing your pants?",
+                    "What is your all-time record for holding your pee when you desperately had to go – and did you make it dry?",
+                    "If you drank 2 full glasses right now and couldn't use the bathroom for 3 rounds, what's the chance a drop ends up in your pants?",
+                    "Have you ever pretended you just spilled water on your pants or stayed in the restroom extra long after a tiny pee mishap?",
+                    "What is the boldest or most embarrassing thing you've ever done at a party?",
+                    "Who in this group have you had a secret crush on or do you find most attractive tonight?",
+                    "What is the most embarrassing thing that happened after you had a bit too much to drink?",
+                    "Have you ever sent a risky text to the completely wrong person – what did it say?",
+                    "What is your secret turn-on or something that instantly makes you weak in the knees?",
+                    "What rumor about you is totally false – or secretly true?",
+                    "Who in this group would you pick to be stranded on a desert island with for a night?"
+                ],
+                partyDareIdeas: [
+                    "Act out for 15 seconds as convincingly as possible that you're about to pee your pants right here in the room: press your legs together, hold your belly, groan, and shout “I can't hold it any longer!”",
+                    "Take 3 big sips of your drink, count out loud to 10 with legs squeezed tight together, and honestly say how close you are to peeing your pants!",
+                    "Make a tiny fake “oops, peed my pants” water spot on your pant leg or shirt using 1–2 drops of water from your glass – or take 3 sips instead!",
+                    "Act out a full 10-second “Oh no, it's actually happening in my pants!” shock scene and drop 💦👖 in the live chat right after!",
+                    "Honestly raise your Bladder/Pee slider under ⚙️ Set Status (or bump it up by at least +15%), take 2 sips, and do the 10-second gotta-pee penguin wiggle!",
+                    "Type an honest 1-sentence confession in live chat about the last time you almost or actually peed your pants – skipping costs 3 sips!",
+                    "Do 10 squats over 15 seconds with your knees pressed together as if the tiniest slip means peeing your pants!",
+                    "Chug half a glass of water and skip bathroom breaks for the next 2 rounds voluntarily (use the leak button in any real emergency)!",
+                    "Deliver your next line like breaking news on TV: “Breaking news: I am seconds away from peeing my pants right here!”",
+                    "Hold deep eye contact with a player of your choice for 15 seconds without blinking or laughing – first to look away takes 2 sips!",
+                    "Give another player of your choice the boldest or flirtiest compliment of the night!",
+                    "Take one big sip using only your non-dominant hand, then hold a plank for 15 seconds!",
+                    "Whisper a cheeky, flirty line to the player on your left (or into the mic)!",
+                    "Take off one outer layer/accessory (jacket, sweater, or socks) or swap an accessory with another player for 3 rounds!"
                 ],
                 authOfflineDivider: "or without internet / without account",
                 authOfflineDesc: "Play locally on this device (Pass & Play) – including Wheel of Fortune, Kids & Party modes, Status, Chat, Shop, Themes & Stats.",
@@ -2871,7 +2967,13 @@ appealTitle: "⚖️ Bezwaar indienen",
                     {"title":"🔥 Party-biecht in 1 zin","desc":"Iedereen vertelt hardop (of typt in de livechat) wat vanavond tot nu toe het grappigst of gênantst was – weigeren: 2 slokken (DRINKEN)."},
                     {"title":"🥂 [DRINKEN] Reactiesnelheid-check","desc":"DRINKEN: Iedereen stuurt tegelijk 👍 in de livechat (of legt een duim op tafel) – wie als laatste reageert neemt 2 slokken!"},
                     {"title":"🐧 10 sec. wc-deur-panieksprint","desc":"Iedereen staat op en doet 10 seconden op de plaats alsof hij/zij supernodig moet plassen en de wc-deur op slot zit – daarna 1 slok (DRINKEN)."},
-                    {"title":"💧 [DRINKEN] Reddingsglas water","desc":"DRINKEN: Iedereen neemt samen 3 grote slokken puur water (of non-alcoholisch) zodat iedereen fris en scherp blijft voor de volgende ronde!"}
+                    {"title":"💧 [DRINKEN] Reddingsglas water","desc":"DRINKEN: Iedereen neemt samen 3 grote slokken puur water (of non-alcoholisch) zodat iedereen fris en scherp blijft voor de volgende ronde!"},
+                    {"title":"💦 In je broek plassen (Druppel-check)","desc":"Iedereen neemt 2 grote slokken, knijpt 10 seconden de benen tegen elkaar en doet alsof hij/zij net bijna (of een klein beetje) in de broek heeft geplast – wie het best speelt of echt moet, geeft het eerlijk toe of neemt 2 slokken (DRINKEN)!"},
+                    {"title":"👖 Natte-broek-biecht","desc":"Iedereen vertelt eerlijk wanneer hij/zij voor het laatst bijna of echt in zijn/haar broek heeft geplast (bijv. van het lachen, drinken of onderweg naar huis) – weigeren: 3 slokken (DRINKEN)."},
+                    {"title":"💧 15 Sec. In-je-broek-plas-challenge","desc":"Iedereen neemt 3 slokken, staat op, drukt zacht op de onderbuik en doet 15 seconden alsof hij/zij zo meteen in zijn/haar broek plast omdat de wc op slot zit – wie lacht: 2 slokken (DRINKEN)!"},
+                    {"title":"🌊 Droge-broek-check & Plas-weddenschap","desc":"Iedereen noemt zijn/haar echte blaasniveau (0–100%): wie boven 70% zit of toegeeft dat er bijna een druppeltje in de broek ging, moet het 20 seconden ophouden zonder naar de wc te rennen – rest: 1 slok (DRINKEN)."},
+                    {"title":"🚿 „Het loopt in mijn broek!“-alarm","desc":"Iedereen telt tot 3, kruist de benen, grijpt geschrokken naar zijn/haar broek en roept „Oh nee, ik plas zo in mijn broek!“ – de langzaamste neemt 2 slokken (DRINKEN)."},
+                    {"title":"💦 [DRINKEN] Blaas-op-knappen","desc":"DRINKEN: Iedereen neemt 3 grote slokken en zet daarna de blaasschuif bij ⚙️ Status instellen eerlijk hoger – wie durft beschrijft in 1 zin hoe dicht hij/zij nu bij in de broek plassen zit!"}
                 ],
                 xmasWheelSectors: [
                     {"title":"🎄 [DRINKEN] Glühwein-slok","desc":"DRINKEN: Iedereen neemt een grote slok – wie geen glühwein heeft, neemt zijn eigen drankje."},
@@ -3007,7 +3109,10 @@ appealTitle: "⚖️ Bezwaar indienen",
                     { title: "🚶‍♂️ Pinguïn-waggelronde 10 sec.", desc: "Iedereen staat op, waggelt 10 seconden lang op de plaats met knieën stijf tegen elkaar en gaat daarna lachend weer zitten!" },
                     { title: "💬 Lievelingsdrankje in de chat", desc: "Iedereen stuurt meteen een emoji (💧 water, 🧃 sap, ☕ chocomel) in de livechat en vertelt daarbij hoeveel glazen hij/zij vandaag al heeft gedronken!" },
                     { title: "🦸 Superhelden-wc-sprint", desc: "Op ‘Start!’ doet iedereen 5 seconden in slow-motion alsof hij/zij als een superheld door de lucht naar het toilet vliegt en roept bij aankomst ‘Gered!’!" },
-                    { title: "🖐️ Groepsapplaus & status-check", desc: "Iedereen klapt 3× stevig in de handen, neemt 1 klein slokje water of sap en checkt even zijn/haar schuiven bij ⚙️ Status instellen!" }
+                    { title: "🖐️ Groepsapplaus & status-check", desc: "Iedereen klapt 3× stevig in de handen, neemt 1 klein slokje water of sap en checkt even zijn/haar schuiven bij ⚙️ Status instellen!" },
+                    { title: "💦 „Ik plas bijna in mijn broek!“-alarm", desc: "Iedereen telt tot 3, knijpt razendsnel de benen bij elkaar, houdt zijn buik vast en roept lachend „Oh nee, ik plas zo in mijn broek – snel naar de wc!“" },
+                    { title: "👖 In-je-broek-plas-sketch 10 sec.", desc: "Iedereen speelt 10 seconden grappig toneel alsof hij/zij van het lachen een klein beetje in de broek heeft geplast: geschrokken omlaag kijken, giechelen en daarna roepen „Gelukkig alles droog!“" },
+                    { title: "💧 Water drinken + In-je-broek-test", desc: "Iedereen neemt 3 slokken water of sap, huppelt 5× met geknepen knieën en vertelt lachend of het al voelt als „bijna in je broek plassen“!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Warme choco- of appelsap-pauze", desc: "Iedereen neemt een grote slok warme chocomel, appelsap of water – „Vrolijk kerstfeest!“" },
@@ -3117,7 +3222,9 @@ appealTitle: "⚖️ Bezwaar indienen",
                     "Heb je wel eens gewacht tot de allerlaatste seconde terwijl je allang wist dat je heel nodig moest plassen – bleef alles droog of ging er een mini-druppeltje mis?",
                     "Waaraan merk je bij jezelf als allereerste dat je moet plassen (bijv. kriebel in je buik, wiebelende voeten of steeds op de klok kijken)?",
                     "Als iemand voor het slapengaan of een autorit zegt dat je ‘voor de zekerheid’ moet gaan plassen: ga je dan eerlijk – en merk je dan ineens dat je toch best nodig moest?",
-                    "Wie in deze groep kijkt er nu alsof hij/zij het allerdringendst moet plassen – en wat is jouw eigen eerlijke plas-percentage op dit moment?"
+                    "Wie in deze groep kijkt er nu alsof hij/zij het allerdringendst moet plassen – en wat is jouw eigen eerlijke plas-percentage op dit moment?",
+                    "Heb je wel eens van het lachen, springen of kietelen een heel klein beetje in je broek geplast – hoe hebben jullie erom gelachen?",
+                    "Hoe vaak was je al zo krap bij het toilet dat je dacht „Oei, nu plas ik bijna echt in mijn broek!“?"
                 ],
                 kidsDareIdeas: [
                     "Maak 10 seconden lang hardop het geluid van je lievelingsdier (of typ het dierengeluid groot in de livechat)!",
@@ -3199,7 +3306,44 @@ appealTitle: "⚖️ Bezwaar indienen",
                     "Doe de 10-seconden-lach-en-ophoud-test: tel hardop tot 10 terwijl de anderen je proberen te laten lachen met gekke bekken of chat-emoji's – houd dapper je knieën tegen elkaar!",
                     "Typ in de livechat (of zeg hardop) hoeveel minuten je het nu nog zou kunnen ophouden voordat je echt naar de wc moet – en doe daarbij 3 grappige pinguïnstapjes!",
                     "Speel 5 seconden lang in slow-motion na hoe iemand bij het kietelen bijna in zijn broek plast: langzaam een beetje door de knieën zakken, giechelen, ‘Help, stop!’ roepen en weer rechtop gaan zitten!",
-                    "Doe de ‘Water-check + eerlijkheid’: neem 2 slokken water of sap, voel 3 seconden rustig hoe vol je buik aanvoelt en vertel eerlijk aan de groep of jouw plasmeter omhoog is gegaan!"
+                    "Doe de ‘Water-check + eerlijkheid’: neem 2 slokken water of sap, voel 3 seconden rustig hoe vol je buik aanvoelt en vertel eerlijk aan de groep of jouw plasmeter omhoog is gegaan!",
+                    "Speel 5 seconden lang grappig na dat je tijdens het spelen een klein druppeltje in je broek hebt geplast: knijp je benen samen, kijk geschrokken omlaag en roep daarna „Grapje – alles droog!“",
+                    "Neem 3 slokken water, ga op je tenen staan en roep dramatisch als in een film: „Als we niet snel doorspelen, plas ik zo van het lachen in mijn broek!“"
+                ],
+                partyTruthIdeas: [
+                    "Heb je als tiener of volwassene ooit van het lachen, drinken of onderweg naar huis in je broek geplast – wanneer was dat en hoe loste je het op?",
+                    "Hoe dicht zat je op een feestje, in de club of onderweg naar huis ooit bij echt in je broek plassen?",
+                    "Hoe vol zit jouw blaas nu echt in procenten (0–100%) – en hoeveel rondes houd je het nog vol zonder risico voor je broek?",
+                    "Heb je ooit bij het niezen, hoesten of een flinke lachbui gevoeld dat er een druppeltje in je broek ging?",
+                    "Heb je ooit stiekem geplast op een plek waar dat helemaal niet mocht (bijv. buiten, in het zwembad of in de bosjes)?",
+                    "Wie uit deze groep ziet er nu het meest uit alsof hij/zij bij de volgende lachbui bijna in zijn/haar broek plast?",
+                    "Wat is het gênantste moment van je leven rond het thema toilet, ophouden of in je broek plassen?",
+                    "Wat is jouw record ophouden terwijl je supernodig moest plassen – en haalde je het toen nog droog?",
+                    "Als je nu 2 volle glazen drinkt en 3 rondes niet naar de wc mag: hoe groot schat je de kans dat er een druppeltje in je broek gaat?",
+                    "Heb je ooit gedaan alsof je gewoon water op je broek had gemorst of extra lang op de wc bleef na een klein plasongelukje?",
+                    "Wat is het meest gewaagde of gênante dat je ooit op een feestje hebt gedaan?",
+                    "Op wie in deze groep had je ooit stiekem een crush of wie vind je vanavond het aantrekkelijkst?",
+                    "Wat is het gênantste dat ooit is gebeurd toen je iets te veel had gedronken?",
+                    "Heb je ooit een spannend berichtje naar de totaal verkeerde persoon gestuurd – wat stond erin?",
+                    "Wat is jouw geheime turn-on of iets waar je meteen zwak van wordt?",
+                    "Welk gerucht over jou klopt helemaal niet – of stiekem juist wel?",
+                    "Met wie uit deze groep zou je voor één nacht op een onbewoond eiland willen zitten?"
+                ],
+                partyDareIdeas: [
+                    "Doe 15 seconden lang zo overtuigend mogelijk alsof je nu midden in de kamer bijna in je broek plast: knijp je benen samen, druk op je buik, kreun en roep dramatisch „Ik houd het niet meer!“",
+                    "Neem 3 grote slokken van je drankje, tel hardop tot 10 met je benen stijf tegen elkaar en zeg eerlijk hoe dicht je bij in je broek plassen bent!",
+                    "Maak met 1–2 druppels water uit je glas een piepklein nep-‘oeps, in mijn broek geplast’-vlekje op je broekspijp of shirt – of neem in plaats daarvan 3 slokken!",
+                    "Speel 10 seconden lang een complete „Oh nee, nu loopt het echt in mijn broek!“-schrikscène en stuur daarna 💦👖 in de livechat!",
+                    "Zet jouw Blaas-/Plas-schuif bij ⚙️ Status instellen eerlijk op je echte stand (of minstens +15% hoger), neem 2 slokken en doe 10 seconden de plas-pinguïndans!",
+                    "Typ een eerlijke bekentenis van 1 zin in de livechat over de laatste keer dat je bijna of echt in je broek hebt geplast – weigeren kost 3 slokken!",
+                    "Doe binnen 15 seconden 10 kniebuigingen met je knieën stijf tegen elkaar alsof je bij het kleinste foutje in je broek plast!",
+                    "Drink een half glas water in één keer leeg en sla de komende 2 rondes vrijwillig het toilet over (bij echte nood geldt natuurlijk de lek-knop)!",
+                    "Spreek je volgende zin uit als een dramatisch nieuwsbericht: „Extra nieuwsbericht: ik sta op het punt om hier in mijn broek te plassen!“",
+                    "Kijk iemand naar keuze 15 seconden diep in de ogen zonder te knipperen of te lachen – wie eerst wegkijkt neemt 2 slokken!",
+                    "Geef een andere speler naar keuze het brutaalste of heetste compliment van de avond!",
+                    "Neem een grote slok alleen met je zwakkere hand en houd daarna 15 seconden een plank vol!",
+                    "Fluister een ondeugend zinnetje naar de speler links van je (of in de microfoon)!",
+                    "Trek één kledingstuk/accessoire uit (jas, trui of sokken) of ruil een accessoire met een medespeler voor 3 beurten!"
                 ],
                 authOfflineDivider: "of zonder internet / zonder account",
                 authOfflineDesc: "Speel lokaal op dit apparaat (Pass & Play) – inclusief Rad van Fortuin, Kinder- & Feestmodus, Status, Chat, Shop, Thema’s & Statistieken.",
@@ -14983,7 +15127,7 @@ function openAdminApplyModal() {
                 safetyHint.classList.toggle("hidden", !kids);
             }
             const ideaBtn = document.getElementById("ui-task-idea-btn");
-            if (ideaBtn) ideaBtn.classList.toggle("hidden", !kids);
+            if (ideaBtn) ideaBtn.classList.remove("hidden");
 
             const classicChoiceWrap = document.getElementById("wop-choice-classic");
             if (classicChoiceWrap) classicChoiceWrap.classList.add("hidden");
@@ -15069,34 +15213,42 @@ function openAdminApplyModal() {
         }
         window.hostChangeLobbyMode = hostChangeLobbyMode;
 
-        const _recentKidsIdeaPicks = { truth: [], dare: [] };
+        const _recentIdeaPicks = {
+            kids: { truth: [], dare: [] },
+            party: { truth: [], dare: [] }
+        };
         function fillTaskIdea() {
-            if (!isKidsMode()) return;
+            const kids = isKidsMode();
             const t = translations[currentLang] || translations.de;
             const isTruth = pendingChoice === "truth";
+            const modeKey = kids ? "kids" : "party";
             const bucketKey = isTruth ? "truth" : "dare";
-            const pool = isTruth
-                ? (t.kidsTruthIdeas || translations.de.kidsTruthIdeas)
-                : (t.kidsDareIdeas || translations.de.kidsDareIdeas);
+            const pool = kids
+                ? (isTruth
+                    ? (t.kidsTruthIdeas || translations.de.kidsTruthIdeas)
+                    : (t.kidsDareIdeas || translations.de.kidsDareIdeas))
+                : (isTruth
+                    ? (t.partyTruthIdeas || translations.de.partyTruthIdeas)
+                    : (t.partyDareIdeas || translations.de.partyDareIdeas));
             if (!Array.isArray(pool) || !pool.length) return;
             const inp = document.getElementById("custom-task-input");
             if (!inp) return;
             const currentVal = String(inp.value || "").trim();
-            const recent = _recentKidsIdeaPicks[bucketKey] || [];
+            const recent = _recentIdeaPicks[modeKey][bucketKey] || [];
             let candidates = pool.filter(item => {
                 const clean = String(item || "").trim();
                 return clean && clean !== currentVal && !recent.includes(clean);
             });
             if (!candidates.length) {
-                _recentKidsIdeaPicks[bucketKey] = [];
+                _recentIdeaPicks[modeKey][bucketKey] = [];
                 candidates = pool.filter(item => String(item || "").trim() !== currentVal);
             }
             if (!candidates.length) candidates = pool;
             const picked = candidates[Math.floor(Math.random() * candidates.length)];
             if (picked) {
-                _recentKidsIdeaPicks[bucketKey].push(String(picked).trim());
-                if (_recentKidsIdeaPicks[bucketKey].length >= Math.max(1, pool.length - 1)) {
-                    _recentKidsIdeaPicks[bucketKey].shift();
+                _recentIdeaPicks[modeKey][bucketKey].push(String(picked).trim());
+                if (_recentIdeaPicks[modeKey][bucketKey].length >= Math.max(1, pool.length - 1)) {
+                    _recentIdeaPicks[modeKey][bucketKey].shift();
                 }
             }
             inp.value = picked || "";
@@ -18178,7 +18330,7 @@ function resetSessionStats() {
             if (canControlPlayer(creatorName) && !isSpectator) {
                 document.getElementById("creator-input-area").classList.remove("hidden");
                 const ideaBtn = document.getElementById("ui-task-idea-btn");
-                if (ideaBtn) ideaBtn.classList.toggle("hidden", !isKidsMode());
+                if (ideaBtn) ideaBtn.classList.remove("hidden");
                 const customInp = document.getElementById("custom-task-input");
                 if (customInp) {
                     if (!customInp.dataset.activeTarget || customInp.dataset.activeTarget !== targetPlayer || customInp.dataset.activeChoice !== choice) {
