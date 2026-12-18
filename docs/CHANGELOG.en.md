@@ -1,6 +1,26 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.29] - 2026-12-17
+
+### Features & Improvements
+- **Expanded Wheel Tasks, Anti-Repeat System & New Ideas (`js/app.js`):**
+  - **Expanded Wheel of Fortune Pools (DE / EN / NL):** Grew Party Mode (`wheelSectors`) to **72 tasks** and Kids & Family Mode (`kidsWheelSectors`) to **79 tasks**—including playful pee/“peed my pants” challenges, bladder checks, wiggle dances, and harmless 5-second acting tasks in Kids Mode.
+  - **Wheel Anti-Repeat Logic (`pickNextWheelSectorIndex`, `recordWheelSectorHistory`):** Combines a lobby shuffle-bag (`recentWheelSectors` / `lastWheelSectorIdx`) with a per-device `localStorage` cooldown so wheel tasks do not repeat back-to-back or too soon.
+  - **Expanded Random Ideas (`kidsTruthIdeas` / `kidsDareIdeas` & Party Ideas):** Added playful pee-related Truths and 5-second comedy Dares across all three languages (Kids & Family Mode now includes **82 Truths** and **82 Dares** per language, all cleanly passing the Kids safety filter).
+
+### Bug Fixes
+- **Fixed Offline Session Reload Restore (`restoreOfflineSession`, `saveOfflineSession` in `js/app.js`):** Replaced the undefined `applyLobbyState(data)` call with `applyGameStateFromFirebase(data)` (fixing a `ReferenceError` when reloading offline/Pass-&-Play sessions) and preserved wheel history and Kids translation metadata across offline reloads.
+- **Completed Kids Mode Alcohol Blocklist (`js/content-filter.js`):** Added missing whole-word alcohol terms (`bier`, `beer`, `wein`, `wine`, `vodka`, `wodka`, `schnaps`, `sekt`, `prosecco`, `champagner`, `whisky`, `whiskey`, `tequila`, `likör`, `rum`, `gin`) to `RAW_KIDS_BLOCKED_WHOLE_WORDS`; all 8 content-filter & lobby-policy tests (`tests/content-filter.test.mjs`) now pass.
+- **Preserved Turn Confirmation Button State on Language Switch (`changeLanguage` in `js/app.js`):** `#next-turn-btn` now keeps its “✅ Done” / “✅ Confirmed” / “👁️ [Spectator]” state when switching languages on the feedback screen instead of resetting to “Next”.
+- **Synced Shop HUD Balance (`buyItem` in `js/app.js`):** Buying or equipping an accessory now invokes `updateHUD()` immediately so the coin counter and avatar stay up to date.
+
+### Misc
+- Version **2.1.29** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.29`; SW **`wop-party-v108`**.
+
+---
+
+
 ## [2.1.28] - 2026-12-16
 
 ### Features & Improvements

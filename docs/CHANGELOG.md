@@ -5,6 +5,26 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.29] - 2026-12-17
+
+### Features & Improvements
+- **Mehr Glücksrad-Aufgaben, Anti-Wiederholungs-System & neue Ideen (`js/app.js`):**
+  - **Glücksrad stark erweitert (DE / EN / NL):** Der Partymodus (`wheelSectors`) wächst auf **72 Aufgaben** und der Kinder- & Familienmodus (`kidsWheelSectors`) auf **79 Aufgaben** – darunter neue lustige Pipi-/„In-die-Hose-pinkeln“-Challenges, Blasen-Checks, Zappeltänze sowie harmlose 5-Sekunden-Schauspiel-Aufgaben im Kindermodus.
+  - **Anti-Wiederholungs-Logik fürs Glücksrad (`pickNextWheelSectorIndex`, `recordWheelSectorHistory`):** Kombiniert eine Lobby-Shuffle-Bag (`recentWheelSectors` / `lastWheelSectorIdx`) mit einem geräteweiten Cooldown im `localStorage`, sodass Glücksrad-Aufgaben nicht mehr kurz hintereinander doppelt erscheinen.
+  - **Erweiterte Zufalls-Ideen (`kidsTruthIdeas` / `kidsDareIdeas` & Party-Ideen):** Zusätzliche spielerische „In-die-Hose-pinkeln“- und 5-Sekunden-Schauspiel-Ideen in allen drei Spielsprachen (im Kinder- & Familienmodus nun jeweils **82 Wahrheiten** und **82 Pflichten** pro Sprache; alle Kindermodus-Einträge passieren den Sicherheitsfilter beanstandungsfrei).
+
+### Bug Fixes
+- **Offline-Sitzung nach Reload repariert (`restoreOfflineSession`, `saveOfflineSession` in `js/app.js`):** Aufruf des nicht existierenden `applyLobbyState(data)` durch `applyGameStateFromFirebase(data)` ersetzt (behob einen `ReferenceError` beim Wiederherstellen von Offline- und Pass-&-Play-Runden); zudem werden Rad-Historie und Kids-Übersetzungs-Metadaten beim Offline-Reload sauber mitgespeichert.
+- **Kindermodus-Inhaltsfilter vervollständigt (`js/content-filter.js`):** Fehlende Alkoholbegriffe (`bier`, `beer`, `wein`, `wine`, `vodka`, `wodka`, `schnaps`, `sekt`, `prosecco`, `champagner`, `whisky`, `whiskey`, `tequila`, `likör`, `rum`, `gin`) in `RAW_KIDS_BLOCKED_WHOLE_WORDS` ergänzt; alle 8 Filter- & Lobby-Policy-Tests (`tests/content-filter.test.mjs`) bestehen nun vollständig.
+- **Sprachwechsel auf Feedback-Screen (`changeLanguage` in `js/app.js`):** Der `#next-turn-btn` behält beim Umschalten zwischen DE/EN/NL nun seinen Status („✅ Erledigt“ / „✅ Bestätigt“ / „👁️ [Zuschauer]“), statt bei laufender Abstimmung zurückgesetzt zu werden.
+- **Shop-HUD-Aktualisierung (`buyItem` in `js/app.js`):** Nach dem Kauf oder Ausrüsten eines Shop-Items wird jetzt auch `updateHUD()` direkt aufgerufen, damit Münzstand und Avatar-Anzeige sofort aktuell bleiben.
+
+### Misc
+- Version **2.1.29** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.29`; SW **`wop-party-v108`**.
+
+---
+
+
 ## [2.1.28] - 2026-12-16
 
 ### Features & Improvements

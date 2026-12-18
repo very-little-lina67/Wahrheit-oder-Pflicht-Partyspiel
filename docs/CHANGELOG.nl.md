@@ -5,6 +5,26 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.29] - 2026-12-17
+
+### Functies & Verbeteringen
+- **Uitgebreide Radopdrachten, Anti-herhalingssysteem & Nieuwe Ideeën (`js/app.js`):**
+  - **Rad van fortuin flink uitgebreid (DE / EN / NL):** Partymodus (`wheelSectors`) gegroeid naar **72 opdrachten** en Kinder- & familiemodus (`kidsWheelSectors`) naar **79 opdrachten** – met o.a. speelse „in de broek plassen“-challenges, blaas-checks, wiebeldansjes en onschuldige 5-seconden-toneelopdrachten in de kindermodus.
+  - **Anti-herhalingslogica voor het rad (`pickNextWheelSectorIndex`, `recordWheelSectorHistory`):** Combineert een lobby-shuffle-bag (`recentWheelSectors` / `lastWheelSectorIdx`) met een apparaat-cooldown in `localStorage`, zodat radopdrachten niet snel opnieuw verschijnen.
+  - **Extra Willekeurige Ideeën (`kidsTruthIdeas` / `kidsDareIdeas` & Party-ideeën):** Extra speelse waarheidsvragen en 5-seconden-toneelopdrachten rond in de broek plassen in alle drie de talen (Kinder- & familiemodus heeft nu **82 waarheden** en **82 opdrachten** per taal; alle teksten voldoen netjes aan het kindveiligheidsfilter).
+
+### Bugfixes
+- **Herstel van Offline-sessie na herladen opgelost (`restoreOfflineSession`, `saveOfflineSession` in `js/app.js`):** Het niet-bestaande `applyLobbyState(data)` vervangen door `applyGameStateFromFirebase(data)` (lost een `ReferenceError` op bij het herladen van offline-/Pass-&-Play-sessies) en radgeschiedenis plus vertaalmetadata bewaard.
+- **Kindermodus-alcoholfilter aangevuld (`js/content-filter.js`):** Ontbrekende alcoholwoorden (`bier`, `beer`, `wein`, `wine`, `vodka`, `wodka`, `schnaps`, `sekt`, `prosecco`, `champagner`, `whisky`, `whiskey`, `tequila`, `likör`, `rum`, `gin`) toegevoegd aan `RAW_KIDS_BLOCKED_WHOLE_WORDS`; alle 8 tests in `tests/content-filter.test.mjs` slagen nu.
+- **Bevestigingsknop behouden bij taalwissel (`changeLanguage` in `js/app.js`):** `#next-turn-btn` behoudt op het resultaatscherm voortaan zijn status („✅ Klaar“ / „✅ Bevestigd“ / „👁️ [Toeschouwer]“) bij het wisselen van taal.
+- **HUD direct bijwerken na winkelaankoop (`buyItem` in `js/app.js`):** Bij het kopen of uitrusten van een accessoire wordt voortaan ook direct `updateHUD()` aangeroepen zodat het muntensaldo en de avatar meteen kloppen.
+
+### Overig
+- Versie **2.1.29** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.29`; SW **`wop-party-v108`**.
+
+---
+
+
 ## [2.1.28] - 2026-12-16
 
 ### Functies & Verbeteringen
