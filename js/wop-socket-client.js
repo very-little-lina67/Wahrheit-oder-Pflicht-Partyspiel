@@ -654,6 +654,12 @@
                 window.dispatchEvent(new CustomEvent("wop:filters_updated", { detail: data || {} }));
             } catch (_) {}
         });
+
+        socket.on("stickers:updated", (data) => {
+            try {
+                window.dispatchEvent(new CustomEvent("wop:stickers_updated", { detail: data || {} }));
+            } catch (_) {}
+        });
     }
 
     // 3. Database Adapter

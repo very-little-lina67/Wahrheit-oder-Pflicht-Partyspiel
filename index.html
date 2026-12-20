@@ -1098,6 +1098,7 @@
                 <button type="button" class="admin-tab" data-admin-tab="appeals" onclick="switchAdminTab('appeals')" id="ui-admin-tab-appeals">⚖️ Einsprüche</button>
                 <button type="button" class="admin-tab" data-admin-tab="applications" onclick="switchAdminTab('applications')" id="ui-admin-tab-applications">📋 Bewerbungen</button>
                 <button type="button" class="admin-tab" data-admin-tab="feedback" onclick="switchAdminTab('feedback')" id="ui-admin-tab-feedback">📥 Feedback</button>
+                <button type="button" class="admin-tab" data-admin-tab="stickers" onclick="switchAdminTab('stickers')" id="ui-admin-tab-stickers">🎨 Sticker</button>
                 <button type="button" class="admin-tab" data-admin-tab="tools" onclick="switchAdminTab('tools')" id="ui-admin-tab-tools">🛠️ Tools</button>
             </div>
             
@@ -1142,6 +1143,54 @@
                     <button type="button" id="admin-fb-filter-resolved" class="admin-fb-filter" data-filter="resolved" onclick="setAdminFeedbackFilter('resolved')">✅ Erledigt</button>
                 </div>
                 <div id="admin-feedback-list"></div>
+            </div>
+
+            <div class="box-section admin-stickers-box admin-panel hidden" data-admin-panel="stickers" id="admin-stickers-box">
+                <div class="admin-stickers-head-row">
+                    <h4 id="ui-admin-stickers-head" style="margin:0; color:#e879f9; font-size: 13px;">🎨 Eigene Chat-Sticker (Plätze)</h4>
+                    <span id="admin-stickers-counter" class="admin-stickers-counter">0 / 20 Plätze belegt</span>
+                </div>
+                <p id="ui-admin-stickers-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Nur Admin/Master können hier Sticker in die freien Plätze laden oder löschen. Neue Sticker sind sofort ohne Server-Neustart für alle in jedem Chat nutzbar.</p>
+                <div id="admin-sticker-slots" class="admin-sticker-slots"></div>
+
+                <div id="admin-sticker-editor" class="admin-sticker-editor hidden">
+                    <div class="admin-sticker-editor-head">
+                        <span id="admin-sticker-editor-title">Platz #1 bearbeiten</span>
+                        <button type="button" class="wop-sticker-picker-close" onclick="closeAdminStickerEditor()" aria-label="Schließen">✕</button>
+                    </div>
+                    <div class="admin-sticker-editor-top">
+                        <div id="admin-sticker-preview" class="admin-sticker-preview-box">Vorschau</div>
+                        <div class="admin-sticker-file-wrap">
+                            <strong id="ui-admin-sticker-file-label">Bild auswählen (PNG, JPG oder WebP):</strong>
+                            <input type="file" id="admin-sticker-file-input" accept="image/png,image/jpeg,image/webp" onchange="handleAdminStickerFileChange(this)">
+                            <span id="admin-sticker-file-info" style="font-size:10px;color:#94a3b8;">Wird automatisch auf Sticker-Größe (max. 184×184 px) optimiert.</span>
+                        </div>
+                    </div>
+                    <div class="admin-sticker-fields">
+                        <label>
+                            <span id="ui-admin-sticker-lbl-de">Name (Deutsch) *</span>
+                            <input type="text" id="admin-sticker-label-de" maxlength="40" placeholder="z. B. Lachflash">
+                        </label>
+                        <label>
+                            <span id="ui-admin-sticker-lbl-id">Sticker-ID (optional)</span>
+                            <input type="text" id="admin-sticker-id-input" maxlength="32" placeholder="z. B. lachflash">
+                        </label>
+                        <label>
+                            <span id="ui-admin-sticker-lbl-en">Name (Englisch, optional)</span>
+                            <input type="text" id="admin-sticker-label-en" maxlength="40" placeholder="e.g. Laughing">
+                        </label>
+                        <label>
+                            <span id="ui-admin-sticker-lbl-nl">Name (Niederländisch, optional)</span>
+                            <input type="text" id="admin-sticker-label-nl" maxlength="40" placeholder="bijv. Lachen">
+                        </label>
+                    </div>
+                    <div class="admin-sticker-actions">
+                        <button type="button" class="btn-green" id="admin-sticker-save-btn" onclick="saveAdminStickerSlot()">💾 Speichern &amp; live schalten</button>
+                        <button type="button" class="btn-red hidden" id="admin-sticker-delete-btn" onclick="deleteAdminStickerSlot()">🗑️ Löschen</button>
+                        <button type="button" class="btn-blue" id="admin-sticker-cancel-btn" onclick="closeAdminStickerEditor()">Abbrechen</button>
+                    </div>
+                </div>
+                <p id="admin-sticker-status" class="admin-sticker-status"></p>
             </div>
 
             <div class="box-section admin-tools-box admin-panel hidden" data-admin-panel="tools" id="admin-tools-box">

@@ -4036,6 +4036,7 @@ appealTitle: "⚖️ Bezwaar indienen",
             const admApp = document.getElementById("ui-admin-tab-appeals"); if (admApp) admApp.innerText = t.adminTabAppeals || admApp.innerText;
             try { updateAdminFeedbackFilterLabels(); } catch (e) {}
             try { updateAdminChatFilterUI(); } catch (e) {}
+            try { updateAdminStickersUI(); } catch (e) {}
             const admClose = document.getElementById("ui-admin-close-btn"); if (admClose) admClose.innerText = t.adminCloseBtn;
 
             // Friends Modal
@@ -5602,6 +5603,7 @@ let truthCount = 0;
                 try { if (typeof checkHeiligabendReward === "function") checkHeiligabendReward(); } catch (_) {}
                 checkAdminPermissions();
                 try { if (typeof syncContentFilterSettingsFromServer === "function") syncContentFilterSettingsFromServer(); } catch (_) {}
+                try { if (typeof syncCustomStickersFromServer === "function") syncCustomStickersFromServer(); } catch (_) {}
                 startOnlineHeartbeat();
                 return true;
             } catch (e) {
@@ -10851,10 +10853,457 @@ let truthCount = 0;
             } catch (_) {}
         }
 
+        // --- Dynamische Custom-Sticker (Live-Sync für alle, Upload/Löschen nur Admin/Master) ---
+        let adminStickersSlotCount = 20;
+        let adminStickersList = [];
+        let adminEditingStickerSlot = 0;
+        let adminPendingStickerSrc = "";
+        let adminStickerConfirmDeleteSlot = 0;
+
+        function setAdminStickerStatus(text, color) {
+            const el = document.getElementById("admin-sticker-status");
+            if (!el) return;
+            el.textContent = text || "";
+            el.style.color = color || "#cbd5e1";
+        }
+
+        function refreshOpenStickerPickers() {
+            ["chat", "dm"].forEach(scope => {
+                const picker = document.getElementById(scope + "-sticker-picker");
+                if (picker && !picker.classList.contains("hidden") && typeof renderStickerPicker === "function") {
+                    renderStickerPicker(scope);
+                }
+            });
+        }
+
+        function applyCustomStickersPayload(payload) {
+            if (!payload || typeof payload !== "object") return;
+            if (Number(payload.slotCount) > 0) {
+                adminStickersSlotCount = Number(payload.slotCount);
+            }
+            const list = Array.isArray(payload.stickers) ? payload.stickers : [];
+            if (typeof window.wopSetCustomStickers === "function") {
+                window.wopSetCustomStickers(list);
+            }
+            adminStickersList = list.slice();
+            refreshOpenStickerPickers();
+            try { renderAdminStickerSlots(); } catch (_) {}
+        }
+
+        async function syncCustomStickersFromServer() {
+            try {
+                const res = await fetch("/api/stickers", { cache: "no-store" });
+                if (!res.ok) return;
+                const data = await res.json().catch(() => null);
+                if (data && data.success) applyCustomStickersPayload(data);
+            } catch (_) {}
+        }
+
+        async function loadAdminStickers() {
+            if (!isAdminOrMaster()) return;
+            try {
+                const res = await fetch("/api/admin/stickers", { cache: "no-store" });
+                if (!res.ok) return;
+                const data = await res.json().catch(() => null);
+                if (data && data.success) {
+                    if (Number(data.slotCount) > 0) adminStickersSlotCount = Number(data.slotCount);
+                    adminStickersList = Array.isArray(data.stickers) ? data.stickers : [];
+                    if (typeof window.wopSetCustomStickers === "function") {
+                        window.wopSetCustomStickers(adminStickersList);
+                    }
+                    refreshOpenStickerPickers();
+                    renderAdminStickerSlots();
+                }
+            } catch (_) {}
+        }
+
+        function updateAdminStickersUI() {
+            try {
+                const canManage = isAdminOrMaster();
+                const tab = document.getElementById("ui-admin-tab-stickers");
+                if (tab) {
+                    tab.style.display = canManage ? "" : "none";
+                    tab.textContent = currentLang === "de" ? "🎨 Sticker" : (currentLang === "nl" ? "🎨 Stickers" : "🎨 Stickers");
+                }
+                const box = document.getElementById("admin-stickers-box");
+                if (box) box.style.display = canManage ? "" : "none";
+
+                const head = document.getElementById("ui-admin-stickers-head");
+                if (head) {
+                    head.textContent = currentLang === "de"
+                        ? "🎨 Eigene Chat-Sticker (Plätze)"
+                        : currentLang === "nl"
+                        ? "🎨 Eigen chatstickers (plekken)"
+                        : "🎨 Custom Chat Stickers (Slots)";
+                }
+                const desc = document.getElementById("ui-admin-stickers-desc");
+                if (desc) {
+                    desc.textContent = currentLang === "de"
+                        ? "Nur Admin/Master können hier Sticker in die freien Plätze laden oder löschen. Neue Sticker sind sofort ohne Server-Neustart für alle in jedem Chat nutzbar."
+                        : currentLang === "nl"
+                        ? "Alleen Admin/Master kunnen hier stickers op vrije plekken uploaden of verwijderen. Nieuwe stickers werken meteen zonder herstart in elke chat."
+                        : "Only Admin/Master can upload or remove stickers in these slots. New stickers go live immediately across all chats without a server restart.";
+                }
+                const fLbl = document.getElementById("ui-admin-sticker-file-label");
+                if (fLbl) {
+                    fLbl.textContent = currentLang === "de"
+                        ? "Bild auswählen (PNG, JPG oder WebP):"
+                        : currentLang === "nl"
+                        ? "Afbeelding kiezen (PNG, JPG of WebP):"
+                        : "Choose image (PNG, JPG or WebP):";
+                }
+                const lDe = document.getElementById("ui-admin-sticker-lbl-de");
+                if (lDe) lDe.textContent = currentLang === "de" ? "Name (Deutsch) *" : (currentLang === "nl" ? "Naam (Duits) *" : "Label (German) *");
+                const lId = document.getElementById("ui-admin-sticker-lbl-id");
+                if (lId) lId.textContent = currentLang === "de" ? "Sticker-ID (optional)" : (currentLang === "nl" ? "Sticker-ID (optioneel)" : "Sticker ID (optional)");
+                const lEn = document.getElementById("ui-admin-sticker-lbl-en");
+                if (lEn) lEn.textContent = currentLang === "de" ? "Name (Englisch, optional)" : (currentLang === "nl" ? "Naam (Engels, optioneel)" : "Label (English, optional)");
+                const lNl = document.getElementById("ui-admin-sticker-lbl-nl");
+                if (lNl) lNl.textContent = currentLang === "de" ? "Name (Niederländisch, optional)" : (currentLang === "nl" ? "Naam (Nederlands, optioneel)" : "Label (Dutch, optional)");
+                const saveBtn = document.getElementById("admin-sticker-save-btn");
+                if (saveBtn) {
+                    saveBtn.textContent = currentLang === "de"
+                        ? "💾 Speichern & live schalten"
+                        : currentLang === "nl"
+                        ? "💾 Opslaan & direct live"
+                        : "💾 Save & go live";
+                }
+                const cancelBtn = document.getElementById("admin-sticker-cancel-btn");
+                if (cancelBtn) cancelBtn.textContent = currentLang === "de" ? "Abbrechen" : (currentLang === "nl" ? "Annuleren" : "Cancel");
+                const delBtn = document.getElementById("admin-sticker-delete-btn");
+                if (delBtn && adminStickerConfirmDeleteSlot !== adminEditingStickerSlot) {
+                    delBtn.textContent = currentLang === "de" ? "🗑️ Löschen" : (currentLang === "nl" ? "🗑️ Verwijderen" : "🗑️ Delete");
+                }
+                renderAdminStickerSlots();
+            } catch (e) {
+                console.warn("updateAdminStickersUI", e);
+            }
+        }
+
+        function renderAdminStickerSlots() {
+            const grid = document.getElementById("admin-sticker-slots");
+            const counter = document.getElementById("admin-stickers-counter");
+            const total = Math.max(1, Number(adminStickersSlotCount) || 20);
+            const bySlot = new Map();
+            (adminStickersList || []).forEach(s => {
+                if (s && Number(s.slot) >= 1) bySlot.set(Number(s.slot), s);
+            });
+            if (counter) {
+                const used = bySlot.size;
+                counter.textContent = currentLang === "de"
+                    ? `${used} / ${total} Plätze belegt`
+                    : currentLang === "nl"
+                    ? `${used} / ${total} plekken bezet`
+                    : `${used} / ${total} slots used`;
+            }
+            if (!grid) return;
+            grid.innerHTML = "";
+            for (let slot = 1; slot <= total; slot++) {
+                const existing = bySlot.get(slot) || null;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "admin-sticker-slot" + (existing ? " occupied" : "") + (adminEditingStickerSlot === slot ? " active" : "");
+                btn.onclick = () => openAdminStickerEditor(slot);
+
+                const num = document.createElement("span");
+                num.className = "admin-sticker-slot-num";
+                num.textContent = "#" + slot;
+                btn.appendChild(num);
+
+                if (existing) {
+                    const img = document.createElement("img");
+                    img.className = "admin-sticker-slot-img";
+                    if (/^data:image\/(webp|png|jpeg);base64,/.test(String(existing.src || ""))) {
+                        img.src = existing.src;
+                    }
+                    const lblText = (window.wopGetStickerDisplayLabel && window.wopGetStickerDisplayLabel(existing, currentLang)) || existing.label || existing.id;
+                    img.alt = lblText;
+                    img.loading = "lazy";
+                    img.decoding = "async";
+                    btn.appendChild(img);
+
+                    const lbl = document.createElement("span");
+                    lbl.className = "admin-sticker-slot-label";
+                    lbl.textContent = lblText;
+                    btn.appendChild(lbl);
+                    btn.title = `#${slot}: ${lblText} ([[sticker:${existing.id}]])`;
+                } else {
+                    const plus = document.createElement("span");
+                    plus.className = "admin-sticker-slot-plus";
+                    plus.textContent = "+";
+                    btn.appendChild(plus);
+
+                    const freeLbl = document.createElement("span");
+                    freeLbl.className = "admin-sticker-slot-label";
+                    freeLbl.textContent = currentLang === "de" ? "Freier Platz" : (currentLang === "nl" ? "Vrije plek" : "Free slot");
+                    btn.appendChild(freeLbl);
+                    btn.title = currentLang === "de" ? `Freier Platz #${slot}` : (currentLang === "nl" ? `Vrije plek #${slot}` : `Free slot #${slot}`);
+                }
+                grid.appendChild(btn);
+            }
+        }
+
+        function setAdminStickerPreview(src) {
+            const box = document.getElementById("admin-sticker-preview");
+            if (!box) return;
+            box.innerHTML = "";
+            if (src && /^data:image\/(webp|png|jpeg);base64,/.test(src)) {
+                const img = document.createElement("img");
+                img.src = src;
+                img.alt = "Sticker";
+                box.appendChild(img);
+            } else {
+                box.textContent = currentLang === "de" ? "Vorschau" : (currentLang === "nl" ? "Voorbeeld" : "Preview");
+            }
+        }
+
+        function openAdminStickerEditor(slot) {
+            if (!isAdminOrMaster()) return;
+            const sNum = Math.floor(Number(slot));
+            if (!Number.isFinite(sNum) || sNum < 1) return;
+            adminEditingStickerSlot = sNum;
+            adminPendingStickerSrc = "";
+            adminStickerConfirmDeleteSlot = 0;
+
+            const existing = (adminStickersList || []).find(s => Number(s.slot) === sNum) || null;
+            const editor = document.getElementById("admin-sticker-editor");
+            if (editor) editor.classList.remove("hidden");
+
+            const title = document.getElementById("admin-sticker-editor-title");
+            if (title) {
+                title.textContent = existing
+                    ? (currentLang === "de" ? `Platz #${sNum} bearbeiten` : (currentLang === "nl" ? `Plek #${sNum} bewerken` : `Edit slot #${sNum}`))
+                    : (currentLang === "de" ? `Neuer Sticker auf Platz #${sNum}` : (currentLang === "nl" ? `Nieuwe sticker op plek #${sNum}` : `New sticker on slot #${sNum}`));
+            }
+            const fileInput = document.getElementById("admin-sticker-file-input");
+            if (fileInput) fileInput.value = "";
+            const fileInfo = document.getElementById("admin-sticker-file-info");
+            if (fileInfo) {
+                fileInfo.textContent = existing
+                    ? (currentLang === "de" ? "Optional neues Bild wählen, um dieses zu ersetzen." : (currentLang === "nl" ? "Kies optioneel een nieuwe afbeelding om te vervangen." : "Optionally pick a new image to replace it."))
+                    : (currentLang === "de" ? "Wird automatisch auf Sticker-Größe (max. 184×184 px) optimiert." : (currentLang === "nl" ? "Wordt automatisch verkleind naar stickerformaat (max. 184×184 px)." : "Automatically optimized to sticker size (max. 184×184 px)."));
+            }
+            const deInput = document.getElementById("admin-sticker-label-de");
+            const enInput = document.getElementById("admin-sticker-label-en");
+            const nlInput = document.getElementById("admin-sticker-label-nl");
+            const idInput = document.getElementById("admin-sticker-id-input");
+            if (deInput) deInput.value = existing ? (existing.labels?.de || existing.label || "") : "";
+            if (enInput) enInput.value = existing ? (existing.labels?.en || "") : "";
+            if (nlInput) nlInput.value = existing ? (existing.labels?.nl || "") : "";
+            if (idInput) idInput.value = existing ? (existing.id || "") : "";
+
+            setAdminStickerPreview(existing ? existing.src : "");
+            const delBtn = document.getElementById("admin-sticker-delete-btn");
+            if (delBtn) {
+                delBtn.classList.toggle("hidden", !existing);
+                delBtn.textContent = currentLang === "de" ? "🗑️ Löschen" : (currentLang === "nl" ? "🗑️ Verwijderen" : "🗑️ Delete");
+            }
+            setAdminStickerStatus("", "");
+            renderAdminStickerSlots();
+        }
+
+        function closeAdminStickerEditor() {
+            adminEditingStickerSlot = 0;
+            adminPendingStickerSrc = "";
+            adminStickerConfirmDeleteSlot = 0;
+            const editor = document.getElementById("admin-sticker-editor");
+            if (editor) editor.classList.add("hidden");
+            const fileInput = document.getElementById("admin-sticker-file-input");
+            if (fileInput) fileInput.value = "";
+            renderAdminStickerSlots();
+        }
+
+        function optimizeStickerImageFile(file) {
+            return new Promise((resolve, reject) => {
+                if (!file) return reject(new Error(currentLang === "de" ? "Keine Datei gewählt." : "No file selected."));
+                if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+                    return reject(new Error(currentLang === "de" ? "Nur PNG-, JPG- oder WebP-Bilder sind erlaubt." : "Only PNG, JPG, or WebP images are allowed."));
+                }
+                if (file.size > 5 * 1024 * 1024) {
+                    return reject(new Error(currentLang === "de" ? "Die Bilddatei ist zu groß (max. 5 MB)." : "Image file is too large (max 5 MB)."));
+                }
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error("Datei konnte nicht gelesen werden."));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error(currentLang === "de" ? "Bild konnte nicht verarbeitet werden." : "Could not decode image."));
+                    img.onload = () => {
+                        try {
+                            const maxDim = 184;
+                            const ratio = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+                            const w = Math.max(1, Math.round((img.width || maxDim) * ratio));
+                            const h = Math.max(1, Math.round((img.height || maxDim) * ratio));
+                            const canvas = document.createElement("canvas");
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext("2d");
+                            ctx.clearRect(0, 0, w, h);
+                            ctx.drawImage(img, 0, 0, w, h);
+                            let dataUri = canvas.toDataURL("image/webp", 0.8);
+                            if (!dataUri.startsWith("data:image/webp;base64,")) {
+                                dataUri = canvas.toDataURL("image/png");
+                            }
+                            const b64Part = dataUri.split(",")[1] || "";
+                            const approxBytes = Math.floor(b64Part.length * 3 / 4);
+                            if (approxBytes > 200 * 1024) {
+                                dataUri = canvas.toDataURL("image/webp", 0.62);
+                            }
+                            resolve({ dataUri, w, h });
+                        } catch (e) {
+                            reject(e);
+                        }
+                    };
+                    img.src = String(reader.result || "");
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleAdminStickerFileChange(input) {
+            const file = input && input.files && input.files[0];
+            const info = document.getElementById("admin-sticker-file-info");
+            if (!file) {
+                adminPendingStickerSrc = "";
+                return;
+            }
+            try {
+                const { dataUri, w, h } = await optimizeStickerImageFile(file);
+                adminPendingStickerSrc = dataUri;
+                setAdminStickerPreview(dataUri);
+                const approxKb = Math.max(1, Math.round((dataUri.split(",")[1] || "").length * 3 / 4 / 1024));
+                if (info) {
+                    info.textContent = currentLang === "de"
+                        ? `Optimiert: ${w}×${h} px · ca. ${approxKb} KB`
+                        : currentLang === "nl"
+                        ? `Geoptimaliseerd: ${w}×${h} px · ca. ${approxKb} KB`
+                        : `Optimized: ${w}×${h} px · ~${approxKb} KB`;
+                }
+                const deInput = document.getElementById("admin-sticker-label-de");
+                if (deInput && !deInput.value.trim()) {
+                    const guessed = String(file.name || "").replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim().slice(0, 40);
+                    if (guessed) deInput.value = guessed;
+                }
+                setAdminStickerStatus("", "");
+            } catch (err) {
+                adminPendingStickerSrc = "";
+                setAdminStickerStatus((err && err.message) || "Fehler beim Laden.", "#fca5a5");
+            }
+        }
+
+        async function saveAdminStickerSlot() {
+            if (!isAdminOrMaster() || !adminEditingStickerSlot) return;
+            const saveBtn = document.getElementById("admin-sticker-save-btn");
+            const labelDe = String(document.getElementById("admin-sticker-label-de")?.value || "").trim();
+            const labelEn = String(document.getElementById("admin-sticker-label-en")?.value || "").trim();
+            const labelNl = String(document.getElementById("admin-sticker-label-nl")?.value || "").trim();
+            const idVal = String(document.getElementById("admin-sticker-id-input")?.value || "").trim();
+            const existing = (adminStickersList || []).find(s => Number(s.slot) === adminEditingStickerSlot) || null;
+
+            if (!adminPendingStickerSrc && !existing) {
+                setAdminStickerStatus(currentLang === "de" ? "Bitte wähle zuerst ein Bild aus." : (currentLang === "nl" ? "Kies eerst een afbeelding." : "Please select an image first."), "#fca5a5");
+                return;
+            }
+            if (saveBtn) saveBtn.disabled = true;
+            setAdminStickerStatus(currentLang === "de" ? "Wird gespeichert und live geschaltet …" : "Saving and publishing live …", "#c4b5fd");
+            try {
+                const res = await fetch("/api/admin/stickers", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        slot: adminEditingStickerSlot,
+                        id: idVal,
+                        labelDe,
+                        labelEn,
+                        labelNl,
+                        src: adminPendingStickerSrc || ""
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) {
+                    setAdminStickerStatus(data.error || "Speichern fehlgeschlagen.", "#fca5a5");
+                    return;
+                }
+                applyCustomStickersPayload(data);
+                closeAdminStickerEditor();
+                setAdminStickerStatus(
+                    currentLang === "de"
+                        ? `✅ Sticker „${data.sticker?.labels?.de || data.sticker?.label || ""}“ ist sofort für alle live!`
+                        : currentLang === "nl"
+                        ? `✅ Sticker „${data.sticker?.labels?.nl || data.sticker?.label || ""}“ staat meteen live voor iedereen!`
+                        : `✅ Sticker "${data.sticker?.labels?.en || data.sticker?.label || ""}" is live for everyone!`,
+                    "#86efac"
+                );
+            } catch (_) {
+                setAdminStickerStatus("Netzwerkfehler beim Speichern.", "#fca5a5");
+            } finally {
+                if (saveBtn) saveBtn.disabled = false;
+            }
+        }
+
+        async function deleteAdminStickerSlot() {
+            if (!isAdminOrMaster() || !adminEditingStickerSlot) return;
+            const slot = adminEditingStickerSlot;
+            const delBtn = document.getElementById("admin-sticker-delete-btn");
+            if (adminStickerConfirmDeleteSlot !== slot) {
+                adminStickerConfirmDeleteSlot = slot;
+                if (delBtn) {
+                    delBtn.textContent = currentLang === "de" ? "⚠️ Wirklich löschen?" : (currentLang === "nl" ? "⚠️ Echt verwijderen?" : "⚠️ Confirm delete?");
+                }
+                return;
+            }
+            if (delBtn) delBtn.disabled = true;
+            try {
+                const res = await fetch(`/api/admin/stickers/${slot}`, { method: "DELETE" });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) {
+                    setAdminStickerStatus(data.error || "Löschen fehlgeschlagen.", "#fca5a5");
+                    return;
+                }
+                applyCustomStickersPayload(data);
+                closeAdminStickerEditor();
+                setAdminStickerStatus(
+                    currentLang === "de"
+                        ? `🗑️ Platz #${slot} ist wieder frei (sofort aktualisiert).`
+                        : currentLang === "nl"
+                        ? `🗑️ Plek #${slot} is weer vrij (direct bijgewerkt).`
+                        : `🗑️ Slot #${slot} is free again (updated live).`,
+                    "#86efac"
+                );
+            } catch (_) {
+                setAdminStickerStatus("Netzwerkfehler beim Löschen.", "#fca5a5");
+            } finally {
+                adminStickerConfirmDeleteSlot = 0;
+                if (delBtn) delBtn.disabled = false;
+            }
+        }
+
+        window.openAdminStickerEditor = openAdminStickerEditor;
+        window.closeAdminStickerEditor = closeAdminStickerEditor;
+        window.handleAdminStickerFileChange = handleAdminStickerFileChange;
+        window.saveAdminStickerSlot = saveAdminStickerSlot;
+        window.deleteAdminStickerSlot = deleteAdminStickerSlot;
+        window.syncCustomStickersFromServer = syncCustomStickersFromServer;
+
         if (typeof window !== "undefined") {
             window.addEventListener("wop:filters_updated", (ev) => {
                 if (ev && ev.detail) applyContentFilterSettings(ev.detail);
             });
+            window.addEventListener("wop:stickers_updated", (ev) => {
+                if (ev && ev.detail && Array.isArray(ev.detail.stickers)) {
+                    applyCustomStickersPayload(ev.detail);
+                } else {
+                    syncCustomStickersFromServer();
+                }
+            });
+            window.addEventListener("wop:stickers_changed", () => {
+                refreshOpenStickerPickers();
+            });
+            // Eigene Live-Sticker direkt beim Start laden (auch für Gäste)
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", () => { syncCustomStickersFromServer(); }, { once: true });
+            } else {
+                syncCustomStickersFromServer();
+            }
         }
 
         function updateAdminChatFilterUI() {
@@ -10864,6 +11313,10 @@ let truthCount = 0;
                 if (toolsTab) toolsTab.style.display = canManage ? "" : "none";
                 const tools = document.getElementById("admin-tools-box");
                 if (tools) tools.style.display = canManage ? "" : "none";
+                const stickersTab = document.getElementById("ui-admin-tab-stickers");
+                if (stickersTab) stickersTab.style.display = canManage ? "" : "none";
+                const stickersBox = document.getElementById("admin-stickers-box");
+                if (stickersBox) stickersBox.style.display = canManage ? "" : "none";
 
                 const toolsHead = document.getElementById("ui-admin-tools-head");
                 if (toolsHead) {
@@ -11101,6 +11554,14 @@ let truthCount = 0;
             }
             if (adminActiveTab === "applications") {
                 try { renderAdminApplicationsList(); } catch (e) { console.warn(e); }
+            }
+            if (adminActiveTab === "stickers") {
+                if (!isAdminOrMaster()) {
+                    switchAdminTab("users");
+                    return;
+                }
+                try { updateAdminStickersUI(); } catch (e) { console.warn(e); }
+                try { loadAdminStickers(); } catch (e) { console.warn(e); }
             }
             if (adminActiveTab === "tools") {
                 if (!isAdminOrMaster()) {
@@ -12015,6 +12476,8 @@ let truthCount = 0;
                 try { updateAdminFeedbackFilterLabels(); } catch (e) { console.warn(e); }
                 try { syncContentFilterSettingsFromServer(); } catch (e) { console.warn(e); }
                 try { updateAdminChatFilterUI(); } catch (e) { console.warn(e); }
+                try { updateAdminStickersUI(); } catch (e) { console.warn(e); }
+                try { if (isAdminOrMaster()) loadAdminStickers(); } catch (e) { console.warn(e); }
                 // Frische User-Liste (Online-Status) – Cache verwerfen
                 adminUserListCache = null;
                 adminUserListCacheTime = 0;

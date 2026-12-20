@@ -1,3 +1,4 @@
+import fs from 'fs';
 import http from 'http';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -113,7 +114,12 @@ import {
     getOrComputeDailyGlobalAverages,
     recordDailyModeUsage,
     getContentFilterSettings,
-    setContentFilterSettings
+    setContentFilterSettings,
+    CUSTOM_STICKER_SLOTS_MAX,
+    listCustomStickers,
+    getCustomStickerBySlot,
+    saveCustomSticker,
+    deleteCustomStickerBySlot
 } from './database.js';
 import {
     normalizeLobbyMode,
@@ -1176,6 +1182,114 @@ app.get('/api/content-filters', requireAuth, async (req, res) => {
             success: true,
             chatFilterEnabled: filters.chatFilterEnabled,
             kidsFilterEnabled: filters.kidsFilterEnabled
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// --- Dynamische Custom-Sticker (Live-Sync für alle, Verwaltung nur Admin/Master) ---
+const BUILTIN_STICKER_IDS = (() => {
+    const ids = new Set();
+    try {
+        const stickerPath = path.join(__dirname, 'js', 'stickers.js');
+        const content = fs.readFileSync(stickerPath, 'utf8');
+        const m = content.match(/const STICKERS = (\[[\s\S]*?\]);/);
+        if (m) {
+            const parsed = JSON.parse(m[1]);
+            parsed.forEach(s => {
+                if (s && s.id) ids.add(String(s.id).trim().toLowerCase());
+            });
+        }
+    } catch (_) {}
+    return ids;
+})();
+
+const STICKER_ID_RE = /^[a-z0-9_]{2,32}$/;
+const STICKER_DATA_URI_RE = /^data:image\/(webp|png|jpeg);base64,([A-Za-z0-9+/=]+)$/;
+const CUSTOM_STICKER_MAX_BYTES = 200 * 1024;
+const customStickerLabelCache = new Map();
+
+function updateCustomStickerLabelCache(list) {
+    customStickerLabelCache.clear();
+    if (!Array.isArray(list)) return;
+    list.forEach(s => {
+        if (s && s.id) {
+            customStickerLabelCache.set(String(s.id).toLowerCase(), String(s.labels?.de || s.label || s.id));
+        }
+    });
+}
+
+function validateStickerDataUri(src) {
+    const raw = String(src || '').trim();
+    const m = raw.match(STICKER_DATA_URI_RE);
+    if (!m) {
+        return { ok: false, error: 'Nur PNG-, JPEG- oder WebP-Bilder sind erlaubt (kein SVG oder Link).' };
+    }
+    const kind = m[1];
+    const b64 = m[2];
+    if (b64.length > Math.ceil(CUSTOM_STICKER_MAX_BYTES * 4 / 3) + 16) {
+        return { ok: false, error: 'Das Sticker-Bild ist zu groß (max. 200 KB nach Komprimierung).' };
+    }
+    let buf;
+    try {
+        buf = Buffer.from(b64, 'base64');
+    } catch (_) {
+        return { ok: false, error: 'Ungültige Bilddaten.' };
+    }
+    if (!buf || buf.length < 16 || buf.length > CUSTOM_STICKER_MAX_BYTES) {
+        return { ok: false, error: 'Ungültige Dateigröße (max. 200 KB).' };
+    }
+    let validMagic = false;
+    if (kind === 'png') {
+        validMagic = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4E && buf[3] === 0x47
+            && buf[4] === 0x0D && buf[5] === 0x0A && buf[6] === 0x1A && buf[7] === 0x0A;
+    } else if (kind === 'jpeg') {
+        validMagic = buf[0] === 0xFF && buf[1] === 0xD8 && buf[2] === 0xFF;
+    } else if (kind === 'webp') {
+        validMagic = buf.subarray(0, 4).toString('ascii') === 'RIFF'
+            && buf.subarray(8, 12).toString('ascii') === 'WEBP';
+    }
+    if (!validMagic) {
+        return { ok: false, error: 'Bildinhalt passt nicht zum angegebenen Format.' };
+    }
+    return { ok: true, src: `data:image/${kind};base64,${buf.toString('base64')}`, bytes: buf.length };
+}
+
+function sanitizeStickerId(rawId, fallbackLabel, slot) {
+    let base = String(rawId || '').trim().toLowerCase();
+    if (!base && fallbackLabel) {
+        base = String(fallbackLabel).trim().toLowerCase()
+            .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+            .replace(/[^a-z0-9]+/g, '_')
+            .replace(/^_+|_+$/g, '');
+    }
+    if (!base) base = `custom_${slot}`;
+    base = base.replace(/[^a-z0-9_]/g, '_').replace(/_+/g, '_').replace(/^_+|_+$/g, '').slice(0, 32);
+    if (base.length < 2) base = `sticker_${slot}`;
+    return base;
+}
+
+async function broadcastCustomStickersUpdate() {
+    const publicList = await listCustomStickers(false);
+    updateCustomStickerLabelCache(publicList);
+    const payload = {
+        slotCount: CUSTOM_STICKER_SLOTS_MAX,
+        stickers: publicList
+    };
+    io.emit('stickers:updated', payload);
+    return payload;
+}
+
+app.get('/api/stickers', async (req, res) => {
+    try {
+        const publicList = await listCustomStickers(false);
+        updateCustomStickerLabelCache(publicList);
+        res.setHeader('Cache-Control', 'no-store');
+        res.json({
+            success: true,
+            slotCount: CUSTOM_STICKER_SLOTS_MAX,
+            stickers: publicList
         });
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -2604,8 +2718,10 @@ app.post('/api/dm/send', requireAuth, async (req, res) => {
         const recipientIsActive = isUserActiveInApp(toEmail);
         if (!recipientIsActive) {
             const stickerMatch = String(text || '').trim().match(/^\[\[sticker:([a-z0-9_]+)\]\]$/i);
+            const stickerKey = stickerMatch ? stickerMatch[1].toLowerCase() : '';
+            const stickerLbl = stickerKey ? (customStickerLabelCache.get(stickerKey) || stickerKey.replace(/_/g, ' ').toUpperCase()) : '';
             const pushBody = stickerMatch
-                ? ('🎨 Sticker: ' + stickerMatch[1].replace(/_/g, ' ').toUpperCase())
+                ? ('🎨 Sticker: ' + stickerLbl)
                 : String(text).slice(0, 100);
             sendWebPushNotification(toEmail, {
                 title: `💬 ${senderName || 'Neue Nachricht'}`,
@@ -2840,6 +2956,119 @@ app.post('/api/admin/content-filters', requireAuth, requireAdmin, async (req, re
         io.emit('filters:updated', filterPayload);
 
         res.json({ success: true, ...updated });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Admin/Master-only: Eigene Chat-Sticker in freien Plätzen verwalten (ohne Server-Neustart)
+app.get('/api/admin/stickers', requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const list = await listCustomStickers(true);
+        res.setHeader('Cache-Control', 'no-store');
+        res.json({
+            success: true,
+            slotCount: CUSTOM_STICKER_SLOTS_MAX,
+            builtInIds: Array.from(BUILTIN_STICKER_IDS),
+            stickers: list
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/admin/stickers', requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const body = req.body || {};
+        const slot = Math.floor(Number(body.slot));
+        if (!Number.isFinite(slot) || slot < 1 || slot > CUSTOM_STICKER_SLOTS_MAX) {
+            return res.status(400).json({ error: `Ungültiger Platz (1–${CUSTOM_STICKER_SLOTS_MAX}).` });
+        }
+
+        const labelDe = String(body.labelDe || body.label || '').trim().slice(0, 40);
+        const labelEn = String(body.labelEn || '').trim().slice(0, 40);
+        const labelNl = String(body.labelNl || '').trim().slice(0, 40);
+        const existingAtSlot = await getCustomStickerBySlot(slot);
+
+        const rawIdInput = String(body.id || '').trim();
+        const stickerId = rawIdInput
+            ? sanitizeStickerId(rawIdInput, '', slot)
+            : (existingAtSlot && !String(body.src || '').trim() ? existingAtSlot.id : sanitizeStickerId('', labelDe, slot));
+
+        if (!STICKER_ID_RE.test(stickerId)) {
+            return res.status(400).json({ error: 'Sticker-ID darf nur Kleinbuchstaben, Zahlen und Unterstriche enthalten (2–32 Zeichen).' });
+        }
+        if (BUILTIN_STICKER_IDS.has(stickerId)) {
+            return res.status(409).json({ error: 'Diese Sticker-ID ist bereits durch einen Standard-Sticker belegt.' });
+        }
+
+        let cleanSrc = '';
+        if (typeof body.src === 'string' && body.src.trim()) {
+            const imgCheck = validateStickerDataUri(body.src);
+            if (!imgCheck.ok) {
+                return res.status(400).json({ error: imgCheck.error });
+            }
+            cleanSrc = imgCheck.src;
+        } else if (existingAtSlot && existingAtSlot.src) {
+            cleanSrc = existingAtSlot.src;
+        } else {
+            return res.status(400).json({ error: 'Bitte wähle ein Sticker-Bild aus.' });
+        }
+
+        const finalLabel = labelDe || labelEn || labelNl || stickerId.replace(/_/g, ' ');
+        const result = await saveCustomSticker({
+            slot,
+            id: stickerId,
+            label: finalLabel,
+            labelDe: finalLabel,
+            labelEn: labelEn || finalLabel,
+            labelNl: labelNl || finalLabel,
+            src: cleanSrc,
+            createdBy: req.authUser.email
+        });
+
+        if (!result.ok) {
+            const msgMap = {
+                duplicate_id: 'Diese Sticker-ID wird schon auf einem anderen Platz verwendet.',
+                invalid_id: 'Ungültige Sticker-ID.',
+                invalid_slot: 'Ungültiger Sticker-Platz.'
+            };
+            return res.status(result.error === 'duplicate_id' ? 409 : 400).json({
+                error: msgMap[result.error] || 'Sticker konnte nicht gespeichert werden.'
+            });
+        }
+
+        const payload = await broadcastCustomStickersUpdate();
+        res.json({
+            success: true,
+            sticker: result.sticker,
+            slotCount: payload.slotCount,
+            stickers: await listCustomStickers(true)
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.delete('/api/admin/stickers/:slot', requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const slot = Math.floor(Number(req.params.slot));
+        if (!Number.isFinite(slot) || slot < 1 || slot > CUSTOM_STICKER_SLOTS_MAX) {
+            return res.status(400).json({ error: `Ungültiger Platz (1–${CUSTOM_STICKER_SLOTS_MAX}).` });
+        }
+        const result = await deleteCustomStickerBySlot(slot);
+        if (!result.ok) {
+            return res.status(result.error === 'not_found' ? 404 : 400).json({
+                error: result.error === 'not_found' ? 'Dieser Platz ist bereits leer.' : 'Ungültiger Sticker-Platz.'
+            });
+        }
+        const payload = await broadcastCustomStickersUpdate();
+        res.json({
+            success: true,
+            deleted: result.deleted,
+            slotCount: payload.slotCount,
+            stickers: await listCustomStickers(true)
+        });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
@@ -4415,6 +4644,11 @@ initializeDatabase().then(async () => {
 
     try {
         await getOrComputeDailyGlobalAverages();
+    } catch (_) {}
+
+    try {
+        const customStickers = await listCustomStickers(false);
+        updateCustomStickerLabelCache(customStickers);
     } catch (_) {}
 
     // Periodischer Bereinigungs-Sweep für getrennte / zombifizierte Sockets (alle 15 Sek.)

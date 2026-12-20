@@ -411,11 +411,25 @@ export async function initializeDatabase() {
             PRIMARY KEY (email, periodType, periodKey)
         );
 
+        CREATE TABLE IF NOT EXISTS custom_stickers (
+            id TEXT PRIMARY KEY,
+            slot INTEGER NOT NULL UNIQUE,
+            label TEXT NOT NULL,
+            labelDe TEXT DEFAULT '',
+            labelEn TEXT DEFAULT '',
+            labelNl TEXT DEFAULT '',
+            src TEXT NOT NULL,
+            createdBy TEXT DEFAULT '',
+            createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+            updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP
+        );
+
         CREATE INDEX IF NOT EXISTS idx_users_name_lower ON users(LOWER(name));
         CREATE INDEX IF NOT EXISTS idx_dm_pair ON direct_messages(fromEmail, toEmail);
         CREATE INDEX IF NOT EXISTS idx_ip_history_email ON user_ip_history(email, seenAt);
         CREATE INDEX IF NOT EXISTS idx_ip_history_ip ON user_ip_history(ip, seenAt);
         CREATE INDEX IF NOT EXISTS idx_period_stats_email ON user_period_stats(email, periodType, periodKey);
+        CREATE INDEX IF NOT EXISTS idx_custom_stickers_slot ON custom_stickers(slot);
     `);
 
     // Schema-Migrationen für bestehende ältere wop.sqlite-Datenbanken
@@ -2954,4 +2968,107 @@ export async function getOrComputeDailyGlobalAverages() {
 
     return snapshot;
 }
+
+export const CUSTOM_STICKER_SLOTS_MAX = 20;
+
+function formatCustomStickerRow(row, includeMeta = false) {
+    if (!row) return null;
+    const baseLabel = String(row.label || row.id || '').trim();
+    const out = {
+        id: String(row.id || '').trim().toLowerCase(),
+        slot: Number(row.slot) || 0,
+        label: baseLabel,
+        labels: {
+            de: String(row.labelDe || baseLabel).trim(),
+            en: String(row.labelEn || baseLabel).trim(),
+            nl: String(row.labelNl || baseLabel).trim()
+        },
+        src: String(row.src || ''),
+        custom: true
+    };
+    if (includeMeta) {
+        out.createdBy = String(row.createdBy || '');
+        out.createdAt = row.createdAt || '';
+        out.updatedAt = row.updatedAt || '';
+    }
+    return out;
+}
+
+export async function listCustomStickers(includeMeta = false) {
+    const rows = await dbAll(
+        'SELECT id, slot, label, labelDe, labelEn, labelNl, src, createdBy, createdAt, updatedAt FROM custom_stickers ORDER BY slot ASC'
+    );
+    return (rows || []).map(r => formatCustomStickerRow(r, includeMeta)).filter(Boolean);
+}
+
+export async function getCustomStickerById(id) {
+    const cleanId = String(id || '').trim().toLowerCase();
+    if (!cleanId) return null;
+    const row = await dbGet(
+        'SELECT id, slot, label, labelDe, labelEn, labelNl, src, createdBy, createdAt, updatedAt FROM custom_stickers WHERE id = ?',
+        [cleanId]
+    );
+    return formatCustomStickerRow(row, true);
+}
+
+export async function getCustomStickerBySlot(slot) {
+    const slotNum = Math.floor(Number(slot));
+    if (!Number.isFinite(slotNum) || slotNum < 1 || slotNum > CUSTOM_STICKER_SLOTS_MAX) return null;
+    const row = await dbGet(
+        'SELECT id, slot, label, labelDe, labelEn, labelNl, src, createdBy, createdAt, updatedAt FROM custom_stickers WHERE slot = ?',
+        [slotNum]
+    );
+    return formatCustomStickerRow(row, true);
+}
+
+export async function saveCustomSticker({ slot, id, label, labelDe, labelEn, labelNl, src, createdBy }) {
+    const slotNum = Math.floor(Number(slot));
+    if (!Number.isFinite(slotNum) || slotNum < 1 || slotNum > CUSTOM_STICKER_SLOTS_MAX) {
+        return { ok: false, error: 'invalid_slot' };
+    }
+    const cleanId = String(id || '').trim().toLowerCase();
+    if (!/^[a-z0-9_]{2,32}$/.test(cleanId)) {
+        return { ok: false, error: 'invalid_id' };
+    }
+    const existingById = await dbGet('SELECT slot FROM custom_stickers WHERE id = ?', [cleanId]);
+    if (existingById && Number(existingById.slot) !== slotNum) {
+        return { ok: false, error: 'duplicate_id' };
+    }
+    const nowIso = new Date().toISOString();
+    const existingAtSlot = await dbGet('SELECT id, createdAt FROM custom_stickers WHERE slot = ?', [slotNum]);
+    const cleanLabel = String(label || labelDe || cleanId).trim().slice(0, 40);
+    const cleanDe = String(labelDe || cleanLabel).trim().slice(0, 40);
+    const cleanEn = String(labelEn || cleanLabel).trim().slice(0, 40);
+    const cleanNl = String(labelNl || cleanLabel).trim().slice(0, 40);
+    const cleanBy = String(createdBy || '').trim().toLowerCase().slice(0, 120);
+
+    if (existingAtSlot) {
+        await dbRun(
+            `UPDATE custom_stickers
+             SET id = ?, label = ?, labelDe = ?, labelEn = ?, labelNl = ?, src = ?, createdBy = ?, updatedAt = ?
+             WHERE slot = ?`,
+            [cleanId, cleanLabel, cleanDe, cleanEn, cleanNl, String(src || ''), cleanBy, nowIso, slotNum]
+        );
+    } else {
+        await dbRun(
+            `INSERT INTO custom_stickers (id, slot, label, labelDe, labelEn, labelNl, src, createdBy, createdAt, updatedAt)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [cleanId, slotNum, cleanLabel, cleanDe, cleanEn, cleanNl, String(src || ''), cleanBy, nowIso, nowIso]
+        );
+    }
+    const saved = await getCustomStickerBySlot(slotNum);
+    return { ok: true, sticker: saved };
+}
+
+export async function deleteCustomStickerBySlot(slot) {
+    const slotNum = Math.floor(Number(slot));
+    if (!Number.isFinite(slotNum) || slotNum < 1 || slotNum > CUSTOM_STICKER_SLOTS_MAX) {
+        return { ok: false, error: 'invalid_slot' };
+    }
+    const existing = await getCustomStickerBySlot(slotNum);
+    if (!existing) return { ok: false, error: 'not_found' };
+    await dbRun('DELETE FROM custom_stickers WHERE slot = ?', [slotNum]);
+    return { ok: true, deleted: existing };
+}
+
 
