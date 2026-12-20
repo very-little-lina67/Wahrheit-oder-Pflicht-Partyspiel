@@ -797,8 +797,48 @@ app.use((req, res, next) => {
     next();
 });
 
-// Statische Dateien (Frontend)
+// Statische Dateien (Frontend) – strikte Allowlist verhindert Download von DB, Server-Code & Skripten
+const PUBLIC_STATIC_FILES = new Set([
+    '/',
+    '/index.html',
+    '/changelog.html',
+    '/durchschnitt.html',
+    '/regelwerk.html',
+    '/impressum.html',
+    '/datenschutz.html',
+    '/sw.js',
+    '/manifest.webmanifest',
+    '/icon-192.png',
+    '/icon-512.png',
+    '/apple-touch-icon.png',
+    '/apple-touch-icon-180.png',
+    '/favicon-32.png',
+    '/favicon-48.png',
+    '/docs/CHANGELOG.md',
+    '/docs/CHANGELOG.en.md',
+    '/docs/CHANGELOG.nl.md'
+]);
+const PUBLIC_STATIC_PREFIXES = ['/css/', '/js/'];
+
+app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    const reqPath = String(req.path || '');
+    if (reqPath.startsWith('/api/') || reqPath.startsWith('/socket.io/')) return next();
+    let decodedPath = reqPath;
+    try { decodedPath = decodeURIComponent(reqPath); } catch (_) { return res.status(400).end(); }
+    if (decodedPath.includes('..') || decodedPath.includes('\\') || /\/\.[^/]/.test(decodedPath)) {
+        return res.status(404).end();
+    }
+    const isAllowedFile = PUBLIC_STATIC_FILES.has(decodedPath);
+    const isAllowedPrefix = PUBLIC_STATIC_PREFIXES.some(p => decodedPath.startsWith(p));
+    if (!isAllowedFile && !isAllowedPrefix) {
+        return res.status(404).end();
+    }
+    next();
+});
+
 app.use(express.static(__dirname, {
+    dotfiles: 'deny',
     maxAge: '1h',
     setHeaders: (res, filePath) => {
         if (filePath.endsWith('.html') || filePath.endsWith('sw.js') || filePath.endsWith('.js') || filePath.endsWith('.css')) {
@@ -1093,7 +1133,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.31',
+        version: '2.1.32',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -2181,32 +2221,47 @@ app.put('/api/user/profile', requireAuth, async (req, res) => {
             'createdAt', 'updatedAt', 'lastActive', 'lastMonthlyRecapSeen', 'lastYearlyRecapSeen',
             'isOnline', 'presenceStatus'
         ]);
-        const numericBounds = {
-            xp: 10000000,
-            coins: 10000000,
-            monthlyCoins: 10000000,
-            bestMonthlyCoins: 10000000,
-            streak: 36500,
-            gameStreak: 100000,
-            truthCount: 1000000,
-            dareCount: 1000000,
-            jokerSkip: 10000,
-            jokerForce: 10000,
-            jokersUsedSkip: 1000000,
-            jokersUsedForce: 1000000,
-            totalPlaySeconds: 1000000000,
-            playSessionCount: 10000000
+        // Realistische Obergrenzen & maximale Zuwächse pro Request gegen Manipulation
+        const numericRules = {
+            xp: { max: 500000, maxInc: 150 },
+            coins: { max: 100000, maxInc: 50 },
+            monthlyCoins: { max: 100000, maxInc: 50 },
+            bestMonthlyCoins: { max: 100000, maxInc: 50 },
+            streak: { max: 3650, maxInc: 5 },
+            gameStreak: { max: 10000, maxInc: 10 },
+            truthCount: { max: 100000, maxInc: 20 },
+            dareCount: { max: 100000, maxInc: 20 },
+            jokerSkip: { max: 500, maxInc: 10 },
+            jokerForce: { max: 500, maxInc: 10 },
+            jokersUsedSkip: { max: 100000, maxInc: 10 },
+            jokersUsedForce: { max: 100000, maxInc: 10 },
+            totalPlaySeconds: { max: 100000000, maxInc: 3600 },
+            playSessionCount: { max: 1000000, maxInc: 10 }
         };
+        const currentDbUser = req.authDbUser || {};
+        const isPrivileged = isAdminOrMaster(currentDbUser.role, cleanEmail);
         const safePatch = {};
         for (const [k, v] of Object.entries(rawBody)) {
             if (disallowedKeys.has(k) || v === undefined) continue;
-            if (Object.prototype.hasOwnProperty.call(numericBounds, k)) {
+            if (Object.prototype.hasOwnProperty.call(numericRules, k)) {
                 const n = Number(v);
                 if (!Number.isFinite(n)) continue;
-                safePatch[k] = Math.min(numericBounds[k], Math.max(0, Math.floor(n)));
+                const rule = numericRules[k];
+                const floored = Math.max(0, Math.floor(n));
+                if (isPrivileged) {
+                    safePatch[k] = Math.min(rule.max, floored);
+                } else {
+                    const currentVal = Math.max(0, Math.floor(Number(currentDbUser[k]) || 0));
+                    const maxAllowed = Math.min(rule.max, currentVal + rule.maxInc);
+                    safePatch[k] = Math.min(maxAllowed, floored);
+                }
             } else {
                 safePatch[k] = v;
             }
+        }
+        // bestMonthlyCoins darf den legitimen aktuellen Monatsstand nicht unterschreiten
+        if (Object.prototype.hasOwnProperty.call(safePatch, 'monthlyCoins') && Object.prototype.hasOwnProperty.call(safePatch, 'bestMonthlyCoins')) {
+            safePatch.bestMonthlyCoins = Math.max(safePatch.bestMonthlyCoins, safePatch.monthlyCoins);
         }
         const updated = await updateUserProfile(cleanEmail, safePatch);
         const cleanUser = stripSensitiveUserFields(updated);
@@ -2536,7 +2591,7 @@ app.post('/api/dm/send', requireAuth, async (req, res) => {
                 error: 'Nachricht blockiert: Beleidigungen sind nicht erlaubt.'
             });
         }
-        const senderName = fromName || req.authDbUser.name || '';
+        const senderName = String(req.authDbUser?.name || req.authUser.email.split('@')[0] || 'Spieler').trim().slice(0, 60);
         const msg = await saveDirectMessage(cleanFrom, senderName, toEmail, text);
 
         // 1. Sofortige Echtzeit-Auslieferung via WebSocket

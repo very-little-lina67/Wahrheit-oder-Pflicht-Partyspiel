@@ -5,6 +5,22 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.32] - 2026-12-20
+
+### Features & Improvements
+- **Live-Chat im Spiel leicht vergrößert (`css/style.css`):** `#chat-messages` minimal höher gemacht (`height: min(33vh, 260px)`, `min-height: 160px`, `max-height: 310px`), damit Nachrichten und Sticker während der Runde etwas angenehmer lesbar sind.
+
+### Security & Bug Fixes
+- **Datenbank & Backend-Dateien per Freigabeliste geschützt (`server.js`):** Vor `express.static(__dirname)` blockiert eine strikte Allowlist nun den direkten Download von Datenbank-, Server- und Konfigurationsdateien (`wop.sqlite*`, `server.js`, `database.js`, `package.json`, `lib/`, `scripts/`, `docs/ARCHITECTURE.md` u. a. → HTTP 404); alle echten Frontend-Dateien bleiben erreichbar.
+- **DM-Absendername abgesichert (`server.js`, `js/app.js`):** `POST /api/dm/send` verwendet immer den gespeicherten Kontonamen des angemeldeten Absenders statt des Request-Bodys; `renderDmThread()` escaped Absendername, Zeitstempel und Nachrichtentext durchgängig mit `escapeHtml()`.
+- **Coins, XP & Joker vor Manipulation geschützt (`server.js`):** `PUT /api/user/profile` begrenzt Zuwächse pro Speichervorgang realistisch gegen den aktuellen Datenbankstand (z. B. max. `+150` XP, `+50` Coins, `+10` Joker pro Request) mit engeren Obergrenzen – normales Spielen, Shop-Käufe und Ausgeben funktionieren unverändert.
+
+### Misc
+- Version **2.1.32** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.32`; SW **`wop-party-v111`**.
+
+---
+
+
 ## [2.1.31] - 2026-12-20
 
 ### Features & Improvements

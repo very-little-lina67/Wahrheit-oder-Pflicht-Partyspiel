@@ -13651,18 +13651,19 @@ function openAdminApplyModal() {
                 const from = String(d.fromEmail || "").toLowerCase();
                 const isOwn = from === String(myEmail).toLowerCase();
                 const name = isOwn ? (currentLang === "de" ? "Du" : "You") : (d.fromName || dmTargetName || "…");
+                const safeName = escapeHtml(name);
                 const rawDmText = String(d.text || "");
                 const stickerObj = (typeof window.wopParseStickerToken === "function") ? window.wopParseStickerToken(rawDmText) : null;
                 const safe = stickerObj
                     ? window.wopRenderStickerImgHtml(stickerObj, currentLang)
-                    : rawDmText.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                    : escapeHtml(rawDmText);
                 let time = "";
                 try {
                     if (d.createdAt && d.createdAt.toDate) time = d.createdAt.toDate().toLocaleString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
                     else if (d.createdAtMs) time = new Date(d.createdAtMs).toLocaleString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
                     else if (d.createdAt) time = new Date(d.createdAt).toLocaleString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
                 } catch (e) {}
-                html += `<div class="dm-msg${isOwn ? " own" : ""}${stickerObj ? " dm-msg--sticker" : ""}"><div class="dm-meta">${name}${time ? " · " + time : ""}</div>${safe}</div>`;
+                html += `<div class="dm-msg${isOwn ? " own" : ""}${stickerObj ? " dm-msg--sticker" : ""}"><div class="dm-meta">${safeName}${time ? " · " + escapeHtml(time) : ""}</div>${safe}</div>`;
             });
             box.innerHTML = html;
             box.scrollTop = box.scrollHeight;

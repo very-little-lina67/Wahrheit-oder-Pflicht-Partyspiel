@@ -5,6 +5,22 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.32] - 2026-12-20
+
+### Functies & Verbeteringen
+- **Live-chat tijdens het spel iets groter (`css/style.css`):** `#chat-messages` iets hoger gemaakt (`height: min(33vh, 260px)`, `min-height: 160px`, `max-height: 310px`), zodat berichten en stickers tijdens een ronde fijner leesbaar zijn.
+
+### Beveiliging & Bugfixes
+- **Database & backend-bestanden beschermd met vaste toelatingslijst (`server.js`):** Vóór `express.static(__dirname)` blokkeert een strikte allowlist nu de directe download van database-, server- en configuratiebestanden (`wop.sqlite*`, `server.js`, `database.js`, `package.json`, `lib/`, `scripts/`, `docs/ARCHITECTURE.md` e.a. → HTTP 404), terwijl alle frontendbestanden bereikbaar blijven.
+- **DM-afzendernaam beveiligd (`server.js`, `js/app.js`):** `POST /api/dm/send` gebruikt altijd de opgeslagen accountnaam uit de database in plaats van de aanvraagdata; `renderDmThread()` escapet naam, tijdstip en berichttekst met `escapeHtml()`.
+- **Munten, XP & jokers beschermd tegen manipulatie (`server.js`):** `PUT /api/user/profile` begrenst verhogingen per opslagactie realistisch tegenover de huidige databasewaarde (bijv. max. `+150` XP, `+50` munten, `+10` jokers per verzoek) met strakkere limieten, terwijl normaal spelen en winkelaankopen gewoon blijven werken.
+
+### Overig
+- Versie **2.1.32** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.32`; SW **`wop-party-v111`**.
+
+---
+
+
 ## [2.1.31] - 2026-12-20
 
 ### Functies & Verbeteringen

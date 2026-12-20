@@ -1,6 +1,22 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.32] - 2026-12-20
+
+### Features & Improvements
+- **Slightly Taller In-Game Live Chat (`css/style.css`):** Increased `#chat-messages` height modestly (`height: min(33vh, 260px)`, `min-height: 160px`, `max-height: 310px`) so messages and stickers have a bit more breathing room during play.
+
+### Security & Bug Fixes
+- **Protected database & backend files via strict static allowlist (`server.js`):** Added an explicit allowlist middleware before `express.static(__dirname)` so database, server, and config files (`wop.sqlite*`, `server.js`, `database.js`, `package.json`, `lib/`, `scripts/`, `docs/ARCHITECTURE.md`, etc.) return HTTP 404 while all frontend assets remain served normally.
+- **Hardened DM sender names (`server.js`, `js/app.js`):** `POST /api/dm/send` now always uses the authenticated user's stored database name instead of the request body; `renderDmThread()` escapes sender names, timestamps, and message text with `escapeHtml()`.
+- **Prevented XP, Coin & Joker tampering (`server.js`):** `PUT /api/user/profile` now clamps per-request increases against the current database balance (e.g., max `+150` XP, `+50` coins, `+10` jokers per save) with tighter overall caps while keeping normal gameplay and shop spending intact.
+
+### Misc
+- Version **2.1.32** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.32`; SW **`wop-party-v111`**.
+
+---
+
+
 ## [2.1.31] - 2026-12-20
 
 ### Features & Improvements
