@@ -1,6 +1,43 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.31] - 2026-12-20
+
+### Features & Improvements
+- **10 New Chat Stickers for Everyone Across All Chats (`js/stickers.js`, `index.html`, `css/style.css`, `js/app.js`, `server.js`):**
+  - **Available everywhere:** The new stickers (**TRUTH**, **DARE**, **SPICY**, **CONFESS!**, **WILD CARD**, **PARTY TIME**, **SHOTS**, **SKIP**, **NO SKIP**, **GAME OVER**) are now free for everyone in **Lobby/Party Chat**, **in-game private whispers**, and regular **Direct Messages (DMs)** outside of a game.
+  - **Instant send & readable previews:** A compact sticker picker button next to each chat input opens the grid; tapping a sticker sends it right away without clearing any draft message. DM inbox previews, toasts, and push notifications display a readable preview (`🎨 Sticker: …`).
+  - **No loose image files on GitHub:** All 10 stickers are bundled as compressed transparent WebP data URIs inside a single file (`js/stickers.js`, ~152 KB) to keep the repository clean.
+  - **Works in all modes:** Stickers work seamlessly in Party, Kids, Christmas Special (18+), and Offline modes and bypass Kids auto-translation/TTS.
+
+### Bug Fixes
+- **Tightened CORS/WebSocket origin check (`server.js`):** Removed the blanket `*.run.app` allow rule; only configured domains, `omoflow.de`, `localhost`, and true same-origin requests are allowed.
+- **Protected unverified accounts without SMTP (`server.js`):** Existing unverified accounts can no longer be overwritten or auto-verified via re-registration when SMTP is not configured.
+- **Counted `xmas_adult` playtime in daily stats (`server.js`):** `/api/user/record-playtime` now records `xmas_adult` usage in `daily_mode_stats` during the season.
+- **Faster feedback list rendering (`js/app.js`):** Batched HTML rendering into a single `container.innerHTML` assignment instead of `+=` inside the loop.
+- **iOS Safari seasonal option fix (`js/app.js`):** Detaches `xmas_adult` `<option>` elements outside the season and restores them cleanly during the season.
+
+### Misc
+- Version **2.1.31** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.31`; SW **`wop-party-v110`** (including `./js/stickers.js` in precache).
+
+---
+
+
+## [2.1.30] - 2026-12-20
+
+### Features & Improvements
+- **New “Christmas Special (Adults Only 18+)” Mode through Dec 28, 2026 (`lib/lobby-policy.mjs`, `database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **Available through Dec 28, 2026 (Europe/Berlin):** Selectable as `xmas_adult` in online lobbies, offline mode, and the lobby waiting room; automatically hidden and safely normalized back to Party Mode on both client and server starting Dec 29, 2026 (`isXmasAdultSeason`).
+  - **No Random Questions (Custom Prompts Only):** In Christmas Special (18+), the **“💡 Random idea”** button (`#ui-task-idea-btn`) is hidden and `fillTaskIdea()` returns early so players write their own custom truths and dares.
+  - **Expanded 18+ Christmas Wheel (DE / EN / NL):** Grew `xmasAdultWheelSectors` to **20 festive adult tasks** (combined with `xmasWheelSectors` for **38 total Christmas wheel tasks**), adding new 5-second comedy acting challenges around “almost peeing your pants”, bladder checks, mulled wine sips, and mistletoe flirts.
+  - **Styling, Live Stats & Lobby Sync:** Added a crimson-and-gold mode badge (`.lobby-mode-badge--xmas-adult`), full real-time lobby mode sync, and tracking in `daily_mode_stats` / `todayModeStats`.
+
+### Misc
+- Version **2.1.30** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.30`; SW **`wop-party-v109`**.
+
+---
+
+
 ## [2.1.29] - 2026-12-17
 
 ### Features & Improvements

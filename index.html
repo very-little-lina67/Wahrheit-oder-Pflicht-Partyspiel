@@ -22,12 +22,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.29"></script>
+    <script src="js/wop-socket-client.js?v=2.1.31"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.29">
+    <link rel="stylesheet" href="css/style.css?v=2.1.31">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.29">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.31">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -253,7 +253,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.29</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.31</span>
             </div>
         </div>
     </div>
@@ -1238,8 +1238,12 @@
                 </div>
             </header>
             <div id="dm-messages" class="dm-messages dm-messages-full"></div>
-            <div class="dm-compose">
+            <div class="dm-compose wop-sticker-anchor">
+                <div id="dm-sticker-picker" class="wop-sticker-picker hidden" role="dialog" aria-label="Sticker"></div>
                 <input type="text" id="dm-input" placeholder="Nachricht…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();window.sendDirectMessage&&sendDirectMessage();}">
+                <button type="button" class="wop-sticker-btn" id="ui-dm-sticker-btn" onclick="event.preventDefault();event.stopPropagation();window.toggleStickerPicker&&toggleStickerPicker('dm');" title="Sticker" aria-label="Sticker" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M14 3v4a2 2 0 0 0 2 2h4"/><path d="M8 13s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                </button>
                 <button type="button" class="btn-blue" id="ui-dm-send-btn" onclick="event.preventDefault();window.sendDirectMessage&&sendDirectMessage();">Senden</button>
             </div>
         </div>
@@ -1304,6 +1308,7 @@
                 <label for="lobby-mode-select" id="ui-lobby-mode-label" class="lobby-mode-label">🎭 Spielmodus / Altersgruppe:</label>
                 <select id="lobby-mode-select" onchange="onSetupLobbyModeChange(this.value)" style="font-size: 13px; padding: 8px; margin: 4px 0 6px;">
                     <option value="adult" id="ui-mode-opt-adult">🎉 Partymodus (Erwachsene 18+)</option>
+                    <option value="xmas_adult" id="ui-mode-opt-xmas-adult">🎄❤️ Weihnachtsspecial (nur Erwachsene 18+ · bis 28.12.)</option>
                     <option value="kids" id="ui-mode-opt-kids">🧸 Kinder- &amp; Familienmodus (ab 6 Jahren · ohne Alkohol &amp; 18+)</option>
                     <option value="offline" id="ui-mode-opt-offline">📱 Offline-Modus (1 Gerät / Pass &amp; Play)</option>
                 </select>
@@ -1313,6 +1318,7 @@
                     <label for="offline-submode-select" id="ui-offline-submode-label" class="lobby-mode-label" style="margin-top:8px;">🎭 Altersgruppe im Offline-Modus:</label>
                     <select id="offline-submode-select" onchange="onOfflineSubmodeChange(this.value)" style="font-size: 13px; padding: 8px; margin: 4px 0 6px;">
                         <option value="adult" id="ui-offline-submode-adult">🎉 Partymodus (Erwachsene 18+)</option>
+                        <option value="xmas_adult" id="ui-offline-submode-xmas-adult">🎄❤️ Weihnachtsspecial (nur Erwachsene 18+ · bis 28.12.)</option>
                         <option value="kids" id="ui-offline-submode-kids">🧸 Kinder- &amp; Familienmodus (ab 6 Jahren · ohne Alkohol &amp; 18+)</option>
                     </select>
                 </div>
@@ -1353,6 +1359,7 @@
                     <label for="lobby-wait-mode-select" id="ui-lobby-wait-mode-label" style="font-size:11px; color:#cbd5e1; display:block; margin-bottom:4px;">Spielmodus ändern:</label>
                     <select id="lobby-wait-mode-select" onchange="hostChangeLobbyMode(this.value)" style="font-size:12px; padding:6px 8px; margin:0;">
                         <option value="adult" id="ui-wait-mode-opt-adult">🎉 Partymodus (Erwachsene 18+)</option>
+                        <option value="xmas_adult" id="ui-wait-mode-opt-xmas-adult">🎄❤️ Weihnachtsspecial (nur Erwachsene 18+ · bis 28.12.)</option>
                         <option value="kids" id="ui-wait-mode-opt-kids">🧸 Kinder- &amp; Familienmodus (FSK 0)</option>
                     </select>
                 </div>
@@ -1536,8 +1543,12 @@
                         <option value="all" id="ui-chat-to-all">🌐 Alle (öffentlich)</option>
                     </select>
                 </div>
-                <div class="chat-input-row" style="display: flex; gap: 6px; align-items: stretch;">
+                <div class="chat-input-row wop-sticker-anchor" style="display: flex; gap: 6px; align-items: stretch;">
+                    <div id="chat-sticker-picker" class="wop-sticker-picker hidden" role="dialog" aria-label="Sticker"></div>
                     <input type="text" id="chat-input" placeholder="Nachricht eingeben…" style="flex: 1 1 0; min-width: 0; margin:0; font-size: 14px; padding: 10px;" onkeydown="if(event.key === 'Enter') sendChatMessage()">
+                    <button type="button" class="wop-sticker-btn" id="ui-chat-sticker-btn" onclick="event.preventDefault();event.stopPropagation();window.toggleStickerPicker&&toggleStickerPicker('chat');" title="Sticker" aria-label="Sticker" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M14 3v4a2 2 0 0 0 2 2h4"/><path d="M8 13s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                    </button>
                     <button type="button" id="ui-chat-mic-btn" class="kids-mic-btn kids-mic-btn--chat hidden" onclick="toggleKidsVoiceRecording('chat')" title="Sprechen &amp; automatisch übersetzen">🎤</button>
                     <button class="btn-blue" style="width: auto; min-width: 72px; flex-shrink: 0; margin:0; padding:10px 12px; font-size: 13px; font-weight:600;" onclick="sendChatMessage()" id="ui-chat-send">Send</button>
                 </div>
@@ -1629,19 +1640,21 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.29</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.31</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.29"></script>
+    <script src="js/cookie-consent.js?v=2.1.31"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.29"></script>
+    <script src="js/sileo-bundle.js?v=2.1.31"></script>
     <!-- Gemeinsamer Inhalts- & Kindermodus-Filter -->
-    <script src="js/content-filter.js?v=2.1.29"></script>
+    <script src="js/content-filter.js?v=2.1.31"></script>
+    <!-- Gebündelte Chat-Sticker (ohne lose Bilddateien) -->
+    <script src="js/stickers.js?v=2.1.31"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.29"></script>
+    <script src="js/app.js?v=2.1.31"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {

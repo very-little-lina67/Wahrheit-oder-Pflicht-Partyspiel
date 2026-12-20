@@ -515,11 +515,20 @@ const app = express();
 app.set('trust proxy', true);
 
 // CORS-Konfiguration (Allowlist)
-const allowedOrigins = process.env.CORS_ORIGIN
+const envCorsOrigins = process.env.CORS_ORIGIN
     ? process.env.CORS_ORIGIN.split(',').map(s => s.trim()).filter(Boolean)
     : ['https://www.wop.omoflow.de', 'https://wop.omoflow.de', 'http://localhost:3000', 'http://localhost:3002'];
+const allowedOrigins = Array.from(new Set([
+    ...envCorsOrigins,
+    ...(process.env.APP_URL ? [String(process.env.APP_URL).trim().replace(/\/+$/, '')] : [])
+].filter(Boolean)));
 
-function isOriginAllowed(origin) {
+function getRequestHost(req) {
+    if (!req || !req.headers) return '';
+    return String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
+}
+
+function isOriginAllowed(origin, req) {
     if (!origin) return true;
     if (allowedOrigins.includes(origin)) return true;
     try {
@@ -527,20 +536,18 @@ function isOriginAllowed(origin) {
         const host = u.hostname.toLowerCase();
         if (host === 'localhost' || host === '127.0.0.1') return true;
         if (host === 'omoflow.de' || host.endsWith('.omoflow.de')) return true;
-        if (host.endsWith('.run.app')) return true;
+        const reqHost = getRequestHost(req);
+        if (reqHost && u.host.toLowerCase() === reqHost) return true;
     } catch (_) {}
     return false;
 }
 
-app.use(cors({
-    origin: (origin, callback) => {
-        if (isOriginAllowed(origin)) {
-            callback(null, true);
-        } else {
-            callback(new Error('Origin not allowed by CORS'));
-        }
-    },
-    credentials: true
+app.use(cors((req, callback) => {
+    const origin = req.headers && req.headers.origin;
+    callback(null, {
+        origin: isOriginAllowed(origin, req),
+        credentials: true
+    });
 }));
 
 app.use(express.json({ limit: '10mb' }));
@@ -659,7 +666,7 @@ function verifyCookieCsrf(req) {
     const reqHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
     const origin = String(req.headers.origin || '').trim();
     if (origin) {
-        if (isOriginAllowed(origin)) return true;
+        if (isOriginAllowed(origin, req)) return true;
         try {
             if (reqHost && new URL(origin).host.toLowerCase() === reqHost) return true;
         } catch (_) {}
@@ -668,7 +675,7 @@ function verifyCookieCsrf(req) {
     if (referer) {
         try {
             const refUrl = new URL(referer);
-            if (isOriginAllowed(refUrl.origin)) return true;
+            if (isOriginAllowed(refUrl.origin, req)) return true;
             if (reqHost && refUrl.host.toLowerCase() === reqHost) return true;
         } catch (_) {}
     }
@@ -803,10 +810,17 @@ app.use(express.static(__dirname, {
 
 const server = http.createServer(app);
 const io = new Server(server, {
+    allowRequest: (req, callback) => {
+        const origin = req && req.headers && req.headers.origin;
+        if (isOriginAllowed(origin, req)) {
+            callback(null, true);
+        } else {
+            callback('Origin not allowed', false);
+        }
+    },
     cors: {
         origin: (origin, callback) => {
-            if (isOriginAllowed(origin)) callback(null, true);
-            else callback(new Error('Origin not allowed'));
+            callback(null, isOriginAllowed(origin));
         },
         methods: ['GET', 'POST'],
         credentials: true
@@ -922,6 +936,7 @@ function computeLiveLobbySnapshot() {
     let activeGameLobbiesCount = 0;
     let activePartyCount = 0;
     let activeKidsCount = 0;
+    let activeXmasAdultCount = 0;
     let latestLobbyActivityMs = 0;
     const lobbyPlayerKeys = new Set();
     const activeGamePlayerKeys = new Set();
@@ -931,7 +946,9 @@ function computeLiveLobbySnapshot() {
         activeLobbiesCount += 1;
         const started = Boolean(lobby.state && (lobby.state.started || lobby.state.gameStarted));
         if (started) activeGameLobbiesCount += 1;
-        if (getLobbyMode(lobby) === 'kids') activeKidsCount += 1;
+        const mode = getLobbyMode(lobby);
+        if (mode === 'kids') activeKidsCount += 1;
+        else if (mode === 'xmas_adult') activeXmasAdultCount += 1;
         else activePartyCount += 1;
         const upd = Number(lobby.updatedAt) || 0;
         if (upd > latestLobbyActivityMs) latestLobbyActivityMs = upd;
@@ -976,7 +993,7 @@ function computeLiveLobbySnapshot() {
         onlineSockets: connectedSocketsCount,
         activeLobbies: activeLobbiesCount,
         activeGames: activeGameLobbiesCount,
-        activeModeCounts: { party: activePartyCount, kids: activeKidsCount },
+        activeModeCounts: { party: activePartyCount, kids: activeKidsCount, xmas_adult: activeXmasAdultCount },
         latestActivityAtMs: latestLobbyActivityMs > 0 ? latestLobbyActivityMs : null,
         updatedAt: Date.now()
     };
@@ -999,14 +1016,20 @@ function formatGlobalAveragesPayload(snapshot) {
     const dbLastMs = Number(snapshot.lastUserActivityAtMs) || 0;
     const liveLastMs = Number(live.latestActivityAtMs) || 0;
     const lastActivityAtMs = Math.max(dbLastMs, liveLastMs) || null;
-    const dbTodayMode = snapshot.todayModeStats || { dayKey: snapshot.dayKey, party: 0, kids: 0 };
+    const dbTodayMode = snapshot.todayModeStats || { dayKey: snapshot.dayKey, party: 0, kids: 0, xmas_adult: 0 };
     const partyToday = Math.max(Number(dbTodayMode.party) || 0, Number(live.activeModeCounts?.party) || 0);
     const kidsToday = Math.max(Number(dbTodayMode.kids) || 0, Number(live.activeModeCounts?.kids) || 0);
+    const xmasAdultToday = Math.max(Number(dbTodayMode.xmas_adult) || 0, Number(live.activeModeCounts?.xmas_adult) || 0);
     let popularModeToday = null;
-    if (partyToday > 0 || kidsToday > 0) {
-        if (partyToday > kidsToday) popularModeToday = 'party';
-        else if (kidsToday > partyToday) popularModeToday = 'kids';
-        else popularModeToday = 'tie';
+    const modeEntries = [
+        ['party', partyToday],
+        ['kids', kidsToday],
+        ['xmas_adult', xmasAdultToday]
+    ];
+    const maxCount = Math.max(partyToday, kidsToday, xmasAdultToday);
+    if (maxCount > 0) {
+        const winners = modeEntries.filter(([, count]) => count === maxCount);
+        popularModeToday = winners.length === 1 ? winners[0][0] : 'tie';
     }
     return {
         dayKey: snapshot.dayKey,
@@ -1025,6 +1048,7 @@ function formatGlobalAveragesPayload(snapshot) {
             dayKey: snapshot.dayKey,
             party: partyToday,
             kids: kidsToday,
+            xmas_adult: xmasAdultToday,
             popularMode: popularModeToday
         },
         trends: snapshot.trends || null,
@@ -1069,7 +1093,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.29',
+        version: '2.1.31',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -1206,14 +1230,24 @@ app.post('/api/auth/register', async (req, res) => {
                 return res.status(409).json({ error: 'Ein Account mit dieser E-Mail existiert bereits.' });
             }
 
-            // Wenn kein SMTP konfiguriert ist (oder Master), unbestätigtes Konto direkt freischalten
-            if (!smtpConfigured || isMasterEmail(cleanEmail)) {
-                await updateUnverifiedRegistration(cleanEmail, {
-                    name: username.trim(),
-                    passHash: finalHash,
-                    verificationCode: '',
-                    verificationExpires: ''
+            // Ohne SMTP dürfen bestehende (auch unbestätigte) Konten nicht überschrieben oder direkt freigeschaltet werden
+            if (!smtpConfigured) {
+                const verifiedMatch = verifyPasswordServer({ password, passHash }, existing.passHash);
+                if (!verifiedMatch.valid) {
+                    return res.status(409).json({
+                        error: 'Ein Account mit dieser E-Mail existiert bereits.'
+                    });
+                }
+                return res.status(409).json({
+                    error: 'Dieses Konto wurde noch nicht bestätigt. Bitte E-Mail-Bestätigung (SMTP) aktivieren oder den Support kontaktieren.'
                 });
+            }
+
+            if (isMasterEmail(cleanEmail)) {
+                const verifiedMaster = verifyPasswordServer({ password, passHash }, existing.passHash);
+                if (!verifiedMaster.valid) {
+                    return res.status(409).json({ error: 'Ein Account mit dieser E-Mail existiert bereits.' });
+                }
                 const verifiedResumed = await markEmailVerified(cleanEmail);
                 if (clientIp) {
                     try { await updateUserLastIp(cleanEmail, clientIp); } catch (_) {}
@@ -2015,8 +2049,11 @@ app.post('/api/user/record-playtime', requireAuth, async (req, res) => {
             const status = result.error === 'not_found' ? 404 : 400;
             return res.status(status).json({ error: result.error || 'Speichern fehlgeschlagen.' });
         }
-        if (body && (body.mode === 'kids' || body.mode === 'party')) {
-            await recordDailyModeUsage(body.mode).catch(() => {});
+        if (body && (body.mode === 'kids' || body.mode === 'party' || body.mode === 'xmas_adult')) {
+            const normalizedUsageMode = body.mode === 'kids'
+                ? 'kids'
+                : (normalizeLobbyMode(body.mode) === 'xmas_adult' ? 'xmas_adult' : 'party');
+            await recordDailyModeUsage(normalizedUsageMode).catch(() => {});
         }
         broadcastGlobalAveragesUpdate();
         emitToUser(email, 'user:profile_updated', {
@@ -2511,9 +2548,13 @@ app.post('/api/dm/send', requireAuth, async (req, res) => {
         // Verhindert auf iOS und Android doppelte Benachrichtigungen (OS-Banner über App-Ansicht).
         const recipientIsActive = isUserActiveInApp(toEmail);
         if (!recipientIsActive) {
+            const stickerMatch = String(text || '').trim().match(/^\[\[sticker:([a-z0-9_]+)\]\]$/i);
+            const pushBody = stickerMatch
+                ? ('🎨 Sticker: ' + stickerMatch[1].replace(/_/g, ' ').toUpperCase())
+                : String(text).slice(0, 100);
             sendWebPushNotification(toEmail, {
                 title: `💬 ${senderName || 'Neue Nachricht'}`,
-                body: String(text).slice(0, 100),
+                body: pushBody,
                 icon: './icon-192.png',
                 badge: './favicon-48.png',
                 tag: `dm-${cleanFrom}`,

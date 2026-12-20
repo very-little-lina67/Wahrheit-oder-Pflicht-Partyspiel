@@ -5,6 +5,43 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.31] - 2026-12-20
+
+### Functies & Verbeteringen
+- **10 nieuwe chatstickers voor iedereen in elke chat (`js/stickers.js`, `index.html`, `css/style.css`, `js/app.js`, `server.js`):**
+  - **Overal te gebruiken:** De nieuwe stickers (**TRUTH**, **DARE**, **SPICY**, **CONFESS!**, **WILD CARD**, **PARTY TIME**, **SHOTS**, **SKIP**, **NO SKIP**, **GAME OVER**) zijn nu gratis voor iedereen beschikbaar in de **lobby-/partychat**, in **fluisterberichten tijdens het spel** en in gewone **privéberichten (DM's)** buiten een spel.
+  - **Direct versturen & duidelijke voorvertoning:** Met de stickerknop naast het invoerveld opent een compact menu; tikken verstuurt de sticker direct zonder getypte tekst te wissen. In de DM-inbox, toasts en pushmeldingen verschijnt een leesbare voorvertoning (`🎨 Sticker: …`).
+  - **Geen losse afbeeldingsbestanden op GitHub:** Alle 10 stickers zijn als gecomprimeerde transparante WebP-afbeeldingen gebundeld in één bestand (`js/stickers.js`, ~152 KB) voor een opgeruimde repository.
+  - **Werkt in elke modus:** Stickers werken in Party-, Kids-, Kerstspecial-(18+)- en offline modus en slaan vertaling/voorlezen in de kindermodus over.
+
+### Bugfixes
+- **Strakkere CORS-/WebSocket-controle (`server.js`):** De algemene vrijgave voor willekeurige `*.run.app`-domeinen is verwijderd; alleen geconfigureerde domeinen, `omoflow.de`, `localhost` en echte same-origin verzoeken zijn toegestaan.
+- **Onbevestigde accounts zonder SMTP beschermd (`server.js`):** Bestaande onbevestigde accounts kunnen zonder mailserver niet meer worden overschreven of direct geactiveerd.
+- **`xmas_adult`-speeltijd in dagstatistieken (`server.js`):** `/api/user/record-playtime` telt `xmas_adult` tijdens het seizoen nu correct mee in `daily_mode_stats`.
+- **Snellere feedbacklijst (`js/app.js`):** Kaarten worden verzameld en in één keer in `container.innerHTML` gezet in plaats van `+=` in een lus.
+- **iOS Safari seizoensoptie (`js/app.js`):** Buiten het seizoen worden de `xmas_adult`-opties echt uit de `<select>` verwijderd en tijdens het seizoen netjes teruggeplaatst.
+
+### Overig
+- Versie **2.1.31** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.31`; SW **`wop-party-v110`** (inclusief `./js/stickers.js` in de precache).
+
+---
+
+
+## [2.1.30] - 2026-12-20
+
+### Functies & Verbeteringen
+- **Nieuwe spelmodus „Kerstspecial (alleen volwassenen 18+)“ t/m 28-12-2026 (`lib/lobby-policy.mjs`, `database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **Tijdelijk beschikbaar t/m 28-12-2026 (Europe/Berlin):** Als `xmas_adult` te kiezen in de online lobby, offline modus en wachtkamer; wordt vanaf 29-12-2026 automatisch verborgen en op client en server teruggezet naar Partymodus (`isXmasAdultSeason`).
+  - **Zonder willekeurige vragen (eigen opdrachten):** In de Kerstspecial (18+) is de knop **„💡 Willekeurig idee“** (`#ui-task-idea-btn`) verborgen en `fillTaskIdea()` uitgeschakeld, zodat spelers hun eigen vragen en opdrachten bedenken.
+  - **Uitgebreid 18+-kerstrad (DE / EN / NL):** `xmasAdultWheelSectors` uitgebreid naar **20 feestelijke 18+-opdrachten** (samen met `xmasWheelSectors` **38 kerstrad-opdrachten** in totaal), inclusief nieuwe 5-seconden-toneelopdrachten rond „bijna in de broek plassen“, blaaschecks, glühwein-toosts en maretak-flirts.
+  - **Design, Live-statistieken & Lobby-sync:** Rood-gouden modusbadge (`.lobby-mode-badge--xmas-adult`), volledige realtime lobbysynchronisatie en telling in `daily_mode_stats` / `todayModeStats`.
+
+### Overig
+- Versie **2.1.30** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.30`; SW **`wop-party-v109`**.
+
+---
+
+
 ## [2.1.29] - 2026-12-17
 
 ### Functies & Verbeteringen

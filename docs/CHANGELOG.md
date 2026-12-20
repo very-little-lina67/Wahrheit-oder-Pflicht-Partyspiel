@@ -5,6 +5,43 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.31] - 2026-12-20
+
+### Features & Improvements
+- **10 neue Chat-Sticker für alle Spieler & alle Chats (`js/stickers.js`, `index.html`, `css/style.css`, `js/app.js`, `server.js`):**
+  - **Überall nutzbar:** Die neuen Sticker (**TRUTH**, **DARE**, **SPICY**, **CONFESS!**, **WILD CARD**, **PARTY TIME**, **SHOTS**, **SKIP**, **NO SKIP**, **GAME OVER**) sind ab sofort kostenlos für alle Spieler im **Lobby-/Party-Chat**, im **Flüster-Chat (Privat im Spiel)** sowie im normalen **Privat-Chat / Direktnachrichten (DM)** außerhalb einer Runde verfügbar.
+  - **Direktes Senden & schöne Vorschau:** Über den neuen Sticker-Button neben dem Eingabefeld öffnet sich ein kompaktes Sticker-Menü; ein Tipp sendet den Sticker sofort (ohne bereits getippten Text im Eingabefeld zu löschen). Im DM-Posteingang, in Toasts und in Push-Benachrichtigungen erscheint eine lesbare Vorschau (`🎨 Sticker: …`).
+  - **Ohne lose Bilddateien auf GitHub:** Alle 10 Sticker sind als transparente, komprimierte WebP-Grafiken gebündelt in einer einzigen Datei (`js/stickers.js`, ~152 KB) abgelegt – kein Bilder-Ordner-Ballast im Repository.
+  - **Kompatibel mit allen Modi:** Sticker funktionieren im Party-, Kids-, Weihnachtsspecial-(18+)- und Offline-Modus und werden im Kindermodus nicht versehentlich übersetzt oder vorgelesen.
+
+### Bug Fixes
+- **CORS-/WebSocket-Freigabe verschärft (`server.js`):** Die pauschale Freigabe für beliebige `*.run.app`-Domains entfernt; erlaubt bleiben konfigurierte Domains, `omoflow.de`, `localhost` sowie echte Same-Origin-Anfragen.
+- **Unbestätigte Konten ohne SMTP geschützt (`server.js`):** Bestehende, unbestätigte Konten können ohne Mailserver nicht mehr durch erneute Registrierung überschrieben oder direkt freigeschaltet werden.
+- **`xmas_adult`-Spielzeit in Tagesstatistik (`server.js`):** `/api/user/record-playtime` zählt `xmas_adult` während der Saison jetzt korrekt in `daily_mode_stats`.
+- **Feedback-Liste schneller (`js/app.js`):** Statt `container.innerHTML += ...` in einer Schleife werden die Karten gesammelt und in einem Schritt gerendert.
+- **iOS-Safari Saison-Option (`js/app.js`):** Außerhalb der Saison werden die `xmas_adult`-Optionen vollständig aus dem `<select>` entfernt und während der Saison sauber wieder eingesetzt.
+
+### Misc
+- Version **2.1.31** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.31`; SW **`wop-party-v110`** (inkl. `./js/stickers.js` im Precache).
+
+---
+
+
+## [2.1.30] - 2026-12-20
+
+### Features & Improvements
+- **Neuer Spielmodus „Weihnachtsspecial (nur Erwachsene 18+)“ bis 28.12.2026 (`lib/lobby-policy.mjs`, `database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`):**
+  - **Saisonal begrenzt bis 28.12.2026 (Europe/Berlin):** Der Modus `xmas_adult` ist in der Online-Lobby, im Offline-Modus und im Wartesaal wählbar und wird ab dem 29.12.2026 automatisch ausgeblendet bzw. server- und clientseitig auf den normalen Partymodus zurückgesetzt (`isXmasAdultSeason`).
+  - **Ohne Zufallsfragen (eigene Fragen & Pflichten):** Im Weihnachtsspecial (18+) ist der Button **„💡 Zufalls-Idee“** (`#ui-task-idea-btn`) ausgeblendet und `fillTaskIdea()` deaktiviert – die Runde denkt sich ihre eigenen Fragen und Pflichten aus.
+  - **Erweitertes 18+-Weihnachts-Glücksrad (DE / EN / NL):** `xmasAdultWheelSectors` auf **20 spezielle Aufgaben** erweitert (kombiniert mit `xmasWheelSectors` insgesamt **38 Weihnachts-Radaufgaben**), inklusive neuer 5-Sekunden-Schauspiel- & Party-Challenges rund ums Thema „in die Hose pinkeln“ / Blasen-Check, Glühwein-Runden und Mistelzweig-Flirts.
+  - **Design, Live-Statistiken & Server-Sync:** Eigenes rot-goldenes Modus-Badge (`.lobby-mode-badge--xmas-adult`), Modus-Sync in Lobbys sowie Erfassung in den täglichen Modus-Statistiken (`daily_mode_stats` / `todayModeStats`).
+
+### Misc
+- Version **2.1.30** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.30`; SW **`wop-party-v109`**.
+
+---
+
+
 ## [2.1.29] - 2026-12-17
 
 ### Features & Improvements

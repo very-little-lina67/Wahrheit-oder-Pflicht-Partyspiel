@@ -946,17 +946,45 @@ appealTitle: "⚖️ Einspruch einlegen",
                 ],
                 lobbyModeLabel: "🎭 Spielmodus / Altersgruppe:",
                 modeOptAdult: "🎉 Partymodus (Erwachsene 18+)",
+                modeOptXmasAdult: "🎄❤️ Weihnachtsspecial (nur Erwachsene 18+ · bis 28.12.)",
                 modeOptKids: "🧸 Kinder- & Familienmodus (ab 6 Jahren · ohne Alkohol & 18+)",
                 modeOptOffline: "📱 Offline-Modus (1 Gerät / Pass & Play)",
                 modeHintAdult: "Partymodus: Klassische Regeln für Erwachsene (18+, Party- & Flirt-Aufgaben).",
+                modeHintXmasAdult: "🎄❤️ Weihnachtsspecial (18+ · bis 28.12.2026): Nur für Erwachsene! Eigene Fragen & Pflichten ohne Zufallsfragen – plus großes 18+-Weihnachts-Glücksrad.",
                 modeHintKids: "Kinder- & Familienmodus: 100 % jugendfrei, ohne Alkohol & ohne 18+-Inhalte – spannend für mehrere Geräte aus der Ferne & lokal (Pass & Play)!",
-                modeHintOffline: "Offline-Modus: Ohne Internet zusammen auf 1 Gerät spielen – wähle unten noch Partymodus oder Kindermodus.",
+                modeHintOffline: "Offline-Modus: Ohne Internet zusammen auf 1 Gerät spielen – wähle unten Partymodus, Weihnachtsspecial (18+) oder Kindermodus.",
                 offlineSubmodeLabel: "🎭 Altersgruppe im Offline-Modus:",
                 offlineSetupHead: "📱 Offline-Modus (1 Gerät)",
                 offlineSetupLead: "📱 Spiele ohne Internet direkt auf diesem Gerät – alle Features inkl. Glücksrad, Status, Chat & Shop bleiben lokal.",
                 lobbyWaitModeLabel: "Spielmodus ändern:",
                 modeBadgeAdult: "🎉 Partymodus (18+)",
+                modeBadgeXmasAdult: "🎄❤️ Weihnachtsspecial (18+)",
                 modeBadgeKids: "🧸 Kinder- & Familienmodus (FSK 0)",
+                xmasAdultTitle: "Wahrheit oder Pflicht – Weihnachtsspecial 18+ 🎄❤️",
+                xmasAdultSubtitle: "Festlich, frech & nur für Erwachsene (bis 28.12.): Eigene Fragen & Pflichten ohne Zufallsfragen und ein erweitertes Weihnachts-Glücksrad!",
+                xmasAdultSafetyHint: "🎄❤️ Weihnachtsspecial (nur 18+ · bis 28.12.2026): Stellt euch eure eigenen frechen Fragen & Pflichten (ohne Zufallsfragen) – danach dreht sich das große 18+-Weihnachtsrad!",
+                xmasAdultWheelSectors: [
+                    { title: "💋 Mistelzweig-Blick 20 Sek.", desc: "Such dir einen Mitspieler aus: 20 Sekunden intensiver Blickkontakt wie unterm Mistelzweig. Wer zuerst blinzelt oder grinst, trinkt 2 Schlucke Glühwein (TRINKEN)!" },
+                    { title: "🍷 [TRINKEN] Heißer Glühwein-Toast", desc: "TRINKEN: Alle heben das Glas, sagen „Auf unartige Weihnachten!“ und nehmen einen großen Schluck!" },
+                    { title: "🎅 Unartig oder Brav?", desc: "Die Runde stimmt ab: Wer war dieses Jahr am unartigsten? Der Gewählte beichtet 1 freches Geheimnis oder trinkt 3 Schlucke (TRINKEN)!" },
+                    { title: "🎁 Wichtel-Flirt", desc: "Mach deinem linken Nachbarn das heißeste Weihnachts-Kompliment des Abends – so charmant, dass er/sie rot wird! Sonst 2 Schlucke." },
+                    { title: "🔥 Kaminfeuer-Beichte", desc: "Jeder verrät in 1 Satz sein geheimstes Weihnachts- oder Winter-Turn-on. Kneifen kostet 3 Schlucke (TRINKEN)!" },
+                    { title: "🦌 Freches Rentier", desc: "Streichle dir verführerisch über das imaginäre Geweih und ruf im tiefsten Santa-Ton „Ho-Ho-Hot!“. Wer lacht, trinkt 1 Schluck!" },
+                    { title: "🥂 [TRINKEN] Santa's Schlitten-Strafe", desc: "TRINKEN: Der Spieler mit dem höchsten Alkohol- oder Flirt-Regler verteilt 3 Schlucke nach Lust und Laune!" },
+                    { title: "🧦 Nikolaus-Überraschung", desc: "Ziehe ein kleines Winter-Accessoire/Kleidungsstück aus (z. B. Socken, Schal oder Pullover) ODER trinke 3 Schlucke." },
+                    { title: "🍬 Zuckerstangen-Challenge", desc: "Schreibe deinen frechsten Wunsch für den Weihnachtsmann in den Live-Chat (oder sage ihn laut). Wer kneift: 2 Schlucke!" },
+                    { title: "🍾 [TRINKEN] Spekulatius-Shot / Doppelschluck", desc: "TRINKEN: Alle nehmen 2 Schlucke mit beiden Händen am Glas – ohne zu kleckern!" },
+                    { title: "✨ Heiße Bescherung", desc: "Die Runde wählt eine Person, die sich in den nächsten 2 Runden neben ihren Wunsch-Spieler setzt oder ihn besonders lieb behandelt!" },
+                    { title: "🕯️ Kerzenschein-Geständnis", desc: "Wem in dieser Runde würdest du unter dem Weihnachtsbaum am ehesten heimlich einen Kuss schenken? Sagen oder 3 Schlucke (TRINKEN)!" },
+                    { title: "💦 5 Sek. „Fast in die Hose!“", desc: "Spiele 5 Sekunden lang so überzeugend wie möglich, als würdest du dir vor lauter Glühwein & Lachen fast in die Hose pinkeln – Beine fest zusammenpressen und danach 1 Schluck (TRINKEN)!" },
+                    { title: "👖 5 Sek. Pipi-Alarm-Tanz", desc: "Mach 5 Sekunden lang den wildesten Zappel-Tanz mit zusammengekniffenen Beinen und ruf dramatisch: „Alarm unterm Weihnachtsbaum – ich halt’s nicht mehr aus!“" },
+                    { title: "🍷 [TRINKEN] Glühwein-Blasen-Check", desc: "TRINKEN: Alle nehmen 2 große Schlucke und stellen ihren Blasen-/Pipi-Regler unter ⚙️ Status einstellen ehrlich +10 % höher!" },
+                    { title: "🎄 5 Sek. „Ups, ein Tröpfchen!“", desc: "5-Sekunden-Schauspielszene: Friere ein, schau geschockt nach unten, halte dir den Bauch und ruf dann lachend „Nur Spaß – alles trocken!“ (Wer kneift: 2 Schlucke!)" },
+                    { title: "🥶 5 Sek. Eisregen-Zittern", desc: "Stell dich 5 Sekunden auf Zehenspitzen mit fest zusammengepressten Knien, als hätte dir der eiskalte Winterwind voll auf die Blase geschlagen!" },
+                    { title: "🦌 Rentier-Klopause-Stopp", desc: "Die nächsten 2 Runden freiwillig keine Toilettenpause (bei echtem Notfall gilt natürlich immer der Leak-Button!) – oder sofort 3 Schlucke (TRINKEN)!" },
+                    { title: "💧 [TRINKEN] Schneewasser-Drucktest", desc: "TRINKEN: Nimm 3 große Schlucke Wasser oder Glühwein und verrate der Runde ehrlich in Prozent (0–100 %), wie voll deine Blase gerade ist!" },
+                    { title: "🔥 5 Sek. Eilmeldung unterm Baum", desc: "Rufe 5 Sekunden lang dramatisch wie eine TV-Eilmeldung: „Eilmeldung: Ich halt’s bis zur Bescherung gleich nicht mehr trocken!“ und schick 💦🎄 in den Live-Chat!" }
+                ],
                 kidsTitle: "Wahrheit oder Pflicht – Kinder & Familie 🧸🎉",
                 kidsSubtitle: "Stellt euch abwechselnd spannende Fragen oder Aufgaben (lokal oder über mehrere Geräte) – danach dreht sich das bunte Glücksrad!",
                 kidsEmergencyDesc: "Wer kurz zur Toilette muss oder aufgibt, setzt diese Runde fair aus!",
@@ -2014,17 +2042,45 @@ appealTitle: "⚖️ File an appeal",
                 ],
                 lobbyModeLabel: "🎭 Game Mode / Age Group:",
                 modeOptAdult: "🎉 Party Mode (Adults 18+)",
+                modeOptXmasAdult: "🎄❤️ Christmas Special (Adults Only 18+ · until Dec 28)",
                 modeOptKids: "🧸 Kids & Family Mode (Ages 6+ · no alcohol or 18+)",
                 modeOptOffline: "📱 Offline Mode (1 Device / Pass & Play)",
                 modeHintAdult: "Party Mode: Classic adult rules (18+, party & flirty tasks).",
+                modeHintXmasAdult: "🎄❤️ Christmas Special (18+ · until Dec 28, 2026): Adults only! Your own questions & dares without random prompts – plus the expanded 18+ holiday wheel.",
                 modeHintKids: "Kids & Family Mode: 100% family-friendly, zero alcohol & zero 18+ content – thrilling across multiple remote devices & locally (Pass & Play)!",
-                modeHintOffline: "Offline Mode: Play together on 1 device without internet – pick Party or Kids Mode below.",
+                modeHintOffline: "Offline Mode: Play together on 1 device without internet – pick Party, Christmas Special (18+), or Kids Mode below.",
                 offlineSubmodeLabel: "🎭 Age Group in Offline Mode:",
                 offlineSetupHead: "📱 Offline Mode (1 Device)",
                 offlineSetupLead: "📱 Play offline right on this device – Wheel, status sliders, chat & shop work locally.",
                 lobbyWaitModeLabel: "Change game mode:",
                 modeBadgeAdult: "🎉 Party Mode (18+)",
+                modeBadgeXmasAdult: "🎄❤️ Christmas Special (18+)",
                 modeBadgeKids: "🧸 Kids & Family Mode (All Ages)",
+                xmasAdultTitle: "Truth or Dare – Christmas Special 18+ 🎄❤️",
+                xmasAdultSubtitle: "Festive, flirty & adults only (until Dec 28): your own questions & dares without random prompts and an expanded holiday wheel!",
+                xmasAdultSafetyHint: "🎄❤️ Christmas Special (18+ only · until Dec 28, 2026): Write your own spicy questions & dares (no random prompts) – then spin the big 18+ holiday wheel!",
+                xmasAdultWheelSectors: [
+                    { title: "💋 Mistletoe Stare 20 sec", desc: "Pick another player: 20 seconds of intense eye contact like under the mistletoe. First to blink or laugh takes 2 sips (DRINK)!" },
+                    { title: "🍷 [DRINK] Mulled Wine Toast", desc: "DRINK: Everyone raises their glass, shouts “To naughty Christmas!” and takes a big sip!" },
+                    { title: "🎅 Naughty or Nice?", desc: "The group votes: who was the naughtiest this year? The winner confesses 1 cheeky secret or takes 3 sips (DRINK)!" },
+                    { title: "🎁 Secret Santa Flirt", desc: "Give the player on your left the hottest holiday compliment of the night – make them blush! Otherwise 2 sips." },
+                    { title: "🔥 Fireplace Confession", desc: "Everyone shares their secret winter or holiday turn-on in 1 sentence. Skipping costs 3 sips (DRINK)!" },
+                    { title: "🦌 Cheeky Reindeer", desc: "Strike a seductive antler pose and boom “Ho-Ho-Hot!” in your deepest Santa voice. Anyone laughing takes 1 sip!" },
+                    { title: "🥂 [DRINK] Santa's Sleigh Penalty", desc: "DRINK: The player with the highest alcohol or flirt slider hands out 3 sips however they like!" },
+                    { title: "🧦 Stocking Surprise", desc: "Take off one winter layer/accessory (socks, scarf, or sweater) OR take 3 sips." },
+                    { title: "🍬 Candy Cane Wish", desc: "Post your cheekiest wish for Santa in the live chat (or say it aloud). Chickening out costs 2 sips!" },
+                    { title: "🍾 [DRINK] Double Fireside Sip", desc: "DRINK: Everyone takes 2 sips holding their glass with both hands – no spilling!" },
+                    { title: "✨ Gift Exchange Seat Swap", desc: "The group chooses one player who gets to pick their favorite partner to sit next to (or toast to) for the next 2 rounds!" },
+                    { title: "🕯️ Candlelight Confession", desc: "Who in this group would you most love to steal a secret kiss from under the tree? Say it or take 3 sips (DRINK)!" },
+                    { title: "💦 5 sec “Almost Peed My Pants!”", desc: "Act out for 5 seconds as convincingly as possible that you're about to pee your pants from mulled wine & laughing – press your legs tight together, then take 1 sip (DRINK)!" },
+                    { title: "👖 5 sec Pee-Alarm Dance", desc: "Do a frantic 5-second wiggle dance with knees squeezed tight and shout dramatically: “Alarm under the Christmas tree – I can't hold it!”" },
+                    { title: "🍷 [DRINK] Mulled Wine Bladder Check", desc: "DRINK: Everyone takes 2 big sips and honestly bumps their bladder/pee slider up by +10% under ⚙️ Set Status!" },
+                    { title: "🎄 5 sec “Oops, a Drop!”", desc: "5-second acting scene: freeze, look down shocked, hold your belly, then yell laughing “Just kidding – totally dry!” (Skipping costs 2 sips!)" },
+                    { title: "🥶 5 sec Freezing Shiver", desc: "Stand on tiptoes with knees clamped tight for 5 seconds as if the icy winter wind hit your bladder full force!" },
+                    { title: "🦌 Reindeer Bathroom Hold", desc: "No bathroom break voluntarily for the next 2 rounds (real emergencies always use the Leak button!) – or take 3 sips right now (DRINK)!" },
+                    { title: "💧 [DRINK] Snow-Water Pressure Test", desc: "DRINK: Take 3 big sips of water or mulled wine and honestly tell the group your bladder fullness percentage (0–100%)!" },
+                    { title: "🔥 5 sec Breaking Holiday News", desc: "Announce dramatically for 5 seconds like breaking news: “Breaking news: I'm barely staying dry until gift time!” and drop 💦🎄 in live chat!" }
+                ],
                 kidsTitle: "Truth or Dare – Kids & Family 🧸🎉",
                 kidsSubtitle: "Take turns asking fun questions or challenges (locally or across multiple devices) – then spin the colorful wheel together!",
                 kidsEmergencyDesc: "Need a quick restroom break or want to skip out? Step out fairly for this round!",
@@ -3095,17 +3151,45 @@ appealTitle: "⚖️ Bezwaar indienen",
                 accessoriesDesc: "Koop accessoires en rust ze uit op je avatar.",
                 lobbyModeLabel: "🎭 Spelmodus / Leeftijdsgroep:",
                 modeOptAdult: "🎉 Partymodus (Volwassenen 18+)",
+                modeOptXmasAdult: "🎄❤️ Kerstspecial (alleen volwassenen 18+ · t/m 28 dec)",
                 modeOptKids: "🧸 Kinder- & familiemodus (6+ jaar · zonder alcohol & 18+)",
                 modeOptOffline: "📱 Offline Modus (1 apparaat / Pass & Play)",
                 modeHintAdult: "Partymodus: Klassieke regels voor volwassenen (18+, party- & flirtopdrachten).",
+                modeHintXmasAdult: "🎄❤️ Kerstspecial (18+ · t/m 28-12-2026): Alleen voor volwassenen! Eigen vragen & opdrachten zonder willekeurige ideeën – plus uitgebreid 18+-kerstrad.",
                 modeHintKids: "Kinder- & familiemodus: 100% kindvriendelijk, zonder alcohol & zonder 18+-inhoud – spannend op meerdere apparaten op afstand én lokaal (Pass & Play)!",
-                modeHintOffline: "Offline Modus: Zonder internet samen op 1 apparaat spelen – kies hieronder Party- of Kindermodus.",
+                modeHintOffline: "Offline Modus: Zonder internet samen op 1 apparaat spelen – kies hieronder Party-, Kerstspecial (18+)- of Kindermodus.",
                 offlineSubmodeLabel: "🎭 Leeftijdsgroep in Offline Modus:",
                 offlineSetupHead: "📱 Offline Modus (1 apparaat)",
                 offlineSetupLead: "📱 Speel zonder internet direct op dit apparaat – Rad, status, chat & shop werken lokaal.",
                 lobbyWaitModeLabel: "Spelmodus wijzigen:",
                 modeBadgeAdult: "🎉 Partymodus (18+)",
+                modeBadgeXmasAdult: "🎄❤️ Kerstspecial (18+)",
                 modeBadgeKids: "🧸 Kinder- & familiemodus (Alle leeftijden)",
+                xmasAdultTitle: "Waarheid of Opdracht – Kerstspecial 18+ 🎄❤️",
+                xmasAdultSubtitle: "Feestelijk, ondeugend & alleen voor volwassenen (t/m 28 dec): eigen vragen & opdrachten zonder willekeurige vragen en een uitgebreid kerstrad!",
+                xmasAdultSafetyHint: "🎄❤️ Kerstspecial (alleen 18+ · t/m 28-12-2026): Bedenk jullie eigen ondeugende vragen & opdrachten (zonder willekeurige ideeën) – daarna draait het grote 18+-kerstrad!",
+                xmasAdultWheelSectors: [
+                    { title: "💋 Maretak-blik 20 sec.", desc: "Kies een medespeler: 20 seconden diep oogcontact als onder de maretak. Wie eerst knippert of lacht neemt 2 slokken (DRINKEN)!" },
+                    { title: "🍷 [DRINKEN] Glühwein-toost", desc: "DRINKEN: Iedereen heft het glas, roept „Op ondeugende kerst!“ en neemt een flinke slok!" },
+                    { title: "🎅 Stout of lief?", desc: "De groep stemt: wie was dit jaar het stoutst? De winnaar biecht 1 ondeugend geheim op of neemt 3 slokken (DRINKEN)!" },
+                    { title: "🎁 Kerstflirt", desc: "Geef de speler links van je het heetste kerstcompliment van de avond – laat hem/haar blozen! Anders 2 slokken." },
+                    { title: "🔥 Openhaard-biecht", desc: "Iedereen deelt in 1 zin zijn geheime winter- of kerst-turn-on. Weigeren kost 3 slokken (DRINKEN)!" },
+                    { title: "🦌 Ondeugend rendier", desc: "Maak een verleidelijke gewei-pose en roep diep als de Kerstman „Ho-Ho-Hot!“. Wie lacht neemt 1 slok!" },
+                    { title: "🥂 [DRINKEN] Kerstman-straf", desc: "DRINKEN: De speler met de hoogste alcohol- of flirtstand deelt 3 slokken uit!" },
+                    { title: "🧦 Kerstsok-verrassing", desc: "Trek één winterlaag of accessoire uit (sokken, sjaal of trui) OF neem 3 slokken." },
+                    { title: "🍬 Zuurstok-wens", desc: "Typ je ondeugendste wens voor de Kerstman in de livechat (of zeg hem hardop). Weigeren kost 2 slokken!" },
+                    { title: "🍾 [DRINKEN] Dubbele kerstslok", desc: "DRINKEN: Iedereen neemt 2 slokken met beide handen aan het glas – niet morsen!" },
+                    { title: "✨ Cadeau-wissel", desc: "De groep kiest één speler die de komende 2 rondes naast zijn/haar favoriet mag zitten of extra aardig doet!" },
+                    { title: "🕯️ Kaarslicht-bekentenis", desc: "Wie uit deze groep zou je onder de kerstboom stiekem willen kussen? Zeg het of neem 3 slokken (DRINKEN)!" },
+                    { title: "💦 5 sec. „Bijna in de broek!“", desc: "Doe 5 seconden lang zo overtuigend mogelijk alsof je door de glühwein en het lachen bijna in je broek plast – benen stijf tegen elkaar en daarna 1 slok (DRINKEN)!" },
+                    { title: "👖 5 sec. Plas-alarm-dans", desc: "Doe 5 seconden lang een drukke wiebeldans met gekruiste benen en roep dramatisch: „Alarm onder de kerstboom – ik houd het niet meer!“" },
+                    { title: "🍷 [DRINKEN] Glühwein-blaascheck", desc: "DRINKEN: Iedereen neemt 2 grote slokken en zet zijn Blaas-/Plas-schuif bij ⚙️ Status instellen eerlijk +10% hoger!" },
+                    { title: "🎄 5 sec. „Oeps, een druppeltje!“", desc: "Toneelscène van 5 seconden: bevries, kijk geschrokken omlaag, houd je buik vast en roep lachend „Grapje – alles droog!“ (Weigeren: 2 slokken!)" },
+                    { title: "🥶 5 sec. IJsregen-bibber", desc: "Ga 5 seconden op je tenen staan met knieën stijf tegen elkaar alsof de koude winterwind recht op je blaas slaat!" },
+                    { title: "🦌 Rendier-wc-stop", desc: "De komende 2 rondes vrijwillig geen toiletpauze (bij echte nood geldt altijd de lek-knop!) – of direct 3 slokken (DRINKEN)!" },
+                    { title: "💧 [DRINKEN] Sneeuwwater-druktest", desc: "DRINKEN: Neem 3 grote slokken water of glühwein en zeg eerlijk in procenten (0–100%) hoe vol jouw blaas nu zit!" },
+                    { title: "🔥 5 sec. Kerst-nieuwsbericht", desc: "Roep 5 seconden dramatisch als nieuwslezer: „Extra nieuws: ik blijf bijna niet droog tot het uitpakken!“ en stuur 💦🎄 in de livechat!" }
+                ],
                 kidsTitle: "Waarheid of Opdracht – Kinderen & Familie 🧸🎉",
                 kidsSubtitle: "Stel om de beurt spannende vragen of opdrachten (lokaal of op meerdere apparaten) – daarna draait het vrolijke rad!",
                 kidsEmergencyDesc: "Even naar het toilet of stoppen? Dan sla je deze ronde eerlijk over!",
@@ -4081,13 +4165,16 @@ appealTitle: "⚖️ Bezwaar indienen",
                 : "🔑 Create a private lobby and share the code with friends – or join with a code.");
             const lmLbl = document.getElementById("ui-lobby-mode-label"); if (lmLbl && t.lobbyModeLabel) lmLbl.innerText = t.lobbyModeLabel;
             const lmAdult = document.getElementById("ui-mode-opt-adult"); if (lmAdult && t.modeOptAdult) lmAdult.innerText = t.modeOptAdult;
+            const lmXmasAdult = document.getElementById("ui-mode-opt-xmas-adult"); if (lmXmasAdult && t.modeOptXmasAdult) lmXmasAdult.innerText = t.modeOptXmasAdult;
             const lmKids = document.getElementById("ui-mode-opt-kids"); if (lmKids && t.modeOptKids) lmKids.innerText = t.modeOptKids;
             const lmOffline = document.getElementById("ui-mode-opt-offline"); if (lmOffline && t.modeOptOffline) lmOffline.innerText = t.modeOptOffline;
             const osmLbl = document.getElementById("ui-offline-submode-label"); if (osmLbl && t.offlineSubmodeLabel) osmLbl.innerText = t.offlineSubmodeLabel;
             const osmAdult = document.getElementById("ui-offline-submode-adult"); if (osmAdult && t.modeOptAdult) osmAdult.innerText = t.modeOptAdult;
+            const osmXmasAdult = document.getElementById("ui-offline-submode-xmas-adult"); if (osmXmasAdult && t.modeOptXmasAdult) osmXmasAdult.innerText = t.modeOptXmasAdult;
             const osmKids = document.getElementById("ui-offline-submode-kids"); if (osmKids && t.modeOptKids) osmKids.innerText = t.modeOptKids;
             const lwmLbl = document.getElementById("ui-lobby-wait-mode-label"); if (lwmLbl && t.lobbyWaitModeLabel) lwmLbl.innerText = t.lobbyWaitModeLabel;
             const lwmAdult = document.getElementById("ui-wait-mode-opt-adult"); if (lwmAdult && t.modeOptAdult) lwmAdult.innerText = t.modeOptAdult;
+            const lwmXmasAdult = document.getElementById("ui-wait-mode-opt-xmas-adult"); if (lwmXmasAdult && t.modeOptXmasAdult) lwmXmasAdult.innerText = t.modeOptXmasAdult;
             const lwmKids = document.getElementById("ui-wait-mode-opt-kids"); if (lwmKids && t.modeBadgeKids) lwmKids.innerText = t.modeBadgeKids;
             try { applyChristmasSeasonTexts(); } catch (_) {}
             try { if (typeof applyLobbyModeUI === "function") applyLobbyModeUI(); } catch (_) {}
@@ -8125,6 +8212,7 @@ let truthCount = 0;
             const setupHead = document.getElementById("ui-setup-head");
             const lobbyHint = document.getElementById("ui-private-lobby-hint");
             const kidsNow = (typeof isKidsMode === "function") && isKidsMode();
+            const xmasAdultNow = (typeof isXmasAdultMode === "function") && isXmasAdultMode();
             if (kidsNow) {
                 if (mainTitle && t.kidsTitle) mainTitle.innerText = t.kidsTitle;
                 if (sub && t.kidsSubtitle) sub.innerText = t.kidsSubtitle;
@@ -8136,6 +8224,11 @@ let truthCount = 0;
                 if (lobbyHint) {
                     lobbyHint.innerText = t.privateLobbyHint || lobbyHint.innerText;
                 }
+            } else if (xmasAdultNow) {
+                if (mainTitle && t.xmasAdultTitle) mainTitle.innerText = t.xmasAdultTitle;
+                if (sub && t.xmasAdultSubtitle) sub.innerText = t.xmasAdultSubtitle;
+                if (setupHead && t.xmasSetupHead) setupHead.innerText = t.xmasSetupHead;
+                if (lobbyHint && t.xmasLobbyHint) lobbyHint.innerText = t.xmasLobbyHint;
             } else if (isChristmasSeasonUI()) {
                 if (mainTitle && t.xmasTitle) mainTitle.innerText = t.xmasTitle;
                 if (sub && t.xmasSubtitle) sub.innerText = t.xmasSubtitle;
@@ -8584,11 +8677,14 @@ let truthCount = 0;
             const pop = m.popularMode || null;
             const partyN = Number(m.party) || 0;
             const kidsN = Number(m.kids) || 0;
+            const xmasAdultN = Number(m.xmas_adult) || 0;
             let valText = "";
             if (pop === "party") {
                 valText = lang === "de" ? "Partymodus" : lang === "nl" ? "Partymodus" : "Party Mode";
             } else if (pop === "kids") {
                 valText = lang === "de" ? "Kinder & Familie" : lang === "nl" ? "Kinderen & Familie" : "Kids & Family";
+            } else if (pop === "xmas_adult") {
+                valText = lang === "de" ? "Weihnachtsspecial 18+" : lang === "nl" ? "Kerstspecial 18+" : "Christmas Special 18+";
             } else if (pop === "tie") {
                 valText = lang === "de" ? "Ausgeglichen" : lang === "nl" ? "Gelijk" : "Tied";
             } else {
@@ -8600,10 +8696,10 @@ let truthCount = 0;
                 ? `🔥 Populairste modus vandaag: ${valText}`
                 : `🔥 Top mode today: ${valText}`;
             const title = lang === "de"
-                ? `Heutige Runden/Lobbys – Party: ${fmtNum(partyN)} · Kinder & Familie: ${fmtNum(kidsN)}`
+                ? `Heutige Runden/Lobbys – Party: ${fmtNum(partyN)} · Weihnachtsspecial 18+: ${fmtNum(xmasAdultN)} · Kinder & Familie: ${fmtNum(kidsN)}`
                 : lang === "nl"
-                ? `Vandaag gespeeld – Party: ${fmtNum(partyN)} · Kinderen & Familie: ${fmtNum(kidsN)}`
-                : `Today's sessions – Party: ${fmtNum(partyN)} · Kids & Family: ${fmtNum(kidsN)}`;
+                ? `Vandaag gespeeld – Party: ${fmtNum(partyN)} · Kerstspecial 18+: ${fmtNum(xmasAdultN)} · Kinderen & Familie: ${fmtNum(kidsN)}`
+                : `Today's sessions – Party: ${fmtNum(partyN)} · Christmas Special 18+: ${fmtNum(xmasAdultN)} · Kids & Family: ${fmtNum(kidsN)}`;
             return { label, title };
         }
 
@@ -12473,6 +12569,7 @@ let truthCount = 0;
 
                 const deleteBtnText = currentLang === "de" ? "Löschen" : "Delete";
                 const canManageStatus = myRole === "master" || myRole === "admin";
+                const cardsHtml = [];
                 filtered.forEach(fb => {
                     const rawDocId = String(fb.id || "");
                     const safeDomId = rawDocId.replace(/[^a-zA-Z0-9_-]/g, "_");
@@ -12566,7 +12663,7 @@ let truthCount = 0;
                            </div>`
                         : "";
 
-                    container.innerHTML += `<div style="background:rgba(255,255,255,0.05); padding:8px; border-radius:8px; margin-bottom:6px; font-size:12px; border-left:4px solid ${typeColor}; cursor:${isBug ? "pointer" : "default"};" ${isBug ? `data-fb-card-toggle="${safeDomId}"` : ""}>
+                    cardsHtml.push(`<div style="background:rgba(255,255,255,0.05); padding:8px; border-radius:8px; margin-bottom:6px; font-size:12px; border-left:4px solid ${typeColor}; cursor:${isBug ? "pointer" : "default"};" ${isBug ? `data-fb-card-toggle="${safeDomId}"` : ""}>
                         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap;">
                             <div>
                                 <b>${safeAuthor}</b> (${displayMail}) – <span style="color:${typeColor}; font-weight:bold;">${typeLabel}</span>
@@ -12581,8 +12678,9 @@ let truthCount = 0;
                         <div style="margin-top:4px; color:#fff;">${safeText}</div>
                         ${statusActionsHtml}
                         ${isBug ? `<div id="fb-detail-${safeDomId}" class="hidden" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);">${metaHtml}</div>` : ""}
-                    </div>`;
+                    </div>`);
                 });
+                container.innerHTML = cardsHtml.join("");
             } catch (e) {
                 console.error("Feedback load error:", e);
                 container.innerHTML = `<span style="font-size:11px; color:#f87171;">${msg("msgErrorLoad", "Laden fehlgeschlagen.", "Could not load.")}</span>`;
@@ -13356,7 +13454,11 @@ function openAdminApplyModal() {
                         const safeEmailAttr = escapeHtml(String(r.otherEmail || ""));
                         const displayName = r.partnerName || String(r.otherEmail || "").split("@")[0] || "Spieler";
                         const safeNameAttr = escapeHtml(displayName);
-                        const preview = escapeHtml(String(r.text || "").slice(0, 60));
+                        const rawPreviewText = String(r.text || "");
+                        const stickerPreview = (typeof window.wopGetStickerPreviewLabel === "function")
+                            ? window.wopGetStickerPreviewLabel(rawPreviewText, currentLang)
+                            : "";
+                        const preview = escapeHtml((stickerPreview ? "🎨 " + stickerPreview : rawPreviewText).slice(0, 60));
                         const pStatus = normalizePresenceClient(r.partnerPresenceStatus || (r.partnerOnline ? "online" : "offline"));
                         const isOnline = Boolean(r.partnerOnline) && pStatus !== "offline";
                         const statusHtml = isOnline
@@ -13549,20 +13651,24 @@ function openAdminApplyModal() {
                 const from = String(d.fromEmail || "").toLowerCase();
                 const isOwn = from === String(myEmail).toLowerCase();
                 const name = isOwn ? (currentLang === "de" ? "Du" : "You") : (d.fromName || dmTargetName || "…");
-                const safe = String(d.text || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                const rawDmText = String(d.text || "");
+                const stickerObj = (typeof window.wopParseStickerToken === "function") ? window.wopParseStickerToken(rawDmText) : null;
+                const safe = stickerObj
+                    ? window.wopRenderStickerImgHtml(stickerObj, currentLang)
+                    : rawDmText.replace(/</g, "&lt;").replace(/>/g, "&gt;");
                 let time = "";
                 try {
                     if (d.createdAt && d.createdAt.toDate) time = d.createdAt.toDate().toLocaleString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
                     else if (d.createdAtMs) time = new Date(d.createdAtMs).toLocaleString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
                     else if (d.createdAt) time = new Date(d.createdAt).toLocaleString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
                 } catch (e) {}
-                html += `<div class="dm-msg${isOwn ? " own" : ""}"><div class="dm-meta">${name}${time ? " · " + time : ""}</div>${safe}</div>`;
+                html += `<div class="dm-msg${isOwn ? " own" : ""}${stickerObj ? " dm-msg--sticker" : ""}"><div class="dm-meta">${name}${time ? " · " + time : ""}</div>${safe}</div>`;
             });
             box.innerHTML = html;
             box.scrollTop = box.scrollHeight;
         }
 
-        async function sendDirectMessage() {
+        async function sendDirectMessage(directText) {
             try {
                 if (!myEmail) {
                     alert(msg("msgLoginFirst", "Bitte zuerst einloggen.", "Please log in first."));
@@ -13574,13 +13680,15 @@ function openAdminApplyModal() {
                         : "No recipient selected. Open the chat via Friends, Players or Messages.");
                     return;
                 }
+                const isDirectSend = typeof directText === "string" && directText.length > 0;
                 const input = document.getElementById("dm-input");
-                const text = ((input && input.value) || "").trim();
+                const text = (isDirectSend ? directText : ((input && input.value) || "")).trim();
                 if (!text) {
                     alert(msg("msgNeedText", "Bitte Text eingeben.", "Please enter a message."));
                     return;
                 }
-                if (typeof passChatFilter === "function" && !passChatFilter(text)) {
+                const isStickerMsg = Boolean(typeof window.wopParseStickerToken === "function" && window.wopParseStickerToken(text));
+                if (!isStickerMsg && typeof passChatFilter === "function" && !passChatFilter(text)) {
                     notifyChatBlocked(text);
                     return;
                 }
@@ -13616,7 +13724,7 @@ function openAdminApplyModal() {
                     read: 0
                 };
 
-                if (input) input.value = "";
+                if (!isDirectSend && input) input.value = "";
                 // Sofort lokal anzeigen – appendDmToThread verhindert Doppel mit dm:incoming
                 if (appendDmToThread(saved)) {
                     renderDmThread(dmThreadCache);
@@ -13652,7 +13760,11 @@ function openAdminApplyModal() {
         }
 
         function showDmToast(fromName, text, fromEmail) {
-            const preview = String(text || "").slice(0, 100);
+            const rawText = String(text || "");
+            const stickerPreview = (typeof window.wopGetStickerPreviewLabel === "function")
+                ? window.wopGetStickerPreviewLabel(rawText, currentLang)
+                : "";
+            const preview = (stickerPreview ? "🎨 " + stickerPreview : rawText).slice(0, 100);
             const title = fromName || (currentLang === "de" ? "Neue Nachricht" : "New message");
             const actionLabel = currentLang === "de" ? "Antworten" : "Reply";
             const cleanFrom = String(fromEmail || "").trim().toLowerCase();
@@ -14526,8 +14638,19 @@ function openAdminApplyModal() {
         let currentSharedResultKey = "";
         let lastWheelResult = null;
         const LOBBY_MODE_STORAGE_KEY = "wop_lobby_mode_v1";
-        function normalizeLobbyMode(mode) {
-            return String(mode || "").trim().toLowerCase() === "kids" ? "kids" : "adult";
+        function isXmasAdultSeason(d = new Date()) {
+            const key = (typeof getBerlinDateKey === "function")
+                ? getBerlinDateKey(d)
+                : d.toISOString().slice(0, 10);
+            return key >= "2026-11-29" && key <= "2026-12-28";
+        }
+        function normalizeLobbyMode(mode, d = new Date()) {
+            const clean = String(mode || "").trim().toLowerCase();
+            if (clean === "kids") return "kids";
+            if (clean === "xmas_adult" || clean === "xmas-adult" || clean === "christmas_adult" || clean === "christmas-adult") {
+                return isXmasAdultSeason(d) ? "xmas_adult" : "adult";
+            }
+            return "adult";
         }
         let lobbyMode = "adult";
         let isSetupOfflineSelected = false;
@@ -14537,7 +14660,12 @@ function openAdminApplyModal() {
         function isKidsMode() {
             return lobbyMode === "kids";
         }
+        function isXmasAdultMode() {
+            return lobbyMode === "xmas_adult" && isXmasAdultSeason();
+        }
+        window.isXmasAdultSeason = isXmasAdultSeason;
         window.isKidsMode = isKidsMode;
+        window.isXmasAdultMode = isXmasAdultMode;
 
         // ==============================================================================
         // KINDER- & FAMILIENMODUS: LIVE-ÜBERSETZUNG (SPRACHE & TEXT) + VORLESEN
@@ -15203,7 +15331,43 @@ function openAdminApplyModal() {
 
         function applyLobbyModeUI() {
             const t = translations[currentLang] || translations.de;
+            const xmasSeasonActive = isXmasAdultSeason();
+            lobbyMode = normalizeLobbyMode(lobbyMode);
+            const xmasOptStore = window.__wopXmasAdultOpts || (window.__wopXmasAdultOpts = {});
+            ["ui-mode-opt-xmas-adult", "ui-offline-submode-xmas-adult", "ui-wait-mode-opt-xmas-adult"].forEach(id => {
+                let entry = xmasOptStore[id];
+                const domOpt = document.getElementById(id);
+                if (domOpt && !entry) {
+                    entry = {
+                        option: domOpt,
+                        parent: domOpt.parentNode,
+                        nextSibling: domOpt.nextSibling
+                    };
+                    xmasOptStore[id] = entry;
+                }
+                if (!entry || !entry.option) return;
+                if (t.modeOptXmasAdult) {
+                    entry.option.innerText = t.modeOptXmasAdult;
+                }
+                if (xmasSeasonActive) {
+                    entry.option.hidden = false;
+                    entry.option.disabled = false;
+                    if (!entry.option.parentNode && entry.parent) {
+                        const refNode = entry.nextSibling && entry.nextSibling.parentNode === entry.parent
+                            ? entry.nextSibling
+                            : null;
+                        entry.parent.insertBefore(entry.option, refNode);
+                    }
+                } else {
+                    entry.option.hidden = true;
+                    entry.option.disabled = true;
+                    if (entry.option.parentNode) {
+                        entry.option.parentNode.removeChild(entry.option);
+                    }
+                }
+            });
             const kids = isKidsMode();
+            const xmasAdult = isXmasAdultMode();
             const offlineModeSelected = !!isSetupOfflineSelected;
 
             const setupSelect = document.getElementById("lobby-mode-select");
@@ -15217,12 +15381,16 @@ function openAdminApplyModal() {
             if (offlineBox) offlineBox.classList.toggle("hidden", !offlineModeSelected);
             const onlineActions = document.getElementById("online-setup-actions");
             if (onlineActions) onlineActions.classList.toggle("hidden", offlineModeSelected);
+            const modeSetupBox = document.getElementById("lobby-mode-setup-box");
+            if (modeSetupBox) modeSetupBox.classList.toggle("lobby-mode-box--xmas-adult", xmasAdult);
+            const modeWaitBox = document.getElementById("lobby-mode-wait-box");
+            if (modeWaitBox) modeWaitBox.classList.toggle("lobby-mode-box--xmas-adult", xmasAdult);
 
             const setupHint = document.getElementById("ui-lobby-mode-hint");
             if (setupHint) {
                 setupHint.innerText = offlineModeSelected
                     ? (t.modeHintOffline || "")
-                    : (kids ? (t.modeHintKids || "") : (t.modeHintAdult || ""));
+                    : (kids ? (t.modeHintKids || "") : (xmasAdult ? (t.modeHintXmasAdult || "") : (t.modeHintAdult || "")));
             }
 
             const waitSelect = document.getElementById("lobby-wait-mode-select");
@@ -15230,27 +15398,40 @@ function openAdminApplyModal() {
             const waitWrap = document.getElementById("lobby-wait-mode-wrap");
             if (waitWrap) waitWrap.classList.toggle("hidden", !(isHost && !gameStarted));
 
-            const badgeText = kids ? (t.modeBadgeKids || "🧸 Kids Mode") : (t.modeBadgeAdult || "🎉 Party Mode (18+)");
+            const badgeText = kids
+                ? (t.modeBadgeKids || "🧸 Kids Mode")
+                : (xmasAdult
+                    ? (t.modeBadgeXmasAdult || "🎄❤️ Christmas Special (18+)")
+                    : (t.modeBadgeAdult || "🎉 Party Mode (18+)"));
             const waitBadge = document.getElementById("lobby-mode-badge");
             if (waitBadge) {
                 waitBadge.innerText = badgeText;
                 waitBadge.classList.toggle("lobby-mode-badge--kids", kids);
-                waitBadge.classList.toggle("lobby-mode-badge--adult", !kids);
+                waitBadge.classList.toggle("lobby-mode-badge--xmas-adult", xmasAdult);
+                waitBadge.classList.toggle("lobby-mode-badge--adult", !kids && !xmasAdult);
             }
             ["wop-mode-badge", "wheel-mode-badge"].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 el.innerText = badgeText;
-                el.classList.toggle("hidden", !kids);
+                el.classList.toggle("lobby-mode-badge--kids", kids);
+                el.classList.toggle("lobby-mode-badge--xmas-adult", xmasAdult);
+                el.classList.toggle("lobby-mode-badge--adult", !kids && !xmasAdult);
+                el.classList.toggle("hidden", !kids && !xmasAdult);
             });
 
             const safetyHint = document.getElementById("creator-kids-safety-hint");
             if (safetyHint) {
-                if (t.kidsSafetyHint) safetyHint.innerText = t.kidsSafetyHint;
-                safetyHint.classList.toggle("hidden", !kids);
+                safetyHint.classList.toggle("xmas-adult-safety-hint", xmasAdult);
+                if (kids && t.kidsSafetyHint) {
+                    safetyHint.innerText = t.kidsSafetyHint;
+                } else if (xmasAdult && t.xmasAdultSafetyHint) {
+                    safetyHint.innerText = t.xmasAdultSafetyHint;
+                }
+                safetyHint.classList.toggle("hidden", !kids && !xmasAdult);
             }
             const ideaBtn = document.getElementById("ui-task-idea-btn");
-            if (ideaBtn) ideaBtn.classList.remove("hidden");
+            if (ideaBtn) ideaBtn.classList.toggle("hidden", xmasAdult);
 
             const classicChoiceWrap = document.getElementById("wop-choice-classic");
             if (classicChoiceWrap) classicChoiceWrap.classList.add("hidden");
@@ -15291,6 +15472,12 @@ function openAdminApplyModal() {
                     : currentLang === "nl"
                     ? "Waarheid of Opdracht – Kinderen & Familie"
                     : "Truth or Dare – Kids & Family";
+            } else if (xmasAdult) {
+                document.title = currentLang === "de"
+                    ? "Wahrheit oder Pflicht – Weihnachtsspecial 18+ 🎄❤️"
+                    : currentLang === "nl"
+                    ? "Waarheid of Opdracht – Kerstspecial 18+ 🎄❤️"
+                    : "Truth or Dare – Christmas Special 18+ 🎄❤️";
             } else {
                 document.title = currentLang === "de"
                     ? "Wahrheit oder Pflicht Partyspiel 🍻🚻"
@@ -15341,6 +15528,7 @@ function openAdminApplyModal() {
             party: { truth: [], dare: [] }
         };
         function fillTaskIdea() {
+            if (isXmasAdultMode()) return;
             const kids = isKidsMode();
             const t = translations[currentLang] || translations.de;
             const isTruth = pendingChoice === "truth";
@@ -16887,7 +17075,9 @@ function openAdminApplyModal() {
                     body: JSON.stringify({
                         email: recordedEmail,
                         elapsedSeconds: elapsed,
-                        mode: (typeof isKidsMode === "function" && isKidsMode()) ? "kids" : "party"
+                        mode: (typeof isKidsMode === "function" && isKidsMode())
+                            ? "kids"
+                            : ((typeof isXmasAdultMode === "function" && isXmasAdultMode()) ? "xmas_adult" : "party")
                     })
                 });
                 const data = await res.json().catch(() => ({}));
@@ -19087,6 +19277,17 @@ function resetSessionStats() {
         function getActiveWheelSectors() {
             const t = translations[currentLang] || translations.de;
             const kids = isKidsMode();
+            const xmasAdult = isXmasAdultMode();
+            if (xmasAdult) {
+                const special = Array.isArray(t.xmasAdultWheelSectors)
+                    ? t.xmasAdultWheelSectors.slice()
+                    : (translations.de.xmasAdultWheelSectors || []).slice();
+                const xmasBase = Array.isArray(t.xmasWheelSectors)
+                    ? t.xmasWheelSectors.slice()
+                    : (translations.de.xmasWheelSectors || []).slice();
+                const combined = special.concat(xmasBase);
+                if (combined.length > 0) return combined;
+            }
             const base = kids
                 ? (Array.isArray(t.kidsWheelSectors) ? t.kidsWheelSectors.slice() : (translations.de.kidsWheelSectors || []).slice())
                 : (Array.isArray(t.wheelSectors) ? t.wheelSectors.slice() : (translations.de.wheelSectors || []).slice());
@@ -19108,19 +19309,27 @@ function resetSessionStats() {
             if (!clean) return -1;
             const langs = ["de", "en", "nl"];
             const kids = isKidsMode();
+            const xmasAdult = isXmasAdultMode();
             for (const l of langs) {
                 const lt = translations[l];
                 if (!lt) continue;
-                let pool = kids
-                    ? (Array.isArray(lt.kidsWheelSectors) ? lt.kidsWheelSectors.slice() : [])
-                    : (Array.isArray(lt.wheelSectors) ? lt.wheelSectors.slice() : []);
-                if (typeof isChristmasDefaultSeason === "function" && isChristmasDefaultSeason()) {
-                    const x = kids ? lt.kidsXmasWheelSectors : lt.xmasWheelSectors;
-                    if (Array.isArray(x)) pool = pool.concat(x);
-                }
-                if (typeof isSilvesterSeason === "function" && isSilvesterSeason()) {
-                    const s = kids ? lt.kidsSilvesterWheelSectors : lt.silvesterWheelSectors;
-                    if (Array.isArray(s)) pool = pool.concat(s);
+                let pool;
+                if (xmasAdult) {
+                    const special = Array.isArray(lt.xmasAdultWheelSectors) ? lt.xmasAdultWheelSectors.slice() : [];
+                    const xmasBase = Array.isArray(lt.xmasWheelSectors) ? lt.xmasWheelSectors.slice() : [];
+                    pool = special.concat(xmasBase);
+                } else {
+                    pool = kids
+                        ? (Array.isArray(lt.kidsWheelSectors) ? lt.kidsWheelSectors.slice() : [])
+                        : (Array.isArray(lt.wheelSectors) ? lt.wheelSectors.slice() : []);
+                    if (typeof isChristmasDefaultSeason === "function" && isChristmasDefaultSeason()) {
+                        const x = kids ? lt.kidsXmasWheelSectors : lt.xmasWheelSectors;
+                        if (Array.isArray(x)) pool = pool.concat(x);
+                    }
+                    if (typeof isSilvesterSeason === "function" && isSilvesterSeason()) {
+                        const s = kids ? lt.kidsSilvesterWheelSectors : lt.silvesterWheelSectors;
+                        if (Array.isArray(s)) pool = pool.concat(s);
+                    }
                 }
                 const idx = pool.findIndex(item => item && String(item.title || "").trim() === clean);
                 if (idx >= 0) return idx;
@@ -19162,7 +19371,7 @@ function resetSessionStats() {
             if (!Array.isArray(recentWheelSectors)) recentWheelSectors = [];
             recentWheelSectors = recentWheelSectors.filter(n => Number.isInteger(n) && n >= 0 && n < totalLen && n !== idx);
             recentWheelSectors.push(idx);
-            const modeKey = isKidsMode() ? "kids" : "party";
+            const modeKey = isKidsMode() ? "kids" : (isXmasAdultMode() ? "xmas_adult" : "party");
             try {
                 const raw = localStorage.getItem(WHEEL_RECENT_LS_KEY);
                 const parsed = (raw && typeof JSON.parse(raw) === "object") ? JSON.parse(raw) : {};
@@ -19178,7 +19387,7 @@ function resetSessionStats() {
         function pickNextWheelSectorIndex(sectors) {
             const total = Array.isArray(sectors) ? sectors.length : 0;
             if (total <= 1) return 0;
-            const modeKey = isKidsMode() ? "kids" : "party";
+            const modeKey = isKidsMode() ? "kids" : (isXmasAdultMode() ? "xmas_adult" : "party");
             const usedInLobby = new Set(
                 (Array.isArray(recentWheelSectors) ? recentWheelSectors : [])
                     .filter(n => Number.isInteger(n) && n >= 0 && n < total)
@@ -20093,16 +20302,22 @@ function resetSessionStats() {
                     timestamp: (opts && opts.timestamp) || Date.now()
                 });
             }
+            const stickerObj = (!isSystem && typeof window.wopParseStickerToken === "function")
+                ? window.wopParseStickerToken(displayText)
+                : null;
             const div = document.createElement("div");
             const isOwnMsg = !isSystem && Boolean((opts && opts.isOwn) || (typeof namesEqual === "function" && namesEqual(sender, myName)));
-            div.className = "chat-msg" + (isOwnMsg ? " chat-msg-own" : "") + (isSystem ? " chat-msg-system" : "");
+            div.className = "chat-msg" + (isOwnMsg ? " chat-msg-own" : "") + (isSystem ? " chat-msg-system" : "") + (stickerObj ? " chat-msg--sticker" : "");
             const bold = document.createElement("b");
             bold.textContent = `${String(sender || "")}:`;
             div.appendChild(bold);
-            const textNode = document.createTextNode(" " + String(displayText || ""));
-            div.appendChild(textNode);
-
-            attachKidsChatEnhancements(div, textNode, text, displayText, opts, isSystem, isOwnMsg, isRestoring);
+            if (stickerObj) {
+                div.appendChild(window.wopCreateStickerImgEl(stickerObj, currentLang));
+            } else {
+                const textNode = document.createTextNode(" " + String(displayText || ""));
+                div.appendChild(textNode);
+                attachKidsChatEnhancements(div, textNode, text, displayText, opts, isSystem, isOwnMsg, isRestoring);
+            }
 
             if (isOwnMsg && opts && opts.status) {
                 const meta = getChatStatusMeta(opts.status);
@@ -20164,18 +20379,24 @@ function resetSessionStats() {
             const label = isOwn
                 ? `${t.chatPrivateSelf || "🔒 Du →"} ${String(toName || "")}`
                 : `${t.chatPrivateFrom || "🔒 Privat von"} ${String(fromName || "")}`;
+            const stickerObj = (typeof window.wopParseStickerToken === "function")
+                ? window.wopParseStickerToken(displayText)
+                : null;
             const div = document.createElement("div");
-            div.className = "chat-msg-private" + (isOwn ? " chat-msg-own" : "");
+            div.className = "chat-msg-private" + (isOwn ? " chat-msg-own" : "") + (stickerObj ? " chat-msg--sticker" : "");
             const lock = document.createElement("span");
             lock.className = "pm-lock";
             div.appendChild(lock);
             const bold = document.createElement("b");
             bold.textContent = `${label}:`;
             div.appendChild(bold);
-            const textNode = document.createTextNode(" " + String(displayText || ""));
-            div.appendChild(textNode);
-
-            attachKidsChatEnhancements(div, textNode, text, displayText, opts, false, isOwn, isRestoring);
+            if (stickerObj) {
+                div.appendChild(window.wopCreateStickerImgEl(stickerObj, currentLang));
+            } else {
+                const textNode = document.createTextNode(" " + String(displayText || ""));
+                div.appendChild(textNode);
+                attachKidsChatEnhancements(div, textNode, text, displayText, opts, false, isOwn, isRestoring);
+            }
 
             if (isOwn && opts && opts.status) {
                 const meta = getChatStatusMeta(opts.status);
@@ -20197,7 +20418,99 @@ function resetSessionStats() {
 
         const chatSeenIds = (window.__wopChatSeenIds = window.__wopChatSeenIds || new Set());
 
-        async function sendChatMessage() {
+        // --- Universeller Chat-Sticker-Picker (Lobby-Chat, Flüster-Chat & DM-Chat) ---
+        function closeAllStickerPickers() {
+            ["chat", "dm"].forEach(scope => {
+                const picker = document.getElementById(scope + "-sticker-picker");
+                const btn = document.getElementById(scope === "dm" ? "ui-dm-sticker-btn" : "ui-chat-sticker-btn");
+                if (picker) picker.classList.add("hidden");
+                if (btn) btn.setAttribute("aria-expanded", "false");
+            });
+        }
+
+        function renderStickerPicker(scope) {
+            const picker = document.getElementById(scope + "-sticker-picker");
+            if (!picker || !Array.isArray(window.WOP_STICKERS)) return;
+            const titleText = currentLang === "de" ? "Sticker senden" : (currentLang === "nl" ? "Sticker sturen" : "Send sticker");
+            const closeLabel = currentLang === "de" ? "Schließen" : (currentLang === "nl" ? "Sluiten" : "Close");
+            picker.innerHTML = "";
+            const head = document.createElement("div");
+            head.className = "wop-sticker-picker-head";
+            const title = document.createElement("span");
+            title.textContent = "🎨 " + titleText;
+            const closeBtn = document.createElement("button");
+            closeBtn.type = "button";
+            closeBtn.className = "wop-sticker-picker-close";
+            closeBtn.textContent = "✕";
+            closeBtn.setAttribute("aria-label", closeLabel);
+            closeBtn.onclick = (ev) => {
+                ev.stopPropagation();
+                closeAllStickerPickers();
+            };
+            head.appendChild(title);
+            head.appendChild(closeBtn);
+            picker.appendChild(head);
+
+            const grid = document.createElement("div");
+            grid.className = "wop-sticker-grid";
+            window.WOP_STICKERS.forEach(s => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "wop-sticker-item";
+                const lbl = window.wopGetStickerDisplayLabel ? window.wopGetStickerDisplayLabel(s, currentLang) : s.label;
+                btn.title = lbl;
+                btn.setAttribute("aria-label", lbl);
+                const img = document.createElement("img");
+                img.src = s.src;
+                img.alt = lbl;
+                img.loading = "lazy";
+                img.decoding = "async";
+                btn.appendChild(img);
+                btn.onclick = (ev) => {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    const tok = window.wopFormatStickerToken(s.id);
+                    closeAllStickerPickers();
+                    if (scope === "dm") {
+                        sendDirectMessage(tok);
+                    } else {
+                        sendChatMessage(tok);
+                    }
+                };
+                grid.appendChild(btn);
+            });
+            picker.appendChild(grid);
+        }
+
+        function toggleStickerPicker(scope) {
+            const targetScope = scope === "dm" ? "dm" : "chat";
+            const picker = document.getElementById(targetScope + "-sticker-picker");
+            const btn = document.getElementById(targetScope === "dm" ? "ui-dm-sticker-btn" : "ui-chat-sticker-btn");
+            if (!picker) return;
+            const willOpen = picker.classList.contains("hidden");
+            closeAllStickerPickers();
+            if (willOpen) {
+                renderStickerPicker(targetScope);
+                picker.classList.remove("hidden");
+                if (btn) btn.setAttribute("aria-expanded", "true");
+            }
+        }
+        window.toggleStickerPicker = toggleStickerPicker;
+        window.closeAllStickerPickers = closeAllStickerPickers;
+
+        if (!window.__wopStickerDismissBound) {
+            window.__wopStickerDismissBound = true;
+            document.addEventListener("click", (ev) => {
+                const t = ev.target;
+                if (t && t.closest && (t.closest(".wop-sticker-picker") || t.closest(".wop-sticker-btn"))) return;
+                closeAllStickerPickers();
+            });
+            document.addEventListener("keydown", (ev) => {
+                if (ev.key === "Escape") closeAllStickerPickers();
+            });
+        }
+
+        async function sendChatMessage(directText) {
             if (!activeLobbyCode || _kidsChatSending) return;
             const myPlayer = (players || []).find(p => namesEqual(p, myName));
             if (myPlayer && myPlayer.eliminated) {
@@ -20208,11 +20521,13 @@ function resetSessionStats() {
                     : "You are eliminated and cannot write in the chat.");
                 return;
             }
+            const isDirectSend = typeof directText === "string" && directText.length > 0;
             const input = document.getElementById("chat-input");
-            if (!input) return;
-            const text = input.value.trim();
+            if (!input && !isDirectSend) return;
+            const text = (isDirectSend ? directText : input.value).trim();
             if (!text) return;
-            if (typeof passChatFilter === "function" && !passChatFilter(text)) {
+            const isStickerMsg = Boolean(typeof window.wopParseStickerToken === "function" && window.wopParseStickerToken(text));
+            if (!isStickerMsg && typeof passChatFilter === "function" && !passChatFilter(text)) {
                 notifyChatBlocked(text);
                 return;
             }
@@ -20247,7 +20562,7 @@ function resetSessionStats() {
                 detectedLang: currentLang,
                 translations: null
             };
-            if (isKidsMode() && kidsTranslateEnabled) {
+            if (!isStickerMsg && isKidsMode() && kidsTranslateEnabled) {
                 _kidsChatSending = true;
                 if (sendBtn) sendBtn.disabled = true;
                 try {
@@ -20306,8 +20621,10 @@ function resetSessionStats() {
                 );
                 watchAckTimeout(msgId);
             }
-            input.value = "";
-            try { input.focus(); } catch (_) {}
+            if (!isDirectSend && input) {
+                input.value = "";
+                try { input.focus(); } catch (_) {}
+            }
         }
 
         // ==============================================================================

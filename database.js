@@ -2675,8 +2675,13 @@ function formatBerlinDateTimeShort(date) {
 
 export async function recordDailyModeUsage(mode) {
     const parts = getBerlinDateParts();
-    const cleanMode = String(mode || '').trim().toLowerCase() === 'kids' ? 'kids' : 'party';
-    let current = { dayKey: parts.dayKey, party: 0, kids: 0 };
+    const raw = String(mode || '').trim().toLowerCase();
+    const cleanMode = raw === 'kids'
+        ? 'kids'
+        : (raw === 'xmas_adult' || raw === 'xmas-adult' || raw === 'christmas_adult' || raw === 'christmas-adult')
+            ? 'xmas_adult'
+            : 'party';
+    let current = { dayKey: parts.dayKey, party: 0, kids: 0, xmas_adult: 0 };
     try {
         const row = await dbGet("SELECT value FROM server_settings WHERE key = 'daily_mode_stats'");
         if (row && row.value) {
@@ -2684,6 +2689,7 @@ export async function recordDailyModeUsage(mode) {
             if (parsed && typeof parsed === 'object' && parsed.dayKey === parts.dayKey) {
                 current.party = Math.max(0, Number(parsed.party) || 0);
                 current.kids = Math.max(0, Number(parsed.kids) || 0);
+                current.xmas_adult = Math.max(0, Number(parsed.xmas_adult) || 0);
             }
         }
         current[cleanMode] += 1;
@@ -2861,6 +2867,7 @@ export async function getOrComputeDailyGlobalAverages() {
 
     let todayPartyCount = 0;
     let todayKidsCount = 0;
+    let todayXmasAdultCount = 0;
     try {
         const modeRow = await dbGet("SELECT value FROM server_settings WHERE key = 'daily_mode_stats'");
         if (modeRow && modeRow.value) {
@@ -2868,6 +2875,7 @@ export async function getOrComputeDailyGlobalAverages() {
             if (parsedMode && typeof parsedMode === 'object' && parsedMode.dayKey === parts.dayKey) {
                 todayPartyCount = Math.max(0, Number(parsedMode.party) || 0);
                 todayKidsCount = Math.max(0, Number(parsedMode.kids) || 0);
+                todayXmasAdultCount = Math.max(0, Number(parsedMode.xmas_adult) || 0);
             }
         }
     } catch (_) {}
@@ -2892,7 +2900,8 @@ export async function getOrComputeDailyGlobalAverages() {
         todayModeStats: {
             dayKey: parts.dayKey,
             party: todayPartyCount,
-            kids: todayKidsCount
+            kids: todayKidsCount,
+            xmas_adult: todayXmasAdultCount
         },
         trends: {
             active7d: active7dTrend,
