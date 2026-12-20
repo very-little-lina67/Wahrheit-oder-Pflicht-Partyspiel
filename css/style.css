@@ -5870,4 +5870,369 @@ h1, h2, h3, h4, p, label, a, li,
     filter: grayscale(0.45);
 }
 
+/* ==========================================================================
+   CLEAR-GLASS DESIGN POLISH (v2.1.35)
+   Makes backgrounds dramatically more visible and refines surfaces, borders,
+   readability and hover depth across all themes.
+   IMPORTANT: Snowflake/sparkle rules (#wop-snow-layer, .wop-snowflake,
+   .wop-sparkle, @keyframes wop-snow-fall) are intentionally UNTOUCHED.
+   ========================================================================== */
+
+/* Slightly richer ambient glow on default, Christmas & Silvester backdrops */
+body.theme-default {
+    background-color: #0b1022;
+    background-image:
+        radial-gradient(ellipse at 14% 8%, rgba(124, 58, 237, 0.34), transparent 44%),
+        radial-gradient(ellipse at 86% 18%, rgba(14, 165, 233, 0.24), transparent 40%),
+        radial-gradient(ellipse at 50% 92%, rgba(236, 72, 153, 0.20), transparent 48%),
+        linear-gradient(145deg, #0b1022 0%, #17183a 48%, #101f36 100%);
+    background-attachment: fixed;
+}
+
+body.theme-christmas-default {
+    background-color: #1f0b10;
+    background-image:
+        radial-gradient(ellipse at 14% 10%, rgba(239, 68, 68, 0.44), transparent 46%),
+        radial-gradient(ellipse at 86% 18%, rgba(34, 197, 94, 0.34), transparent 44%),
+        radial-gradient(ellipse at 50% 88%, rgba(251, 191, 36, 0.22), transparent 48%),
+        linear-gradient(155deg, #210b12 0%, #3a1420 34%, #102a1b 70%, #1e1530 100%);
+    background-attachment: fixed;
+}
+
+body.theme-silvester-default {
+    background-color: #09061d;
+    background-image:
+        radial-gradient(circle at 16% 16%, rgba(251, 191, 36, 0.42), transparent 40%),
+        radial-gradient(circle at 84% 20%, rgba(168, 85, 247, 0.40), transparent 44%),
+        radial-gradient(circle at 50% 84%, rgba(56, 189, 248, 0.28), transparent 46%),
+        radial-gradient(circle at 28% 60%, rgba(244, 114, 182, 0.22), transparent 38%),
+        linear-gradient(155deg, #09061d 0%, #180f3c 38%, #26144c 70%, #0b1430 100%);
+    background-attachment: fixed;
+}
+
+/* Keep seasonal full-page backdrops synced cleanly while letting modals stay see-through */
+body.theme-christmas-default .app-page,
+body.theme-christmas-default .dm-page {
+    background-color: #1f0b10 !important;
+    background-image:
+        radial-gradient(ellipse at 14% 10%, rgba(239, 68, 68, 0.44), transparent 46%),
+        radial-gradient(ellipse at 86% 18%, rgba(34, 197, 94, 0.34), transparent 44%),
+        radial-gradient(ellipse at 50% 88%, rgba(251, 191, 36, 0.22), transparent 48%),
+        linear-gradient(155deg, #210b12 0%, #3a1420 34%, #102a1b 70%, #1e1530 100%) !important;
+}
+
+body.theme-silvester-default .app-page,
+body.theme-silvester-default .dm-page {
+    background-color: #09061d !important;
+    background-image:
+        radial-gradient(circle at 16% 16%, rgba(251, 191, 36, 0.42), transparent 40%),
+        radial-gradient(circle at 84% 20%, rgba(168, 85, 247, 0.40), transparent 44%),
+        radial-gradient(circle at 50% 84%, rgba(56, 189, 248, 0.28), transparent 46%),
+        radial-gradient(circle at 28% 60%, rgba(244, 114, 182, 0.22), transparent 38%),
+        linear-gradient(155deg, #09061d 0%, #180f3c 38%, #26144c 70%, #0b1430 100%) !important;
+}
+
+/* Main playfield container: crisp luminous glass so the background shines right through */
+.container {
+    background: rgba(10, 14, 26, 0.28) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 24px !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 22px 60px rgba(0, 0, 0, 0.32) !important;
+    -webkit-backdrop-filter: blur(5px) saturate(118%);
+    backdrop-filter: blur(5px) saturate(118%);
+}
+
+/* Avoid heavy double-dark stacking inside .container & full-screen pages */
+.box-section,
+.shop-item,
+.player-card,
+.list-item,
+#player-list > *,
+#friends-list > *,
+#friend-requests > *,
+#friend-requests-list > *,
+#leaderboard-list > *,
+#online-players-list > *,
+#admin-user-list > *,
+#admin-feedback-list > * {
+    background: rgba(10, 14, 26, 0.24) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: background 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shop-item:hover {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+    transform: translateY(-2px);
+}
+
+.hud-bar {
+    background: rgba(10, 14, 26, 0.30) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 18px !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 10px 28px rgba(0, 0, 0, 0.22) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* Airy overlays so the background remains clearly visible around modals */
+.modal-overlay {
+    background: rgba(6, 9, 20, 0.32) !important;
+    -webkit-backdrop-filter: blur(3px) saturate(112%) !important;
+    backdrop-filter: blur(3px) saturate(112%) !important;
+}
+
+body.theme-christmas-default .modal-overlay {
+    background: rgba(18, 7, 12, 0.22) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: blur(3px) saturate(115%) !important;
+    backdrop-filter: blur(3px) saturate(115%) !important;
+}
+
+body.theme-silvester-default .modal-overlay {
+    background: rgba(8, 5, 22, 0.22) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: blur(3px) saturate(115%) !important;
+    backdrop-filter: blur(3px) saturate(115%) !important;
+}
+
+/* Crystal frosted modal cards */
+.modal-content,
+#admin-apply-modal .modal-box {
+    background: rgba(12, 16, 30, 0.46) !important;
+    border: 1px solid rgba(255, 255, 255, 0.20) !important;
+    border-radius: 22px !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 26px 70px rgba(0, 0, 0, 0.42) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(125%);
+    backdrop-filter: blur(12px) saturate(125%);
+}
+
+body.theme-christmas-default .modal-overlay > .modal-content,
+body.theme-silvester-default .modal-overlay > .modal-content {
+    background: rgba(14, 12, 24, 0.40) !important;
+}
+
+body.theme-christmas-default .app-page > .modal-content,
+body.theme-silvester-default .app-page > .modal-content,
+.app-page > .modal-content {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+body.theme-christmas-default .dm-page-inner,
+body.theme-silvester-default .dm-page-inner {
+    background: rgba(10, 12, 22, 0.20) !important;
+}
+
+#admin-modal .modal-content {
+    background:
+        radial-gradient(ellipse at top right, rgba(244, 63, 94, 0.14), transparent 46%),
+        rgba(12, 16, 30, 0.56) !important;
+    border-color: rgba(251, 113, 133, 0.34) !important;
+}
+
+#admin-modal .box-section {
+    background: rgba(10, 14, 28, 0.28) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Auth entry screen: crystal glass cards over visible background */
+.auth-live-stats-panel {
+    background: linear-gradient(155deg, rgba(124, 58, 237, 0.16), rgba(10, 14, 28, 0.28)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.auth-live-card {
+    background: rgba(10, 14, 28, 0.28) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.auth-live-card--playing {
+    background: linear-gradient(155deg, rgba(16, 185, 129, 0.18), rgba(10, 14, 28, 0.28)) !important;
+    border-color: rgba(52, 211, 153, 0.36) !important;
+}
+
+.auth-live-card--rounds {
+    background: linear-gradient(155deg, rgba(236, 72, 153, 0.16), rgba(10, 14, 28, 0.28)) !important;
+    border-color: rgba(244, 114, 182, 0.34) !important;
+}
+
+.auth-live-meta-chip {
+    background: rgba(10, 14, 28, 0.28) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.auth-offline-box {
+    background: linear-gradient(145deg, rgba(14, 116, 144, 0.20), rgba(124, 58, 237, 0.16)) !important;
+    border-color: rgba(125, 211, 252, 0.36) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.20) !important;
+}
+
+.auth-entry-btn--login {
+    background: linear-gradient(155deg, rgba(139, 92, 246, 0.30), rgba(15, 23, 42, 0.44)) !important;
+    border-color: rgba(196, 181, 253, 0.48) !important;
+}
+
+.auth-entry-btn--register {
+    background: linear-gradient(155deg, rgba(20, 184, 166, 0.28), rgba(15, 23, 42, 0.44)) !important;
+    border-color: rgba(94, 234, 212, 0.46) !important;
+}
+
+.auth-mode-tabs {
+    background: rgba(10, 14, 28, 0.36) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* DM & In-Game Chat clarity */
+.dm-page-header {
+    background: rgba(10, 14, 26, 0.28) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.dm-chat-page .dm-messages-full,
+.dm-messages.dm-messages-full {
+    background: rgba(10, 14, 26, 0.16) !important;
+}
+
+.dm-compose {
+    background: rgba(10, 14, 26, 0.34) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+#chat-messages {
+    background: rgba(8, 12, 24, 0.30) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 14px !important;
+}
+
+/* Frosted floating bottom nav buttons */
+.app-nav-btn {
+    background: rgba(10, 14, 28, 0.46) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(125%);
+    backdrop-filter: blur(10px) saturate(125%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px rgba(0, 0, 0, 0.24);
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background 160ms ease, border-color 160ms ease, color 160ms ease !important;
+}
+
+.app-nav-btn:hover,
+.app-nav-btn:focus {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(255, 255, 255, 0.30) !important;
+    transform: translateY(-1px);
+}
+
+.app-nav-btn.active {
+    background: rgba(96, 165, 250, 0.36) !important;
+    border-color: rgba(147, 197, 253, 0.56) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 22px rgba(59, 130, 246, 0.28) !important;
+}
+
+/* Translucent inputs with crisp legibility */
+input,
+select,
+textarea,
+#auth-offline-box #auth-offline-name,
+.dm-compose input#dm-input {
+    background-color: rgba(8, 12, 24, 0.44) !important;
+    border: 1px solid rgba(255, 255, 255, 0.20) !important;
+    color: #f8fafc !important;
+}
+
+select option {
+    background-color: #14192b;
+    color: #f8fafc;
+}
+
+/* Subtle text shadow keeps every heading & label crisp over vivid wallpapers */
+h1, h2, h3, h4,
+.auth-live-label,
+.auth-live-value,
+.auth-live-sub,
+.auth-live-heading,
+.auth-entry-hint,
+.auth-offline-desc,
+.auth-stat-split-caption,
+.legal-footer-safe {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.48);
+}
+
+.auth-live-value,
+.hud-bar {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Clean button polish */
+button {
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0) scale(0.99);
+}
+
+/* Wheel glow harmonizes with clear-glass layout */
+#wheel-container {
+    box-shadow: 0 0 32px rgba(0, 191, 255, 0.38), 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+/* Keep sticky legal footer airy & legible on the open backdrop */
+.legal-footer-safe {
+    background: transparent;
+}
+
+/* Login / Register screen: NEVER show the dashboard behind #auth-modal.
+   Shows only the pure active theme backdrop + untouched falling snowflakes. */
+html:not(.wop-authed) .container,
+body:not(.wop-authed) .container,
+body:has(#auth-modal:not(.hidden)) .container {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+html:not(.wop-authed),
+body:not(.wop-authed),
+body:has(#auth-modal:not(.hidden)) {
+    overflow: hidden;
+}
+
+#auth-modal.modal-overlay,
+body.theme-christmas-default #auth-modal.modal-overlay,
+body.theme-silvester-default #auth-modal.modal-overlay {
+    background: transparent !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+#auth-modal > .modal-content {
+    background: rgba(12, 16, 30, 0.42) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(122%);
+    backdrop-filter: blur(10px) saturate(122%);
+}
+
+
+
 

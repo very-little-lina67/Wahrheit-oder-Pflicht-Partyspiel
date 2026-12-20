@@ -1,6 +1,21 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.35] - 2026-12-20
+
+### Design & UI Improvements
+- **Clear-Glass Redesign with Stronger Background Visibility (`css/style.css`, `changelog.html`):**
+  - **Lighter, layered glass surfaces:** Reduced heavy double-dark opacity across `.container`, `.hud-bar`, cards (`.box-section`, `.shop-item`, `.player-card`, lists), auth entry panels, chats (`#chat-messages`, DM views), bottom navigation, and modals (`.modal-overlay`, `.modal-content`) with crisp hairline borders and subtle top specular highlights so every theme wallpaper shines cleanly through.
+  - **More vivid seasonal & default backdrops:** Gently brightened ambient gradients for `theme-default`, `theme-christmas-default`, and `theme-silvester-default`; seasonal modal overlays are now translucent instead of opaque so the background remains visible around dialogs.
+  - **Snowflakes & sparkles intentionally untouched:** All snowflake and New Year's sparkle styles/layers (`#wop-snow-layer`, `.wop-snowflake`, `.wop-sparkle`, `@keyframes wop-snow-fall`) remain **100% unchanged**.
+  - **Readability & polish:** Added subtle text shadows for contrast over brighter themes, `tabular-nums` for live stats and HUD numbers, smoother hover/press micro-interactions, and matching translucent cards on `changelog.html`.
+
+### Misc
+- Version **2.1.35** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.35`; SW **`wop-party-v114`**.
+
+---
+
+
 ## [2.1.34] - 2026-12-20
 
 ### Features & Improvements

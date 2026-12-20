@@ -5,6 +5,21 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.35] - 2026-12-20
+
+### Design & UI-verbeteringen
+- **Helderder Clear-Glass-ontwerp met beter zichtbare achtergrond (`css/style.css`, `changelog.html`):**
+  - **Meer transparantie en diepte:** De hoofdcontainer (`.container`), HUD-balk (`.hud-bar`), kaarten (`.box-section`, `.shop-item`, `.player-card`, lijsten), inlogpanelen, chats (`#chat-messages`, DM-weergave), navigatieknoppen en modals (`.modal-overlay`, `.modal-content`) gebruiken nu lichter, helder glas met fijne randen en subtiele glans. Daardoor blijven alle achtergronden (Standaard, Kerst, Oud & Nieuw, Pikachu, Galaxy, Ocean, Sunset e.a.) veel duidelijker zichtbaar.
+  - **Levendigere seizoens- & standaardachtergronden:** De kleurovergangen en gloed van `theme-default`, `theme-christmas-default` en `theme-silvester-default` zijn licht verhelderd; seizoensmodals gebruiken nu een doorschijnende overlay in plaats van een dekkende achtergrond.
+  - **Sneeuwvlokken & vonkjes ongewijzigd behouden:** De sneeuwvlokken en Oud-&-Nieuw-vonkjes (`#wop-snow-layer`, `.wop-snowflake`, `.wop-sparkle`, `@keyframes wop-snow-fall`) blijven uitdrukkelijk **100 % ongewijzigd**.
+  - **Leesbaarheid & afwerking:** Subtiele tekstschaduwen voor hoog contrast op lichte thema's, `tabular-nums` voor livestatistieken en HUD-waarden, vloeiende hover-/klik-overgangen en een bijpassend transparant ontwerp voor `changelog.html`.
+
+### Overig
+- Versie **2.1.35** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.35`; SW **`wop-party-v114`**.
+
+---
+
+
 ## [2.1.34] - 2026-12-20
 
 ### Functies & Verbeteringen

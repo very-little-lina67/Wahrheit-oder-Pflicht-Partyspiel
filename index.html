@@ -22,16 +22,20 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.34"></script>
+    <script src="js/wop-socket-client.js?v=2.1.35"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.34">
+    <link rel="stylesheet" href="css/style.css?v=2.1.35">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.34">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.35">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
       body.wop-authed #auth-modal { display: none !important; visibility: hidden !important; }
+      html:not(.wop-authed) .container,
+      body:not(.wop-authed) .container { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+      html:not(.wop-authed),
+      body:not(.wop-authed) { overflow: hidden; }
       html.wop-authed #setup.hidden,
       body.wop-authed #setup.hidden { display: none !important; }
       /* Versionsnummer im Legal-Footer */
@@ -253,7 +257,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.34</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.35</span>
             </div>
         </div>
     </div>
@@ -1725,21 +1729,21 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.34</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.35</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.34"></script>
+    <script src="js/cookie-consent.js?v=2.1.35"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.34"></script>
+    <script src="js/sileo-bundle.js?v=2.1.35"></script>
     <!-- Gemeinsamer Inhalts- & Kindermodus-Filter -->
-    <script src="js/content-filter.js?v=2.1.34"></script>
+    <script src="js/content-filter.js?v=2.1.35"></script>
     <!-- Gebündelte Chat-Sticker (ohne lose Bilddateien) -->
-    <script src="js/stickers.js?v=2.1.34"></script>
+    <script src="js/stickers.js?v=2.1.35"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.34"></script>
+    <script src="js/app.js?v=2.1.35"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {

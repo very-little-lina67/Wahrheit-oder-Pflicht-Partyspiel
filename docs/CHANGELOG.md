@@ -5,6 +5,21 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.35] - 2026-12-20
+
+### Design & UI Improvements
+- **Klareres Clear-Glass-Design mit deutlich sichtbarem Hintergrund (`css/style.css`, `changelog.html`):**
+  - **Mehr Transparenz & Tiefe:** Hauptcontainer (`.container`), HUD-Leiste (`.hud-bar`), Karten (`.box-section`, `.shop-item`, `.player-card`, Listen), Auth-Ansichten, Chats (`#chat-messages`, DM-Bereich) und Modals (`.modal-overlay`, `.modal-content`) wurden auf leichteres, klares Milchglas mit feinen Lichtkanten und weicheren Schatten umgestellt. Dadurch schimmern alle Hintergründe (Standard, Weihnachten, Silvester, Pikachu, Galaxy, Ocean, Sunset u. a.) spürbar klarer durch, ohne dass Inhalte an Lesbarkeit verlieren.
+  - **Brillante saisonale & Standard-Hintergründe:** Die Farbverläufe und Umgebungslichter von `theme-default`, `theme-christmas-default` und `theme-silvester-default` wurden leicht aufgehellt und harmonisiert; Modals in den saisonalen Themes nutzen jetzt transparente Overlays statt einer blickdichten Fläche.
+  - **Schneeflocken & Funken unverändert erhalten:** Die Animationen und Layer für Schneeflocken und Silvester-Funken (`#wop-snow-layer`, `.wop-snowflake`, `.wop-sparkle`, `@keyframes wop-snow-fall`) bleiben ausdrücklich **100 % unverändert** – auch bei künftigen Design-Anpassungen.
+  - **Feinschliff für Lesbarkeit & Haptik:** Dezente Textschatten für klaren Kontrast auf hellen Wallpapers, tabellarische Ziffern (`tabular-nums`) für Live-Statistiken und HUD-Werte, flüssige Hover-/Klick-Übergänge sowie abgestimmtes Clear-Glass-Design für `changelog.html`.
+
+### Misc
+- Version **2.1.35** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.35`; SW **`wop-party-v114`**.
+
+---
+
+
 ## [2.1.34] - 2026-12-20
 
 ### Features & Improvements
