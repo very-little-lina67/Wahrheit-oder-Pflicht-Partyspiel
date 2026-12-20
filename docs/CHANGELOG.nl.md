@@ -5,6 +5,18 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.33] - 2026-12-20
+
+### Functies & Verbeteringen
+- **7 nieuwe kattenstickers voor alle chats (`js/stickers.js`):** Het stickerpakket is uitgebreid van 10 naar **17 gratis chatstickers** (**WHERE IS THE RESTROOM?!**, **URGENT!**, **EMERGENCY!**, **I GOTTA GO!**, **CAN'T HOLD IT!**, **HURRY! HURRY!**, **RIGHT NOW!**), opnieuw gebundeld als gecomprimeerde transparante WebP-afbeeldingen in hetzelfde bestand (`js/stickers.js`, ~231 KB) zonder losse afbeeldingsbestanden in de repository. Direct te gebruiken in de lobby-/partychat, fluisterberichten en privéberichten (DM's) met DE/EN/NL-labels en duidelijke voorvertoning.
+- **Scrollbaar stickermenu (`css/style.css`):** `.wop-sticker-grid` heeft nu `max-height: min(46vh, 270px)` met verticaal scrollen (`overflow-y: auto`), zodat alle 17 stickers ook op kleinere schermen en telefoons overzichtelijk blijven.
+
+### Overig
+- Versie **2.1.33** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.33`; SW **`wop-party-v112`**.
+
+---
+
+
 ## [2.1.32] - 2026-12-20
 
 ### Functies & Verbeteringen

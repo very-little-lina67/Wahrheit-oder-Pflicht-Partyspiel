@@ -5,6 +5,18 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.33] - 2026-12-20
+
+### Features & Improvements
+- **7 neue Katzen-Sticker für alle Chats (`js/stickers.js`):** Das Sticker-Paket wurde von 10 auf **17 kostenlose Chat-Sticker** erweitert (**WHERE IS THE RESTROOM?!**, **URGENT!**, **EMERGENCY!**, **I GOTTA GO!**, **CAN'T HOLD IT!**, **HURRY! HURRY!**, **RIGHT NOW!**) – wieder als transparente, komprimierte WebP-Grafiken gebündelt in derselben Datei (`js/stickers.js`, ~231 KB) ohne lose Einzelbilder im Repository. Sofort nutzbar im Lobby-/Party-Chat, im Flüster-Chat und in Direktnachrichten (DM), inklusive mehrsprachiger Beschriftungen (DE/EN/NL) und Vorschau.
+- **Scrollbares Sticker-Menü (`css/style.css`):** `.wop-sticker-grid` begrenzt die Höhe auf `max-height: min(46vh, 270px)` mit flüssigem vertikalem Scrollen (`overflow-y: auto`), damit alle 17 Sticker auch auf kompakten Bildschirmen und Smartphones sauber erreichbar bleiben.
+
+### Misc
+- Version **2.1.33** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.33`; SW **`wop-party-v112`**.
+
+---
+
+
 ## [2.1.32] - 2026-12-20
 
 ### Features & Improvements

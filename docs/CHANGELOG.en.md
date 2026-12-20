@@ -1,6 +1,18 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.33] - 2026-12-20
+
+### Features & Improvements
+- **7 New Cat Stickers Across All Chats (`js/stickers.js`):** Expanded the sticker pack from 10 to **17 free chat stickers** (**WHERE IS THE RESTROOM?!**, **URGENT!**, **EMERGENCY!**, **I GOTTA GO!**, **CAN'T HOLD IT!**, **HURRY! HURRY!**, **RIGHT NOW!**), bundled as compressed transparent WebP data URIs inside the same single file (`js/stickers.js`, ~231 KB) with no loose image files in the repository. Available in Lobby/Party chat, in-game whispers, and Direct Messages (DMs) with localized DE/EN/NL labels and readable previews.
+- **Scrollable Sticker Picker (`css/style.css`):** Added `max-height: min(46vh, 270px)` and vertical scrolling (`overflow-y: auto`) to `.wop-sticker-grid` so all 17 stickers stay tidy and easy to reach on smaller screens and mobile devices.
+
+### Misc
+- Version **2.1.33** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.33`; SW **`wop-party-v112`**.
+
+---
+
+
 ## [2.1.32] - 2026-12-20
 
 ### Features & Improvements

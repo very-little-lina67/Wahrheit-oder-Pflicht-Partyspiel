@@ -5537,6 +5537,10 @@ h1, h2, h3, h4, p, label, a, li,
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 6px;
+    max-height: min(46vh, 270px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 2px;
 }
 
 .wop-sticker-item {
