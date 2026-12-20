@@ -1521,6 +1521,49 @@ export async function setContentFilterSettings(patch = {}) {
     return next;
 }
 
+const DEFAULT_ADMIN_EVENT_SETTINGS = {
+    doubleXpEnabled: false,
+    doubleCoinsEnabled: false,
+    applicationsOpen: true,
+    updatedAt: null,
+    updatedBy: ''
+};
+
+export async function getAdminEventSettings() {
+    try {
+        const row = await dbGet("SELECT value FROM server_settings WHERE key = 'admin_event_settings'");
+        if (!row?.value) {
+            return { ...DEFAULT_ADMIN_EVENT_SETTINGS };
+        }
+        const parsed = safeJsonParse(row.value, {});
+        return {
+            doubleXpEnabled: typeof parsed.doubleXpEnabled === 'boolean' ? parsed.doubleXpEnabled : false,
+            doubleCoinsEnabled: typeof parsed.doubleCoinsEnabled === 'boolean' ? parsed.doubleCoinsEnabled : false,
+            applicationsOpen: typeof parsed.applicationsOpen === 'boolean' ? parsed.applicationsOpen : true,
+            updatedAt: parsed.updatedAt || null,
+            updatedBy: parsed.updatedBy || ''
+        };
+    } catch (_) {
+        return { ...DEFAULT_ADMIN_EVENT_SETTINGS };
+    }
+}
+
+export async function setAdminEventSettings(patch = {}) {
+    const current = await getAdminEventSettings();
+    const next = {
+        doubleXpEnabled: typeof patch.doubleXpEnabled === 'boolean' ? patch.doubleXpEnabled : current.doubleXpEnabled,
+        doubleCoinsEnabled: typeof patch.doubleCoinsEnabled === 'boolean' ? patch.doubleCoinsEnabled : current.doubleCoinsEnabled,
+        applicationsOpen: typeof patch.applicationsOpen === 'boolean' ? patch.applicationsOpen : current.applicationsOpen,
+        updatedAt: new Date().toISOString(),
+        updatedBy: String(patch.updatedBy || current.updatedBy || '').trim().toLowerCase()
+    };
+    await dbRun(
+        "INSERT INTO server_settings (key, value) VALUES ('admin_event_settings', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+        [JSON.stringify(next)]
+    );
+    return next;
+}
+
 export async function savePushSubscription(email, subscription) {
     if (!email || !subscription || !subscription.endpoint) return;
     const cleanEmail = String(email).trim().toLowerCase();

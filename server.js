@@ -115,6 +115,8 @@ import {
     recordDailyModeUsage,
     getContentFilterSettings,
     setContentFilterSettings,
+    getAdminEventSettings,
+    setAdminEventSettings,
     CUSTOM_STICKER_SLOTS_MAX,
     listCustomStickers,
     getCustomStickerBySlot,
@@ -1296,6 +1298,21 @@ app.get('/api/stickers', async (req, res) => {
     }
 });
 
+app.get('/api/event-settings', async (req, res) => {
+    try {
+        const ev = await getAdminEventSettings();
+        res.setHeader('Cache-Control', 'no-store');
+        res.json({
+            success: true,
+            doubleXpEnabled: ev.doubleXpEnabled,
+            doubleCoinsEnabled: ev.doubleCoinsEnabled,
+            applicationsOpen: ev.applicationsOpen
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 app.get('/api/auth/me', requireAuth, async (req, res) => {
     try {
         const freshToken = req.refreshedSessionToken || signSessionToken({
@@ -1304,6 +1321,7 @@ app.get('/api/auth/me', requireAuth, async (req, res) => {
         });
         setSessionCookie(req, res, freshToken);
         const filters = await getContentFilterSettings();
+        const ev = await getAdminEventSettings();
         res.json({
             success: true,
             sessionToken: freshToken,
@@ -1311,6 +1329,11 @@ app.get('/api/auth/me', requireAuth, async (req, res) => {
             contentFilters: {
                 chatFilterEnabled: filters.chatFilterEnabled,
                 kidsFilterEnabled: filters.kidsFilterEnabled
+            },
+            eventSettings: {
+                doubleXpEnabled: ev.doubleXpEnabled,
+                doubleCoinsEnabled: ev.doubleCoinsEnabled,
+                applicationsOpen: ev.applicationsOpen
             }
         });
     } catch (err) {
@@ -2335,12 +2358,15 @@ app.put('/api/user/profile', requireAuth, async (req, res) => {
             'createdAt', 'updatedAt', 'lastActive', 'lastMonthlyRecapSeen', 'lastYearlyRecapSeen',
             'isOnline', 'presenceStatus'
         ]);
+        const evSettings = await getAdminEventSettings();
+        const xpMaxInc = evSettings.doubleXpEnabled ? 300 : 150;
+        const coinMaxInc = evSettings.doubleCoinsEnabled ? 100 : 50;
         // Realistische Obergrenzen & maximale Zuwächse pro Request gegen Manipulation
         const numericRules = {
-            xp: { max: 500000, maxInc: 150 },
-            coins: { max: 100000, maxInc: 50 },
-            monthlyCoins: { max: 100000, maxInc: 50 },
-            bestMonthlyCoins: { max: 100000, maxInc: 50 },
+            xp: { max: 500000, maxInc: xpMaxInc },
+            coins: { max: 100000, maxInc: coinMaxInc },
+            monthlyCoins: { max: 100000, maxInc: coinMaxInc },
+            bestMonthlyCoins: { max: 100000, maxInc: coinMaxInc },
             streak: { max: 3650, maxInc: 5 },
             gameStreak: { max: 10000, maxInc: 10 },
             truthCount: { max: 100000, maxInc: 20 },
@@ -2955,6 +2981,37 @@ app.post('/api/admin/content-filters', requireAuth, requireAdmin, async (req, re
         }
         io.emit('filters:updated', filterPayload);
 
+        res.json({ success: true, ...updated });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Admin/Master-only: Events (2x XP / 2x Coins) & Bewerbungen öffnen/schließen (live ohne Server-Neustart)
+app.get('/api/admin/event-settings', requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const ev = await getAdminEventSettings();
+        res.setHeader('Cache-Control', 'no-store');
+        res.json({ success: true, ...ev });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/admin/event-settings', requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const body = req.body || {};
+        const patch = { updatedBy: req.authUser.email };
+        if (typeof body.doubleXpEnabled === 'boolean') patch.doubleXpEnabled = body.doubleXpEnabled;
+        if (typeof body.doubleCoinsEnabled === 'boolean') patch.doubleCoinsEnabled = body.doubleCoinsEnabled;
+        if (typeof body.applicationsOpen === 'boolean') patch.applicationsOpen = body.applicationsOpen;
+        const updated = await setAdminEventSettings(patch);
+        const publicPayload = {
+            doubleXpEnabled: updated.doubleXpEnabled,
+            doubleCoinsEnabled: updated.doubleCoinsEnabled,
+            applicationsOpen: updated.applicationsOpen
+        };
+        io.emit('events:updated', publicPayload);
         res.json({ success: true, ...updated });
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -3631,6 +3688,13 @@ app.post('/api/admin/appeals/vote', requireAuth, requireAdmin, async (req, res) 
 // --- Admin-Bewerbungen ---
 app.post('/api/admin/applications', requireAuth, async (req, res) => {
     try {
+        const evSettings = await getAdminEventSettings();
+        if (!evSettings.applicationsOpen) {
+            return res.status(403).json({
+                error: 'Bewerbungen sind aktuell geschlossen. Schau später gerne wieder vorbei!',
+                code: 'applications_closed'
+            });
+        }
         const { email, name, answers } = req.body || {};
         const clean = String(email || req.authUser.email).trim().toLowerCase();
         if (clean !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });

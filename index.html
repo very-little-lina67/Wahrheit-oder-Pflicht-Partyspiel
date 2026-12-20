@@ -1224,6 +1224,30 @@
                     </label>
                     <p id="ui-admin-kids-filter-status" style="font-size:11px;color:#86efac;margin:6px 0 0 0;">Status: aktiv</p>
                 </div>
+
+                <div id="admin-event-boosters-panel" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);">
+                    <h4 id="ui-admin-events-head" style="margin:0 0 6px 0; color:#fbbf24; font-size: 13px;">🎉 Events &amp; Bonus-Multiplikatoren</h4>
+                    <p id="ui-admin-events-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Aktiviere Event-Boni live für alle Spieler ohne Server-Neustart. Gilt sofort für neue Wahrheiten &amp; Pflichten.</p>
+                    <label class="admin-filter-toggle-row" style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-bottom:6px;">
+                        <input type="checkbox" id="admin-double-xp-toggle" onchange="adminSetDoubleXpEnabled(this.checked)">
+                        <span id="ui-admin-double-xp-label">✨ Doppelte XP (2× XP-Event)</span>
+                    </label>
+                    <label class="admin-filter-toggle-row" style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+                        <input type="checkbox" id="admin-double-coins-toggle" onchange="adminSetDoubleCoinsEnabled(this.checked)">
+                        <span id="ui-admin-double-coins-label">🪙 Doppelte Coins (2× Coins-Event)</span>
+                    </label>
+                    <p id="ui-admin-events-status" style="font-size:11px;color:#94a3b8;margin:6px 0 0 0;">Status: kein Event aktiv</p>
+                </div>
+
+                <div id="admin-applications-toggle-panel" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);">
+                    <h4 id="ui-admin-apps-toggle-head" style="margin:0 0 6px 0; color:#a78bfa; font-size: 13px;">📋 Bewerbungen (Admin / Moderator)</h4>
+                    <p id="ui-admin-apps-toggle-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Öffne oder schließe das Bewerbungsformular vorübergehend für alle Spieler (z. B. wenn genug Teammitglieder da sind).</p>
+                    <label class="admin-filter-toggle-row" style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+                        <input type="checkbox" id="admin-applications-open-toggle" onchange="adminSetApplicationsOpen(this.checked)" checked>
+                        <span id="ui-admin-apps-toggle-label">Bewerbungen geöffnet</span>
+                    </label>
+                    <p id="ui-admin-apps-toggle-status" style="font-size:11px;color:#86efac;margin:6px 0 0 0;">Status: geöffnet</p>
+                </div>
             </div>
 
             <div style="margin-top: 10px;">
@@ -1327,6 +1351,7 @@
                 <button id="ui-btn-admin-apply" class="hud-btn hud-btn-purple" onclick="openAdminApplyModal()" style="display:none;">📋 <span id="ui-btn-admin-apply-label">Admin bewerben</span></button>
                 <button id="ui-btn-rate-game" class="hud-btn hud-btn-gold" onclick="openRateGameModal()">⭐ <span id="ui-btn-rate-label">Bewerten</span> <span id="ui-btn-rate-avg" style="opacity:0.9;font-weight:700;"></span></button>
             </div>
+            <div id="active-event-banner" class="active-event-banner hidden" role="status" aria-live="polite"></div>
         </div>
 
         <div class="top-controls-row" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">

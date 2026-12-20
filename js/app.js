@@ -5131,6 +5131,9 @@ let truthCount = 0;
                 if (data && data.contentFilters && typeof applyContentFilterSettings === "function") {
                     applyContentFilterSettings(data.contentFilters);
                 }
+                if (data && data.eventSettings && typeof applyAdminEventSettings === "function") {
+                    applyAdminEventSettings(data.eventSettings);
+                }
                 return { ok: true, status: res.status, data };
             } catch (_) {
                 return { ok: false, status: 0 };
@@ -5603,6 +5606,7 @@ let truthCount = 0;
                 try { if (typeof checkHeiligabendReward === "function") checkHeiligabendReward(); } catch (_) {}
                 checkAdminPermissions();
                 try { if (typeof syncContentFilterSettingsFromServer === "function") syncContentFilterSettingsFromServer(); } catch (_) {}
+                try { if (typeof syncAdminEventSettingsFromServer === "function") syncAdminEventSettingsFromServer(); } catch (_) {}
                 try { if (typeof syncCustomStickersFromServer === "function") syncCustomStickersFromServer(); } catch (_) {}
                 startOnlineHeartbeat();
                 return true;
@@ -7267,6 +7271,12 @@ let truthCount = 0;
             if (isHeiligabendSpecial()) {
                 xpGain *= 2;
                 coinGain += 5;
+            }
+            if (typeof doubleXpEnabled !== "undefined" && doubleXpEnabled) {
+                xpGain *= 2;
+            }
+            if (typeof doubleCoinsEnabled !== "undefined" && doubleCoinsEnabled) {
+                coinGain *= 2;
             }
 
             userXP += xpGain;
@@ -10836,9 +10846,15 @@ let truthCount = 0;
             if (savedKids === "0") kidsFilterEnabled = false;
             if (savedKids === "1") kidsFilterEnabled = true;
         } catch (e) {}
+        let doubleXpEnabled = false;
+        let doubleCoinsEnabled = false;
+        let applicationsOpen = true;
         if (typeof window !== "undefined") {
             window.chatFilterEnabled = chatFilterEnabled;
             window.kidsFilterEnabled = kidsFilterEnabled;
+            window.doubleXpEnabled = doubleXpEnabled;
+            window.doubleCoinsEnabled = doubleCoinsEnabled;
+            window.applicationsOpen = applicationsOpen;
         }
 
         function isAdminOrMaster() {
@@ -11304,6 +11320,10 @@ let truthCount = 0;
             window.addEventListener("wop:filters_updated", (ev) => {
                 if (ev && ev.detail) applyContentFilterSettings(ev.detail);
             });
+            window.addEventListener("wop:events_updated", (ev) => {
+                if (ev && ev.detail) applyAdminEventSettings(ev.detail);
+                else syncAdminEventSettingsFromServer();
+            });
             window.addEventListener("wop:stickers_updated", (ev) => {
                 if (ev && ev.detail && Array.isArray(ev.detail.stickers)) {
                     applyCustomStickersPayload(ev.detail);
@@ -11314,11 +11334,15 @@ let truthCount = 0;
             window.addEventListener("wop:stickers_changed", () => {
                 refreshOpenStickerPickers();
             });
-            // Eigene Live-Sticker direkt beim Start laden (auch für Gäste)
+            // Eigene Live-Sticker & Event-Einstellungen direkt beim Start laden (auch für Gäste)
             if (document.readyState === "loading") {
-                document.addEventListener("DOMContentLoaded", () => { syncCustomStickersFromServer(); }, { once: true });
+                document.addEventListener("DOMContentLoaded", () => {
+                    syncCustomStickersFromServer();
+                    syncAdminEventSettingsFromServer();
+                }, { once: true });
             } else {
                 syncCustomStickersFromServer();
+                syncAdminEventSettingsFromServer();
             }
         }
 
@@ -11434,8 +11458,175 @@ let truthCount = 0;
                             : "Status: off – Kids & Family filter disabled.");
                     kSt.style.color = kidsFilterEnabled ? "#86efac" : "#fca5a5";
                 }
+                updateAdminEventToolsUI();
             } catch (e) {
                 console.warn("updateAdminChatFilterUI", e);
+            }
+        }
+
+        function applyAdminEventSettings(settings) {
+            if (!settings || typeof settings !== "object") return;
+            if (typeof settings.doubleXpEnabled === "boolean") {
+                doubleXpEnabled = settings.doubleXpEnabled;
+                if (typeof window !== "undefined") window.doubleXpEnabled = doubleXpEnabled;
+            }
+            if (typeof settings.doubleCoinsEnabled === "boolean") {
+                doubleCoinsEnabled = settings.doubleCoinsEnabled;
+                if (typeof window !== "undefined") window.doubleCoinsEnabled = doubleCoinsEnabled;
+            }
+            if (typeof settings.applicationsOpen === "boolean") {
+                applicationsOpen = settings.applicationsOpen;
+                if (typeof window !== "undefined") window.applicationsOpen = applicationsOpen;
+            }
+            try { updateAdminEventToolsUI(); } catch (_) {}
+            try { updateActiveEventBanner(); } catch (_) {}
+            try { if (typeof updateAdminApplyButtonVisibility === "function") updateAdminApplyButtonVisibility(); } catch (_) {}
+        }
+
+        async function syncAdminEventSettingsFromServer() {
+            try {
+                const res = await fetch("/api/event-settings", { cache: "no-store" });
+                if (!res.ok) return;
+                const data = await res.json().catch(() => ({}));
+                if (data && data.success) {
+                    applyAdminEventSettings(data);
+                }
+            } catch (_) {}
+        }
+
+        function updateActiveEventBanner() {
+            const banner = document.getElementById("active-event-banner");
+            if (!banner) return;
+            const parts = [];
+            if (doubleXpEnabled) {
+                parts.push(currentLang === "de" ? "✨ 2× XP Event aktiv" : currentLang === "nl" ? "✨ 2× XP-event actief" : "✨ 2× XP Event Active");
+            }
+            if (doubleCoinsEnabled) {
+                parts.push(currentLang === "de" ? "🪙 2× Coins Event aktiv" : currentLang === "nl" ? "🪙 2× Coins-event actief" : "🪙 2× Coins Event Active");
+            }
+            if (parts.length > 0) {
+                banner.textContent = parts.join(" • ");
+                banner.classList.remove("hidden");
+            } else {
+                banner.textContent = "";
+                banner.classList.add("hidden");
+            }
+        }
+
+        function updateAdminEventToolsUI() {
+            try {
+                const canManage = isAdminOrMaster();
+                const evHead = document.getElementById("ui-admin-events-head");
+                if (evHead) {
+                    evHead.textContent = currentLang === "de"
+                        ? "🎉 Events & Bonus-Multiplikatoren"
+                        : currentLang === "nl"
+                        ? "🎉 Evenementen & Bonus-vermenigvuldigers"
+                        : "🎉 Events & Bonus Multipliers";
+                }
+                const evDesc = document.getElementById("ui-admin-events-desc");
+                if (evDesc) {
+                    evDesc.textContent = currentLang === "de"
+                        ? "Aktiviere Event-Boni live für alle Spieler ohne Server-Neustart. Gilt sofort für neue Wahrheiten & Pflichten."
+                        : currentLang === "nl"
+                        ? "Schakel eventbonussen live in voor alle spelers zonder herstart. Geldt meteen voor nieuwe waarheden & opdrachten."
+                        : "Toggle event bonuses live for all players without restarting. Applies immediately to new truths & dares.";
+                }
+                const xpToggle = document.getElementById("admin-double-xp-toggle");
+                if (xpToggle) {
+                    xpToggle.checked = !!doubleXpEnabled;
+                    xpToggle.disabled = !canManage;
+                }
+                const xpLbl = document.getElementById("ui-admin-double-xp-label");
+                if (xpLbl) {
+                    xpLbl.textContent = currentLang === "de"
+                        ? "✨ Doppelte XP (2× XP-Event)"
+                        : currentLang === "nl"
+                        ? "✨ Dubbele XP (2× XP-event)"
+                        : "✨ Double XP (2× XP Event)";
+                }
+                const coinsToggle = document.getElementById("admin-double-coins-toggle");
+                if (coinsToggle) {
+                    coinsToggle.checked = !!doubleCoinsEnabled;
+                    coinsToggle.disabled = !canManage;
+                }
+                const coinsLbl = document.getElementById("ui-admin-double-coins-label");
+                if (coinsLbl) {
+                    coinsLbl.textContent = currentLang === "de"
+                        ? "🪙 Doppelte Coins (2× Coins-Event)"
+                        : currentLang === "nl"
+                        ? "🪙 Dubbele Coins (2× Coins-event)"
+                        : "🪙 Double Coins (2× Coins Event)";
+                }
+                const evSt = document.getElementById("ui-admin-events-status");
+                if (evSt) {
+                    const active = [];
+                    if (doubleXpEnabled) active.push("2× XP");
+                    if (doubleCoinsEnabled) active.push("2× Coins");
+                    if (active.length > 0) {
+                        evSt.textContent = currentLang === "de"
+                            ? "Status: aktiv – " + active.join(" & ") + " läuft live für alle Spieler."
+                            : currentLang === "nl"
+                            ? "Status: actief – " + active.join(" & ") + " draait live voor alle spelers."
+                            : "Status: active – " + active.join(" & ") + " live for all players.";
+                        evSt.style.color = "#fbbf24";
+                    } else {
+                        evSt.textContent = currentLang === "de"
+                            ? "Status: kein Event aktiv"
+                            : currentLang === "nl"
+                            ? "Status: geen evenement actief"
+                            : "Status: no event active";
+                        evSt.style.color = "#94a3b8";
+                    }
+                }
+
+                const appsHead = document.getElementById("ui-admin-apps-toggle-head");
+                if (appsHead) {
+                    appsHead.textContent = currentLang === "de"
+                        ? "📋 Bewerbungen (Admin / Moderator)"
+                        : currentLang === "nl"
+                        ? "📋 Sollicitaties (Admin / Moderator)"
+                        : "📋 Applications (Admin / Moderator)";
+                }
+                const appsDesc = document.getElementById("ui-admin-apps-toggle-desc");
+                if (appsDesc) {
+                    appsDesc.textContent = currentLang === "de"
+                        ? "Öffne oder schließe das Bewerbungsformular vorübergehend für alle Spieler (z. B. wenn genug Teammitglieder da sind)."
+                        : currentLang === "nl"
+                        ? "Open of sluit het sollicitatieformulier tijdelijk voor alle spelers (bijv. als er genoeg teamleden zijn)."
+                        : "Temporarily open or close the application form for all players (e.g. when the team is full).";
+                }
+                const appsToggle = document.getElementById("admin-applications-open-toggle");
+                if (appsToggle) {
+                    appsToggle.checked = !!applicationsOpen;
+                    appsToggle.disabled = !canManage;
+                }
+                const appsLbl = document.getElementById("ui-admin-apps-toggle-label");
+                if (appsLbl) {
+                    appsLbl.textContent = currentLang === "de"
+                        ? "Bewerbungen geöffnet"
+                        : currentLang === "nl"
+                        ? "Sollicitaties geopend"
+                        : "Applications open";
+                }
+                const appsSt = document.getElementById("ui-admin-apps-toggle-status");
+                if (appsSt) {
+                    appsSt.textContent = applicationsOpen
+                        ? (currentLang === "de"
+                            ? "Status: geöffnet – Spieler können sich aktuell bewerben."
+                            : currentLang === "nl"
+                            ? "Status: geopend – spelers kunnen zich momenteel aanmelden."
+                            : "Status: open – players can currently apply.")
+                        : (currentLang === "de"
+                            ? "Status: geschlossen – Bewerbungen sind vorübergehend pausiert."
+                            : currentLang === "nl"
+                            ? "Status: gesloten – sollicitaties zijn tijdelijk gepauzeerd."
+                            : "Status: closed – applications are temporarily paused.");
+                    appsSt.style.color = applicationsOpen ? "#86efac" : "#fca5a5";
+                }
+                updateActiveEventBanner();
+            } catch (e) {
+                console.warn("updateAdminEventToolsUI", e);
             }
         }
 
@@ -11489,6 +11680,64 @@ let truthCount = 0;
                 else if (activeLobbyCode) sendData({ type: "KIDS_FILTER_SET", enabled: nextVal, by: myName });
             } catch (e) {}
             persistAdminFilterSettings({ kidsFilterEnabled: nextVal }, prevState);
+        }
+
+        async function persistAdminEventSettings(patch, prevState) {
+            try {
+                const res = await fetch("/api/admin/event-settings", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(patch)
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error((data && data.error) || ("HTTP " + res.status));
+                }
+                applyAdminEventSettings(data);
+            } catch (e) {
+                applyAdminEventSettings(prevState);
+                alert((currentLang === "de"
+                    ? "Einstellung konnte nicht gespeichert werden: "
+                    : currentLang === "nl"
+                    ? "Instelling kon niet worden opgeslagen: "
+                    : "Could not save setting: ") + (e && e.message ? e.message : e));
+            }
+        }
+
+        function adminSetDoubleXpEnabled(enabled) {
+            if (!isAdminOrMaster()) {
+                alert(typeof msg === "function" ? msg("msgNoPermission", "Keine Berechtigung.", "No permission.") : "Keine Berechtigung.");
+                updateAdminEventToolsUI();
+                return;
+            }
+            const prevState = { doubleXpEnabled, doubleCoinsEnabled, applicationsOpen };
+            const nextVal = !!enabled;
+            applyAdminEventSettings({ doubleXpEnabled: nextVal });
+            persistAdminEventSettings({ doubleXpEnabled: nextVal }, prevState);
+        }
+
+        function adminSetDoubleCoinsEnabled(enabled) {
+            if (!isAdminOrMaster()) {
+                alert(typeof msg === "function" ? msg("msgNoPermission", "Keine Berechtigung.", "No permission.") : "Keine Berechtigung.");
+                updateAdminEventToolsUI();
+                return;
+            }
+            const prevState = { doubleXpEnabled, doubleCoinsEnabled, applicationsOpen };
+            const nextVal = !!enabled;
+            applyAdminEventSettings({ doubleCoinsEnabled: nextVal });
+            persistAdminEventSettings({ doubleCoinsEnabled: nextVal }, prevState);
+        }
+
+        function adminSetApplicationsOpen(enabled) {
+            if (!isAdminOrMaster()) {
+                alert(typeof msg === "function" ? msg("msgNoPermission", "Keine Berechtigung.", "No permission.") : "Keine Berechtigung.");
+                updateAdminEventToolsUI();
+                return;
+            }
+            const prevState = { doubleXpEnabled, doubleCoinsEnabled, applicationsOpen };
+            const nextVal = !!enabled;
+            applyAdminEventSettings({ applicationsOpen: nextVal });
+            persistAdminEventSettings({ applicationsOpen: nextVal }, prevState);
         }
 
         function endRoundToLobby(reasonText) {
@@ -11585,7 +11834,9 @@ let truthCount = 0;
                     return;
                 }
                 try { syncContentFilterSettingsFromServer(); } catch (e) { console.warn(e); }
+                try { syncAdminEventSettingsFromServer(); } catch (e) { console.warn(e); }
                 try { updateAdminChatFilterUI(); } catch (e) { console.warn(e); }
+                try { updateAdminEventToolsUI(); } catch (e) { console.warn(e); }
             }
         }
         window.switchAdminTab = switchAdminTab;
@@ -12810,7 +13061,9 @@ let truthCount = 0;
                 }
                 try { updateAdminFeedbackFilterLabels(); } catch (e) { console.warn(e); }
                 try { syncContentFilterSettingsFromServer(); } catch (e) { console.warn(e); }
+                try { syncAdminEventSettingsFromServer(); } catch (e) { console.warn(e); }
                 try { updateAdminChatFilterUI(); } catch (e) { console.warn(e); }
+                try { updateAdminEventToolsUI(); } catch (e) { console.warn(e); }
                 try { updateAdminStickersUI(); } catch (e) { console.warn(e); }
                 try { if (isAdminOrMaster()) loadAdminStickers(); } catch (e) { console.warn(e); }
                 // Frische User-Liste (Online-Status) – Cache verwerfen
@@ -12847,6 +13100,11 @@ let truthCount = 0;
         window.closeAdminModal = closeAdminModal;
         window.adminSetChatFilterEnabled = adminSetChatFilterEnabled;
         window.adminSetKidsFilterEnabled = adminSetKidsFilterEnabled;
+        window.adminSetDoubleXpEnabled = adminSetDoubleXpEnabled;
+        window.adminSetDoubleCoinsEnabled = adminSetDoubleCoinsEnabled;
+        window.adminSetApplicationsOpen = adminSetApplicationsOpen;
+        window.syncAdminEventSettingsFromServer = syncAdminEventSettingsFromServer;
+        window.updateAdminEventToolsUI = updateAdminEventToolsUI;
         window.updateAdminChatFilterUI = updateAdminChatFilterUI;
         if (typeof setAdminFeedbackFilter === "function") window.setAdminFeedbackFilter = setAdminFeedbackFilter;
 
@@ -13792,9 +14050,23 @@ let truthCount = 0;
             const role = String((typeof myRole !== "undefined" ? myRole : window.currentUserRole) || "").toLowerCase();
             const isStaff = role === "admin" || role === "master" || (typeof isMasterAccount === "function" && isMasterAccount(myEmail));
             btn.style.display = (loggedIn && !isStaff) ? "" : "none";
+            const isOpen = applicationsOpen !== false;
+            btn.classList.toggle("apply-closed", !isOpen);
+            btn.setAttribute("aria-disabled", isOpen ? "false" : "true");
             const lbl = document.getElementById("ui-btn-admin-apply-label");
             const t = translations[currentLang] || translations.de;
-            if (lbl) lbl.textContent = (t.adminApplyBtn || "Als Admin/Mod bewerben").replace(/^📋\s*/, "");
+            if (lbl) {
+                lbl.textContent = isOpen
+                    ? (t.adminApplyBtn || "Als Admin/Mod bewerben").replace(/^📋\s*/, "")
+                    : (currentLang === "de" ? "🔒 Bewerbungen zu" : currentLang === "nl" ? "🔒 Sollicitaties dicht" : "🔒 Applications closed");
+            }
+            btn.title = isOpen
+                ? ""
+                : (currentLang === "de"
+                    ? "Bewerbungen sind aktuell geschlossen. Schau später gerne wieder vorbei!"
+                    : currentLang === "nl"
+                    ? "Sollicitaties zijn momenteel gesloten. Kom later gerust terug!"
+                    : "Applications are currently closed. Please check back later!");
             const tab = document.getElementById("ui-admin-tab-applications");
             if (tab) tab.innerText = t.adminTabApplications || tab.innerText;
         }
@@ -13805,9 +14077,17 @@ function openAdminApplyModal() {
                 alert(msg("offlineNeedLoginFeature", "Für diese Online-Funktion bitte mit einem Konto anmelden – Offline auf 1 Gerät funktioniert aber komplett ohne Login!", "Please log in with an account for this online feature – playing offline on 1 device works completely without logging in!"));
                 return;
             }
-            const role = String((window.currentUserRole || "") || "").toLowerCase();
+            const role = String(((typeof myRole !== "undefined" ? myRole : window.currentUserRole) || "") || "").toLowerCase();
             if (role === "admin" || role === "master" || isMasterAccount(myEmail)) {
                 alert(currentLang === "de" ? "Du bist bereits Admin/Master." : "You are already Admin/Master.");
+                return;
+            }
+            if (applicationsOpen === false) {
+                alert(currentLang === "de"
+                    ? "Bewerbungen sind aktuell geschlossen. Schau später gerne wieder vorbei!"
+                    : currentLang === "nl"
+                    ? "Sollicitaties zijn momenteel gesloten. Kom later gerust terug!"
+                    : "Applications are currently closed. Please check back later!");
                 return;
             }
             ["aa-q1","aa-q2","aa-q3","aa-q4","aa-q5","aa-q6","aa-q7","aa-q8"].forEach(id => {
@@ -13892,6 +14172,10 @@ function openAdminApplyModal() {
                 });
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok) {
+                    if (data && data.code === "applications_closed") {
+                        applyAdminEventSettings({ applicationsOpen: false });
+                        closeAdminApplyModal();
+                    }
                     alert(data.error || t.adminApplyFail || "Bewerbung fehlgeschlagen.");
                     return;
                 }

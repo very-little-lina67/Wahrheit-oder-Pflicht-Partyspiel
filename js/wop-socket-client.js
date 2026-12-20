@@ -666,6 +666,12 @@
                 window.dispatchEvent(new CustomEvent("wop:admin_application_new", { detail: data || {} }));
             } catch (_) {}
         });
+
+        socket.on("events:updated", (data) => {
+            try {
+                window.dispatchEvent(new CustomEvent("wop:events_updated", { detail: data || {} }));
+            } catch (_) {}
+        });
     }
 
     // 3. Database Adapter
