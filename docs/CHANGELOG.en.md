@@ -1,6 +1,19 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.36] - 2026-12-20
+
+### Design & Bug Fixes
+- **Dashboard Completely Hidden Behind Login & Register Screen (`index.html`, `css/style.css`):**
+  - While `#auth-modal` is open or no session is signed in (`:not(.wop-authed)`), the underlying game/dashboard container (`.container`) is now fully hidden (`visibility: hidden`, `opacity: 0`, `pointer-events: none`) with background scrolling locked—including in the early inline `<style>` block to prevent any flash on initial load.
+  - `#auth-modal.modal-overlay` is now completely transparent without extra blur so only the clean theme backdrop and **untouched snowflakes / sparkles** appear behind the glass login card.
+
+### Misc
+- Version **2.1.36** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.36`; SW **`wop-party-v115`**.
+
+---
+
+
 ## [2.1.35] - 2026-12-20
 
 ### Design & UI Improvements

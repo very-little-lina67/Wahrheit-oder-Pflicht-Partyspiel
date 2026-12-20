@@ -5,6 +5,19 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.36] - 2026-12-20
+
+### Design & Bugfixes
+- **Dashboard volledig verborgen achter inlog- & registratiescherm (`index.html`, `css/style.css`):**
+  - Zolang `#auth-modal` geopend is of er niemand is ingelogd (`:not(.wop-authed)`), blijft de onderliggende spel-/dashboardcontainer (`.container`) nu volledig verborgen (`visibility: hidden`, `opacity: 0`, `pointer-events: none`) en wordt scrollen op de achtergrond uitgezet – ook al in het vroege inline `<style>`-blok om kort flitsen bij het laden te voorkomen.
+  - `#auth-modal.modal-overlay` is nu volledig transparant zonder extra blur, zodat alleen de schone thema-achtergrond en de **ongewijzigde sneeuwvlokken / vonkjes** achter de heldere glaskaart zichtbaar zijn.
+
+### Overig
+- Versie **2.1.36** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.36`; SW **`wop-party-v115`**.
+
+---
+
+
 ## [2.1.35] - 2026-12-20
 
 ### Design & UI-verbeteringen

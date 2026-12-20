@@ -5,6 +5,19 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.36] - 2026-12-20
+
+### Design & Bug Fixes
+- **Dashboard beim Login & Registrieren komplett ausgeblendet (`index.html`, `css/style.css`):**
+  - Während `#auth-modal` geöffnet ist bzw. kein Konto angemeldet ist (`:not(.wop-authed)`), wird der Spiel-/Dashboard-Container (`.container`) jetzt vollständig verborgen (`visibility: hidden`, `opacity: 0`, `pointer-events: none`) und Hintergrund-Scrolling deaktiviert – auch bereits im frühen `<style>`-Block gegen kurzes Aufblitzen beim Laden.
+  - Der Hintergrund des Login-Overlays (`#auth-modal.modal-overlay`) ist jetzt komplett transparent ohne zusätzlichen Blur, sodass ausschließlich der saubere Theme-Hintergrund und die **unveränderten Schneeflocken / Funken** hinter der klaren Glas-Karte sichtbar sind.
+
+### Misc
+- Version **2.1.36** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.36`; SW **`wop-party-v115`**.
+
+---
+
+
 ## [2.1.35] - 2026-12-20
 
 ### Design & UI Improvements
