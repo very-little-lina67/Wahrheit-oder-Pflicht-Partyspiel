@@ -5,6 +5,19 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.37] - 2026-12-20
+
+### Design & Bugfixes
+- **Dashboard & onderbalk verborgen bij menuknoppen (`css/style.css`):**
+  - Net als bij het inlog-/registratiescherm worden bij het openen van **Admin** (`#admin-modal`), **Ranglijst** (`#leaderboard-modal`), **Feedback** (`#feedback-modal`), **Solliciteren als Admin/Mod** (`#admin-apply-modal`) en **Beoordelen** (`#rate-game-modal`) nu zowel het dashboard (`.container`) als de onderste navigatiebalk (`.app-bottom-nav`) volledig verborgen en wordt scrollen op de achtergrond uitgezet.
+  - De overlays van deze vijf vensters zijn volledig transparant zonder extra blur, zodat alleen de schone thema-achtergrond en de **ongewijzigde sneeuwvlokken / vonkjes** achter de heldere glaskaarten zichtbaar zijn.
+
+### Overig
+- Versie **2.1.37** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.37`; SW **`wop-party-v116`**.
+
+---
+
+
 ## [2.1.36] - 2026-12-20
 
 ### Design & Bugfixes

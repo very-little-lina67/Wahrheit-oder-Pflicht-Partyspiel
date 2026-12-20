@@ -5,6 +5,19 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.37] - 2026-12-20
+
+### Design & Bug Fixes
+- **Dashboard & Bottom-Nav bei weiteren Menü-Buttons ausgeblendet (`css/style.css`):**
+  - Genau wie beim Login-/Registrieren-Fenster werden beim Öffnen von **Admin** (`#admin-modal`), **Rangliste** (`#leaderboard-modal`), **Feedback** (`#feedback-modal`), **Als Admin/Mod bewerben** (`#admin-apply-modal`) und **Bewerten** (`#rate-game-modal`) nun sowohl das Dashboard (`.container`) als auch die untere Navigationsleiste (`.app-bottom-nav`) vollständig verborgen und Hintergrund-Scrolling deaktiviert.
+  - Die Overlays dieser fünf Fenster sind komplett transparent ohne extra Blur – hinter den klaren Glas-Karten bleiben ausschließlich der saubere Theme-Hintergrund und die **unveränderten Schneeflocken / Funken** sichtbar.
+
+### Misc
+- Version **2.1.37** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.37`; SW **`wop-party-v116`**.
+
+---
+
+
 ## [2.1.36] - 2026-12-20
 
 ### Design & Bug Fixes

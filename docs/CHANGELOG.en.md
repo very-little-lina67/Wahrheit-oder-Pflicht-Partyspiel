@@ -1,6 +1,19 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.37] - 2026-12-20
+
+### Design & Bug Fixes
+- **Dashboard & Bottom Nav Hidden Behind Quick-Action Modals (`css/style.css`):**
+  - Matching the Login/Register screen behavior, opening **Admin** (`#admin-modal`), **Leaderboard** (`#leaderboard-modal`), **Feedback** (`#feedback-modal`), **Apply as Admin/Mod** (`#admin-apply-modal`), or **Rate Game** (`#rate-game-modal`) now completely hides both the dashboard container (`.container`) and bottom navigation bar (`.app-bottom-nav`) and locks background scrolling.
+  - All five modal overlays are now fully transparent without extra blur so only the clean theme backdrop and **untouched snowflakes / sparkles** show behind each glass card.
+
+### Misc
+- Version **2.1.37** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.37`; SW **`wop-party-v116`**.
+
+---
+
+
 ## [2.1.36] - 2026-12-20
 
 ### Design & Bug Fixes
