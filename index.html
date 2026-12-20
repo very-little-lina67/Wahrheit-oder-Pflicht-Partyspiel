@@ -22,12 +22,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.33"></script>
+    <script src="js/wop-socket-client.js?v=2.1.34"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.33">
+    <link rel="stylesheet" href="css/style.css?v=2.1.34">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.33">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.34">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -253,7 +253,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.33</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.34</span>
             </div>
         </div>
     </div>
@@ -997,6 +997,17 @@
         </div>
     </div>
 
+    <!-- Admin/Master Popup: Offene Bewerbungen (Admin / Moderator) -->
+    <div id="application-vote-prompt-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeApplicationVotePrompt()" style="z-index:10085;">
+        <div class="modal-content" style="max-width:480px;" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+            <h2 id="ui-app-vote-prompt-title" style="color:#c084fc;margin-top:0;font-size:1.15rem;">📋 Bewerbung – bitte abstimmen</h2>
+            <p id="ui-app-vote-prompt-desc" style="font-size:12px;color:#ccc;margin:0 0 10px 0;">Offene Admin-/Moderator-Bewerbungen warten auf deine Stimme. Frist: 3 Tage (Master-Stimme zählt doppelt).</p>
+            <div id="application-vote-prompt-list" style="max-height:56vh;overflow-y:auto;"></div>
+            <p id="application-vote-prompt-status" style="font-size:11px;min-height:15px;margin:8px 0 0 0;color:#cbd5e1;"></p>
+            <button type="button" class="btn-blue" id="ui-app-vote-prompt-close" onclick="closeApplicationVotePrompt()" style="width:100%;padding:10px;margin-top:10px;">Später</button>
+        </div>
+    </div>
+
     
     <!-- Admin / Moderator Application Modal -->
     <div id="admin-apply-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeAdminApplyModal()" style="z-index:10070;">
@@ -1689,21 +1700,21 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.33</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.34</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.33"></script>
+    <script src="js/cookie-consent.js?v=2.1.34"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.33"></script>
+    <script src="js/sileo-bundle.js?v=2.1.34"></script>
     <!-- Gemeinsamer Inhalts- & Kindermodus-Filter -->
-    <script src="js/content-filter.js?v=2.1.33"></script>
+    <script src="js/content-filter.js?v=2.1.34"></script>
     <!-- Gebündelte Chat-Sticker (ohne lose Bilddateien) -->
-    <script src="js/stickers.js?v=2.1.33"></script>
+    <script src="js/stickers.js?v=2.1.34"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.33"></script>
+    <script src="js/app.js?v=2.1.34"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {

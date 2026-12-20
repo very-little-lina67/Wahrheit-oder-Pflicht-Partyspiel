@@ -6893,6 +6893,16 @@ let truthCount = 0;
                         try { openFriendsModal("requests"); } catch (e) {}
                     } else if (d.type === "lobby_invite") {
                         try { window.focus(); } catch (e) {}
+                    } else if (d.type === "admin_application") {
+                        try {
+                            window.focus();
+                            if (typeof checkPendingApplicationVotes === "function") {
+                                checkPendingApplicationVotes(true);
+                            } else if (typeof openAdminModal === "function") {
+                                openAdminModal();
+                                switchAdminTab("applications");
+                            }
+                        } catch (e) {}
                     } else if (d.fromEmail) {
                         try { openDirectMessage(d.fromEmail, d.fromName || ""); } catch (e) {}
                     } else {
@@ -9824,6 +9834,7 @@ let truthCount = 0;
                 try {
                     if (myRole === "admin" || myRole === "master") {
                         setTimeout(() => { try { checkPendingAppealVotes(); } catch (_) {} }, 600);
+                        setTimeout(() => { try { checkPendingApplicationVotes(); } catch (_) {} }, 900);
                     }
                 } catch (_) {}
                 try { if (typeof checkPendingFeedbackNotifications === "function") checkPendingFeedbackNotifications(); } catch (_) {}
@@ -10047,8 +10058,13 @@ let truthCount = 0;
                 } catch (e) {}
             }
             try {
-                if (!isOfflineGuest && (myRole === "admin" || myRole === "master") && typeof checkPendingAppealVotes === "function") {
-                    setTimeout(() => { try { checkPendingAppealVotes(); } catch (_) {} }, 800);
+                if (!isOfflineGuest && (myRole === "admin" || myRole === "master")) {
+                    if (typeof checkPendingAppealVotes === "function") {
+                        setTimeout(() => { try { checkPendingAppealVotes(); } catch (_) {} }, 800);
+                    }
+                    if (typeof checkPendingApplicationVotes === "function") {
+                        setTimeout(() => { try { checkPendingApplicationVotes(); } catch (_) {} }, 1100);
+                    }
                 }
             } catch (_) {}
             if (!isOfflineGuest && typeof Notification !== "undefined" && Notification.permission === "granted" && localStorage.getItem("wop_notifications_v1") !== "0") {
@@ -12231,9 +12247,328 @@ let truthCount = 0;
         function closeAppealVotePrompt() {
             const modal = document.getElementById("appeal-vote-prompt-modal");
             if (modal) modal.classList.add("hidden");
+            if ((myRole === "admin" || myRole === "master") && typeof checkPendingApplicationVotes === "function") {
+                setTimeout(() => { try { checkPendingApplicationVotes(); } catch (_) {} }, 250);
+            }
         }
         window.openAppealVotePrompt = openAppealVotePrompt;
         window.closeAppealVotePrompt = closeAppealVotePrompt;
+
+        // --- Admin/Master Popup für offene Admin-/Moderator-Bewerbungen ---
+        let _pendingAppVoteCheckInFlight = false;
+        const _dismissedAppVoteIds = new Set();
+        let _shownAppVoteIds = [];
+
+        function formatApplicationRemaining(remainingMs, expiresAt) {
+            let ms = remainingMs;
+            if (ms == null && expiresAt) {
+                ms = new Date(expiresAt).getTime() - Date.now();
+            }
+            if (ms == null || isNaN(ms)) return "";
+            if (ms <= 0) return currentLang === "de" ? "Frist abgelaufen" : (currentLang === "nl" ? "Deadline verlopen" : "Expired");
+            const totalMin = Math.floor(ms / 60000);
+            const d = Math.floor(totalMin / (60 * 24));
+            const h = Math.floor((totalMin % (60 * 24)) / 60);
+            const m = totalMin % 60;
+            if (currentLang === "de") {
+                return d > 0 ? `Verbleibend: ${d}T ${h}Std` : `Verbleibend: ${h}Std ${m}Min`;
+            }
+            if (currentLang === "nl") {
+                return d > 0 ? `Resterend: ${d}d ${h}u` : `Resterend: ${h}u ${m}m`;
+            }
+            return d > 0 ? `Remaining: ${d}d ${h}h` : `Remaining: ${h}h ${m}m`;
+        }
+
+        function setApplicationVotePromptStatus(text, color) {
+            const el = document.getElementById("application-vote-prompt-status");
+            if (!el) return;
+            el.textContent = text || "";
+            el.style.color = color || "#cbd5e1";
+        }
+
+        async function checkPendingApplicationVotes(forceShow = false) {
+            if (_pendingAppVoteCheckInFlight) return;
+            if (!myEmail || isOfflineGuest) return;
+            if (myRole !== "admin" && myRole !== "master") return;
+            const appealModal = document.getElementById("appeal-vote-prompt-modal");
+            if (appealModal && !appealModal.classList.contains("hidden")) return;
+            _pendingAppVoteCheckInFlight = true;
+            try {
+                const res = await fetch("/api/admin/applications/pending", { cache: "no-store" });
+                if (!res.ok) return;
+                const data = await res.json().catch(() => null);
+                const rawList = (data && Array.isArray(data.applications)) ? data.applications : [];
+                const list = forceShow
+                    ? rawList
+                    : rawList.filter(a => a && !_dismissedAppVoteIds.has(String(a.id)));
+                if (!list.length) return;
+                openApplicationVotePrompt(list);
+            } catch (_) {
+            } finally {
+                _pendingAppVoteCheckInFlight = false;
+            }
+        }
+        window.checkPendingApplicationVotes = checkPendingApplicationVotes;
+
+        function openApplicationVotePrompt(applications) {
+            const modal = document.getElementById("application-vote-prompt-modal");
+            const listEl = document.getElementById("application-vote-prompt-list");
+            const title = document.getElementById("ui-app-vote-prompt-title");
+            const desc = document.getElementById("ui-app-vote-prompt-desc");
+            const closeBtn = document.getElementById("ui-app-vote-prompt-close");
+            if (!modal || !listEl) return;
+
+            if (title) {
+                title.textContent = currentLang === "de"
+                    ? "📋 Bewerbung – bitte abstimmen"
+                    : currentLang === "nl"
+                    ? "📋 Sollicitatie – stem a.u.b."
+                    : "📋 Application – please vote";
+            }
+            if (desc) {
+                desc.textContent = currentLang === "de"
+                    ? "Offene Admin-/Moderator-Bewerbungen warten auf deine Stimme. Frist: 3 Tage (Master-Stimme zählt doppelt)."
+                    : currentLang === "nl"
+                    ? "Openstaande Admin-/Moderator-sollicitaties wachten op jouw stem. Deadline: 3 dagen (Master-stem telt dubbel)."
+                    : "Open Admin/Moderator applications are waiting for your vote. Deadline: 3 days (Master vote counts double).";
+            }
+            if (closeBtn) {
+                closeBtn.textContent = currentLang === "de" ? "Später" : (currentLang === "nl" ? "Later" : "Later");
+            }
+            setApplicationVotePromptStatus("", "");
+
+            const fieldLabels = currentLang === "en"
+                ? {
+                    motivation: "Motivation",
+                    experience: "Activity / Games",
+                    moderation: "Moderation & Support",
+                    toxicHandling: "Conflict / Toxic Handling",
+                    programmingSkills: "Programming & Tech Skills",
+                    codingProjects: "Projects / Tech Help",
+                    aboutMe: "About Me & Strengths",
+                    availability: "Availability & Contact"
+                }
+                : currentLang === "nl"
+                ? {
+                    motivation: "Motivatie",
+                    experience: "Activiteit / Ervaring",
+                    moderation: "Moderatie & Support",
+                    toxicHandling: "Conflicten / Toxisch gedrag",
+                    programmingSkills: "Programmeerkennis & Techniek",
+                    codingProjects: "Projecten / Tech-hulp",
+                    aboutMe: "Over mij & Sterke punten",
+                    availability: "Beschikbaarheid & Contact"
+                }
+                : {
+                    motivation: "Motivation",
+                    experience: "Aktivität / Spiele",
+                    moderation: "Moderation & Support",
+                    toxicHandling: "Konflikte / Toxische Spieler",
+                    programmingSkills: "Programmieren & Technik",
+                    codingProjects: "Projekte / Tech-Hilfe",
+                    aboutMe: "Über mich & Stärken",
+                    availability: "Verfügbarkeit & Kontakt"
+                };
+
+            listEl.innerHTML = "";
+            _shownAppVoteIds = [];
+
+            (applications || []).forEach(app => {
+                if (!app) return;
+                const appId = app.id;
+                _shownAppVoteIds.push(String(appId));
+
+                const box = document.createElement("div");
+                box.style.cssText = "background:rgba(255,255,255,0.06);border:1px solid rgba(192,132,252,0.28);padding:10px;border-radius:10px;margin-bottom:10px;font-size:12px;";
+
+                const header = document.createElement("div");
+                header.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;";
+                const nameEl = document.createElement("strong");
+                nameEl.textContent = app.name || "—";
+                nameEl.style.color = "#f5d0fe";
+                const remainEl = document.createElement("span");
+                remainEl.style.cssText = "color:#fbbf24;font-size:11px;";
+                const remainTxt = formatApplicationRemaining(app.remainingMs, app.expiresAt);
+                if (remainTxt) remainEl.textContent = "⏱ " + remainTxt;
+                header.appendChild(nameEl);
+                header.appendChild(remainEl);
+                box.appendChild(header);
+
+                const voteCount = app.voteCount != null ? app.voteCount : (Array.isArray(app.votes) ? app.votes.length : 0);
+                const staffCount = app.staffCount != null ? app.staffCount : "?";
+                const prog = document.createElement("div");
+                prog.style.cssText = "font-size:11px;color:#a78bfa;margin:4px 0 6px 0;";
+                prog.textContent = currentLang === "de"
+                    ? `Stimmstand: ${voteCount}/${staffCount} abgestimmt`
+                    : currentLang === "nl"
+                    ? `Stemstand: ${voteCount}/${staffCount} gestemd`
+                    : `Votes: ${voteCount}/${staffCount} voted`;
+                box.appendChild(prog);
+
+                const answers = app.answers && typeof app.answers === "object" ? app.answers : {};
+                const ansWrap = document.createElement("div");
+                ansWrap.style.cssText = "background:rgba(0,0,0,0.25);border-radius:8px;padding:7px 8px;margin-bottom:8px;display:flex;flex-direction:column;gap:4px;";
+                let hasAnyAnswer = false;
+                [
+                    [fieldLabels.motivation, answers.motivation],
+                    [fieldLabels.experience, answers.experience],
+                    [fieldLabels.moderation, answers.moderation],
+                    [fieldLabels.toxicHandling, answers.toxicHandling],
+                    [fieldLabels.programmingSkills, answers.programmingSkills],
+                    [fieldLabels.codingProjects, answers.codingProjects],
+                    [fieldLabels.aboutMe, answers.aboutMe],
+                    [fieldLabels.availability, answers.availability]
+                ].forEach(([lbl, val]) => {
+                    const txt = String(val || "").trim();
+                    if (!txt) return;
+                    hasAnyAnswer = true;
+                    const row = document.createElement("div");
+                    row.style.cssText = "white-space:pre-wrap;word-break:break-word;color:#e2e8f0;";
+                    const b = document.createElement("b");
+                    b.style.color = "#cbd5e1";
+                    b.textContent = lbl + ": ";
+                    row.appendChild(b);
+                    row.appendChild(document.createTextNode(txt));
+                    ansWrap.appendChild(row);
+                });
+                if (hasAnyAnswer) box.appendChild(ansWrap);
+
+                const q = document.createElement("div");
+                q.style.cssText = "font-weight:600;color:#e9d5ff;margin:0 0 6px 0;";
+                q.textContent = currentLang === "de"
+                    ? "Soll diese Bewerbung als Admin/Moderator angenommen werden?"
+                    : currentLang === "nl"
+                    ? "Moet deze sollicitatie als Admin/Moderator worden goedgekeurd?"
+                    : "Should this Admin/Moderator application be approved?";
+                box.appendChild(q);
+
+                const actions = document.createElement("div");
+                actions.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;";
+                const approveBtn = document.createElement("button");
+                approveBtn.type = "button";
+                approveBtn.className = "btn-green";
+                approveBtn.style.cssText = "padding:6px 12px;font-size:11px;flex:1;";
+                approveBtn.textContent = currentLang === "de" ? "✅ Annehmen" : (currentLang === "nl" ? "✅ Goedkeuren" : "✅ Approve");
+
+                const rejectBtn = document.createElement("button");
+                rejectBtn.type = "button";
+                rejectBtn.className = "btn-danger";
+                rejectBtn.style.cssText = "padding:6px 12px;font-size:11px;flex:1;";
+                rejectBtn.textContent = currentLang === "de" ? "🚫 Ablehnen" : (currentLang === "nl" ? "🚫 Afwijzen" : "🚫 Reject");
+
+                const handlePromptVote = async (vote) => {
+                    approveBtn.disabled = true;
+                    rejectBtn.disabled = true;
+                    try {
+                        const res = await fetch("/api/admin/applications/vote", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ applicationId: appId, vote })
+                        });
+                        const data = await res.json().catch(() => ({}));
+                        if (!res.ok) {
+                            setApplicationVotePromptStatus(data.error || "Abstimmung fehlgeschlagen.", "#fca5a5");
+                            approveBtn.disabled = false;
+                            rejectBtn.disabled = false;
+                            return;
+                        }
+                        if (data.resolved === "approve") {
+                            setApplicationVotePromptStatus(
+                                currentLang === "de" ? "✅ Bewerbung angenommen – Rolle vergeben." : (currentLang === "nl" ? "✅ Sollicitatie goedgekeurd – rol toegekend." : "✅ Application approved – role granted."),
+                                "#86efac"
+                            );
+                        } else if (data.resolved === "reject") {
+                            setApplicationVotePromptStatus(
+                                currentLang === "de" ? "🚫 Bewerbung abgelehnt." : (currentLang === "nl" ? "🚫 Sollicitatie afgewezen." : "🚫 Application rejected."),
+                                "#fca5a5"
+                            );
+                        } else {
+                            const sc = data.staffCount != null ? data.staffCount : "?";
+                            const vc = (data.application && data.application.voteCount) != null ? data.application.voteCount : "?";
+                            setApplicationVotePromptStatus(
+                                currentLang === "de"
+                                    ? `✓ Stimme gespeichert (${vc}/${sc} abgestimmt).`
+                                    : currentLang === "nl"
+                                    ? `✓ Stem opgeslagen (${vc}/${sc} gestemd).`
+                                    : `✓ Vote saved (${vc}/${sc} voted).`,
+                                "#86efac"
+                            );
+                        }
+                        box.remove();
+                        try { renderAdminApplicationsList(); } catch (_) {}
+                        try { renderAdminUserList(); } catch (_) {}
+                        if (!listEl.children.length) {
+                            setTimeout(() => {
+                                if (!listEl.children.length) {
+                                    const m = document.getElementById("application-vote-prompt-modal");
+                                    if (m) m.classList.add("hidden");
+                                }
+                            }, 900);
+                        }
+                    } catch (_) {
+                        setApplicationVotePromptStatus("Netzwerkfehler bei der Abstimmung.", "#fca5a5");
+                        approveBtn.disabled = false;
+                        rejectBtn.disabled = false;
+                    }
+                };
+
+                approveBtn.addEventListener("click", () => handlePromptVote("approve"));
+                rejectBtn.addEventListener("click", () => handlePromptVote("reject"));
+                actions.appendChild(approveBtn);
+                actions.appendChild(rejectBtn);
+                box.appendChild(actions);
+                listEl.appendChild(box);
+            });
+
+            modal.classList.remove("hidden");
+        }
+
+        function closeApplicationVotePrompt() {
+            (_shownAppVoteIds || []).forEach(id => _dismissedAppVoteIds.add(String(id)));
+            const modal = document.getElementById("application-vote-prompt-modal");
+            if (modal) modal.classList.add("hidden");
+        }
+        window.openApplicationVotePrompt = openApplicationVotePrompt;
+        window.closeApplicationVotePrompt = closeApplicationVotePrompt;
+
+        if (typeof window !== "undefined" && !window.__wopAppVoteSocketBound) {
+            window.__wopAppVoteSocketBound = true;
+            window.addEventListener("wop:admin_application_new", (ev) => {
+                if (myRole !== "admin" && myRole !== "master") return;
+                const detail = (ev && ev.detail) || {};
+                const newId = detail.id != null ? String(detail.id) : "";
+                const applicant = String(detail.name || "").trim() || (currentLang === "de" ? "Ein Spieler" : (currentLang === "nl" ? "Een speler" : "A player"));
+                if (newId) _dismissedAppVoteIds.delete(newId);
+
+                const notifTitle = currentLang === "de"
+                    ? "📋 Neue Admin-/Moderator-Bewerbung"
+                    : currentLang === "nl"
+                    ? "📋 Nieuwe Admin-/Moderator-sollicitatie"
+                    : "📋 New Admin/Moderator Application";
+                const notifBody = currentLang === "de"
+                    ? `${applicant} hat sich beworben. Bitte stimme ab (Frist: 3 Tage).`
+                    : currentLang === "nl"
+                    ? `${applicant} heeft gesolliciteerd. Stem a.u.b. (deadline: 3 dagen).`
+                    : `${applicant} has applied. Please vote (deadline: 3 days).`;
+                const actionText = currentLang === "de" ? "Abstimmen" : (currentLang === "nl" ? "Stemmen" : "Vote");
+
+                if (typeof showAppToast === "function") {
+                    showAppToast(notifTitle, notifBody, () => {
+                        checkPendingApplicationVotes(true);
+                    }, actionText, "📋");
+                }
+                if (isAppOutsideForeground() && typeof showAppNotification === "function") {
+                    showAppNotification(notifTitle, notifBody, {
+                        type: "admin_application",
+                        applicationId: newId,
+                        tag: `wop-admin-app-${newId || "new"}`
+                    });
+                }
+
+                try { renderAdminApplicationsList(); } catch (_) {}
+                checkPendingApplicationVotes();
+            });
+        }
 
         async function renderAdminAppealsList() {
             const container = document.getElementById("admin-appeals-list");
@@ -13689,6 +14024,12 @@ function openAdminApplyModal() {
                         : ("Vote saved. Decision when all Admins/Masters have voted (" + vc + "/" + sc + ") or the 3-day deadline ends."));
                 }
                 try { renderAdminApplicationsList(); } catch (_) {}
+                try {
+                    const appPrompt = document.getElementById("application-vote-prompt-modal");
+                    if (appPrompt && !appPrompt.classList.contains("hidden")) {
+                        checkPendingApplicationVotes(true);
+                    }
+                } catch (_) {}
             } catch (e) {
                 console.warn(e);
                 alert("Abstimmung fehlgeschlagen.");

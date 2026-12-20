@@ -5,6 +5,21 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.34] - 2026-12-20
+
+### Features & Improvements
+- **Abstimmungsfenster beim Anmelden für offene Bewerbungen (`index.html`, `js/app.js`, `js/wop-socket-client.js`, `server.js`):** Sobald sich ein **Admin- oder Master-Konto** anmeldet oder die App öffnet und eine offene Admin-/Moderator-Bewerbung noch keine Stimme von diesem Konto hat, öffnet sich automatisch ein übersichtliches Abstimmungsfenster (`#application-vote-prompt-modal`) mit allen Antworten, Restlaufzeit, Stimmstand und den Buttons **Annehmen**, **Ablehnen** und **Später**. Bei einer brandneuen Bewerbung werden verbundene Admin-/Master-Konten zusätzlich live benachrichtigt. Überlappungen mit dem Einspruch-Abstimmungsfenster werden automatisch vermieden.
+- **20 freie Live-Sticker-Plätze im Admin Panel (`index.html`, `css/style.css`, `js/app.js`, `js/stickers.js`, `database.js`, `server.js`):** Im neuen Admin-Tab **„🎨 Sticker“** (sichtbar und nutzbar ausschließlich für **Admin & Master**) können bis zu **20 eigene Sticker** direkt über die App hochgeladen, bearbeitet oder gelöscht werden – mit automatischer Optimierung auf Sticker-Größe (`max. 184×184 px`) und sofortiger Live-Übertragung an alle Spieler ohne Server-Neustart.
+
+### Security & Robustness
+- **Strikte Rollen- & Bildprüfung bei eigenen Stickern (`server.js`, `database.js`, `js/stickers.js`):** Upload, Änderung und Löschen sind serverseitig auf Admin/Master beschränkt; es werden ausschließlich echte PNG-, JPG- und WebP-Bilder mit Größenlimit akzeptiert (keine externen Links oder anderen Dateiformate). Im Bewerbungsfenster werden alle Angaben sicher als reiner Text dargestellt.
+
+### Misc
+- Version **2.1.34** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.34`; SW **`wop-party-v113`**.
+
+---
+
+
 ## [2.1.33] - 2026-12-20
 
 ### Features & Improvements

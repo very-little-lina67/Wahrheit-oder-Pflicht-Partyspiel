@@ -5,6 +5,21 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.34] - 2026-12-20
+
+### Functies & Verbeteringen
+- **Stemvenster bij inloggen voor openstaande sollicitaties (`index.html`, `js/app.js`, `js/wop-socket-client.js`, `server.js`):** Zodra een **Admin- of Master-account** inlogt of de app opent en er nog een openstaande Admin-/Moderator-sollicitatie zonder stem van dat account is, opent automatisch een overzichtelijk stemvenster (`#application-vote-prompt-modal`) met alle antwoorden, resterende tijd, stemstand en knoppen voor **Goedkeuren**, **Afwijzen** en **Later**. Verbonden Admins/Masters krijgen bij een nieuwe sollicitatie direct live bericht en het venster wacht netjes als er nog een bezwaarvenster openstaat.
+- **20 vrije live stickerplekken in het Admin Panel (`index.html`, `css/style.css`, `js/app.js`, `js/stickers.js`, `database.js`, `server.js`):** In het nieuwe tabblad **„🎨 Stickers“** (alleen voor **Admin & Master**) kunnen tot **20 eigen chatstickers** direct via de app worden geüpload, aangepast of verwijderd – met automatische optimalisatie (`max. 184×184 px`) en directe live-synchronisatie voor alle spelers zonder serverherstart.
+
+### Beveiliging & Stabiliteit
+- **Strenge rol- & afbeeldingcontrole (`server.js`, `database.js`, `js/stickers.js`):** Het beheren van stickers is op de server strikt beperkt tot Admin/Master en accepteert alleen echte PNG-, JPG- en WebP-afbeeldingen binnen de maximale grootte (geen externe links of andere bestandsformaten). Alle sollicitatiegegevens worden veilig als platte tekst weergegeven.
+
+### Overig
+- Versie **2.1.34** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.34`; SW **`wop-party-v113`**.
+
+---
+
+
 ## [2.1.33] - 2026-12-20
 
 ### Functies & Verbeteringen

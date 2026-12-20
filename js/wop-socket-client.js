@@ -660,6 +660,12 @@
                 window.dispatchEvent(new CustomEvent("wop:stickers_updated", { detail: data || {} }));
             } catch (_) {}
         });
+
+        socket.on("admin:application_new", (data) => {
+            try {
+                window.dispatchEvent(new CustomEvent("wop:admin_application_new", { detail: data || {} }));
+            } catch (_) {}
+        });
     }
 
     // 3. Database Adapter

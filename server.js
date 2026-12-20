@@ -1139,7 +1139,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.33',
+        version: '2.1.34',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -3652,6 +3652,40 @@ app.post('/api/admin/applications', requireAuth, async (req, res) => {
             };
             return res.status(400).json({ error: map[result.error] || 'Bewerbung fehlgeschlagen.', id: result.id });
         }
+        try {
+            const staffRows = await dbAll(
+                "SELECT email FROM users WHERE LOWER(role) IN ('admin', 'master') AND (banned IS NULL OR banned = 0)"
+            );
+            const targetEmails = new Set();
+            (staffRows || []).forEach(r => {
+                if (r && r.email) targetEmails.add(String(r.email).trim().toLowerCase());
+            });
+            MASTER_EMAIL_LIST.forEach(em => {
+                if (em) targetEmails.add(String(em).trim().toLowerCase());
+            });
+            const applicantName = String(name || req.authDbUser.name || 'Ein Spieler').trim().slice(0, 60);
+            const appId = result.id || (result.application && result.application.id) || '';
+            targetEmails.forEach(staffEmail => {
+                emitToUser(staffEmail, 'admin:application_new', {
+                    id: appId,
+                    name: applicantName
+                });
+                if (!isUserActiveInApp(staffEmail)) {
+                    sendWebPushNotification(staffEmail, {
+                        title: '📋 Neue Admin-/Moderator-Bewerbung',
+                        body: `${applicantName} hat sich beworben. Bitte stimme ab (Frist: 3 Tage).`,
+                        icon: './icon-192.png',
+                        badge: './favicon-48.png',
+                        tag: `wop-admin-app-${appId || 'new'}`,
+                        data: {
+                            type: 'admin_application',
+                            applicationId: appId,
+                            url: './'
+                        }
+                    }).catch(() => {});
+                }
+            });
+        } catch (_) {}
         res.json(result);
     } catch (err) {
         res.status(500).json({ error: err.message });

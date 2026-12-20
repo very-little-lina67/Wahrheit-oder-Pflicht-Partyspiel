@@ -1,6 +1,21 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.34] - 2026-12-20
+
+### Features & Improvements
+- **Admin/Master Login Voting Popup for Applications (`index.html`, `js/app.js`, `js/wop-socket-client.js`, `server.js`):** Whenever an **Admin or Master** logs in or opens the app with an open Admin/Moderator application they have not voted on yet, a clean voting dialog (`#application-vote-prompt-modal`) opens automatically showing all answers, remaining time, current vote progress, and **Approve**, **Reject**, and **Later** buttons. Connected Admins/Masters are also notified live when a new application comes in, and the dialog queues neatly after any open ban-appeal prompt.
+- **20 Free Live Sticker Slots in Admin Panel (`index.html`, `css/style.css`, `js/app.js`, `js/stickers.js`, `database.js`, `server.js`):** Added a new **“🎨 Stickers”** tab (exclusively for **Admin & Master**) to upload, edit, or delete up to **20 custom chat stickers** directly in the app—with automatic resizing/optimization (`max. 184×184 px`) and instant live rollout to all players without restarting the server.
+
+### Security & Robustness
+- **Strict Role & Image Verification (`server.js`, `database.js`, `js/stickers.js`):** Custom sticker endpoints enforce server-side Admin/Master access and accept only genuine PNG, JPEG, or WebP images within the size limit (no external links or SVG). All applicant details in the voting popup are rendered safely as plain text.
+
+### Misc
+- Version **2.1.34** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.34`; SW **`wop-party-v113`**.
+
+---
+
+
 ## [2.1.33] - 2026-12-20
 
 ### Features & Improvements
