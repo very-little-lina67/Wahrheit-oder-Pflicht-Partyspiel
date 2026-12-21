@@ -121,7 +121,13 @@ import {
     listCustomStickers,
     getCustomStickerBySlot,
     saveCustomSticker,
-    deleteCustomStickerBySlot
+    deleteCustomStickerBySlot,
+    getUserProgressionState,
+    recordProgressionEvent,
+    recordEliminationRoundResult,
+    claimSeasonTierReward,
+    claimChallengeReward,
+    claimAchievementReward
 } from './database.js';
 import {
     normalizeLobbyMode,
@@ -1141,7 +1147,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.37',
+        version: '2.1.38',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -2356,7 +2362,10 @@ app.put('/api/user/profile', requireAuth, async (req, res) => {
             'verificationAttempts', 'resetCode', 'resetExpires', 'resetAttempts',
             'friendsToAdd', 'friendsToRemove', 'friends', 'lastIp', 'adventClaimDate', 'heiligabendClaimDate',
             'createdAt', 'updatedAt', 'lastActive', 'lastMonthlyRecapSeen', 'lastYearlyRecapSeen',
-            'isOnline', 'presenceStatus'
+            'isOnline', 'presenceStatus',
+            'eliminationWins', 'eliminationPlayed', 'leaksTriggered', 'investigatorPoints',
+            'roundsSurvived', 'challengesCompleted', 'seasonKey', 'seasonXp',
+            'seasonClaimedTiers', 'challengeProgress', 'tempBadges', 'claimedAchievements'
         ]);
         const evSettings = await getAdminEventSettings();
         const xpMaxInc = evSettings.doubleXpEnabled ? 300 : 150;
@@ -2461,13 +2470,98 @@ app.get('/api/users/search', requireAuth, async (req, res) => {
     }
 });
 
-// Rangliste (Coins / Monats-Coins / XP) – für alle eingeloggten Nutzer
+// Rangliste (Coins / Monats-Coins / XP / Ermittler) – für alle eingeloggten Nutzer
 app.get('/api/leaderboard', requireAuth, async (req, res) => {
     try {
         const users = await getLeaderboardUsers();
         res.json(users);
     } catch (err) {
         console.error('Leaderboard-Fehler:', err);
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// 1b. Progression: Season Pass, Challenges, Temp-Badges, Ausscheidungs-Modus & Ermittler-Ranking
+app.get('/api/progression/state', requireAuth, async (req, res) => {
+    try {
+        const state = await getUserProgressionState(req.authUser.email);
+        if (!state.ok) return res.status(404).json({ error: state.error || 'not_found' });
+        res.json(state);
+    } catch (err) {
+        console.error('Progression-State-Fehler:', err);
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/progression/event', requireAuth, async (req, res) => {
+    try {
+        const { event, delta } = req.body || {};
+        const result = await recordProgressionEvent(req.authUser.email, event, delta);
+        if (!result.ok) return res.status(400).json({ error: result.error || 'invalid_event' });
+        res.json(result);
+    } catch (err) {
+        console.error('Progression-Event-Fehler:', err);
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/progression/season/claim', requireAuth, async (req, res) => {
+    try {
+        const { tier } = req.body || {};
+        const result = await claimSeasonTierReward(req.authUser.email, tier);
+        if (!result.ok) return res.status(400).json({ error: result.error || 'claim_failed' });
+        const cleanUser = stripSensitiveUserFields(result.user);
+        emitToUser(req.authUser.email, 'user:profile_updated', cleanUser);
+        res.json({ success: true, reward: result.reward, user: cleanUser });
+    } catch (err) {
+        console.error('Season-Claim-Fehler:', err);
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/progression/challenge/claim', requireAuth, async (req, res) => {
+    try {
+        const { scope, challengeId } = req.body || {};
+        const result = await claimChallengeReward(req.authUser.email, scope, challengeId);
+        if (!result.ok) return res.status(400).json({ error: result.error || 'claim_failed' });
+        const cleanUser = stripSensitiveUserFields(result.user);
+        emitToUser(req.authUser.email, 'user:profile_updated', cleanUser);
+        res.json({ success: true, reward: result.reward, user: cleanUser });
+    } catch (err) {
+        console.error('Challenge-Claim-Fehler:', err);
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/progression/achievement/claim', requireAuth, async (req, res) => {
+    try {
+        const { achievementId } = req.body || {};
+        const result = await claimAchievementReward(req.authUser.email, achievementId);
+        if (!result.ok) return res.status(400).json({ error: result.error || 'claim_failed' });
+        const cleanUser = stripSensitiveUserFields(result.user);
+        emitToUser(req.authUser.email, 'user:profile_updated', cleanUser);
+        res.json({ success: true, reward: result.reward, user: cleanUser });
+    } catch (err) {
+        console.error('Achievement-Claim-Fehler:', err);
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/progression/elimination-result', requireAuth, async (req, res) => {
+    try {
+        const { won, leaked, survived, playersCount } = req.body || {};
+        const result = await recordEliminationRoundResult(req.authUser.email, {
+            won: Boolean(won),
+            leaked: Boolean(leaked),
+            survived: Boolean(survived),
+            playersCount: Number(playersCount) || 2
+        });
+        if (!result.ok) return res.status(400).json({ error: result.error || 'failed' });
+        const cleanUser = stripSensitiveUserFields(result.user);
+        emitToUser(req.authUser.email, 'user:profile_updated', cleanUser);
+        res.json({ success: true, rewards: result.rewards, user: cleanUser });
+    } catch (err) {
+        console.error('Elimination-Result-Fehler:', err);
         res.status(500).json({ error: err.message });
     }
 });
@@ -3626,7 +3720,13 @@ app.get('/api/admin/reports', requireAuth, requireAdmin, async (req, res) => {
 app.post('/api/admin/reports/resolve', requireAuth, requireAdmin, async (req, res) => {
     try {
         const { id, status } = req.body || {};
-        await resolveUserReport(id, req.authUser.email, status || 'resolved');
+        const nextStatus = status || 'resolved';
+        const report = await resolveUserReport(id, req.authUser.email, nextStatus);
+        if (report && report.reporterEmail && (nextStatus === 'resolved' || nextStatus === 'actioned')) {
+            try {
+                await recordProgressionEvent(report.reporterEmail, 'report_verified', 1);
+            } catch (_) {}
+        }
         res.json({ success: true });
     } catch (err) {
         res.status(500).json({ error: err.message });

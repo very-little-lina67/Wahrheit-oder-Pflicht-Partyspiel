@@ -5,6 +5,30 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.38] - 2026-12-21
+
+### Neue Features
+- **Ermittler-Spieler-Ranking (`#lb-metric-detective`, `GET /api/leaderboard`):**
+  - Neue Ranglisten-Kategorie **🕵️ Ermittler** (Global & Freunde) mit Sortierung nach **Ermittler-Punkten** (Tie-Break: Ausscheidungs-Siege & überlebte Runden).
+  - Punkte gibt es u. a. für erledigte Aufgaben, überlebte/gewonnene Ausscheidungsrunden, abgeschlossene Challenges und bestätigte Meldungen.
+- **Season Pass (`lib/progression.mjs`, `#season-pass-modal`, `/api/progression/season/claim`):**
+  - Monatlich rotierender **Season Pass** mit **15 kostenlosen Stufen**, Season-XP-Leiste, Countdown nach `Europe/Berlin`-Zeit, einlösbaren Belohnungen (Coins, Bonus-XP, Skip-/Force-Joker, exklusive Saison-Badges) sowie **Saison-Historie** (`season_history`) für langfristige Motivation.
+- **Richtiger Ausscheidungs-Modus / Last One Standing (`#elimination-mode-cb`, `#elimination-winner-modal`):**
+  - Die vorhandene Leak-Mechanik wurde zu einem vollständigen **Ausscheidungs-Modus** ausgebaut (in Lobby-Setup & Wartesaal aktivierbar, live per Socket.IO synchronisiert).
+  - Enthält Live-Überlebenden-Anzeige (`#elimination-survivor-bar`), schnellen **„Ich bin raus (Leak)“**-Button, automatische **Last One Standing**-Siegerehrung für die letzte nicht geleakte Person inklusive Bonus-XP, Coins, Season-XP & Ermittler-Punkten (`/api/progression/elimination-result`).
+- **Tages- & Wochen-Challenges mit temporären Badges (`#challenges-modal`, `/api/progression/challenge/claim`):**
+  - Deterministisch rotierende **Tages-Challenges (24h)** und **Wochen-Challenges (7 Tage)** mit Fortschrittsbalken, Reset-Countdown, Extra-XP/Coins/Season-XP und **temporären Badges** mit sichtbarer Restlaufzeit im Profil, Challenges-Fenster und in der Rangliste.
+- **Erweiterte Achievement- & Saison-Logik (`#profile-modal`, `/api/progression/achievement/claim`):**
+  - Neue Profil-Statistiken (**Season Lv.**, **Ermittler-Pkt.**, **Ausscheidungs-Siege**, **Runden überlebt**, **Challenges**), erweiterte Erfolgs-Kategorie *Ausscheidung, Ermittler & Saison* sowie abholbare **Bonus-Belohnungen** (Coins, XP, Season-XP) für freigeschaltete Erfolge.
+  - Vollständige **Offline-/Pass-&-Play-Unterstützung** via `localStorage` sowie DE/EN/NL-Übersetzungen.
+- **Design:** Alle neuen Modals folgen dem klaren Glas-Design und blenden Dashboard & Bottom-Nav dahinter aus – die **Schneeflocken / Funken bleiben unverändert**.
+
+### Misc
+- Version **2.1.38** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.38`; SW **`wop-party-v117`**.
+
+---
+
+
 ## [2.1.37] - 2026-12-20
 
 ### Design & Bug Fixes

@@ -22,12 +22,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.37"></script>
+    <script src="js/wop-socket-client.js?v=2.1.38"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.37">
+    <link rel="stylesheet" href="css/style.css?v=2.1.38">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.37">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.38">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -257,7 +257,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.37</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.38</span>
             </div>
         </div>
     </div>
@@ -752,6 +752,16 @@
                     <div class="stat-card"><span class="stat-label" id="ui-stat-items-label">Items</span><span class="stat-value" id="stat-items">0</span></div>
                     <div class="stat-card"><span class="stat-label" id="ui-stat-themes-label">Themes</span><span class="stat-value" id="stat-themes">0</span></div>
                     <div class="stat-card"><span class="stat-label" id="ui-stat-avg-play-label">Ø Spielzeit</span><span class="stat-value" id="stat-avg-play">—</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-season-level-label">Season Lv.</span><span class="stat-value" id="stat-season-level">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-investigator-label">Ermittler-Pkt.</span><span class="stat-value" id="stat-investigator">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-elim-wins-label">Ausscheidungs-Siege</span><span class="stat-value" id="stat-elim-wins">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-rounds-survived-label">Runden überlebt</span><span class="stat-value" id="stat-rounds-survived">0</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-challenges-done-label">Challenges</span><span class="stat-value" id="stat-challenges-done">0</span></div>
+                </div>
+
+                <div id="profile-temp-badges-box" class="temp-badges-strip hidden" style="margin-top:10px;">
+                    <div id="ui-temp-badges-title" class="temp-badges-title">⏳ Aktive Temporäre Badges</div>
+                    <div id="profile-temp-badges-list" class="temp-badges-list"></div>
                 </div>
 
                 <h4 id="ui-profile-averages-head" class="profile-averages-subhead">📈 Deine Durchschnitte</h4>
@@ -852,6 +862,7 @@
                 <button id="lb-metric-total" class="btn-green" onclick="switchLeaderboardMetric('total')" style="flex:1; min-width:42%; padding:6px; font-size:12px;">💰 Gesamt</button>
                 <button id="lb-metric-monthly" class="btn-blue" onclick="switchLeaderboardMetric('monthly')" style="flex:1; min-width:42%; padding:6px; font-size:12px;">📅 Monat</button>
                 <button id="lb-metric-level" class="btn-blue" onclick="switchLeaderboardMetric('level')" style="flex:1; min-width:42%; padding:6px; font-size:12px;">⭐ Level</button>
+                <button id="lb-metric-detective" class="btn-blue" onclick="switchLeaderboardMetric('detective')" style="flex:1; min-width:42%; padding:6px; font-size:12px;">🕵️ Ermittler</button>
             </div>
             <p id="ui-lb-desc" style="font-size: 12px; color: #ccc;">Die Spieler mit den meisten Coins:</p>
             
@@ -1351,6 +1362,8 @@
             <div class="hud-actions-row hud-actions-top">
                 <button id="btn-admin-panel" class="hud-btn hud-btn-danger hidden" onclick="window.openAdminModal&&openAdminModal()">🛡️ <span id="ui-btn-admin-label">Admin</span></button>
                 <button id="ui-btn-leaderboard" class="hud-btn hud-btn-green" onclick="openLeaderboard()">🏆 <span id="ui-btn-lb-label">Rangliste</span></button>
+                <button id="ui-btn-season-pass" class="hud-btn hud-btn-purple" onclick="window.openSeasonPassModal&&openSeasonPassModal()">🎫 <span id="ui-btn-season-label">Season Pass</span> <span id="hud-season-badge" class="hud-badge-count" style="display:none;">0</span></button>
+                <button id="ui-btn-challenges" class="hud-btn hud-btn-gold" onclick="window.openChallengesModal&&openChallengesModal()">🎯 <span id="ui-btn-challenges-label">Challenges</span> <span id="hud-challenges-badge" class="hud-badge-count" style="display:none;">0</span></button>
                 <button id="ui-btn-feedback" class="hud-btn hud-btn-teal" onclick="openFeedbackModal()">📝 <span id="ui-btn-fb-label">Feedback</span> <span id="hud-fb-badge" class="hud-badge-count" style="display:none;">0</span></button>
                 <button id="ui-btn-admin-apply" class="hud-btn hud-btn-purple" onclick="openAdminApplyModal()" style="display:none;">📋 <span id="ui-btn-admin-apply-label">Admin bewerben</span></button>
                 <button id="ui-btn-rate-game" class="hud-btn hud-btn-gold" onclick="openRateGameModal()">⭐ <span id="ui-btn-rate-label">Bewerten</span> <span id="ui-btn-rate-avg" style="opacity:0.9;font-weight:700;"></span></button>
@@ -1402,6 +1415,11 @@
                     <option value="offline" id="ui-mode-opt-offline">📱 Offline-Modus (1 Gerät / Pass &amp; Play)</option>
                 </select>
                 <p id="ui-lobby-mode-hint" class="lobby-mode-hint">Partymodus: Klassische Regeln für Erwachsene (18+).</p>
+
+                <label class="elim-mode-toggle" for="elimination-mode-cb">
+                    <input type="checkbox" id="elimination-mode-cb" onchange="window.onEliminationModeToggle&&onEliminationModeToggle(this.checked)">
+                    <span id="ui-elim-mode-label">☠️ Ausscheidungs-Modus (Letzte Person ohne Leak gewinnt!)</span>
+                </label>
 
                 <div id="offline-submode-wrap" class="offline-submode-wrap hidden">
                     <label for="offline-submode-select" id="ui-offline-submode-label" class="lobby-mode-label" style="margin-top:8px;">🎭 Altersgruppe im Offline-Modus:</label>
@@ -1455,6 +1473,13 @@
                 <div id="kids-translate-wait-box" class="kids-translate-wait-box hidden">
                     <div id="ui-kids-translate-wait-desc" class="kids-translate-wait-desc">🌐 Live-Übersetzer im Kinder- &amp; Familienmodus: Gesprochene (🎤) &amp; geschriebene Nachrichten, Aufgaben &amp; Antworten werden live zwischen DE / EN / NL übersetzt.</div>
                 </div>
+                <div class="elim-wait-row" style="margin-top:8px;">
+                    <span id="lobby-elim-badge" class="lobby-elim-badge hidden">☠️ Ausscheidungs-Modus aktiv</span>
+                    <label id="lobby-wait-elim-wrap" class="elim-mode-toggle elim-mode-toggle--compact hidden" for="lobby-wait-elim-cb">
+                        <input type="checkbox" id="lobby-wait-elim-cb" onchange="window.hostToggleEliminationMode&&hostToggleEliminationMode(this.checked)">
+                        <span id="ui-wait-elim-label">☠️ Ausscheidungs-Modus (Last One Standing)</span>
+                    </label>
+                </div>
             </div>
             <ul id="player-list" style="list-style: none; padding: 0; text-align: left; font-size: 13px;"></ul>
 
@@ -1480,6 +1505,11 @@
         </div>
 
         <!-- WAHRHEIT ODER PFLICHT PHASE -->
+        <div id="elimination-survivor-bar" class="elimination-survivor-bar hidden" role="status" aria-live="polite">
+            <span id="elim-survivor-icon">☠️</span>
+            <span id="elim-survivor-text">Ausscheidungs-Modus: 0 übrig</span>
+            <span id="elim-survivor-out" class="elim-survivor-out">0 raus</span>
+        </div>
         <div id="woP-phase" class="hidden">
             <div id="wop-mode-badge" class="lobby-mode-badge lobby-mode-badge--kids hidden" style="margin: 0 auto 8px;">🧸 Kinder- &amp; Familienmodus</div>
             <h2 id="wop-turn-title" style="font-size: 1.2rem;">Am Zug: </h2>
@@ -1691,7 +1721,10 @@
         <!-- NOTFALL BUTTON -->
         <div id="emergency-box" class="hidden" style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px;">
             <p id="ui-emergency-desc" style="font-size: 12px; color: #ff9999;">Anyone who caves or leaks loses immediately!</p>
-            <button onclick="triggerLeak()" class="btn-danger btn-leak" id="ui-leak-btn" style="font-size: 12px; padding: 8px;">🚨 I leaked / had to pee (Lost!)</button>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+                <button onclick="window.triggerSelfLeak&&triggerSelfLeak()" class="btn-danger btn-leak hidden" id="ui-leak-self-btn" style="font-size: 12px; padding: 8px; flex:1 1 180px;">🙋 Ich bin raus (Leak)</button>
+                <button onclick="triggerLeak()" class="btn-danger btn-leak" id="ui-leak-btn" style="font-size: 12px; padding: 8px; flex:1 1 180px;">🚨 I leaked / had to pee (Lost!)</button>
+            </div>
             <!-- Admin/Master: Spieler kicken (auch im Zuschauermodus) -->
             <button onclick="adminKickPlayer()" class="btn-admin-kick hidden" id="ui-admin-kick-btn" style="font-size: 12px; padding: 8px; margin-top: 8px;">🛡️ Spieler kicken (Admin)</button>
         </div>
@@ -1729,21 +1762,21 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.37</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.38</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.37"></script>
+    <script src="js/cookie-consent.js?v=2.1.38"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.37"></script>
+    <script src="js/sileo-bundle.js?v=2.1.38"></script>
     <!-- Gemeinsamer Inhalts- & Kindermodus-Filter -->
-    <script src="js/content-filter.js?v=2.1.37"></script>
+    <script src="js/content-filter.js?v=2.1.38"></script>
     <!-- Gebündelte Chat-Sticker (ohne lose Bilddateien) -->
-    <script src="js/stickers.js?v=2.1.37"></script>
+    <script src="js/stickers.js?v=2.1.38"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.37"></script>
+    <script src="js/app.js?v=2.1.38"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
@@ -1928,6 +1961,65 @@
             </div>
             <p id="recap-empty-hint" class="recap-empty-hint hidden"></p>
             <button type="button" id="ui-recap-close-btn" class="btn-blue" onclick="window.closeRecapModal && closeRecapModal()" style="width:100%;margin-top:12px;padding:10px;font-size:13px;">Schließen</button>
+        </div>
+    </div>
+
+    <!-- SEASON PASS MODAL -->
+    <div id="season-pass-modal" class="modal-overlay hidden" onclick="if(event.target===this)window.closeSeasonPassModal&&closeSeasonPassModal()">
+        <div class="modal-content progression-modal-card" role="dialog" aria-modal="true" aria-labelledby="ui-season-title">
+            <h2 id="ui-season-title" style="color:#c4b5fd; margin-top:0; font-size:1.2rem;">🎫 Season Pass</h2>
+            <div id="season-hero-card" class="season-hero-card">
+                <div class="season-hero-top">
+                    <span id="season-hero-name" class="season-hero-name">—</span>
+                    <span id="season-hero-countdown" class="season-hero-countdown">—</span>
+                </div>
+                <div class="season-hero-lvl-row">
+                    <span id="season-hero-tier" class="season-hero-tier">Stufe 0 / 15</span>
+                    <span id="season-hero-xp" class="season-hero-xp">0 XP</span>
+                </div>
+                <div class="prog-bar-track"><div id="season-xp-fill" class="prog-bar-fill prog-bar-fill--season" style="width:0%;"></div></div>
+            </div>
+            <div style="display:flex; gap:6px; margin:10px 0;">
+                <button type="button" id="season-tab-pass" class="btn-green" onclick="window.switchSeasonTab&&switchSeasonTab('pass')" style="flex:1; padding:6px; font-size:12px;">🎁 Stufen</button>
+                <button type="button" id="season-tab-history" class="btn-blue" onclick="window.switchSeasonTab&&switchSeasonTab('history')" style="flex:1; padding:6px; font-size:12px;">📜 Historie</button>
+            </div>
+            <div id="season-tiers-list" class="progression-scroll-list"></div>
+            <div id="season-history-list" class="progression-scroll-list hidden"></div>
+            <button type="button" id="ui-season-close-btn" class="btn-blue" onclick="window.closeSeasonPassModal&&closeSeasonPassModal()" style="width:100%; margin-top:10px; padding:8px; font-size:13px;">Schließen</button>
+        </div>
+    </div>
+
+    <!-- CHALLENGES MODAL (TAGES- & WOCHEN-CHALLENGES) -->
+    <div id="challenges-modal" class="modal-overlay hidden" onclick="if(event.target===this)window.closeChallengesModal&&closeChallengesModal()">
+        <div class="modal-content progression-modal-card" role="dialog" aria-modal="true" aria-labelledby="ui-challenges-title">
+            <h2 id="ui-challenges-title" style="color:#fde047; margin-top:0; font-size:1.2rem;">🎯 Challenges</h2>
+            <p id="ui-challenges-desc" style="font-size:12px; color:#cbd5e1; margin:0 0 10px 0;">Schließe Aufgaben ab für Extra-XP, Coins, Season-XP und temporäre Badges!</p>
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
+                <button type="button" id="ch-tab-daily" class="btn-green" onclick="window.switchChallengesTab&&switchChallengesTab('daily')" style="flex:1; padding:6px; font-size:12px;">☀️ Täglich</button>
+                <button type="button" id="ch-tab-weekly" class="btn-blue" onclick="window.switchChallengesTab&&switchChallengesTab('weekly')" style="flex:1; padding:6px; font-size:12px;">📅 Wöchentlich</button>
+            </div>
+            <div id="challenges-countdown" class="challenges-countdown">—</div>
+            <div id="challenges-list" class="progression-scroll-list"></div>
+            <div id="challenges-temp-badges-wrap" class="temp-badges-strip hidden" style="margin-top:8px;">
+                <div id="ui-ch-temp-badges-title" class="temp-badges-title">⏳ Deine aktiven Temp-Badges</div>
+                <div id="challenges-temp-badges-list" class="temp-badges-list"></div>
+            </div>
+            <button type="button" id="ui-challenges-close-btn" class="btn-blue" onclick="window.closeChallengesModal&&closeChallengesModal()" style="width:100%; margin-top:10px; padding:8px; font-size:13px;">Schließen</button>
+        </div>
+    </div>
+
+    <!-- AUSSCHEIDUNGS-MODUS GEWINNER MODAL -->
+    <div id="elimination-winner-modal" class="modal-overlay hidden" onclick="if(event.target===this)window.closeEliminationWinnerModal&&closeEliminationWinnerModal()">
+        <div class="modal-content elim-winner-card" role="dialog" aria-modal="true" aria-labelledby="ui-elim-win-title">
+            <div class="elim-winner-trophy" aria-hidden="true">👑</div>
+            <h2 id="ui-elim-win-title" style="color:#fde047; margin:4px 0;">Last One Standing!</h2>
+            <p id="elim-winner-name" class="elim-winner-name">—</p>
+            <p id="elim-winner-sub" style="font-size:13px; color:#e2e8f0; margin:6px 0 12px 0;">hat die Ausscheidungsrunde ohne Leak überlebt!</p>
+            <div id="elim-winner-rewards" class="elim-winner-rewards"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+                <button type="button" id="ui-elim-win-continue-btn" class="btn-green" onclick="window.closeEliminationWinnerModal&&closeEliminationWinnerModal()" style="flex:1 1 140px; padding:9px; font-size:13px;">Weiter spielen</button>
+                <button type="button" id="ui-elim-win-lobby-btn" class="btn-blue" onclick="window.eliminationWinnerBackToLobby&&eliminationWinnerBackToLobby()" style="flex:1 1 140px; padding:9px; font-size:13px;">Zur Lobby</button>
+            </div>
         </div>
     </div>
 

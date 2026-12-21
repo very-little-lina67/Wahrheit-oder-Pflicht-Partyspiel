@@ -1,6 +1,29 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.38] - 2026-12-21
+
+### New Features
+- **Detective / Investigator Ranking (`#lb-metric-detective`, `GET /api/leaderboard`):**
+  - Added a new **🕵️ Detective** leaderboard category (Global & Friends) ranked by **Detective Points** (tie-broken by elimination wins & rounds survived), earned via tasks, surviving/winning elimination rounds, challenges, and verified reports.
+- **Season Pass (`lib/progression.mjs`, `#season-pass-modal`, `/api/progression/season/claim`):**
+  - Monthly rotating **Season Pass** with **15 free tiers**, Season XP progress bar, `Europe/Berlin` countdown, claimable rewards (Coins, bonus XP, Skip/Force Jokers, exclusive seasonal badges), and **Season History** (`season_history`) for long-term progression.
+- **Full Elimination Mode / Last One Standing (`#elimination-mode-cb`, `#elimination-winner-modal`):**
+  - Upgraded the leak mechanic into a complete **Elimination Mode** (toggleable in lobby setup & waiting room, synced live via Socket.IO).
+  - Features a live survivor counter (`#elimination-survivor-bar`), quick **“I'm out (Leak)”** button, automatic **Last One Standing** winner celebration with bonus XP, Coins, Season XP & Detective Points (`/api/progression/elimination-result`).
+- **Daily & Weekly Challenges with Temporary Badges (`#challenges-modal`, `/api/progression/challenge/claim`):**
+  - Rotating **Daily (24h)** and **Weekly (7d)** challenges with progress bars, reset countdown, bonus XP/Coins/Season XP, and **temporary badges** displaying remaining time in Profile, Challenges, and Leaderboard.
+- **Enhanced Achievements & Season Logic (`#profile-modal`, `/api/progression/achievement/claim`):**
+  - New profile stat cards (**Season Lv.**, **Detective Pts**, **Elimination Wins**, **Rounds Survived**, **Challenges**), expanded *Elimination, Detective & Season* achievement category, and claimable **bonus rewards** on unlocked achievements.
+  - Includes **offline / Pass-&-Play** `localStorage` support and full DE/EN/NL translations.
+- **Design:** All new modals match the Clear-Glass style and hide the dashboard & bottom nav behind them while keeping **snowflakes / sparkles untouched**.
+
+### Misc
+- Version **2.1.38** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.38`; SW **`wop-party-v117`**.
+
+---
+
+
 ## [2.1.37] - 2026-12-20
 
 ### Design & Bug Fixes

@@ -5912,9 +5912,11 @@ let truthCount = 0;
             const metricTotalBtn = document.getElementById("lb-metric-total");
             const metricMonthlyBtn = document.getElementById("lb-metric-monthly");
             const metricLevelBtn = document.getElementById("lb-metric-level");
+            const metricDetectiveBtn = document.getElementById("lb-metric-detective");
             if (metricTotalBtn) metricTotalBtn.className = currentLbMetric === "total" ? "btn-green" : "btn-blue";
             if (metricMonthlyBtn) metricMonthlyBtn.className = currentLbMetric === "monthly" ? "btn-green" : "btn-blue";
             if (metricLevelBtn) metricLevelBtn.className = currentLbMetric === "level" ? "btn-green" : "btn-blue";
+            if (metricDetectiveBtn) metricDetectiveBtn.className = currentLbMetric === "detective" ? "btn-green" : "btn-blue";
 
             // Beschreibungstext anpassen
             const lbDescEl = document.getElementById("ui-lb-desc");
@@ -5923,6 +5925,12 @@ let truthCount = 0;
                     lbDescEl.innerText = currentLang === "de" ? "Die Spieler mit den meisten Coins diesen Monat:" : currentLang === "nl" ? "Spelers met de meeste munten deze maand:" : "Players with the most coins this month:";
                 } else if (currentLbMetric === "level") {
                     lbDescEl.innerText = currentLang === "de" ? "Die Spieler mit dem höchsten Level (sortiert nach XP):" : currentLang === "nl" ? "Spelers met het hoogste level (gesorteerd op XP):" : "Players with the highest level (sorted by XP):";
+                } else if (currentLbMetric === "detective") {
+                    lbDescEl.innerText = currentLang === "de"
+                        ? "🕵️ Die besten Ermittler & Überlebenden (Punkte aus Siegen, Überleben, Challenges & bestätigten Meldungen):"
+                        : currentLang === "nl"
+                        ? "🕵️ De beste speurders & overlevers (punten uit zeges, overleven, challenges & meldingen):"
+                        : "🕵️ Top detectives & survivors (points from wins, survival, challenges & verified reports):";
                 } else {
                     lbDescEl.innerText = t.lbDesc || (currentLang === "de" ? "Die Spieler mit den meisten Coins:" : currentLang === "nl" ? "Spelers met de meeste munten:" : "Players with the most coins:");
                 }
@@ -5948,7 +5956,13 @@ let truthCount = 0;
                             monthlyCoins: m,
                             xp: xp,
                             level: levelFromXp(xp),
-                            streak: Number(data.streak) || 0
+                            streak: Number(data.streak) || 0,
+                            investigatorPoints: Number(data.investigatorPoints) || 0,
+                            eliminationWins: Number(data.eliminationWins) || 0,
+                            roundsSurvived: Number(data.roundsSurvived) || 0,
+                            challengesCompleted: Number(data.challengesCompleted) || 0,
+                            seasonXp: Number(data.seasonXp) || 0,
+                            tempBadges: Array.isArray(data.tempBadges) ? data.tempBadges : []
                         });
                     });
                     leaderboardCache = users;
@@ -5965,7 +5979,13 @@ let truthCount = 0;
                 }
 
                 const render = (title, key, icon) => {
-                    const arr = users.slice().sort((a,b)=>b[key]-a[key]).slice(0,15);
+                    const arr = users.slice().sort((a,b) => {
+                        const diff = (Number(b[key]) || 0) - (Number(a[key]) || 0);
+                        if (diff !== 0 || key !== "investigatorPoints") return diff;
+                        const winDiff = (Number(b.eliminationWins) || 0) - (Number(a.eliminationWins) || 0);
+                        if (winDiff !== 0) return winDiff;
+                        return (Number(b.roundsSurvived) || 0) - (Number(a.roundsSurvived) || 0);
+                    }).slice(0,15);
                     const section = document.createElement("div");
                     section.style.marginBottom = "14px";
                     const h = document.createElement("h3");
@@ -5985,7 +6005,12 @@ let truthCount = 0;
                         const name = document.createElement("b");
                         const lvl = Number(data.level) || (typeof levelFromXp === "function" ? levelFromXp(data.xp) : 0);
                         const rankPart = (lvl > 0 && typeof rankBadgeHtml === "function") ? (" " + rankBadgeHtml(lvl, currentLang)) : "";
-                        name.innerHTML = `${i+1}. ${i===0?'👑 ':i===1?'🥈 ':i===2?'🥉 ':''}${String(data.name||"").replace(/</g,"&lt;")}${rankPart}${isMe ? (currentLang === "de" ? " (Du)" : currentLang === "nl" ? " (Jij)" : " (You)") : ""}`;
+                        const activeTb = (Array.isArray(data.tempBadges) ? data.tempBadges : []).filter(tb => tb && tb.expiresAt && Date.parse(tb.expiresAt) > Date.now());
+                        const tbIcons = activeTb.slice(0, 3).map(tb => {
+                            const lbl = currentLang === "de" ? tb.labelDe : currentLang === "nl" ? tb.labelNl : tb.labelEn;
+                            return `<span class="lb-temp-badge-icon" title="${escapeHtml(lbl || "")}">${escapeHtml(tb.icon || "🏅")}</span>`;
+                        }).join("");
+                        name.innerHTML = `${i+1}. ${i===0?'👑 ':i===1?'🥈 ':i===2?'🥉 ':''}${String(data.name||"").replace(/</g,"&lt;")}${tbIcons ? " " + tbIcons : ""}${rankPart}${isMe ? (currentLang === "de" ? " (Du)" : currentLang === "nl" ? " (Jij)" : " (You)") : ""}`;
                         if (isMe) name.style.color = "var(--primary-color)";
                         const left = document.createElement("div");
                         left.style.cssText = "flex:1 1 auto;min-width:0;overflow-wrap:anywhere;";
@@ -6000,6 +6025,12 @@ let truthCount = 0;
                         val.style.cssText = "color:#ffcc00;font-weight:bold;text-align:right;font-size:12px;flex-shrink:0;";
                         if (key === "xp") {
                             val.textContent = `⭐ ${data.level} · ${data.xp} ${t.lbXpHint || "XP"}`;
+                        } else if (key === "investigatorPoints") {
+                            const pts = Number(data.investigatorPoints) || 0;
+                            const wins = Number(data.eliminationWins) || 0;
+                            const surv = Number(data.roundsSurvived) || 0;
+                            const ptsLbl = currentLang === "de" ? "Pkt." : currentLang === "nl" ? "ptn." : "pts";
+                            val.textContent = `🕵️ ${pts} ${ptsLbl} · 🏆 ${wins} · 🛡️ ${surv}`;
                         } else {
                             val.textContent = `${icon} ${data[key]} ${t.lbCoins || "Coins"}`;
                         }
@@ -6013,12 +6044,14 @@ let truthCount = 0;
                 const prefix = currentLbTab === "friends"
                     ? (currentLang === "de" ? "👥 Freunde – " : currentLang === "nl" ? "👥 Vrienden – " : "👥 Friends – ")
                     : (currentLang === "de" ? "🌍 " : "🌍 ");
-                // Eine Liste je Metrik – Level-Rangliste sortiert nach XP
+                // Eine Liste je Metrik – Level-Rangliste sortiert nach XP, Ermittler nach Punkten
                 if (currentLbMetric === "monthly") {
                     render(prefix + (t.lbMonthlyTitle || (currentLang === "de" ? "Monatliche Coin-Rangliste" : currentLang === "nl" ? "Maandelijkse muntenranking" : "Monthly coin ranking")), "monthlyCoins", "🪙");
                 } else if (currentLbMetric === "level") {
                     // Sortierung über XP (key), Anzeige Level + XP
                     render(prefix + (t.lbLevelTitle || (currentLang === "de" ? "Level-Rangliste (nach XP)" : currentLang === "nl" ? "Level-ranking (op XP)" : "Level ranking (by XP)")), "xp", "⭐");
+                } else if (currentLbMetric === "detective") {
+                    render(prefix + (currentLang === "de" ? "Ermittler- & Überlebens-Ranking" : currentLang === "nl" ? "Speurders- & Overlevingsranking" : "Detective & Survival Ranking"), "investigatorPoints", "🕵️");
                 } else {
                     render(prefix + (t.lbGlobalTitle || (currentLang === "de" ? "Allgemeine Coin-Rangliste" : currentLang === "nl" ? "All-time muntenranking" : "All-time coin ranking")), "coins", "💰");
                 }
@@ -6486,6 +6519,9 @@ let truthCount = 0;
             setStat("stat-badges", (unlockedBadges || []).length);
             setStat("stat-items", (unlockedItems || []).length);
             setStat("stat-themes", (unlockedThemes || []).length);
+            if (typeof window.fillProgressionProfileStats === "function") {
+                try { window.fillProgressionProfileStats(); } catch (_) {}
+            }
             // Live-Anteil der aktuell noch laufenden, noch nicht verbuchten Spielsession einbeziehen
             const liveRoundSec = (!_sessionPlayRecorded && activeLobbyCode && !isSpectator)
                 ? Math.max(0, Math.floor((Number(sessionPlaySeconds) || 0) + (typeof getRoundElapsedSeconds === "function" ? getRoundElapsedSeconds() : 0)))
@@ -7032,6 +7068,9 @@ let truthCount = 0;
             if (modal) modal.classList.remove("hidden");
             saveActivePage({ page: "profile" });
             refreshMyProfileStatsFromServer(false);
+            if (typeof window.refreshWopProgression === "function") {
+                try { window.refreshWopProgression(true); } catch (_) {}
+            }
         }
 
         function closeProfileModal() {
@@ -7089,6 +7128,26 @@ let truthCount = 0;
                             ? [{ id: "🎄 Heiligabend 2026", name: currentLang === "nl" ? "Kerstavond 2026" : currentLang === "en" ? "Christmas Eve 2026" : "Heiligabend 2026", current: (unlockedBadges || []).includes("🎄 Heiligabend 2026") ? 1 : 0, target: 1, tier: "gold" }]
                             : [])
                     ]
+                },
+                {
+                    id: "saison_und_ermittler",
+                    title: de ? "Ausscheidung, Ermittler & Saison" : currentLang === "nl" ? "Eliminatie, Speurder & Seizoen" : "Elimination, Detective & Season",
+                    items: (() => {
+                        const ps = (window.__wopProgressionState && window.__wopProgressionState.stats) || {};
+                        const sTier = (window.__wopProgressionState && window.__wopProgressionState.season && window.__wopProgressionState.season.tier) || 0;
+                        const nl = currentLang === "nl";
+                        return [
+                            { id: "🏅 Last One Standing", name: de ? "Last One Standing" : nl ? "Laatste Over" : "Last One Standing", current: Number(ps.eliminationWins) || 0, target: 1, tier: "silver" },
+                            { id: "👑 Überlebens-Legende", name: de ? "Überlebens-Legende" : nl ? "Overlevingslegende" : "Survival Legend", current: Number(ps.eliminationWins) || 0, target: 5, tier: "platinum" },
+                            { id: "🛡️ Eiserne Nerven", name: de ? "Eiserne Nerven" : nl ? "Stalen Zenuwen" : "Nerves of Steel", current: Number(ps.roundsSurvived) || 0, target: 5, tier: "gold" },
+                            { id: "🕵️ Junior-Ermittler", name: de ? "Junior-Ermittler" : nl ? "Junior-Speurder" : "Junior Detective", current: Number(ps.investigatorPoints) || 0, target: 50, tier: "bronze" },
+                            { id: "🕵️ Meister-Ermittler", name: de ? "Meister-Ermittler" : nl ? "Meester-Speurder" : "Master Detective", current: Number(ps.investigatorPoints) || 0, target: 250, tier: "platinum" },
+                            { id: "🎯 Challenge-Starter", name: de ? "Challenge-Starter" : nl ? "Challenge-Starter" : "Challenge Starter", current: Number(ps.challengesCompleted) || 0, target: 5, tier: "bronze" },
+                            { id: "🎯 Challenge-Veteran", name: de ? "Challenge-Veteran" : nl ? "Challenge-Veteraan" : "Challenge Veteran", current: Number(ps.challengesCompleted) || 0, target: 20, tier: "gold" },
+                            { id: "🎫 Season-Pass Lv.5", name: de ? "Season-Pass Lv.5" : nl ? "Seizoenspas Lv.5" : "Season Pass Lv.5", current: sTier, target: 5, tier: "silver" },
+                            { id: "⭐ Season-Pass Lv.10", name: de ? "Season-Pass Lv.10" : nl ? "Seizoenspas Lv.10" : "Season Pass Lv.10", current: sTier, target: 10, tier: "gold" }
+                        ];
+                    })()
                 }
             ];
         }
@@ -7210,7 +7269,10 @@ let truthCount = 0;
             }
             const card = document.getElementById("badge-detail-card");
             if (card) {
-                card.innerHTML = msg + `<button type="button" style="margin-top:16px;width:100%;padding:10px;border-radius:10px;border:none;background:#334155;color:#fff;font-weight:600;cursor:pointer" onclick="document.getElementById('badge-detail-overlay')?.remove()">${de ? "Schließen" : "Close"}</button>`;
+                const claimBtnHtml = (typeof window.getAchievementClaimButtonHtml === "function")
+                    ? window.getAchievementClaimButtonHtml(item.id, has || cur >= target)
+                    : "";
+                card.innerHTML = msg + claimBtnHtml + `<button type="button" style="margin-top:10px;width:100%;padding:10px;border-radius:10px;border:none;background:#334155;color:#fff;font-weight:600;cursor:pointer" onclick="document.getElementById('badge-detail-overlay')?.remove()">${de ? "Schließen" : currentLang === "nl" ? "Sluiten" : "Close"}</button>`;
             }
             if (!document.getElementById("badge-detail-overlay").parentNode) document.body.appendChild(overlay);
         }
@@ -7295,6 +7357,10 @@ let truthCount = 0;
             leaderboardCache = null;
             leaderboardCacheTime = 0;
             saveUserDataToCloud();
+            if (typeof window.recordWopProgressionEvent === "function") {
+                window.recordWopProgressionEvent(isDare ? "task_dare" : "task_truth", 1);
+                window.recordWopProgressionEvent("streak_hit", Number(gameStreak) || 1);
+            }
         }
 
         function checkBadges() {
@@ -7334,6 +7400,17 @@ let truthCount = 0;
             if (coins >= 1000) addBadge("💰 Coin-Tycoon");
             if (coins >= 2500) addBadge("💰 Coin-Imperator");
             if (totalTasks >= 30 && bestStreak >= 10) addBadge("🍻 Party-Animal");
+            const ps = (window.__wopProgressionState && window.__wopProgressionState.stats) || {};
+            const sTier = (window.__wopProgressionState && window.__wopProgressionState.season && window.__wopProgressionState.season.tier) || 0;
+            if ((Number(ps.eliminationWins) || 0) >= 1) addBadge("🏅 Last One Standing");
+            if ((Number(ps.eliminationWins) || 0) >= 5) addBadge("👑 Überlebens-Legende");
+            if ((Number(ps.roundsSurvived) || 0) >= 5) addBadge("🛡️ Eiserne Nerven");
+            if ((Number(ps.investigatorPoints) || 0) >= 50) addBadge("🕵️ Junior-Ermittler");
+            if ((Number(ps.investigatorPoints) || 0) >= 250) addBadge("🕵️ Meister-Ermittler");
+            if ((Number(ps.challengesCompleted) || 0) >= 5) addBadge("🎯 Challenge-Starter");
+            if ((Number(ps.challengesCompleted) || 0) >= 20) addBadge("🎯 Challenge-Veteran");
+            if (sTier >= 5) addBadge("🎫 Season-Pass Lv.5");
+            if (sTier >= 10) addBadge("⭐ Season-Pass Lv.10");
         }
 
         async function setAvatarEmote(emote) {
@@ -7643,6 +7720,9 @@ let truthCount = 0;
             updateHUD();
             updateProfileModal();
             saveUserDataToCloud();
+            if (typeof window.recordWopProgressionEvent === "function") {
+                window.recordWopProgressionEvent("joker_used", 1);
+            }
 
             const resultData = {
                 type: "SHOW_RESULT",
@@ -7717,6 +7797,9 @@ let truthCount = 0;
             updateHUD();
             updateProfileModal();
             saveUserDataToCloud();
+            if (typeof window.recordWopProgressionEvent === "function") {
+                window.recordWopProgressionEvent("joker_used", 1);
+            }
 
             const forceData = {
                 type: "FORCE_SKIP",
@@ -15699,14 +15782,16 @@ function openAdminApplyModal() {
         }
 
         function switchLeaderboardMetric(metric) {
-            const allowed = ["total", "monthly", "level"];
+            const allowed = ["total", "monthly", "level", "detective"];
             currentLbMetric = allowed.includes(metric) ? metric : "total";
             const metricTotalBtn = document.getElementById("lb-metric-total");
             const metricMonthlyBtn = document.getElementById("lb-metric-monthly");
             const metricLevelBtn = document.getElementById("lb-metric-level");
+            const metricDetectiveBtn = document.getElementById("lb-metric-detective");
             if (metricTotalBtn) metricTotalBtn.className = currentLbMetric === "total" ? "btn-green" : "btn-blue";
             if (metricMonthlyBtn) metricMonthlyBtn.className = currentLbMetric === "monthly" ? "btn-green" : "btn-blue";
             if (metricLevelBtn) metricLevelBtn.className = currentLbMetric === "level" ? "btn-green" : "btn-blue";
+            if (metricDetectiveBtn) metricDetectiveBtn.className = currentLbMetric === "detective" ? "btn-green" : "btn-blue";
             openLeaderboard();
         }
 
@@ -17163,6 +17248,8 @@ function openAdminApplyModal() {
                 phase: gamePhase || "lobby",
                 gameStarted: !!gameStarted,
                 lobbyMode: normalizeLobbyMode(lobbyMode),
+                eliminationMode: !!window.eliminationMode,
+                roundStartActiveCount: Number(window.roundStartActiveCount) || 0,
                 chatFilterEnabled: !!chatFilterEnabled,
                 kidsFilterEnabled: !!kidsFilterEnabled,
                 lookingForPlayers: false,
@@ -17215,6 +17302,7 @@ function openAdminApplyModal() {
                 phase: payload.phase,
                 gameStarted: payload.gameStarted,
                 lobbyMode: payload.lobbyMode,
+                eliminationMode: payload.eliminationMode,
                 currentPlayerIndex: payload.currentPlayerIndex,
                 pendingChoice: payload.pendingChoice,
                 currentTaskText: payload.currentTaskText,
@@ -17403,6 +17491,13 @@ function openAdminApplyModal() {
                     lobbyMode = nextMode;
                 }
                 applyLobbyModeUI();
+            }
+            if (typeof data.eliminationMode === "boolean") {
+                window.eliminationMode = data.eliminationMode;
+                if (typeof window.syncEliminationModeUI === "function") window.syncEliminationModeUI();
+            }
+            if (Number(data.roundStartActiveCount) > 0) {
+                window.roundStartActiveCount = Math.max(Number(window.roundStartActiveCount) || 0, Number(data.roundStartActiveCount));
             }
             if (started || phase === "wop" || phase === "wheel") {
                 try {
@@ -18809,6 +18904,14 @@ function resetSessionStats() {
                     byRole: data.byRole || "admin"
                 });
                 if (isHost) scheduleSaveGameState();
+            } else if (data.type === 'SET_ELIMINATION_MODE') {
+                window.eliminationMode = !!data.enabled;
+                if (typeof window.syncEliminationModeUI === "function") window.syncEliminationModeUI();
+                if (isHost) scheduleSaveGameState();
+            } else if (data.type === 'ELIMINATION_WINNER') {
+                if (typeof window.handleEliminationWinnerEvent === "function") {
+                    window.handleEliminationWinnerEvent(data);
+                }
             } else if (data.type === 'PLAYER_STATUS') {
                 if (data.playerName && data.playerName !== 'undefined') {
                     const clamp = v => Math.max(0, Math.min(100, Number(v) || 0));
@@ -19212,7 +19315,10 @@ function resetSessionStats() {
             resetSessionStats();
             gameStarted = true;
             gamePhase = gamePhase === "wheel" ? "wheel" : "wop";
+            window.roundStartActiveCount = (players || []).filter(p => !p.eliminated && !p.isSpectator).length;
+            window._elimWinnerAnnouncedKey = "";
             applyLobbyModeUI();
+            if (typeof window.syncEliminationModeUI === "function") window.syncEliminationModeUI();
             document.getElementById("auth-modal").classList.add("hidden");
             document.getElementById("account-modal").classList.add("hidden");
             document.getElementById("setup").classList.add("hidden");
@@ -20525,6 +20631,9 @@ function resetSessionStats() {
             recordWheelSectorHistory(idx, sectors.length);
             currentRotation += 1800 + (idx * (360 / sectors.length));
             sendData({ type: 'SPIN_WHEEL', sector: idx, rotation: currentRotation });
+            if (typeof window.recordWopProgressionEvent === "function") {
+                window.recordWopProgressionEvent("wheel_spin", 1);
+            }
         }
 
         function runWheelAnimation(sectorIndex, rotationVal) {
@@ -20815,7 +20924,46 @@ function resetSessionStats() {
                 }
             }
 
-            const remainingActiveCount = (players || []).filter(p => !p.eliminated && !p.isSpectator).length;
+            const remainingActivePlayers = (players || []).filter(p => !p.eliminated && !p.isSpectator);
+            const eliminatedCount = (players || []).filter(p => p.eliminated && !p.isSpectator).length;
+            const remainingActiveCount = remainingActivePlayers.length;
+            if (typeof window.syncEliminationModeUI === "function") {
+                try { window.syncEliminationModeUI(); } catch (_) {}
+            }
+
+            // Ausscheidungs-Modus / Last One Standing: genau 1 aktiver Spieler übrig → Gewinner!
+            const startTotal = Math.max(Number(window.roundStartActiveCount) || 0, remainingActiveCount + eliminatedCount);
+            if (remainingActiveCount === 1 && startTotal >= 2 && (window.eliminationMode || eliminatedCount >= 1) && elimReason !== "kick") {
+                const winnerPlayer = remainingActivePlayers[0];
+                const winnerName = getUserDisplayName(winnerPlayer);
+                const winKey = `${activeLobbyCode || "local"}|${winnerName}|${eliminatedCount}`;
+                if (window._elimWinnerAnnouncedKey !== winKey) {
+                    window._elimWinnerAnnouncedKey = winKey;
+                    const winPayload = {
+                        type: "ELIMINATION_WINNER",
+                        winnerName,
+                        winnerEmail: winnerPlayer.email || "",
+                        playersCount: startTotal,
+                        eliminatedCount
+                    };
+                    if (isHost || isOfflineLocalMode) {
+                        if (typeof window.handleEliminationWinnerEvent === "function") {
+                            window.handleEliminationWinnerEvent(winPayload);
+                        }
+                        if (isHost && !isOfflineLocalMode) {
+                            try { broadcastLobbyData(winPayload); } catch (_) {}
+                        }
+                    }
+                }
+            }
+
+            // Selbst-Leak Statistik erfassen
+            if (name && namesEqual(name, myName) && elimReason === "leak") {
+                if (typeof window.recordWopEliminationResult === "function") {
+                    window.recordWopEliminationResult({ won: false, leaked: true, survived: false, playersCount: Math.max(2, startTotal) });
+                }
+            }
+
             const shouldEndOwnSession = !!(name && namesEqual(name, myName)) && (!isOfflineLocalMode || remainingActiveCount === 0);
 
             // Andere Spieler (oder offline, solange noch >= 1 aktiver Mitspieler auf diesem Gerät übrig ist): Runde fortsetzen
@@ -21620,6 +21768,9 @@ function resetSessionStats() {
                 notifyChatBlocked(text);
                 return;
             }
+            if (typeof window.recordWopProgressionEvent === "function") {
+                window.recordWopProgressionEvent("chat_sent", 1);
+            }
 
             const sel = document.getElementById("chat-recipient");
             const recipient = sel ? (sel.value || "all") : "all";
@@ -21981,5 +22132,773 @@ function resetSessionStats() {
             }
         }
         window.checkRecapPopups = checkRecapPopups;
+
+// ==============================================================================
+// v2.1.38: SEASON PASS, TAGES-/WOCHEN-CHALLENGES, TEMP-BADGES,
+//          ERMITTLER-RANKING, ERWEITERTE ERFOLGE & AUSSCHEIDUNGS-MODUS
+// ==============================================================================
+        (function () {
+            const OFFLINE_PROG_KEY = "wop_offline_progression_v1";
+            window.eliminationMode = false;
+            window.roundStartActiveCount = 0;
+            window._elimWinnerAnnouncedKey = "";
+            window.__wopProgressionState = null;
+            let _seasonActiveTab = "pass";
+            let _challengesActiveTab = "daily";
+
+            function tr(de, en, nl) {
+                return currentLang === "de" ? de : currentLang === "nl" ? nl : en;
+            }
+
+            function formatCountdownShort(isoStr) {
+                const ms = Date.parse(isoStr || "") - Date.now();
+                if (!Number.isFinite(ms) || ms <= 0) return tr("abgelaufen", "expired", "verlopen");
+                const totalMin = Math.floor(ms / 60000);
+                const d = Math.floor(totalMin / 1440);
+                const h = Math.floor((totalMin % 1440) / 60);
+                const m = totalMin % 60;
+                if (d > 0) return `${d}${tr("T", "d", "d")} ${h}${tr("h", "h", "u")}`;
+                if (h > 0) return `${h}${tr("h", "h", "u")} ${m}m`;
+                return `${Math.max(1, m)}m`;
+            }
+
+            function getOfflineDayKey() {
+                return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+            }
+
+            function getOfflineSeasonKey() {
+                return getOfflineDayKey().slice(0, 7);
+            }
+
+            function getOfflineWeekKey() {
+                const parts = getOfflineDayKey().split("-").map(Number);
+                const utc = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+                const dayNum = utc.getUTCDay() || 7;
+                utc.setUTCDate(utc.getUTCDate() + 4 - dayNum);
+                const yearStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1));
+                const w = Math.ceil((((utc - yearStart) / 86400000) + 1) / 7);
+                return `${utc.getUTCFullYear()}-W${String(w).padStart(2, "0")}`;
+            }
+
+            function buildOfflineTiers(seasonKey) {
+                return [
+                    { tier: 1, xp: 80, coins: 20, bonusXp: 30, jokerSkip: 0, jokerForce: 0, badge: "" },
+                    { tier: 2, xp: 180, coins: 25, bonusXp: 40, jokerSkip: 1, jokerForce: 0, badge: "" },
+                    { tier: 3, xp: 300, coins: 35, bonusXp: 50, jokerSkip: 0, jokerForce: 0, badge: "" },
+                    { tier: 4, xp: 450, coins: 40, bonusXp: 60, jokerSkip: 0, jokerForce: 1, badge: "" },
+                    { tier: 5, xp: 620, coins: 60, bonusXp: 80, jokerSkip: 1, jokerForce: 0, badge: "🎫 Season-Pass Lv.5" },
+                    { tier: 6, xp: 820, coins: 50, bonusXp: 90, jokerSkip: 0, jokerForce: 0, badge: "" },
+                    { tier: 7, xp: 1050, coins: 65, bonusXp: 100, jokerSkip: 0, jokerForce: 1, badge: "" },
+                    { tier: 8, xp: 1300, coins: 75, bonusXp: 110, jokerSkip: 1, jokerForce: 0, badge: "" },
+                    { tier: 9, xp: 1580, coins: 85, bonusXp: 120, jokerSkip: 0, jokerForce: 1, badge: "" },
+                    { tier: 10, xp: 1900, coins: 120, bonusXp: 160, jokerSkip: 1, jokerForce: 1, badge: "⭐ Season-Pass Lv.10" },
+                    { tier: 11, xp: 2250, coins: 100, bonusXp: 150, jokerSkip: 0, jokerForce: 0, badge: "" },
+                    { tier: 12, xp: 2650, coins: 120, bonusXp: 175, jokerSkip: 1, jokerForce: 0, badge: "" },
+                    { tier: 13, xp: 3100, coins: 140, bonusXp: 200, jokerSkip: 0, jokerForce: 1, badge: "" },
+                    { tier: 14, xp: 3600, coins: 160, bonusXp: 225, jokerSkip: 1, jokerForce: 1, badge: "" },
+                    { tier: 15, xp: 4200, coins: 250, bonusXp: 350, jokerSkip: 2, jokerForce: 2, badge: `👑 Season-Champion ${seasonKey}` }
+                ];
+            }
+
+            function getDefaultOfflineProgression() {
+                const dayKey = getOfflineDayKey();
+                const weekKey = getOfflineWeekKey();
+                const seasonKey = getOfflineSeasonKey();
+                const endOfMonth = new Date(Date.UTC(Number(seasonKey.slice(0, 4)), Number(seasonKey.slice(5, 7)), 1) - 1000).toISOString();
+                const endOfDay = new Date(Date.now() + 12 * 3600000).toISOString();
+                const endOfWeek = new Date(Date.now() + 5 * 86400000).toISOString();
+                return {
+                    ok: true,
+                    offline: true,
+                    stats: { eliminationWins: 0, eliminationPlayed: 0, leaksTriggered: 0, investigatorPoints: 0, roundsSurvived: 0, challengesCompleted: 0 },
+                    season: {
+                        seasonKey,
+                        icon: "🎄",
+                        titleDe: `Saison ${seasonKey}: Winterzauber & Party`,
+                        titleEn: `Season ${seasonKey}: Winter Magic & Party`,
+                        titleNl: `Seizoen ${seasonKey}: Wintermagie & Party`,
+                        endsAt: endOfMonth,
+                        maxTier: 15,
+                        xp: 0,
+                        tier: 0,
+                        prevTierXp: 0,
+                        nextTierXp: 80,
+                        claimedTiers: [],
+                        tiers: buildOfflineTiers(seasonKey)
+                    },
+                    challenges: {
+                        dayKey,
+                        weekKey,
+                        daily: [
+                            { id: "d_truth_3", event: "task_truth", scope: "daily", target: 3, progress: 0, completed: false, claimed: false, xpReward: 45, coinReward: 18, seasonXpReward: 60, investigatorReward: 8, titleDe: "Ehrliche Haut: 3 Wahrheiten", titleEn: "Honest Soul: 3 Truths", titleNl: "Eerlijke Ziel: 3 Waarheden", expiresAt: endOfDay, tempBadge: { id: "tmp_honest", icon: "💡", labelDe: "Wahrheits-Ass (24h)", labelEn: "Truth Ace (24h)", labelNl: "Waarheids-Aas (24u)", ttlHours: 24 } },
+                            { id: "d_dare_3", event: "task_dare", scope: "daily", target: 3, progress: 0, completed: false, claimed: false, xpReward: 55, coinReward: 22, seasonXpReward: 70, investigatorReward: 8, titleDe: "Mutprobe: 3 Pflichten meistern", titleEn: "Daredevil: Complete 3 Dares", titleNl: "Waaghals: 3 Opdrachten voltooien", expiresAt: endOfDay, tempBadge: { id: "tmp_daredevil", icon: "🔥", labelDe: "Mut-Funke (24h)", labelEn: "Dare Spark (24h)", labelNl: "Durfvonk (24u)", ttlHours: 24 } },
+                            { id: "d_elim_survive_1", event: "elimination_survived", scope: "daily", target: 1, progress: 0, completed: false, claimed: false, xpReward: 65, coinReward: 28, seasonXpReward: 85, investigatorReward: 15, titleDe: "Nervenstahl: 1 Ausscheidungsrunde überleben", titleEn: "Nerves of Steel: Survive 1 Elimination", titleNl: "Stalen Zenuwen: Overleef 1 Eliminatie", expiresAt: endOfDay, tempBadge: { id: "tmp_survivor", icon: "🛡️", labelDe: "Überlebender (24h)", labelEn: "Survivor (24h)", labelNl: "Overlever (24u)", ttlHours: 24 } }
+                        ],
+                        weekly: [
+                            { id: "w_tasks_20", event: "task_any", scope: "weekly", target: 20, progress: 0, completed: false, claimed: false, xpReward: 180, coinReward: 75, seasonXpReward: 260, investigatorReward: 25, titleDe: "Dauerbrenner: 20 Aufgaben in dieser Woche", titleEn: "Marathon: 20 Tasks this Week", titleNl: "Marathon: 20 Opdrachten deze week", expiresAt: endOfWeek, tempBadge: { id: "tmp_w_marathon", icon: "🏃", labelDe: "Wochen-Profi (7T)", labelEn: "Weekly Pro (7d)", labelNl: "Week-Pro (7d)", ttlHours: 168 } },
+                            { id: "w_elim_win_2", event: "elimination_win", scope: "weekly", target: 2, progress: 0, completed: false, claimed: false, xpReward: 220, coinReward: 95, seasonXpReward: 320, investigatorReward: 45, titleDe: "Letzte Person: 2 Ausscheidungs-Siege", titleEn: "Last Standing: 2 Elimination Wins", titleNl: "Laatste Over: 2 Eliminatie-zeges", expiresAt: endOfWeek, tempBadge: { id: "tmp_w_champ", icon: "👑", labelDe: "Überlebens-Champion (7T)", labelEn: "Survival Champ (7d)", labelNl: "Overlevingskampioen (7d)", ttlHours: 168 } },
+                            { id: "w_streak_10", event: "streak_hit", mode: "max", scope: "weekly", target: 10, progress: 0, completed: false, claimed: false, xpReward: 200, coinReward: 85, seasonXpReward: 280, investigatorReward: 30, titleDe: "Unaufhaltsam: 10er Streak erreichen", titleEn: "Unstoppable: Hit a 10 Streak", titleNl: "Niet te stoppen: 10 Streak halen", expiresAt: endOfWeek, tempBadge: { id: "tmp_w_bolt", icon: "⚡", labelDe: "Streak-Elite (7T)", labelEn: "Streak Elite (7d)", labelNl: "Streak-Elite (7d)", ttlHours: 168 } }
+                        ]
+                    },
+                    tempBadges: [],
+                    claimedAchievements: [],
+                    seasonHistory: [],
+                    achievementRewards: {}
+                };
+            }
+
+            function loadOfflineProgression() {
+                try {
+                    const raw = localStorage.getItem(OFFLINE_PROG_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && parsed.season && parsed.challenges) {
+                            const curDay = getOfflineDayKey();
+                            const curSeason = getOfflineSeasonKey();
+                            if (parsed.challenges.dayKey !== curDay || parsed.season.seasonKey !== curSeason) {
+                                const fresh = getDefaultOfflineProgression();
+                                if (parsed.season.seasonKey === curSeason) fresh.season = parsed.season;
+                                fresh.stats = parsed.stats || fresh.stats;
+                                fresh.claimedAchievements = parsed.claimedAchievements || [];
+                                fresh.tempBadges = (parsed.tempBadges || []).filter(b => b && Date.parse(b.expiresAt) > Date.now());
+                                localStorage.setItem(OFFLINE_PROG_KEY, JSON.stringify(fresh));
+                                return fresh;
+                            }
+                            parsed.tempBadges = (parsed.tempBadges || []).filter(b => b && Date.parse(b.expiresAt) > Date.now());
+                            return parsed;
+                        }
+                    }
+                } catch (_) {}
+                const def = getDefaultOfflineProgression();
+                try { localStorage.setItem(OFFLINE_PROG_KEY, JSON.stringify(def)); } catch (_) {}
+                return def;
+            }
+
+            function saveOfflineProgression(st) {
+                try { localStorage.setItem(OFFLINE_PROG_KEY, JSON.stringify(st)); } catch (_) {}
+            }
+
+            function recomputeOfflineSeasonTier(st) {
+                const tiers = st.season.tiers || [];
+                let tier = 0, prev = 0, next = (tiers[0] && tiers[0].xp) || 80;
+                for (const t of tiers) {
+                    if (st.season.xp >= t.xp) { tier = t.tier; prev = t.xp; }
+                    else { next = t.xp; break; }
+                }
+                if (tier >= 15 && tiers.length) next = tiers[tiers.length - 1].xp;
+                st.season.tier = tier;
+                st.season.prevTierXp = prev;
+                st.season.nextTierXp = next;
+            }
+
+            function updateProgressionBadgesHUD() {
+                const st = window.__wopProgressionState;
+                const sBadge = document.getElementById("hud-season-badge");
+                const cBadge = document.getElementById("hud-challenges-badge");
+                if (!st) {
+                    if (sBadge) sBadge.style.display = "none";
+                    if (cBadge) cBadge.style.display = "none";
+                    return;
+                }
+                const seasonClaimable = (st.season.tiers || []).filter(t => st.season.xp >= t.xp && !(st.season.claimedTiers || []).includes(t.tier)).length;
+                if (sBadge) {
+                    sBadge.textContent = String(seasonClaimable);
+                    sBadge.style.display = seasonClaimable > 0 ? "inline-flex" : "none";
+                }
+                const allCh = [...(st.challenges.daily || []), ...(st.challenges.weekly || [])];
+                const chClaimable = allCh.filter(c => c.completed && !c.claimed).length;
+                if (cBadge) {
+                    cBadge.textContent = String(chClaimable);
+                    cBadge.style.display = chClaimable > 0 ? "inline-flex" : "none";
+                }
+            }
+
+            function applyUserSnapshotFromServer(u) {
+                if (!u || typeof u !== "object") return;
+                if (typeof u.coins === "number") userCoins = u.coins;
+                if (typeof u.xp === "number") userXP = u.xp;
+                if (typeof u.monthlyCoins === "number") monthlyCoins = u.monthlyCoins;
+                if (typeof u.jokerSkip === "number") jokerSkipCount = u.jokerSkip;
+                if (typeof u.jokerForce === "number") jokerForceCount = u.jokerForce;
+                if (u.badges) {
+                    try {
+                        const arr = Array.isArray(u.badges) ? u.badges : JSON.parse(u.badges);
+                        if (Array.isArray(arr)) unlockedBadges = arr;
+                    } catch (_) {}
+                }
+                if (typeof calculateLevel === "function") calculateLevel();
+                if (typeof updateHUD === "function") updateHUD();
+                leaderboardCache = null;
+                leaderboardCacheTime = 0;
+            }
+
+            async function refreshWopProgression(force = false) {
+                if (isOfflineGuest || !myEmail || isNetworkUnavailable()) {
+                    window.__wopProgressionState = loadOfflineProgression();
+                    updateProgressionBadgesHUD();
+                    fillProgressionProfileStats();
+                    if (typeof checkBadges === "function") checkBadges();
+                    return window.__wopProgressionState;
+                }
+                if (!force && window.__wopProgressionState && (Date.now() - (window.__wopProgFetchedAt || 0) < 4000)) {
+                    return window.__wopProgressionState;
+                }
+                try {
+                    const res = await fetch("/api/progression/state");
+                    if (!res.ok) return window.__wopProgressionState;
+                    const data = await res.json();
+                    if (data && data.ok) {
+                        window.__wopProgressionState = data;
+                        window.__wopProgFetchedAt = Date.now();
+                        updateProgressionBadgesHUD();
+                        fillProgressionProfileStats();
+                        if (typeof checkBadges === "function") checkBadges();
+                        if (typeof renderBadgeShowcase === "function") renderBadgeShowcase();
+                    }
+                } catch (_) {}
+                return window.__wopProgressionState;
+            }
+            window.refreshWopProgression = refreshWopProgression;
+
+            function renderTempBadgeStrip(wrapId, listId, badges) {
+                const wrap = document.getElementById(wrapId);
+                const list = document.getElementById(listId);
+                if (!wrap || !list) return;
+                const active = (Array.isArray(badges) ? badges : []).filter(b => b && b.expiresAt && Date.parse(b.expiresAt) > Date.now());
+                if (!active.length) {
+                    wrap.classList.add("hidden");
+                    list.innerHTML = "";
+                    return;
+                }
+                wrap.classList.remove("hidden");
+                list.innerHTML = active.map(b => {
+                    const lbl = tr(b.labelDe, b.labelEn, b.labelNl) || b.id;
+                    return `<span class="temp-badge-chip"><span class="temp-badge-ico">${escapeHtml(b.icon || "🏅")}</span><span>${escapeHtml(lbl)}</span><span class="temp-badge-ttl">${escapeHtml(formatCountdownShort(b.expiresAt))}</span></span>`;
+                }).join("");
+            }
+
+            function fillProgressionProfileStats() {
+                const st = window.__wopProgressionState;
+                const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = String(val); };
+                if (st && st.stats) {
+                    setEl("stat-season-level", st.season ? st.season.tier : 0);
+                    setEl("stat-investigator", st.stats.investigatorPoints || 0);
+                    setEl("stat-elim-wins", st.stats.eliminationWins || 0);
+                    setEl("stat-rounds-survived", st.stats.roundsSurvived || 0);
+                    setEl("stat-challenges-done", st.stats.challengesCompleted || 0);
+                    renderTempBadgeStrip("profile-temp-badges-box", "profile-temp-badges-list", st.tempBadges || []);
+                }
+                setEl("ui-stat-season-level-label", tr("Season Lv.", "Season Lv.", "Seizoen Lv."));
+                setEl("ui-stat-investigator-label", tr("Ermittler-Pkt.", "Detective Pts", "Speurder-Ptn"));
+                setEl("ui-stat-elim-wins-label", tr("Ausscheidungs-Siege", "Elimination Wins", "Eliminatie-Zeges"));
+                setEl("ui-stat-rounds-survived-label", tr("Runden überlebt", "Rounds Survived", "Rondes Overleefd"));
+                setEl("ui-stat-challenges-done-label", tr("Challenges", "Challenges", "Challenges"));
+                setEl("ui-temp-badges-title", tr("⏳ Aktive Temporäre Badges", "⏳ Active Temporary Badges", "⏳ Actieve Tijdelijke Badges"));
+            }
+            window.fillProgressionProfileStats = fillProgressionProfileStats;
+
+            function getAchievementClaimButtonHtml(achievementId, isUnlocked) {
+                const st = window.__wopProgressionState;
+                if (!st || !isUnlocked) return "";
+                const claimed = (st.claimedAchievements || []).includes(achievementId);
+                const rew = (st.achievementRewards && st.achievementRewards[achievementId]) || null;
+                if (claimed) {
+                    return `<p style="margin:10px 0 0;font-size:12px;color:#34d399;text-align:center;">✅ ${tr("Bonus-Belohnung bereits abgeholt", "Bonus reward already claimed", "Bonusbeloning al opgehaald")}</p>`;
+                }
+                if (!rew) return "";
+                const enc = String(achievementId).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+                return `<button type="button" class="btn-green" style="margin-top:12px;width:100%;padding:10px;border-radius:10px;font-size:13px;" onclick="window.claimWopAchievement&&claimWopAchievement('${enc}')">🎁 ${tr("Bonus abholen", "Claim Bonus", "Bonus claimen")} (+${rew.coins}💰 · +${rew.xp} XP · +${rew.seasonXp} S-XP)</button>`;
+            }
+            window.getAchievementClaimButtonHtml = getAchievementClaimButtonHtml;
+
+            window.claimWopAchievement = async function (achievementId) {
+                if (!achievementId || isOfflineGuest || !myEmail || isNetworkUnavailable()) return;
+                try {
+                    const res = await fetch("/api/progression/achievement/claim", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ achievementId })
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        alert(tr("Bonus konnte nicht abgeholt werden.", "Could not claim bonus.", "Kon bonus niet claimen."));
+                        return;
+                    }
+                    applyUserSnapshotFromServer(data.user);
+                    await refreshWopProgression(true);
+                    document.getElementById("badge-detail-overlay")?.remove();
+                    if (typeof showAppNotification === "function") {
+                        showAppNotification(tr("Erfolg-Bonus!", "Achievement Bonus!", "Prestatie-bonus!"), `+${data.reward.coins} Coins · +${data.reward.xp} XP · +${data.reward.seasonXp} Season-XP`);
+                    }
+                } catch (_) {}
+            };
+
+            window.recordWopProgressionEvent = async function (eventType, delta = 1) {
+                if (isOfflineGuest || !myEmail || isNetworkUnavailable()) {
+                    const st = loadOfflineProgression();
+                    const sXpMap = { task_truth: 15, task_dare: 25, wheel_spin: 8, chat_sent: 3, joker_used: 10, elimination_survived: 40, elimination_win: 75, leak_self: 5 };
+                    const invMap = { task_truth: 2, task_dare: 2, wheel_spin: 1, joker_used: 1, elimination_survived: 12, elimination_win: 25 };
+                    const updateList = (list) => {
+                        for (const ch of list || []) {
+                            const match = ch.event === eventType || (ch.event === "task_any" && (eventType === "task_truth" || eventType === "task_dare"));
+                            if (!match) continue;
+                            ch.progress = Math.min(ch.target, ch.mode === "max" ? Math.max(ch.progress, delta) : ch.progress + delta);
+                            ch.completed = ch.progress >= ch.target;
+                        }
+                    };
+                    updateList(st.challenges.daily);
+                    updateList(st.challenges.weekly);
+                    st.season.xp += (sXpMap[eventType] || 0);
+                    st.stats.investigatorPoints += (invMap[eventType] || 0);
+                    recomputeOfflineSeasonTier(st);
+                    saveOfflineProgression(st);
+                    window.__wopProgressionState = st;
+                    updateProgressionBadgesHUD();
+                    return;
+                }
+                try {
+                    const res = await fetch("/api/progression/event", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ event: eventType, delta })
+                    });
+                    if (res.ok) {
+                        window.__wopProgFetchedAt = 0;
+                        await refreshWopProgression(true);
+                    }
+                } catch (_) {}
+            };
+
+            window.recordWopEliminationResult = async function ({ won, leaked, survived, playersCount }) {
+                if (isOfflineGuest || !myEmail || isNetworkUnavailable()) {
+                    const st = loadOfflineProgression();
+                    const multi = (Number(playersCount) || 2) >= 2;
+                    st.stats.eliminationPlayed++;
+                    if (leaked) st.stats.leaksTriggered++;
+                    if (won && multi) {
+                        st.stats.eliminationWins++;
+                        st.stats.roundsSurvived++;
+                        st.stats.investigatorPoints += 25;
+                        st.season.xp += 100;
+                        userCoins += 35;
+                        userXP += 65;
+                    } else if (survived && !leaked && multi) {
+                        st.stats.roundsSurvived++;
+                        st.stats.investigatorPoints += 12;
+                        st.season.xp += 50;
+                        userCoins += 12;
+                        userXP += 25;
+                    }
+                    recomputeOfflineSeasonTier(st);
+                    saveOfflineProgression(st);
+                    window.__wopProgressionState = st;
+                    if (typeof updateHUD === "function") updateHUD();
+                    updateProgressionBadgesHUD();
+                    return { rewards: won ? { coins: 35, xp: 65, seasonXp: 100, investigatorPoints: 25 } : null };
+                }
+                try {
+                    const res = await fetch("/api/progression/elimination-result", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ won: !!won, leaked: !!leaked, survived: !!survived, playersCount: Number(playersCount) || 2 })
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.success) {
+                        applyUserSnapshotFromServer(data.user);
+                        await refreshWopProgression(true);
+                        return data;
+                    }
+                } catch (_) {}
+                return null;
+            };
+
+            function renderSeasonPassUI() {
+                const st = window.__wopProgressionState;
+                if (!st || !st.season) return;
+                const s = st.season;
+                const titleEl = document.getElementById("ui-season-title");
+                if (titleEl) titleEl.innerText = tr("🎫 Season Pass", "🎫 Season Pass", "🎫 Seizoenspas");
+                const nameEl = document.getElementById("season-hero-name");
+                if (nameEl) nameEl.innerText = `${s.icon || "🎫"} ${tr(s.titleDe, s.titleEn, s.titleNl)}`;
+                const cdEl = document.getElementById("season-hero-countdown");
+                if (cdEl) cdEl.innerText = `⏳ ${formatCountdownShort(s.endsAt)}`;
+                const tierEl = document.getElementById("season-hero-tier");
+                if (tierEl) tierEl.innerText = `${tr("Stufe", "Tier", "Niveau")} ${s.tier} / ${s.maxTier}`;
+                const xpEl = document.getElementById("season-hero-xp");
+                if (xpEl) xpEl.innerText = `${s.xp} / ${s.nextTierXp} S-XP`;
+                const fillEl = document.getElementById("season-xp-fill");
+                if (fillEl) {
+                    const span = Math.max(1, (s.nextTierXp || 1) - (s.prevTierXp || 0));
+                    const pct = s.tier >= s.maxTier ? 100 : Math.min(100, Math.max(0, Math.round(((s.xp - (s.prevTierXp || 0)) / span) * 100)));
+                    fillEl.style.width = `${pct}%`;
+                }
+                const passBtn = document.getElementById("season-tab-pass");
+                const histBtn = document.getElementById("season-tab-history");
+                if (passBtn) { passBtn.className = _seasonActiveTab === "pass" ? "btn-green" : "btn-blue"; passBtn.innerText = tr("🎁 Stufen", "🎁 Tiers", "🎁 Niveaus"); }
+                if (histBtn) { histBtn.className = _seasonActiveTab === "history" ? "btn-green" : "btn-blue"; histBtn.innerText = tr("📜 Historie", "📜 History", "📜 Geschiedenis"); }
+                const tiersList = document.getElementById("season-tiers-list");
+                const histList = document.getElementById("season-history-list");
+                if (tiersList) tiersList.classList.toggle("hidden", _seasonActiveTab !== "pass");
+                if (histList) histList.classList.toggle("hidden", _seasonActiveTab !== "history");
+                const closeBtn = document.getElementById("ui-season-close-btn");
+                if (closeBtn) closeBtn.innerText = tr("Schließen", "Close", "Sluiten");
+
+                if (tiersList && _seasonActiveTab === "pass") {
+                    const claimedSet = new Set(s.claimedTiers || []);
+                    tiersList.innerHTML = (s.tiers || []).map(t => {
+                        const unlocked = s.xp >= t.xp;
+                        const claimed = claimedSet.has(t.tier);
+                        const parts = [];
+                        if (t.coins) parts.push(`💰 +${t.coins}`);
+                        if (t.bonusXp) parts.push(`✨ +${t.bonusXp} XP`);
+                        if (t.jokerSkip) parts.push(`🃏 +${t.jokerSkip} Skip`);
+                        if (t.jokerForce) parts.push(`🚫 +${t.jokerForce} Force`);
+                        if (t.badge) parts.push(`🏅 ${escapeHtml(t.badge)}`);
+                        const actionHtml = claimed
+                            ? `<span class="prog-status-chip prog-status-chip--done">✅ ${tr("Erhalten", "Claimed", "Geclaimd")}</span>`
+                            : unlocked
+                            ? `<button type="button" class="btn-green prog-claim-btn" onclick="window.claimSeasonTier(${t.tier})">${tr("Abholen", "Claim", "Claimen")}</button>`
+                            : `<span class="prog-status-chip prog-status-chip--lock">🔒 ${t.xp} S-XP</span>`;
+                        return `<div class="season-tier-row ${unlocked ? "unlocked" : "locked"} ${claimed ? "claimed" : ""}">
+                            <div class="season-tier-num">${t.tier}</div>
+                            <div class="season-tier-body">
+                                <div class="season-tier-title">${tr("Stufe", "Tier", "Niveau")} ${t.tier}</div>
+                                <div class="season-tier-rewards">${parts.join(" · ")}</div>
+                            </div>
+                            <div class="season-tier-action">${actionHtml}</div>
+                        </div>`;
+                    }).join("");
+                }
+                if (histList && _seasonActiveTab === "history") {
+                    const hist = st.seasonHistory || [];
+                    if (!hist.length) {
+                        histList.innerHTML = `<div class="prog-empty">${tr("Noch keine abgeschlossenen Saisons. Bleib dran!", "No completed seasons yet. Keep playing!", "Nog geen voltooide seizoenen. Blijf spelen!")}</div>`;
+                    } else {
+                        histList.innerHTML = hist.map(h => `
+                            <div class="season-tier-row unlocked">
+                                <div class="season-tier-num">🏆</div>
+                                <div class="season-tier-body">
+                                    <div class="season-tier-title">${escapeHtml(h.seasonKey)} · ${tr("Stufe", "Tier", "Niveau")} ${h.maxTier}</div>
+                                    <div class="season-tier-rewards">${h.seasonXp} S-XP · 🏆 ${h.eliminationWins} · 🕵️ ${h.investigatorPoints}</div>
+                                </div>
+                            </div>`).join("");
+                    }
+                }
+            }
+
+            window.openSeasonPassModal = async function () {
+                document.getElementById("season-pass-modal")?.classList.remove("hidden");
+                await refreshWopProgression(true);
+                renderSeasonPassUI();
+            };
+            window.closeSeasonPassModal = function () {
+                document.getElementById("season-pass-modal")?.classList.add("hidden");
+            };
+            window.switchSeasonTab = function (tab) {
+                _seasonActiveTab = tab === "history" ? "history" : "pass";
+                renderSeasonPassUI();
+            };
+            window.claimSeasonTier = async function (tier) {
+                if (isOfflineGuest || !myEmail || isNetworkUnavailable()) {
+                    const st = loadOfflineProgression();
+                    const spec = (st.season.tiers || []).find(t => t.tier === tier);
+                    if (!spec || st.season.xp < spec.xp || (st.season.claimedTiers || []).includes(tier)) return;
+                    st.season.claimedTiers.push(tier);
+                    userCoins += spec.coins || 0;
+                    userXP += spec.bonusXp || 0;
+                    jokerSkipCount += spec.jokerSkip || 0;
+                    jokerForceCount += spec.jokerForce || 0;
+                    if (spec.badge && !unlockedBadges.includes(spec.badge)) unlockedBadges.push(spec.badge);
+                    saveOfflineProgression(st);
+                    window.__wopProgressionState = st;
+                    if (typeof updateHUD === "function") updateHUD();
+                    updateProgressionBadgesHUD();
+                    renderSeasonPassUI();
+                    return;
+                }
+                try {
+                    const res = await fetch("/api/progression/season/claim", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ tier })
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        alert(tr("Belohnung konnte nicht abgeholt werden.", "Could not claim reward.", "Kon beloning niet claimen."));
+                        return;
+                    }
+                    applyUserSnapshotFromServer(data.user);
+                    await refreshWopProgression(true);
+                    renderSeasonPassUI();
+                } catch (_) {}
+            };
+
+            function renderChallengesUI() {
+                const st = window.__wopProgressionState;
+                if (!st || !st.challenges) return;
+                const tEl = document.getElementById("ui-challenges-title");
+                if (tEl) tEl.innerText = tr("🎯 Tages- & Wochen-Challenges", "🎯 Daily & Weekly Challenges", "🎯 Dag- & Week-challenges");
+                const dEl = document.getElementById("ui-challenges-desc");
+                if (dEl) dEl.innerText = tr(
+                    "Schließe Aufgaben ab für Extra-XP, Coins, Season-XP und temporäre Badges!",
+                    "Complete tasks for extra XP, coins, season XP, and temporary badges!",
+                    "Voltooi opdrachten voor extra XP, munten, seizoens-XP en tijdelijke badges!"
+                );
+                const dBtn = document.getElementById("ch-tab-daily");
+                const wBtn = document.getElementById("ch-tab-weekly");
+                if (dBtn) { dBtn.className = _challengesActiveTab === "daily" ? "btn-green" : "btn-blue"; dBtn.innerText = tr("☀️ Täglich", "☀️ Daily", "☀️ Dagelijks"); }
+                if (wBtn) { wBtn.className = _challengesActiveTab === "weekly" ? "btn-green" : "btn-blue"; wBtn.innerText = tr("📅 Wöchentlich", "📅 Weekly", "📅 Wekelijks"); }
+                const closeBtn = document.getElementById("ui-challenges-close-btn");
+                if (closeBtn) closeBtn.innerText = tr("Schließen", "Close", "Sluiten");
+
+                const items = _challengesActiveTab === "weekly" ? (st.challenges.weekly || []) : (st.challenges.daily || []);
+                const cdEl = document.getElementById("challenges-countdown");
+                if (cdEl && items[0]) {
+                    cdEl.innerText = `${tr("Neuer Reset in", "Resets in", "Reset over")}: ${formatCountdownShort(items[0].expiresAt)}`;
+                }
+                const list = document.getElementById("challenges-list");
+                if (list) {
+                    list.innerHTML = items.map(ch => {
+                        const pct = Math.min(100, Math.round(((ch.progress || 0) / Math.max(1, ch.target || 1)) * 100));
+                        const tb = ch.tempBadge ? `<span class="ch-temp-pill">${escapeHtml(ch.tempBadge.icon || "🏅")} ${escapeHtml(tr(ch.tempBadge.labelDe, ch.tempBadge.labelEn, ch.tempBadge.labelNl))}</span>` : "";
+                        const actionHtml = ch.claimed
+                            ? `<span class="prog-status-chip prog-status-chip--done">✅ ${tr("Erhalten", "Claimed", "Geclaimd")}</span>`
+                            : ch.completed
+                            ? `<button type="button" class="btn-green prog-claim-btn" onclick="window.claimWopChallenge('${ch.scope}','${ch.id}')">${tr("Abholen", "Claim", "Claimen")}</button>`
+                            : `<span class="prog-status-chip">${ch.progress} / ${ch.target}</span>`;
+                        return `<div class="challenge-card ${ch.completed ? "done" : ""} ${ch.claimed ? "claimed" : ""}">
+                            <div class="challenge-top">
+                                <div class="challenge-title">${escapeHtml(tr(ch.titleDe, ch.titleEn, ch.titleNl))}</div>
+                                <div>${actionHtml}</div>
+                            </div>
+                            <div class="prog-bar-track"><div class="prog-bar-fill ${ch.completed ? "prog-bar-fill--done" : ""}" style="width:${pct}%;"></div></div>
+                            <div class="challenge-rewards">✨ +${ch.xpReward} XP · 💰 +${ch.coinReward} · 🎫 +${ch.seasonXpReward} S-XP · 🕵️ +${ch.investigatorReward} ${tb}</div>
+                        </div>`;
+                    }).join("");
+                }
+                const tbTitle = document.getElementById("ui-ch-temp-badges-title");
+                if (tbTitle) tbTitle.innerText = tr("⏳ Deine aktiven Temp-Badges", "⏳ Your Active Temp Badges", "⏳ Jouw actieve temp-badges");
+                renderTempBadgeStrip("challenges-temp-badges-wrap", "challenges-temp-badges-list", st.tempBadges || []);
+            }
+
+            window.openChallengesModal = async function () {
+                document.getElementById("challenges-modal")?.classList.remove("hidden");
+                await refreshWopProgression(true);
+                renderChallengesUI();
+            };
+            window.closeChallengesModal = function () {
+                document.getElementById("challenges-modal")?.classList.add("hidden");
+            };
+            window.switchChallengesTab = function (tab) {
+                _challengesActiveTab = tab === "weekly" ? "weekly" : "daily";
+                renderChallengesUI();
+            };
+            window.claimWopChallenge = async function (scope, challengeId) {
+                if (isOfflineGuest || !myEmail || isNetworkUnavailable()) {
+                    const st = loadOfflineProgression();
+                    const bucket = scope === "weekly" ? st.challenges.weekly : st.challenges.daily;
+                    const ch = (bucket || []).find(c => c.id === challengeId);
+                    if (!ch || !ch.completed || ch.claimed) return;
+                    ch.claimed = true;
+                    userCoins += ch.coinReward || 0;
+                    userXP += ch.xpReward || 0;
+                    st.season.xp += ch.seasonXpReward || 0;
+                    st.stats.investigatorPoints += ch.investigatorReward || 0;
+                    st.stats.challengesCompleted++;
+                    if (ch.tempBadge) {
+                        const expIso = new Date(Date.now() + (ch.tempBadge.ttlHours || 24) * 3600000).toISOString();
+                        st.tempBadges = (st.tempBadges || []).filter(b => b.id !== ch.tempBadge.id);
+                        st.tempBadges.push({ ...ch.tempBadge, expiresAt: expIso });
+                    }
+                    recomputeOfflineSeasonTier(st);
+                    saveOfflineProgression(st);
+                    window.__wopProgressionState = st;
+                    if (typeof updateHUD === "function") updateHUD();
+                    updateProgressionBadgesHUD();
+                    renderChallengesUI();
+                    return;
+                }
+                try {
+                    const res = await fetch("/api/progression/challenge/claim", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ scope, challengeId })
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        alert(tr("Challenge konnte nicht abgeholt werden.", "Could not claim challenge.", "Kon challenge niet claimen."));
+                        return;
+                    }
+                    applyUserSnapshotFromServer(data.user);
+                    await refreshWopProgression(true);
+                    renderChallengesUI();
+                    if (typeof showAppNotification === "function" && data.reward) {
+                        const badgeTxt = data.reward.tempBadge ? ` · ${data.reward.tempBadge.icon} ${tr(data.reward.tempBadge.labelDe, data.reward.tempBadge.labelEn, data.reward.tempBadge.labelNl)}` : "";
+                        showAppNotification(tr("Challenge abgeschlossen!", "Challenge Claimed!", "Challenge geclaimd!"), `+${data.reward.coins} Coins · +${data.reward.xp} XP${badgeTxt}`);
+                    }
+                } catch (_) {}
+            };
+
+            window.onEliminationModeToggle = function (checked) {
+                window.eliminationMode = !!checked;
+                syncEliminationModeUI();
+            };
+
+            window.hostToggleEliminationMode = function (checked) {
+                if (!isHost && !isOfflineLocalMode) return;
+                window.eliminationMode = !!checked;
+                syncEliminationModeUI();
+                if (!isOfflineLocalMode && activeLobbyCode) {
+                    sendData({ type: "SET_ELIMINATION_MODE", enabled: window.eliminationMode });
+                    scheduleSaveGameState();
+                }
+            };
+
+            window.syncEliminationModeUI = function () {
+                const enabled = !!window.eliminationMode;
+                const setupCb = document.getElementById("elimination-mode-cb");
+                if (setupCb && setupCb.checked !== enabled) setupCb.checked = enabled;
+                const waitCb = document.getElementById("lobby-wait-elim-cb");
+                if (waitCb && waitCb.checked !== enabled) waitCb.checked = enabled;
+                const waitWrap = document.getElementById("lobby-wait-elim-wrap");
+                if (waitWrap) waitWrap.classList.toggle("hidden", !(isHost || isOfflineLocalMode));
+                const badge = document.getElementById("lobby-elim-badge");
+                if (badge) {
+                    badge.classList.toggle("hidden", !enabled);
+                    badge.innerText = tr("☠️ Ausscheidungs-Modus aktiv", "☠️ Elimination Mode active", "☠️ Eliminatiemodus actief");
+                }
+                const setupLbl = document.getElementById("ui-elim-mode-label");
+                if (setupLbl) setupLbl.innerText = tr("☠️ Ausscheidungs-Modus (Letzte Person ohne Leak gewinnt!)", "☠️ Elimination Mode (Last non-leaked player wins!)", "☠️ Eliminatiemodus (Laatste speler zonder lek wint!)");
+                const waitLbl = document.getElementById("ui-wait-elim-label");
+                if (waitLbl) waitLbl.innerText = tr("☠️ Ausscheidungs-Modus (Last One Standing)", "☠️ Elimination Mode (Last One Standing)", "☠️ Eliminatiemodus (Last One Standing)");
+                const selfBtn = document.getElementById("ui-leak-self-btn");
+                if (selfBtn) {
+                    const me = (players || []).find(p => namesEqual(p, myName));
+                    selfBtn.classList.toggle("hidden", !gameStarted || isSpectator || (me && me.eliminated));
+                    selfBtn.innerText = tr("🙋 Ich bin raus (Leak)", "🙋 I'm out (Leak)", "🙋 Ik lig eruit (Lek)");
+                }
+                const bar = document.getElementById("elimination-survivor-bar");
+                if (bar) {
+                    const active = (players || []).filter(p => !p.eliminated && !p.isSpectator).length;
+                    const out = (players || []).filter(p => p.eliminated && !p.isSpectator).length;
+                    const show = gameStarted && (enabled || out > 0);
+                    bar.classList.toggle("hidden", !show);
+                    const txt = document.getElementById("elim-survivor-text");
+                    const outEl = document.getElementById("elim-survivor-out");
+                    if (txt) txt.innerText = tr(`Ausscheidung: ${active} übrig`, `Elimination: ${active} left`, `Eliminatie: ${active} over`);
+                    if (outEl) outEl.innerText = tr(`${out} raus`, `${out} out`, `${out} eruit`);
+                }
+                const sLbl = document.getElementById("ui-btn-season-label");
+                if (sLbl) sLbl.innerText = tr("Season Pass", "Season Pass", "Seizoenspas");
+                const cLbl = document.getElementById("ui-btn-challenges-label");
+                if (cLbl) cLbl.innerText = tr("Challenges", "Challenges", "Challenges");
+                const dLbBtn = document.getElementById("lb-metric-detective");
+                if (dLbBtn) dLbBtn.innerText = tr("🕵️ Ermittler", "🕵️ Detective", "🕵️ Speurder");
+            };
+
+            window.triggerSelfLeak = async function () {
+                if (!gameStarted || isSpectator) return;
+                const me = (players || []).find(p => namesEqual(p, myName));
+                if (!me || me.eliminated) return;
+                const ok = await customConfirm(tr(
+                    "Bist du sicher, dass du geleakt / aufgegeben hast und ausscheidest?",
+                    "Are you sure you leaked / gave up and want to be eliminated?",
+                    "Weet je zeker dat je hebt gelekt / opgegeven en eruit wilt?"
+                ));
+                if (!ok) return;
+                me.eliminated = true;
+                const myDisp = getUserDisplayName(me);
+                gameStreak = 0;
+                try { await saveUserDataToCloud(); } catch (_) {}
+                updateHUD();
+                updateProfileModal();
+                updatePlayerList();
+                if (isHost) {
+                    sendData({ type: "ELIMINATE", players: serializePlayersForSync(), eliminatedName: myDisp, eliminationReason: "leak", byRole: myRole || "user" });
+                    scheduleSaveGameState();
+                } else {
+                    applyEliminationSideEffects(myDisp, { reason: "leak", byRole: myRole || "user" });
+                    sendData({ type: "ELIMINATE", players: serializePlayersForSync(), eliminatedName: myDisp, eliminationReason: "leak", byRole: myRole || "user" });
+                }
+            };
+
+            window.handleEliminationWinnerEvent = async function (data) {
+                const winnerName = String((data && data.winnerName) || "—");
+                const playersCount = Math.max(2, Number(data && data.playersCount) || 2);
+                const iWon = namesEqual(winnerName, myName) || (data && data.winnerEmail && myEmail && String(data.winnerEmail).toLowerCase() === String(myEmail).toLowerCase());
+                let rewardRes = null;
+                if (iWon) {
+                    rewardRes = await window.recordWopEliminationResult({ won: true, leaked: false, survived: true, playersCount });
+                } else {
+                    const me = (players || []).find(p => namesEqual(p, myName));
+                    if (me && !me.eliminated && !me.isSpectator) {
+                        rewardRes = await window.recordWopEliminationResult({ won: false, leaked: false, survived: true, playersCount });
+                    }
+                }
+                const titleEl = document.getElementById("ui-elim-win-title");
+                const nameEl = document.getElementById("elim-winner-name");
+                const subEl = document.getElementById("elim-winner-sub");
+                const rewEl = document.getElementById("elim-winner-rewards");
+                if (titleEl) titleEl.innerText = tr("Last One Standing!", "Last One Standing!", "Last One Standing!");
+                if (nameEl) nameEl.innerText = winnerName;
+                if (subEl) subEl.innerText = tr(
+                    `hat alle ${Math.max(1, playersCount - 1)} Mitspieler überlebt, ohne zu leaken!`,
+                    `outlasted all ${Math.max(1, playersCount - 1)} other players without leaking!`,
+                    `heeft alle ${Math.max(1, playersCount - 1)} andere spelers overleefd zonder te lekken!`
+                );
+                if (rewEl) {
+                    if (rewardRes && rewardRes.rewards && rewardRes.rewards.coins > 0) {
+                        const r = rewardRes.rewards;
+                        rewEl.innerHTML = `<span class="elim-rew-pill">💰 +${r.coins} Coins</span><span class="elim-rew-pill">✨ +${r.xp} XP</span><span class="elim-rew-pill">🎫 +${r.seasonXp} S-XP</span><span class="elim-rew-pill">🕵️ +${r.investigatorPoints} ${tr("Pkt.", "pts", "ptn.")}</span>`;
+                    } else {
+                        rewEl.innerHTML = `<span class="elim-rew-pill">🏆 ${tr("Sieger-Bonus vergeben", "Winner bonus awarded", "Winnaarsbonus toegekend")}</span>`;
+                    }
+                }
+                const cBtn = document.getElementById("ui-elim-win-continue-btn");
+                const lBtn = document.getElementById("ui-elim-win-lobby-btn");
+                if (cBtn) cBtn.innerText = tr("Weiter spielen", "Keep playing", "Verder spelen");
+                if (lBtn) lBtn.innerText = tr("Zur Lobby", "Back to Lobby", "Naar Lobby");
+                appendChat("System", `👑 ${winnerName} — ${tr("Last One Standing! Sieger der Ausscheidungsrunde!", "Last One Standing! Winner of the elimination round!", "Last One Standing! Winnaar van de eliminatieronde!")}`);
+                document.getElementById("elimination-winner-modal")?.classList.remove("hidden");
+            };
+
+            window.closeEliminationWinnerModal = function () {
+                document.getElementById("elimination-winner-modal")?.classList.add("hidden");
+            };
+            window.eliminationWinnerBackToLobby = function () {
+                window.closeEliminationWinnerModal();
+                if (typeof endRoundToLobby === "function" && (isHost || isOfflineLocalMode)) {
+                    endRoundToLobby(tr("Ausscheidungsrunde beendet!", "Elimination round finished!", "Eliminatieronde afgelopen!"));
+                }
+            };
+
+            // Keep labels synced when language changes
+            const _origChangeLang = window.changeLanguage;
+            if (typeof _origChangeLang === "function") {
+                window.changeLanguage = function () {
+                    const r = _origChangeLang.apply(this, arguments);
+                    try { syncEliminationModeUI(); fillProgressionProfileStats(); } catch (_) {}
+                    return r;
+                };
+            }
+            const _origChangeLangApp = window.changeLanguageFromApp;
+            if (typeof _origChangeLangApp === "function") {
+                window.changeLanguageFromApp = function () {
+                    const r = _origChangeLangApp.apply(this, arguments);
+                    try { syncEliminationModeUI(); fillProgressionProfileStats(); } catch (_) {}
+                    return r;
+                };
+            }
+
+            setTimeout(() => {
+                try { syncEliminationModeUI(); } catch (_) {}
+                try { refreshWopProgression(true); } catch (_) {}
+            }, 900);
+            setInterval(() => {
+                try {
+                    if (myEmail || isOfflineGuest) refreshWopProgression(false);
+                } catch (_) {}
+            }, 60000);
+        })();
 
 

@@ -4,6 +4,22 @@ import { fileURLToPath } from 'url';
 import crypto from 'crypto';
 import dotenv from 'dotenv';
 import webpush from 'web-push';
+import {
+    getBerlinDayKey,
+    getBerlinWeekKey,
+    getBerlinSeasonKey,
+    getDayEndIso,
+    getWeekEndIso,
+    getSeasonInfo,
+    getSeasonTiers,
+    computeSeasonTier,
+    getDailyChallengesForKey,
+    getWeeklyChallengesForKey,
+    ACHIEVEMENT_REWARDS,
+    parseJsonArray,
+    parseJsonObject,
+    filterActiveTempBadges
+} from './lib/progression.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -244,6 +260,18 @@ export async function initializeDatabase() {
             resetCode TEXT DEFAULT '',
             resetExpires TEXT DEFAULT '',
             resetAttempts INTEGER DEFAULT 0,
+            eliminationWins INTEGER DEFAULT 0,
+            eliminationPlayed INTEGER DEFAULT 0,
+            leaksTriggered INTEGER DEFAULT 0,
+            investigatorPoints INTEGER DEFAULT 0,
+            roundsSurvived INTEGER DEFAULT 0,
+            challengesCompleted INTEGER DEFAULT 0,
+            seasonKey TEXT DEFAULT '',
+            seasonXp INTEGER DEFAULT 0,
+            seasonClaimedTiers TEXT DEFAULT '[]',
+            challengeProgress TEXT DEFAULT '{}',
+            tempBadges TEXT DEFAULT '[]',
+            claimedAchievements TEXT DEFAULT '[]',
             lastActive DATETIME DEFAULT CURRENT_TIMESTAMP,
             createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
             updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -424,12 +452,24 @@ export async function initializeDatabase() {
             updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP
         );
 
+        CREATE TABLE IF NOT EXISTS season_history (
+            email TEXT NOT NULL,
+            seasonKey TEXT NOT NULL,
+            seasonXp INTEGER DEFAULT 0,
+            maxTier INTEGER DEFAULT 0,
+            eliminationWins INTEGER DEFAULT 0,
+            investigatorPoints INTEGER DEFAULT 0,
+            finishedAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (email, seasonKey)
+        );
+
         CREATE INDEX IF NOT EXISTS idx_users_name_lower ON users(LOWER(name));
         CREATE INDEX IF NOT EXISTS idx_dm_pair ON direct_messages(fromEmail, toEmail);
         CREATE INDEX IF NOT EXISTS idx_ip_history_email ON user_ip_history(email, seenAt);
         CREATE INDEX IF NOT EXISTS idx_ip_history_ip ON user_ip_history(ip, seenAt);
         CREATE INDEX IF NOT EXISTS idx_period_stats_email ON user_period_stats(email, periodType, periodKey);
         CREATE INDEX IF NOT EXISTS idx_custom_stickers_slot ON custom_stickers(slot);
+        CREATE INDEX IF NOT EXISTS idx_season_history_email ON season_history(email, seasonKey);
     `);
 
     // Schema-Migrationen für bestehende ältere wop.sqlite-Datenbanken
@@ -459,6 +499,18 @@ export async function initializeDatabase() {
         ['lastYearlyRecapSeen', "TEXT DEFAULT ''"],
         ['privacyPolicyVersion', "TEXT DEFAULT ''"],
         ['privacyPolicyAcceptedAt', "TEXT DEFAULT ''"],
+        ['eliminationWins', 'INTEGER DEFAULT 0'],
+        ['eliminationPlayed', 'INTEGER DEFAULT 0'],
+        ['leaksTriggered', 'INTEGER DEFAULT 0'],
+        ['investigatorPoints', 'INTEGER DEFAULT 0'],
+        ['roundsSurvived', 'INTEGER DEFAULT 0'],
+        ['challengesCompleted', 'INTEGER DEFAULT 0'],
+        ['seasonKey', "TEXT DEFAULT ''"],
+        ['seasonXp', 'INTEGER DEFAULT 0'],
+        ['seasonClaimedTiers', "TEXT DEFAULT '[]'"],
+        ['challengeProgress', "TEXT DEFAULT '{}'"],
+        ['tempBadges', "TEXT DEFAULT '[]'"],
+        ['claimedAchievements', "TEXT DEFAULT '[]'"],
         ['lastActive', 'DATETIME DEFAULT CURRENT_TIMESTAMP']
     ]);
 
@@ -984,8 +1036,12 @@ export async function getAllUsers() {
 
 export async function getLeaderboardUsers() {
     const rows = await dbAll(
-        'SELECT email, name, xp, coins, monthlyCoins, monthlyCoinsMonth, bestMonthlyCoins, bestMonthlyMonth, streak, accessory, avatarEmote FROM users'
+        `SELECT email, name, xp, coins, monthlyCoins, monthlyCoinsMonth, bestMonthlyCoins, bestMonthlyMonth,
+                streak, accessory, avatarEmote, eliminationWins, eliminationPlayed, leaksTriggered,
+                investigatorPoints, roundsSurvived, challengesCompleted, seasonKey, seasonXp, tempBadges
+         FROM users`
     );
+    const nowMs = Date.now();
     return rows.map(r => ({
         email: r.email,
         name: r.name,
@@ -997,7 +1053,16 @@ export async function getLeaderboardUsers() {
         bestMonthlyMonth: r.bestMonthlyMonth || '',
         streak: Number(r.streak) || 0,
         accessory: r.accessory || '',
-        avatarEmote: r.avatarEmote || '😊'
+        avatarEmote: r.avatarEmote || '😊',
+        eliminationWins: Number(r.eliminationWins) || 0,
+        eliminationPlayed: Number(r.eliminationPlayed) || 0,
+        leaksTriggered: Number(r.leaksTriggered) || 0,
+        investigatorPoints: Number(r.investigatorPoints) || 0,
+        roundsSurvived: Number(r.roundsSurvived) || 0,
+        challengesCompleted: Number(r.challengesCompleted) || 0,
+        seasonKey: r.seasonKey || '',
+        seasonXp: Number(r.seasonXp) || 0,
+        tempBadges: filterActiveTempBadges(r.tempBadges, nowMs)
     }));
 }
 
@@ -1620,16 +1685,6 @@ export async function sendWebPushNotification(email, payload) {
 // Utility Functions
 // ==============================================================================
 
-function parseJsonArray(val) {
-    if (!val) return [];
-    try {
-        const parsed = JSON.parse(val);
-        return Array.isArray(parsed) ? parsed : [];
-    } catch {
-        return [];
-    }
-}
-
 function safeJsonParse(val, fallback = {}) {
     if (!val) return fallback;
     try {
@@ -1967,11 +2022,12 @@ export async function listUserReports(status = 'open') {
 
 export async function resolveUserReport(id, resolvedBy, status = 'resolved') {
     const now = new Date().toISOString();
+    const report = await dbGet('SELECT * FROM user_reports WHERE id = ?', [Number(id)]);
     await dbRun(
         'UPDATE user_reports SET status = ?, resolvedAt = ?, resolvedBy = ? WHERE id = ?',
         [status, now, String(resolvedBy || '').toLowerCase(), Number(id)]
     );
-    return true;
+    return report || null;
 }
 
 // --- Ban appeals ---
@@ -3113,5 +3169,549 @@ export async function deleteCustomStickerBySlot(slot) {
     await dbRun('DELETE FROM custom_stickers WHERE slot = ?', [slotNum]);
     return { ok: true, deleted: existing };
 }
+
+// ==============================================================================
+// PROGRESSION: SEASON PASS, CHALLENGES, TEMP BADGES, ELIMINATION & INVESTIGATOR
+// ==============================================================================
+
+function levelFromXpServer(xp) {
+    const safe = Math.max(0, Number(xp) || 0);
+    return Math.max(1, Math.floor(Math.sqrt(safe / 100)) + 1);
+}
+
+function normalizeChallengeStore(raw, dayKey, weekKey) {
+    const obj = parseJsonObject(raw);
+    const daily = (obj.daily && obj.daily.key === dayKey)
+        ? { key: dayKey, progress: { ...(obj.daily.progress || {}) }, claimed: Array.isArray(obj.daily.claimed) ? [...obj.daily.claimed] : [] }
+        : { key: dayKey, progress: {}, claimed: [] };
+    const weekly = (obj.weekly && obj.weekly.key === weekKey)
+        ? { key: weekKey, progress: { ...(obj.weekly.progress || {}) }, claimed: Array.isArray(obj.weekly.claimed) ? [...obj.weekly.claimed] : [] }
+        : { key: weekKey, progress: {}, claimed: [] };
+    return { daily, weekly };
+}
+
+async function ensureSeasonRollover(row) {
+    const activeSeasonKey = getBerlinSeasonKey();
+    if (!row) return { seasonKey: activeSeasonKey, seasonXp: 0, seasonClaimedTiers: [] };
+    const userSeasonKey = String(row.seasonKey || '').trim();
+    const userSeasonXp = Math.max(0, Number(row.seasonXp) || 0);
+    const claimed = parseJsonArray(row.seasonClaimedTiers).map(Number).filter(n => Number.isFinite(n) && n >= 1);
+
+    if (userSeasonKey && userSeasonKey !== activeSeasonKey) {
+        if (userSeasonXp > 0) {
+            const tierInfo = computeSeasonTier(userSeasonXp, userSeasonKey);
+            await dbRun(
+                `INSERT OR REPLACE INTO season_history
+                 (email, seasonKey, seasonXp, maxTier, eliminationWins, investigatorPoints, finishedAt)
+                 VALUES (?, ?, ?, ?, ?, ?, ?)`,
+                [
+                    row.email,
+                    userSeasonKey,
+                    userSeasonXp,
+                    tierInfo.tier,
+                    Math.max(0, Number(row.eliminationWins) || 0),
+                    Math.max(0, Number(row.investigatorPoints) || 0),
+                    new Date().toISOString()
+                ]
+            );
+        }
+        await dbRun(
+            'UPDATE users SET seasonKey = ?, seasonXp = 0, seasonClaimedTiers = ?, updatedAt = ? WHERE email = ?',
+            [activeSeasonKey, '[]', new Date().toISOString(), row.email]
+        );
+        return { seasonKey: activeSeasonKey, seasonXp: 0, seasonClaimedTiers: [] };
+    }
+    if (!userSeasonKey) {
+        await dbRun(
+            'UPDATE users SET seasonKey = ?, updatedAt = ? WHERE email = ?',
+            [activeSeasonKey, new Date().toISOString(), row.email]
+        );
+    }
+    return { seasonKey: activeSeasonKey, seasonXp: userSeasonXp, seasonClaimedTiers: claimed };
+}
+
+function addMonthsCoinsHelper(row, coinGain) {
+    const gain = Math.max(0, Math.floor(Number(coinGain) || 0));
+    const nowMonth = getBerlinSeasonKey();
+    const curMonth = String(row.monthlyCoinsMonth || '');
+    const baseMonthly = curMonth === nowMonth ? (Number(row.monthlyCoins) || 0) : 0;
+    const nextMonthly = baseMonthly + gain;
+    const prevBest = Number(row.bestMonthlyCoins) || 0;
+    const bestMonthly = Math.max(prevBest, nextMonthly);
+    const bestMonth = nextMonthly >= prevBest ? nowMonth : (row.bestMonthlyMonth || nowMonth);
+    return { monthlyCoins: nextMonthly, monthlyCoinsMonth: nowMonth, bestMonthlyCoins: bestMonthly, bestMonthlyMonth: bestMonth };
+}
+
+export async function getUserProgressionState(email) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return { ok: false, error: 'invalid_email' };
+    const row = await dbGet('SELECT * FROM users WHERE email = ?', [cleanEmail]);
+    if (!row) return { ok: false, error: 'not_found' };
+
+    const seasonRoll = await ensureSeasonRollover(row);
+    const seasonInfo = getSeasonInfo(seasonRoll.seasonKey);
+    const tierInfo = computeSeasonTier(seasonRoll.seasonXp, seasonRoll.seasonKey);
+    const dayKey = getBerlinDayKey();
+    const weekKey = getBerlinWeekKey();
+    const chStore = normalizeChallengeStore(row.challengeProgress, dayKey, weekKey);
+    const activeTempBadges = filterActiveTempBadges(row.tempBadges);
+    const claimedAchievements = parseJsonArray(row.claimedAchievements).map(String);
+
+    const buildChallengeView = (defs, bucket, scope, expiresAt) => defs.map(def => {
+        const prog = Math.min(def.target, Math.max(0, Number(bucket.progress[def.id]) || 0));
+        const claimed = bucket.claimed.includes(def.id);
+        return {
+            ...def,
+            scope,
+            progress: prog,
+            completed: prog >= def.target,
+            claimed,
+            expiresAt
+        };
+    });
+
+    const daily = buildChallengeView(getDailyChallengesForKey(dayKey), chStore.daily, 'daily', getDayEndIso());
+    const weekly = buildChallengeView(getWeeklyChallengesForKey(weekKey), chStore.weekly, 'weekly', getWeekEndIso());
+    const history = await dbAll(
+        'SELECT seasonKey, seasonXp, maxTier, eliminationWins, investigatorPoints, finishedAt FROM season_history WHERE email = ? ORDER BY seasonKey DESC LIMIT 12',
+        [cleanEmail]
+    );
+
+    const rawTemp = parseJsonArray(row.tempBadges);
+    if (rawTemp.length !== activeTempBadges.length) {
+        await dbRun('UPDATE users SET tempBadges = ? WHERE email = ?', [JSON.stringify(activeTempBadges), cleanEmail]);
+    }
+
+    return {
+        ok: true,
+        stats: {
+            eliminationWins: Math.max(0, Number(row.eliminationWins) || 0),
+            eliminationPlayed: Math.max(0, Number(row.eliminationPlayed) || 0),
+            leaksTriggered: Math.max(0, Number(row.leaksTriggered) || 0),
+            investigatorPoints: Math.max(0, Number(row.investigatorPoints) || 0),
+            roundsSurvived: Math.max(0, Number(row.roundsSurvived) || 0),
+            challengesCompleted: Math.max(0, Number(row.challengesCompleted) || 0)
+        },
+        season: {
+            ...seasonInfo,
+            xp: tierInfo.xp,
+            tier: tierInfo.tier,
+            prevTierXp: tierInfo.prevTierXp,
+            nextTierXp: tierInfo.nextTierXp,
+            claimedTiers: seasonRoll.seasonClaimedTiers
+        },
+        challenges: {
+            dayKey,
+            weekKey,
+            daily,
+            weekly
+        },
+        tempBadges: activeTempBadges,
+        claimedAchievements,
+        seasonHistory: history || [],
+        achievementRewards: Object.fromEntries(
+            Object.entries(ACHIEVEMENT_REWARDS).map(([k, v]) => [k, { coins: v.coins, xp: v.xp, seasonXp: v.seasonXp }])
+        )
+    };
+}
+
+function advanceChallengesForEvent(chStore, dayKey, weekKey, eventType, delta = 1) {
+    const safeDelta = Math.max(0, Math.min(20, Math.floor(Number(delta) || 0)));
+    const updateBucket = (defs, bucket) => {
+        for (const def of defs) {
+            const matches = def.event === eventType
+                || (def.event === 'task_any' && (eventType === 'task_truth' || eventType === 'task_dare'));
+            if (!matches) continue;
+            const prev = Math.max(0, Number(bucket.progress[def.id]) || 0);
+            const next = def.mode === 'max'
+                ? Math.max(prev, safeDelta)
+                : prev + safeDelta;
+            bucket.progress[def.id] = Math.min(def.target, next);
+        }
+    };
+    updateBucket(getDailyChallengesForKey(dayKey), chStore.daily);
+    updateBucket(getWeeklyChallengesForKey(weekKey), chStore.weekly);
+    return chStore;
+}
+
+const PROGRESSION_EVENT_SEASON_XP = {
+    task_truth: 15,
+    task_dare: 25,
+    wheel_spin: 8,
+    chat_sent: 3,
+    joker_used: 10,
+    elimination_survived: 40,
+    elimination_win: 75,
+    leak_self: 5,
+    report_verified: 35,
+    streak_hit: 0,
+    daily_claimed: 0
+};
+
+const PROGRESSION_EVENT_INVESTIGATOR = {
+    task_truth: 2,
+    task_dare: 2,
+    wheel_spin: 1,
+    chat_sent: 0,
+    joker_used: 1,
+    elimination_survived: 12,
+    elimination_win: 25,
+    leak_self: 0,
+    report_verified: 15,
+    streak_hit: 0,
+    daily_claimed: 0
+};
+
+export async function recordProgressionEvent(email, eventType, delta = 1) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const ev = String(eventType || '').trim();
+    if (!cleanEmail || !Object.prototype.hasOwnProperty.call(PROGRESSION_EVENT_SEASON_XP, ev)) {
+        return { ok: false, error: 'invalid_event' };
+    }
+    const row = await dbGet('SELECT * FROM users WHERE email = ?', [cleanEmail]);
+    if (!row) return { ok: false, error: 'not_found' };
+
+    const seasonRoll = await ensureSeasonRollover(row);
+    const dayKey = getBerlinDayKey();
+    const weekKey = getBerlinWeekKey();
+    const chStore = normalizeChallengeStore(row.challengeProgress, dayKey, weekKey);
+    const safeDelta = ev === 'streak_hit'
+        ? Math.max(0, Math.min(1000, Math.floor(Number(delta) || 0)))
+        : Math.max(1, Math.min(5, Math.floor(Number(delta) || 1)));
+
+    advanceChallengesForEvent(chStore, dayKey, weekKey, ev, safeDelta);
+
+    const seasonXpGain = (PROGRESSION_EVENT_SEASON_XP[ev] || 0) * (ev === 'streak_hit' ? 0 : safeDelta);
+    const invGain = (PROGRESSION_EVENT_INVESTIGATOR[ev] || 0) * (ev === 'streak_hit' ? 0 : safeDelta);
+    const nextSeasonXp = seasonRoll.seasonXp + seasonXpGain;
+    const nextInv = Math.max(0, Number(row.investigatorPoints) || 0) + invGain;
+
+    await dbRun(
+        `UPDATE users SET seasonKey = ?, seasonXp = ?, investigatorPoints = ?, challengeProgress = ?, updatedAt = ? WHERE email = ?`,
+        [seasonRoll.seasonKey, nextSeasonXp, nextInv, JSON.stringify(chStore), new Date().toISOString(), cleanEmail]
+    );
+    return {
+        ok: true,
+        event: ev,
+        seasonXpGain,
+        investigatorGain: invGain,
+        seasonXp: nextSeasonXp,
+        investigatorPoints: nextInv,
+        tier: computeSeasonTier(nextSeasonXp, seasonRoll.seasonKey).tier
+    };
+}
+
+export async function recordEliminationRoundResult(email, { won = false, leaked = false, survived = false, playersCount = 2 } = {}) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return { ok: false, error: 'invalid_email' };
+    const row = await dbGet('SELECT * FROM users WHERE email = ?', [cleanEmail]);
+    if (!row) return { ok: false, error: 'not_found' };
+
+    const seasonRoll = await ensureSeasonRollover(row);
+    const dayKey = getBerlinDayKey();
+    const weekKey = getBerlinWeekKey();
+    const chStore = normalizeChallengeStore(row.challengeProgress, dayKey, weekKey);
+    const pCount = Math.max(1, Math.min(30, Math.floor(Number(playersCount) || 2)));
+    const legitMulti = pCount >= 2;
+
+    const elimWinsAdd = (won && legitMulti) ? 1 : 0;
+    const leaksAdd = leaked ? 1 : 0;
+    const survivedAdd = ((survived || won) && !leaked && legitMulti) ? 1 : 0;
+    let coinBonus = 0;
+    let xpBonus = 0;
+    let seasonXpBonus = 15;
+    let invBonus = 0;
+
+    if (elimWinsAdd) {
+        coinBonus = 30 + Math.min(50, (pCount - 2) * 8);
+        xpBonus = 60 + Math.min(100, (pCount - 2) * 15);
+        seasonXpBonus = 100 + Math.min(80, (pCount - 2) * 12);
+        invBonus = 25 + Math.min(30, (pCount - 2) * 5);
+        advanceChallengesForEvent(chStore, dayKey, weekKey, 'elimination_win', 1);
+        advanceChallengesForEvent(chStore, dayKey, weekKey, 'elimination_survived', 1);
+    } else if (survivedAdd) {
+        coinBonus = 12;
+        xpBonus = 25;
+        seasonXpBonus = 50;
+        invBonus = 12;
+        advanceChallengesForEvent(chStore, dayKey, weekKey, 'elimination_survived', 1);
+    }
+
+    const badges = parseJsonArray(row.badges);
+    const nextWins = Math.max(0, Number(row.eliminationWins) || 0) + elimWinsAdd;
+    const nextSurvived = Math.max(0, Number(row.roundsSurvived) || 0) + survivedAdd;
+    const nextInv = Math.max(0, Number(row.investigatorPoints) || 0) + invBonus;
+    if (nextWins >= 1 && !badges.includes('🏅 Last One Standing')) badges.push('🏅 Last One Standing');
+    if (nextWins >= 5 && !badges.includes('👑 Überlebens-Legende')) badges.push('👑 Überlebens-Legende');
+    if (nextSurvived >= 5 && !badges.includes('🛡️ Eiserne Nerven')) badges.push('🛡️ Eiserne Nerven');
+    if (nextInv >= 50 && !badges.includes('🕵️ Junior-Ermittler')) badges.push('🕵️ Junior-Ermittler');
+    if (nextInv >= 250 && !badges.includes('🕵️ Meister-Ermittler')) badges.push('🕵️ Meister-Ermittler');
+
+    const monthUpdate = addMonthsCoinsHelper(row, coinBonus);
+    await dbRun(
+        `UPDATE users SET
+            eliminationWins = ?, eliminationPlayed = ?, leaksTriggered = ?, roundsSurvived = ?,
+            investigatorPoints = ?, seasonKey = ?, seasonXp = ?, challengeProgress = ?,
+            coins = ?, xp = ?, monthlyCoins = ?, monthlyCoinsMonth = ?, bestMonthlyCoins = ?, bestMonthlyMonth = ?,
+            badges = ?, updatedAt = ?
+         WHERE email = ?`,
+        [
+            nextWins,
+            Math.max(0, Number(row.eliminationPlayed) || 0) + 1,
+            Math.max(0, Number(row.leaksTriggered) || 0) + leaksAdd,
+            nextSurvived,
+            nextInv,
+            seasonRoll.seasonKey,
+            seasonRoll.seasonXp + seasonXpBonus,
+            JSON.stringify(chStore),
+            Math.max(0, Number(row.coins) || 0) + coinBonus,
+            Math.max(0, Number(row.xp) || 0) + xpBonus,
+            monthUpdate.monthlyCoins,
+            monthUpdate.monthlyCoinsMonth,
+            monthUpdate.bestMonthlyCoins,
+            monthUpdate.bestMonthlyMonth,
+            JSON.stringify(badges),
+            new Date().toISOString(),
+            cleanEmail
+        ]
+    );
+    const updatedUser = await getUserByEmail(cleanEmail);
+    return {
+        ok: true,
+        rewards: { coins: coinBonus, xp: xpBonus, seasonXp: seasonXpBonus, investigatorPoints: invBonus },
+        user: updatedUser
+    };
+}
+
+export async function claimSeasonTierReward(email, tierNum) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const tier = Math.floor(Number(tierNum));
+    if (!cleanEmail || !Number.isFinite(tier) || tier < 1) return { ok: false, error: 'invalid_tier' };
+    const row = await dbGet('SELECT * FROM users WHERE email = ?', [cleanEmail]);
+    if (!row) return { ok: false, error: 'not_found' };
+
+    const seasonRoll = await ensureSeasonRollover(row);
+    const tiers = getSeasonTiers(seasonRoll.seasonKey);
+    const spec = tiers.find(t => t.tier === tier);
+    if (!spec) return { ok: false, error: 'invalid_tier' };
+    if (seasonRoll.seasonXp < spec.xp) return { ok: false, error: 'locked' };
+    if (seasonRoll.seasonClaimedTiers.includes(tier)) return { ok: false, error: 'already_claimed' };
+
+    const claimed = [...seasonRoll.seasonClaimedTiers, tier].sort((a, b) => a - b);
+    const badges = parseJsonArray(row.badges);
+    if (spec.badge && !badges.includes(spec.badge)) badges.push(spec.badge);
+    const monthUpdate = addMonthsCoinsHelper(row, spec.coins);
+
+    await dbRun(
+        `UPDATE users SET
+            seasonKey = ?, seasonClaimedTiers = ?,
+            coins = ?, xp = ?, monthlyCoins = ?, monthlyCoinsMonth = ?, bestMonthlyCoins = ?, bestMonthlyMonth = ?,
+            jokerSkip = ?, jokerForce = ?, badges = ?, updatedAt = ?
+         WHERE email = ?`,
+        [
+            seasonRoll.seasonKey,
+            JSON.stringify(claimed),
+            Math.max(0, Number(row.coins) || 0) + (spec.coins || 0),
+            Math.max(0, Number(row.xp) || 0) + (spec.bonusXp || 0),
+            monthUpdate.monthlyCoins,
+            monthUpdate.monthlyCoinsMonth,
+            monthUpdate.bestMonthlyCoins,
+            monthUpdate.bestMonthlyMonth,
+            Math.max(0, Number(row.jokerSkip) || 0) + (spec.jokerSkip || 0),
+            Math.max(0, Number(row.jokerForce) || 0) + (spec.jokerForce || 0),
+            JSON.stringify(badges),
+            new Date().toISOString(),
+            cleanEmail
+        ]
+    );
+    const updatedUser = await getUserByEmail(cleanEmail);
+    return { ok: true, reward: spec, user: updatedUser };
+}
+
+export async function claimChallengeReward(email, scope, challengeId) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const sc = String(scope || '').toLowerCase() === 'weekly' ? 'weekly' : 'daily';
+    const cid = String(challengeId || '').trim();
+    if (!cleanEmail || !cid) return { ok: false, error: 'invalid' };
+    const row = await dbGet('SELECT * FROM users WHERE email = ?', [cleanEmail]);
+    if (!row) return { ok: false, error: 'not_found' };
+
+    const seasonRoll = await ensureSeasonRollover(row);
+    const dayKey = getBerlinDayKey();
+    const weekKey = getBerlinWeekKey();
+    const chStore = normalizeChallengeStore(row.challengeProgress, dayKey, weekKey);
+    const defs = sc === 'weekly' ? getWeeklyChallengesForKey(weekKey) : getDailyChallengesForKey(dayKey);
+    const def = defs.find(d => d.id === cid);
+    if (!def) return { ok: false, error: 'challenge_not_found' };
+
+    const bucket = chStore[sc];
+    const prog = Math.max(0, Number(bucket.progress[cid]) || 0);
+    if (prog < def.target) return { ok: false, error: 'not_completed' };
+    if (bucket.claimed.includes(cid)) return { ok: false, error: 'already_claimed' };
+
+    bucket.claimed.push(cid);
+    if (sc === 'daily') {
+        advanceChallengesForEvent(chStore, dayKey, weekKey, 'daily_claimed', 1);
+    }
+
+    const activeTempBadges = filterActiveTempBadges(row.tempBadges);
+    let grantedTempBadge = null;
+    if (def.tempBadge) {
+        const expIso = new Date(Date.now() + (def.tempBadge.ttlHours || 24) * 3600000).toISOString();
+        grantedTempBadge = {
+            id: def.tempBadge.id,
+            icon: def.tempBadge.icon,
+            labelDe: def.tempBadge.labelDe,
+            labelEn: def.tempBadge.labelEn,
+            labelNl: def.tempBadge.labelNl,
+            expiresAt: expIso
+        };
+        const idx = activeTempBadges.findIndex(b => b.id === grantedTempBadge.id);
+        if (idx >= 0) activeTempBadges[idx] = grantedTempBadge;
+        else activeTempBadges.push(grantedTempBadge);
+    }
+
+    const nextChallengesCompleted = Math.max(0, Number(row.challengesCompleted) || 0) + 1;
+    const nextInv = Math.max(0, Number(row.investigatorPoints) || 0) + (def.investigatorReward || 0);
+    const badges = parseJsonArray(row.badges);
+    if (nextChallengesCompleted >= 5 && !badges.includes('🎯 Challenge-Starter')) badges.push('🎯 Challenge-Starter');
+    if (nextChallengesCompleted >= 20 && !badges.includes('🎯 Challenge-Veteran')) badges.push('🎯 Challenge-Veteran');
+    if (nextInv >= 50 && !badges.includes('🕵️ Junior-Ermittler')) badges.push('🕵️ Junior-Ermittler');
+    if (nextInv >= 250 && !badges.includes('🕵️ Meister-Ermittler')) badges.push('🕵️ Meister-Ermittler');
+
+    const monthUpdate = addMonthsCoinsHelper(row, def.coinReward || 0);
+    await dbRun(
+        `UPDATE users SET
+            challengeProgress = ?, tempBadges = ?, challengesCompleted = ?,
+            investigatorPoints = ?, seasonKey = ?, seasonXp = ?,
+            coins = ?, xp = ?, monthlyCoins = ?, monthlyCoinsMonth = ?, bestMonthlyCoins = ?, bestMonthlyMonth = ?,
+            badges = ?, updatedAt = ?
+         WHERE email = ?`,
+        [
+            JSON.stringify(chStore),
+            JSON.stringify(activeTempBadges),
+            nextChallengesCompleted,
+            nextInv,
+            seasonRoll.seasonKey,
+            seasonRoll.seasonXp + (def.seasonXpReward || 0),
+            Math.max(0, Number(row.coins) || 0) + (def.coinReward || 0),
+            Math.max(0, Number(row.xp) || 0) + (def.xpReward || 0),
+            monthUpdate.monthlyCoins,
+            monthUpdate.monthlyCoinsMonth,
+            monthUpdate.bestMonthlyCoins,
+            monthUpdate.bestMonthlyMonth,
+            JSON.stringify(badges),
+            new Date().toISOString(),
+            cleanEmail
+        ]
+    );
+    const updatedUser = await getUserByEmail(cleanEmail);
+    return {
+        ok: true,
+        reward: {
+            coins: def.coinReward || 0,
+            xp: def.xpReward || 0,
+            seasonXp: def.seasonXpReward || 0,
+            investigatorPoints: def.investigatorReward || 0,
+            tempBadge: grantedTempBadge
+        },
+        user: updatedUser
+    };
+}
+
+export async function claimAchievementReward(email, achievementId) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const aid = String(achievementId || '').trim();
+    if (!cleanEmail || !aid) return { ok: false, error: 'invalid' };
+    const reward = ACHIEVEMENT_REWARDS[aid];
+    if (!reward) return { ok: false, error: 'unknown_achievement' };
+    const row = await dbGet('SELECT * FROM users WHERE email = ?', [cleanEmail]);
+    if (!row) return { ok: false, error: 'not_found' };
+
+    const seasonRoll = await ensureSeasonRollover(row);
+    const claimed = parseJsonArray(row.claimedAchievements).map(String);
+    if (claimed.includes(aid)) return { ok: false, error: 'already_claimed' };
+
+    const badges = parseJsonArray(row.badges);
+    const userView = {
+        eliminationWins: Number(row.eliminationWins) || 0,
+        roundsSurvived: Number(row.roundsSurvived) || 0,
+        investigatorPoints: Number(row.investigatorPoints) || 0,
+        challengesCompleted: Number(row.challengesCompleted) || 0,
+        seasonXp: seasonRoll.seasonXp,
+        seasonKey: seasonRoll.seasonKey,
+        badges
+    };
+    const isUnlocked = badges.includes(aid) || (typeof reward.check === 'function' && reward.check(userView));
+    if (!isUnlocked) {
+        const truths = Number(row.truthCount) || 0;
+        const dares = Number(row.dareCount) || 0;
+        const total = truths + dares;
+        const bestStreak = Math.max(Number(row.gameStreak) || 0, Number(row.streak) || 0);
+        const lvl = levelFromXpServer(row.xp);
+        const coins = Number(row.coins) || 0;
+        const statChecks = {
+            '🌟 Erste Schritte': total >= 1,
+            '🔥 10 Pflichten': dares >= 10,
+            '🔥 25 Pflichten': dares >= 25,
+            '🔥 50 Pflichten': dares >= 50,
+            '🔥 100 Pflichten': dares >= 100,
+            '💡 10 Wahrheiten': truths >= 10,
+            '💡 25 Wahrheiten': truths >= 25,
+            '💡 50 Wahrheiten': truths >= 50,
+            '💡 100 Wahrheiten': truths >= 100,
+            '⚡ Streak-Monster': bestStreak >= 5,
+            '⚡ Streak-Legende': bestStreak >= 15,
+            '⚡ Unstoppable': bestStreak >= 30,
+            '⚡ Streak-Gott': bestStreak >= 50,
+            '🎯 25 Aufgaben': total >= 25,
+            '🎯 50 Aufgaben': total >= 50,
+            '🎯 100 Aufgaben': total >= 100,
+            '🎯 250 Aufgaben': total >= 250,
+            '🏆 Partystufe 10': lvl >= 10,
+            '🏆 Partystufe 25': lvl >= 25,
+            '🏆 Partystufe 50': lvl >= 50,
+            '🏆 Partystufe 100': lvl >= 100,
+            '💰 Coin-Sammler': coins >= 200,
+            '💰 Coin-König': coins >= 500,
+            '💰 Coin-Tycoon': coins >= 1000,
+            '💰 Coin-Imperator': coins >= 2500,
+            '🍻 Party-Animal': total >= 30 && bestStreak >= 10
+        };
+        if (!statChecks[aid]) return { ok: false, error: 'locked' };
+    }
+
+    if (!badges.includes(aid)) badges.push(aid);
+    claimed.push(aid);
+    const monthUpdate = addMonthsCoinsHelper(row, reward.coins || 0);
+    await dbRun(
+        `UPDATE users SET
+            claimedAchievements = ?, badges = ?,
+            coins = ?, xp = ?, monthlyCoins = ?, monthlyCoinsMonth = ?, bestMonthlyCoins = ?, bestMonthlyMonth = ?,
+            seasonKey = ?, seasonXp = ?, updatedAt = ?
+         WHERE email = ?`,
+        [
+            JSON.stringify(claimed),
+            JSON.stringify(badges),
+            Math.max(0, Number(row.coins) || 0) + (reward.coins || 0),
+            Math.max(0, Number(row.xp) || 0) + (reward.xp || 0),
+            monthUpdate.monthlyCoins,
+            monthUpdate.monthlyCoinsMonth,
+            monthUpdate.bestMonthlyCoins,
+            monthUpdate.bestMonthlyMonth,
+            seasonRoll.seasonKey,
+            seasonRoll.seasonXp + (reward.seasonXp || 0),
+            new Date().toISOString(),
+            cleanEmail
+        ]
+    );
+    const updatedUser = await getUserByEmail(cleanEmail);
+    return {
+        ok: true,
+        reward: { coins: reward.coins || 0, xp: reward.xp || 0, seasonXp: reward.seasonXp || 0 },
+        user: updatedUser
+    };
+}
+
 
 

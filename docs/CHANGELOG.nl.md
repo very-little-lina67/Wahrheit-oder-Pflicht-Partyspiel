@@ -5,6 +5,29 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.38] - 2026-12-21
+
+### Nieuwe Functies
+- **Speurders-ranking (`#lb-metric-detective`, `GET /api/leaderboard`):**
+  - Nieuwe ranglijstcategorie **🕵️ Speurder** (Globaal & Vrienden) gesorteerd op **speurderspunten** (tie-break: eliminatie-zeges & overleefde rondes), verdiend via opdrachten, overleven/winnen van eliminatierondes, challenges en bevestigde meldingen.
+- **Seizoenspas (`lib/progression.mjs`, `#season-pass-modal`, `/api/progression/season/claim`):**
+  - Maandelijks roterende **Seizoenspas** met **15 gratis niveaus**, seizoens-XP-balk, countdown op `Europe/Berlin`-tijd, claimbare beloningen (munten, bonus-XP, Skip-/Force-jokers, exclusieve seizoensbadges) en **Seizoensgeschiedenis** (`season_history`).
+- **Volledige Eliminatiemodus / Last One Standing (`#elimination-mode-cb`, `#elimination-winner-modal`):**
+  - Het lek-mechanisme is uitgebreid naar een echte **Eliminatiemodus** (instelbaar in setup & wachtkamer, live gesynchroniseerd via Socket.IO).
+  - Bevat live overlevenden-teller (`#elimination-survivor-bar`), snelle **„Ik lig eruit (Lek)“**-knop en automatische **Last One Standing**-winnaarshuldiging met bonus-XP, munten, seizoens-XP & speurderspunten (`/api/progression/elimination-result`).
+- **Dag- & Week-challenges met tijdelijke badges (`#challenges-modal`, `/api/progression/challenge/claim`):**
+  - Roterende **Dag- (24u)** en **Week-challenges (7d)** met voortgangsbalken, reset-timer, extra XP/munten/seizoens-XP en **tijdelijke badges** met resterende tijd in Profiel, Challenges en Ranglijst.
+- **Verbeterde prestatie- & seizoenslogica (`#profile-modal`, `/api/progression/achievement/claim`):**
+  - Nieuwe profielstatistieken (**Seizoen Lv.**, **Speurder-Ptn**, **Eliminatie-Zeges**, **Rondes Overleefd**, **Challenges**), uitgebreide categorie *Eliminatie, Speurder & Seizoen* en claimbare **bonusbeloningen** voor vrijgespeelde prestaties.
+  - Volledige **offline / Pass-&-Play** `localStorage`-ondersteuning en DE/EN/NL-vertalingen.
+- **Design:** Alle nieuwe vensters volgen het heldere glasontwerp en verbergen dashboard & onderbalk erachter – de **sneeuwvlokken / vonkjes blijven ongewijzigd**.
+
+### Overig
+- Versie **2.1.38** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.38`; SW **`wop-party-v117`**.
+
+---
+
+
 ## [2.1.37] - 2026-12-20
 
 ### Design & Bugfixes
