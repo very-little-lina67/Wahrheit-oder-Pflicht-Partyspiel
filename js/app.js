@@ -10565,6 +10565,167 @@ let truthCount = 0;
         }
         window.setGameRatingStars = setGameRatingStars;
 
+        function getRateQuestionsConfig() {
+            const lang = currentLang === "en" ? "en" : (currentLang === "nl" ? "nl" : "de");
+            const cfg = {
+                de: {
+                    hint: "Kurze Fragen (optional):",
+                    favModeLabel: "Welcher Modus macht dir am meisten Spaß?",
+                    favModeOpts: [
+                        ["", "— Keine Auswahl —"],
+                        ["party", "🎉 Party-Modus"],
+                        ["kids", "🧸 Kinder- & Familienmodus"],
+                        ["elimination", "🏆 Ausscheidungs-Modus"],
+                        ["wheel", "🎡 Glücksrad"],
+                        ["online", "🌐 Online-Lobby / Multiplayer"],
+                        ["offline", "📱 Lokal (Pass & Play)"]
+                    ],
+                    tasksLabel: "Wie findest du die Wahrheiten & Pflichten?",
+                    tasksOpts: [
+                        ["", "— Keine Auswahl —"],
+                        ["great", "🔥 Super abwechslungsreich"],
+                        ["good", "👍 Gut"],
+                        ["ok", "👌 Ganz okay"],
+                        ["more", "➕ Könnten noch mehr sein"]
+                    ],
+                    designLabel: "Wie findest du Design & Bedienung?",
+                    designOpts: [
+                        ["", "— Keine Auswahl —"],
+                        ["top", "✨ Top – mega schön"],
+                        ["good", "👍 Gut & verständlich"],
+                        ["ok", "👌 Okay"],
+                        ["confusing", "🤔 Etwas unübersichtlich"]
+                    ],
+                    recommendLabel: "Würdest du das Spiel Freunden weiterempfehlen?",
+                    recommendOpts: [
+                        ["", "— Keine Auswahl —"],
+                        ["yes", "💯 Ja, auf jeden Fall!"],
+                        ["probably", "🙂 Wahrscheinlich ja"],
+                        ["no", "🙃 Eher nicht"]
+                    ],
+                    wishlistLabel: "Was wünschst du dir als Nächstes?",
+                    wishlistPh: "z. B. neue Modi, Aufgaben, Themes …",
+                    noteLabel: "Optionaler Kommentar",
+                    notePh: "Was gefällt dir / was fehlt?"
+                },
+                en: {
+                    hint: "Quick questions (optional):",
+                    favModeLabel: "Which mode do you enjoy the most?",
+                    favModeOpts: [
+                        ["", "— No selection —"],
+                        ["party", "🎉 Party Mode"],
+                        ["kids", "🧸 Kids & Family Mode"],
+                        ["elimination", "🏆 Elimination Mode"],
+                        ["wheel", "🎡 Lucky Wheel"],
+                        ["online", "🌐 Online Lobby / Multiplayer"],
+                        ["offline", "📱 Local (Pass & Play)"]
+                    ],
+                    tasksLabel: "How do you like the Truths & Dares?",
+                    tasksOpts: [
+                        ["", "— No selection —"],
+                        ["great", "🔥 Super varied & fun"],
+                        ["good", "👍 Good"],
+                        ["ok", "👌 Okay"],
+                        ["more", "➕ Could use more"]
+                    ],
+                    designLabel: "How do you like the design & usability?",
+                    designOpts: [
+                        ["", "— No selection —"],
+                        ["top", "✨ Amazing look"],
+                        ["good", "👍 Clean & easy to use"],
+                        ["ok", "👌 Okay"],
+                        ["confusing", "🤔 A bit confusing"]
+                    ],
+                    recommendLabel: "Would you recommend this game to friends?",
+                    recommendOpts: [
+                        ["", "— No selection —"],
+                        ["yes", "💯 Yes, definitely!"],
+                        ["probably", "🙂 Probably yes"],
+                        ["no", "🙃 Probably not"]
+                    ],
+                    wishlistLabel: "What would you like to see next?",
+                    wishlistPh: "e.g. new modes, tasks, themes …",
+                    noteLabel: "Optional comment",
+                    notePh: "What do you like / what is missing?"
+                },
+                nl: {
+                    hint: "Korte vragen (optioneel):",
+                    favModeLabel: "Welke modus vind je het leukst?",
+                    favModeOpts: [
+                        ["", "— Geen keuze —"],
+                        ["party", "🎉 Party-modus"],
+                        ["kids", "🧸 Kinder- & gezinsmodus"],
+                        ["elimination", "🏆 Eliminatiemodus"],
+                        ["wheel", "🎡 Geluksrad"],
+                        ["online", "🌐 Online lobby / multiplayer"],
+                        ["offline", "📱 Lokaal (Pass & Play)"]
+                    ],
+                    tasksLabel: "Wat vind je van de waarheden & opdrachten?",
+                    tasksOpts: [
+                        ["", "— Geen keuze —"],
+                        ["great", "🔥 Super afwisselend"],
+                        ["good", "👍 Goed"],
+                        ["ok", "👌 Best oké"],
+                        ["more", "➕ Mogen er meer zijn"]
+                    ],
+                    designLabel: "Wat vind je van het design & gebruiksgemak?",
+                    designOpts: [
+                        ["", "— Geen keuze —"],
+                        ["top", "✨ Top – heel mooi"],
+                        ["good", "👍 Goed & duidelijk"],
+                        ["ok", "👌 Oké"],
+                        ["confusing", "🤔 Een beetje onoverzichtelijk"]
+                    ],
+                    recommendLabel: "Zou je het spel aan vrienden aanraden?",
+                    recommendOpts: [
+                        ["", "— Geen keuze —"],
+                        ["yes", "💯 Ja, zeker weten!"],
+                        ["probably", "🙂 Waarschijnlijk wel"],
+                        ["no", "🙃 Liever niet"]
+                    ],
+                    wishlistLabel: "Wat wens je als volgende update?",
+                    wishlistPh: "bijv. nieuwe modi, opdrachten, thema’s …",
+                    noteLabel: "Optionele opmerking",
+                    notePh: "Wat vind je leuk / wat ontbreekt?"
+                }
+            };
+            return cfg[lang];
+        }
+
+        function populateRateQuestionSelect(id, opts) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.innerHTML = (opts || []).map(([v, label]) => `<option value="${escapeHtml(v)}">${escapeHtml(label)}</option>`).join("");
+            el.value = "";
+        }
+
+        function resolveRateOptionLabel(opts, value) {
+            const val = String(value || "").trim();
+            if (!val) return "";
+            const found = (opts || []).find(([k]) => k === val);
+            return found ? found[1] : val;
+        }
+
+        function setupRateQuestionsUI() {
+            const c = getRateQuestionsConfig();
+            const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+            setText("ui-rate-questions-hint", c.hint);
+            setText("ui-rate-q-fav-mode-label", c.favModeLabel);
+            setText("ui-rate-q-tasks-label", c.tasksLabel);
+            setText("ui-rate-q-design-label", c.designLabel);
+            setText("ui-rate-q-recommend-label", c.recommendLabel);
+            setText("ui-rate-q-wishlist-label", c.wishlistLabel);
+            setText("ui-rate-note-label", c.noteLabel);
+            populateRateQuestionSelect("rate-q-fav-mode", c.favModeOpts);
+            populateRateQuestionSelect("rate-q-tasks", c.tasksOpts);
+            populateRateQuestionSelect("rate-q-design", c.designOpts);
+            populateRateQuestionSelect("rate-q-recommend", c.recommendOpts);
+            const wl = document.getElementById("rate-q-wishlist");
+            if (wl) { wl.value = ""; wl.placeholder = c.wishlistPh; }
+            const note = document.getElementById("rate-game-note");
+            if (note) note.placeholder = c.notePh;
+        }
+
         async function openRateGameModal() {
             if (isOfflineGuest || !myEmail || isNetworkUnavailable()) {
                 alert(msg("offlineNeedLoginFeature", "Für diese Online-Funktion bitte mit einem Konto anmelden – Offline auf 1 Gerät funktioniert aber komplett ohne Login!", "Please log in with an account for this online feature – playing offline on 1 device works completely without logging in!"));
@@ -10578,6 +10739,7 @@ let truthCount = 0;
             }
             selectedGameRating = 0;
             setGameRatingStars(0);
+            setupRateQuestionsUI();
             const note = document.getElementById("rate-game-note");
             if (note) note.value = "";
             const modal = document.getElementById("rate-game-modal");
@@ -10605,8 +10767,21 @@ let truthCount = 0;
                 closeRateGameModal();
                 return;
             }
+            const c = getRateQuestionsConfig();
+            const favMode = (document.getElementById("rate-q-fav-mode")?.value || "").trim();
+            const taskQuality = (document.getElementById("rate-q-tasks")?.value || "").trim();
+            const designEase = (document.getElementById("rate-q-design")?.value || "").trim();
+            const recommend = (document.getElementById("rate-q-recommend")?.value || "").trim();
+            const wishlist = (document.getElementById("rate-q-wishlist")?.value || "").trim().slice(0, 200);
             const note = (document.getElementById("rate-game-note")?.value || "").trim();
-            const text = "Sterne: " + selectedGameRating + "/5" + (note ? " — " + note : "");
+            const summaryParts = [];
+            if (favMode) summaryParts.push(`${c.favModeLabel} ${resolveRateOptionLabel(c.favModeOpts, favMode)}`);
+            if (taskQuality) summaryParts.push(`${c.tasksLabel} ${resolveRateOptionLabel(c.tasksOpts, taskQuality)}`);
+            if (designEase) summaryParts.push(`${c.designLabel} ${resolveRateOptionLabel(c.designOpts, designEase)}`);
+            if (recommend) summaryParts.push(`${c.recommendLabel} ${resolveRateOptionLabel(c.recommendOpts, recommend)}`);
+            if (wishlist) summaryParts.push(`${c.wishlistLabel} ${wishlist}`);
+            if (note) summaryParts.push(note);
+            const text = "Sterne: " + selectedGameRating + "/5" + (summaryParts.length ? " — " + summaryParts.join(" | ") : "");
             try {
                 const res = await fetch("/api/feedback", {
                     method: "POST",
@@ -10617,7 +10792,15 @@ let truthCount = 0;
                         type: "rating",
                         text: text,
                         analysis: "rating=" + selectedGameRating,
-                        meta: { rating: selectedGameRating, note: note }
+                        meta: {
+                            rating: selectedGameRating,
+                            note: note,
+                            favMode: favMode,
+                            taskQuality: taskQuality,
+                            designEase: designEase,
+                            recommend: recommend,
+                            wishlist: wishlist
+                        }
                     })
                 });
                 if (res.status === 409) {
@@ -13058,9 +13241,10 @@ let truthCount = 0;
                         if (m) stars = Number(m[1]) || 0;
                     }
                     let note = "";
+                    let metaObj = {};
                     try {
-                        const meta = typeof fb.meta === "string" ? JSON.parse(fb.meta) : (fb.meta || {});
-                        note = meta.note || "";
+                        metaObj = typeof fb.meta === "string" ? JSON.parse(fb.meta) : (fb.meta || {});
+                        note = metaObj.note || "";
                     } catch (_) {}
                     if (!note && fb.text && fb.text.includes("—")) {
                         note = fb.text.split("—").slice(1).join("—").trim();
@@ -13071,6 +13255,11 @@ let truthCount = 0;
                         email: fb.email || "",
                         stars: Math.max(0, Math.min(5, stars)),
                         note: note,
+                        favMode: String(metaObj.favMode || "").trim(),
+                        taskQuality: String(metaObj.taskQuality || "").trim(),
+                        designEase: String(metaObj.designEase || "").trim(),
+                        recommend: String(metaObj.recommend || "").trim(),
+                        wishlist: String(metaObj.wishlist || "").trim(),
                         createdAt: fb.createdAt || fb.date || ""
                     };
                 });
@@ -13092,6 +13281,7 @@ let truthCount = 0;
                         + "</span>";
                     return;
                 }
+                const rateCfg = typeof getRateQuestionsConfig === "function" ? getRateQuestionsConfig() : null;
                 const canDeleteRating = (typeof isAdminOrMaster === "function" && isAdminOrMaster())
                     || myRole === "master" || myRole === "admin";
                 const deleteBtnText = currentLang === "de" ? "Löschen" : (currentLang === "nl" ? "Verwijderen" : "Delete");
@@ -13108,6 +13298,19 @@ let truthCount = 0;
                     }
                     html += "</div>";
                     html += "<div class='admin-rating-stars'>" + stars + " <span style='font-size:12px;color:#fde68a;'>" + r.stars + "/5</span></div>";
+                    if (rateCfg) {
+                        const ansRows = [];
+                        if (r.favMode) ansRows.push([rateCfg.favModeLabel, resolveRateOptionLabel(rateCfg.favModeOpts, r.favMode)]);
+                        if (r.taskQuality) ansRows.push([rateCfg.tasksLabel, resolveRateOptionLabel(rateCfg.tasksOpts, r.taskQuality)]);
+                        if (r.designEase) ansRows.push([rateCfg.designLabel, resolveRateOptionLabel(rateCfg.designOpts, r.designEase)]);
+                        if (r.recommend) ansRows.push([rateCfg.recommendLabel, resolveRateOptionLabel(rateCfg.recommendOpts, r.recommend)]);
+                        if (r.wishlist) ansRows.push([rateCfg.wishlistLabel, r.wishlist]);
+                        if (ansRows.length) {
+                            html += "<div class='admin-rating-answers'>"
+                                + ansRows.map(([q, a]) => "<div class='admin-rating-ans-row'><b>" + escapeHtml(q) + "</b> " + escapeHtml(a) + "</div>").join("")
+                                + "</div>";
+                        }
+                    }
                     if (r.note) html += "<div style='font-size:12px;color:#e2e8f0;margin:4px 0;'>" + escapeHtml(r.note) + "</div>";
                     html += "<div class='admin-rating-meta'>" + escapeHtml(String(r.createdAt || "")) + "</div>";
                     card.innerHTML = html;
@@ -14155,14 +14358,169 @@ let truthCount = 0;
         }
         window.updateAdminApplyButtonVisibility = updateAdminApplyButtonVisibility;
 
+function isAdminOrMasterForApplyPreview() {
+            const role = String(((typeof myRole !== "undefined" ? myRole : window.currentUserRole) || "")).toLowerCase();
+            return role === "admin" || role === "master" || (typeof isMasterAccount === "function" && isMasterAccount(myEmail));
+        }
+
+        function getLocalizedApplyQuestionsSpec() {
+            const t = translations[currentLang] || translations.de;
+            const maxMap = [500, 300, 400, 400, 400, 400, 400, 200];
+            const fallbacks = [
+                "1. Warum möchtest du Admin oder Moderator werden?",
+                "2. Seit wann spielst du aktiv / wie viele Spiele?",
+                "3. Erfahrung mit Moderation, Support oder Community-Management?",
+                "4. Wie würdest du mit einem toxischen Spieler oder Regelverstoß umgehen?",
+                "5. Programmierkenntnisse & Technik (z. B. JS, HTML/CSS, Node.js, SQL, Python, Git – oder „noch keine“):",
+                "6. Was hast du schon programmiert oder wie könntest du WOP technisch/inhaltlich helfen?",
+                "7. Über dich (Sprachen wie DE/EN/NL, persönliche Stärken, Geduld & Teamfähigkeit):",
+                "8. Verfügbarkeit (Stunden/Woche, typische Uhrzeiten & optional Discord-Name)?"
+            ];
+            const questions = [];
+            for (let i = 1; i <= 8; i++) {
+                questions.push({
+                    num: i,
+                    label: t["aaQ" + i] || fallbacks[i - 1],
+                    placeholder: t["aaPh" + i] || "",
+                    maxLen: maxMap[i - 1]
+                });
+            }
+            const rules = t.aaRules || "Ich akzeptiere die Regeln, handle fair und behandle Moderations- & Teamdaten vertraulich.";
+            return { questions, rules };
+        }
+
+        function applyAdminApplyModalLabels() {
+            const t = translations[currentLang] || translations.de;
+            const set = (id, key, fallback) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = t[key] || fallback;
+            };
+            const setPh = (id, key) => {
+                const el = document.getElementById(id);
+                if (el && t[key]) el.placeholder = t[key];
+            };
+            set("ui-admin-apply-title", "adminApplyTitle", "📋 Als Admin / Moderator bewerben");
+            set("ui-admin-apply-desc", "adminApplyDesc", "Beantworte die Fragen ehrlich & ausführlich.");
+            const spec = getLocalizedApplyQuestionsSpec();
+            spec.questions.forEach(q => {
+                const el = document.getElementById("ui-aa-q" + q.num);
+                if (el) el.textContent = q.label;
+                setPh("aa-q" + q.num, "aaPh" + q.num);
+            });
+            const rulesEl = document.getElementById("ui-aa-rules");
+            if (rulesEl) rulesEl.textContent = spec.rules;
+        }
+
+        let _adminApplyQuestionsExpanded = false;
+
+        function renderAdminApplyQuestionsPreviewBox() {
+            const box = document.getElementById("admin-apply-questions-preview");
+            const listEl = document.getElementById("admin-apply-questions-list");
+            const toggleBtn = document.getElementById("ui-admin-apply-q-toggle");
+            const openBtn = document.getElementById("ui-admin-apply-q-open-modal");
+            if (!box || !listEl || !toggleBtn || !openBtn) return;
+
+            if (!isAdminOrMasterForApplyPreview()) {
+                box.classList.add("hidden");
+                listEl.classList.add("hidden");
+                listEl.innerHTML = "";
+                return;
+            }
+
+            box.classList.remove("hidden");
+            const trApply = (de, en, nl) => currentLang === "en" ? en : (currentLang === "nl" ? nl : de);
+            toggleBtn.textContent = _adminApplyQuestionsExpanded
+                ? trApply("🙈 Bewerbungsfragen ausblenden", "🙈 Hide application questions", "🙈 Sollicitatievragen verbergen")
+                : trApply("👁️ Bewerbungsfragen anzeigen (8)", "👁️ Show application questions (8)", "👁️ Sollicitatievragen tonen (8)");
+            openBtn.textContent = trApply("📋 Formular-Vorschau öffnen", "📋 Open form preview", "📋 Formuliervoorbeeld openen");
+
+            if (!_adminApplyQuestionsExpanded) {
+                listEl.classList.add("hidden");
+                return;
+            }
+
+            const spec = getLocalizedApplyQuestionsSpec();
+            const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const maxLabel = trApply("max. Zeichen", "max. chars", "max. tekens");
+            const phLabel = trApply("Beispiel/Hinweis", "Placeholder", "Voorbeeld/hint");
+            const rulesHeading = trApply("✅ Pflicht-Bestätigung", "✅ Required confirmation", "✅ Verplichte bevestiging");
+
+            listEl.innerHTML = spec.questions.map(q => {
+                const phHtml = q.placeholder ? `<div class="admin-apply-q-ph">${esc(phLabel)}: „${esc(q.placeholder)}“</div>` : "";
+                return `<div class="admin-apply-q-item">
+                    <div class="admin-apply-q-title">${esc(q.label)}</div>
+                    ${phHtml}
+                    <div class="admin-apply-q-meta">${esc(maxLabel)}: ${q.maxLen}</div>
+                </div>`;
+            }).join("") + `<div class="admin-apply-q-item">
+                <div class="admin-apply-q-title">${esc(rulesHeading)}</div>
+                <div class="admin-apply-q-ph">${esc(spec.rules)}</div>
+            </div>`;
+            listEl.classList.remove("hidden");
+        }
+        window.renderAdminApplyQuestionsPreviewBox = renderAdminApplyQuestionsPreviewBox;
+
+        function toggleAdminApplyQuestionsPreview() {
+            if (!isAdminOrMasterForApplyPreview()) return;
+            _adminApplyQuestionsExpanded = !_adminApplyQuestionsExpanded;
+            renderAdminApplyQuestionsPreviewBox();
+        }
+        window.toggleAdminApplyQuestionsPreview = toggleAdminApplyQuestionsPreview;
+
+        function setAdminApplyModalPreviewMode(isPreview) {
+            const banner = document.getElementById("admin-apply-preview-banner");
+            const sub = document.getElementById("ui-admin-apply-submit");
+            const can = document.getElementById("ui-admin-apply-cancel");
+            const trApply = (de, en, nl) => currentLang === "en" ? en : (currentLang === "nl" ? nl : de);
+            if (banner) {
+                banner.classList.toggle("hidden", !isPreview);
+                banner.textContent = trApply(
+                    "👁️ Vorschau-Modus (Admin/Master) – nur Ansicht",
+                    "👁️ Preview Mode (Admin/Master) – view only",
+                    "👁️ Voorbeeldmodus (Admin/Master) – alleen lezen"
+                );
+            }
+            for (let i = 1; i <= 8; i++) {
+                const el = document.getElementById("aa-q" + i);
+                if (el) {
+                    el.disabled = !!isPreview;
+                    el.readOnly = !!isPreview;
+                }
+            }
+            const cb = document.getElementById("aa-rules");
+            if (cb) cb.disabled = !!isPreview;
+            if (sub) sub.classList.toggle("hidden", !!isPreview);
+            if (can) {
+                can.textContent = isPreview
+                    ? trApply("Schließen", "Close", "Sluiten")
+                    : trApply("Abbrechen", "Cancel", "Annuleren");
+            }
+        }
+
+        function openAdminApplyPreview() {
+            if (!isAdminOrMasterForApplyPreview()) {
+                alert(currentLang === "de" ? "Nur für Admins und Master." : (currentLang === "nl" ? "Alleen voor admins en master." : "Admins and Master only."));
+                return;
+            }
+            ["aa-q1","aa-q2","aa-q3","aa-q4","aa-q5","aa-q6","aa-q7","aa-q8"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            const cb = document.getElementById("aa-rules");
+            if (cb) cb.checked = false;
+            applyAdminApplyModalLabels();
+            setAdminApplyModalPreviewMode(true);
+            document.getElementById("admin-apply-modal")?.classList.remove("hidden");
+        }
+        window.openAdminApplyPreview = openAdminApplyPreview;
+
 function openAdminApplyModal() {
             if (isOfflineGuest || !myEmail || isNetworkUnavailable()) {
                 alert(msg("offlineNeedLoginFeature", "Für diese Online-Funktion bitte mit einem Konto anmelden – Offline auf 1 Gerät funktioniert aber komplett ohne Login!", "Please log in with an account for this online feature – playing offline on 1 device works completely without logging in!"));
                 return;
             }
-            const role = String(((typeof myRole !== "undefined" ? myRole : window.currentUserRole) || "") || "").toLowerCase();
-            if (role === "admin" || role === "master" || isMasterAccount(myEmail)) {
-                alert(currentLang === "de" ? "Du bist bereits Admin/Master." : "You are already Admin/Master.");
+            if (isAdminOrMasterForApplyPreview()) {
+                openAdminApplyPreview();
                 return;
             }
             if (applicationsOpen === false) {
@@ -14179,42 +14537,26 @@ function openAdminApplyModal() {
             });
             const cb = document.getElementById("aa-rules");
             if (cb) cb.checked = false;
-            // i18n labels & placeholders
             const t = translations[currentLang] || translations.de;
-            const set = (id, key, fallback) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = t[key] || fallback;
-            };
-            const setPh = (id, key) => {
-                const el = document.getElementById(id);
-                if (el && t[key]) el.placeholder = t[key];
-            };
-            set("ui-admin-apply-title", "adminApplyTitle", "📋 Als Admin / Moderator bewerben");
-            set("ui-admin-apply-desc", "adminApplyDesc", "Beantworte die Fragen ehrlich & ausführlich.");
-            set("ui-aa-q1", "aaQ1", "1. Warum möchtest du Admin oder Moderator werden?");
-            set("ui-aa-q2", "aaQ2", "2. Seit wann spielst du aktiv?");
-            set("ui-aa-q3", "aaQ3", "3. Moderationserfahrung?");
-            set("ui-aa-q4", "aaQ4", "4. Umgang mit toxischen Spielern?");
-            set("ui-aa-q5", "aaQ5", "5. Programmierkenntnisse & Technik?");
-            set("ui-aa-q6", "aaQ6", "6. Projekte oder technische/inhaltliche Hilfe?");
-            set("ui-aa-q7", "aaQ7", "7. Über dich (Sprachen, Stärken, Teamfähigkeit)?");
-            set("ui-aa-q8", "aaQ8", "8. Verfügbarkeit & optional Discord-Name?");
-            set("ui-aa-rules", "aaRules", "Regeln akzeptieren");
-            for (let i = 1; i <= 8; i++) setPh("aa-q" + i, "aaPh" + i);
+            applyAdminApplyModalLabels();
+            setAdminApplyModalPreviewMode(false);
             const sub = document.getElementById("ui-admin-apply-submit");
             if (sub) sub.textContent = t.adminApplyBtn || "Bewerbung absenden";
-            const can = document.getElementById("ui-admin-apply-cancel");
-            if (can) can.textContent = currentLang === "de" ? "Abbrechen" : (currentLang === "nl" ? "Annuleren" : "Cancel");
             document.getElementById("admin-apply-modal")?.classList.remove("hidden");
         }
         window.openAdminApplyModal = openAdminApplyModal;
 
         function closeAdminApplyModal() {
+            setAdminApplyModalPreviewMode(false);
             document.getElementById("admin-apply-modal")?.classList.add("hidden");
         }
         window.closeAdminApplyModal = closeAdminApplyModal;
 
         async function submitAdminApplication() {
+            if (isAdminOrMasterForApplyPreview()) {
+                closeAdminApplyModal();
+                return;
+            }
             const t = translations[currentLang] || translations.de;
             const q1 = (document.getElementById("aa-q1")?.value || "").trim();
             const q2 = (document.getElementById("aa-q2")?.value || "").trim();
@@ -14272,6 +14614,7 @@ function openAdminApplyModal() {
         window.submitAdminApplication = submitAdminApplication;
 
         async function renderAdminApplicationsList() {
+            renderAdminApplyQuestionsPreviewBox();
             const container = document.getElementById("admin-applications-list");
             if (!container) return;
             const t = translations[currentLang] || translations.de;
@@ -14285,6 +14628,8 @@ function openAdminApplyModal() {
                     container.innerHTML = `<span style="font-size:11px;color:#888;">${t.adminAppNoOpen || "Keine offenen Bewerbungen."}</span>`;
                     return;
                 }
+                const spec = getLocalizedApplyQuestionsSpec();
+                const fullQ = (idx) => String((spec.questions[idx] && spec.questions[idx].label) || "").replace(/"/g, "&quot;").replace(/</g, "&lt;");
                 const fieldLabels = currentLang === "en"
                     ? {
                         motivation: "Motivation",
@@ -14331,15 +14676,15 @@ function openAdminApplyModal() {
                         : `<button type="button" class="btn-primary" style="font-size:11px;padding:4px 8px;" onclick="voteAdminApplication(${app.id},'approve')">${t.adminAppApprove || "Annehmen"}</button>
                            <button type="button" class="btn-secondary" style="font-size:11px;padding:4px 8px;" onclick="voteAdminApplication(${app.id},'reject')">${t.adminAppReject || "Ablehnen"}</button>`;
                     const ansLines = [
-                        [fieldLabels.motivation, answers.motivation],
-                        [fieldLabels.experience, answers.experience],
-                        [fieldLabels.moderation, answers.moderation],
-                        [fieldLabels.toxicHandling, answers.toxicHandling],
-                        [fieldLabels.programmingSkills, answers.programmingSkills],
-                        [fieldLabels.codingProjects, answers.codingProjects],
-                        [fieldLabels.aboutMe, answers.aboutMe],
-                        [fieldLabels.availability, answers.availability]
-                    ].map(([k, v]) => v ? `<div style="margin:2px 0;"><b>${k}:</b> ${String(v).replace(/</g,"&lt;")}</div>` : "").join("");
+                        [fieldLabels.motivation, answers.motivation, 0],
+                        [fieldLabels.experience, answers.experience, 1],
+                        [fieldLabels.moderation, answers.moderation, 2],
+                        [fieldLabels.toxicHandling, answers.toxicHandling, 3],
+                        [fieldLabels.programmingSkills, answers.programmingSkills, 4],
+                        [fieldLabels.codingProjects, answers.codingProjects, 5],
+                        [fieldLabels.aboutMe, answers.aboutMe, 6],
+                        [fieldLabels.availability, answers.availability, 7]
+                    ].map(([k, v, idx]) => v ? `<div style="margin:2px 0;"><b title="${fullQ(idx)}" style="cursor:help;border-bottom:1px dotted rgba(255,255,255,0.28);">${k}:</b> ${String(v).replace(/</g,"&lt;")}</div>` : "").join("");
                     const progressHint = currentLang === "de"
                         ? `${voteCount}/${staffCount} abgestimmt · Entscheidung wenn alle gestimmt haben oder Frist abläuft`
                         : (currentLang === "nl"
@@ -22377,6 +22722,80 @@ function resetSessionStats() {
                 }).join("");
             }
 
+            function formatBestMonthlyRankHtml(entry, extraLabel) {
+                if (!entry || !entry.rank || entry.rank < 1) return "—";
+                const medal = entry.rank === 1 ? "🥇 " : entry.rank === 2 ? "🥈 " : entry.rank === 3 ? "🥉 " : "";
+                const main = `${medal}#${Number(entry.rank)}`;
+                const parts = [];
+                if (extraLabel) parts.push(extraLabel);
+                if (entry.month) parts.push(entry.month);
+                if (entry.total && entry.total > 0) parts.push(`/${Number(entry.total)}`);
+                const meta = parts.join(" · ");
+                return meta
+                    ? `${escapeHtml(main)}<span class="stat-rank-meta">${escapeHtml(meta)}</span>`
+                    : escapeHtml(main);
+            }
+
+            function getBestRankCategoryLabel(cat) {
+                const map = {
+                    coins: tr("Coins", "Coins", "Munten"),
+                    xp: tr("XP", "XP", "XP"),
+                    tasks: tr("Aufgaben", "Tasks", "Opdrachten"),
+                    playSeconds: tr("Spielzeit", "Playtime", "Speeltijd"),
+                    streak: tr("Streak", "Streak", "Streak"),
+                    seasonXp: tr("Season", "Season", "Seizoen"),
+                    investigator: tr("Ermittler", "Detective", "Speurder")
+                };
+                return map[cat] || "";
+            }
+
+            function fillBestMonthlyRanksUI(st) {
+                const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = String(val); };
+                const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+
+                setEl("ui-profile-best-monthly-ranks-head", tr("🏅 Bester Monatsrang", "🏅 Best Monthly Rank", "🏅 Beste maandrang"));
+                setEl("ui-stat-best-rank-overall-label", tr("Bester Rang gesamt", "Best Overall Rank", "Beste rang totaal"));
+                setEl("ui-stat-best-rank-coins-label", tr("Coins-Rang", "Coins Rank", "Munten-rang"));
+                setEl("ui-stat-best-rank-xp-label", tr("XP-Rang", "XP Rank", "XP-rang"));
+                setEl("ui-stat-best-rank-tasks-label", tr("Aufgaben-Rang", "Tasks Rank", "Opdrachten-rang"));
+                setEl("ui-stat-best-rank-playtime-label", tr("Spielzeit-Rang", "Playtime Rank", "Speeltijd-rang"));
+                setEl("ui-stat-best-rank-streak-label", tr("Streak-Rang", "Streak Rank", "Streak-rang"));
+                setEl("ui-stat-best-rank-season-label", tr("Season-Rang", "Season Rank", "Seizoen-rang"));
+                setEl("ui-stat-best-rank-detective-label", tr("Ermittler-Rang", "Detective Rank", "Speurder-rang"));
+
+                const bmr = st && st.bestMonthlyRanks && st.bestMonthlyRanks.ok ? st.bestMonthlyRanks : null;
+                if (!bmr) {
+                    const localCoins = Math.max(0, Number(bestMonthlyCoins) || 0, Number(monthlyCoins) || 0);
+                    const localMonth = bestMonthlyMonth || monthlyCoinsMonth || "";
+                    if ((isOfflineGuest || !myEmail) && localCoins > 0) {
+                        const localEntry = { rank: 1, total: 1, month: localMonth || tr("lokal", "local", "lokaal") };
+                        setHtml("stat-best-rank-overall", formatBestMonthlyRankHtml(localEntry, tr("Coins (lokal)", "Coins (local)", "Munten (lokaal)")));
+                        setHtml("stat-best-rank-coins", formatBestMonthlyRankHtml(localEntry, tr("lokal", "local", "lokaal")));
+                    } else {
+                        setHtml("stat-best-rank-overall", "—");
+                        setHtml("stat-best-rank-coins", "—");
+                    }
+                    setHtml("stat-best-rank-xp", "—");
+                    setHtml("stat-best-rank-tasks", "—");
+                    setHtml("stat-best-rank-playtime", "—");
+                    setHtml("stat-best-rank-streak", "—");
+                    setHtml("stat-best-rank-season", "—");
+                    setHtml("stat-best-rank-detective", "—");
+                    return;
+                }
+
+                const cats = bmr.categories || {};
+                const ov = bmr.overall || null;
+                setHtml("stat-best-rank-overall", formatBestMonthlyRankHtml(ov, ov ? getBestRankCategoryLabel(ov.category) : ""));
+                setHtml("stat-best-rank-coins", formatBestMonthlyRankHtml(cats.coins));
+                setHtml("stat-best-rank-xp", formatBestMonthlyRankHtml(cats.xp));
+                setHtml("stat-best-rank-tasks", formatBestMonthlyRankHtml(cats.tasks));
+                setHtml("stat-best-rank-playtime", formatBestMonthlyRankHtml(cats.playSeconds));
+                setHtml("stat-best-rank-streak", formatBestMonthlyRankHtml(cats.streak));
+                setHtml("stat-best-rank-season", formatBestMonthlyRankHtml(cats.seasonXp));
+                setHtml("stat-best-rank-detective", formatBestMonthlyRankHtml(cats.investigator));
+            }
+
             function fillProgressionProfileStats() {
                 const st = window.__wopProgressionState;
                 const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = String(val); };
@@ -22394,6 +22813,7 @@ function resetSessionStats() {
                 setEl("ui-stat-rounds-survived-label", tr("Runden überlebt", "Rounds Survived", "Rondes Overleefd"));
                 setEl("ui-stat-challenges-done-label", tr("Challenges", "Challenges", "Challenges"));
                 setEl("ui-temp-badges-title", tr("⏳ Aktive Temporäre Badges", "⏳ Active Temporary Badges", "⏳ Actieve Tijdelijke Badges"));
+                fillBestMonthlyRanksUI(st);
             }
             window.fillProgressionProfileStats = fillProgressionProfileStats;
 

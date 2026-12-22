@@ -3282,6 +3282,13 @@ export async function getUserProgressionState(email) {
         await dbRun('UPDATE users SET tempBadges = ? WHERE email = ?', [JSON.stringify(activeTempBadges), cleanEmail]);
     }
 
+    let bestMonthlyRanks = null;
+    try {
+        bestMonthlyRanks = await getUserBestMonthlyRanks(cleanEmail);
+    } catch (_) {
+        bestMonthlyRanks = null;
+    }
+
     return {
         ok: true,
         stats: {
@@ -3309,6 +3316,7 @@ export async function getUserProgressionState(email) {
         tempBadges: activeTempBadges,
         claimedAchievements,
         seasonHistory: history || [],
+        bestMonthlyRanks,
         achievementRewards: Object.fromEntries(
             Object.entries(ACHIEVEMENT_REWARDS).map(([k, v]) => [k, { coins: v.coins, xp: v.xp, seasonXp: v.seasonXp }])
         )
@@ -3713,5 +3721,127 @@ export async function claimAchievementReward(email, achievementId) {
     };
 }
 
+export async function getUserBestMonthlyRanks(email) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return { ok: false, error: 'invalid_email' };
 
+    const usersRows = await dbAll(
+        `SELECT email, monthlyCoins, monthlyCoinsMonth, bestMonthlyCoins, bestMonthlyMonth,
+                seasonKey, seasonXp, investigatorPoints, banned
+         FROM users`
+    );
+    const periodRows = await dbAll(
+        `SELECT email, periodKey, xpEarned, coinsEarned, truthCount, dareCount, playSeconds, bestStreak
+         FROM user_period_stats
+         WHERE periodType = 'month'`
+    );
+    const seasonRows = await dbAll(
+        `SELECT email, seasonKey, seasonXp, investigatorPoints FROM season_history`
+    );
 
+    const eligibleSet = new Set();
+    for (const u of usersRows) {
+        const em = String(u.email || '').trim().toLowerCase();
+        if (!em) continue;
+        if (!u.banned || em === cleanEmail) eligibleSet.add(em);
+    }
+
+    const validMonthKey = (k) => /^\d{4}-\d{2}$/.test(String(k || '').trim());
+    const categories = ['coins', 'xp', 'tasks', 'playSeconds', 'streak', 'seasonXp', 'investigator'];
+    const byCatMonth = {};
+    for (const c of categories) byCatMonth[c] = new Map();
+    const allMonths = new Set();
+
+    const setMax = (cat, monthKey, em, val) => {
+        const mk = String(monthKey || '').trim();
+        if (!validMonthKey(mk) || !eligibleSet.has(em)) return;
+        const num = Math.max(0, Number(val) || 0);
+        if (num <= 0) return;
+        allMonths.add(mk);
+        let mMap = byCatMonth[cat].get(mk);
+        if (!mMap) {
+            mMap = new Map();
+            byCatMonth[cat].set(mk, mMap);
+        }
+        const prev = mMap.get(em) || 0;
+        if (num > prev) mMap.set(em, num);
+    };
+
+    for (const r of periodRows) {
+        const em = String(r.email || '').trim().toLowerCase();
+        const mk = String(r.periodKey || '').trim();
+        setMax('coins', mk, em, r.coinsEarned);
+        setMax('xp', mk, em, r.xpEarned);
+        setMax('tasks', mk, em, (Number(r.truthCount) || 0) + (Number(r.dareCount) || 0));
+        setMax('playSeconds', mk, em, r.playSeconds);
+        setMax('streak', mk, em, r.bestStreak);
+    }
+
+    for (const s of seasonRows) {
+        const em = String(s.email || '').trim().toLowerCase();
+        const mk = String(s.seasonKey || '').trim();
+        setMax('seasonXp', mk, em, s.seasonXp);
+        setMax('investigator', mk, em, s.investigatorPoints);
+    }
+
+    const activeMonthKey = getBerlinSeasonKey();
+    for (const u of usersRows) {
+        const em = String(u.email || '').trim().toLowerCase();
+        const mcMonth = validMonthKey(u.monthlyCoinsMonth) ? String(u.monthlyCoinsMonth).trim() : '';
+        if (mcMonth && (Number(u.monthlyCoins) || 0) > 0) {
+            setMax('coins', mcMonth, em, u.monthlyCoins);
+        }
+        const bmMonth = validMonthKey(u.bestMonthlyMonth) ? String(u.bestMonthlyMonth).trim() : '';
+        if (bmMonth && (Number(u.bestMonthlyCoins) || 0) > 0) {
+            setMax('coins', bmMonth, em, u.bestMonthlyCoins);
+        }
+        const sKey = validMonthKey(u.seasonKey) ? String(u.seasonKey).trim() : activeMonthKey;
+        if ((Number(u.seasonXp) || 0) > 0) setMax('seasonXp', sKey, em, u.seasonXp);
+        if ((Number(u.investigatorPoints) || 0) > 0) setMax('investigator', sKey, em, u.investigatorPoints);
+    }
+
+    const bestByCategory = {};
+    let overall = null;
+
+    for (const cat of categories) {
+        let best = null;
+        for (const [mk, mMap] of byCatMonth[cat].entries()) {
+            const myVal = mMap.get(cleanEmail) || 0;
+            if (myVal <= 0) continue;
+            let higher = 0;
+            for (const val of mMap.values()) {
+                if (val > myVal) higher++;
+            }
+            const rank = higher + 1;
+            const total = mMap.size;
+            const candidate = { rank, total, month: mk, value: myVal };
+            if (
+                !best
+                || candidate.rank < best.rank
+                || (candidate.rank === best.rank && candidate.value > best.value)
+                || (candidate.rank === best.rank && candidate.value === best.value && candidate.month > best.month)
+            ) {
+                best = candidate;
+            }
+        }
+        bestByCategory[cat] = best;
+        if (best) {
+            const ovCand = { category: cat, ...best };
+            if (
+                !overall
+                || ovCand.rank < overall.rank
+                || (ovCand.rank === overall.rank && ovCand.total > overall.total)
+                || (ovCand.rank === overall.rank && ovCand.total === overall.total && ovCand.month > overall.month)
+            ) {
+                overall = ovCand;
+            }
+        }
+    }
+
+    return {
+        ok: true,
+        monthsTracked: allMonths.size,
+        overall,
+        categories: bestByCategory
+    };
+}

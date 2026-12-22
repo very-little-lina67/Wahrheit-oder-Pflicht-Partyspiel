@@ -1,6 +1,49 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.41] - 2026-12-22
+
+### New Features
+- **Optional Questions in Game Ratings (`#rate-game-modal`, `#admin-ratings-box`):**
+  - Added 5 fitting optional questions to the rating dialog: **Favorite Mode**, **Truths & Dares variety**, **Design & Usability**, **Would you recommend it?**, and **Wishlist for upcoming updates** (alongside the 1–5 star rating and optional comment).
+  - Modal scrolls smoothly on mobile (`max-height: 90vh`) with full **DE / EN / NL** translations.
+  - Answers are saved cleanly inside `meta` and displayed neatly inside each rating card in the Admin Panel **⭐ Game Ratings** tab.
+
+### Misc
+- Version **2.1.41** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.41`; SW **`wop-party-v120`**.
+
+---
+
+
+## [2.1.40] - 2026-12-22
+
+### New Features
+- **Application Questions Preview for Admins & Master (`#admin-apply-questions-preview`, `openAdminApplyPreview()`):**
+  - Inside the Admin Panel **📋 Applications** tab, **Admins and Master** roles can now inspect all **8 questions**, placeholder hints, max character limits, and the required rules confirmation from the Apply form (hidden from moderators and regular players).
+  - Includes both a **collapsible questions list** inside the tab and a **read-only form preview modal** (disabled fields, hidden submit button), available even when no applications are open or applications are closed.
+  - Full question texts are also shown as tooltips on submitted application answer labels (DE/EN/NL).
+
+### Misc
+- Version **2.1.40** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.40`; SW **`wop-party-v119`**.
+
+---
+
+
+## [2.1.39] - 2026-12-22
+
+### New Features
+- **Best Monthly Rank in Statistics (`#profile-best-monthly-ranks-grid`, `GET /api/user/best-monthly-ranks`):**
+  - Added a new **🏅 Best Monthly Rank** subsection right below the existing profile stats (all existing stat cards remain untouched).
+  - Displays only the **best monthly rank ever achieved** per category with medal, month (`YYYY-MM`), and player count: **Best Overall Rank**, **Coins Rank**, **XP Rank**, **Tasks Rank**, **Playtime Rank**, **Streak Rank**, **Season Rank**, and **Detective Rank**.
+  - Computed server-side across all tracked months (`user_period_stats`), season history (`season_history`), and current account snapshots (excluding banned accounts), exposed via both `/api/progression/state` and `/api/user/best-monthly-ranks`.
+  - Full DE/EN/NL translations and offline/Pass-&-Play fallback.
+
+### Misc
+- Version **2.1.39** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.39`; SW **`wop-party-v118`**.
+
+---
+
+
 ## [2.1.38] - 2026-12-21
 
 ### New Features

@@ -123,6 +123,7 @@ import {
     saveCustomSticker,
     deleteCustomStickerBySlot,
     getUserProgressionState,
+    getUserBestMonthlyRanks,
     recordProgressionEvent,
     recordEliminationRoundResult,
     claimSeasonTierReward,
@@ -1147,7 +1148,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.38',
+        version: '2.1.41',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -2489,6 +2490,17 @@ app.get('/api/progression/state', requireAuth, async (req, res) => {
         res.json(state);
     } catch (err) {
         console.error('Progression-State-Fehler:', err);
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/user/best-monthly-ranks', requireAuth, async (req, res) => {
+    try {
+        const result = await getUserBestMonthlyRanks(req.authUser.email);
+        if (!result.ok) return res.status(400).json({ error: result.error || 'failed' });
+        res.json(result);
+    } catch (err) {
+        console.error('Best-Monthly-Ranks-Fehler:', err);
         res.status(500).json({ error: err.message });
     }
 });

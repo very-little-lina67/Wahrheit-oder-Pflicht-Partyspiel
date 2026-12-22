@@ -22,12 +22,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.38"></script>
+    <script src="js/wop-socket-client.js?v=2.1.41"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.38">
+    <link rel="stylesheet" href="css/style.css?v=2.1.41">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.38">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.41">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -257,7 +257,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.38</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.41</span>
             </div>
         </div>
     </div>
@@ -759,6 +759,18 @@
                     <div class="stat-card"><span class="stat-label" id="ui-stat-challenges-done-label">Challenges</span><span class="stat-value" id="stat-challenges-done">0</span></div>
                 </div>
 
+                <h4 id="ui-profile-best-monthly-ranks-head" class="profile-averages-subhead">🏅 Bester Monatsrang</h4>
+                <div class="profile-stats-grid" id="profile-best-monthly-ranks-grid">
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-overall-label">Bester Rang gesamt</span><span class="stat-value stat-value-rank" id="stat-best-rank-overall">—</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-coins-label">Coins-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-coins">—</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-xp-label">XP-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-xp">—</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-tasks-label">Aufgaben-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-tasks">—</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-playtime-label">Spielzeit-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-playtime">—</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-streak-label">Streak-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-streak">—</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-season-label">Season-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-season">—</span></div>
+                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-detective-label">Ermittler-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-detective">—</span></div>
+                </div>
+
                 <div id="profile-temp-badges-box" class="temp-badges-strip hidden" style="margin-top:10px;">
                     <div id="ui-temp-badges-title" class="temp-badges-title">⏳ Aktive Temporäre Badges</div>
                     <div id="profile-temp-badges-list" class="temp-badges-list"></div>
@@ -952,7 +964,7 @@
 
     <!-- SPIEL BEWERTEN -->
     <div id="rate-game-modal" class="modal-overlay hidden">
-        <div class="modal-content" style="max-width:400px;">
+        <div class="modal-content" style="max-width:440px;max-height:90vh;overflow-y:auto;">
             <h2 id="ui-rate-title" style="color:var(--accent-color);margin-top:0;font-size:1.2rem;">⭐ Spiel bewerten</h2>
             <p id="ui-rate-desc" style="font-size:13px;color:#ccc;margin:0 0 8px 0;">Wie gefällt dir Wahrheit oder Pflicht? (1–5 Sterne)</p>
             <p id="ui-rate-avg" style="font-size:13px;color:#fbbf24;margin:0 0 12px 0;text-align:center;font-weight:600;">—</p>
@@ -964,6 +976,23 @@
                 <button type="button" id="rate-star-5" class="rate-star-btn" onclick="setGameRatingStars(5)" aria-label="5 Sterne">★</button>
             </div>
             <p style="text-align:center;margin:8px 0 12px;color:#fbbf24;font-weight:600;"><span id="rate-stars-value">—</span></p>
+            <div class="rate-questions-wrap" id="rate-questions-wrap">
+                <p id="ui-rate-questions-hint" class="rate-questions-hint">Kurze Fragen (optional):</p>
+                <label for="rate-q-fav-mode" id="ui-rate-q-fav-mode-label" class="rate-q-label">Welcher Modus macht dir am meisten Spaß?</label>
+                <select id="rate-q-fav-mode" class="rate-q-field"></select>
+
+                <label for="rate-q-tasks" id="ui-rate-q-tasks-label" class="rate-q-label">Wie findest du die Wahrheiten &amp; Pflichten?</label>
+                <select id="rate-q-tasks" class="rate-q-field"></select>
+
+                <label for="rate-q-design" id="ui-rate-q-design-label" class="rate-q-label">Wie findest du Design &amp; Bedienung?</label>
+                <select id="rate-q-design" class="rate-q-field"></select>
+
+                <label for="rate-q-recommend" id="ui-rate-q-recommend-label" class="rate-q-label">Würdest du das Spiel Freunden weiterempfehlen?</label>
+                <select id="rate-q-recommend" class="rate-q-field"></select>
+
+                <label for="rate-q-wishlist" id="ui-rate-q-wishlist-label" class="rate-q-label">Was wünschst du dir als Nächstes?</label>
+                <input type="text" id="rate-q-wishlist" class="rate-q-field" maxlength="200" placeholder="z. B. neue Modi, Aufgaben, Themes …">
+            </div>
             <label for="rate-game-note" id="ui-rate-note-label" style="font-size:12px;color:#ccc;">Optionaler Kommentar</label>
             <textarea id="rate-game-note" rows="2" placeholder="Was gefällt dir / was fehlt?" style="font-size:13px;width:100%;margin-bottom:12px;"></textarea>
             <div style="display:flex;gap:8px;">
@@ -1028,6 +1057,7 @@
     <div id="admin-apply-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeAdminApplyModal()" style="z-index:10070;">
         <div class="modal-box" style="max-width:540px;max-height:90vh;overflow-y:auto;" onclick="event.stopPropagation()">
             <h3 id="ui-admin-apply-title">📋 Als Admin / Moderator bewerben</h3>
+            <div id="admin-apply-preview-banner" class="admin-apply-preview-banner hidden">👁️ Vorschau-Modus (Admin/Master) – nur Ansicht</div>
             <p id="ui-admin-apply-desc" style="font-size:12px;color:#aaa;margin:0 0 12px 0;">Beantworte die Fragen ehrlich &amp; ausführlich. Admins und Masters stimmen ab (max. 3 Tage).</p>
             <div id="admin-apply-form" style="display:flex;flex-direction:column;gap:10px;">
                 <label style="font-size:12px;"><span id="ui-aa-q1">1. Warum möchtest du Admin oder Moderator werden?</span>
@@ -1149,6 +1179,13 @@
             <div class="box-section admin-panel hidden" data-admin-panel="applications" id="admin-applications-box">
                 <h4 id="ui-admin-applications-head" style="margin:0 0 8px 0; color:#a78bfa; font-size: 13px;">📋 Admin-Bewerbungen</h4>
                 <p id="ui-admin-applications-desc" style="font-size:11px;color:#aaa;margin:0 0 8px 0;">Abstimmung läuft 3 Tage oder bis alle Admins/Masters abgestimmt haben. Master-Stimme zählt doppelt.</p>
+                <div id="admin-apply-questions-preview" class="admin-apply-q-preview hidden">
+                    <div class="admin-apply-q-preview-actions">
+                        <button type="button" class="btn-secondary admin-apply-q-btn" id="ui-admin-apply-q-toggle" onclick="toggleAdminApplyQuestionsPreview()">👁️ Bewerbungsfragen anzeigen (8)</button>
+                        <button type="button" class="btn-primary admin-apply-q-btn" id="ui-admin-apply-q-open-modal" onclick="openAdminApplyPreview()">📋 Formular-Vorschau öffnen</button>
+                    </div>
+                    <div id="admin-apply-questions-list" class="admin-apply-questions-list hidden"></div>
+                </div>
                 <div id="admin-applications-list" class="admin-list"></div>
             </div>
 
@@ -1762,21 +1799,21 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.38</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.41</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.38"></script>
+    <script src="js/cookie-consent.js?v=2.1.41"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.38"></script>
+    <script src="js/sileo-bundle.js?v=2.1.41"></script>
     <!-- Gemeinsamer Inhalts- & Kindermodus-Filter -->
-    <script src="js/content-filter.js?v=2.1.38"></script>
+    <script src="js/content-filter.js?v=2.1.41"></script>
     <!-- Gebündelte Chat-Sticker (ohne lose Bilddateien) -->
-    <script src="js/stickers.js?v=2.1.38"></script>
+    <script src="js/stickers.js?v=2.1.41"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.38"></script>
+    <script src="js/app.js?v=2.1.41"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {

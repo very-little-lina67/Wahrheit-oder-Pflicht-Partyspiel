@@ -5,6 +5,49 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.41] - 2026-12-22
+
+### Neue Features
+- **Optionale Fragen bei Spiel-Bewertungen (`#rate-game-modal`, `#admin-ratings-box`):**
+  - Das Bewertungsfenster wurde um 5 passende, optionale Fragen erweitert: **Lieblingsmodus**, **Wahrheiten & Pflichten**, **Design & Bedienung**, **Weiterempfehlung** und **Wünsche für nächste Updates** (zusätzlich zur 1–5 Sterne-Wertung und dem optionalen Kommentar).
+  - Das Fenster bleibt mobil scrollbar (`max-height: 90vh`) und alle Fragen/Antworten sind in **DE / EN / NL** übersetzt.
+  - Antworten werden strukturiert in `meta` gespeichert und im Admin-Panel unter **⭐ Spiel-Bewertungen** übersichtlich bei jeder Bewertung angezeigt.
+
+### Sonstiges
+- Version **2.1.41** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.41`; SW **`wop-party-v120`**.
+
+---
+
+
+## [2.1.40] - 2026-12-22
+
+### Neue Features
+- **Bewerbungsfragen-Ansicht für Admins & Master (`#admin-apply-questions-preview`, `openAdminApplyPreview()`):**
+  - Im Admin-Panel unter **📋 Bewerbungen** haben **Admins und Master** jetzt Zugriff auf alle **8 Fragen**, Platzhalter-Hinweise, Zeichenlimits und die Pflicht-Bestätigung des „Als Admin/Mod bewerben“-Formulars (für Moderatoren und reguläre Spieler ausgeblendet).
+  - Zwei bequeme Ansichten: direkt **aufklappbare Fragenliste** im Bewerbungen-Tab sowie eine **Formular-Vorschau im Nur-Ansicht-Modus** (Eingabefelder schreibgeschützt, Absenden-Button ausgeblendet) – auch nutzbar, wenn gerade keine Bewerbungen offen oder Bewerbungen geschlossen sind.
+  - Vollständige Fragetexte stehen zusätzlich als Hover-Tooltip an den Antworten eingegangener Bewerbungen bereit (DE/EN/NL).
+
+### Sonstiges
+- Version **2.1.40** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.40`; SW **`wop-party-v119`**.
+
+---
+
+
+## [2.1.39] - 2026-12-22
+
+### Neue Features
+- **Bester Monatsrang in den Statistiken (`#profile-best-monthly-ranks-grid`, `GET /api/user/best-monthly-ranks`):**
+  - Neuer Bereich **🏅 Bester Monatsrang** direkt unter den bestehenden Profil-Statistiken (alle bisherigen Karten bleiben unverändert).
+  - Zeigt pro Kategorie ausschließlich das **beste jemals erreichte Monatsergebnis** inklusive Medaille, Monat (`YYYY-MM`) und Spieleranzahl: **Bester Rang gesamt**, **Coins-Rang**, **XP-Rang**, **Aufgaben-Rang**, **Spielzeit-Rang**, **Streak-Rang**, **Season-Rang** und **Ermittler-Rang**.
+  - Berechnung direkt auf dem Server aus allen erfassten Monatsdaten (`user_period_stats`), der Saison-Historie (`season_history`) und aktuellen Kontodaten (ohne gesperrte Konten) sowie Auslieferung in `/api/progression/state` und `/api/user/best-monthly-ranks`.
+  - Mit DE/EN/NL-Übersetzungen und Offline-/Pass-&-Play-Unterstützung.
+
+### Sonstiges
+- Version **2.1.39** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.39`; SW **`wop-party-v118`**.
+
+---
+
+
 ## [2.1.38] - 2026-12-21
 
 ### Neue Features

@@ -5,6 +5,49 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.41] - 2026-12-22
+
+### Nieuwe Functies
+- **Optionele vragen bij Spelbeoordelingen (`#rate-game-modal`, `#admin-ratings-box`):**
+  - Het beoordelingsvenster is uitgebreid met 5 passende optionele vragen: **Favoriete modus**, **Waarheden & Opdrachten**, **Design & Gebruiksgemak**, **Aanraden aan vrienden** en **Wensen voor de volgende update** (naast de 1–5 sterrenbeoordeling en optionele opmerking).
+  - Mobiel scrollbaar (`max-height: 90vh`) met volledige **DE / EN / NL**-vertalingen.
+  - Antwoorden worden netjes opgeslagen in `meta` en overzichtelijk getoond bij elke kaart in het Admin-panel onder **⭐ Spelbeoordelingen**.
+
+### Overig
+- Versie **2.1.41** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.41`; SW **`wop-party-v120`**.
+
+---
+
+
+## [2.1.40] - 2026-12-22
+
+### Nieuwe Functies
+- **Overzicht van sollicitatievragen voor Admins & Master (`#admin-apply-questions-preview`, `openAdminApplyPreview()`):**
+  - In het Admin-panel onder **📋 Sollicitaties** hebben **Admins en Master** nu toegang tot alle **8 vragen**, voorbeeldteksten, tekenlimieten en de verplichte regelbevestiging van het sollicitatieformulier (verborgen voor moderators en gewone spelers).
+  - Bevat zowel een **uitklapbare vragenlijst** in het tabblad als een **alleen-lezen formuliervoorbeeld** (velden uitgeschakeld, verzendknop verborgen) – ook beschikbaar als er geen open sollicitaties zijn of sollicitaties gesloten zijn.
+  - Volledige vraagteksten zijn ook als tooltip zichtbaar op de antwoordlabels van ingezonden sollicitaties (DE/EN/NL).
+
+### Overig
+- Versie **2.1.40** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.40`; SW **`wop-party-v119`**.
+
+---
+
+
+## [2.1.39] - 2026-12-22
+
+### Nieuwe Functies
+- **Beste maandrang in Statistieken (`#profile-best-monthly-ranks-grid`, `GET /api/user/best-monthly-ranks`):**
+  - Nieuwe sectie **🏅 Beste maandrang** direct onder de bestaande profielstatistieken (alle bestaande kaarten blijven ongewijzigd).
+  - Toont per categorie uitsluitend het **beste ooit behaalde maandresultaat** met medaille, maand (`YYYY-MM`) en aantal spelers: **Beste rang totaal**, **Munten-rang**, **XP-rang**, **Opdrachten-rang**, **Speeltijd-rang**, **Streak-rang**, **Seizoen-rang** en **Speurder-rang**.
+  - Server-side berekend over alle vastgelegde maanden (`user_period_stats`), seizoensgeschiedenis (`season_history`) en actuele accountdata (zonder geblokkeerde accounts), beschikbaar via `/api/progression/state` en `/api/user/best-monthly-ranks`.
+  - Volledige DE/EN/NL-vertalingen en offline/Pass-&-Play-ondersteuning.
+
+### Overig
+- Versie **2.1.39** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.39`; SW **`wop-party-v118`**.
+
+---
+
+
 ## [2.1.38] - 2026-12-21
 
 ### Nieuwe Functies
