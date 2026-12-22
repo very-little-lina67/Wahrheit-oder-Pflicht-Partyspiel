@@ -5,6 +5,18 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.42] - 2026-12-22
+
+### Verbesserungen
+- **Doppelte Bewertungs-Option im Feedback entfernt (`#feedback-type`):**
+  - Der Eintrag **„⭐ Spiel bewerten“** wurde aus dem Feedback-Dropdown entfernt, da Spiel-Bewertungen (inkl. Sterne & optionaler Fragen) jetzt direkt über den eigenen **⭐ Bewerten**-Button abgegeben werden.
+
+### Sonstiges
+- Version **2.1.42** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.42`; SW **`wop-party-v121`**.
+
+---
+
+
 ## [2.1.41] - 2026-12-22
 
 ### Neue Features

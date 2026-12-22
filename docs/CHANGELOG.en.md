@@ -1,6 +1,18 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.42] - 2026-12-22
+
+### Improvements
+- **Removed duplicate Rating option from Feedback (`#feedback-type`):**
+  - Removed **“⭐ Rate the game”** from the feedback dropdown since ratings (with stars & optional questions) are handled directly via the dedicated **⭐ Rate** button.
+
+### Misc
+- Version **2.1.42** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.42`; SW **`wop-party-v121`**.
+
+---
+
+
 ## [2.1.41] - 2026-12-22
 
 ### New Features

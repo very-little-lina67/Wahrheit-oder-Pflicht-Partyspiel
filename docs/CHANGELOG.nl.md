@@ -5,6 +5,18 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.42] - 2026-12-22
+
+### Verbeteringen
+- **Dubbele beoordelingsoptie uit Feedback verwijderd (`#feedback-type`):**
+  - De optie **„⭐ Beoordeel het spel“** is uit het feedback-menu gehaald omdat beoordelingen (incl. sterren & optionele vragen) nu rechtstreeks via de eigen **⭐ Beoordelen**-knop worden verstuurd.
+
+### Overig
+- Versie **2.1.42** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.42`; SW **`wop-party-v121`**.
+
+---
+
+
 ## [2.1.41] - 2026-12-22
 
 ### Nieuwe Functies
