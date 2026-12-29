@@ -5,6 +5,48 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.49] - 2026-12-30
+
+### Verbesserungen & Änderungen
+- **Fallende Silvester-Emojis entfernt (`js/app.js`, `css/style.css`):**
+  - Die herabfallenden Silvester-Partikel/Emojis (`✨`, `🎆`, `🎇`, `✦`, `★`, `•` in `#wop-snow-layer`) wurden komplett abgeschaltet, sodass die Karten und Texte frei bleiben und nur noch der animierte **Feuerwerk-Hintergrund** (`#wop-fireworks-canvas`) leuchtet.
+  - Der Weihnachtsschnee bleibt in der Advents-/Weihnachtszeit unverändert aktiv.
+
+### Bugfixes
+- **Feuerwerk-Synchronisierung abgesichert (`js/app.js`):** `ensureChristmasSnow()` bricht nicht mehr vorzeitig vor `syncSilvesterFireworks()` ab, damit das Silvester-Feuerwerk auf allen Geräten zuverlässig läuft.
+
+### Sonstiges
+- Version **2.1.49** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.49`; SW **`wop-party-v128`**.
+
+---
+
+
+## [2.1.48] - 2026-12-30
+
+### Bugfixes
+- **Monatsrückblick-Fenster lässt sich wieder schließen & erscheint nicht mehr leer (`css/style.css`):**
+  - Eine zu hohe CSS-Spezifität bei `body.theme-silvester-default.wop-fireworks-active .modal-overlay.wop-focused-overlay` (sowie im Weihnachts-Theme) hat `.hidden` (`display: none !important`) überschrieben. Dadurch wurde das leere Rückblick-Modal dauerhaft über der App angezeigt und **✕** / **← Zurück** wirkten ohne Funktion.
+  - Alle `.wop-focused-overlay`-Regeln sind jetzt sauber auf `:not(.hidden)` begrenzt und die `.hidden`-Regeln besitzen volle Spezifität – das Modal öffnet sich nur noch, wenn es wirklich angezeigt werden soll, und schließt sofort per **✕**, **← Zurück**, Hintergrund-Klick oder **Esc**.
+
+### Sonstiges
+- Version **2.1.48** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.48`; SW **`wop-party-v127`**.
+
+---
+
+
+## [2.1.47] - 2026-12-29
+
+### Verbesserungen & Änderungen
+- **Animierter Silvester-Feuerwerkshintergrund ab 29.12. bis 01.01. (`index.html`, `js/app.js`, `lib/lobby-policy.mjs`, `tests/seasonal.test.mjs`):**
+  - Das animierte Silvester-Feuerwerk läuft jetzt jedes Jahr **vom 29.12. bis einschließlich 01.01.** (Europe/Berlin) – also schon ab heute – und schaltet sich pünktlich zum Wechsel auf den **02.01.** automatisch wieder ab.
+  - Die Mitternachts-Prüfung (`seasonalThemeDayCheck()`) ruft beim Tageswechsel zusätzlich direkt `syncSilvesterFireworks()` auf, damit die Animation auch bei offenem Tab sofort stoppt.
+
+### Sonstiges
+- Version **2.1.47** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.47`; SW **`wop-party-v126`**.
+
+---
+
+
 ## [2.1.46] - 2026-12-29
 
 ### Verbesserungen & Änderungen

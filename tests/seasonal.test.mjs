@@ -52,7 +52,7 @@ test('Christmas Special and Christmas Eve gift recur every year at the same time
     assert.equal(isXmasAdultSeason('2033-11-27'), true);
 });
 
-test('Silvester season and Fireworks background activate strictly on Dec 31 and Jan 1 every year', () => {
+test('Silvester season and Fireworks background activate from Dec 29 through Jan 1 and turn off on Jan 2 every year', () => {
     for (const yr of [2026, 2027, 2028, 2030]) {
         assert.equal(isSilvesterSeason(`${yr}-12-28`), false);
         assert.equal(isSilvesterSeason(`${yr}-12-29`), true);
@@ -61,8 +61,9 @@ test('Silvester season and Fireworks background activate strictly on Dec 31 and 
         assert.equal(isSilvesterSeason(`${yr + 1}-01-01`), true);
         assert.equal(isSilvesterSeason(`${yr + 1}-01-02`), false);
 
-        assert.equal(isSilvesterFireworksDay(`${yr}-12-29`), false);
-        assert.equal(isSilvesterFireworksDay(`${yr}-12-30`), false);
+        assert.equal(isSilvesterFireworksDay(`${yr}-12-28`), false);
+        assert.equal(isSilvesterFireworksDay(`${yr}-12-29`), true);
+        assert.equal(isSilvesterFireworksDay(`${yr}-12-30`), true);
         assert.equal(isSilvesterFireworksDay(`${yr}-12-31`), true);
         assert.equal(isSilvesterFireworksDay(`${yr + 1}-01-01`), true);
         assert.equal(isSilvesterFireworksDay(`${yr + 1}-01-02`), false);

@@ -1,6 +1,48 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.49] - 2026-12-30
+
+### Improvements & Changes
+- **Removed Falling Silvester Emojis (`js/app.js`, `css/style.css`):**
+  - Disabled the falling New Year's overlay emojis/sparkles (`✨`, `🎆`, `🎇`, `✦`, `★`, `•` inside `#wop-snow-layer`) so cards and text stay completely clear while the animated **fireworks background** (`#wop-fireworks-canvas`) continues shining behind them.
+  - Christmas snow remains unchanged during the holiday season.
+
+### Bug Fixes
+- **Reliable Fireworks Sync (`js/app.js`):** `ensureChristmasSnow()` no longer returns early before calling `syncSilvesterFireworks()`, ensuring the fireworks canvas stays reliably synced.
+
+### Misc
+- Version **2.1.49** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.49`; SW **`wop-party-v128`**.
+
+---
+
+
+## [2.1.48] - 2026-12-30
+
+### Bug Fixes
+- **Fixed Stuck Monthly Recap Modal (`css/style.css`):**
+  - Higher CSS specificity on `body.theme-silvester-default.wop-fireworks-active .modal-overlay.wop-focused-overlay` (and the Christmas theme selector) overrode `.hidden` (`display: none !important`), forcing the empty recap popup open and making **✕** and **← Back** appear unresponsive.
+  - All `.wop-focused-overlay` display rules are now scoped with `:not(.hidden)` and `.hidden` rules match full theme specificity, so closing works immediately via **✕**, **← Back**, backdrop tap, or **Esc**.
+
+### Misc
+- Version **2.1.48** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.48`; SW **`wop-party-v127`**.
+
+---
+
+
+## [2.1.47] - 2026-12-29
+
+### Improvements & Changes
+- **Animated New Year's Fireworks from Dec 29 through Jan 1 (`index.html`, `js/app.js`, `lib/lobby-policy.mjs`, `tests/seasonal.test.mjs`):**
+  - The animated Silvester fireworks background now runs every year from **Dec 29 through Jan 1** (Europe/Berlin) and automatically switches off right at the transition to **Jan 2**.
+  - The midnight rollover check (`seasonalThemeDayCheck()`) also calls `syncSilvesterFireworks()` directly so the animation stops immediately even if the app stays open across midnight.
+
+### Misc
+- Version **2.1.47** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.47`; SW **`wop-party-v126`**.
+
+---
+
+
 ## [2.1.46] - 2026-12-29
 
 ### Improvements & Changes

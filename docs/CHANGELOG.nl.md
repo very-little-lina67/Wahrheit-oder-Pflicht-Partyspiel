@@ -5,6 +5,48 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.49] - 2026-12-30
+
+### Verbeteringen & Wijzigingen
+- **Vallende Silvester-emoji's verwijderd (`js/app.js`, `css/style.css`):**
+  - De vallende oud-en-nieuwsymbolen (`✨`, `🎆`, `🎇`, `✦`, `★`, `•` in `#wop-snow-layer`) zijn uitgeschakeld zodat kaarten en tekst helemaal rustig blijven en alleen de geanimeerde **vuurwerkachtergrond** (`#wop-fireworks-canvas`) zichtbaar is.
+  - De kerstsneeuw blijft tijdens de kerstperiode gewoon actief.
+
+### Opgeloste Bugs
+- **Betrouwbare vuurwerksynchronisatie (`js/app.js`):** `ensureChristmasSnow()` keert niet meer vroegtijdig terug vóór `syncSilvesterFireworks()`, zodat de vuurwerkachtergrond altijd betrouwbaar draait.
+
+### Overig
+- Versie **2.1.49** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.49`; SW **`wop-party-v128`**.
+
+---
+
+
+## [2.1.48] - 2026-12-30
+
+### Opgeloste Bugs
+- **Vastzittend maandoverzicht-venster opgelost (`css/style.css`):**
+  - Hogere CSS-specificiteit op `body.theme-silvester-default.wop-fireworks-active .modal-overlay.wop-focused-overlay` (en het kerstthema) overschreef `.hidden` (`display: none !important`), waardoor het lege overzicht steeds open bleef staan en **✕** en **← Terug** niet reageerden.
+  - Alle `.wop-focused-overlay`-regels gebruiken nu `:not(.hidden)` en de `.hidden`-regels hebben volledige specificiteit, zodat sluiten meteen werkt via **✕**, **← Terug**, achtergrondklik of **Esc**.
+
+### Overig
+- Versie **2.1.48** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.48`; SW **`wop-party-v127`**.
+
+---
+
+
+## [2.1.47] - 2026-12-29
+
+### Verbeteringen & Wijzigingen
+- **Geanimeerd oud-en-nieuwvuurwerk van 29 dec. t/m 1 jan. (`index.html`, `js/app.js`, `lib/lobby-policy.mjs`, `tests/seasonal.test.mjs`):**
+  - De geanimeerde Silvester-vuurwerkachtergrond draait nu elk jaar van **29 december t/m 1 januari** (Europe/Berlin) en stopt automatisch zodra het **2 januari** wordt.
+  - De middernachtcontrole (`seasonalThemeDayCheck()`) roept bij de datumwissel ook direct `syncSilvesterFireworks()` aan, zodat de animatie meteen stopt als de tab open blijft staan.
+
+### Overig
+- Versie **2.1.47** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.47`; SW **`wop-party-v126`**.
+
+---
+
+
 ## [2.1.46] - 2026-12-29
 
 ### Verbeteringen & Wijzigingen

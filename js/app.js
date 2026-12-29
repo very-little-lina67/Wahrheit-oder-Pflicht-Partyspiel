@@ -4628,10 +4628,10 @@ let truthCount = 0;
             const md = getBerlinDateKey(d).slice(5, 10);
             return md >= "12-29" || md <= "01-01";
         }
-        /** Animierter Feuerwerk-Hintergrund: jedes Jahr am 31.12. und 01.01. (Europe/Berlin) */
+        /** Animierter Feuerwerk-Hintergrund: jedes Jahr vom 29.12. bis einschließlich 01.01. (ab 02.01. 00:00 Berlin wieder aus) */
         function isSilvesterFireworksDay(d = new Date()) {
             const md = getBerlinDateKey(d).slice(5, 10);
-            return md === "12-31" || md === "01-01";
+            return md >= "12-29" || md <= "01-01";
         }
         function getShopEmoteCatalog() {
             const list = PREMIUM_EMOTES.slice();
@@ -8455,38 +8455,30 @@ let truthCount = 0;
                 }
                 const cls = document.body.className || "";
                 const wantXmas = /\btheme-christmas-default\b/.test(cls) && isSnowEnabled();
-                const wantSilvester = /\btheme-silvester-default\b/.test(cls) && isSnowEnabled();
-                if (!wantXmas && !wantSilvester) {
-                    layer.innerHTML = "";
-                    return;
-                }
-                if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                    layer.innerHTML = "";
-                    return;
-                }
+                const reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
                 layer.innerHTML = "";
-                const count = Math.min(28, Math.max(14, Math.floor(window.innerWidth / 45)));
-                const glyphs = wantSilvester
-                    ? ["✨", "🎆", "🎇", "✦", "★", "•"]
-                    : ["❄", "❅", "❆", "❄", "❅", "•"];
-                const frag = document.createDocumentFragment();
-                for (let i = 0; i < count; i++) {
-                    const s = document.createElement("span");
-                    s.className = wantSilvester ? "wop-sparkle" : "wop-snowflake";
-                    s.textContent = glyphs[i % glyphs.length];
-                    const size = 10 + Math.random() * 18;
-                    const left = Math.random() * 100;
-                    const delay = -Math.random() * 16;
-                    const dur = 7 + Math.random() * 12;
-                    const drift = (Math.random() * 80 - 40).toFixed(1) + "px";
-                    s.style.left = left + "%";
-                    s.style.fontSize = size + "px";
-                    s.style.animationDuration = dur + "s";
-                    s.style.animationDelay = delay + "s";
-                    s.style.setProperty("--wop-drift", drift);
-                    frag.appendChild(s);
+                if (wantXmas && !reduced) {
+                    const count = Math.min(28, Math.max(14, Math.floor(window.innerWidth / 45)));
+                    const glyphs = ["❄", "❅", "❆", "❄", "❅", "•"];
+                    const frag = document.createDocumentFragment();
+                    for (let i = 0; i < count; i++) {
+                        const s = document.createElement("span");
+                        s.className = "wop-snowflake";
+                        s.textContent = glyphs[i % glyphs.length];
+                        const size = 10 + Math.random() * 18;
+                        const left = Math.random() * 100;
+                        const delay = -Math.random() * 16;
+                        const dur = 7 + Math.random() * 12;
+                        const drift = (Math.random() * 80 - 40).toFixed(1) + "px";
+                        s.style.left = left + "%";
+                        s.style.fontSize = size + "px";
+                        s.style.animationDuration = dur + "s";
+                        s.style.animationDelay = delay + "s";
+                        s.style.setProperty("--wop-drift", drift);
+                        frag.appendChild(s);
+                    }
+                    layer.appendChild(frag);
                 }
-                layer.appendChild(frag);
             } catch (e) {
                 console.warn("snow:", e);
             }
@@ -8806,6 +8798,7 @@ let truthCount = 0;
                     lastKey = key;
                     const cur = document.body.className || "";
                     if (isDefaultThemeName(cur)) setTheme("theme-default");
+                    try { syncSilvesterFireworks(); } catch (_) {}
                     try { applyChristmasSeasonTexts(); } catch (_) {}
                     try { updateShopEmoteButtons(); } catch (_) {}
                     try {

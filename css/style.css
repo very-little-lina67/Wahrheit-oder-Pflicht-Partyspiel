@@ -122,10 +122,12 @@
             overflow: hidden;
             contain: strict;
         }
-        body.theme-christmas-default #wop-snow-layer,
-        body.theme-silvester-default #wop-snow-layer {
+        body.theme-christmas-default #wop-snow-layer {
             display: block;
             z-index: 10055;
+        }
+        body.theme-silvester-default #wop-snow-layer {
+            display: none !important;
         }
         /* Inhalt über dem Body-Hintergrund */
         body.theme-christmas-default .wrap,
@@ -4623,9 +4625,9 @@ body:has(.wop-focused-overlay:not(.hidden)) #wop-fireworks-canvas {
     pointer-events: none !important;
 }
 
-.wop-focused-overlay,
-body.theme-christmas-default .wop-focused-overlay,
-body.theme-silvester-default .wop-focused-overlay {
+.wop-focused-overlay:not(.hidden),
+body.theme-christmas-default .wop-focused-overlay:not(.hidden),
+body.theme-silvester-default .wop-focused-overlay:not(.hidden) {
     z-index: 10120 !important;
     position: fixed !important;
     inset: 0 !important;
@@ -4643,7 +4645,9 @@ body.theme-silvester-default .wop-focused-overlay {
     overflow-y: auto !important;
 }
 
-.wop-focused-overlay.hidden {
+.wop-focused-overlay.hidden,
+body.theme-christmas-default .wop-focused-overlay.hidden,
+body.theme-silvester-default .wop-focused-overlay.hidden {
     display: none !important;
 }
 
@@ -7211,7 +7215,7 @@ body.theme-silvester-default.wop-fireworks-active .container {
 }
 
 body.theme-silvester-default.wop-fireworks-active #wop-snow-layer {
-    opacity: 0.72;
+    display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -7255,11 +7259,11 @@ body:has(.modal-overlay.wop-focused-overlay:not(.hidden)) #wop-fireworks-canvas 
     pointer-events: none !important;
 }
 
-body .modal-overlay.wop-focused-overlay,
-body.theme-default .modal-overlay.wop-focused-overlay,
-body.theme-christmas-default .modal-overlay.wop-focused-overlay,
-body.theme-silvester-default .modal-overlay.wop-focused-overlay,
-body.theme-silvester-default.wop-fireworks-active .modal-overlay.wop-focused-overlay {
+body .modal-overlay.wop-focused-overlay:not(.hidden),
+body.theme-default .modal-overlay.wop-focused-overlay:not(.hidden),
+body.theme-christmas-default .modal-overlay.wop-focused-overlay:not(.hidden),
+body.theme-silvester-default .modal-overlay.wop-focused-overlay:not(.hidden),
+body.theme-silvester-default.wop-fireworks-active .modal-overlay.wop-focused-overlay:not(.hidden) {
     z-index: 10120 !important;
     position: fixed !important;
     inset: 0 !important;
@@ -7276,7 +7280,11 @@ body.theme-silvester-default.wop-fireworks-active .modal-overlay.wop-focused-ove
     overflow-y: auto !important;
 }
 
-body .modal-overlay.wop-focused-overlay.hidden {
+body .modal-overlay.wop-focused-overlay.hidden,
+body.theme-default .modal-overlay.wop-focused-overlay.hidden,
+body.theme-christmas-default .modal-overlay.wop-focused-overlay.hidden,
+body.theme-silvester-default .modal-overlay.wop-focused-overlay.hidden,
+body.theme-silvester-default.wop-fireworks-active .modal-overlay.wop-focused-overlay.hidden {
     display: none !important;
 }
 
