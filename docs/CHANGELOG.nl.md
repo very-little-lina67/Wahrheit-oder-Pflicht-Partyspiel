@@ -5,6 +5,33 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.51] - 2026-12-30
+
+### Verbeteringen & Wijzigingen
+- **Subtiel oud-en-nieuwvuurwerk over de kaarten (`css/style.css`, `js/app.js`):**
+  - Het vuurwerk ligt nu net als de sneeuw rustig over de kaarten heen (`z-index: 10055`, `pointer-events: none`, `mix-blend-mode: screen`, `opacity: 0.42`), zodat het zichtbaar is zonder te irriteren of de leesbaarheid te verstoren.
+  - Rustiger tempo (~2,2–4,6 s tussen lanceringen, maximaal 2 vuurpijlen tegelijk), kleinere en fijnere vonken en zachtere flitsen; alle kaarten en pagina's behouden weer hun prettige, goed leesbare achtergrond.
+
+### Overig
+- Versie **2.1.51** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.51`; SW **`wop-party-v130`**.
+
+---
+
+
+## [2.1.50] - 2026-12-30
+
+### Verbeteringen & Wijzigingen
+- **Duidelijker & overal zichtbaar oud-en-nieuwvuurwerk (`css/style.css`, `js/app.js`):**
+  - De dekkende donkere overlays op Login, Profiel, Shop, Vrienden en modals (`.app-page`, `.dm-page`, `.modal-overlay`) zijn tijdens de vuurwerkdagen transparant gemaakt zodat het vuurwerk helder achter elk scherm te zien is.
+  - Grotere en fellere vonken, langere lichtsporen, sterkere flitsen, hogere vuurwerksnelheid, `opacity: 1` met `mix-blend-mode: normal` en directe openingsexplosies; kaarten blijven goed leesbaar door het donkere glas.
+  - Losgekoppeld van de sneeuwschakelaar (respecteert nog steeds `prefers-reduced-motion`).
+
+### Overig
+- Versie **2.1.50** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.50`; SW **`wop-party-v129`**.
+
+---
+
+
 ## [2.1.49] - 2026-12-30
 
 ### Verbeteringen & Wijzigingen

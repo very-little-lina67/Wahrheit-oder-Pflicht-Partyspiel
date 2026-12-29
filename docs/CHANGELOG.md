@@ -5,6 +5,33 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.51] - 2026-12-30
+
+### Verbesserungen & Änderungen
+- **Dezentes Silvester-Feuerwerk über den Karten (`css/style.css`, `js/app.js`):**
+  - Das Feuerwerk liegt jetzt genau wie der Schnee sanft über den Karten (`z-index: 10055`, `pointer-events: none`, `mix-blend-mode: screen`, `opacity: 0.42`), sodass man es überall sieht, ohne dass es beim Lesen oder Tippen stört.
+  - Ruhigerer Takt (alle ~2,2–4,6 Sekunden, maximal 2 Raketen gleichzeitig), kleinere, feinere Funken und weichere Lichthöfe statt greller Explosionen; alle Karten und Seiten behalten wieder ihre angenehme, gut lesbare Oberfläche.
+
+### Sonstiges
+- Version **2.1.51** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.51`; SW **`wop-party-v130`**.
+
+---
+
+
+## [2.1.50] - 2026-12-30
+
+### Verbesserungen & Änderungen
+- **Silvester-Feuerwerk deutlich heller & überall sichtbar (`css/style.css`, `js/app.js`):**
+  - Die dunklen, blickdichten Overlays auf Login, Profil, Shop, Freunden & Modals (`.app-page`, `.dm-page`, `.modal-overlay`) wurden während der Silvester-Feuerwerkstage transparent geschaltet, sodass die Raketen nicht mehr dahinter verschwinden.
+  - Größere, kräftigere Partikel, längere Leuchtspuren, hellere Explosions-Halos, `opacity: 1` mit `mix-blend-mode: normal`, höhere Startfrequenz und sofortige Start-Explosionen links und rechts – die Texte auf den Karten bleiben durch das dunkle Glas trotzdem super lesbar.
+  - Das Feuerwerk läuft jetzt unabhängig vom Schnee-Schalter (respektiert weiterhin `prefers-reduced-motion`).
+
+### Sonstiges
+- Version **2.1.50** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.50`; SW **`wop-party-v129`**.
+
+---
+
+
 ## [2.1.49] - 2026-12-30
 
 ### Verbesserungen & Änderungen

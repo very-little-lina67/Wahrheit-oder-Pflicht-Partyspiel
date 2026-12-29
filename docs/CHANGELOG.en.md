@@ -1,6 +1,33 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.51] - 2026-12-30
+
+### Improvements & Changes
+- **Subtle New Year's Fireworks Over Cards (`css/style.css`, `js/app.js`):**
+  - Layered the fireworks canvas gently over cards just like the snow overlay (`z-index: 10055`, `pointer-events: none`, `mix-blend-mode: screen`, `opacity: 0.42`) so it stays clearly visible without getting in the way of reading or tapping.
+  - Tuned to a calmer, non-distracting pace (~2.2–4.6s intervals, max 2 rockets at once, softer halos, and delicate smaller sparks) while restoring clean, comfortable card backgrounds.
+
+### Misc
+- Version **2.1.51** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.51`; SW **`wop-party-v130`**.
+
+---
+
+
+## [2.1.50] - 2026-12-30
+
+### Improvements & Changes
+- **Brighter, Always-Visible New Year's Fireworks (`css/style.css`, `js/app.js`):**
+  - Made Silvester overlays on Login, Profile, Shop, Friends, and modals (`.app-page`, `.dm-page`, `.modal-overlay`) transparent so fireworks shine vividly behind every screen instead of being hidden by an opaque `#030310` layer.
+  - Upgraded particle size, trail length, flash halos, launch cadence, normal blending at full opacity, and immediate opening bursts while keeping card text crisp over translucent dark glass.
+  - Decoupled the fireworks canvas from the falling-snow toggle (still respects `prefers-reduced-motion`).
+
+### Misc
+- Version **2.1.50** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.50`; SW **`wop-party-v129`**.
+
+---
+
+
 ## [2.1.49] - 2026-12-30
 
 ### Improvements & Changes

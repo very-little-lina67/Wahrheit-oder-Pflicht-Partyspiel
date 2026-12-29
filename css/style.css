@@ -7168,7 +7168,7 @@ body.theme-silvester-default #elimination-winner-modal.modal-overlay {
     font-weight: 700;
 }
 
-/* ===== Silvester Feuerwerk-Hintergrund (jedes Jahr am 31.12. & 01.01.) ===== */
+/* ===== Silvester Feuerwerk-Overlay (jedes Jahr vom 29.12. bis 01.01., dezent über den Karten wie Schnee) ===== */
 #wop-fireworks-canvas {
     display: none;
     pointer-events: none;
@@ -7176,42 +7176,25 @@ body.theme-silvester-default #elimination-winner-modal.modal-overlay {
     inset: 0;
     width: 100vw;
     height: 100vh;
-    z-index: 0;
+    z-index: 10055;
     mix-blend-mode: screen;
-    opacity: 0.92;
+    opacity: 0.42;
 }
 
 body.theme-silvester-default.wop-fireworks-active #wop-fireworks-canvas {
     display: block;
+    z-index: 10055;
 }
 
 body.theme-silvester-default.wop-fireworks-active {
-    background-color: #030310;
+    background-color: #040314;
     background-image:
-        radial-gradient(ellipse at 18% 12%, rgba(251, 191, 36, 0.24), transparent 40%),
-        radial-gradient(ellipse at 82% 16%, rgba(168, 85, 247, 0.30), transparent 44%),
-        radial-gradient(ellipse at 50% 95%, rgba(244, 63, 94, 0.20), transparent 42%),
-        radial-gradient(ellipse at 25% 70%, rgba(56, 189, 248, 0.16), transparent 38%),
-        linear-gradient(180deg, #02030e 0%, #090724 45%, #160c36 78%, #070518 100%);
+        radial-gradient(ellipse at 18% 12%, rgba(251, 191, 36, 0.20), transparent 44%),
+        radial-gradient(ellipse at 82% 16%, rgba(168, 85, 247, 0.25), transparent 48%),
+        radial-gradient(ellipse at 50% 95%, rgba(244, 63, 94, 0.16), transparent 44%),
+        radial-gradient(ellipse at 25% 70%, rgba(56, 189, 248, 0.14), transparent 42%),
+        linear-gradient(180deg, #030312 0%, #090726 48%, #140b34 80%, #060418 100%);
     background-attachment: fixed;
-}
-
-body.theme-silvester-default.wop-fireworks-active .app-page,
-body.theme-silvester-default.wop-fireworks-active .dm-page,
-body.theme-silvester-default.wop-fireworks-active .modal-overlay {
-    background-color: #030310 !important;
-    background-image:
-        radial-gradient(ellipse at 18% 12%, rgba(251, 191, 36, 0.24), transparent 40%),
-        radial-gradient(ellipse at 82% 16%, rgba(168, 85, 247, 0.30), transparent 44%),
-        radial-gradient(ellipse at 50% 95%, rgba(244, 63, 94, 0.20), transparent 42%),
-        radial-gradient(ellipse at 25% 70%, rgba(56, 189, 248, 0.16), transparent 38%),
-        linear-gradient(180deg, #02030e 0%, #090724 45%, #160c36 78%, #070518 100%) !important;
-}
-
-/* On fireworks days keep cards slightly translucent so explosions shimmer around and through the glass */
-body.theme-silvester-default.wop-fireworks-active .container {
-    background: rgba(6, 7, 22, 0.34) !important;
-    border-color: rgba(253, 224, 71, 0.22) !important;
 }
 
 body.theme-silvester-default.wop-fireworks-active #wop-snow-layer {

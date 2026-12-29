@@ -8522,10 +8522,10 @@ let truthCount = 0;
         function _fwSpawnRocket() {
             if (_fwWidth <= 0 || _fwHeight <= 0) return;
             const palette = FW_PALETTES[Math.floor(Math.random() * FW_PALETTES.length)];
-            const x = _fwWidth * (0.1 + Math.random() * 0.8);
-            const targetY = _fwHeight * (0.14 + Math.random() * 0.36);
-            const speed = 7.5 + Math.random() * 3.8;
-            const angleOffset = (Math.random() - 0.5) * 0.22;
+            const x = _fwWidth * (0.06 + Math.random() * 0.88);
+            const targetY = _fwHeight * (0.08 + Math.random() * 0.34);
+            const speed = 6.0 + Math.random() * 2.6;
+            const angleOffset = (Math.random() - 0.5) * 0.18;
             const styles = ["peony", "chrysanthemum", "willow", "ring"];
             _fwRockets.push({
                 x,
@@ -8541,47 +8541,47 @@ let truthCount = 0;
 
         function _fwExplode(rocket) {
             const { x, y, palette, style } = rocket;
-            _fwFlashes.push({ x, y, r: 4, maxR: 72 + Math.random() * 38, alpha: 0.55, color: palette[0] });
-            const baseCount = style === "willow" ? 42 : style === "ring" ? 46 : 56 + Math.floor(Math.random() * 24);
+            _fwFlashes.push({ x, y, r: 4, maxR: 52 + Math.random() * 28, alpha: 0.32, color: palette[0] });
+            const baseCount = style === "willow" ? 26 : style === "ring" ? 24 : 28 + Math.floor(Math.random() * 12);
             for (let i = 0; i < baseCount; i++) {
-                const angle = (Math.PI * 2 * i) / baseCount + (Math.random() - 0.5) * (style === "ring" ? 0.04 : 0.14);
+                const angle = (Math.PI * 2 * i) / baseCount + (Math.random() - 0.5) * (style === "ring" ? 0.05 : 0.18);
                 const spd = style === "ring"
-                    ? 3.1 + Math.random() * 0.45
+                    ? 2.3 + Math.random() * 0.35
                     : style === "willow"
-                        ? 1.5 + Math.random() * 2.4
-                        : 1.4 + Math.random() * 3.8;
+                        ? 1.2 + Math.random() * 1.9
+                        : 1.1 + Math.random() * 2.7;
                 _fwParticles.push({
                     x,
                     y,
                     vx: Math.cos(angle) * spd,
                     vy: Math.sin(angle) * spd,
                     life: 1,
-                    decay: style === "willow" ? 0.0085 + Math.random() * 0.006 : 0.012 + Math.random() * 0.011,
-                    gravity: style === "willow" ? 0.055 : 0.042,
-                    drag: style === "chrysanthemum" ? 0.985 : 0.978,
-                    size: 1.5 + Math.random() * 2.1,
+                    decay: style === "willow" ? 0.011 + Math.random() * 0.006 : 0.015 + Math.random() * 0.010,
+                    gravity: style === "willow" ? 0.036 : 0.028,
+                    drag: style === "chrysanthemum" ? 0.982 : 0.976,
+                    size: 1.2 + Math.random() * 1.4,
                     color: palette[i % palette.length],
-                    twinkle: Math.random() < 0.45,
+                    twinkle: Math.random() < 0.35,
                     prevX: x,
                     prevY: y
                 });
             }
-            // Inner gold/white sparkle ring on peony/chrysanthemum bursts
+            // Delicate inner sparkle ring on peony/chrysanthemum bursts
             if (style === "peony" || style === "chrysanthemum") {
-                const innerCount = 18;
+                const innerCount = 8;
                 for (let i = 0; i < innerCount; i++) {
-                    const angle = (Math.PI * 2 * i) / innerCount + Math.random() * 0.15;
-                    const spd = 0.8 + Math.random() * 1.4;
+                    const angle = (Math.PI * 2 * i) / innerCount + Math.random() * 0.18;
+                    const spd = 0.55 + Math.random() * 0.9;
                     _fwParticles.push({
                         x,
                         y,
                         vx: Math.cos(angle) * spd,
                         vy: Math.sin(angle) * spd,
-                        life: 0.95,
-                        decay: 0.018 + Math.random() * 0.012,
-                        gravity: 0.032,
+                        life: 0.9,
+                        decay: 0.022 + Math.random() * 0.012,
+                        gravity: 0.024,
                         drag: 0.972,
-                        size: 1.3 + Math.random() * 1.2,
+                        size: 0.9 + Math.random() * 0.8,
                         color: "#fffbeb",
                         twinkle: true,
                         prevX: x,
@@ -8596,7 +8596,7 @@ let truthCount = 0;
             if (document.hidden) return false;
             if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
             const cls = document.body.className || "";
-            return /\btheme-silvester-default\b/.test(cls) && isSilvesterFireworksDay() && isSnowEnabled();
+            return /\btheme-silvester-default\b/.test(cls) && isSilvesterFireworksDay();
         }
 
         function _fwTick(ts) {
@@ -8604,31 +8604,31 @@ let truthCount = 0;
                 stopSilvesterFireworks();
                 return;
             }
-            // Clear gently with alpha trails without darkening the underlying theme/UI
+            // Fade smoothly so trails never clutter the cards
             _fwCtx.globalCompositeOperation = "destination-out";
-            _fwCtx.fillStyle = "rgba(0, 0, 0, 0.22)";
+            _fwCtx.fillStyle = "rgba(0, 0, 0, 0.16)";
             _fwCtx.fillRect(0, 0, _fwWidth, _fwHeight);
             _fwCtx.globalCompositeOperation = "lighter";
 
-            if (ts >= _fwNextLaunchAt && _fwRockets.length < 4 && _fwParticles.length < 480) {
+            if (ts >= _fwNextLaunchAt && _fwRockets.length < 2 && _fwParticles.length < 220) {
                 _fwSpawnRocket();
-                if (Math.random() < 0.3) {
-                    setTimeout(() => { if (_fwRafId && _fwShouldRun()) _fwSpawnRocket(); }, 220 + Math.random() * 260);
+                if (Math.random() < 0.15) {
+                    setTimeout(() => { if (_fwRafId && _fwShouldRun() && _fwRockets.length < 2) _fwSpawnRocket(); }, 450 + Math.random() * 450);
                 }
-                _fwNextLaunchAt = ts + 900 + Math.random() * 1200;
+                _fwNextLaunchAt = ts + 2200 + Math.random() * 2400;
             }
 
-            // Flash halos
+            // Soft flash halos
             for (let i = _fwFlashes.length - 1; i >= 0; i--) {
                 const f = _fwFlashes[i];
-                f.r += 4.2;
-                f.alpha -= 0.038;
+                f.r += 2.6;
+                f.alpha -= 0.022;
                 if (f.alpha <= 0) {
                     _fwFlashes.splice(i, 1);
                     continue;
                 }
                 const g = _fwCtx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
-                g.addColorStop(0, "rgba(255, 250, 220, " + f.alpha.toFixed(3) + ")");
+                g.addColorStop(0, "rgba(255, 252, 230, " + Math.min(0.55, f.alpha).toFixed(3) + ")");
                 g.addColorStop(0.45, f.color + "44");
                 g.addColorStop(1, "rgba(0, 0, 0, 0)");
                 _fwCtx.fillStyle = g;
@@ -8641,10 +8641,10 @@ let truthCount = 0;
             for (let i = _fwRockets.length - 1; i >= 0; i--) {
                 const r = _fwRockets[i];
                 r.trail.push({ x: r.x, y: r.y });
-                if (r.trail.length > 9) r.trail.shift();
+                if (r.trail.length > 6) r.trail.shift();
                 r.x += r.vx;
                 r.y += r.vy;
-                r.vy += 0.065;
+                r.vy += 0.055;
 
                 if (r.trail.length > 1) {
                     _fwCtx.beginPath();
@@ -8652,15 +8652,15 @@ let truthCount = 0;
                     for (let j = 1; j < r.trail.length; j++) {
                         _fwCtx.lineTo(r.trail[j].x, r.trail[j].y);
                     }
-                    _fwCtx.strokeStyle = "rgba(253, 224, 71, 0.72)";
-                    _fwCtx.lineWidth = 2.1;
+                    _fwCtx.strokeStyle = "rgba(253, 224, 71, 0.58)";
+                    _fwCtx.lineWidth = 1.6;
                     _fwCtx.lineCap = "round";
                     _fwCtx.stroke();
                 }
 
-                _fwCtx.fillStyle = "#fef9c3";
+                _fwCtx.fillStyle = "rgba(255, 251, 235, 0.85)";
                 _fwCtx.beginPath();
-                _fwCtx.arc(r.x, r.y, 2.3, 0, Math.PI * 2);
+                _fwCtx.arc(r.x, r.y, 2.0, 0, Math.PI * 2);
                 _fwCtx.fill();
 
                 if (r.y <= r.targetY || r.vy >= -0.8) {
@@ -8684,7 +8684,7 @@ let truthCount = 0;
                     _fwParticles.splice(i, 1);
                     continue;
                 }
-                const flicker = p.twinkle ? (0.45 + 0.55 * Math.random()) : 1;
+                const flicker = p.twinkle ? (0.55 + 0.45 * Math.random()) : 1;
                 const alpha = Math.max(0, Math.min(1, p.life * flicker));
                 _fwCtx.globalAlpha = alpha;
                 _fwCtx.strokeStyle = p.color;
@@ -8745,9 +8745,15 @@ let truthCount = 0;
             }
             _fwResizeCanvas();
             if (!_fwRafId) {
-                _fwNextLaunchAt = performance.now() + 180;
-                // Immediate celebratory burst on entry so the sky lights up right away
+                _fwNextLaunchAt = performance.now() + 1800;
+                // Gentle opening rocket & single soft burst in the upper area
                 _fwSpawnRocket();
+                _fwExplode({
+                    x: _fwWidth * (0.22 + Math.random() * 0.56),
+                    y: _fwHeight * (0.14 + Math.random() * 0.14),
+                    palette: FW_PALETTES[0],
+                    style: "chrysanthemum"
+                });
                 _fwRafId = requestAnimationFrame(_fwTick);
             }
         }
