@@ -5,6 +5,88 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.46] - 2026-12-29
+
+### Verbeteringen & Wijzigingen
+- **Dubbel jaargemiddelde-blok in profiel verwijderd (`index.html`, `css/style.css`, `js/app.js`):**
+  - De vast getoonde kaart **„Jouw jaargemiddelde“** boven de statistiektabs is verwijderd, zodat het profiel direct en overzichtelijk start met de 6 uniforme knoppen (**Statistieken**, **Maandrang**, **Gemiddelden**, **Maandoverzicht**, **Jaaroverzicht**, **Community**).
+  - Gemiddelden en jaaroverzicht blijven gewoon bereikbaar via de tabbladen **Gemiddelden** en **Jaaroverzicht**.
+
+### Opgeloste Bugs
+- **Offline-/gastmelding in inline overzicht hersteld (`js/app.js`):** `renderInlineProfileRecap()` controleert nu ook `data._isLocal` zodat offline-/gastspelers altijd de lokale overzichtstekst zien.
+
+### Overig
+- Versie **2.1.46** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.46`; SW **`wop-party-v125`**.
+
+---
+
+
+## [2.1.45] - 2026-12-29
+
+### Verbeteringen & Wijzigingen
+- **Inline tabbladen in plaats van extra vensters in profielstatistieken (`index.html`, `css/style.css`, `js/app.js`):**
+  - De drie aparte detail-popups voor **Statistieken**, **Maandrang** en **Gemiddelden** zijn verwijderd. Elk onderdeel wisselt nu direct inline in het profiel onder het altijd zichtbare **📅 Jaargemiddelde** – zonder extra vensters.
+  - **Maandoverzicht** en **Jaaroverzicht** openen nu eveneens als inline tabbladen in het profiel (`loadInlineProfileRecap()` met 30-secondencache, offline-/gastfallback en DE/EN/NL-vertalingen).
+  - De automatische overzicht-popup bij inloggen (`#recap-modal`) blijft ongewijzigd behouden.
+- **Uniform knopontwerp (`css/style.css`, `index.html`):**
+  - Alle 6 statistiekknoppen (**Statistieken**, **Maandrang**, **Gemiddelden**, **Maandoverzicht**, **Jaaroverzicht**, **Community**) gebruiken nu exact dezelfde `.profile-tab-btn`-stijl in een symmetrisch raster (2×3 mobiel, 3×2 breder) met een duidelijke actieve status.
+
+### Overig
+- Versie **2.1.45** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.45`; SW **`wop-party-v124`**.
+
+---
+
+
+## [2.1.44] - 2026-12-29
+
+### Nieuwe Functies
+- **Gerichte volledige-schermweergaven in het profiel (`#profile-section-menu`, `#profile-stats-detail-modal`, `#profile-ranks-detail-modal`, `#profile-averages-detail-modal`):**
+  - **📊 Statistieken**, **🏅 Maandrang** en **📈 Gemiddelden** zijn nu strakke menuknoppen met live voorbeeldtekst die een volledig dekkende weergave openen zonder dat er iets op de achtergrond doorschijnt.
+  - Ook het **Maand- en Jaaroverzicht** (`#recap-modal`) gebruikt dezelfde focusweergave. Sluiten kan via **✕**, **← Terug naar profiel**, tik buiten de kaart of **Esc**.
+  - Het **📅 Jaargemiddelde** blijft direct zichtbaar in het profiel; een enkele laatste kaart in 2-koloms mobiele weergave (zoals **Waarheid / Durven**) vult netjes de hele breedte.
+
+### Opgeloste Bugs
+- **Volledig dekkende CSS-cascade voor focus-overlays (`css/style.css`):** Voorkomt dat profiel, dashboard, navigatie, sneeuw of vuurwerk achter geopende focusweergaven zichtbaar blijven in elk thema.
+- **Accountgebonden `localStorage`-sleutels voor Advent & Kerstavond (`js/app.js`):** Meerdere accounts op één apparaat blokkeren elkaar niet meer.
+- **Nauwkeurige jaarlijkse verdiende coins (`database.js`, `js/app.js`):** `getUserPeriodRecap()` telt maandrijen van het jaar op en verkiest `monthlyCoins` / `bestMonthlyCoins` boven het huidige saldo na shop-aankopen.
+- **Sub-modals sluiten bij navigatie (`js/app.js`):** `closeAppPagesExcept()` sluit nu ook Instellingen, Overzicht, Season Pass, Challenges en de profiel-detailmodals.
+- **Vertaalde foutmelding in overzicht (`js/app.js`):** Laadfouten in `loadAndRenderRecap()` worden nu in **DE / EN / NL** getoond.
+- **Adventsmodal met „Later“-knop & in-app meldingen (`index.html`, `css/style.css`, `js/app.js`):** Sluitbaar via knop, achtergrondklik of **Esc**; gebruikt in-app toasts in plaats van `alert()`.
+- **Offline-/gast actieve dagen bijhouden (`js/app.js`):** Slaat unieke actieve dagen op in `wop_offline_active_days_v1` zodat daggemiddelden ook na een streak-reset kloppen.
+- **Z-index vuurwerk gecorrigeerd (`css/style.css`):** `#wop-fireworks-canvas` staat nu op `z-index: 0` achter modals en kaarten zodat vonken overlays niet overlappen.
+
+### Overig
+- Versie **2.1.44** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.44`; SW **`wop-party-v123`**.
+
+---
+
+
+## [2.1.43] - 2026-12-29
+
+### Nieuwe Functies
+- **Altijd zichtbaar jaargemiddelde in het profiel (`#profile-yearly-avg-grid`, `loadProfileYearlyAverage()`):**
+  - Nieuwe sectie **📅 Jouw jaargemiddelde** direct onder de algemene gemiddelden in het profiel – het hele jaar door live zichtbaar.
+  - Toont **Gem. speeltijd / actieve dag**, **Gem. XP / actieve dag**, **Gem. coins / actieve dag**, **Gem. coins / maand**, **Gem. taken / actieve dag**, **Gem. taken / sessie**, **Taken dit jaar**, **Actieve dagen** en de **Waarheid / Durven**-verhouding.
+  - Voorzien van een cache van 30 seconden, compacte **↻ Vernieuwen**-knop, volledige **DE / EN / NL**-vertalingen en lokale fallback voor offline-/gastspelers.
+- **Snelle statistiekknoppen in het profiel (`#profile-stats-actions`):**
+  - Direct onder de statistieken staan nu knoppen voor **📅 Maandoverzicht**, **🎆 Jaaroverzicht** en **📊 Community-gemiddelden** (`durchschnitt.html`).
+  - De overzichtsknoppen openen het modal direct zonder de automatische „gezien“-markering te beïnvloeden en werken ook in offline-/gastmodus met lokale gegevens.
+- **Jaarlijks oud-en-nieuwvuurwerk (`#wop-fireworks-canvas`, `syncSilvesterFireworks()`):**
+  - Op **31 december en 1 januari van elk jaar** start automatisch een geanimeerde HTML5-canvas vuurwerkachtergrond met middernachthemel en `prefers-reduced-motion`-ondersteuning.
+- **Jaarlijkse kerstspecial, kerstcadeau & 4 adventszondagen (`lib/lobby-policy.mjs`, `database.js`, `server.js`):**
+  - De kerstspecial en het **kerstavondcadeau (24 december)** inclusief dynamische jaarbadge (**`🎄 Heiligabend JJJJ`**) keren voortaan elk jaar automatisch terug zonder vaste jaartallen.
+  - Alle **4 adventszondagen** worden jaarlijks dynamisch berekend en ontgrendelen een kleine beloning (**+20 XP & +15 Coins**) met een warme adventsspreuk.
+
+### Verbeteringen
+- **Gedeelde seizoenshulpfuncties & tests (`tests/seasonal.test.mjs`):**
+  - Alle berekeningen voor advent, kerst, kerstavond en oud-en-nieuwvuurwerk gebruiken gedeelde jaarlijkse hulpfuncties en zijn afgedekt met automatische tests.
+
+### Overig
+- Versie **2.1.43** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.43`; SW **`wop-party-v122`**.
+
+---
+
+
 ## [2.1.42] - 2026-12-22
 
 ### Verbeteringen

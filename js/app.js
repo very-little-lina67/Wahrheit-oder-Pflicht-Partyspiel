@@ -538,19 +538,19 @@
                 xmasSetupHead: "🎄 Weihnachts-Lobby",
                 heiligabendGreeting: "🎄 Frohen Heiligabend! Heute aktiv: 2x XP, +5 Bonus-Coins & Spezial-Geschenk!",
                 heiligabendBarBtn: "🎁 Heiligabend-Special ansehen",
-                heiligabendEyebrow: "🎄 NUR HEUTE · 24.12.2026",
+                heiligabendEyebrow: "🎄 NUR HEUTE · 24.12.",
                 heiligabendTitle: "Frohen Heiligabend! ✨",
                 heiligabendDesc: "Nur heute am Heiligabend wartet ein festliches Spezial-Paket auf dich – plus doppelte XP und +5 Bonus-Coins pro Aufgabe den ganzen Tag!",
-                heiligabendBadgeLabel: "Exklusives Badge: Heiligabend 2026",
+                heiligabendBadgeLabel: "Exklusives Badge: Heiligabend",
                 heiligabendBonusHint: "⚡ Heiligabend-Aktivbonus: Heute gibt es 2x XP & +5 Bonus-Coins pro Aufgabe sowie +50 XP am Glücksrad!",
                 heiligabendConfirmBtn: "Heiligabend-Geschenk einlösen 🎁",
                 heiligabendClaimedBtn: "✅ Heiligabend-Geschenk bereits eingelöst",
                 heiligabendCloseBtn: "Später",
                 heiligabendSuccessToast: "🎄 +150 XP, +100 Coins, +2 Joker & Heiligabend-Badge erhalten!",
-                silvesterCountdownLabel: "Bis Neujahr 2027",
-                silvesterCountdownNewYearLabel: "Neujahr 2027",
-                silvesterCountdownToday: "Frohes neues Jahr 2027! 🎆🥂",
-                silvesterCountdownGreeting: "Countdown ins neue Jahr 2027! 🎆",
+                silvesterCountdownLabel: "Bis Neujahr {year}",
+                silvesterCountdownNewYearLabel: "Neujahr {year}",
+                silvesterCountdownToday: "Frohes neues Jahr {year}! 🎆🥂",
+                silvesterCountdownGreeting: "Countdown ins neue Jahr {year}! 🎆",
                 silvesterGreeting: "Silvester-Edition – bereit für den Jahreswechsel! 🥂",
                 silvesterTitle: "Wahrheit oder Pflicht – Silvester-Edition 🎆",
                 silvesterSubtitle: "Spielt nacheinander Wahrheit oder Pflicht – mit Silvester-Countdown & Party-Vibes. Nach jeder Runde dreht sich das Rad!",
@@ -562,8 +562,8 @@
                 silvesterToggleOff: "🎆 Feuerwerk aus",
                 settingsHead: "⚙️ Einstellungen",
                 settingsDesc: "Darstellung, Schnee/Feuerwerk & Passwort",
-                settingsXmasHint: "Schnee nur in der Weihnachtszeit (Hintergrund bis 28.12.).",
-                settingsSilvesterHint: "Silvester-Effekte vom 29.12.2026 bis 01.01.2027 (ab 02.01.2027 wieder Standard).",
+                settingsXmasHint: "Schnee jedes Jahr in der Weihnachtszeit (Hintergrund ab 1. Advent / 29.11. bis 28.12.).",
+                settingsSilvesterHint: "Silvester-Effekte jedes Jahr vom 29.12. bis 01.01. (großes Feuerwerk am 31.12. & 01.01.).",
                 pwChangeHead: "🔑 Passwort ändern",
                 pwCurrentLabel: "Aktuelles Passwort:",
                 pwCurrentPlaceholder: "Aktuelles Passwort",
@@ -590,9 +590,9 @@
                 rateGameAvg: "Durchschnitt",
                 rateGameAvgEmpty: "Noch keine Bewertungen",
                 rateGameAvgLine: "Community: {avg} ★ ({n})",
-                xmasShopBanner: "🎄 Weihnachts-Emojis – nur bis 28.12.2026 im Shop!",
+                xmasShopBanner: "🎄 Weihnachts-Emojis – jedes Jahr bis 28.12. im Shop!",
                 xmasShopEnded: "Weihnachts-Aktion beendet",
-                silvesterShopBanner: "🎆 Silvester-Emojis – nur vom 29.12.2026 bis 01.01.2027 im Shop!",
+                silvesterShopBanner: "🎆 Silvester-Emojis – jedes Jahr vom 29.12. bis 01.01. im Shop!",
                 fbOptRating: "⭐ Spiel bewerten",
                 title: "Wahrheit oder Pflicht Partyspiel 🍻🚻",
                 subtitle: "Spielt nacheinander Wahrheit oder Pflicht. Nach jeder Runde dreht sich das Rad!",
@@ -950,7 +950,7 @@ appealTitle: "⚖️ Einspruch einlegen",
                 modeOptKids: "🧸 Kinder- & Familienmodus (ab 6 Jahren · ohne Alkohol & 18+)",
                 modeOptOffline: "📱 Offline-Modus (1 Gerät / Pass & Play)",
                 modeHintAdult: "Partymodus: Klassische Regeln für Erwachsene (18+, Party- & Flirt-Aufgaben).",
-                modeHintXmasAdult: "🎄❤️ Weihnachtsspecial (18+ · bis 28.12.2026): Nur für Erwachsene! Eigene Fragen & Pflichten ohne Zufallsfragen – plus großes 18+-Weihnachts-Glücksrad.",
+                modeHintXmasAdult: "🎄❤️ Weihnachtsspecial (18+ · jedes Jahr bis 28.12.): Nur für Erwachsene! Eigene Fragen & Pflichten ohne Zufallsfragen – plus großes 18+-Weihnachts-Glücksrad.",
                 modeHintKids: "Kinder- & Familienmodus: 100 % jugendfrei, ohne Alkohol & ohne 18+-Inhalte – spannend für mehrere Geräte aus der Ferne & lokal (Pass & Play)!",
                 modeHintOffline: "Offline-Modus: Ohne Internet zusammen auf 1 Gerät spielen – wähle unten Partymodus, Weihnachtsspecial (18+) oder Kindermodus.",
                 offlineSubmodeLabel: "🎭 Altersgruppe im Offline-Modus:",
@@ -962,7 +962,7 @@ appealTitle: "⚖️ Einspruch einlegen",
                 modeBadgeKids: "🧸 Kinder- & Familienmodus (FSK 0)",
                 xmasAdultTitle: "Wahrheit oder Pflicht – Weihnachtsspecial 18+ 🎄❤️",
                 xmasAdultSubtitle: "Festlich, frech & nur für Erwachsene (bis 28.12.): Eigene Fragen & Pflichten ohne Zufallsfragen und ein erweitertes Weihnachts-Glücksrad!",
-                xmasAdultSafetyHint: "🎄❤️ Weihnachtsspecial (nur 18+ · bis 28.12.2026): Stellt euch eure eigenen frechen Fragen & Pflichten (ohne Zufallsfragen) – danach dreht sich das große 18+-Weihnachtsrad!",
+                xmasAdultSafetyHint: "🎄❤️ Weihnachtsspecial (nur 18+ · jedes Jahr bis 28.12.): Stellt euch eure eigenen frechen Fragen & Pflichten (ohne Zufallsfragen) – danach dreht sich das große 18+-Weihnachtsrad!",
                 xmasAdultWheelSectors: [
                     { title: "💋 Mistelzweig-Blick 20 Sek.", desc: "Such dir einen Mitspieler aus: 20 Sekunden intensiver Blickkontakt wie unterm Mistelzweig. Wer zuerst blinzelt oder grinst, trinkt 2 Schlucke Glühwein (TRINKEN)!" },
                     { title: "🍷 [TRINKEN] Heißer Glühwein-Toast", desc: "TRINKEN: Alle heben das Glas, sagen „Auf unartige Weihnachten!“ und nehmen einen großen Schluck!" },
@@ -1635,19 +1635,19 @@ appealTitle: "⚖️ Einspruch einlegen",
                 xmasSetupHead: "🎄 Christmas Lobby",
                 heiligabendGreeting: "🎄 Merry Christmas Eve! Active today: 2x XP, +5 bonus coins & special gift!",
                 heiligabendBarBtn: "🎁 View Christmas Eve Special",
-                heiligabendEyebrow: "🎄 TODAY ONLY · 24 DEC 2026",
+                heiligabendEyebrow: "🎄 TODAY ONLY · 24 DEC",
                 heiligabendTitle: "Merry Christmas Eve! ✨",
                 heiligabendDesc: "Only today on Christmas Eve, a festive special bundle awaits you – plus double XP and +5 bonus coins per task all day!",
-                heiligabendBadgeLabel: "Exclusive Badge: Christmas Eve 2026",
+                heiligabendBadgeLabel: "Exclusive Badge: Christmas Eve",
                 heiligabendBonusHint: "⚡ Christmas Eve Bonus: Today you earn 2x XP & +5 bonus coins per task plus +50 XP on the wheel!",
                 heiligabendConfirmBtn: "Claim Christmas Eve Gift 🎁",
                 heiligabendClaimedBtn: "✅ Christmas Eve gift already claimed",
                 heiligabendCloseBtn: "Later",
                 heiligabendSuccessToast: "🎄 +150 XP, +100 Coins, +2 Jokers & Christmas Eve Badge unlocked!",
-                silvesterCountdownLabel: "Until New Year 2027",
-                silvesterCountdownNewYearLabel: "New Year 2027",
-                silvesterCountdownToday: "Happy New Year 2027! 🎆🥂",
-                silvesterCountdownGreeting: "Countdown to New Year 2027! 🎆",
+                silvesterCountdownLabel: "Until New Year {year}",
+                silvesterCountdownNewYearLabel: "New Year {year}",
+                silvesterCountdownToday: "Happy New Year {year}! 🎆🥂",
+                silvesterCountdownGreeting: "Countdown to New Year {year}! 🎆",
                 silvesterGreeting: "New Year's Eve Edition – ready for the countdown! 🥂",
                 silvesterTitle: "Truth or Dare – New Year's Eve Edition 🎆",
                 silvesterSubtitle: "Take turns with Truth or Dare – with New Year's Eve vibes & countdown. After each round the wheel spins!",
@@ -1659,8 +1659,8 @@ appealTitle: "⚖️ Einspruch einlegen",
                 silvesterToggleOff: "🎆 Fireworks off",
                 settingsHead: "⚙️ Settings",
                 settingsDesc: "Look, snow/fireworks & password",
-                settingsXmasHint: "Snow only during the Christmas season (background until 28 Dec).",
-                settingsSilvesterHint: "New Year's Eve effects from 29 Dec 2026 to 1 Jan 2027 (back to default on 2 Jan 2027).",
+                settingsXmasHint: "Snow every year during the Christmas season (from 1st Advent / 29 Nov to 28 Dec).",
+                settingsSilvesterHint: "New Year's Eve effects every year from 29 Dec to 1 Jan (live fireworks on 31 Dec & 1 Jan).",
                 pwChangeHead: "🔑 Change password",
                 pwCurrentLabel: "Current password:",
                 pwCurrentPlaceholder: "Current password",
@@ -1687,9 +1687,9 @@ appealTitle: "⚖️ Einspruch einlegen",
                 rateGameAvg: "Average",
                 rateGameAvgEmpty: "No ratings yet",
                 rateGameAvgLine: "Community: {avg} ★ ({n})",
-                xmasShopBanner: "🎄 Christmas emojis – only until 28 Dec 2026!",
+                xmasShopBanner: "🎄 Christmas emojis – every year until 28 Dec!",
                 xmasShopEnded: "Christmas offer ended",
-                silvesterShopBanner: "🎆 New Year's emojis – only from 29 Dec 2026 to 1 Jan 2027!",
+                silvesterShopBanner: "🎆 New Year's emojis – every year from 29 Dec to 1 Jan!",
                 fbOptRating: "⭐ Rate the game",
                 title: "Truth or Dare Party Game 🍻🚻",
                 subtitle: "Take turns playing truth or dare. After every full round, the wheel spins!",
@@ -2046,7 +2046,7 @@ appealTitle: "⚖️ File an appeal",
                 modeOptKids: "🧸 Kids & Family Mode (Ages 6+ · no alcohol or 18+)",
                 modeOptOffline: "📱 Offline Mode (1 Device / Pass & Play)",
                 modeHintAdult: "Party Mode: Classic adult rules (18+, party & flirty tasks).",
-                modeHintXmasAdult: "🎄❤️ Christmas Special (18+ · until Dec 28, 2026): Adults only! Your own questions & dares without random prompts – plus the expanded 18+ holiday wheel.",
+                modeHintXmasAdult: "🎄❤️ Christmas Special (18+ · every year until Dec 28): Adults only! Your own questions & dares without random prompts – plus the expanded 18+ holiday wheel.",
                 modeHintKids: "Kids & Family Mode: 100% family-friendly, zero alcohol & zero 18+ content – thrilling across multiple remote devices & locally (Pass & Play)!",
                 modeHintOffline: "Offline Mode: Play together on 1 device without internet – pick Party, Christmas Special (18+), or Kids Mode below.",
                 offlineSubmodeLabel: "🎭 Age Group in Offline Mode:",
@@ -2058,7 +2058,7 @@ appealTitle: "⚖️ File an appeal",
                 modeBadgeKids: "🧸 Kids & Family Mode (All Ages)",
                 xmasAdultTitle: "Truth or Dare – Christmas Special 18+ 🎄❤️",
                 xmasAdultSubtitle: "Festive, flirty & adults only (until Dec 28): your own questions & dares without random prompts and an expanded holiday wheel!",
-                xmasAdultSafetyHint: "🎄❤️ Christmas Special (18+ only · until Dec 28, 2026): Write your own spicy questions & dares (no random prompts) – then spin the big 18+ holiday wheel!",
+                xmasAdultSafetyHint: "🎄❤️ Christmas Special (18+ only · every year until Dec 28): Write your own spicy questions & dares (no random prompts) – then spin the big 18+ holiday wheel!",
                 xmasAdultWheelSectors: [
                     { title: "💋 Mistletoe Stare 20 sec", desc: "Pick another player: 20 seconds of intense eye contact like under the mistletoe. First to blink or laugh takes 2 sips (DRINK)!" },
                     { title: "🍷 [DRINK] Mulled Wine Toast", desc: "DRINK: Everyone raises their glass, shouts “To naughty Christmas!” and takes a big sip!" },
@@ -2741,19 +2741,19 @@ appealTitle: "⚖️ File an appeal",
                 xmasSetupHead: "🎄 Kerstlobby",
                 heiligabendGreeting: "🎄 Vrolijke Kerstavond! Vandaag actief: 2x XP, +5 bonusmunten & speciaal cadeau!",
                 heiligabendBarBtn: "🎁 Kerstavond-special bekijken",
-                heiligabendEyebrow: "🎄 ALLEEN VANDAAG · 24-12-2026",
+                heiligabendEyebrow: "🎄 ALLEEN VANDAAG · 24-12",
                 heiligabendTitle: "Vrolijke Kerstavond! ✨",
                 heiligabendDesc: "Alleen vandaag op kerstavond wacht er een feestelijk pakket op je – plus dubbele XP en +5 bonusmunten per opdracht de hele dag!",
-                heiligabendBadgeLabel: "Exclusieve badge: Kerstavond 2026",
+                heiligabendBadgeLabel: "Exclusieve badge: Kerstavond",
                 heiligabendBonusHint: "⚡ Kerstavond-bonus: Vandaag krijg je 2x XP & +5 bonusmunten per opdracht plus +50 XP bij het rad!",
                 heiligabendConfirmBtn: "Kerstavond-cadeau ophalen 🎁",
                 heiligabendClaimedBtn: "✅ Kerstavond-cadeau al opgehaald",
                 heiligabendCloseBtn: "Later",
                 heiligabendSuccessToast: "🎄 +150 XP, +100 Munten, +2 Jokers & Kerstavond-badge ontvangen!",
-                silvesterCountdownLabel: "Tot Nieuwjaar 2027",
-                silvesterCountdownNewYearLabel: "Nieuwjaar 2027",
-                silvesterCountdownToday: "Gelukkig nieuwjaar 2027! 🎆🥂",
-                silvesterCountdownGreeting: "Aftellen naar Nieuwjaar 2027! 🎆",
+                silvesterCountdownLabel: "Tot Nieuwjaar {year}",
+                silvesterCountdownNewYearLabel: "Nieuwjaar {year}",
+                silvesterCountdownToday: "Gelukkig nieuwjaar {year}! 🎆🥂",
+                silvesterCountdownGreeting: "Aftellen naar Nieuwjaar {year}! 🎆",
                 silvesterGreeting: "Oud & Nieuw-editie – klaar voor de jaarwisseling! 🥂",
                 silvesterTitle: "Waarheid of Durven – Oud & Nieuw-editie 🎆",
                 silvesterSubtitle: "Speel om de beurt Waarheid of Durven – in Oud & Nieuw-sfeer met aftelklok. Na elke ronde draait het rad!",
@@ -2765,8 +2765,8 @@ appealTitle: "⚖️ File an appeal",
                 silvesterToggleOff: "🎆 Vuurwerk uit",
                 settingsHead: "⚙️ Instellingen",
                 settingsDesc: "Weergave, sneeuw/vuurwerk & wachtwoord",
-                settingsXmasHint: "Sneeuw alleen in de kerstperiode (achtergrond tot 28-12).",
-                settingsSilvesterHint: "Oud & Nieuw-effecten van 29-12-2026 t/m 01-01-2027 (vanaf 02-01-2027 weer normaal).",
+                settingsXmasHint: "Sneeuw elk jaar in de kerstperiode (vanaf 1e advent / 29-11 t/m 28-12).",
+                settingsSilvesterHint: "Oud & Nieuw-effecten elk jaar van 29-12 t/m 01-01 (live vuurwerk op 31-12 & 01-01).",
                 pwChangeHead: "🔑 Wachtwoord wijzigen",
                 pwCurrentLabel: "Huidig wachtwoord:",
                 pwCurrentPlaceholder: "Huidig wachtwoord",
@@ -2793,9 +2793,9 @@ appealTitle: "⚖️ File an appeal",
                 rateGameAvg: "Gemiddelde",
                 rateGameAvgEmpty: "Nog geen beoordelingen",
                 rateGameAvgLine: "Community: {avg} ★ ({n})",
-                xmasShopBanner: "🎄 Kerst-emoji's – alleen tot 28-12-2026!",
+                xmasShopBanner: "🎄 Kerst-emoji's – elk jaar tot 28-12!",
                 xmasShopEnded: "Kerstactie afgelopen",
-                silvesterShopBanner: "🎆 Oud & Nieuw-emoji's – van 29-12-2026 t/m 01-01-2027!",
+                silvesterShopBanner: "🎆 Oud & Nieuw-emoji's – elk jaar van 29-12 t/m 01-01!",
                 fbOptRating: "⭐ Beoordeel het spel",
                 title: "Waarheid of Opdracht Partyspel 🍻🚻",
                 subtitle: "Speel om de beurt waarheid of opdracht. Na elke volle ronde draait het rad!",
@@ -3155,7 +3155,7 @@ appealTitle: "⚖️ Bezwaar indienen",
                 modeOptKids: "🧸 Kinder- & familiemodus (6+ jaar · zonder alcohol & 18+)",
                 modeOptOffline: "📱 Offline Modus (1 apparaat / Pass & Play)",
                 modeHintAdult: "Partymodus: Klassieke regels voor volwassenen (18+, party- & flirtopdrachten).",
-                modeHintXmasAdult: "🎄❤️ Kerstspecial (18+ · t/m 28-12-2026): Alleen voor volwassenen! Eigen vragen & opdrachten zonder willekeurige ideeën – plus uitgebreid 18+-kerstrad.",
+                modeHintXmasAdult: "🎄❤️ Kerstspecial (18+ · elk jaar t/m 28-12): Alleen voor volwassenen! Eigen vragen & opdrachten zonder willekeurige ideeën – plus uitgebreid 18+-kerstrad.",
                 modeHintKids: "Kinder- & familiemodus: 100% kindvriendelijk, zonder alcohol & zonder 18+-inhoud – spannend op meerdere apparaten op afstand én lokaal (Pass & Play)!",
                 modeHintOffline: "Offline Modus: Zonder internet samen op 1 apparaat spelen – kies hieronder Party-, Kerstspecial (18+)- of Kindermodus.",
                 offlineSubmodeLabel: "🎭 Leeftijdsgroep in Offline Modus:",
@@ -3167,7 +3167,7 @@ appealTitle: "⚖️ Bezwaar indienen",
                 modeBadgeKids: "🧸 Kinder- & familiemodus (Alle leeftijden)",
                 xmasAdultTitle: "Waarheid of Opdracht – Kerstspecial 18+ 🎄❤️",
                 xmasAdultSubtitle: "Feestelijk, ondeugend & alleen voor volwassenen (t/m 28 dec): eigen vragen & opdrachten zonder willekeurige vragen en een uitgebreid kerstrad!",
-                xmasAdultSafetyHint: "🎄❤️ Kerstspecial (alleen 18+ · t/m 28-12-2026): Bedenk jullie eigen ondeugende vragen & opdrachten (zonder willekeurige ideeën) – daarna draait het grote 18+-kerstrad!",
+                xmasAdultSafetyHint: "🎄❤️ Kerstspecial (alleen 18+ · elk jaar t/m 28-12): Bedenk jullie eigen ondeugende vragen & opdrachten (zonder willekeurige ideeën) – daarna draait het grote 18+-kerstrad!",
                 xmasAdultWheelSectors: [
                     { title: "💋 Maretak-blik 20 sec.", desc: "Kies een medespeler: 20 seconden diep oogcontact als onder de maretak. Wie eerst knippert of lacht neemt 2 slokken (DRINKEN)!" },
                     { title: "🍷 [DRINKEN] Glühwein-toost", desc: "DRINKEN: Iedereen heft het glas, roept „Op ondeugende kerst!“ en neemt een flinke slok!" },
@@ -3807,7 +3807,7 @@ appealTitle: "⚖️ Bezwaar indienen",
             const accHead = document.getElementById("ui-accessories-head"); if (accHead) accHead.innerText = t.accessoriesHead;
             // Profil-Modal Texte
             const profileTitle = document.getElementById("ui-profile-title"); if (profileTitle) profileTitle.innerText = t.profileTitle || (currentLang === "de" ? "👤 Profil & Statistiken" : currentLang === "nl" ? "👤 Profiel & statistieken" : "👤 Profile & Statistics");
-            const profileStatsHead = document.getElementById("ui-profile-stats-head"); if (profileStatsHead) profileStatsHead.innerText = t.profileStatsHead || (currentLang === "de" ? "📊 Statistiken" : currentLang === "nl" ? "📊 Statistieken" : "📊 Statistics");
+            const profileStatsHead = document.getElementById("ui-profile-stats-head"); if (profileStatsHead) profileStatsHead.innerText = currentLang === "de" ? "Statistiken" : currentLang === "nl" ? "Statistieken" : "Statistics";
             const profileBadgesHead = document.getElementById("ui-profile-badges-head"); if (profileBadgesHead) profileBadgesHead.innerText = t.profileBadgesHead || (currentLang === "de" ? "🏆 Badges & Trophäen" : currentLang === "nl" ? "🏆 Badges & trofeeën" : "🏆 Badges & Trophies");
             const profileClose = document.getElementById("ui-profile-close-btn"); if (profileClose) profileClose.innerText = t.profileClose || t.btnClose || (currentLang === "de" ? "Schließen" : currentLang === "nl" ? "Sluiten" : "Close");
             // profile button translated in HUD block above
@@ -3827,7 +3827,7 @@ appealTitle: "⚖️ Bezwaar indienen",
                 "ui-stat-items-label": t.statItems || "Items",
                 "ui-stat-themes-label": t.statThemes || "Themes",
                 "ui-stat-avg-play-label": t.statAvgPlay || (currentLang === "de" ? "Ø Spielzeit" : currentLang === "nl" ? "Gem. speeltijd" : "Avg play time"),
-                "ui-profile-averages-head": t.profileAveragesHead || "📈 Deine Durchschnitte",
+                "ui-profile-averages-head": currentLang === "de" ? "Durchschnitt" : currentLang === "nl" ? "Gemiddelden" : "Averages",
                 "ui-stat-avg-play-day-label": t.statAvgPlayDay || "Ø Spielzeit / Tag",
                 "ui-stat-avg-xp-session-label": t.statAvgXpSession || "Ø XP / Sitzung",
                 "ui-stat-avg-xp-day-label": t.statAvgXpDay || "Ø XP / Tag",
@@ -3843,6 +3843,7 @@ appealTitle: "⚖️ Bezwaar indienen",
                 if (el) el.innerText = label;
             });
             try { applyRecapLanguageUI(); } catch (_) {}
+            try { applyProfileYearlyAvgLabels(); } catch (_) {}
             try { fillProfileStats(); } catch (_) {}
             const itemCrown = document.getElementById("ui-item-crown"); if (itemCrown) itemCrown.innerText = t.itemCrown;
             const itemGlasses = document.getElementById("ui-item-glasses"); if (itemGlasses) itemGlasses.innerText = t.itemGlasses;
@@ -4589,18 +4590,48 @@ let truthCount = 0;
                 return d.toISOString().slice(0, 10);
             }
         }
+        function getAdventSundaysForYear(year) {
+            const y = Number(year);
+            if (!Number.isFinite(y) || y < 1970 || y > 2999) return [];
+            const dec25 = new Date(Date.UTC(y, 11, 25));
+            const dow = dec25.getUTCDay();
+            const daysToFourth = dow === 0 ? 7 : dow;
+            const fourthMs = Date.UTC(y, 11, 25 - daysToFourth);
+            const out = [];
+            for (let i = 3; i >= 0; i--) {
+                out.push(new Date(fourthMs - i * 7 * 86400000).toISOString().slice(0, 10));
+            }
+            return out;
+        }
+        function getChristmasSeasonStartKey(year) {
+            const y = Number(year);
+            const fixed = `${y}-11-29`;
+            const firstAdvent = getAdventSundaysForYear(y)[0] || fixed;
+            return firstAdvent < fixed ? firstAdvent : fixed;
+        }
         function isChristmasShopSeason(d = new Date()) {
             const key = getBerlinDateKey(d);
-            return key >= "2026-11-30" && key <= "2026-12-28";
+            const year = Number(key.slice(0, 4));
+            const startKey = getChristmasSeasonStartKey(year);
+            return key >= startKey && key <= `${year}-12-28`;
         }
-        /** Heiligabend-Special: exklusiv nur am 24.12.2026 (Europe/Berlin) */
+        /** Heiligabend-Special: jedes Jahr am 24.12. (Europe/Berlin) */
         function isHeiligabendSpecial(d = new Date()) {
-            return getBerlinDateKey(d) === "2026-12-24";
+            return getBerlinDateKey(d).slice(5, 10) === "12-24";
         }
-        /** Silvester-Edition: 29.12.2026 bis 01.01.2027 (ab 02.01.2027 00:00 Berlin wieder normal) */
+        function getHeiligabendBadgeId(d = new Date()) {
+            const year = getBerlinDateKey(d).slice(0, 4);
+            return `🎄 Heiligabend ${year}`;
+        }
+        /** Silvester-Edition: jedes Jahr vom 29.12. bis 01.01. (ab 02.01. 00:00 Berlin wieder normal) */
         function isSilvesterSeason(d = new Date()) {
-            const key = getBerlinDateKey(d);
-            return key >= "2026-12-29" && key <= "2027-01-01";
+            const md = getBerlinDateKey(d).slice(5, 10);
+            return md >= "12-29" || md <= "01-01";
+        }
+        /** Animierter Feuerwerk-Hintergrund: jedes Jahr am 31.12. und 01.01. (Europe/Berlin) */
+        function isSilvesterFireworksDay(d = new Date()) {
+            const md = getBerlinDateKey(d).slice(5, 10);
+            return md === "12-31" || md === "01-01";
         }
         function getShopEmoteCatalog() {
             const list = PREMIUM_EMOTES.slice();
@@ -6591,6 +6622,8 @@ let truthCount = 0;
                 }
             }
 
+            try { applyProfileYearlyAvgLabels(); } catch (_) {}
+
             const nameEl = document.getElementById("profile-display-name");
             if (nameEl) nameEl.innerText = myName || "";
             const roleEl = document.getElementById("profile-display-role");
@@ -7068,6 +7101,7 @@ let truthCount = 0;
             if (modal) modal.classList.remove("hidden");
             saveActivePage({ page: "profile" });
             refreshMyProfileStatsFromServer(false);
+            try { if (typeof switchProfileStatsTab === "function") switchProfileStatsTab(_activeProfileStatsTab || "stats"); } catch (_) {}
             if (typeof window.refreshWopProgression === "function") {
                 try { window.refreshWopProgression(true); } catch (_) {}
             }
@@ -7124,9 +7158,22 @@ let truthCount = 0;
                         { id: "💰 Coin-Tycoon", name: de ? "Coin-Tycoon" : "Coin Tycoon", current: coins, target: 1000, tier: "gold" },
                         { id: "💰 Coin-Imperator", name: de ? "Coin-Imperator" : "Coin Emperor", current: coins, target: 2500, tier: "platinum" },
                         { id: "🍻 Party-Animal", name: "Party-Animal", current: (totalTasks >= 30 && bestStreak >= 10) ? 1 : 0, target: 1, tier: "platinum" },
-                        ...((isHeiligabendSpecial() || (unlockedBadges || []).includes("🎄 Heiligabend 2026"))
-                            ? [{ id: "🎄 Heiligabend 2026", name: currentLang === "nl" ? "Kerstavond 2026" : currentLang === "en" ? "Christmas Eve 2026" : "Heiligabend 2026", current: (unlockedBadges || []).includes("🎄 Heiligabend 2026") ? 1 : 0, target: 1, tier: "gold" }]
-                            : [])
+                        ...(() => {
+                            const hbId = getHeiligabendBadgeId();
+                            const hbYear = hbId.slice(-4);
+                            const owned = (unlockedBadges || []).includes(hbId);
+                            const items = [];
+                            if (isHeiligabendSpecial() || owned) {
+                                items.push({ id: hbId, name: currentLang === "nl" ? `Kerstavond ${hbYear}` : currentLang === "en" ? `Christmas Eve ${hbYear}` : `Heiligabend ${hbYear}`, current: owned ? 1 : 0, target: 1, tier: "gold" });
+                            }
+                            (unlockedBadges || []).forEach(b => {
+                                if (typeof b === "string" && b.startsWith("🎄 Heiligabend ") && b !== hbId) {
+                                    const yr = b.slice("🎄 Heiligabend ".length);
+                                    items.push({ id: b, name: currentLang === "nl" ? `Kerstavond ${yr}` : currentLang === "en" ? `Christmas Eve ${yr}` : `Heiligabend ${yr}`, current: 1, target: 1, tier: "gold" });
+                                }
+                            });
+                            return items;
+                        })()
                     ]
                 },
                 {
@@ -7309,13 +7356,17 @@ let truthCount = 0;
                     "⏱️ Sitzungs-König": "⏱️ Session King",
                     "💪 Ausdauer-Meister": "💪 Endurance Master",
                     "🦸 Challenge-Hero": "🦸 Challenge Hero",
-                    "🏅 Last One Standing": "🏅 Last One Standing",
-                    "🎄 Heiligabend 2026": "🎄 Christmas Eve 2026"
+                    "🏅 Last One Standing": "🏅 Last One Standing"
                 };
+                if (typeof badge === "string" && badge.startsWith("🎄 Heiligabend ")) {
+                    return "🎄 Christmas Eve " + badge.slice("🎄 Heiligabend ".length);
+                }
                 return map[badge] || badge;
             }
             if (currentLang === "nl") {
-                if (badge === "🎄 Heiligabend 2026") return "🎄 Kerstavond 2026";
+                if (typeof badge === "string" && badge.startsWith("🎄 Heiligabend ")) {
+                    return "🎄 Kerstavond " + badge.slice("🎄 Heiligabend ".length);
+                }
             }
             return badge;
         }
@@ -7447,19 +7498,19 @@ let truthCount = 0;
             const xmasItem = XMAS_SHOP_EMOTES.find(x => x.emoji === emoji);
             if (xmasItem && !isChristmasShopSeason()) {
                 alert(currentLang === "de"
-                    ? "Dieses Weihnachts-Emoji ist nur bis zum 28.12.2026 kaufbar."
+                    ? "Dieses Weihnachts-Emoji ist jedes Jahr nur bis zum 28.12. kaufbar."
                     : currentLang === "nl"
-                    ? "Deze kerst-emoji is alleen tot 28-12-2026 te koop."
-                    : "This Christmas emoji is only available until 28 Dec 2026.");
+                    ? "Deze kerst-emoji is elk jaar alleen tot 28-12 te koop."
+                    : "This Christmas emoji is only available until 28 Dec each year.");
                 return;
             }
             const silvesterItem = SILVESTER_SHOP_EMOTES.find(x => x.emoji === emoji);
             if (silvesterItem && !isSilvesterSeason()) {
                 alert(currentLang === "de"
-                    ? "Dieses Silvester-Emoji ist nur vom 29.12.2026 bis 01.01.2027 kaufbar."
+                    ? "Dieses Silvester-Emoji ist jedes Jahr nur vom 29.12. bis 01.01. kaufbar."
                     : currentLang === "nl"
-                    ? "Deze Oud & Nieuw-emoji is alleen van 29-12-2026 t/m 01-01-2027 te koop."
-                    : "This New Year's emoji is only available from 29 Dec 2026 to 1 Jan 2027.");
+                    ? "Deze Oud & Nieuw-emoji is elk jaar alleen van 29-12 t/m 01-01 te koop."
+                    : "This New Year's emoji is only available from 29 Dec to 1 Jan each year.");
                 return;
             }
             cost = Number(cost) || 0;
@@ -7564,9 +7615,9 @@ let truthCount = 0;
                 const showSilv = isSilvesterSeason();
                 banner.classList.toggle("hidden", !showXmas && !showSilv);
                 if (showSilv) {
-                    banner.innerText = t.silvesterShopBanner || "🎆 Silvester-Emojis – nur vom 29.12.2026 bis 01.01.2027 im Shop!";
+                    banner.innerText = t.silvesterShopBanner || "🎆 Silvester-Emojis – jedes Jahr vom 29.12. bis 01.01. im Shop!";
                 } else {
-                    banner.innerText = t.xmasShopBanner || "🎄 Weihnachts-Emojis – nur bis 28.12.2026 im Shop!";
+                    banner.innerText = t.xmasShopBanner || "🎄 Weihnachts-Emojis – jedes Jahr bis 28.12. im Shop!";
                 }
             }
             if (grid) {
@@ -8160,59 +8211,65 @@ let truthCount = 0;
             } catch (_) {}
         }
 
-        /** Weihnachts-Texte & Countdown nur bis 24.12.2026 (Berlin). Hintergrund/Schnee bis 28.12. separat. */
+        /** Weihnachts-Texte & Countdown jedes Jahr ab 1. Advent / 29.11. bis 24.12. (Berlin). Hintergrund/Schnee bis 28.12. separat. */
         function isChristmasSeasonUI(d = new Date()) {
             const key = getBerlinDateKey(d);
-            return key >= "2026-11-29" && key <= "2026-12-24";
+            const year = Number(key.slice(0, 4));
+            const startKey = getChristmasSeasonStartKey(year);
+            return key >= startKey && key <= `${year}-12-24`;
         }
-        /** Silvester-Countdown startet ab 25.12.2026 und läuft bis einschließlich 01.01.2027 (ab 02.01.2027 beendet). */
+        /** Silvester-Countdown startet jedes Jahr am 25.12. und läuft bis einschließlich 01.01. */
         function isSilvesterCountdownUI(d = new Date()) {
-            const key = getBerlinDateKey(d);
-            return key >= "2026-12-25" && key <= "2027-01-01";
+            const md = getBerlinDateKey(d).slice(5, 10);
+            return md >= "12-25" || md <= "01-01";
         }
-        /** Ziel: 24.12.2026 00:00:00 Europe/Berlin (CET = UTC+1) */
+        /** Ziel: 24.12. 00:00:00 Europe/Berlin (CET = UTC+1) des aktuellen Jahres */
         function getTimeUntilChristmasEve() {
             try {
-                // 24.12.2026 fällt in MEZ (kein Sommerzeit) → 00:00 Berlin = 23:00 UTC am 23.12.
-                const TARGET_MS = Date.parse("2026-12-23T23:00:00.000Z");
                 const dayKey = getBerlinDateKey(new Date());
-                if (dayKey > "2026-12-24") return null;
-                if (dayKey === "2026-12-24") {
-                    return { days: 0, hours: 0, minutes: 0, seconds: 0, today: true };
+                const year = Number(dayKey.slice(0, 4));
+                const md = dayKey.slice(5, 10);
+                if (md > "12-24") return null;
+                if (md === "12-24") {
+                    return { days: 0, hours: 0, minutes: 0, seconds: 0, today: true, year };
                 }
+                const TARGET_MS = Date.UTC(year, 11, 23, 23, 0, 0);
                 const diff = TARGET_MS - Date.now();
                 if (diff <= 0) {
-                    return { days: 0, hours: 0, minutes: 0, seconds: 0, today: true };
+                    return { days: 0, hours: 0, minutes: 0, seconds: 0, today: true, year };
                 }
                 const totalSec = Math.floor(diff / 1000);
                 const days = Math.floor(totalSec / 86400);
                 const hours = Math.floor((totalSec % 86400) / 3600);
                 const minutes = Math.floor((totalSec % 3600) / 60);
                 const seconds = totalSec % 60;
-                return { days: days, hours: hours, minutes: minutes, seconds: seconds, today: false };
+                return { days: days, hours: hours, minutes: minutes, seconds: seconds, today: false, year };
             } catch (_) {
                 return null;
             }
         }
-        /** Ziel: 01.01.2027 00:00:00 Europe/Berlin (CET = UTC+1 → 31.12.2026 23:00:00Z) */
+        /** Ziel: 01.01. 00:00:00 Europe/Berlin (CET = UTC+1 → 31.12. 23:00:00Z) des kommenden Jahres */
         function getTimeUntilNewYear() {
             try {
-                const TARGET_MS = Date.parse("2026-12-31T23:00:00.000Z");
                 const dayKey = getBerlinDateKey(new Date());
-                if (dayKey < "2026-12-25" || dayKey > "2027-01-01") return null;
-                if (dayKey === "2027-01-01") {
-                    return { days: 0, hours: 0, minutes: 0, seconds: 0, today: true };
+                const year = Number(dayKey.slice(0, 4));
+                const md = dayKey.slice(5, 10);
+                if (md < "12-25" && md > "01-01") return null;
+                if (md === "01-01") {
+                    return { days: 0, hours: 0, minutes: 0, seconds: 0, today: true, year };
                 }
+                const nextYear = year + 1;
+                const TARGET_MS = Date.UTC(year, 11, 31, 23, 0, 0);
                 const diff = TARGET_MS - Date.now();
                 if (diff <= 0) {
-                    return { days: 0, hours: 0, minutes: 0, seconds: 0, today: true };
+                    return { days: 0, hours: 0, minutes: 0, seconds: 0, today: true, year: nextYear };
                 }
                 const totalSec = Math.floor(diff / 1000);
                 const days = Math.floor(totalSec / 86400);
                 const hours = Math.floor((totalSec % 86400) / 3600);
                 const minutes = Math.floor((totalSec % 3600) / 60);
                 const seconds = totalSec % 60;
-                return { days: days, hours: hours, minutes: minutes, seconds: seconds, today: false };
+                return { days: days, hours: hours, minutes: minutes, seconds: seconds, today: false, year: nextYear };
             } catch (_) {
                 return null;
             }
@@ -8254,15 +8311,17 @@ let truthCount = 0;
                 if (t.heiligabendBarBtn) hbBarBtn.innerText = t.heiligabendBarBtn;
             }
             const parts = isSilvCountdown ? getTimeUntilNewYear() : getTimeUntilChristmasEve();
+            const nyYear = String((parts && parts.year) || (new Date().getFullYear() + (getBerlinDateKey().slice(5, 10) >= "12-25" ? 1 : 0)));
+            const fmtNY = (str, fallback) => String(str || fallback).replace(/\{year\}/g, nyYear);
             if (greetEl) {
                 greetEl.classList.remove("hidden");
                 if (isSilvCountdown) {
                     if (parts && parts.today) {
-                        greetEl.innerText = t.silvesterCountdownToday || "Frohes neues Jahr 2027! 🎆🥂";
+                        greetEl.innerText = fmtNY(t.silvesterCountdownToday, "Frohes neues Jahr {year}! 🎆🥂");
                     } else if (isSilvesterSeason()) {
                         greetEl.innerText = t.silvesterGreeting || "Silvester-Edition – bereit für den Jahreswechsel! 🥂";
                     } else {
-                        greetEl.innerText = t.silvesterCountdownGreeting || "Countdown ins neue Jahr 2027! 🎆";
+                        greetEl.innerText = fmtNY(t.silvesterCountdownGreeting, "Countdown ins neue Jahr {year}! 🎆");
                     }
                 } else if (isHbToday) {
                     greetEl.innerText = t.heiligabendGreeting || "🎄 Frohen Heiligabend! Heute aktiv: 2x XP, +5 Bonus-Coins & Spezial-Geschenk!";
@@ -8280,8 +8339,8 @@ let truthCount = 0;
             if (labelEl) {
                 if (isSilvCountdown) {
                     labelEl.innerText = parts.today
-                        ? (t.silvesterCountdownNewYearLabel || "Neujahr 2027")
-                        : (t.silvesterCountdownLabel || "Bis Neujahr 2027");
+                        ? fmtNY(t.silvesterCountdownNewYearLabel, "Neujahr {year}")
+                        : fmtNY(t.silvesterCountdownLabel, "Bis Neujahr {year}");
                 } else {
                     labelEl.innerText = t.xmasCountdownLabel || "Bis Heiligabend";
                 }
@@ -8290,7 +8349,7 @@ let truthCount = 0;
             if (parts.today) {
                 valueEl.innerHTML = "";
                 valueEl.textContent = isSilvCountdown
-                    ? (t.silvesterCountdownToday || "Frohes neues Jahr 2027! 🎆🥂")
+                    ? fmtNY(t.silvesterCountdownToday, "Frohes neues Jahr {year}! 🎆🥂")
                     : (t.xmasCountdownToday || "Heute ist Heiligabend! 🎄");
                 valueEl.classList.remove("xmas-countdown-units");
                 return;
@@ -8362,10 +8421,12 @@ let truthCount = 0;
         }
         window.applyChristmasSeasonTexts = applyChristmasSeasonTexts;
 
-        /** Weihnachts-Standard-Hintergrund bis 28.12.2026 (Europe/Berlin), danach Silvester-Edition bis 01.01.2027, ab 02.01.2027 normal */
+        /** Weihnachts-Standard-Hintergrund jedes Jahr ab 1. Advent / 29.11. bis 28.12. (Europe/Berlin), danach Silvester-Edition bis 01.01., ab 02.01. normal */
         function isChristmasDefaultSeason(d = new Date()) {
             const key = getBerlinDateKey(d);
-            return key >= "2026-11-29" && key <= "2026-12-28";
+            const year = Number(key.slice(0, 4));
+            const startKey = getChristmasSeasonStartKey(year);
+            return key >= startKey && key <= `${year}-12-28`;
         }
         function isDefaultThemeName(className) {
             const c = String(className || "").trim();
@@ -8429,17 +8490,289 @@ let truthCount = 0;
             } catch (e) {
                 console.warn("snow:", e);
             }
+            try { syncSilvesterFireworks(); } catch (_) {}
         }
+
+        // ===== Animierter HTML5-Canvas Feuerwerk-Hintergrund (jedes Jahr am 31.12. & 01.01.) =====
+        let _fwRafId = 0;
+        let _fwCanvas = null;
+        let _fwCtx = null;
+        let _fwRockets = [];
+        let _fwParticles = [];
+        let _fwFlashes = [];
+        let _fwNextLaunchAt = 0;
+        let _fwWidth = 0;
+        let _fwHeight = 0;
+        let _fwResizeBound = false;
+        let _fwVisBound = false;
+
+        const FW_PALETTES = [
+            ["#fde047", "#fbbf24", "#fef08a", "#ffffff"],
+            ["#f472b6", "#fb7185", "#fda4af", "#fde68a"],
+            ["#38bdf8", "#818cf8", "#c084fc", "#ffffff"],
+            ["#34d399", "#2dd4bf", "#fde047", "#ffffff"],
+            ["#fb923c", "#facc15", "#f87171", "#fff7ed"],
+            ["#e879f9", "#a855f7", "#38bdf8", "#fde047"]
+        ];
+
+        function _fwResizeCanvas() {
+            if (!_fwCanvas) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            _fwWidth = window.innerWidth;
+            _fwHeight = window.innerHeight;
+            _fwCanvas.width = Math.max(1, Math.floor(_fwWidth * dpr));
+            _fwCanvas.height = Math.max(1, Math.floor(_fwHeight * dpr));
+            _fwCanvas.style.width = _fwWidth + "px";
+            _fwCanvas.style.height = _fwHeight + "px";
+            if (_fwCtx) _fwCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function _fwSpawnRocket() {
+            if (_fwWidth <= 0 || _fwHeight <= 0) return;
+            const palette = FW_PALETTES[Math.floor(Math.random() * FW_PALETTES.length)];
+            const x = _fwWidth * (0.1 + Math.random() * 0.8);
+            const targetY = _fwHeight * (0.14 + Math.random() * 0.36);
+            const speed = 7.5 + Math.random() * 3.8;
+            const angleOffset = (Math.random() - 0.5) * 0.22;
+            const styles = ["peony", "chrysanthemum", "willow", "ring"];
+            _fwRockets.push({
+                x,
+                y: _fwHeight + 12,
+                vx: Math.sin(angleOffset) * speed,
+                vy: -speed,
+                targetY,
+                palette,
+                style: styles[Math.floor(Math.random() * styles.length)],
+                trail: []
+            });
+        }
+
+        function _fwExplode(rocket) {
+            const { x, y, palette, style } = rocket;
+            _fwFlashes.push({ x, y, r: 4, maxR: 72 + Math.random() * 38, alpha: 0.55, color: palette[0] });
+            const baseCount = style === "willow" ? 42 : style === "ring" ? 46 : 56 + Math.floor(Math.random() * 24);
+            for (let i = 0; i < baseCount; i++) {
+                const angle = (Math.PI * 2 * i) / baseCount + (Math.random() - 0.5) * (style === "ring" ? 0.04 : 0.14);
+                const spd = style === "ring"
+                    ? 3.1 + Math.random() * 0.45
+                    : style === "willow"
+                        ? 1.5 + Math.random() * 2.4
+                        : 1.4 + Math.random() * 3.8;
+                _fwParticles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * spd,
+                    vy: Math.sin(angle) * spd,
+                    life: 1,
+                    decay: style === "willow" ? 0.0085 + Math.random() * 0.006 : 0.012 + Math.random() * 0.011,
+                    gravity: style === "willow" ? 0.055 : 0.042,
+                    drag: style === "chrysanthemum" ? 0.985 : 0.978,
+                    size: 1.5 + Math.random() * 2.1,
+                    color: palette[i % palette.length],
+                    twinkle: Math.random() < 0.45,
+                    prevX: x,
+                    prevY: y
+                });
+            }
+            // Inner gold/white sparkle ring on peony/chrysanthemum bursts
+            if (style === "peony" || style === "chrysanthemum") {
+                const innerCount = 18;
+                for (let i = 0; i < innerCount; i++) {
+                    const angle = (Math.PI * 2 * i) / innerCount + Math.random() * 0.15;
+                    const spd = 0.8 + Math.random() * 1.4;
+                    _fwParticles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * spd,
+                        vy: Math.sin(angle) * spd,
+                        life: 0.95,
+                        decay: 0.018 + Math.random() * 0.012,
+                        gravity: 0.032,
+                        drag: 0.972,
+                        size: 1.3 + Math.random() * 1.2,
+                        color: "#fffbeb",
+                        twinkle: true,
+                        prevX: x,
+                        prevY: y
+                    });
+                }
+            }
+        }
+
+        function _fwShouldRun() {
+            if (typeof document === "undefined" || !document.body) return false;
+            if (document.hidden) return false;
+            if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+            const cls = document.body.className || "";
+            return /\btheme-silvester-default\b/.test(cls) && isSilvesterFireworksDay() && isSnowEnabled();
+        }
+
+        function _fwTick(ts) {
+            if (!_fwShouldRun() || !_fwCtx) {
+                stopSilvesterFireworks();
+                return;
+            }
+            // Clear gently with alpha trails without darkening the underlying theme/UI
+            _fwCtx.globalCompositeOperation = "destination-out";
+            _fwCtx.fillStyle = "rgba(0, 0, 0, 0.22)";
+            _fwCtx.fillRect(0, 0, _fwWidth, _fwHeight);
+            _fwCtx.globalCompositeOperation = "lighter";
+
+            if (ts >= _fwNextLaunchAt && _fwRockets.length < 4 && _fwParticles.length < 480) {
+                _fwSpawnRocket();
+                if (Math.random() < 0.3) {
+                    setTimeout(() => { if (_fwRafId && _fwShouldRun()) _fwSpawnRocket(); }, 220 + Math.random() * 260);
+                }
+                _fwNextLaunchAt = ts + 900 + Math.random() * 1200;
+            }
+
+            // Flash halos
+            for (let i = _fwFlashes.length - 1; i >= 0; i--) {
+                const f = _fwFlashes[i];
+                f.r += 4.2;
+                f.alpha -= 0.038;
+                if (f.alpha <= 0) {
+                    _fwFlashes.splice(i, 1);
+                    continue;
+                }
+                const g = _fwCtx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+                g.addColorStop(0, "rgba(255, 250, 220, " + f.alpha.toFixed(3) + ")");
+                g.addColorStop(0.45, f.color + "44");
+                g.addColorStop(1, "rgba(0, 0, 0, 0)");
+                _fwCtx.fillStyle = g;
+                _fwCtx.beginPath();
+                _fwCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                _fwCtx.fill();
+            }
+
+            // Rising rockets
+            for (let i = _fwRockets.length - 1; i >= 0; i--) {
+                const r = _fwRockets[i];
+                r.trail.push({ x: r.x, y: r.y });
+                if (r.trail.length > 9) r.trail.shift();
+                r.x += r.vx;
+                r.y += r.vy;
+                r.vy += 0.065;
+
+                if (r.trail.length > 1) {
+                    _fwCtx.beginPath();
+                    _fwCtx.moveTo(r.trail[0].x, r.trail[0].y);
+                    for (let j = 1; j < r.trail.length; j++) {
+                        _fwCtx.lineTo(r.trail[j].x, r.trail[j].y);
+                    }
+                    _fwCtx.strokeStyle = "rgba(253, 224, 71, 0.72)";
+                    _fwCtx.lineWidth = 2.1;
+                    _fwCtx.lineCap = "round";
+                    _fwCtx.stroke();
+                }
+
+                _fwCtx.fillStyle = "#fef9c3";
+                _fwCtx.beginPath();
+                _fwCtx.arc(r.x, r.y, 2.3, 0, Math.PI * 2);
+                _fwCtx.fill();
+
+                if (r.y <= r.targetY || r.vy >= -0.8) {
+                    _fwRockets.splice(i, 1);
+                    _fwExplode(r);
+                }
+            }
+
+            // Burst particles
+            for (let i = _fwParticles.length - 1; i >= 0; i--) {
+                const p = _fwParticles[i];
+                p.prevX = p.x;
+                p.prevY = p.y;
+                p.vx *= p.drag;
+                p.vy *= p.drag;
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life -= p.decay;
+                if (p.life <= 0) {
+                    _fwParticles.splice(i, 1);
+                    continue;
+                }
+                const flicker = p.twinkle ? (0.45 + 0.55 * Math.random()) : 1;
+                const alpha = Math.max(0, Math.min(1, p.life * flicker));
+                _fwCtx.globalAlpha = alpha;
+                _fwCtx.strokeStyle = p.color;
+                _fwCtx.lineWidth = p.size;
+                _fwCtx.lineCap = "round";
+                _fwCtx.beginPath();
+                _fwCtx.moveTo(p.prevX, p.prevY);
+                _fwCtx.lineTo(p.x, p.y);
+                _fwCtx.stroke();
+            }
+            _fwCtx.globalAlpha = 1;
+            _fwCtx.globalCompositeOperation = "source-over";
+            _fwRafId = requestAnimationFrame(_fwTick);
+        }
+
+        function stopSilvesterFireworks() {
+            if (_fwRafId) {
+                cancelAnimationFrame(_fwRafId);
+                _fwRafId = 0;
+            }
+            _fwRockets = [];
+            _fwParticles = [];
+            _fwFlashes = [];
+            if (_fwCtx && _fwWidth && _fwHeight) {
+                _fwCtx.clearRect(0, 0, _fwWidth, _fwHeight);
+            }
+        }
+
+        function syncSilvesterFireworks() {
+            if (typeof document === "undefined" || !document.body) return;
+            const isFwDay = /\btheme-silvester-default\b/.test(document.body.className || "") && isSilvesterFireworksDay();
+            document.body.classList.toggle("wop-fireworks-active", isFwDay);
+            if (!_fwCanvas) {
+                _fwCanvas = document.getElementById("wop-fireworks-canvas");
+                if (!_fwCanvas && document.body) {
+                    _fwCanvas = document.createElement("canvas");
+                    _fwCanvas.id = "wop-fireworks-canvas";
+                    _fwCanvas.setAttribute("aria-hidden", "true");
+                    document.body.insertBefore(_fwCanvas, document.body.firstChild);
+                }
+            }
+            if (!_fwCanvas) return;
+            if (!_fwCtx) _fwCtx = _fwCanvas.getContext("2d");
+            if (!_fwResizeBound) {
+                _fwResizeBound = true;
+                window.addEventListener("resize", _fwResizeCanvas, { passive: true });
+            }
+            if (!_fwVisBound) {
+                _fwVisBound = true;
+                document.addEventListener("visibilitychange", function () {
+                    if (document.hidden) stopSilvesterFireworks();
+                    else syncSilvesterFireworks();
+                });
+            }
+            if (!_fwShouldRun()) {
+                stopSilvesterFireworks();
+                return;
+            }
+            _fwResizeCanvas();
+            if (!_fwRafId) {
+                _fwNextLaunchAt = performance.now() + 180;
+                // Immediate celebratory burst on entry so the sky lights up right away
+                _fwSpawnRocket();
+                _fwRafId = requestAnimationFrame(_fwTick);
+            }
+        }
+        window.syncSilvesterFireworks = syncSilvesterFireworks;
+
         function setTheme(className) {
             const resolved = resolveThemeClass(className);
             const keep = [];
             try {
                 document.body.classList.forEach(c => {
-                    if (c === "wop-authed" || (c.indexOf("wop-") === 0 && c.indexOf("theme-") !== 0)) keep.push(c);
+                    if (c === "wop-authed" || (c.indexOf("wop-") === 0 && c.indexOf("theme-") !== 0 && c !== "wop-fireworks-active")) keep.push(c);
                 });
             } catch (_) {}
-            document.body.className = [resolved].concat(keep).filter(Boolean).join(" ");
+            const fwCls = (resolved === "theme-silvester-default" && isSilvesterFireworksDay()) ? ["wop-fireworks-active"] : [];
+            document.body.className = [resolved].concat(fwCls, keep).filter(Boolean).join(" ");
             try { ensureChristmasSnow(); } catch (_) {}
+            try { syncSilvesterFireworks(); } catch (_) {}
         }
         window.setTheme = setTheme;
         (function applySeasonalDefaultThemeOnBoot() {
@@ -8482,6 +8815,7 @@ let truthCount = 0;
                             closeHeiligabendModal();
                         }
                     } catch (_) {}
+                    try { checkAdventReward(); } catch (_) {}
                 } catch (_) {}
             }, 15000);
         })();
@@ -9542,25 +9876,25 @@ let truthCount = 0;
         }
         window.trackUserIp = trackUserIp;
 
-        // ===== Adventssonntag: Spruch + 20 XP (1x pro Adventssonntag) =====
+        // ===== Adventssonntag: Spruch + 20 XP & 15 Coins (jedes Jahr 1x pro Adventssonntag) =====
         const ADVENT_SAYINGS = {
             de: [
-                'Der erste Advent bringt Hoffnung ins Herz \u2013 und ein kleines Licht in die Dunkelheit.',
-                'Im zweiten Advent w\u00e4chst die Vorfreude \u2013 teile W\u00e4rme mit denen, die dir nahe sind.',
-                'Der dritte Advent leuchtet heller: Freude ist ansteckend \u2013 gib sie weiter.',
-                'Am vierten Advent ist das Warten fast vorbei \u2013 Frieden beginnt bei uns selbst.'
+                'Der erste Advent bringt Hoffnung ins Herz \u2013 und ein kleines Licht, das selbst dunkle Tage w\u00e4rmt. \u2764\ufe0f',
+                'Im zweiten Advent w\u00e4chst die Vorfreude \u2013 teile ein L\u00e4cheln und W\u00e4rme mit den Menschen, die dir wichtig sind. \u2764\ufe0f',
+                'Der dritte Advent leuchtet heller: Freude ist ansteckend \u2013 lass uns heute gemeinsam lachen und strahlen. \u2764\ufe0f',
+                'Am vierten Advent ist das Warten fast vorbei \u2013 m\u00f6ge Frieden, Liebe und Gem\u00fctlichkeit bei dir einziehen. \u2764\ufe0f'
             ],
             en: [
-                'The first Sunday of Advent brings hope \u2013 a small light in the dark.',
-                'On the second Sunday of Advent, anticipation grows \u2013 share warmth with those close to you.',
-                'The third Sunday of Advent shines brighter: joy is contagious \u2013 pass it on.',
-                'On the fourth Sunday of Advent, waiting is almost over \u2013 peace begins with us.'
+                'The first Sunday of Advent brings hope \u2013 a warm little light that brightens even the darkest days. \u2764\ufe0f',
+                'On the second Sunday of Advent, anticipation grows \u2013 share a smile and warmth with the people you love. \u2764\ufe0f',
+                'The third Sunday of Advent shines brighter: joy is contagious \u2013 let\u2019s laugh and sparkle together today. \u2764\ufe0f',
+                'On the fourth Sunday of Advent, waiting is almost over \u2013 may peace, love, and coziness fill your home. \u2764\ufe0f'
             ],
             nl: [
-                'De eerste adventszondag brengt hoop \u2013 een klein licht in het donker.',
-                'Op de tweede adventszondag groeit de verwachting \u2013 deel warmte met wie je dierbaar is.',
-                'De derde adventszondag straalt feller: vreugde is aanstekelijk \u2013 geef ze door.',
-                'Op de vierde adventszondag is het wachten bijna voorbij \u2013 vrede begint bij onszelf.'
+                'De eerste adventszondag brengt hoop \u2013 een warm lichtje dat zelfs de donkerste dagen verlicht. \u2764\ufe0f',
+                'Op de tweede adventszondag groeit de verwachting \u2013 deel een glimlach en warmte met wie je dierbaar is. \u2764\ufe0f',
+                'De derde adventszondag straalt feller: vreugde is aanstekelijk \u2013 laten we vandaag samen lachen en stralen. \u2764\ufe0f',
+                'Op de vierde adventszondag is het wachten bijna voorbij \u2013 mogen vrede, liefde en gezelligheid bij je binnenkomen. \u2764\ufe0f'
             ]
         };
 
@@ -9572,25 +9906,44 @@ let truthCount = 0;
             }
         }
 
+        let _adventDismissedInSession = false;
+
+        function getAdventClaimStorageKey(email) {
+            const clean = String(email || "").trim().toLowerCase();
+            return clean ? `wop_advent_claimed_${clean}` : "wop_advent_claimed";
+        }
+
+        function getHeiligabendClaimStorageKey(email) {
+            const clean = String(email || "").trim().toLowerCase();
+            return clean ? `wop_heiligabend_claimed_${clean}` : "wop_heiligabend_claimed";
+        }
+
+        function closeAdventModal() {
+            _adventDismissedInSession = true;
+            document.getElementById("advent-modal")?.classList.add("hidden");
+        }
+        window.closeAdventModal = closeAdventModal;
+
         async function checkAdventReward() {
             try {
+                if (_adventDismissedInSession) return;
                 if (isOfflineGuest || isNetworkUnavailable() || typeof myEmail === "undefined" || !myEmail || !userDataHydrated) return;
                 const email = myEmail;
+                const storageKey = getAdventClaimStorageKey(email);
                 const dayKey = adventLocalDayKey();
-                // Client-Hinweis: schon heute bestätigt (zusätzlich Server-Check)
                 try {
-                    if (localStorage.getItem("wop_advent_claimed") === dayKey) return;
+                    if (localStorage.getItem(storageKey) === dayKey) return;
                 } catch (_) {}
                 const res = await fetch("/api/user/advent-status?email=" + encodeURIComponent(String(email).trim().toLowerCase()));
                 if (!res.ok) return;
                 const data = await res.json();
                 if (!data || !data.active || data.claimed) {
                     if (data && data.claimed) {
-                        try { localStorage.setItem("wop_advent_claimed", data.dayKey || dayKey); } catch (_) {}
+                        try { localStorage.setItem(storageKey, data.dayKey || dayKey); } catch (_) {}
                     }
                     return;
                 }
-                showAdventModal(data);
+                if (!_adventDismissedInSession) showAdventModal(data);
             } catch (e) {
                 console.warn("advent-status", e);
             }
@@ -9601,6 +9954,8 @@ let truthCount = 0;
             if (!modal) return;
             const lang = (typeof currentLang !== "undefined" && currentLang) || "de";
             const idx = Math.max(0, Math.min(3, (Number(data.sundayIndex) || 1) - 1));
+            const xpReward = Number(data.xpReward) || 20;
+            const coinReward = Number(data.coinReward) || 15;
             const sayings = ADVENT_SAYINGS[lang] || ADVENT_SAYINGS.de;
             const titles = {
                 de: ["1. Advent", "2. Advent", "3. Advent", "4. Advent"],
@@ -9613,17 +9968,25 @@ let truthCount = 0;
             const quote = document.getElementById("advent-quote");
             const reward = document.getElementById("advent-reward");
             const btn = document.getElementById("advent-confirm-btn");
+            const closeBtn = document.getElementById("advent-close-btn");
             if (eyebrow) eyebrow.textContent = "🎄 " + (t[idx] || t[0]);
             if (title) {
                 title.textContent = lang === "nl" ? "Zalige Advent!" : lang === "en" ? "Happy Advent!" : "Frohen Advent!";
             }
             if (quote) quote.textContent = sayings[idx] || sayings[0];
             if (reward) {
-                reward.textContent = lang === "nl" ? "+20 XP als klein cadeautje" : lang === "en" ? "+20 XP as a little gift" : "+20 XP als kleines Geschenk";
+                reward.textContent = lang === "nl"
+                    ? `+${xpReward} XP & +${coinReward} Munten als klein cadeautje ❤️`
+                    : lang === "en"
+                    ? `+${xpReward} XP & +${coinReward} Coins as a little gift ❤️`
+                    : `+${xpReward} XP & +${coinReward} Coins als kleines Geschenk ❤️`;
             }
             if (btn) {
                 btn.disabled = false;
                 btn.textContent = lang === "nl" ? "Cadeau aannemen 🎁" : lang === "en" ? "Accept gift 🎁" : "Geschenk annehmen 🎁";
+            }
+            if (closeBtn) {
+                closeBtn.textContent = lang === "nl" ? "Later" : lang === "en" ? "Later" : "Später";
             }
             modal.classList.remove("hidden");
         }
@@ -9634,6 +9997,7 @@ let truthCount = 0;
             try { storedEmail = localStorage.getItem("wop_user_email_v6") || ""; } catch (_) {}
             const email = (typeof myEmail !== "undefined" && myEmail) || storedEmail || "";
             if (!email) return;
+            const storageKey = getAdventClaimStorageKey(email);
             if (btn) btn.disabled = true;
             try {
                 const res = await fetch("/api/user/advent-claim", {
@@ -9643,8 +10007,11 @@ let truthCount = 0;
                 });
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.success) {
-                    try { localStorage.setItem("wop_advent_claimed", data.dayKey || adventLocalDayKey()); } catch (_) {}
+                    try { localStorage.setItem(storageKey, data.dayKey || adventLocalDayKey()); } catch (_) {}
                     if (typeof data.xp === "number") userXP = Math.max(Number(userXP) || 0, data.xp);
+                    if (typeof data.coins === "number") userCoins = data.coins;
+                    if (typeof data.monthlyCoins === "number") monthlyCoins = data.monthlyCoins;
+                    if (data.monthlyCoinsMonth) monthlyCoinsMonth = data.monthlyCoinsMonth;
                     calculateLevel();
                     checkBadges();
                     updateHUD();
@@ -9653,18 +10020,31 @@ let truthCount = 0;
                     const modal = document.getElementById("advent-modal");
                     if (modal) modal.classList.add("hidden");
                     const lang = (typeof currentLang !== "undefined" && currentLang) || "de";
-                    const msg = lang === "nl" ? "🎄 +20 XP! Zalige Advent!" : lang === "en" ? "🎄 +20 XP! Happy Advent!" : "🎄 +20 XP! Frohen Advent!";
+                    const xpG = Number(data.xpGain) || 20;
+                    const coinG = Number(data.coinGain) || 15;
+                    const titleTxt = lang === "nl" ? "Zalige Advent!" : lang === "en" ? "Happy Advent!" : "Frohen Advent!";
+                    const msg = lang === "nl"
+                        ? `🎄 +${xpG} XP & +${coinG} Munten! Zalige Advent! ❤️`
+                        : lang === "en"
+                        ? `🎄 +${xpG} XP & +${coinG} Coins! Happy Advent! ❤️`
+                        : `🎄 +${xpG} XP & +${coinG} Coins! Frohen Advent! ❤️`;
                     try {
-                        if (typeof showToast === "function") showToast(msg);
-                        else alert(msg);
-                    } catch (_) { alert(msg); }
+                        if (typeof showAppToast === "function") showAppToast(titleTxt, msg, null, "", "🎄");
+                        else if (typeof showToast === "function") showToast(msg);
+                    } catch (_) {}
                 } else if (data.alreadyClaimed) {
-                    try { localStorage.setItem("wop_advent_claimed", data.dayKey || adventLocalDayKey()); } catch (_) {}
+                    try { localStorage.setItem(storageKey, data.dayKey || adventLocalDayKey()); } catch (_) {}
                     const modal = document.getElementById("advent-modal");
                     if (modal) modal.classList.add("hidden");
                 } else {
                     if (btn) btn.disabled = false;
-                    alert(data.error || "Fehler");
+                    const lang = (typeof currentLang !== "undefined" && currentLang) || "de";
+                    const errTitle = lang === "nl" ? "Fout" : lang === "en" ? "Error" : "Fehler";
+                    const errBody = data.error || (lang === "nl" ? "Kon cadeau niet ophalen." : lang === "en" ? "Could not claim gift." : "Geschenk konnte nicht abgeholt werden.");
+                    try {
+                        if (typeof showAppToast === "function") showAppToast(errTitle, errBody, null, "", "⚠️");
+                        else if (typeof showToast === "function") showToast(errBody);
+                    } catch (_) {}
                 }
             } catch (e) {
                 if (btn) btn.disabled = false;
@@ -9677,12 +10057,20 @@ let truthCount = 0;
         setTimeout(function () { try { checkAdventReward(); } catch (_) {} }, 2000);
         setTimeout(function () { try { checkAdventReward(); } catch (_) {} }, 6000);
 
-        // ===== Heiligabend Special: exklusiv nur am 24.12.2026 (Europe/Berlin) =====
+        // ===== Heiligabend Special: exklusiv jedes Jahr am 24.12. (Europe/Berlin) =====
         let _heiligabendClaimedDate = "";
         let _heiligabendDismissedInSession = false;
 
+        function getHeiligabendDayKeyForYear(d = new Date()) {
+            const year = getBerlinDateKey(d).slice(0, 4);
+            return `${year}-12-24`;
+        }
+
         function updateHeiligabendLanguageUI() {
             const t = (translations[currentLang] || translations.de || {});
+            const hbKey = getHeiligabendDayKeyForYear();
+            const hbYear = hbKey.slice(0, 4);
+            const hbBadgeId = `🎄 Heiligabend ${hbYear}`;
             const barBtn = document.getElementById("heiligabend-bar-btn");
             if (barBtn && t.heiligabendBarBtn) barBtn.innerText = t.heiligabendBarBtn;
 
@@ -9694,18 +10082,31 @@ let truthCount = 0;
             const confirmBtn = document.getElementById("heiligabend-confirm-btn");
             const closeBtn = document.getElementById("heiligabend-close-btn");
 
-            if (eyebrow && t.heiligabendEyebrow) eyebrow.textContent = t.heiligabendEyebrow;
+            if (eyebrow) {
+                eyebrow.textContent = currentLang === "nl"
+                    ? `🎄 ALLEEN VANDAAG · 24-12-${hbYear}`
+                    : currentLang === "en"
+                    ? `🎄 TODAY ONLY · 24 DEC ${hbYear}`
+                    : `🎄 NUR HEUTE · 24.12.${hbYear}`;
+            }
             if (title && t.heiligabendTitle) title.textContent = t.heiligabendTitle;
             if (desc && t.heiligabendDesc) desc.textContent = t.heiligabendDesc;
-            if (badgeLbl && t.heiligabendBadgeLabel) badgeLbl.textContent = t.heiligabendBadgeLabel;
+            if (badgeLbl) {
+                badgeLbl.textContent = currentLang === "nl"
+                    ? `Exclusieve badge: Kerstavond ${hbYear}`
+                    : currentLang === "en"
+                    ? `Exclusive Badge: Christmas Eve ${hbYear}`
+                    : `Exklusives Badge: Heiligabend ${hbYear}`;
+            }
             if (bonusHint && t.heiligabendBonusHint) bonusHint.textContent = t.heiligabendBonusHint;
             if (closeBtn && t.heiligabendCloseBtn) closeBtn.textContent = t.heiligabendCloseBtn;
 
-            let claimedToday = _heiligabendClaimedDate === "2026-12-24";
+            let claimedToday = _heiligabendClaimedDate === hbKey;
             try {
-                if (localStorage.getItem("wop_heiligabend_claimed") === "2026-12-24") claimedToday = true;
+                const hbStorageKey = getHeiligabendClaimStorageKey((typeof myEmail !== "undefined" && myEmail) || "");
+                if (localStorage.getItem(hbStorageKey) === hbKey) claimedToday = true;
             } catch (_) {}
-            if (Array.isArray(unlockedBadges) && unlockedBadges.includes("🎄 Heiligabend 2026")) {
+            if (Array.isArray(unlockedBadges) && unlockedBadges.includes(hbBadgeId)) {
                 claimedToday = true;
             }
             if (confirmBtn) {
@@ -9740,6 +10141,7 @@ let truthCount = 0;
                 }
                 if (isOfflineGuest || isNetworkUnavailable() || typeof myEmail === "undefined" || !myEmail || !userDataHydrated) return;
                 const email = myEmail;
+                const hbKey = getHeiligabendDayKeyForYear();
                 const res = await fetch("/api/user/heiligabend-status?email=" + encodeURIComponent(String(email).trim().toLowerCase()));
                 if (!res.ok) return;
                 const data = await res.json();
@@ -9748,8 +10150,8 @@ let truthCount = 0;
                     return;
                 }
                 if (data.claimed) {
-                    _heiligabendClaimedDate = "2026-12-24";
-                    try { localStorage.setItem("wop_heiligabend_claimed", "2026-12-24"); } catch (_) {}
+                    _heiligabendClaimedDate = data.dayKey || hbKey;
+                    try { localStorage.setItem(getHeiligabendClaimStorageKey(email), _heiligabendClaimedDate); } catch (_) {}
                     updateHeiligabendLanguageUI();
                     return;
                 }
@@ -9771,8 +10173,11 @@ let truthCount = 0;
             try { storedEmail = localStorage.getItem("wop_user_email_v6") || ""; } catch (_) {}
             const email = (typeof myEmail !== "undefined" && myEmail) || storedEmail || "";
             if (!email) return;
+            const hbStorageKey = getHeiligabendClaimStorageKey(email);
             const btn = document.getElementById("heiligabend-confirm-btn");
             if (btn) btn.disabled = true;
+            const hbKey = getHeiligabendDayKeyForYear();
+            const hbBadgeId = getHeiligabendBadgeId();
             try {
                 const res = await fetch("/api/user/heiligabend-claim", {
                     method: "POST",
@@ -9781,8 +10186,8 @@ let truthCount = 0;
                 });
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.success) {
-                    _heiligabendClaimedDate = "2026-12-24";
-                    try { localStorage.setItem("wop_heiligabend_claimed", "2026-12-24"); } catch (_) {}
+                    _heiligabendClaimedDate = data.dayKey || hbKey;
+                    try { localStorage.setItem(hbStorageKey, _heiligabendClaimedDate); } catch (_) {}
                     if (typeof data.xp === "number") userXP = Math.max(userXP, data.xp);
                     if (typeof data.coins === "number") userCoins = data.coins;
                     if (typeof data.monthlyCoins === "number") monthlyCoins = data.monthlyCoins;
@@ -9791,8 +10196,8 @@ let truthCount = 0;
                     if (typeof data.jokerForce === "number") jokerForceCount = data.jokerForce;
                     if (Array.isArray(data.badges)) {
                         unlockedBadges = [...new Set([...(unlockedBadges || []), ...data.badges])];
-                    } else if (!(unlockedBadges || []).includes("🎄 Heiligabend 2026")) {
-                        unlockedBadges.push("🎄 Heiligabend 2026");
+                    } else if (!(unlockedBadges || []).includes(data.badge || hbBadgeId)) {
+                        unlockedBadges.push(data.badge || hbBadgeId);
                     }
                     calculateLevel();
                     checkBadges();
@@ -9810,13 +10215,19 @@ let truthCount = 0;
                         "🎄"
                     );
                 } else if (data.alreadyClaimed) {
-                    _heiligabendClaimedDate = "2026-12-24";
-                    try { localStorage.setItem("wop_heiligabend_claimed", "2026-12-24"); } catch (_) {}
+                    _heiligabendClaimedDate = data.dayKey || hbKey;
+                    try { localStorage.setItem(hbStorageKey, _heiligabendClaimedDate); } catch (_) {}
                     updateHeiligabendLanguageUI();
                     closeHeiligabendModal();
                 } else {
                     if (btn) btn.disabled = false;
-                    alert(data.error || "Fehler");
+                    const lang = (typeof currentLang !== "undefined" && currentLang) || "de";
+                    const errTitle = lang === "nl" ? "Fout" : lang === "en" ? "Error" : "Fehler";
+                    const errBody = data.error || (lang === "nl" ? "Kon cadeau niet ophalen." : lang === "en" ? "Could not claim gift." : "Geschenk konnte nicht abgeholt werden.");
+                    try {
+                        if (typeof showAppToast === "function") showAppToast(errTitle, errBody, null, "", "⚠️");
+                        else if (typeof showToast === "function") showToast(errBody);
+                    } catch (_) {}
                 }
             } catch (e) {
                 if (btn) btn.disabled = false;
@@ -15637,7 +16048,20 @@ function openAdminApplyModal() {
             });
         }
         function closeAppPagesExcept(keepId) {
-            ["friends-modal", "profile-modal", "account-modal", "dm-inbox-modal", "dm-modal", "leaderboard-modal", "feedback-modal", "admin-modal"].forEach(id => {
+            [
+                "friends-modal",
+                "profile-modal",
+                "settings-modal",
+                "account-modal",
+                "dm-inbox-modal",
+                "dm-modal",
+                "leaderboard-modal",
+                "feedback-modal",
+                "admin-modal",
+                "recap-modal",
+                "season-pass-modal",
+                "challenges-modal"
+            ].forEach(id => {
                 if (id === keepId) return;
                 const el = document.getElementById(id);
                 if (el) el.classList.add("hidden");
@@ -16161,7 +16585,11 @@ function openAdminApplyModal() {
             const key = (typeof getBerlinDateKey === "function")
                 ? getBerlinDateKey(d)
                 : d.toISOString().slice(0, 10);
-            return key >= "2026-11-29" && key <= "2026-12-28";
+            const year = Number(key.slice(0, 4));
+            const startKey = (typeof getChristmasSeasonStartKey === "function")
+                ? getChristmasSeasonStartKey(year)
+                : `${year}-11-29`;
+            return key >= startKey && key <= `${year}-12-28`;
         }
         function normalizeLobbyMode(mode, d = new Date()) {
             const clean = String(mode || "").trim().toLowerCase();
@@ -22389,18 +22817,415 @@ function resetSessionStats() {
                 renderRecapData(data);
             } catch (e) {
                 console.warn("loadAndRenderRecap", e);
-                if (totalsGrid) totalsGrid.innerHTML = `<div class="stat-card" style="grid-column:1/-1;"><span class="stat-value" style="font-size:13px;color:#f87171;">Fehler beim Laden</span></div>`;
+                const errText = currentLang === "nl" ? "Laden mislukt" : currentLang === "en" ? "Failed to load" : "Fehler beim Laden";
+                if (totalsGrid) totalsGrid.innerHTML = `<div class="stat-card" style="grid-column:1/-1;"><span class="stat-value" style="font-size:13px;color:#f87171;">${escapeHtml(errText)}</span></div>`;
             }
         }
 
+        // ===== Lokale Aktivitätstage für Offline-/Gast-Durchschnitte =====
+        const OFFLINE_ACTIVE_DAYS_KEY = "wop_offline_active_days_v1";
+
+        function recordOfflineActiveDay(dayKey) {
+            try {
+                const dk = String(dayKey || ((typeof getBerlinDateKey === "function" ? getBerlinDateKey() : "") || new Date().toISOString().slice(0, 10))).trim();
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) return;
+                let list = [];
+                try {
+                    const raw = localStorage.getItem(OFFLINE_ACTIVE_DAYS_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) list = parsed.filter(x => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x));
+                    }
+                } catch (_) {}
+                if (!list.includes(dk)) {
+                    list.push(dk);
+                    list.sort();
+                    if (list.length > 732) list = list.slice(-732);
+                    localStorage.setItem(OFFLINE_ACTIVE_DAYS_KEY, JSON.stringify(list));
+                }
+            } catch (_) {}
+        }
+
+        function getOfflineActiveDaysCountForPeriod(periodKey) {
+            try {
+                const raw = localStorage.getItem(OFFLINE_ACTIVE_DAYS_KEY);
+                if (!raw) return 0;
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) return 0;
+                const prefix = String(periodKey || "").trim();
+                return parsed.filter(d => typeof d === "string" && (!prefix || d.startsWith(prefix))).length;
+            } catch (_) {
+                return 0;
+            }
+        }
+
+        function getCurrentBerlinYearKey() {
+            try {
+                const dk = typeof getBerlinDateKey === "function" ? getBerlinDateKey() : "";
+                if (/^\d{4}-\d{2}-\d{2}$/.test(dk)) return dk.slice(0, 4);
+            } catch (_) {}
+            return String(new Date().getFullYear());
+        }
+
+        function buildLocalRecapFallback(type = "year", periodKey = "") {
+            const safeType = type === "month" ? "month" : "year";
+            const dk = (typeof getBerlinDateKey === "function" ? getBerlinDateKey() : "") || new Date().toISOString().slice(0, 10);
+            const fallbackPeriod = periodKey || (safeType === "year" ? dk.slice(0, 4) : dk.slice(0, 7));
+
+            const liveRoundSec = (!_sessionPlayRecorded && activeLobbyCode && !isSpectator)
+                ? Math.max(0, Math.floor((Number(sessionPlaySeconds) || 0) + (typeof getRoundElapsedSeconds === "function" ? getRoundElapsedSeconds() : 0)))
+                : 0;
+            const hasLiveSessionActivity = (!_sessionPlayRecorded && activeLobbyCode && !isSpectator)
+                && (liveRoundSec > 0 || ((Number(sessionTruth) || 0) + (Number(sessionDare) || 0) + (Number(sessionXp) || 0) + (Number(sessionJokers) || 0) > 0));
+            const sessions = Math.max(0, Number(playSessionCount) || 0) + (hasLiveSessionActivity ? 1 : 0);
+            const totalSec = Math.max(0, Number(totalPlaySeconds) || 0) + liveRoundSec;
+            const tCnt = Math.max(0, Number(truthCount) || 0);
+            const dCnt = Math.max(0, Number(dareCount) || 0);
+            const totalTasks = tCnt + dCnt;
+            const xpVal = Math.max(0, Number(userXP) || 0);
+            // Prefer tracked monthly/best-monthly earned coins over bare current wallet balance
+            const mcMonth = String(typeof monthlyCoinsMonth !== "undefined" ? monthlyCoinsMonth || "" : "");
+            const bmMonth = String(typeof bestMonthlyMonth !== "undefined" ? bestMonthlyMonth || "" : "");
+            const mcVal = mcMonth.startsWith(fallbackPeriod) ? Math.max(0, Number(monthlyCoins) || 0) : 0;
+            const bmVal = bmMonth.startsWith(fallbackPeriod) ? Math.max(0, Number(bestMonthlyCoins) || 0) : 0;
+            const coinsEarnedFallback = Math.max(mcVal, bmVal);
+            const coinsVal = coinsEarnedFallback > 0 ? coinsEarnedFallback : Math.max(0, Number(userCoins) || 0);
+            const jokersUsed = (Number(jokersUsedSkip) || 0) + (Number(jokersUsedForce) || 0);
+            const hasActivity = totalTasks > 0 || xpVal > 0 || coinsVal > 0 || totalSec > 0 || sessions > 0;
+
+            if (hasActivity && (isOfflineGuest || !myEmail)) {
+                recordOfflineActiveDay(dk);
+            }
+            const trackedDays = getOfflineActiveDaysCountForPeriod(fallbackPeriod);
+            let activeDays = Math.max(trackedDays, Number(userStreak) || 0);
+            if (activeDays === 0 && hasActivity) {
+                activeDays = 1;
+            }
+            const divDays = Math.max(1, activeDays);
+            let monthsElapsed = 1;
+            const createdMs = userCreatedAt ? getLastActiveMillis(userCreatedAt) : 0;
+            if (createdMs > 0) {
+                const startD = new Date(createdMs);
+                const nowD = new Date();
+                const curYear = nowD.getFullYear();
+                const startMonth = startD.getFullYear() === curYear ? startD.getMonth() : 0;
+                monthsElapsed = Math.max(1, nowD.getMonth() - startMonth + 1);
+            }
+            const round1 = (n) => Math.round((Number(n) || 0) * 10) / 10;
+            const tPct = totalTasks > 0 ? Math.round((tCnt / totalTasks) * 100) : 0;
+
+            return {
+                type: safeType,
+                periodKey: fallbackPeriod,
+                isCurrentPeriod: true,
+                usedFallback: false,
+                _isLocal: true,
+                totals: {
+                    xpEarned: xpVal,
+                    coinsEarned: coinsVal,
+                    truthCount: tCnt,
+                    dareCount: dCnt,
+                    totalTasks: totalTasks,
+                    playSeconds: totalSec,
+                    sessionCount: sessions,
+                    jokersUsed: jokersUsed,
+                    bestStreak: Math.max(0, Number(userStreak) || 0),
+                    activeDaysCount: activeDays,
+                    daysElapsedInPeriod: divDays
+                },
+                averages: {
+                    xpPerActiveDay: round1(xpVal / divDays),
+                    coinsPerActiveDay: round1(coinsVal / divDays),
+                    tasksPerActiveDay: round1(totalTasks / divDays),
+                    playSecondsPerActiveDay: totalSec > 0 ? Math.max(1, Math.round(totalSec / divDays)) : 0,
+                    xpPerSession: sessions > 0 ? round1(xpVal / sessions) : 0,
+                    coinsPerSession: sessions > 0 ? round1(coinsVal / sessions) : 0,
+                    tasksPerSession: sessions > 0 ? round1(totalTasks / sessions) : 0,
+                    playSecondsPerSession: sessions > 0 && totalSec > 0 ? Math.max(1, Math.round(totalSec / sessions)) : 0,
+                    coinsPerMonth: round1(coinsVal / monthsElapsed),
+                    truthSharePct: tPct,
+                    dareSharePct: totalTasks > 0 ? (100 - tPct) : 0
+                }
+            };
+        }
+
+        function applyProfileYearlyAvgLabels() {
+            const lang = currentLang === "nl" ? "nl" : currentLang === "en" ? "en" : "de";
+            const map = {
+                de: {
+                    menuStats: "Statistiken",
+                    menuRanks: "Monatsrang",
+                    menuAvg: "Durchschnitt",
+                    btnMonth: "Monatsrückblick",
+                    btnYear: "Jahresrückblick",
+                    btnCommunity: "Community",
+                    recapAvgHead: "📈 Dein Durchschnitt in diesem Zeitraum",
+                    backSimple: "← Zurück"
+                },
+                en: {
+                    menuStats: "Statistics",
+                    menuRanks: "Monthly Rank",
+                    menuAvg: "Averages",
+                    btnMonth: "Monthly Recap",
+                    btnYear: "Yearly Recap",
+                    btnCommunity: "Community",
+                    recapAvgHead: "📈 Your average in this period",
+                    backSimple: "← Back"
+                },
+                nl: {
+                    menuStats: "Statistieken",
+                    menuRanks: "Maandrang",
+                    menuAvg: "Gemiddelden",
+                    btnMonth: "Maandoverzicht",
+                    btnYear: "Jaaroverzicht",
+                    btnCommunity: "Community",
+                    recapAvgHead: "📈 Jouw gemiddelde in deze periode",
+                    backSimple: "← Terug"
+                }
+            }[lang];
+
+            const setText = (id, text) => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = text;
+            };
+            setText("ui-profile-stats-head", map.menuStats);
+            setText("ui-profile-best-monthly-ranks-head", map.menuRanks);
+            setText("ui-profile-averages-head", map.menuAvg);
+            setText("ui-btn-profile-month-recap-text", map.btnMonth);
+            setText("ui-btn-profile-year-recap-text", map.btnYear);
+            setText("ui-btn-profile-community-avg-text", map.btnCommunity);
+            setText("inline-recap-avg-head", map.recapAvgHead);
+            setText("ui-recap-close-btn", map.backSimple);
+        }
+
+        let _activeProfileStatsTab = "stats";
+        const _inlineRecapCache = {};
+
+        function renderInlineProfileRecap(data) {
+            if (!data) return;
+            const t = translations[currentLang] || translations.de || {};
+            const type = data.type === "year" ? "year" : "month";
+            const totals = data.totals || {};
+            const averages = data.averages || {};
+
+            const eyebrowEl = document.getElementById("inline-recap-eyebrow");
+            const titleEl = document.getElementById("inline-recap-title");
+            const subEl = document.getElementById("inline-recap-sub");
+            if (eyebrowEl) {
+                eyebrowEl.textContent = type === "year"
+                    ? (t.recapEyebrowYear || (currentLang === "nl" ? "Jaaroverzicht" : currentLang === "en" ? "Yearly Recap" : "Jahresrückblick"))
+                    : (t.recapEyebrowMonth || (currentLang === "nl" ? "Maandoverzicht" : currentLang === "en" ? "Monthly Recap" : "Monatsrückblick"));
+            }
+            if (titleEl) {
+                titleEl.textContent = formatRecapPeriodLabel(type, data.periodKey, currentLang);
+            }
+            if (subEl) {
+                if (data._isLocal || data.isOfflineFallback) {
+                    subEl.textContent = currentLang === "de"
+                        ? "Lokale Übersicht (Offline-/Gastmodus)"
+                        : currentLang === "nl"
+                        ? "Lokaal overzicht (offline-/gastmodus)"
+                        : "Local overview (offline / guest mode)";
+                } else {
+                    subEl.textContent = data.isCurrentPeriod
+                        ? (t.recapSubCurrent || (currentLang === "nl" ? "Huidige periode – wordt live bijgehouden." : currentLang === "en" ? "Current period – tracked live." : "Aktueller Zeitraum – wird live mitgezählt."))
+                        : (t.recapSubClosed || (currentLang === "nl" ? "Afgesloten periode." : currentLang === "en" ? "Completed period." : "Abgeschlossener Zeitraum."));
+                }
+            }
+
+            const playDur = (typeof formatPlayDuration === "function"
+                ? formatPlayDuration(totals.playSeconds || 0)
+                : formatTimer(totals.playSeconds || 0));
+            const avgDayDur = (averages.playSecondsPerActiveDay || 0) > 0
+                ? (typeof formatPlayDuration === "function"
+                    ? formatPlayDuration(averages.playSecondsPerActiveDay)
+                    : formatTimer(averages.playSecondsPerActiveDay))
+                : "—";
+
+            const totalsGrid = document.getElementById("inline-recap-totals-grid");
+            if (totalsGrid) {
+                totalsGrid.innerHTML = buildStatCardsHtml([
+                    { label: t.recapTotalXp || "XP verdient", value: totals.xpEarned || 0 },
+                    { label: t.recapTotalCoins || "Coins verdient", value: totals.coinsEarned || 0 },
+                    { label: t.recapTotalTasks || "Aufgaben gesamt", value: totals.totalTasks || 0 },
+                    { label: t.statTruth || "Wahrheiten", value: totals.truthCount || 0 },
+                    { label: t.statDare || "Pflichten", value: totals.dareCount || 0 },
+                    { label: t.recapTotalPlay || "Spielzeit", value: playDur },
+                    { label: t.recapTotalSessions || "Sitzungen", value: totals.sessionCount || 0 },
+                    { label: t.recapActiveDays || "Aktive Tage", value: totals.activeDaysCount || 0 },
+                    { label: t.recapBestStreak || "Beste Streak", value: totals.bestStreak || 0 },
+                    { label: t.recapJokersUsed || "Joker genutzt", value: totals.jokersUsed || 0 }
+                ]);
+            }
+
+            const avgItems = [
+                { label: t.recapAvgXpDay || "Ø XP / Aktiv-Tag", value: averages.xpPerActiveDay || 0 },
+                { label: t.recapAvgCoinsDay || "Ø Coins / Aktiv-Tag", value: averages.coinsPerActiveDay || 0 },
+                { label: t.recapAvgTasksDay || "Ø Aufgaben / Aktiv-Tag", value: averages.tasksPerActiveDay || 0 },
+                { label: t.recapAvgPlayDay || "Ø Spielzeit / Aktiv-Tag", value: avgDayDur },
+                { label: t.recapAvgXpSession || "Ø XP / Sitzung", value: (totals.sessionCount || 0) > 0 ? (averages.xpPerSession || 0) : "—" },
+                { label: t.recapAvgCoinsSession || "Ø Coins / Sitzung", value: (totals.sessionCount || 0) > 0 ? (averages.coinsPerSession || 0) : "—" },
+                { label: t.recapAvgTasksSession || "Ø Aufgaben / Sitzung", value: (totals.sessionCount || 0) > 0 ? (averages.tasksPerSession || 0) : "—" }
+            ];
+            if (type === "year") {
+                avgItems.push({ label: t.recapAvgCoinsMonth || "Ø Coins / Monat", value: averages.coinsPerMonth || 0 });
+            }
+
+            const avgGrid = document.getElementById("inline-recap-averages-grid");
+            if (avgGrid) {
+                avgGrid.innerHTML = buildStatCardsHtml(avgItems);
+            }
+
+            const splitWrap = document.getElementById("inline-recap-split-wrap");
+            if (splitWrap) {
+                if ((totals.totalTasks || 0) > 0) {
+                    const tPct = Number(averages.truthSharePct) || 0;
+                    const dPct = Number(averages.dareSharePct) || (100 - tPct);
+                    splitWrap.classList.remove("hidden");
+                    const tl = document.getElementById("inline-recap-split-truth-label");
+                    const dl = document.getElementById("inline-recap-split-dare-label");
+                    const tb = document.getElementById("inline-recap-split-truth-bar");
+                    const db = document.getElementById("inline-recap-split-dare-bar");
+                    if (tl) tl.textContent = `💡 ${t.statTruth || "Wahrheit"}: ${tPct}%`;
+                    if (dl) dl.textContent = `🔥 ${t.statDare || "Pflicht"}: ${dPct}%`;
+                    if (tb) tb.style.width = `${tPct}%`;
+                    if (db) db.style.width = `${dPct}%`;
+                } else {
+                    splitWrap.classList.add("hidden");
+                }
+            }
+
+            const emptyHint = document.getElementById("inline-recap-empty-hint");
+            if (emptyHint) {
+                const isEmpty = (totals.totalTasks || 0) === 0
+                    && (totals.xpEarned || 0) === 0
+                    && (totals.coinsEarned || 0) === 0
+                    && (totals.playSeconds || 0) === 0;
+                emptyHint.textContent = t.recapEmptyHint || (currentLang === "nl"
+                    ? "Voor deze periode zijn nog geen spelactiviteiten geregistreerd."
+                    : currentLang === "en"
+                    ? "No game activity recorded for this period yet."
+                    : "Für diesen Zeitraum liegen noch keine aufgezeichneten Spielaktivitäten vor.");
+                emptyHint.classList.toggle("hidden", !isEmpty);
+            }
+        }
+
+        async function loadInlineProfileRecap(type = "month", force = false) {
+            const safeType = type === "year" ? "year" : "month";
+            const expectedTab = safeType === "year" ? "year-recap" : "month-recap";
+            if (!myEmail) {
+                renderInlineProfileRecap(buildLocalRecapFallback(safeType, ""));
+                return;
+            }
+            const cacheKey = `${myEmail.toLowerCase()}:${safeType}`;
+            const cached = _inlineRecapCache[cacheKey];
+            if (!force && cached && (Date.now() - cached.ts) < 30000) {
+                renderInlineProfileRecap(cached.data);
+                return;
+            }
+
+            const totalsGrid = document.getElementById("inline-recap-totals-grid");
+            const avgGrid = document.getElementById("inline-recap-averages-grid");
+            const emptyHint = document.getElementById("inline-recap-empty-hint");
+            const splitWrap = document.getElementById("inline-recap-split-wrap");
+            const loadingText = currentLang === "de" ? "Lade…" : currentLang === "nl" ? "Laden…" : "Loading…";
+            if (totalsGrid) totalsGrid.innerHTML = `<div class="stat-card" style="grid-column:1/-1;"><span class="stat-value" style="font-size:13px;">${escapeHtml(loadingText)}</span></div>`;
+            if (avgGrid) avgGrid.innerHTML = "";
+            if (emptyHint) emptyHint.classList.add("hidden");
+            if (splitWrap) splitWrap.classList.add("hidden");
+
+            try {
+                const url = `/api/user/recap?email=${encodeURIComponent(myEmail)}&type=${encodeURIComponent(safeType)}`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const data = await res.json();
+                _inlineRecapCache[cacheKey] = { ts: Date.now(), data };
+                if (_activeProfileStatsTab === expectedTab) {
+                    renderInlineProfileRecap(data);
+                }
+            } catch (e) {
+                console.warn("loadInlineProfileRecap", e);
+                if (_activeProfileStatsTab !== expectedTab) return;
+                if (cached && cached.data) {
+                    renderInlineProfileRecap(cached.data);
+                    return;
+                }
+                const errText = currentLang === "nl" ? "Laden mislukt" : currentLang === "en" ? "Failed to load" : "Fehler beim Laden";
+                if (totalsGrid) totalsGrid.innerHTML = `<div class="stat-card" style="grid-column:1/-1;"><span class="stat-value" style="font-size:13px;color:#f87171;">${escapeHtml(errText)}</span></div>`;
+            }
+        }
+        window.loadInlineProfileRecap = loadInlineProfileRecap;
+
+        function switchProfileStatsTab(tabName) {
+            const validTabs = ["stats", "ranks", "averages", "month-recap", "year-recap"];
+            const tab = validTabs.includes(tabName) ? tabName : "stats";
+            _activeProfileStatsTab = tab;
+
+            document.querySelectorAll("#profile-stats-tabs .profile-tab-btn[data-tab]").forEach(btn => {
+                const active = btn.getAttribute("data-tab") === tab;
+                btn.classList.toggle("is-active", active);
+                btn.setAttribute("aria-selected", active ? "true" : "false");
+            });
+
+            const panelMap = {
+                stats: "profile-panel-stats",
+                ranks: "profile-panel-ranks",
+                averages: "profile-panel-averages",
+                "month-recap": "profile-panel-recap",
+                "year-recap": "profile-panel-recap"
+            };
+            const targetPanelId = panelMap[tab];
+            ["profile-panel-stats", "profile-panel-ranks", "profile-panel-averages", "profile-panel-recap"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle("hidden", id !== targetPanelId);
+            });
+
+            if (tab === "stats" || tab === "ranks" || tab === "averages") {
+                try { fillProfileStats(); } catch (_) {}
+                if (tab === "ranks" && typeof window.refreshWopProgression === "function") {
+                    try { window.refreshWopProgression(false); } catch (_) {}
+                }
+            } else {
+                loadInlineProfileRecap(tab === "year-recap" ? "year" : "month", false);
+            }
+        }
+        window.switchProfileStatsTab = switchProfileStatsTab;
+
+        // Kompatibilitäts-Shims ohne eigene Popup-Fenster
+        window.closeProfileDetailModal = function () {};
+        window.openProfileDetailModal = function (section) {
+            switchProfileStatsTab(section || "stats");
+        };
+
+        document.addEventListener("keydown", (ev) => {
+            if (ev.key !== "Escape") return;
+            const adventEl = document.getElementById("advent-modal");
+            if (adventEl && !adventEl.classList.contains("hidden")) {
+                closeAdventModal();
+                return;
+            }
+            const hbEl = document.getElementById("heiligabend-modal");
+            if (hbEl && !hbEl.classList.contains("hidden")) {
+                closeHeiligabendModal();
+                return;
+            }
+            const recapEl = document.getElementById("recap-modal");
+            if (recapEl && !recapEl.classList.contains("hidden")) {
+                closeRecapModal();
+            }
+        });
+
         async function openRecapModal(type = "month", periodKey = "", markSeenOnClose = true) {
-            if (!myEmail) return;
             _recapState.type = type === "year" ? "year" : "month";
             _recapState.periodKey = periodKey || "";
-            _recapState.markSeenOnClose = Boolean(markSeenOnClose);
+            _recapState.markSeenOnClose = Boolean(myEmail && markSeenOnClose);
             applyRecapLanguageUI();
             const modal = document.getElementById("recap-modal");
             if (modal) modal.classList.remove("hidden");
+            if (!myEmail) {
+                renderRecapData(buildLocalRecapFallback(_recapState.type, _recapState.periodKey));
+                return;
+            }
             await loadAndRenderRecap(_recapState.type, _recapState.periodKey);
         }
         window.openRecapModal = openRecapModal;
@@ -22753,7 +23578,7 @@ function resetSessionStats() {
                 const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = String(val); };
                 const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 
-                setEl("ui-profile-best-monthly-ranks-head", tr("🏅 Bester Monatsrang", "🏅 Best Monthly Rank", "🏅 Beste maandrang"));
+                setEl("ui-profile-best-monthly-ranks-head", tr("Monatsrang", "Monthly Rank", "Maandrang"));
                 setEl("ui-stat-best-rank-overall-label", tr("Bester Rang gesamt", "Best Overall Rank", "Beste rang totaal"));
                 setEl("ui-stat-best-rank-coins-label", tr("Coins-Rang", "Coins Rank", "Munten-rang"));
                 setEl("ui-stat-best-rank-xp-label", tr("XP-Rang", "XP Rank", "XP-rang"));

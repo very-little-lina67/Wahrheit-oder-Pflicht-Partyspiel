@@ -5,6 +5,88 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.46] - 2026-12-29
+
+### Verbesserungen & Änderungen
+- **Doppelte Jahresdurchschnitts-Box im Profil entfernt (`index.html`, `css/style.css`, `js/app.js`):**
+  - Die fest eingeblendete Karte **„Dein Jahresdurchschnitt“** oberhalb der Statistik-Tabs wurde entfernt, damit das Profil direkt und aufgeräumt mit den 6 einheitlichen Buttons (**Statistiken**, **Monatsrang**, **Durchschnitt**, **Monatsrückblick**, **Jahresrückblick**, **Community**) startet.
+  - Die dazugehörigen Jahresdurchschnitts- und Rückblick-Werte bleiben weiterhin über die Tabs **Durchschnitt** und **Jahresrückblick** abrufbar.
+
+### Bugfixes
+- **Offline-/Gast-Hinweis im Inline-Rückblick korrigiert (`js/app.js`):** `renderInlineProfileRecap()` prüft jetzt korrekt `data._isLocal` (zusätzlich zu `data.isOfflineFallback`), damit im Offline-/Gastmodus zuverlässig die lokale Übersicht angezeigt wird.
+
+### Sonstiges
+- Version **2.1.46** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.46`; SW **`wop-party-v125`**.
+
+---
+
+
+## [2.1.45] - 2026-12-29
+
+### Verbesserungen & Änderungen
+- **Inline-Tabs statt Extra-Fenster in den Profil-Statistiken (`index.html`, `css/style.css`, `js/app.js`):**
+  - Die drei separaten Fokus-Popups für **Statistiken**, **Monatsrang** und **Durchschnitt** wurden entfernt. Stattdessen wechseln alle Bereiche direkt im Profil unter dem dauerhaft sichtbaren **📅 Jahresdurchschnitt** um – ganz ohne extra Fenster.
+  - **Monatsrückblick** und **Jahresrückblick** laufen jetzt ebenfalls direkt als inline umschaltbare Tabs im Profil (`loadInlineProfileRecap()` mit 30-Sekunden-Cache, Offline-/Gast-Fallback und DE/EN/NL-Texten).
+  - Das automatische Rückblick-Popup beim Login (`#recap-modal`) bleibt unverändert erhalten.
+- **Einheitliches Button-Design (`css/style.css`, `index.html`):**
+  - Alle 6 Statistik-Buttons (**Statistiken**, **Monatsrang**, **Durchschnitt**, **Monatsrückblick**, **Jahresrückblick**, **Community**) nutzen jetzt eine einzige einheitliche `.profile-tab-btn`-Optik in einem symmetrischen Grid (2×3 mobil, 3×2 breiter) mit klarem Aktiv-Zustand.
+
+### Sonstiges
+- Version **2.1.45** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.45`; SW **`wop-party-v124`**.
+
+---
+
+
+## [2.1.44] - 2026-12-29
+
+### Neue Features
+- **Fokussierte Vollbild-Ansichten im Profil (`#profile-section-menu`, `#profile-stats-detail-modal`, `#profile-ranks-detail-modal`, `#profile-averages-detail-modal`):**
+  - **📊 Statistiken**, **🏅 Monatsrang** und **📈 Durchschnitt** öffnen jetzt jeweils über eigene Buttons mit Live-Vorschau eine aufgeräumte Vollbild-Ansicht – mit komplett blickdichtem Hintergrund, sodass nichts mehr dahinter durchscheint.
+  - Auch der **Monats- & Jahresrückblick** (`#recap-modal`) nutzt dieselbe Fokusansicht. Schließen funktioniert per **✕**, **← Zurück zum Profil**, Klick außerhalb oder **Esc**.
+  - Der **📅 Jahresdurchschnitt** bleibt weiterhin direkt im Profil sichtbar; auf schmalen Displays spannt eine einzelne letzte Karte (z. B. **Wahrheit / Pflicht**) symmetrisch über die volle Breite.
+
+### Bugfixes
+- **Blickdichte Kaskade für Fokus-Overlays (`css/style.css`):** Finale Stylesheet-Regeln sorgen dafür, dass weder Profil noch Dashboard, Navigation, Schnee oder Feuerwerk hinter geöffneten Fokus-Ansichten durchscheinen.
+- **Kontoabhängige `localStorage`-Keys für Advent & Heiligabend (`js/app.js`):** Mehrere Accounts auf demselben Gerät blockieren sich nicht mehr gegenseitig beim Einlösen.
+- **Korrekte Jahres-Coins trotz Shop-Ausgaben (`database.js`, `js/app.js`):** `getUserPeriodRecap()` summiert jetzt vorhandene Monatsdaten des Jahres und bevorzugt `monthlyCoins` / `bestMonthlyCoins` statt des aktuellen Restguthabens.
+- **Unter-Modals beim Seitenwechsel schließen (`js/app.js`):** `closeAppPagesExcept()` schließt nun auch Einstellungen, Rückblick, Season Pass, Challenges und die Profil-Detail-Modals.
+- **Übersetzte Fehlermeldung im Rückblick (`js/app.js`):** Ladefehler in `loadAndRenderRecap()` erscheinen korrekt in **DE / EN / NL**.
+- **Advents-Modal mit „Später“-Button & In-App-Toast (`index.html`, `css/style.css`, `js/app.js`):** Schließbar per Button, Klick auf den Hintergrund oder **Esc**; Fehler/Erfolge nutzen In-App-Toasts statt `alert()`.
+- **Offline-/Gast-Aktivitätstage sauber erfasst (`js/app.js`):** Speichert eindeutige aktive Tage in `wop_offline_active_days_v1`, damit Tagesdurchschnitte nach einem Streak-Reset korrekt bleiben.
+- **Silvester-Feuerwerk Z-Index korrigiert (`css/style.css`):** `#wop-fireworks-canvas` liegt jetzt auf `z-index: 0` hinter Modals und Karten, ohne Overlays zu überdecken.
+
+### Sonstiges
+- Version **2.1.44** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.44`; SW **`wop-party-v123`**.
+
+---
+
+
+## [2.1.43] - 2026-12-29
+
+### Neue Features
+- **Dauerhafter Jahresdurchschnitt im Profil (`#profile-yearly-avg-grid`, `loadProfileYearlyAverage()`):**
+  - Neuer Bereich **📅 Dein Jahresdurchschnitt** direkt unter den allgemeinen Durchschnitten im Profil – ganzjährig live sichtbar statt nur am Jahreswechsel.
+  - Zeigt unter anderem **Ø Spielzeit / Aktivtag**, **Ø XP / Aktivtag**, **Ø Coins / Aktivtag**, **Ø Coins / Monat**, **Ø Aufgaben / Aktivtag**, **Ø Aufgaben / Sitzung**, **Aufgaben im Jahr**, **Aktive Tage** sowie die **Wahrheit / Pflicht**-Quote.
+  - Mit 30-Sekunden-Cache, kleinem **↻ Aktualisieren**-Button, **DE / EN / NL**-Übersetzungen und lokalem Fallback für Offline-/Gast-Spieler.
+- **Statistik-Schnellbuttons im Profil (`#profile-stats-actions`):**
+  - Direkt unter den Statistiken gibt es jetzt bequeme Buttons für **📅 Monatsrückblick**, **🎆 Jahresrückblick** und **📊 Community-Durchschnitt** (`durchschnitt.html`).
+  - Die Rückblick-Buttons öffnen das bestehende Rückblick-Modal direkt, ohne die automatische „gesehen“-Markierung zu verändern, und funktionieren auch im Offline-/Gast-Modus mit lokalen Werten.
+- **Jährliches Silvester-Feuerwerk (`#wop-fireworks-canvas`, `syncSilvesterFireworks()`):**
+  - Am **31.12. und 01.01. jedes Jahres** startet automatisch ein animierter HTML5-Canvas-Feuerwerkshintergrund im Mitternachtshimmel-Design (inklusive `prefers-reduced-motion`-Unterstützung).
+- **Jährliches Weihnachtsspecial, Weihnachtsgeschenk & 4 Adventssonntage (`lib/lobby-policy.mjs`, `database.js`, `server.js`):**
+  - Weihnachtsspecial und das **Heiligabend-Geschenk (24.12.)** inklusive dynamischem Jahres-Badge (**`🎄 Heiligabend JJJJ`**) wiederholen sich jetzt jedes Jahr automatisch ohne feste Jahreszahlen.
+  - Alle **4 Adventssonntage** werden dynamisch pro Jahr berechnet und schalten eine kleine Belohnung (**+20 XP & +15 Coins**) mit liebevollem Adventsspruch frei.
+
+### Verbesserungen
+- **Einheitliche Saison-Hilfsfunktionen & Tests (`tests/seasonal.test.mjs`):**
+  - Alle Saison-Berechnungen (Advent, Weihnachtsspecial, Heiligabend, Silvester-Feuerwerk) nutzen gemeinsame Hilfsfunktionen für wiederkehrende Jahre und sind durch automatisierte Tests abgesichert.
+
+### Sonstiges
+- Version **2.1.43** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.43`; SW **`wop-party-v122`**.
+
+---
+
+
 ## [2.1.42] - 2026-12-22
 
 ### Verbesserungen

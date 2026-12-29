@@ -1,6 +1,88 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.46] - 2026-12-29
+
+### Improvements & Changes
+- **Removed Redundant Yearly Average Box in Profile (`index.html`, `css/style.css`, `js/app.js`):**
+  - Removed the permanently visible **"Your Yearly Average"** card above the tab buttons so the Profile statistics section now opens cleanly straight into the 6 uniform buttons (**Statistics**, **Monthly Rank**, **Averages**, **Monthly Recap**, **Yearly Recap**, **Community**).
+  - Averages and yearly recap values remain accessible anytime through the **Averages** and **Yearly Recap** tabs.
+
+### Bug Fixes
+- **Fixed Offline/Guest Notice in Inline Recap (`js/app.js`):** `renderInlineProfileRecap()` now checks `data._isLocal` (in addition to `data.isOfflineFallback`) so offline/guest players consistently see the local overview label.
+
+### Misc
+- Version **2.1.46** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.46`; SW **`wop-party-v125`**.
+
+---
+
+
+## [2.1.45] - 2026-12-29
+
+### Improvements & Changes
+- **Inline Tabs Instead of Extra Windows in Profile Statistics (`index.html`, `css/style.css`, `js/app.js`):**
+  - Removed the three separate detail pop-up modals for **Statistics**, **Monthly Rank**, and **Averages**. Selecting any button now switches the content directly inline inside Profile right below the always-visible **📅 Yearly Average** — no extra pop-up windows.
+  - **Monthly Recap** and **Yearly Recap** now also render directly inline as tabs inside Profile (`loadInlineProfileRecap()` with a 30-second cache, offline/guest fallback, and DE/EN/NL translations).
+  - The automatic recap login popup (`#recap-modal`) remains unchanged.
+- **Uniform Button Design (`css/style.css`, `index.html`):**
+  - All 6 stats buttons (**Statistics**, **Monthly Rank**, **Averages**, **Monthly Recap**, **Yearly Recap**, **Community**) now share one identical `.profile-tab-btn` design in a balanced grid (2×3 on mobile, 3×2 on wider screens) with a consistent active state.
+
+### Misc
+- Version **2.1.45** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.45`; SW **`wop-party-v124`**.
+
+---
+
+
+## [2.1.44] - 2026-12-29
+
+### New Features
+- **Focused Full-Screen Profile Views (`#profile-section-menu`, `#profile-stats-detail-modal`, `#profile-ranks-detail-modal`, `#profile-averages-detail-modal`):**
+  - **📊 Statistics**, **🏅 Monthly Rank**, and **📈 Averages** are now sleek menu buttons with live preview subtitles that open dedicated, completely opaque full-screen views with zero background bleed-through.
+  - **Monthly & Yearly Recap** (`#recap-modal`) uses the same focused overlay. Close anytime via **✕**, **← Back to Profile**, backdrop tap, or **Esc**.
+  - **📅 Yearly Average** stays permanently visible in Profile; odd trailing cards in 2-column mobile grids (e.g. **Truth / Dare**) now span full width cleanly.
+
+### Bug Fixes
+- **Opaque Cascade Fix for Focused Overlays (`css/style.css`):** Ensures the profile, dashboard, navigation, snow, and fireworks never show through behind focused modals across all themes.
+- **Account-Scoped `localStorage` Keys for Advent & Christmas Eve (`js/app.js`):** Multiple accounts on one device no longer block each other's claim prompts.
+- **Accurate Yearly Earned Coins (`database.js`, `js/app.js`):** `getUserPeriodRecap()` now sums monthly period rows for the year and prefers `monthlyCoins` / `bestMonthlyCoins` instead of current wallet balance after shop purchases.
+- **Close Sub-Modals on Navigation (`js/app.js`):** `closeAppPagesExcept()` now closes Settings, Recap, Season Pass, Challenges, and Profile detail modals cleanly.
+- **Localized Recap Error Message (`js/app.js`):** Load errors in `loadAndRenderRecap()` are now translated in **DE / EN / NL**.
+- **Advent Modal Close Button & In-App Toasts (`index.html`, `css/style.css`, `js/app.js`):** Added a **Later** button, backdrop close, **Esc** support, and in-app toast feedback instead of `alert()`.
+- **Offline/Guest Active Days Tracking (`js/app.js`):** Tracks distinct local active days in `wop_offline_active_days_v1` so daily averages remain accurate after a streak reset.
+- **New Year's Fireworks Z-Index Fix (`css/style.css`):** Moved `#wop-fireworks-canvas` to `z-index: 0` behind modals and cards so sparks never overlap modal overlays.
+
+### Misc
+- Version **2.1.44** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.44`; SW **`wop-party-v123`**.
+
+---
+
+
+## [2.1.43] - 2026-12-29
+
+### New Features
+- **Always-Visible Yearly Average in Profile (`#profile-yearly-avg-grid`, `loadProfileYearlyAverage()`):**
+  - New **📅 Your Yearly Average** section inside the Profile Statistics card — permanently visible all year round rather than only at New Year.
+  - Displays **Avg play / active day**, **Avg XP / active day**, **Avg coins / active day**, **Avg coins / month**, **Avg tasks / active day**, **Avg tasks / session**, **Tasks this year**, **Active days**, and the **Truth / Dare** ratio.
+  - Includes a 30-second cache, a compact **↻ Refresh** button, full **DE / EN / NL** translations, and local fallback stats for offline / guest players.
+- **Quick Statistics Buttons in Profile (`#profile-stats-actions`):**
+  - Added direct action buttons inside Profile → Statistics for **📅 Monthly Recap**, **🎆 Yearly Recap**, and **📊 Community Averages** (`durchschnitt.html`).
+  - Recap buttons open the modal on demand without interfering with automatic popup "seen" tracking and also work in offline / guest mode with local stats.
+- **Annual New Year's Eve Fireworks (`#wop-fireworks-canvas`, `syncSilvesterFireworks()`):**
+  - Automatically displays an animated HTML5 Canvas fireworks background on **Dec 31 and Jan 1 every year** with midnight-sky styling and `prefers-reduced-motion` support.
+- **Recurring Christmas Special, Christmas Eve Gift & 4 Advent Sundays (`lib/lobby-policy.mjs`, `database.js`, `server.js`):**
+  - The Christmas Special and **Christmas Eve gift (Dec 24)** with a dynamic yearly badge (**`🎄 Heiligabend YYYY`**) now repeat automatically every year with no hardcoded dates.
+  - All **4 Advent Sundays** are computed dynamically each year and unlock a small reward (**+20 XP & +15 Coins**) accompanied by a heartfelt Advent saying.
+
+### Improvements
+- **Shared Seasonal Helpers & Unit Tests (`tests/seasonal.test.mjs`):**
+  - Unified Advent, Christmas, Christmas Eve, and New Year's fireworks date logic into shared annual helpers covered by automated tests.
+
+### Misc
+- Version **2.1.43** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.43`; SW **`wop-party-v122`**.
+
+---
+
+
 ## [2.1.42] - 2026-12-22
 
 ### Improvements

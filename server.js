@@ -134,7 +134,11 @@ import {
     normalizeLobbyMode,
     getLobbyMode,
     evaluateLobbyDataPolicy,
-    sanitizeLobbyStateForPolicy
+    sanitizeLobbyStateForPolicy,
+    isAdventSunday,
+    getAdventSundayIndex,
+    isHeiligabendSpecial,
+    getHeiligabendBadgeId
 } from './lib/lobby-policy.mjs';
 import {
     textContainsProfanity
@@ -1148,7 +1152,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.42',
+        version: '2.1.46',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -1934,32 +1938,8 @@ function getAdventDayKey(d = new Date()) {
     }
 }
 
-/** Adventssonntage 2026 (1.–4. Advent) – Europe/Berlin */
-const ADVENT_SUNDAYS_2026 = ['2026-11-29', '2026-12-06', '2026-12-13', '2026-12-20'];
-
-function isAdventSunday(dayKey) {
-    if (!dayKey || dayKey.length < 10) return false;
-    if (ADVENT_SUNDAYS_2026.includes(dayKey)) return true;
-    // Fallback: Sonntag im Adventsfenster (29.11.–20.12.2026)
-    if (dayKey < '2026-11-29' || dayKey > '2026-12-20') return false;
-    try {
-        const [y, m, d] = dayKey.split('-').map(Number);
-        const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
-        // Wochentag in Berlin: Sonntag = 0
-        const wd = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Berlin', weekday: 'short' }).format(dt);
-        return wd === 'Sun';
-    } catch (_) {
-        return false;
-    }
-}
-
-function getAdventSundayIndex(dayKey) {
-    const i = ADVENT_SUNDAYS_2026.indexOf(dayKey);
-    return i >= 0 ? i + 1 : 0;
-}
-
 function isAdventSeason(dayKey) {
-    // Nur an Adventssonntagen aktiv (nicht an Werktagen)
+    // Jedes Jahr an allen 4 Adventssonntagen aktiv (nicht an Werktagen)
     return isAdventSunday(dayKey);
 }
 
@@ -1976,6 +1956,7 @@ app.get('/api/user/advent-status', requireAuth, async (req, res) => {
             dayKey,
             claimed,
             xpReward: 20,
+            coinReward: 15,
             sundayIndex: getAdventSundayIndex(dayKey),
             adventClaimDate: user.adventClaimDate || ''
         });
@@ -1990,28 +1971,46 @@ app.post('/api/user/advent-claim', requireAuth, async (req, res) => {
         if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const dayKey = getAdventDayKey();
         if (!isAdventSeason(dayKey)) {
-            return res.status(400).json({ error: 'Außerhalb der Adventszeit.', active: false });
+            return res.status(400).json({ error: 'Nur an Adventssonntagen verfügbar.', active: false });
         }
         const result = await claimAdventReward(email, dayKey);
         if (!result.ok) {
             if (result.error === 'already_claimed') {
-                return res.json({ success: false, alreadyClaimed: true, xp: result.xp, dayKey });
+                return res.json({
+                    success: false,
+                    alreadyClaimed: true,
+                    xp: result.xp,
+                    coins: result.coins,
+                    dayKey
+                });
             }
             return res.status(400).json({ error: result.error || 'Claim fehlgeschlagen.' });
         }
         broadcastGlobalAveragesUpdate();
-        emitToUser(email, 'user:profile_updated', { email, xp: result.xp });
-        res.json({ success: true, xpGain: result.xpGain, xp: result.xp, dayKey, sundayIndex: getAdventSundayIndex(dayKey) });
+        emitToUser(email, 'user:profile_updated', {
+            email,
+            xp: result.xp,
+            coins: result.coins,
+            monthlyCoins: result.monthlyCoins,
+            monthlyCoinsMonth: result.monthlyCoinsMonth
+        });
+        res.json({
+            success: true,
+            xpGain: result.xpGain,
+            coinGain: result.coinGain,
+            xp: result.xp,
+            coins: result.coins,
+            monthlyCoins: result.monthlyCoins,
+            monthlyCoinsMonth: result.monthlyCoinsMonth,
+            dayKey,
+            sundayIndex: getAdventSundayIndex(dayKey)
+        });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-// --- Heiligabend Special (strikt nur am 24.12.2026 Europe/Berlin) ---
-function isHeiligabendSpecial(dayKey) {
-    return String(dayKey || '').trim() === '2026-12-24';
-}
-
+// --- Heiligabend Special (jedes Jahr am 24.12. Europe/Berlin) ---
 app.get('/api/user/heiligabend-status', requireAuth, async (req, res) => {
     try {
         const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
@@ -2019,7 +2018,7 @@ app.get('/api/user/heiligabend-status', requireAuth, async (req, res) => {
         const user = req.authDbUser;
         const dayKey = getAdventDayKey();
         const active = isHeiligabendSpecial(dayKey);
-        const claimed = String(user.heiligabendClaimDate || '').trim() === '2026-12-24';
+        const claimed = active && String(user.heiligabendClaimDate || '').trim() === dayKey;
         res.json({
             active,
             dayKey,
@@ -2028,7 +2027,7 @@ app.get('/api/user/heiligabend-status', requireAuth, async (req, res) => {
             coinReward: 100,
             jokerSkipReward: 1,
             jokerForceReward: 1,
-            badge: '🎄 Heiligabend 2026',
+            badge: getHeiligabendBadgeId(dayKey),
             heiligabendClaimDate: user.heiligabendClaimDate || ''
         });
     } catch (err) {
@@ -2042,7 +2041,7 @@ app.post('/api/user/heiligabend-claim', requireAuth, async (req, res) => {
         if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
         const dayKey = getAdventDayKey();
         if (!isHeiligabendSpecial(dayKey)) {
-            return res.status(400).json({ error: 'Nur am 24.12.2026 verfügbar.', active: false });
+            return res.status(400).json({ error: 'Nur am 24.12. verfügbar.', active: false });
         }
         const result = await claimHeiligabendReward(email, dayKey);
         if (!result.ok) {

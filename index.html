@@ -22,12 +22,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.42"></script>
+    <script src="js/wop-socket-client.js?v=2.1.46"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.42">
+    <link rel="stylesheet" href="css/style.css?v=2.1.46">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.42">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.46">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -68,6 +68,7 @@
     </script>
 </head>
 <body class="theme-default">
+    <canvas id="wop-fireworks-canvas" aria-hidden="true"></canvas>
     <div id="wop-snow-layer" aria-hidden="true"></div>
 <script>
 (function(){
@@ -80,12 +81,22 @@
       document.body.classList.add("wop-ios");
     }
     var k = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-    if (k >= "2026-11-29" && k <= "2026-12-28") {
+    var y = Number(k.slice(0,4));
+    var md = k.slice(5,10);
+    var dec25 = new Date(Date.UTC(y, 11, 25));
+    var dow = dec25.getUTCDay();
+    var daysTo4 = dow === 0 ? 7 : dow;
+    var firstAdv = new Date(Date.UTC(y, 11, 25 - daysTo4) - 21 * 86400000).toISOString().slice(0, 10);
+    var xmasStart = firstAdv < (y + "-11-29") ? firstAdv : (y + "-11-29");
+    if (k >= xmasStart && k <= (y + "-12-28")) {
       document.body.className = document.body.className.replace(/theme-default|theme-christmas-default|theme-silvester-default/g,"theme-christmas-default");
       if (document.body.className.indexOf("theme-christmas-default") < 0) document.body.classList.add("theme-christmas-default");
-    } else if (k >= "2026-12-29" && k <= "2027-01-01") {
+    } else if (md >= "12-29" || md <= "01-01") {
       document.body.className = document.body.className.replace(/theme-default|theme-christmas-default|theme-silvester-default/g,"theme-silvester-default");
       if (document.body.className.indexOf("theme-silvester-default") < 0) document.body.classList.add("theme-silvester-default");
+      if (md === "12-31" || md === "01-01") {
+        document.body.classList.add("wop-fireworks-active");
+      }
     }
   } catch(e){}
 })();
@@ -257,7 +268,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.42</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.46</span>
             </div>
         </div>
     </div>
@@ -733,60 +744,113 @@
             </div>
 
 
-            <div class="box-section" id="profile-stats-box" style="padding:8px; margin-top:12px;">
-                <h4 id="ui-profile-stats-head" style="margin: 0 0 8px 0; color: var(--accent-color); font-size: 13px;">📊 Statistiken</h4>
-                <div class="profile-stats-grid" id="profile-stats-grid">
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-level-label">Level</span><span class="stat-value" id="stat-level">1</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-xp-label">XP</span><span class="stat-value" id="stat-xp">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-coins-label">Coins</span><span class="stat-value" id="stat-coins">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-monthly-label">Diesen Monat</span><span class="stat-value" id="stat-monthly">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-monthly-label">Bestes Monatsergebnis</span><span class="stat-value" id="stat-best-monthly">—</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-streak-label">Tages-Streak</span><span class="stat-value" id="stat-streak">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-truth-label">Wahrheiten</span><span class="stat-value" id="stat-truth">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-dare-label">Pflichten</span><span class="stat-value" id="stat-dare">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-total-label">Aufgaben gesamt</span><span class="stat-value" id="stat-total">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-jokers-used-label">Joker verwendet</span><span class="stat-value" id="stat-jokers-used">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-jokers-skip-used-label">Skip-Joker genutzt</span><span class="stat-value" id="stat-jokers-skip-used">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-jokers-force-used-label">Force-Joker genutzt</span><span class="stat-value" id="stat-jokers-force-used">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-badges-label">Badges</span><span class="stat-value" id="stat-badges">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-items-label">Items</span><span class="stat-value" id="stat-items">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-themes-label">Themes</span><span class="stat-value" id="stat-themes">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-play-label">Ø Spielzeit</span><span class="stat-value" id="stat-avg-play">—</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-season-level-label">Season Lv.</span><span class="stat-value" id="stat-season-level">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-investigator-label">Ermittler-Pkt.</span><span class="stat-value" id="stat-investigator">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-elim-wins-label">Ausscheidungs-Siege</span><span class="stat-value" id="stat-elim-wins">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-rounds-survived-label">Runden überlebt</span><span class="stat-value" id="stat-rounds-survived">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-challenges-done-label">Challenges</span><span class="stat-value" id="stat-challenges-done">0</span></div>
+            <div class="box-section profile-stats-hub" id="profile-stats-box">
+                <div class="profile-tab-grid" id="profile-stats-tabs" role="tablist">
+                    <button type="button" role="tab" id="ui-btn-profile-tab-stats" class="profile-tab-btn is-active" data-tab="stats" aria-selected="true" aria-controls="profile-panel-stats" onclick="window.switchProfileStatsTab && switchProfileStatsTab('stats')">
+                        <span class="profile-tab-icon" aria-hidden="true">📊</span>
+                        <span class="profile-tab-label" id="ui-profile-stats-head">Statistiken</span>
+                    </button>
+                    <button type="button" role="tab" id="ui-btn-profile-tab-ranks" class="profile-tab-btn" data-tab="ranks" aria-selected="false" aria-controls="profile-panel-ranks" onclick="window.switchProfileStatsTab && switchProfileStatsTab('ranks')">
+                        <span class="profile-tab-icon" aria-hidden="true">🏅</span>
+                        <span class="profile-tab-label" id="ui-profile-best-monthly-ranks-head">Monatsrang</span>
+                    </button>
+                    <button type="button" role="tab" id="ui-btn-profile-tab-averages" class="profile-tab-btn" data-tab="averages" aria-selected="false" aria-controls="profile-panel-averages" onclick="window.switchProfileStatsTab && switchProfileStatsTab('averages')">
+                        <span class="profile-tab-icon" aria-hidden="true">📈</span>
+                        <span class="profile-tab-label" id="ui-profile-averages-head">Durchschnitt</span>
+                    </button>
+                    <button type="button" role="tab" id="ui-btn-profile-month-recap" class="profile-tab-btn" data-tab="month-recap" aria-selected="false" aria-controls="profile-panel-recap" onclick="window.switchProfileStatsTab && switchProfileStatsTab('month-recap')">
+                        <span class="profile-tab-icon" aria-hidden="true">📅</span>
+                        <span class="profile-tab-label" id="ui-btn-profile-month-recap-text">Monatsrückblick</span>
+                    </button>
+                    <button type="button" role="tab" id="ui-btn-profile-year-recap" class="profile-tab-btn" data-tab="year-recap" aria-selected="false" aria-controls="profile-panel-recap" onclick="window.switchProfileStatsTab && switchProfileStatsTab('year-recap')">
+                        <span class="profile-tab-icon" aria-hidden="true">🎆</span>
+                        <span class="profile-tab-label" id="ui-btn-profile-year-recap-text">Jahresrückblick</span>
+                    </button>
+                    <a id="ui-btn-profile-community-avg" class="profile-tab-btn" href="durchschnitt.html">
+                        <span class="profile-tab-icon" aria-hidden="true">🌐</span>
+                        <span class="profile-tab-label" id="ui-btn-profile-community-avg-text">Community</span>
+                    </a>
                 </div>
 
-                <h4 id="ui-profile-best-monthly-ranks-head" class="profile-averages-subhead">🏅 Bester Monatsrang</h4>
-                <div class="profile-stats-grid" id="profile-best-monthly-ranks-grid">
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-overall-label">Bester Rang gesamt</span><span class="stat-value stat-value-rank" id="stat-best-rank-overall">—</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-coins-label">Coins-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-coins">—</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-xp-label">XP-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-xp">—</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-tasks-label">Aufgaben-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-tasks">—</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-playtime-label">Spielzeit-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-playtime">—</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-streak-label">Streak-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-streak">—</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-season-label">Season-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-season">—</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-best-rank-detective-label">Ermittler-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-detective">—</span></div>
-                </div>
+                <div class="profile-tab-panels" id="profile-stats-panels">
+                    <div id="profile-panel-stats" class="profile-tab-panel" role="tabpanel" aria-labelledby="ui-btn-profile-tab-stats">
+                        <div class="profile-stats-grid" id="profile-stats-grid">
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-level-label">Level</span><span class="stat-value" id="stat-level">1</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-xp-label">XP</span><span class="stat-value" id="stat-xp">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-coins-label">Coins</span><span class="stat-value" id="stat-coins">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-monthly-label">Diesen Monat</span><span class="stat-value" id="stat-monthly">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-best-monthly-label">Bestes Monatsergebnis</span><span class="stat-value" id="stat-best-monthly">—</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-streak-label">Tages-Streak</span><span class="stat-value" id="stat-streak">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-truth-label">Wahrheiten</span><span class="stat-value" id="stat-truth">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-dare-label">Pflichten</span><span class="stat-value" id="stat-dare">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-total-label">Aufgaben gesamt</span><span class="stat-value" id="stat-total">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-jokers-used-label">Joker verwendet</span><span class="stat-value" id="stat-jokers-used">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-jokers-skip-used-label">Skip-Joker genutzt</span><span class="stat-value" id="stat-jokers-skip-used">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-jokers-force-used-label">Force-Joker genutzt</span><span class="stat-value" id="stat-jokers-force-used">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-badges-label">Badges</span><span class="stat-value" id="stat-badges">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-items-label">Items</span><span class="stat-value" id="stat-items">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-themes-label">Themes</span><span class="stat-value" id="stat-themes">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-avg-play-label">Ø Spielzeit</span><span class="stat-value" id="stat-avg-play">—</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-season-level-label">Season Lv.</span><span class="stat-value" id="stat-season-level">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-investigator-label">Ermittler-Pkt.</span><span class="stat-value" id="stat-investigator">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-elim-wins-label">Ausscheidungs-Siege</span><span class="stat-value" id="stat-elim-wins">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-rounds-survived-label">Runden überlebt</span><span class="stat-value" id="stat-rounds-survived">0</span></div>
+                            <div class="stat-card"><span class="stat-label" id="ui-stat-challenges-done-label">Challenges</span><span class="stat-value" id="stat-challenges-done">0</span></div>
+                        </div>
+                        <div id="profile-temp-badges-box" class="temp-badges-strip hidden" style="margin-top:12px;">
+                            <div id="ui-temp-badges-title" class="temp-badges-title">⏳ Aktive Temporäre Badges</div>
+                            <div id="profile-temp-badges-list" class="temp-badges-list"></div>
+                        </div>
+                    </div>
 
-                <div id="profile-temp-badges-box" class="temp-badges-strip hidden" style="margin-top:10px;">
-                    <div id="ui-temp-badges-title" class="temp-badges-title">⏳ Aktive Temporäre Badges</div>
-                    <div id="profile-temp-badges-list" class="temp-badges-list"></div>
-                </div>
+                    <div id="profile-panel-ranks" class="profile-tab-panel hidden" role="tabpanel" aria-labelledby="ui-btn-profile-tab-ranks">
+                        <div class="profile-stats-grid" id="profile-best-monthly-ranks-grid">
+                            <div class="stat-card stat-card--gold"><span class="stat-label" id="ui-stat-best-rank-overall-label">Bester Rang gesamt</span><span class="stat-value stat-value-rank" id="stat-best-rank-overall">—</span></div>
+                            <div class="stat-card stat-card--gold"><span class="stat-label" id="ui-stat-best-rank-coins-label">Coins-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-coins">—</span></div>
+                            <div class="stat-card stat-card--gold"><span class="stat-label" id="ui-stat-best-rank-xp-label">XP-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-xp">—</span></div>
+                            <div class="stat-card stat-card--gold"><span class="stat-label" id="ui-stat-best-rank-tasks-label">Aufgaben-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-tasks">—</span></div>
+                            <div class="stat-card stat-card--gold"><span class="stat-label" id="ui-stat-best-rank-playtime-label">Spielzeit-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-playtime">—</span></div>
+                            <div class="stat-card stat-card--gold"><span class="stat-label" id="ui-stat-best-rank-streak-label">Streak-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-streak">—</span></div>
+                            <div class="stat-card stat-card--gold"><span class="stat-label" id="ui-stat-best-rank-season-label">Season-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-season">—</span></div>
+                            <div class="stat-card stat-card--gold"><span class="stat-label" id="ui-stat-best-rank-detective-label">Ermittler-Rang</span><span class="stat-value stat-value-rank" id="stat-best-rank-detective">—</span></div>
+                        </div>
+                    </div>
 
-                <h4 id="ui-profile-averages-head" class="profile-averages-subhead">📈 Deine Durchschnitte</h4>
-                <div class="profile-stats-grid" id="profile-averages-grid">
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-play-day-label">Ø Spielzeit / Tag</span><span class="stat-value" id="stat-avg-play-day">—</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-xp-session-label">Ø XP / Sitzung</span><span class="stat-value" id="stat-avg-xp-session">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-xp-day-label">Ø XP / Tag</span><span class="stat-value" id="stat-avg-xp-day">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-coins-session-label">Ø Coins / Sitzung</span><span class="stat-value" id="stat-avg-coins-session">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-coins-day-label">Ø Coins / Tag</span><span class="stat-value" id="stat-avg-coins-day">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-coins-month-label">Ø Coins / Monat</span><span class="stat-value" id="stat-avg-coins-month">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-tasks-session-label">Ø Aufgaben / Sitzung</span><span class="stat-value" id="stat-avg-tasks-session">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-avg-tasks-day-label">Ø Aufgaben / Tag</span><span class="stat-value" id="stat-avg-tasks-day">0</span></div>
-                    <div class="stat-card"><span class="stat-label" id="ui-stat-truth-dare-ratio-label">Wahrheit / Pflicht</span><span class="stat-value" id="stat-truth-dare-ratio">—</span></div>
+                    <div id="profile-panel-averages" class="profile-tab-panel hidden" role="tabpanel" aria-labelledby="ui-btn-profile-tab-averages">
+                        <div class="profile-stats-grid" id="profile-averages-grid">
+                            <div class="stat-card stat-card--cyan"><span class="stat-label" id="ui-stat-avg-play-day-label">Ø Spielzeit / Tag</span><span class="stat-value" id="stat-avg-play-day">—</span></div>
+                            <div class="stat-card stat-card--cyan"><span class="stat-label" id="ui-stat-avg-xp-session-label">Ø XP / Sitzung</span><span class="stat-value" id="stat-avg-xp-session">0</span></div>
+                            <div class="stat-card stat-card--cyan"><span class="stat-label" id="ui-stat-avg-xp-day-label">Ø XP / Tag</span><span class="stat-value" id="stat-avg-xp-day">0</span></div>
+                            <div class="stat-card stat-card--cyan"><span class="stat-label" id="ui-stat-avg-coins-session-label">Ø Coins / Sitzung</span><span class="stat-value" id="stat-avg-coins-session">0</span></div>
+                            <div class="stat-card stat-card--cyan"><span class="stat-label" id="ui-stat-avg-coins-day-label">Ø Coins / Tag</span><span class="stat-value" id="stat-avg-coins-day">0</span></div>
+                            <div class="stat-card stat-card--cyan"><span class="stat-label" id="ui-stat-avg-coins-month-label">Ø Coins / Monat</span><span class="stat-value" id="stat-avg-coins-month">0</span></div>
+                            <div class="stat-card stat-card--cyan"><span class="stat-label" id="ui-stat-avg-tasks-session-label">Ø Aufgaben / Sitzung</span><span class="stat-value" id="stat-avg-tasks-session">0</span></div>
+                            <div class="stat-card stat-card--cyan"><span class="stat-label" id="ui-stat-avg-tasks-day-label">Ø Aufgaben / Tag</span><span class="stat-value" id="stat-avg-tasks-day">0</span></div>
+                            <div class="stat-card stat-card--cyan"><span class="stat-label" id="ui-stat-truth-dare-ratio-label">Wahrheit / Pflicht</span><span class="stat-value" id="stat-truth-dare-ratio">—</span></div>
+                        </div>
+                    </div>
+
+                    <div id="profile-panel-recap" class="profile-tab-panel hidden" role="tabpanel">
+                        <div id="inline-recap-hero" class="recap-hero">
+                            <div class="recap-hero-eyebrow" id="inline-recap-eyebrow">Monatsrückblick</div>
+                            <div class="recap-hero-title" id="inline-recap-title">—</div>
+                            <div class="recap-hero-sub" id="inline-recap-sub"></div>
+                        </div>
+                        <div id="inline-recap-totals-grid" class="profile-stats-grid recap-grid"></div>
+                        <h4 id="inline-recap-avg-head" class="profile-averages-subhead" style="margin-top:12px;">📈 Dein Durchschnitt in diesem Zeitraum</h4>
+                        <div id="inline-recap-averages-grid" class="profile-stats-grid recap-grid"></div>
+                        <div id="inline-recap-split-wrap" class="recap-split-wrap hidden">
+                            <div class="recap-split-labels">
+                                <span id="inline-recap-split-truth-label">💡 Wahrheit: 0%</span>
+                                <span id="inline-recap-split-dare-label">🔥 Pflicht: 0%</span>
+                            </div>
+                            <div class="recap-split-track">
+                                <div id="inline-recap-split-truth-bar" class="recap-split-truth" style="width:50%;"></div>
+                                <div id="inline-recap-split-dare-bar" class="recap-split-dare" style="width:50%;"></div>
+                            </div>
+                        </div>
+                        <p id="inline-recap-empty-hint" class="recap-empty-hint hidden"></p>
+                    </div>
                 </div>
             </div>
             <div class="box-section badge-showcase-section" style="padding:8px;">
@@ -1798,21 +1862,21 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.42</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.46</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.42"></script>
+    <script src="js/cookie-consent.js?v=2.1.46"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.42"></script>
+    <script src="js/sileo-bundle.js?v=2.1.46"></script>
     <!-- Gemeinsamer Inhalts- & Kindermodus-Filter -->
-    <script src="js/content-filter.js?v=2.1.42"></script>
+    <script src="js/content-filter.js?v=2.1.46"></script>
     <!-- Gebündelte Chat-Sticker (ohne lose Bilddateien) -->
-    <script src="js/stickers.js?v=2.1.42"></script>
+    <script src="js/stickers.js?v=2.1.46"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.42"></script>
+    <script src="js/app.js?v=2.1.46"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
@@ -1934,26 +1998,27 @@
     </script>
 
 
-    <!-- Adventssonntag: einmaliger Spruch + 20 XP -->
-    <div id="advent-modal" class="modal-overlay hidden" style="z-index: 99999;">
-        <div class="advent-modal-card" role="dialog" aria-labelledby="advent-title">
+    <!-- Adventssonntag: einmaliger Spruch + 20 XP & 15 Coins (jedes Jahr) -->
+    <div id="advent-modal" class="modal-overlay hidden" style="z-index: 99999;" onclick="if(event.target===this)window.closeAdventModal&&closeAdventModal()">
+        <div class="advent-modal-card" role="dialog" aria-modal="true" aria-labelledby="advent-title">
             <div class="advent-snow" aria-hidden="true"></div>
             <div class="advent-modal-inner">
                 <p class="advent-eyebrow" id="advent-eyebrow">🎄 1. Advent</p>
                 <h2 id="advent-title">Frohen Advent!</h2>
-                <p class="advent-quote" id="advent-quote">„Es ist Zeit, dem Licht entgegenzugehen."</p>
-                <p class="advent-reward" id="advent-reward">+20 XP als kleines Geschenk</p>
+                <p class="advent-quote" id="advent-quote">„Es ist Zeit, dem Licht entgegenzugehen. ❤️“</p>
+                <p class="advent-reward" id="advent-reward">+20 XP &amp; +15 Coins als kleines Geschenk ❤️</p>
                 <button type="button" class="advent-confirm-btn" id="advent-confirm-btn" onclick="window.claimAdventReward && claimAdventReward()">Geschenk annehmen 🎁</button>
+                <button type="button" class="advent-close-btn" id="advent-close-btn" onclick="window.closeAdventModal && closeAdventModal()">Später</button>
             </div>
         </div>
     </div>
 
-    <!-- Heiligabend Special: exklusiv nur am 24.12.2026 -->
+    <!-- Heiligabend Special: exklusiv jedes Jahr am 24.12. -->
     <div id="heiligabend-modal" class="modal-overlay hidden" style="z-index: 99999;" onclick="if(event.target===this)window.closeHeiligabendModal&&closeHeiligabendModal()">
         <div class="heiligabend-modal-card" role="dialog" aria-labelledby="heiligabend-title">
             <div class="heiligabend-glow" aria-hidden="true"></div>
             <div class="heiligabend-modal-inner">
-                <p class="heiligabend-eyebrow" id="heiligabend-eyebrow">🎄 NUR HEUTE · 24.12.2026</p>
+                <p class="heiligabend-eyebrow" id="heiligabend-eyebrow">🎄 NUR HEUTE · 24.12.</p>
                 <h2 id="heiligabend-title">Frohen Heiligabend! ✨</h2>
                 <p class="heiligabend-desc" id="heiligabend-desc">Nur heute am Heiligabend wartet ein festliches Spezial-Paket auf dich – plus doppelte XP und +5 Bonus-Coins pro Aufgabe den ganzen Tag!</p>
                 <div class="heiligabend-rewards-grid" id="heiligabend-rewards-list">
@@ -1961,7 +2026,7 @@
                     <div class="hb-reward-pill">💰 <strong>+100 Coins</strong></div>
                     <div class="hb-reward-pill">🃏 <strong>+1 Skip-Joker</strong></div>
                     <div class="hb-reward-pill">🚫 <strong>+1 Force-Joker</strong></div>
-                    <div class="hb-reward-pill hb-reward-wide">🎄 <strong id="heiligabend-badge-label">Exklusives Badge: Heiligabend 2026</strong></div>
+                    <div class="hb-reward-pill hb-reward-wide">🎄 <strong id="heiligabend-badge-label">Exklusives Badge: Heiligabend</strong></div>
                 </div>
                 <p class="heiligabend-bonus-hint" id="heiligabend-bonus-hint">⚡ Heiligabend-Aktivbonus: Heute gibt es 2x XP &amp; +5 Bonus-Coins pro Aufgabe sowie +50 XP am Glücksrad!</p>
                 <button type="button" class="heiligabend-confirm-btn" id="heiligabend-confirm-btn" onclick="window.claimHeiligabendReward && claimHeiligabendReward()">Heiligabend-Geschenk einlösen 🎁</button>
@@ -1970,12 +2035,14 @@
         </div>
     </div>
 
-    <!-- Monats- & Jahresrückblick Modal -->
-    <div id="recap-modal" class="modal-overlay hidden" style="z-index: 10080;" onclick="if(event.target===this)window.closeRecapModal&&closeRecapModal()">
-        <div class="modal-content recap-modal-card" role="dialog" aria-modal="true" aria-labelledby="recap-modal-title">
-            <div class="recap-header">
-                <h2 id="recap-modal-title" style="color: var(--accent-color); margin: 0; font-size: 1.2rem;">📅 Rückblick &amp; Durchschnitt</h2>
-                <button type="button" class="btn-danger recap-close-x" onclick="window.closeRecapModal && closeRecapModal()" aria-label="Schließen">✕</button>
+    <!-- Monats- & Jahresrückblick Modal (fokus-Ansicht ohne Hintergrund) -->
+    <div id="recap-modal" class="modal-overlay wop-focused-overlay hidden" onclick="if(event.target===this)window.closeRecapModal&&closeRecapModal()">
+        <div class="modal-content wop-focused-card recap-modal-card" role="dialog" aria-modal="true" aria-labelledby="recap-modal-title">
+            <div class="wop-focused-header recap-header">
+                <div class="wop-focused-title-wrap">
+                    <h2 id="recap-modal-title" class="wop-focused-title">📅 Rückblick &amp; Durchschnitt</h2>
+                </div>
+                <button type="button" class="wop-focused-close" onclick="window.closeRecapModal && closeRecapModal()" aria-label="Schließen">✕</button>
             </div>
             <div id="recap-hero" class="recap-hero">
                 <div class="recap-hero-eyebrow" id="recap-hero-eyebrow">Monatsrückblick</div>
@@ -1983,7 +2050,7 @@
                 <div class="recap-hero-sub" id="recap-hero-sub"></div>
             </div>
             <div id="recap-totals-grid" class="profile-stats-grid recap-grid"></div>
-            <h4 id="ui-recap-avg-head" class="profile-averages-subhead" style="margin-top:12px;">📈 Dein Durchschnitt in diesem Zeitraum</h4>
+            <h4 id="ui-recap-avg-head" class="profile-averages-subhead" style="margin-top:14px;">📈 Dein Durchschnitt in diesem Zeitraum</h4>
             <div id="recap-averages-grid" class="profile-stats-grid recap-grid"></div>
             <div id="recap-split-wrap" class="recap-split-wrap hidden">
                 <div class="recap-split-labels">
@@ -1996,7 +2063,7 @@
                 </div>
             </div>
             <p id="recap-empty-hint" class="recap-empty-hint hidden"></p>
-            <button type="button" id="ui-recap-close-btn" class="btn-blue" onclick="window.closeRecapModal && closeRecapModal()" style="width:100%;margin-top:12px;padding:10px;font-size:13px;">Schließen</button>
+            <button type="button" id="ui-recap-close-btn" class="wop-focused-back-btn" onclick="window.closeRecapModal && closeRecapModal()">← Zurück</button>
         </div>
     </div>
 
