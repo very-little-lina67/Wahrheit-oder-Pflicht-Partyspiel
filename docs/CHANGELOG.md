@@ -5,6 +5,20 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.52] - 2026-12-31
+
+### Neue Features & Verbesserungen
+- **Silvester-Special Modus für Kids & Familie sowie Erwachsene 18+ (`lib/lobby-policy.mjs`, `server.js`, `database.js`, `index.html`, `css/style.css`, `js/app.js`, `tests/seasonal.test.mjs`):**
+  - **🎆🧸 Silvester-Special (Kids & Familie · 29.12.–01.01.):** 100 % jugendfrei und alkoholfrei mit serverseitig erzwungenem Kinder-Schutzfilter, Live-Übersetzer, eigenen Silvester-Zufallsideen (DE/EN/NL) und Kinder-Countdown-Glücksrad.
+  - **🎆🥂 Silvester-Special (nur Erwachsene 18+ · 29.12.–01.01.):** Freche, festliche Silvester-Fragen & Party-Pflichten (DE/EN/NL) plus erweitertes 18+-Silvester-Glücksrad.
+  - Beide Modi sind jedes Jahr automatisch vom **29.12. bis 01.01.** in Online-Lobbys, im Offline-Modus (Pass & Play) und im Host-Wartesaal verfügbar und fallen ab **02.01.** sauber auf den normalen Modus zurück; inkl. eigener Badges, Live-Statistik und Tests.
+
+### Sonstiges
+- Version **2.1.52** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.52`; SW **`wop-party-v131`**.
+
+---
+
+
 ## [2.1.51] - 2026-12-30
 
 ### Verbesserungen & Änderungen

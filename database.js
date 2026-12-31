@@ -2885,10 +2885,14 @@ export async function recordDailyModeUsage(mode) {
     const raw = String(mode || '').trim().toLowerCase();
     const cleanMode = raw === 'kids'
         ? 'kids'
-        : (raw === 'xmas_adult' || raw === 'xmas-adult' || raw === 'christmas_adult' || raw === 'christmas-adult')
-            ? 'xmas_adult'
-            : 'party';
-    let current = { dayKey: parts.dayKey, party: 0, kids: 0, xmas_adult: 0 };
+        : (raw === 'silvester_kids' || raw === 'silvester-kids' || raw === 'newyear_kids' || raw === 'newyear-kids')
+            ? 'silvester_kids'
+            : (raw === 'silvester_adult' || raw === 'silvester-adult' || raw === 'newyear_adult' || raw === 'newyear-adult')
+                ? 'silvester_adult'
+                : (raw === 'xmas_adult' || raw === 'xmas-adult' || raw === 'christmas_adult' || raw === 'christmas-adult')
+                    ? 'xmas_adult'
+                    : 'party';
+    let current = { dayKey: parts.dayKey, party: 0, kids: 0, xmas_adult: 0, silvester_kids: 0, silvester_adult: 0 };
     try {
         const row = await dbGet("SELECT value FROM server_settings WHERE key = 'daily_mode_stats'");
         if (row && row.value) {
@@ -2897,6 +2901,8 @@ export async function recordDailyModeUsage(mode) {
                 current.party = Math.max(0, Number(parsed.party) || 0);
                 current.kids = Math.max(0, Number(parsed.kids) || 0);
                 current.xmas_adult = Math.max(0, Number(parsed.xmas_adult) || 0);
+                current.silvester_kids = Math.max(0, Number(parsed.silvester_kids) || 0);
+                current.silvester_adult = Math.max(0, Number(parsed.silvester_adult) || 0);
             }
         }
         current[cleanMode] += 1;
@@ -3075,6 +3081,8 @@ export async function getOrComputeDailyGlobalAverages() {
     let todayPartyCount = 0;
     let todayKidsCount = 0;
     let todayXmasAdultCount = 0;
+    let todaySilvesterKidsCount = 0;
+    let todaySilvesterAdultCount = 0;
     try {
         const modeRow = await dbGet("SELECT value FROM server_settings WHERE key = 'daily_mode_stats'");
         if (modeRow && modeRow.value) {
@@ -3083,6 +3091,8 @@ export async function getOrComputeDailyGlobalAverages() {
                 todayPartyCount = Math.max(0, Number(parsedMode.party) || 0);
                 todayKidsCount = Math.max(0, Number(parsedMode.kids) || 0);
                 todayXmasAdultCount = Math.max(0, Number(parsedMode.xmas_adult) || 0);
+                todaySilvesterKidsCount = Math.max(0, Number(parsedMode.silvester_kids) || 0);
+                todaySilvesterAdultCount = Math.max(0, Number(parsedMode.silvester_adult) || 0);
             }
         }
     } catch (_) {}
@@ -3108,7 +3118,9 @@ export async function getOrComputeDailyGlobalAverages() {
             dayKey: parts.dayKey,
             party: todayPartyCount,
             kids: todayKidsCount,
-            xmas_adult: todayXmasAdultCount
+            xmas_adult: todayXmasAdultCount,
+            silvester_kids: todaySilvesterKidsCount,
+            silvester_adult: todaySilvesterAdultCount
         },
         trends: {
             active7d: active7dTrend,

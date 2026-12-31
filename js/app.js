@@ -947,19 +947,93 @@ appealTitle: "⚖️ Einspruch einlegen",
                 lobbyModeLabel: "🎭 Spielmodus / Altersgruppe:",
                 modeOptAdult: "🎉 Partymodus (Erwachsene 18+)",
                 modeOptXmasAdult: "🎄❤️ Weihnachtsspecial (nur Erwachsene 18+ · bis 28.12.)",
+                modeOptSilvesterAdult: "🎆🥂 Silvester-Special (nur Erwachsene 18+ · 29.12.–01.01.)",
+                modeOptSilvesterKids: "🎆🧸 Silvester-Special (Kids & Familie · 29.12.–01.01.)",
                 modeOptKids: "🧸 Kinder- & Familienmodus (ab 6 Jahren · ohne Alkohol & 18+)",
                 modeOptOffline: "📱 Offline-Modus (1 Gerät / Pass & Play)",
                 modeHintAdult: "Partymodus: Klassische Regeln für Erwachsene (18+, Party- & Flirt-Aufgaben).",
                 modeHintXmasAdult: "🎄❤️ Weihnachtsspecial (18+ · jedes Jahr bis 28.12.): Nur für Erwachsene! Eigene Fragen & Pflichten ohne Zufallsfragen – plus großes 18+-Weihnachts-Glücksrad.",
+                modeHintSilvesterAdult: "🎆🥂 Silvester-Special (18+ · jedes Jahr 29.12.–01.01.): Nur für Erwachsene! Partystarke Silvester-Fragen, Pflichten & großes 18+-Feuerwerks-Glücksrad.",
+                modeHintSilvesterKids: "🎆🧸 Silvester-Special (Kids & Familie · jedes Jahr 29.12.–01.01.): 100 % jugendfrei, ohne Alkohol & 18+ – mit eigenen Silvester-Ideen & Kinder-Countdown-Glücksrad!",
                 modeHintKids: "Kinder- & Familienmodus: 100 % jugendfrei, ohne Alkohol & ohne 18+-Inhalte – spannend für mehrere Geräte aus der Ferne & lokal (Pass & Play)!",
-                modeHintOffline: "Offline-Modus: Ohne Internet zusammen auf 1 Gerät spielen – wähle unten Partymodus, Weihnachtsspecial (18+) oder Kindermodus.",
+                modeHintOffline: "Offline-Modus: Ohne Internet zusammen auf 1 Gerät spielen – wähle unten Partymodus, saisonale Specials oder Kindermodus.",
                 offlineSubmodeLabel: "🎭 Altersgruppe im Offline-Modus:",
                 offlineSetupHead: "📱 Offline-Modus (1 Gerät)",
                 offlineSetupLead: "📱 Spiele ohne Internet direkt auf diesem Gerät – alle Features inkl. Glücksrad, Status, Chat & Shop bleiben lokal.",
                 lobbyWaitModeLabel: "Spielmodus ändern:",
                 modeBadgeAdult: "🎉 Partymodus (18+)",
                 modeBadgeXmasAdult: "🎄❤️ Weihnachtsspecial (18+)",
+                modeBadgeSilvesterAdult: "🎆🥂 Silvester-Special (18+)",
+                modeBadgeSilvesterKids: "🎆🧸 Silvester-Special (Kids & Familie)",
                 modeBadgeKids: "🧸 Kinder- & Familienmodus (FSK 0)",
+                silvesterKidsTitle: "Wahrheit oder Pflicht – Silvester-Special Kids & Familie 🎆🧸",
+                silvesterKidsSubtitle: "Fröhlicher Jahreswechsel für Groß & Klein (29.12.–01.01.): ohne Alkohol & 18+, mit lustigen Silvester-Ideen und Countdown-Glücksrad!",
+                silvesterKidsSafetyHint: "🎆🧸 Silvester-Special (Kids & Familie · 29.12.–01.01.): Bitte nur freundliche, alkoholfreie und altersgerechte Silvester-Fragen & Aufgaben stellen!",
+                silvesterAdultTitle: "Wahrheit oder Pflicht – Silvester-Special 18+ 🎆🥂",
+                silvesterAdultSubtitle: "Frech, festlich & nur für Erwachsene (29.12.–01.01.): heiße Silvester-Fragen, Party-Pflichten und das große 18+-Feuerwerks-Glücksrad!",
+                silvesterAdultSafetyHint: "🎆🥂 Silvester-Special (nur 18+ · 29.12.–01.01.): Partystarke Silvester-Fragen, eigene Ideen & das große 18+-Silvester-Glücksrad!",
+                silvesterKidsTruthIdeas: [
+                    "Was war dein allerschönstes Erlebnis in diesem Jahr?",
+                    "Auf was freust du dich im neuen Jahr am allermeisten?",
+                    "Welches Lied bringt dich auf einer Silvesterparty sofort zum Tanzen?",
+                    "Wenn du im neuen Jahr eine coole Superkraft hättest – welche wäre es?",
+                    "Was ist dein Lieblings-Silvester-Snack (Berliner, Raclette, Popcorn…)?",
+                    "Wer in der Runde hat dieses Jahr die lustigsten Witze erzählt?",
+                    "Welche Farbe hätte dein perfektes Traum-Feuerwerk am Himmel?",
+                    "Was möchtest du im neuen Jahr unbedingt zum ersten Mal ausprobieren?",
+                    "Was war dein witzigster Lachflash in den letzten 12 Monaten?",
+                    "Welches Tier würde wohl den lustigsten Silvester-Countdown zählen?"
+                ],
+                silvesterKidsDareIdeas: [
+                    "Zähle in Zeitlupe von 5 bis 0 und mach am Ende einen riesigen Raketen-Sprung!",
+                    "Male mit beiden Händen 10 Sekunden lang ein riesiges Herz-Feuerwerk in die Luft!",
+                    "Mach das lustigste Geräusch einer fliegenden Silvester-Rakete nach: „Ziiisch – PEEENG!“",
+                    "Sag jedem in der Runde ein liebes Mini-Kompliment für das neue Jahr!",
+                    "Erfinde in 5 Sekunden einen fröhlichen Neujahrs-Tanz mit Konfetti-Bewegungen!",
+                    "Halte 15 Sekunden lang deine coolste Party-Foto-Pose komplett eingefroren!",
+                    "Tu 10 Sekunden lang so, als würdest du auf einer riesigen Party-Tröte spielen!",
+                    "Schick deine 3 schönsten Silvester-Glücks-Emojis in den Live-Chat (oder zeig 3 Glückszeichen)!",
+                    "Stoße mit Wasser, Saft oder Kinderbrause an und ruf laut: „Frohes Neues Jahr!“",
+                    "Hüpfe 10-mal fröhlich auf der Stelle und ruf bei jedem Sprung eine Zahl von 10 bis 1!"
+                ],
+                silvesterAdultTruthIdeas: [
+                    "Was war dein wildester oder peinlichster Moment in diesem Jahr?",
+                    "Wen in dieser Runde würdest du um Mitternacht am liebsten heimlich küssen?",
+                    "Welcher Neujahrsvorsatz hält bei dir garantiert keine 48 Stunden durch?",
+                    "Welches Geheimnis willst du eigentlich nicht mit ins neue Jahr nehmen?",
+                    "Was war dein bester oder schlimmster Silvester-Abend aller Zeiten?",
+                    "Wer hier in der Runde trinkt sich an Silvester am schnellsten in Stimmung?",
+                    "Mit welchem Star oder welcher Person würdest du um 00:00 Uhr gern anstoßen?",
+                    "Welches Flirt-Kompliment hat bei dir dieses Jahr am besten funktioniert?",
+                    "Was war der verrückteste Grund, warum du dieses Jahr rot geworden bist?",
+                    "Welchen Wunsch für dein Liebesleben traust du dich jetzt laut auszusprechen?"
+                ],
+                silvesterAdultDareIdeas: [
+                    "Halte mit einer Person deiner Wahl 15 Sekunden intensiven Mitternachts-Blickkontakt – wer zuerst lacht, trinkt 2 Schlucke!",
+                    "Mach deinem linken Nachbarn den heißesten Neujahrs-Flirtspruch des Abends – sonst 2 Schlucke!",
+                    "Schick dein frechstes Silvester-Motto für 2027 in den Live-Chat (oder sag es laut)!",
+                    "Trink 2 Schlucke nur mit deiner schwächeren Hand und ruf dabei dramatisch „Auf 2027!“",
+                    "Mach 10 Sekunden lang einen übertriebenen Sektkorken-Plopp nach – wer lacht, trinkt 1 Schluck!",
+                    "Verrate ehrlich in Prozent (0–100 %), wie sehr du dich schon auf Mitternacht freust!",
+                    "Spiele 5 Sekunden lang deine beste Party-Panne im Slow-Motion-Stil nach!",
+                    "Wähle eine Person aus, die in der nächsten Runde mit dir zusammen anstößt und dir ein Kompliment macht!",
+                    "Lies die letzte Nachricht deines Handy-Chats laut vor (ohne Namen) – oder trinke 3 Schlucke!",
+                    "Stell dich für 10 Sekunden in deine verführerischste Neujahrs-Foto-Pose!"
+                ],
+                silvesterAdultWheelSectors: [
+                    { title: "💋 Mitternachts-Kuss-Blick 20 Sek.", desc: "Such dir einen Mitspieler aus: 20 Sekunden intensiver Blickkontakt wie kurz vor 00:00 Uhr. Wer zuerst blinzelt oder grinst: 2 Schlucke (TRINKEN)!" },
+                    { title: "🥂 [TRINKEN] Champagner-Toast 2027", desc: "TRINKEN: Alle heben das Glas, rufen „Auf ein wildes neues Jahr!“ und nehmen 2 große Schlucke!" },
+                    { title: "🔥 Neujahrs-Beichte", desc: "Beichte in 1 Satz den frechsten Moment deines letzten Jahres – oder trink sofort 3 Schlucke (TRINKEN)!" },
+                    { title: "🍾 Korken-Flirt", desc: "Mach deinem rechten Nachbarn das charmanteste Silvester-Kompliment des Abends. Kneifen kostet 2 Schlucke!" },
+                    { title: "🎆 [TRINKEN] Raketen-Strafe", desc: "TRINKEN: Der Spieler mit dem höchsten Alkohol- oder Flirt-Regler verteilt 3 Schlucke nach Lust und Laune!" },
+                    { title: "🕛 10-Sekunden-Countdown-Freeze", desc: "Alle zählen von 10 bis 0 herunter und frieren bei 0 in ihrer heißesten Party-Pose ein. Wer zuerst wackelt: 2 Schlucke!" },
+                    { title: "✨ Heiße Vorsätze", desc: "Schreibe deinen frechsten Vorsatz für das neue Jahr in den Live-Chat (oder sage ihn laut). Sonst 2 Schlucke!" },
+                    { title: "🍸 [TRINKEN] Mitternachts-Doppel-Schluck", desc: "TRINKEN: Alle nehmen 2 Schlucke mit beiden Händen am Glas – ohne zu kleckern!" },
+                    { title: "💃 Party-Tanz-Check 15 Sek.", desc: "Zeige 15 Sekunden lang deinen besten Club-Move für die Silvester-Nacht. Kneifen: 3 Schlucke (TRINKEN)!" },
+                    { title: "💦 5 Sek. „Sekt-Blasen-Alarm!“", desc: "5-Sekunden-Show: Press die Beine zusammen, schau panisch auf die Uhr und ruf: „Es sind noch 10 Sekunden bis Mitternacht – ich halt’s nicht mehr aus!“" },
+                    { title: "🥂 [TRINKEN] Ehrlicher Blasen-Check", desc: "TRINKEN: Alle nehmen 2 große Schlucke und stellen ihren Blasen-Regler unter ⚙️ Status einstellen ehrlich +10 % höher!" },
+                    { title: "🎉 Glücksklee-Partnerwahl", desc: "Die Runde wählt eine Person, die sich in den nächsten 2 Runden mit ihrem Wunsch-Spieler bei jeder Aufgabe abklatscht oder anstößt!" }
+                ],
                 xmasAdultTitle: "Wahrheit oder Pflicht – Weihnachtsspecial 18+ 🎄❤️",
                 xmasAdultSubtitle: "Festlich, frech & nur für Erwachsene (bis 28.12.): Eigene Fragen & Pflichten ohne Zufallsfragen und ein erweitertes Weihnachts-Glücksrad!",
                 xmasAdultSafetyHint: "🎄❤️ Weihnachtsspecial (nur 18+ · jedes Jahr bis 28.12.): Stellt euch eure eigenen frechen Fragen & Pflichten (ohne Zufallsfragen) – danach dreht sich das große 18+-Weihnachtsrad!",
@@ -2043,19 +2117,93 @@ appealTitle: "⚖️ File an appeal",
                 lobbyModeLabel: "🎭 Game Mode / Age Group:",
                 modeOptAdult: "🎉 Party Mode (Adults 18+)",
                 modeOptXmasAdult: "🎄❤️ Christmas Special (Adults Only 18+ · until Dec 28)",
+                modeOptSilvesterAdult: "🎆🥂 New Year's Special (Adults Only 18+ · Dec 29–Jan 1)",
+                modeOptSilvesterKids: "🎆🧸 New Year's Special (Kids & Family · Dec 29–Jan 1)",
                 modeOptKids: "🧸 Kids & Family Mode (Ages 6+ · no alcohol or 18+)",
                 modeOptOffline: "📱 Offline Mode (1 Device / Pass & Play)",
                 modeHintAdult: "Party Mode: Classic adult rules (18+, party & flirty tasks).",
                 modeHintXmasAdult: "🎄❤️ Christmas Special (18+ · every year until Dec 28): Adults only! Your own questions & dares without random prompts – plus the expanded 18+ holiday wheel.",
+                modeHintSilvesterAdult: "🎆🥂 New Year's Special (18+ · every year Dec 29–Jan 1): Adults only! Spicy New Year's prompts, party dares & the expanded 18+ fireworks wheel.",
+                modeHintSilvesterKids: "🎆🧸 New Year's Special (Kids & Family · every year Dec 29–Jan 1): 100% family-friendly, zero alcohol & zero 18+ – with festive ideas & countdown wheel!",
                 modeHintKids: "Kids & Family Mode: 100% family-friendly, zero alcohol & zero 18+ content – thrilling across multiple remote devices & locally (Pass & Play)!",
-                modeHintOffline: "Offline Mode: Play together on 1 device without internet – pick Party, Christmas Special (18+), or Kids Mode below.",
+                modeHintOffline: "Offline Mode: Play together on 1 device without internet – pick Party, seasonal Specials, or Kids Mode below.",
                 offlineSubmodeLabel: "🎭 Age Group in Offline Mode:",
                 offlineSetupHead: "📱 Offline Mode (1 Device)",
                 offlineSetupLead: "📱 Play offline right on this device – Wheel, status sliders, chat & shop work locally.",
                 lobbyWaitModeLabel: "Change game mode:",
                 modeBadgeAdult: "🎉 Party Mode (18+)",
                 modeBadgeXmasAdult: "🎄❤️ Christmas Special (18+)",
+                modeBadgeSilvesterAdult: "🎆🥂 New Year's Special (18+)",
+                modeBadgeSilvesterKids: "🎆🧸 New Year's Special (Kids & Family)",
                 modeBadgeKids: "🧸 Kids & Family Mode (All Ages)",
+                silvesterKidsTitle: "Truth or Dare – New Year's Special Kids & Family 🎆🧸",
+                silvesterKidsSubtitle: "Cheerful New Year's fun for all ages (Dec 29–Jan 1): no alcohol or 18+, packed with festive ideas and the countdown wheel!",
+                silvesterKidsSafetyHint: "🎆🧸 New Year's Special (Kids & Family · Dec 29–Jan 1): Please only ask kind, alcohol-free, age-appropriate New Year's questions & dares!",
+                silvesterAdultTitle: "Truth or Dare – New Year's Special 18+ 🎆🥂",
+                silvesterAdultSubtitle: "Cheeky, festive & adults only (Dec 29–Jan 1): bold New Year's questions, party dares & the expanded 18+ fireworks wheel!",
+                silvesterAdultSafetyHint: "🎆🥂 New Year's Special (18+ only · Dec 29–Jan 1): Party-ready New Year's prompts, custom dares & the expanded 18+ fireworks wheel!",
+                silvesterKidsTruthIdeas: [
+                    "What was your very favorite memory from this year?",
+                    "What are you most excited about in the new year?",
+                    "Which song makes you want to dance instantly at a New Year's party?",
+                    "If you could unlock one superpower next year, what would it be?",
+                    "What is your favorite New Year's snack (popcorn, treats, pancakes…)?",
+                    "Who in this group told the funniest jokes this year?",
+                    "What colors would your dream fireworks show have in the sky?",
+                    "What is one fun thing you want to try for the first time next year?",
+                    "What was your biggest laughing fit in the last 12 months?",
+                    "Which animal would be the funniest at counting down to midnight?"
+                ],
+                silvesterKidsDareIdeas: [
+                    "Count down from 5 to 0 in slow motion and finish with a giant rocket jump!",
+                    "Draw a huge heart-shaped firework in the air with both hands for 10 seconds!",
+                    "Do your funniest flying rocket sound effect: “Whoooosh – BOOM!”",
+                    "Give everyone in the group a sweet mini-compliment for the new year!",
+                    "Invent a happy 5-second New Year's confetti dance!",
+                    "Hold your coolest party photo pose completely frozen for 15 seconds!",
+                    "Pretend to blow a giant party horn for 10 seconds!",
+                    "Send your 3 favorite lucky New Year's emojis in live chat (or wave 3 lucky signs)!",
+                    "Cheer with water, juice, or sparkling cider and shout “Happy New Year!”",
+                    "Hop 10 times joyfully on the spot counting down from 10 to 1!"
+                ],
+                silvesterAdultTruthIdeas: [
+                    "What was your wildest or most embarrassing moment of this year?",
+                    "Who in this group would you most love to steal a midnight kiss from?",
+                    "Which New Year's resolution of yours won't survive 48 hours?",
+                    "What secret would you rather NOT carry into the new year?",
+                    "What was your best or worst New Year's Eve ever?",
+                    "Who in this group gets into party mode fastest on NYE?",
+                    "Which celebrity would you love to clink glasses with at 00:00?",
+                    "Which flirty compliment worked best on you this year?",
+                    "What was the funniest reason you blushed this year?",
+                    "What wish for your love life are you brave enough to say aloud right now?"
+                ],
+                silvesterAdultDareIdeas: [
+                    "Hold intense midnight eye contact with someone for 15 seconds – first to laugh takes 2 sips!",
+                    "Give the player on your left the hottest New Year's pickup line of the night – or take 2 sips!",
+                    "Drop your cheekiest motto for 2027 in live chat (or say it aloud)!",
+                    "Take 2 sips using only your non-dominant hand and shout dramatically “To 2027!”",
+                    "Mime popping a loud champagne cork for 10 seconds – anyone laughing takes 1 sip!",
+                    "Share honestly in percent (0–100%) how ready you are for midnight!",
+                    "Act out your funniest party fail in dramatic slow motion for 5 seconds!",
+                    "Pick one player to toast with you and trade compliments next round!",
+                    "Read the last text you sent aloud (no names) – or take 3 sips!",
+                    "Strike your most glamorous New Year's Eve photo pose for 10 seconds!"
+                ],
+                silvesterAdultWheelSectors: [
+                    { title: "💋 Midnight Stare 20 sec", desc: "Pick a player: 20 seconds of intense eye contact like just before 00:00. First to blink or grin takes 2 sips (DRINK)!" },
+                    { title: "🥂 [DRINK] Champagne Toast 2027", desc: "DRINK: Everyone raises their glass, shouts “To a wild new year!” and takes 2 big sips!" },
+                    { title: "🔥 New Year's Confession", desc: "Confess the cheekiest moment of your past year in 1 sentence – or take 3 sips (DRINK)!" },
+                    { title: "🍾 Cork Flirt", desc: "Give the player on your right the smoothest New Year's compliment of the night. Skip = 2 sips!" },
+                    { title: "🎆 [DRINK] Rocket Penalty", desc: "DRINK: The player with the highest alcohol or flirt slider hands out 3 sips!" },
+                    { title: "🕛 10-Second Countdown Freeze", desc: "Count down 10 to 0 together and freeze in your hottest pose at 0. First to move: 2 sips!" },
+                    { title: "✨ Cheeky Resolutions", desc: "Post your boldest resolution for the new year in live chat (or say it aloud). Otherwise 2 sips!" },
+                    { title: "🍸 [DRINK] Midnight Double Sip", desc: "DRINK: Everyone takes 2 sips holding their glass with both hands – no spilling!" },
+                    { title: "💃 Party Dance Check 15 sec", desc: "Show off your best NYE club move for 15 seconds. Skip: 3 sips (DRINK)!" },
+                    { title: "💦 5 sec “Champagne Bladder Alarm!”", desc: "5-second show: press knees together, look panicked at the clock and shout: “10 seconds till midnight – I can't hold it!”" },
+                    { title: "🥂 [DRINK] Honest Bladder Check", desc: "DRINK: Everyone takes 2 big sips and honestly bumps their bladder slider up +10% under ⚙️ Set Status!" },
+                    { title: "🎉 Lucky Partner Pick", desc: "The group picks one player who gets to toast with their favorite partner for the next 2 rounds!" }
+                ],
                 xmasAdultTitle: "Truth or Dare – Christmas Special 18+ 🎄❤️",
                 xmasAdultSubtitle: "Festive, flirty & adults only (until Dec 28): your own questions & dares without random prompts and an expanded holiday wheel!",
                 xmasAdultSafetyHint: "🎄❤️ Christmas Special (18+ only · every year until Dec 28): Write your own spicy questions & dares (no random prompts) – then spin the big 18+ holiday wheel!",
@@ -3152,19 +3300,93 @@ appealTitle: "⚖️ Bezwaar indienen",
                 lobbyModeLabel: "🎭 Spelmodus / Leeftijdsgroep:",
                 modeOptAdult: "🎉 Partymodus (Volwassenen 18+)",
                 modeOptXmasAdult: "🎄❤️ Kerstspecial (alleen volwassenen 18+ · t/m 28 dec)",
+                modeOptSilvesterAdult: "🎆🥂 Oud & Nieuw-special (alleen volwassenen 18+ · 29 dec–1 jan)",
+                modeOptSilvesterKids: "🎆🧸 Oud & Nieuw-special (Kids & Familie · 29 dec–1 jan)",
                 modeOptKids: "🧸 Kinder- & familiemodus (6+ jaar · zonder alcohol & 18+)",
                 modeOptOffline: "📱 Offline Modus (1 apparaat / Pass & Play)",
                 modeHintAdult: "Partymodus: Klassieke regels voor volwassenen (18+, party- & flirtopdrachten).",
                 modeHintXmasAdult: "🎄❤️ Kerstspecial (18+ · elk jaar t/m 28-12): Alleen voor volwassenen! Eigen vragen & opdrachten zonder willekeurige ideeën – plus uitgebreid 18+-kerstrad.",
+                modeHintSilvesterAdult: "🎆🥂 Oud & Nieuw-special (18+ · elk jaar 29 dec–1 jan): Alleen voor volwassenen! Pittige nieuwjaarsvragen, feestopdrachten & uitgebreid 18+-vuurwerkrad.",
+                modeHintSilvesterKids: "🎆🧸 Oud & Nieuw-special (Kids & Familie · elk jaar 29 dec–1 jan): 100% kindvriendelijk, zonder alcohol & 18+ – met feestelijke ideeën & aftelrad!",
                 modeHintKids: "Kinder- & familiemodus: 100% kindvriendelijk, zonder alcohol & zonder 18+-inhoud – spannend op meerdere apparaten op afstand én lokaal (Pass & Play)!",
-                modeHintOffline: "Offline Modus: Zonder internet samen op 1 apparaat spelen – kies hieronder Party-, Kerstspecial (18+)- of Kindermodus.",
+                modeHintOffline: "Offline Modus: Zonder internet samen op 1 apparaat spelen – kies hieronder Party-, seizoensspecial- of Kindermodus.",
                 offlineSubmodeLabel: "🎭 Leeftijdsgroep in Offline Modus:",
                 offlineSetupHead: "📱 Offline Modus (1 apparaat)",
                 offlineSetupLead: "📱 Speel zonder internet direct op dit apparaat – Rad, status, chat & shop werken lokaal.",
                 lobbyWaitModeLabel: "Spelmodus wijzigen:",
                 modeBadgeAdult: "🎉 Partymodus (18+)",
                 modeBadgeXmasAdult: "🎄❤️ Kerstspecial (18+)",
+                modeBadgeSilvesterAdult: "🎆🥂 Oud & Nieuw-special (18+)",
+                modeBadgeSilvesterKids: "🎆🧸 Oud & Nieuw-special (Kids & Familie)",
                 modeBadgeKids: "🧸 Kinder- & familiemodus (Alle leeftijden)",
+                silvesterKidsTitle: "Waarheid of Opdracht – Oud & Nieuw-special Kids & Familie 🎆🧸",
+                silvesterKidsSubtitle: "Vrolijke jaarwisseling voor jong & oud (29 dec–1 jan): zonder alcohol & 18+, met leuke ideeën en aftelrad!",
+                silvesterKidsSafetyHint: "🎆🧸 Oud & Nieuw-special (Kids & Familie · 29 dec–1 jan): Alleen vriendelijke, alcoholvrije en kindvriendelijke vragen & opdrachten!",
+                silvesterAdultTitle: "Waarheid of Opdracht – Oud & Nieuw-special 18+ 🎆🥂",
+                silvesterAdultSubtitle: "Ondeugend, feestelijk & alleen voor volwassenen (29 dec–1 jan): pittige nieuwjaarsvragen, party-opdrachten & het grote 18+-vuurwerkrad!",
+                silvesterAdultSafetyHint: "🎆🥂 Oud & Nieuw-special (alleen 18+ · 29 dec–1 jan): Feestelijke nieuwjaarsvragen, eigen ideeën & het grote 18+-vuurwerkrad!",
+                silvesterKidsTruthIdeas: [
+                    "Wat was jouw allermooiste herinnering van dit jaar?",
+                    "Waar kijk je het allermeest naar uit in het nieuwe jaar?",
+                    "Op welk liedje wil jij meteen dansen tijdens Oud & Nieuw?",
+                    "Welke coole superkracht zou je volgend jaar willen hebben?",
+                    "Wat is jouw favoriete Oud & Nieuw-snack (oliebol, popcorn, wafels…)?",
+                    "Wie in deze groep vertelde dit jaar de grappigste moppen?",
+                    "Welke kleuren zou jouw droomvuurwerk in de lucht hebben?",
+                    "Wat wil je in het nieuwe jaar graag voor het eerst proberen?",
+                    "Wat was jouw grootste lachbui in de afgelopen 12 maanden?",
+                    "Welk dier zou het grappigst aftellen tot middernacht?"
+                ],
+                silvesterKidsDareIdeas: [
+                    "Tel in slow motion af van 5 naar 0 en eindig met een grote raketsprong!",
+                    "Teken 10 seconden lang met beide handen een groot hart-vuurwerk in de lucht!",
+                    "Doe het grappigste geluid van een vliegende vuurpijl na: „Zzzoeef – BOEM!“",
+                    "Geef iedereen in de groep een lief mini-compliment voor het nieuwe jaar!",
+                    "Verzin een vrolijke confettidans van 5 seconden!",
+                    "Houd 15 seconden je coolste feestpose helemaal stil!",
+                    "Doe 10 seconden alsof je op een enorme feesttoeter blaast!",
+                    "Stuur je 3 favoriete geluks-emoji's in de livechat (of maak 3 geluksgebaren)!",
+                    "Proost met water, sap of kinderchampagne en roep „Gelukkig nieuwjaar!“",
+                    "Spring 10 keer vrolijk op je plek en tel af van 10 naar 1!"
+                ],
+                silvesterAdultTruthIdeas: [
+                    "Wat was je wildste of meest gênante moment van dit jaar?",
+                    "Wie uit deze groep zou je om middernacht stiekem willen kussen?",
+                    "Welk goed voornemen houdt het bij jou zeker geen 48 uur vol?",
+                    "Welk geheim neem je liever NIET mee het nieuwe jaar in?",
+                    "Wat was je beste of slechtste Oud & Nieuw ooit?",
+                    "Wie in deze groep zit met Oud & Nieuw het snelst in feeststemming?",
+                    "Met welke beroemdheid zou je om 00:00 uur willen proosten?",
+                    "Welk flirtcompliment werkte dit jaar het beste bij jou?",
+                    "Wat was de grappigste reden waarom je dit jaar moest blozen?",
+                    "Welke wens voor je liefdesleven durf je nu hardop uit te spreken?"
+                ],
+                silvesterAdultDareIdeas: [
+                    "Houd 15 seconden intens oogcontact met iemand – wie eerst lacht neemt 2 slokken!",
+                    "Geef je linkerbuur de heetste nieuwjaars-openingszin van de avond – anders 2 slokken!",
+                    "Typ jouw ondeugendste motto voor 2027 in de livechat (of zeg het hardop)!",
+                    "Neem 2 slokken met je zwakke hand en roep dramatisch „Op 2027!“",
+                    "Doe 10 seconden een knallende champagnekurk na – wie lacht neemt 1 slok!",
+                    "Zeg eerlijk in procenten (0–100%) hoeveel zin je hebt in middernacht!",
+                    "Speel 5 seconden je grappigste feestblunder in slow motion na!",
+                    "Kies één speler uit om volgende ronde samen mee te proosten!",
+                    "Lees je laatst verstuurde bericht hardop voor (zonder namen) – of neem 3 slokken!",
+                    "Ga 10 seconden in je meest glamoureuze nieuwjaarspose staan!"
+                ],
+                silvesterAdultWheelSectors: [
+                    { title: "💋 Middernacht-blik 20 sec.", desc: "Kies een speler: 20 seconden diep oogcontact zoals vlak voor 00:00 uur. Wie eerst knippert of lacht: 2 slokken (DRINKEN)!" },
+                    { title: "🥂 [DRINKEN] Champagne-toost 2027", desc: "DRINKEN: Iedereen heft het glas, roept „Op een wild nieuw jaar!“ en neemt 2 flinke slokken!" },
+                    { title: "🔥 Nieuwjaars-biecht", desc: "Biecht in 1 zin het ondeugendste moment van vorig jaar op – of neem 3 slokken (DRINKEN)!" },
+                    { title: "🍾 Kurk-flirt", desc: "Geef je rechterbuur het charmantste nieuwjaarscompliment van de avond. Weigeren: 2 slokken!" },
+                    { title: "🎆 [DRINKEN] Vuurpijl-straf", desc: "DRINKEN: De speler met de hoogste alcohol- of flirtstand deelt 3 slokken uit!" },
+                    { title: "🕛 10-seconden-aftel-freeze", desc: "Tel samen af van 10 naar 0 en bevries op 0 in je heetste pose. Eerst bewegen: 2 slokken!" },
+                    { title: "✨ Ondeugende voornemens", desc: "Typ je stoutste voornemen voor het nieuwe jaar in de livechat (of zeg het hardop). Anders 2 slokken!" },
+                    { title: "🍸 [DRINKEN] Dubbele middernachtslok", desc: "DRINKEN: Iedereen neemt 2 slokken met beide handen aan het glas – niet morsen!" },
+                    { title: "💃 Feestdans-check 15 sec.", desc: "Laat 15 seconden je beste club-move zien. Weigeren: 3 slokken (DRINKEN)!" },
+                    { title: "💦 5 sec. „Champagne-blaasalarm!“", desc: "Show van 5 seconden: knieën samen, kijk in paniek naar de klok en roep: „Nog 10 seconden – ik houd het niet meer!“" },
+                    { title: "🥂 [DRINKEN] Eerlijke blaascheck", desc: "DRINKEN: Iedereen neemt 2 grote slokken en zet zijn blaasschuif bij ⚙️ Status instellen eerlijk +10% hoger!" },
+                    { title: "🎉 Gelukspartner-keuze", desc: "De groep kiest één speler die de komende 2 rondes met zijn/haar favoriet proost!" }
+                ],
                 xmasAdultTitle: "Waarheid of Opdracht – Kerstspecial 18+ 🎄❤️",
                 xmasAdultSubtitle: "Feestelijk, ondeugend & alleen voor volwassenen (t/m 28 dec): eigen vragen & opdrachten zonder willekeurige vragen en een uitgebreid kerstrad!",
                 xmasAdultSafetyHint: "🎄❤️ Kerstspecial (alleen 18+ · elk jaar t/m 28-12): Bedenk jullie eigen ondeugende vragen & opdrachten (zonder willekeurige ideeën) – daarna draait het grote 18+-kerstrad!",
@@ -4168,15 +4390,21 @@ appealTitle: "⚖️ Bezwaar indienen",
             const lmLbl = document.getElementById("ui-lobby-mode-label"); if (lmLbl && t.lobbyModeLabel) lmLbl.innerText = t.lobbyModeLabel;
             const lmAdult = document.getElementById("ui-mode-opt-adult"); if (lmAdult && t.modeOptAdult) lmAdult.innerText = t.modeOptAdult;
             const lmXmasAdult = document.getElementById("ui-mode-opt-xmas-adult"); if (lmXmasAdult && t.modeOptXmasAdult) lmXmasAdult.innerText = t.modeOptXmasAdult;
+            const lmSilvAdult = document.getElementById("ui-mode-opt-silvester-adult"); if (lmSilvAdult && t.modeOptSilvesterAdult) lmSilvAdult.innerText = t.modeOptSilvesterAdult;
+            const lmSilvKids = document.getElementById("ui-mode-opt-silvester-kids"); if (lmSilvKids && t.modeOptSilvesterKids) lmSilvKids.innerText = t.modeOptSilvesterKids;
             const lmKids = document.getElementById("ui-mode-opt-kids"); if (lmKids && t.modeOptKids) lmKids.innerText = t.modeOptKids;
             const lmOffline = document.getElementById("ui-mode-opt-offline"); if (lmOffline && t.modeOptOffline) lmOffline.innerText = t.modeOptOffline;
             const osmLbl = document.getElementById("ui-offline-submode-label"); if (osmLbl && t.offlineSubmodeLabel) osmLbl.innerText = t.offlineSubmodeLabel;
             const osmAdult = document.getElementById("ui-offline-submode-adult"); if (osmAdult && t.modeOptAdult) osmAdult.innerText = t.modeOptAdult;
             const osmXmasAdult = document.getElementById("ui-offline-submode-xmas-adult"); if (osmXmasAdult && t.modeOptXmasAdult) osmXmasAdult.innerText = t.modeOptXmasAdult;
+            const osmSilvAdult = document.getElementById("ui-offline-submode-silvester-adult"); if (osmSilvAdult && t.modeOptSilvesterAdult) osmSilvAdult.innerText = t.modeOptSilvesterAdult;
+            const osmSilvKids = document.getElementById("ui-offline-submode-silvester-kids"); if (osmSilvKids && t.modeOptSilvesterKids) osmSilvKids.innerText = t.modeOptSilvesterKids;
             const osmKids = document.getElementById("ui-offline-submode-kids"); if (osmKids && t.modeOptKids) osmKids.innerText = t.modeOptKids;
             const lwmLbl = document.getElementById("ui-lobby-wait-mode-label"); if (lwmLbl && t.lobbyWaitModeLabel) lwmLbl.innerText = t.lobbyWaitModeLabel;
             const lwmAdult = document.getElementById("ui-wait-mode-opt-adult"); if (lwmAdult && t.modeOptAdult) lwmAdult.innerText = t.modeOptAdult;
             const lwmXmasAdult = document.getElementById("ui-wait-mode-opt-xmas-adult"); if (lwmXmasAdult && t.modeOptXmasAdult) lwmXmasAdult.innerText = t.modeOptXmasAdult;
+            const lwmSilvAdult = document.getElementById("ui-wait-mode-opt-silvester-adult"); if (lwmSilvAdult && t.modeOptSilvesterAdult) lwmSilvAdult.innerText = t.modeOptSilvesterAdult;
+            const lwmSilvKids = document.getElementById("ui-wait-mode-opt-silvester-kids"); if (lwmSilvKids && t.modeOptSilvesterKids) lwmSilvKids.innerText = t.modeOptSilvesterKids;
             const lwmKids = document.getElementById("ui-wait-mode-opt-kids"); if (lwmKids && t.modeBadgeKids) lwmKids.innerText = t.modeBadgeKids;
             try { applyChristmasSeasonTexts(); } catch (_) {}
             try { if (typeof applyLobbyModeUI === "function") applyLobbyModeUI(); } catch (_) {}
@@ -8376,8 +8604,15 @@ let truthCount = 0;
             const setupHead = document.getElementById("ui-setup-head");
             const lobbyHint = document.getElementById("ui-private-lobby-hint");
             const kidsNow = (typeof isKidsMode === "function") && isKidsMode();
+            const silvKidsNow = (typeof isSilvesterKidsMode === "function") && isSilvesterKidsMode();
+            const silvAdultNow = (typeof isSilvesterAdultMode === "function") && isSilvesterAdultMode();
             const xmasAdultNow = (typeof isXmasAdultMode === "function") && isXmasAdultMode();
-            if (kidsNow) {
+            if (silvKidsNow) {
+                if (mainTitle && t.silvesterKidsTitle) mainTitle.innerText = t.silvesterKidsTitle;
+                if (sub && t.silvesterKidsSubtitle) sub.innerText = t.silvesterKidsSubtitle;
+                if (setupHead && t.silvesterSetupHead) setupHead.innerText = t.silvesterSetupHead;
+                if (lobbyHint && t.silvesterLobbyHint) lobbyHint.innerText = t.silvesterLobbyHint;
+            } else if (kidsNow) {
                 if (mainTitle && t.kidsTitle) mainTitle.innerText = t.kidsTitle;
                 if (sub && t.kidsSubtitle) sub.innerText = t.kidsSubtitle;
                 if (setupHead) {
@@ -8388,6 +8623,11 @@ let truthCount = 0;
                 if (lobbyHint) {
                     lobbyHint.innerText = t.privateLobbyHint || lobbyHint.innerText;
                 }
+            } else if (silvAdultNow) {
+                if (mainTitle && t.silvesterAdultTitle) mainTitle.innerText = t.silvesterAdultTitle;
+                if (sub && t.silvesterAdultSubtitle) sub.innerText = t.silvesterAdultSubtitle;
+                if (setupHead && t.silvesterSetupHead) setupHead.innerText = t.silvesterSetupHead;
+                if (lobbyHint && t.silvesterLobbyHint) lobbyHint.innerText = t.silvesterLobbyHint;
             } else if (xmasAdultNow) {
                 if (mainTitle && t.xmasAdultTitle) mainTitle.innerText = t.xmasAdultTitle;
                 if (sub && t.xmasAdultSubtitle) sub.innerText = t.xmasAdultSubtitle;
@@ -9116,11 +9356,17 @@ let truthCount = 0;
             const partyN = Number(m.party) || 0;
             const kidsN = Number(m.kids) || 0;
             const xmasAdultN = Number(m.xmas_adult) || 0;
+            const silvKidsN = Number(m.silvester_kids) || 0;
+            const silvAdultN = Number(m.silvester_adult) || 0;
             let valText = "";
             if (pop === "party") {
                 valText = lang === "de" ? "Partymodus" : lang === "nl" ? "Partymodus" : "Party Mode";
             } else if (pop === "kids") {
                 valText = lang === "de" ? "Kinder & Familie" : lang === "nl" ? "Kinderen & Familie" : "Kids & Family";
+            } else if (pop === "silvester_kids") {
+                valText = lang === "de" ? "Silvester Kids & Familie" : lang === "nl" ? "Oud & Nieuw Kids & Familie" : "New Year's Kids & Family";
+            } else if (pop === "silvester_adult") {
+                valText = lang === "de" ? "Silvester-Special 18+" : lang === "nl" ? "Oud & Nieuw-special 18+" : "New Year's Special 18+";
             } else if (pop === "xmas_adult") {
                 valText = lang === "de" ? "Weihnachtsspecial 18+" : lang === "nl" ? "Kerstspecial 18+" : "Christmas Special 18+";
             } else if (pop === "tie") {
@@ -9134,10 +9380,10 @@ let truthCount = 0;
                 ? `🔥 Populairste modus vandaag: ${valText}`
                 : `🔥 Top mode today: ${valText}`;
             const title = lang === "de"
-                ? `Heutige Runden/Lobbys – Party: ${fmtNum(partyN)} · Weihnachtsspecial 18+: ${fmtNum(xmasAdultN)} · Kinder & Familie: ${fmtNum(kidsN)}`
+                ? `Heutige Runden/Lobbys – Party: ${fmtNum(partyN)} · Silvester 18+: ${fmtNum(silvAdultN)} · Silvester Kids: ${fmtNum(silvKidsN)} · Weihnachtsspecial 18+: ${fmtNum(xmasAdultN)} · Kinder & Familie: ${fmtNum(kidsN)}`
                 : lang === "nl"
-                ? `Vandaag gespeeld – Party: ${fmtNum(partyN)} · Kerstspecial 18+: ${fmtNum(xmasAdultN)} · Kinderen & Familie: ${fmtNum(kidsN)}`
-                : `Today's sessions – Party: ${fmtNum(partyN)} · Christmas Special 18+: ${fmtNum(xmasAdultN)} · Kids & Family: ${fmtNum(kidsN)}`;
+                ? `Vandaag gespeeld – Party: ${fmtNum(partyN)} · Oud & Nieuw 18+: ${fmtNum(silvAdultN)} · Oud & Nieuw Kids: ${fmtNum(silvKidsN)} · Kerstspecial 18+: ${fmtNum(xmasAdultN)} · Kinderen & Familie: ${fmtNum(kidsN)}`
+                : `Today's sessions – Party: ${fmtNum(partyN)} · NYE 18+: ${fmtNum(silvAdultN)} · NYE Kids: ${fmtNum(silvKidsN)} · Christmas Special 18+: ${fmtNum(xmasAdultN)} · Kids & Family: ${fmtNum(kidsN)}`;
             return { label, title };
         }
 
@@ -16593,6 +16839,12 @@ function openAdminApplyModal() {
         function normalizeLobbyMode(mode, d = new Date()) {
             const clean = String(mode || "").trim().toLowerCase();
             if (clean === "kids") return "kids";
+            if (clean === "silvester_kids" || clean === "silvester-kids" || clean === "newyear_kids" || clean === "newyear-kids" || clean === "nye_kids" || clean === "nye-kids") {
+                return (typeof isSilvesterSeason === "function" && isSilvesterSeason(d)) ? "silvester_kids" : "kids";
+            }
+            if (clean === "silvester_adult" || clean === "silvester-adult" || clean === "newyear_adult" || clean === "newyear-adult" || clean === "nye_adult" || clean === "nye-adult") {
+                return (typeof isSilvesterSeason === "function" && isSilvesterSeason(d)) ? "silvester_adult" : "adult";
+            }
             if (clean === "xmas_adult" || clean === "xmas-adult" || clean === "christmas_adult" || clean === "christmas-adult") {
                 return isXmasAdultSeason(d) ? "xmas_adult" : "adult";
             }
@@ -16604,13 +16856,21 @@ function openAdminApplyModal() {
             lobbyMode = normalizeLobbyMode(localStorage.getItem(LOBBY_MODE_STORAGE_KEY) || "adult");
         } catch (_) {}
         function isKidsMode() {
-            return lobbyMode === "kids";
+            return lobbyMode === "kids" || (lobbyMode === "silvester_kids" && typeof isSilvesterSeason === "function" && isSilvesterSeason());
+        }
+        function isSilvesterKidsMode() {
+            return lobbyMode === "silvester_kids" && typeof isSilvesterSeason === "function" && isSilvesterSeason();
+        }
+        function isSilvesterAdultMode() {
+            return lobbyMode === "silvester_adult" && typeof isSilvesterSeason === "function" && isSilvesterSeason();
         }
         function isXmasAdultMode() {
             return lobbyMode === "xmas_adult" && isXmasAdultSeason();
         }
         window.isXmasAdultSeason = isXmasAdultSeason;
         window.isKidsMode = isKidsMode;
+        window.isSilvesterKidsMode = isSilvesterKidsMode;
+        window.isSilvesterAdultMode = isSilvesterAdultMode;
         window.isXmasAdultMode = isXmasAdultMode;
 
         // ==============================================================================
@@ -17278,42 +17538,50 @@ function openAdminApplyModal() {
         function applyLobbyModeUI() {
             const t = translations[currentLang] || translations.de;
             const xmasSeasonActive = isXmasAdultSeason();
+            const silvSeasonActive = (typeof isSilvesterSeason === "function") && isSilvesterSeason();
             lobbyMode = normalizeLobbyMode(lobbyMode);
-            const xmasOptStore = window.__wopXmasAdultOpts || (window.__wopXmasAdultOpts = {});
-            ["ui-mode-opt-xmas-adult", "ui-offline-submode-xmas-adult", "ui-wait-mode-opt-xmas-adult"].forEach(id => {
-                let entry = xmasOptStore[id];
-                const domOpt = document.getElementById(id);
-                if (domOpt && !entry) {
-                    entry = {
-                        option: domOpt,
-                        parent: domOpt.parentNode,
-                        nextSibling: domOpt.nextSibling
-                    };
-                    xmasOptStore[id] = entry;
-                }
-                if (!entry || !entry.option) return;
-                if (t.modeOptXmasAdult) {
-                    entry.option.innerText = t.modeOptXmasAdult;
-                }
-                if (xmasSeasonActive) {
-                    entry.option.hidden = false;
-                    entry.option.disabled = false;
-                    if (!entry.option.parentNode && entry.parent) {
-                        const refNode = entry.nextSibling && entry.nextSibling.parentNode === entry.parent
-                            ? entry.nextSibling
-                            : null;
-                        entry.parent.insertBefore(entry.option, refNode);
+            const syncSeasonalOpts = (storeKey, ids, labelText, active) => {
+                const store = window[storeKey] || (window[storeKey] = {});
+                ids.forEach(id => {
+                    let entry = store[id];
+                    const domOpt = document.getElementById(id);
+                    if (domOpt && !entry) {
+                        entry = {
+                            option: domOpt,
+                            parent: domOpt.parentNode,
+                            nextSibling: domOpt.nextSibling
+                        };
+                        store[id] = entry;
                     }
-                } else {
-                    entry.option.hidden = true;
-                    entry.option.disabled = true;
-                    if (entry.option.parentNode) {
-                        entry.option.parentNode.removeChild(entry.option);
+                    if (!entry || !entry.option) return;
+                    if (labelText) entry.option.innerText = labelText;
+                    if (active) {
+                        entry.option.hidden = false;
+                        entry.option.disabled = false;
+                        if (!entry.option.parentNode && entry.parent) {
+                            const refNode = entry.nextSibling && entry.nextSibling.parentNode === entry.parent
+                                ? entry.nextSibling
+                                : null;
+                            entry.parent.insertBefore(entry.option, refNode);
+                        }
+                    } else {
+                        entry.option.hidden = true;
+                        entry.option.disabled = true;
+                        if (entry.option.parentNode) {
+                            entry.option.parentNode.removeChild(entry.option);
+                        }
                     }
-                }
-            });
+                });
+            };
+            syncSeasonalOpts("__wopXmasAdultOpts", ["ui-mode-opt-xmas-adult", "ui-offline-submode-xmas-adult", "ui-wait-mode-opt-xmas-adult"], t.modeOptXmasAdult, xmasSeasonActive);
+            syncSeasonalOpts("__wopSilvAdultOpts", ["ui-mode-opt-silvester-adult", "ui-offline-submode-silvester-adult", "ui-wait-mode-opt-silvester-adult"], t.modeOptSilvesterAdult, silvSeasonActive);
+            syncSeasonalOpts("__wopSilvKidsOpts", ["ui-mode-opt-silvester-kids", "ui-offline-submode-silvester-kids", "ui-wait-mode-opt-silvester-kids"], t.modeOptSilvesterKids, silvSeasonActive);
+
             const kids = isKidsMode();
+            const silvKids = isSilvesterKidsMode();
+            const silvAdult = isSilvesterAdultMode();
             const xmasAdult = isXmasAdultMode();
+            const isSpecialMode = kids || xmasAdult || silvAdult;
             const offlineModeSelected = !!isSetupOfflineSelected;
 
             const setupSelect = document.getElementById("lobby-mode-select");
@@ -17327,16 +17595,24 @@ function openAdminApplyModal() {
             if (offlineBox) offlineBox.classList.toggle("hidden", !offlineModeSelected);
             const onlineActions = document.getElementById("online-setup-actions");
             if (onlineActions) onlineActions.classList.toggle("hidden", offlineModeSelected);
-            const modeSetupBox = document.getElementById("lobby-mode-setup-box");
-            if (modeSetupBox) modeSetupBox.classList.toggle("lobby-mode-box--xmas-adult", xmasAdult);
-            const modeWaitBox = document.getElementById("lobby-mode-wait-box");
-            if (modeWaitBox) modeWaitBox.classList.toggle("lobby-mode-box--xmas-adult", xmasAdult);
+            [document.getElementById("lobby-mode-setup-box"), document.getElementById("lobby-mode-wait-box")].forEach(box => {
+                if (!box) return;
+                box.classList.toggle("lobby-mode-box--xmas-adult", xmasAdult);
+                box.classList.toggle("lobby-mode-box--silvester-adult", silvAdult);
+                box.classList.toggle("lobby-mode-box--silvester-kids", silvKids);
+            });
 
             const setupHint = document.getElementById("ui-lobby-mode-hint");
             if (setupHint) {
                 setupHint.innerText = offlineModeSelected
                     ? (t.modeHintOffline || "")
-                    : (kids ? (t.modeHintKids || "") : (xmasAdult ? (t.modeHintXmasAdult || "") : (t.modeHintAdult || "")));
+                    : (silvKids
+                        ? (t.modeHintSilvesterKids || t.modeHintKids || "")
+                        : (kids
+                            ? (t.modeHintKids || "")
+                            : (silvAdult
+                                ? (t.modeHintSilvesterAdult || t.modeHintAdult || "")
+                                : (xmasAdult ? (t.modeHintXmasAdult || "") : (t.modeHintAdult || "")))));
             }
 
             const waitSelect = document.getElementById("lobby-wait-mode-select");
@@ -17344,37 +17620,51 @@ function openAdminApplyModal() {
             const waitWrap = document.getElementById("lobby-wait-mode-wrap");
             if (waitWrap) waitWrap.classList.toggle("hidden", !(isHost && !gameStarted));
 
-            const badgeText = kids
-                ? (t.modeBadgeKids || "🧸 Kids Mode")
-                : (xmasAdult
-                    ? (t.modeBadgeXmasAdult || "🎄❤️ Christmas Special (18+)")
-                    : (t.modeBadgeAdult || "🎉 Party Mode (18+)"));
+            const badgeText = silvKids
+                ? (t.modeBadgeSilvesterKids || "🎆🧸 Silvester-Special (Kids & Familie)")
+                : (kids
+                    ? (t.modeBadgeKids || "🧸 Kids Mode")
+                    : (silvAdult
+                        ? (t.modeBadgeSilvesterAdult || "🎆🥂 Silvester-Special (18+)")
+                        : (xmasAdult
+                            ? (t.modeBadgeXmasAdult || "🎄❤️ Christmas Special (18+)")
+                            : (t.modeBadgeAdult || "🎉 Party Mode (18+)"))));
             const waitBadge = document.getElementById("lobby-mode-badge");
             if (waitBadge) {
                 waitBadge.innerText = badgeText;
-                waitBadge.classList.toggle("lobby-mode-badge--kids", kids);
+                waitBadge.classList.toggle("lobby-mode-badge--kids", kids && !silvKids);
+                waitBadge.classList.toggle("lobby-mode-badge--silvester-kids", silvKids);
+                waitBadge.classList.toggle("lobby-mode-badge--silvester-adult", silvAdult);
                 waitBadge.classList.toggle("lobby-mode-badge--xmas-adult", xmasAdult);
-                waitBadge.classList.toggle("lobby-mode-badge--adult", !kids && !xmasAdult);
+                waitBadge.classList.toggle("lobby-mode-badge--adult", !isSpecialMode);
             }
             ["wop-mode-badge", "wheel-mode-badge"].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 el.innerText = badgeText;
-                el.classList.toggle("lobby-mode-badge--kids", kids);
+                el.classList.toggle("lobby-mode-badge--kids", kids && !silvKids);
+                el.classList.toggle("lobby-mode-badge--silvester-kids", silvKids);
+                el.classList.toggle("lobby-mode-badge--silvester-adult", silvAdult);
                 el.classList.toggle("lobby-mode-badge--xmas-adult", xmasAdult);
-                el.classList.toggle("lobby-mode-badge--adult", !kids && !xmasAdult);
-                el.classList.toggle("hidden", !kids && !xmasAdult);
+                el.classList.toggle("lobby-mode-badge--adult", !isSpecialMode);
+                el.classList.toggle("hidden", !isSpecialMode);
             });
 
             const safetyHint = document.getElementById("creator-kids-safety-hint");
             if (safetyHint) {
                 safetyHint.classList.toggle("xmas-adult-safety-hint", xmasAdult);
-                if (kids && t.kidsSafetyHint) {
+                safetyHint.classList.toggle("silvester-kids-safety-hint", silvKids);
+                safetyHint.classList.toggle("silvester-adult-safety-hint", silvAdult);
+                if (silvKids && t.silvesterKidsSafetyHint) {
+                    safetyHint.innerText = t.silvesterKidsSafetyHint;
+                } else if (kids && t.kidsSafetyHint) {
                     safetyHint.innerText = t.kidsSafetyHint;
+                } else if (silvAdult && t.silvesterAdultSafetyHint) {
+                    safetyHint.innerText = t.silvesterAdultSafetyHint;
                 } else if (xmasAdult && t.xmasAdultSafetyHint) {
                     safetyHint.innerText = t.xmasAdultSafetyHint;
                 }
-                safetyHint.classList.toggle("hidden", !kids && !xmasAdult);
+                safetyHint.classList.toggle("hidden", !isSpecialMode);
             }
             const ideaBtn = document.getElementById("ui-task-idea-btn");
             if (ideaBtn) ideaBtn.classList.toggle("hidden", xmasAdult);
@@ -17412,12 +17702,24 @@ function openAdminApplyModal() {
             const leakBtn = document.getElementById("ui-leak-btn");
             if (leakBtn) leakBtn.innerText = kids && t.kidsLeakBtn ? t.kidsLeakBtn : t.leakBtn;
 
-            if (kids) {
+            if (silvKids) {
+                document.title = currentLang === "de"
+                    ? "Wahrheit oder Pflicht – Silvester-Special Kids & Familie 🎆🧸"
+                    : currentLang === "nl"
+                    ? "Waarheid of Opdracht – Oud & Nieuw Kids & Familie 🎆🧸"
+                    : "Truth or Dare – New Year's Special Kids & Family 🎆🧸";
+            } else if (kids) {
                 document.title = currentLang === "de"
                     ? "Wahrheit oder Pflicht – Kinder & Familie"
                     : currentLang === "nl"
                     ? "Waarheid of Opdracht – Kinderen & Familie"
                     : "Truth or Dare – Kids & Family";
+            } else if (silvAdult) {
+                document.title = currentLang === "de"
+                    ? "Wahrheit oder Pflicht – Silvester-Special 18+ 🎆🥂"
+                    : currentLang === "nl"
+                    ? "Waarheid of Opdracht – Oud & Nieuw-special 18+ 🎆🥂"
+                    : "Truth or Dare – New Year's Special 18+ 🎆🥂";
             } else if (xmasAdult) {
                 document.title = currentLang === "de"
                     ? "Wahrheit oder Pflicht – Weihnachtsspecial 18+ 🎄❤️"
@@ -17471,22 +17773,37 @@ function openAdminApplyModal() {
 
         const _recentIdeaPicks = {
             kids: { truth: [], dare: [] },
+            silvester_kids: { truth: [], dare: [] },
+            silvester_adult: { truth: [], dare: [] },
             party: { truth: [], dare: [] }
         };
         function fillTaskIdea() {
             if (isXmasAdultMode()) return;
+            const silvKids = isSilvesterKidsMode();
+            const silvAdult = isSilvesterAdultMode();
             const kids = isKidsMode();
             const t = translations[currentLang] || translations.de;
             const isTruth = pendingChoice === "truth";
-            const modeKey = kids ? "kids" : "party";
+            const modeKey = silvKids ? "silvester_kids" : (kids ? "kids" : (silvAdult ? "silvester_adult" : "party"));
             const bucketKey = isTruth ? "truth" : "dare";
-            const pool = kids
-                ? (isTruth
+            let pool;
+            if (silvKids) {
+                const sPool = isTruth ? (t.silvesterKidsTruthIdeas || translations.de.silvesterKidsTruthIdeas || []) : (t.silvesterKidsDareIdeas || translations.de.silvesterKidsDareIdeas || []);
+                const basePool = isTruth ? (t.kidsTruthIdeas || translations.de.kidsTruthIdeas || []) : (t.kidsDareIdeas || translations.de.kidsDareIdeas || []);
+                pool = sPool.length ? sPool.concat(basePool) : basePool;
+            } else if (silvAdult) {
+                const sPool = isTruth ? (t.silvesterAdultTruthIdeas || translations.de.silvesterAdultTruthIdeas || []) : (t.silvesterAdultDareIdeas || translations.de.silvesterAdultDareIdeas || []);
+                const basePool = isTruth ? (t.partyTruthIdeas || translations.de.partyTruthIdeas || []) : (t.partyDareIdeas || translations.de.partyDareIdeas || []);
+                pool = sPool.length ? sPool.concat(basePool) : basePool;
+            } else if (kids) {
+                pool = isTruth
                     ? (t.kidsTruthIdeas || translations.de.kidsTruthIdeas)
-                    : (t.kidsDareIdeas || translations.de.kidsDareIdeas))
-                : (isTruth
+                    : (t.kidsDareIdeas || translations.de.kidsDareIdeas);
+            } else {
+                pool = isTruth
                     ? (t.partyTruthIdeas || translations.de.partyTruthIdeas)
-                    : (t.partyDareIdeas || translations.de.partyDareIdeas));
+                    : (t.partyDareIdeas || translations.de.partyDareIdeas);
+            }
             if (!Array.isArray(pool) || !pool.length) return;
             const inp = document.getElementById("custom-task-input");
             if (!inp) return;
@@ -19031,9 +19348,13 @@ function openAdminApplyModal() {
                     body: JSON.stringify({
                         email: recordedEmail,
                         elapsedSeconds: elapsed,
-                        mode: (typeof isKidsMode === "function" && isKidsMode())
-                            ? "kids"
-                            : ((typeof isXmasAdultMode === "function" && isXmasAdultMode()) ? "xmas_adult" : "party")
+                        mode: (typeof isSilvesterKidsMode === "function" && isSilvesterKidsMode())
+                            ? "silvester_kids"
+                            : ((typeof isKidsMode === "function" && isKidsMode())
+                                ? "kids"
+                                : ((typeof isSilvesterAdultMode === "function" && isSilvesterAdultMode())
+                                    ? "silvester_adult"
+                                    : ((typeof isXmasAdultMode === "function" && isXmasAdultMode()) ? "xmas_adult" : "party")))
                     })
                 });
                 const data = await res.json().catch(() => ({}));
@@ -21244,7 +21565,29 @@ function resetSessionStats() {
         function getActiveWheelSectors() {
             const t = translations[currentLang] || translations.de;
             const kids = isKidsMode();
+            const silvKids = isSilvesterKidsMode();
+            const silvAdult = isSilvesterAdultMode();
             const xmasAdult = isXmasAdultMode();
+            if (silvAdult) {
+                const special = Array.isArray(t.silvesterAdultWheelSectors)
+                    ? t.silvesterAdultWheelSectors.slice()
+                    : (translations.de.silvesterAdultWheelSectors || []).slice();
+                const silvBase = Array.isArray(t.silvesterWheelSectors)
+                    ? t.silvesterWheelSectors.slice()
+                    : (translations.de.silvesterWheelSectors || []).slice();
+                const combined = special.concat(silvBase);
+                if (combined.length > 0) return combined;
+            }
+            if (silvKids) {
+                const silvKidsBase = Array.isArray(t.kidsSilvesterWheelSectors)
+                    ? t.kidsSilvesterWheelSectors.slice()
+                    : (translations.de.kidsSilvesterWheelSectors || []).slice();
+                const kidsBase = Array.isArray(t.kidsWheelSectors)
+                    ? t.kidsWheelSectors.slice()
+                    : (translations.de.kidsWheelSectors || []).slice();
+                const combined = silvKidsBase.concat(kidsBase);
+                if (combined.length > 0) return combined;
+            }
             if (xmasAdult) {
                 const special = Array.isArray(t.xmasAdultWheelSectors)
                     ? t.xmasAdultWheelSectors.slice()
@@ -21263,7 +21606,7 @@ function resetSessionStats() {
                 const x = kids ? t.kidsXmasWheelSectors : t.xmasWheelSectors;
                 if (Array.isArray(x) && x.length > 0) return base.concat(x);
             }
-            // Silvester-Sektoren zusätzlich 29.12.2026–01.01.2027 (ab 02.01.2027 wieder normal)
+            // Silvester-Sektoren zusätzlich 29.12.–01.01. (ab 02.01. wieder normal)
             if (typeof isSilvesterSeason === "function" && isSilvesterSeason()) {
                 const s = kids ? t.kidsSilvesterWheelSectors : t.silvesterWheelSectors;
                 if (Array.isArray(s) && s.length > 0) return base.concat(s);
@@ -21276,12 +21619,22 @@ function resetSessionStats() {
             if (!clean) return -1;
             const langs = ["de", "en", "nl"];
             const kids = isKidsMode();
+            const silvKids = isSilvesterKidsMode();
+            const silvAdult = isSilvesterAdultMode();
             const xmasAdult = isXmasAdultMode();
             for (const l of langs) {
                 const lt = translations[l];
                 if (!lt) continue;
                 let pool;
-                if (xmasAdult) {
+                if (silvAdult) {
+                    const special = Array.isArray(lt.silvesterAdultWheelSectors) ? lt.silvesterAdultWheelSectors.slice() : [];
+                    const silvBase = Array.isArray(lt.silvesterWheelSectors) ? lt.silvesterWheelSectors.slice() : [];
+                    pool = special.concat(silvBase);
+                } else if (silvKids) {
+                    const silvKidsBase = Array.isArray(lt.kidsSilvesterWheelSectors) ? lt.kidsSilvesterWheelSectors.slice() : [];
+                    const kidsBase = Array.isArray(lt.kidsWheelSectors) ? lt.kidsWheelSectors.slice() : [];
+                    pool = silvKidsBase.concat(kidsBase);
+                } else if (xmasAdult) {
                     const special = Array.isArray(lt.xmasAdultWheelSectors) ? lt.xmasAdultWheelSectors.slice() : [];
                     const xmasBase = Array.isArray(lt.xmasWheelSectors) ? lt.xmasWheelSectors.slice() : [];
                     pool = special.concat(xmasBase);
@@ -21338,7 +21691,7 @@ function resetSessionStats() {
             if (!Array.isArray(recentWheelSectors)) recentWheelSectors = [];
             recentWheelSectors = recentWheelSectors.filter(n => Number.isInteger(n) && n >= 0 && n < totalLen && n !== idx);
             recentWheelSectors.push(idx);
-            const modeKey = isKidsMode() ? "kids" : (isXmasAdultMode() ? "xmas_adult" : "party");
+            const modeKey = isSilvesterKidsMode() ? "silvester_kids" : (isKidsMode() ? "kids" : (isSilvesterAdultMode() ? "silvester_adult" : (isXmasAdultMode() ? "xmas_adult" : "party")));
             try {
                 const raw = localStorage.getItem(WHEEL_RECENT_LS_KEY);
                 const parsed = (raw && typeof JSON.parse(raw) === "object") ? JSON.parse(raw) : {};
@@ -21354,7 +21707,7 @@ function resetSessionStats() {
         function pickNextWheelSectorIndex(sectors) {
             const total = Array.isArray(sectors) ? sectors.length : 0;
             if (total <= 1) return 0;
-            const modeKey = isKidsMode() ? "kids" : (isXmasAdultMode() ? "xmas_adult" : "party");
+            const modeKey = isSilvesterKidsMode() ? "silvester_kids" : (isKidsMode() ? "kids" : (isSilvesterAdultMode() ? "silvester_adult" : (isXmasAdultMode() ? "xmas_adult" : "party")));
             const usedInLobby = new Set(
                 (Array.isArray(recentWheelSectors) ? recentWheelSectors : [])
                     .filter(n => Number.isInteger(n) && n >= 0 && n < total)

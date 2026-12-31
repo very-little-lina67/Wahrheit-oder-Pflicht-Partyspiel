@@ -9,7 +9,13 @@ import {
     isHeiligabendSpecial,
     getHeiligabendBadgeId,
     isSilvesterSeason,
-    isSilvesterFireworksDay
+    isSilvesterFireworksDay,
+    normalizeLobbyMode,
+    isLobbyKidsMode,
+    isLobbySilvesterKidsMode,
+    isLobbySilvesterAdultMode,
+    evaluateLobbyDataPolicy,
+    sanitizeLobbyStateForPolicy
 } from '../lib/lobby-policy.mjs';
 
 test('getAdventSundaysForYear computes exact 4 Advent Sundays for multiple years', () => {
@@ -68,4 +74,38 @@ test('Silvester season and Fireworks background activate from Dec 29 through Jan
         assert.equal(isSilvesterFireworksDay(`${yr + 1}-01-01`), true);
         assert.equal(isSilvesterFireworksDay(`${yr + 1}-01-02`), false);
     }
+});
+
+test('Silvester Special Kids & Family and Adults 18+ modes follow seasonal window and enforce kids safety policy', () => {
+    assert.equal(normalizeLobbyMode('silvester_kids', '2026-12-28'), 'kids');
+    assert.equal(normalizeLobbyMode('silvester_kids', '2026-12-31'), 'silvester_kids');
+    assert.equal(normalizeLobbyMode('silvester_kids', '2027-01-01'), 'silvester_kids');
+    assert.equal(normalizeLobbyMode('silvester_kids', '2027-01-02'), 'kids');
+
+    assert.equal(normalizeLobbyMode('silvester_adult', '2026-12-28'), 'adult');
+    assert.equal(normalizeLobbyMode('silvester_adult', '2026-12-31'), 'silvester_adult');
+    assert.equal(normalizeLobbyMode('silvester_adult', '2027-01-01'), 'silvester_adult');
+    assert.equal(normalizeLobbyMode('silvester_adult', '2027-01-02'), 'adult');
+
+    const kidsLobby = { settings: { lobbyMode: 'silvester_kids' }, state: { started: false } };
+    assert.equal(isLobbyKidsMode(kidsLobby), true);
+    assert.equal(isLobbySilvesterKidsMode(kidsLobby), true);
+    assert.equal(isLobbySilvesterAdultMode(kidsLobby), false);
+
+    // Alcohol & 18+ terms must be blocked in silvester_kids
+    const blockedRes = evaluateLobbyDataPolicy(kidsLobby, { type: 'SHOW_TASK', taskText: 'Trinke einen Vodka Shot!' });
+    assert.equal(blockedRes.allowed, false);
+    assert.equal(blockedRes.reason, 'kids_mode');
+
+    // Status sliders must be zeroed for horny & alcohol
+    const sanitized = sanitizeLobbyStateForPolicy(kidsLobby, {
+        playerStatuses: { Alex: { bladder: 40, thirst: 20, horny: 80, alcohol: 60 } }
+    });
+    assert.equal(sanitized.playerStatuses.Alex.horny, 0);
+    assert.equal(sanitized.playerStatuses.Alex.alcohol, 0);
+
+    const adultLobby = { settings: { lobbyMode: 'silvester_adult' }, state: { started: false } };
+    assert.equal(isLobbyKidsMode(adultLobby), false);
+    assert.equal(isLobbySilvesterAdultMode(adultLobby), true);
+    assert.equal(isLobbySilvesterKidsMode(adultLobby), false);
 });

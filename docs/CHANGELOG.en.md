@@ -1,6 +1,20 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.52] - 2026-12-31
+
+### New Features & Improvements
+- **New Year's Special Modes for Kids & Family and Adults 18+ (`lib/lobby-policy.mjs`, `server.js`, `database.js`, `index.html`, `css/style.css`, `js/app.js`, `tests/seasonal.test.mjs`):**
+  - **🎆🧸 New Year's Special (Kids & Family · Dec 29–Jan 1):** 100% family-friendly and alcohol-free with server-enforced kids safety policy, live translator, dedicated New Year's prompt ideas (DE/EN/NL), and the kids countdown wheel.
+  - **🎆🥂 New Year's Special (Adults Only 18+ · Dec 29–Jan 1):** Bold, festive New Year's truths, party dares (DE/EN/NL), and an expanded 18+ fireworks wheel.
+  - Both modes appear automatically every year from **Dec 29 through Jan 1** in online lobbies, Offline Mode (Pass & Play), and the host waiting room, cleanly falling back on **Jan 2**; complete with festive badges, live mode stats, and tests.
+
+### Misc
+- Version **2.1.52** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.52`; SW **`wop-party-v131`**.
+
+---
+
+
 ## [2.1.51] - 2026-12-30
 
 ### Improvements & Changes

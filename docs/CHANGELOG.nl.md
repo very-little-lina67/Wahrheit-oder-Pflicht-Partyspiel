@@ -5,6 +5,20 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.52] - 2026-12-31
+
+### Nieuwe functies & Verbeteringen
+- **Oud & Nieuw-special modus voor Kids & Familie en Volwassenen 18+ (`lib/lobby-policy.mjs`, `server.js`, `database.js`, `index.html`, `css/style.css`, `js/app.js`, `tests/seasonal.test.mjs`):**
+  - **🎆🧸 Oud & Nieuw-special (Kids & Familie · 29 dec–1 jan):** 100% kindvriendelijk en alcoholvrij met server-side kindveiligheidsfilter, live-vertaler, eigen nieuwjaarsideeën (DE/EN/NL) en het kinder-aftelrad.
+  - **🎆🥂 Oud & Nieuw-special (alleen volwassenen 18+ · 29 dec–1 jan):** Pittige, feestelijke nieuwjaarsvragen en feestopdrachten (DE/EN/NL) plus een uitgebreid 18+-vuurwerkrad.
+  - Beide modi zijn elk jaar automatisch beschikbaar van **29 dec t/m 1 jan** in online lobby's, Offline Modus (Pass & Play) en de host-wachtruimte, en vallen op **2 jan** netjes terug op de normale modus; incl. feestelijke badges, livestatistieken en tests.
+
+### Overig
+- Versie **2.1.52** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.52`; SW **`wop-party-v131`**.
+
+---
+
+
 ## [2.1.51] - 2026-12-30
 
 ### Verbeteringen & Wijzigingen

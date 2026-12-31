@@ -996,6 +996,8 @@ function computeLiveLobbySnapshot() {
     let activePartyCount = 0;
     let activeKidsCount = 0;
     let activeXmasAdultCount = 0;
+    let activeSilvesterKidsCount = 0;
+    let activeSilvesterAdultCount = 0;
     let latestLobbyActivityMs = 0;
     const lobbyPlayerKeys = new Set();
     const activeGamePlayerKeys = new Set();
@@ -1007,6 +1009,8 @@ function computeLiveLobbySnapshot() {
         if (started) activeGameLobbiesCount += 1;
         const mode = getLobbyMode(lobby);
         if (mode === 'kids') activeKidsCount += 1;
+        else if (mode === 'silvester_kids') activeSilvesterKidsCount += 1;
+        else if (mode === 'silvester_adult') activeSilvesterAdultCount += 1;
         else if (mode === 'xmas_adult') activeXmasAdultCount += 1;
         else activePartyCount += 1;
         const upd = Number(lobby.updatedAt) || 0;
@@ -1052,7 +1056,13 @@ function computeLiveLobbySnapshot() {
         onlineSockets: connectedSocketsCount,
         activeLobbies: activeLobbiesCount,
         activeGames: activeGameLobbiesCount,
-        activeModeCounts: { party: activePartyCount, kids: activeKidsCount, xmas_adult: activeXmasAdultCount },
+        activeModeCounts: {
+            party: activePartyCount,
+            kids: activeKidsCount,
+            xmas_adult: activeXmasAdultCount,
+            silvester_kids: activeSilvesterKidsCount,
+            silvester_adult: activeSilvesterAdultCount
+        },
         latestActivityAtMs: latestLobbyActivityMs > 0 ? latestLobbyActivityMs : null,
         updatedAt: Date.now()
     };
@@ -1075,17 +1085,21 @@ function formatGlobalAveragesPayload(snapshot) {
     const dbLastMs = Number(snapshot.lastUserActivityAtMs) || 0;
     const liveLastMs = Number(live.latestActivityAtMs) || 0;
     const lastActivityAtMs = Math.max(dbLastMs, liveLastMs) || null;
-    const dbTodayMode = snapshot.todayModeStats || { dayKey: snapshot.dayKey, party: 0, kids: 0, xmas_adult: 0 };
+    const dbTodayMode = snapshot.todayModeStats || { dayKey: snapshot.dayKey, party: 0, kids: 0, xmas_adult: 0, silvester_kids: 0, silvester_adult: 0 };
     const partyToday = Math.max(Number(dbTodayMode.party) || 0, Number(live.activeModeCounts?.party) || 0);
     const kidsToday = Math.max(Number(dbTodayMode.kids) || 0, Number(live.activeModeCounts?.kids) || 0);
     const xmasAdultToday = Math.max(Number(dbTodayMode.xmas_adult) || 0, Number(live.activeModeCounts?.xmas_adult) || 0);
+    const silvesterKidsToday = Math.max(Number(dbTodayMode.silvester_kids) || 0, Number(live.activeModeCounts?.silvester_kids) || 0);
+    const silvesterAdultToday = Math.max(Number(dbTodayMode.silvester_adult) || 0, Number(live.activeModeCounts?.silvester_adult) || 0);
     let popularModeToday = null;
     const modeEntries = [
         ['party', partyToday],
         ['kids', kidsToday],
-        ['xmas_adult', xmasAdultToday]
+        ['xmas_adult', xmasAdultToday],
+        ['silvester_kids', silvesterKidsToday],
+        ['silvester_adult', silvesterAdultToday]
     ];
-    const maxCount = Math.max(partyToday, kidsToday, xmasAdultToday);
+    const maxCount = Math.max(partyToday, kidsToday, xmasAdultToday, silvesterKidsToday, silvesterAdultToday);
     if (maxCount > 0) {
         const winners = modeEntries.filter(([, count]) => count === maxCount);
         popularModeToday = winners.length === 1 ? winners[0][0] : 'tie';
@@ -1108,6 +1122,8 @@ function formatGlobalAveragesPayload(snapshot) {
             party: partyToday,
             kids: kidsToday,
             xmas_adult: xmasAdultToday,
+            silvester_kids: silvesterKidsToday,
+            silvester_adult: silvesterAdultToday,
             popularMode: popularModeToday
         },
         trends: snapshot.trends || null,
@@ -1152,7 +1168,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.51',
+        version: '2.1.52',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -2232,10 +2248,11 @@ app.post('/api/user/record-playtime', requireAuth, async (req, res) => {
             const status = result.error === 'not_found' ? 404 : 400;
             return res.status(status).json({ error: result.error || 'Speichern fehlgeschlagen.' });
         }
-        if (body && (body.mode === 'kids' || body.mode === 'party' || body.mode === 'xmas_adult')) {
-            const normalizedUsageMode = body.mode === 'kids'
-                ? 'kids'
-                : (normalizeLobbyMode(body.mode) === 'xmas_adult' ? 'xmas_adult' : 'party');
+        if (body && (body.mode === 'kids' || body.mode === 'party' || body.mode === 'xmas_adult' || body.mode === 'silvester_kids' || body.mode === 'silvester_adult')) {
+            const norm = normalizeLobbyMode(body.mode);
+            const normalizedUsageMode = (norm === 'kids' || norm === 'xmas_adult' || norm === 'silvester_kids' || norm === 'silvester_adult')
+                ? norm
+                : 'party';
             await recordDailyModeUsage(normalizedUsageMode).catch(() => {});
         }
         broadcastGlobalAveragesUpdate();
