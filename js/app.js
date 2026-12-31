@@ -908,7 +908,11 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🍻 [TRINKEN] Geburtstag-Monat-Toast", desc: "TRINKEN: Alle, die in der ersten Jahreshälfte (Jan–Jun) Geburtstag haben, trinken 2 Schlucke – danach alle aus der zweiten Hälfte (Jul–Dez)!" },
                     { title: "🤫 1 Runde ohne „Ich“ & „Ja“", desc: "Für die nächste ganze Runde darf niemand die Wörter „Ich“ oder „Ja“ sagen (auch nicht im Chat!) – wer erwischt wird, nimmt 1 Schluck (TRINKEN)." },
                     { title: "🎲 Schnell-Abstimmung: Wer am ehesten…", desc: "Der Rad-Dreher fragt „Wer würde am ehesten verschlafen?“ (oder eine eigene Frage) – bei 3 zeigen alle auf eine Person. Die gewählte Person trinkt 2 Schlucke (TRINKEN)!" },
-                    { title: "💧 [TRINKEN] Eiswürfel- oder Frischwasser-Boost", desc: "TRINKEN: Alle nehmen 2 große Schlucke Wasser oder ihr Getränk mit beiden Händen gleichzeitig am Glas wie ein Königskelch!" }
+                    { title: "💧 [TRINKEN] Eiswürfel- oder Frischwasser-Boost", desc: "TRINKEN: Alle nehmen 2 große Schlucke Wasser oder ihr Getränk mit beiden Händen gleichzeitig am Glas wie ein Königskelch!" },
+                    { title: "⚡ 5-Sekunden-Kategorie-Blitz", desc: "Der Rad-Dreher nennt ein Thema (z. B. Getränke, Städte, Filme) – reihum muss jeder in 3 Sek. einen Begriff nennen. Wer stockt: 2 Schlucke (TRINKEN)!" },
+                    { title: "🔄 Reverser-Regel!", desc: "Die Spielrichtung dreht sich ab sofort gefühlt um: Dein linker Nachbar sucht dir beim nächsten Mal deine Aufgabe aus!" },
+                    { title: "🎤 Movie-Trailer-Stimme 10 Sek.", desc: "Sprich bis zu deinem nächsten Zug mit tiefer Kinotrailer-Stimme („In einer Welt voller Drinks…“). Aus der Rolle fallen: 1 Schluck!" },
+                    { title: "🏆 Doppel-Einsatz-Risiko", desc: "Du darfst sofort 1 Person herausfordern: 10 Sek. nicht blinzeln. Der Verlierer trinkt 2 Schlucke – der Sieger verteilt 1 extra Schluck!" }
                 ],
                 xmasWheelSectors: [
                     { title: "🎄 [TRINKEN] Glühwein-Schluck", desc: "TRINKEN: Alle nehmen einen großen Schluck – wer keinen Glühwein hat, nimmt sein eigenes Getränk." },
@@ -928,7 +932,11 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🍻 [TRINKEN] Doppel-Glühwein", desc: "TRINKEN: Jeder vergibt 2 Schlucke an eine andere Person – die muss trinken." },
                     { title: "💧 [TRINKEN] Weihnachts-Wasser-Ersatz", desc: "TRINKEN: Wer kein alkoholisches Getränk hat, trinkt ein Glas Wasser auf Ex." },
                     { title: "⏱️ 12 Kniebeugen (Advent)", desc: "Alle machen sofort 12 Kniebeugen (wie die 12 Tage Weihnachten)." },
-                    { title: "🦵 Einbein-Engel 15 Sek.", desc: "15 Sekunden auf einem Bein stehen (Engel-Pose). Gleichgewicht verloren: 1 Schluck (TRINKEN)." }
+                    { title: "🦵 Einbein-Engel 15 Sek.", desc: "15 Sekunden auf einem Bein stehen (Engel-Pose). Gleichgewicht verloren: 1 Schluck (TRINKEN)." },
+                    { title: "🎶 Weihnachtslied-Summ-Duell", desc: "Summe 10 Sek. lang ein Weihnachtslied ohne Text – wer es zuerst errät, darf 1 Schluck verteilen (TRINKEN)!" },
+                    { title: "🎅 Santa-Geheimnis-Abstimmung", desc: "Bei 3 zeigen alle auf die Person, die am ehesten auf der unartigen Liste steht. Der Gewählte nimmt 2 Schlucke (TRINKEN)!" },
+                    { title: "⛄ Frost-Statue 15 Sek.", desc: "Friere 15 Sek. in einer lustigen Schneemann-Pose ein – wer zuerst lacht oder wackelt, trinkt 1 Schluck!" },
+                    { title: "🎁 Blitz-Wichtel-Kompliment", desc: "Gib zwei Mitspielern in je max. 3 Worten ein festliches Kompliment – sonst 1 Schluck (TRINKEN)!" }
                 ],
                 silvesterWheelSectors: [
                     { title: "🥂 [TRINKEN] Silvester-Anstoßen", desc: "TRINKEN: Alle stoßen gemeinsam auf das neue Jahr an und nehmen einen großen Schluck!" },
@@ -942,19 +950,29 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🎊 Glücksbringer-Tausch", desc: "Alle tauschen die Sitzplätze oder drehen sich einmal im Kreis. Langsamster: 1 Schluck (TRINKEN)." },
                     { title: "🧨 Raketen-Start 15 Sek.", desc: "Alle gehen in die Hocke und springen nach 5 Sekunden wie eine Rakete hoch. Spätzünder: 1 Schluck." },
                     { title: "🍸 [TRINKEN] Silvester-Drink (schwache Hand)", desc: "TRINKEN: Alle nehmen in dieser Runde ihren nächsten Schluck nur mit der schwächeren Hand." },
-                    { title: "🪩 Neujahrs-Pose 20 Sek.", desc: "Alle halten 20 Sekunden lang ihre beste Party-Pose eingefroren. Wer wackelt: 1 Schluck (TRINKEN)." }
+                    { title: "🪩 Neujahrs-Pose 20 Sek.", desc: "Alle halten 20 Sekunden lang ihre beste Party-Pose eingefroren. Wer wackelt: 1 Schluck (TRINKEN)." },
+                    { title: "🎆 Wunsch-Blitz 5 Sek.", desc: "Nenne in 5 Sekunden 3 Dinge, die im neuen Jahr unbedingt passieren sollen – wer hängt, trinkt 1 Schluck (TRINKEN)!" },
+                    { title: "🥂 [TRINKEN] Letzter-Klick-Check", desc: "TRINKEN: Die Person mit dem niedrigsten Durst-Regler nimmt 2 Schlucke, damit alle fit ins neue Jahr starten!" },
+                    { title: "🕺 Countdown-Beat 10 Sek.", desc: "Alle trommeln 10 Sek. lang einen fetzigen Party-Beat auf den Tisch oder die Knie – wer aus dem Takt kommt: 1 Schluck!" },
+                    { title: "🔥 Jahres-Highlight-Battle", desc: "Alle nennen ihr bestes Wort für das letzte Jahr – die Runde wählt die kreativste Antwort. Der Rest trinkt 1 Schluck!" }
                 ],
                 lobbyModeLabel: "🎭 Spielmodus / Altersgruppe:",
                 modeOptAdult: "🎉 Partymodus (Erwachsene 18+)",
                 modeOptXmasAdult: "🎄❤️ Weihnachtsspecial (nur Erwachsene 18+ · bis 28.12.)",
                 modeOptSilvesterAdult: "🎆🥂 Silvester-Special (nur Erwachsene 18+ · 29.12.–01.01.)",
                 modeOptSilvesterKids: "🎆🧸 Silvester-Special (Kids & Familie · 29.12.–01.01.)",
+                modeOptHalloween: "🎃 Halloween-Special (nur am 31.10.)",
+                modeOptValentine: "💘 Valentinstag-Special (nur am 14.02.)",
+                modeOptPartyWild: "🔥🥂 Party-Extrem (nur Erwachsene 18+)",
                 modeOptKids: "🧸 Kinder- & Familienmodus (ab 6 Jahren · ohne Alkohol & 18+)",
                 modeOptOffline: "📱 Offline-Modus (1 Gerät / Pass & Play)",
                 modeHintAdult: "Partymodus: Klassische Regeln für Erwachsene (18+, Party- & Flirt-Aufgaben).",
                 modeHintXmasAdult: "🎄❤️ Weihnachtsspecial (18+ · jedes Jahr bis 28.12.): Nur für Erwachsene! Eigene Fragen & Pflichten ohne Zufallsfragen – plus großes 18+-Weihnachts-Glücksrad.",
                 modeHintSilvesterAdult: "🎆🥂 Silvester-Special (18+ · jedes Jahr 29.12.–01.01.): Nur für Erwachsene! Partystarke Silvester-Fragen, Pflichten & großes 18+-Feuerwerks-Glücksrad.",
                 modeHintSilvesterKids: "🎆🧸 Silvester-Special (Kids & Familie · jedes Jahr 29.12.–01.01.): 100 % jugendfrei, ohne Alkohol & 18+ – mit eigenen Silvester-Ideen & Kinder-Countdown-Glücksrad!",
+                modeHintHalloween: "🎃 Halloween-Special (nur am 31.10.): Gruselig-witzige Fragen, Pflichten & ein eigenes Halloween-Glücksrad – jedes Jahr exklusiv an Halloween!",
+                modeHintValentine: "💘 Valentinstag-Special (nur am 14.02.): Romantische, charmante & verspielte Fragen, Pflichten & das Valentinstag-Glücksrad – jedes Jahr exklusiv am 14.02.!",
+                modeHintPartyWild: "🔥🥂 Party-Extrem (nur Erwachsene 18+ · ganzjährig): Eigene Fragen & Pflichten komplett ohne Zufalls-Ideen – plus eigenes 18+-Extrem-Glücksrad. Bitte trinkt verantwortungsbewusst & respektiert Grenzen!",
                 modeHintKids: "Kinder- & Familienmodus: 100 % jugendfrei, ohne Alkohol & ohne 18+-Inhalte – spannend für mehrere Geräte aus der Ferne & lokal (Pass & Play)!",
                 modeHintOffline: "Offline-Modus: Ohne Internet zusammen auf 1 Gerät spielen – wähle unten Partymodus, saisonale Specials oder Kindermodus.",
                 offlineSubmodeLabel: "🎭 Altersgruppe im Offline-Modus:",
@@ -965,6 +983,9 @@ appealTitle: "⚖️ Einspruch einlegen",
                 modeBadgeXmasAdult: "🎄❤️ Weihnachtsspecial (18+)",
                 modeBadgeSilvesterAdult: "🎆🥂 Silvester-Special (18+)",
                 modeBadgeSilvesterKids: "🎆🧸 Silvester-Special (Kids & Familie)",
+                modeBadgeHalloween: "🎃 Halloween-Special (31.10.)",
+                modeBadgeValentine: "💘 Valentinstag-Special (14.02.)",
+                modeBadgePartyWild: "🔥🥂 Party-Extrem (18+)",
                 modeBadgeKids: "🧸 Kinder- & Familienmodus (FSK 0)",
                 silvesterKidsTitle: "Wahrheit oder Pflicht – Silvester-Special Kids & Familie 🎆🧸",
                 silvesterKidsSubtitle: "Fröhlicher Jahreswechsel für Groß & Klein (29.12.–01.01.): ohne Alkohol & 18+, mit lustigen Silvester-Ideen und Countdown-Glücksrad!",
@@ -1032,7 +1053,142 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "💃 Party-Tanz-Check 15 Sek.", desc: "Zeige 15 Sekunden lang deinen besten Club-Move für die Silvester-Nacht. Kneifen: 3 Schlucke (TRINKEN)!" },
                     { title: "💦 5 Sek. „Sekt-Blasen-Alarm!“", desc: "5-Sekunden-Show: Press die Beine zusammen, schau panisch auf die Uhr und ruf: „Es sind noch 10 Sekunden bis Mitternacht – ich halt’s nicht mehr aus!“" },
                     { title: "🥂 [TRINKEN] Ehrlicher Blasen-Check", desc: "TRINKEN: Alle nehmen 2 große Schlucke und stellen ihren Blasen-Regler unter ⚙️ Status einstellen ehrlich +10 % höher!" },
-                    { title: "🎉 Glücksklee-Partnerwahl", desc: "Die Runde wählt eine Person, die sich in den nächsten 2 Runden mit ihrem Wunsch-Spieler bei jeder Aufgabe abklatscht oder anstößt!" }
+                    { title: "🎉 Glücksklee-Partnerwahl", desc: "Die Runde wählt eine Person, die sich in den nächsten 2 Runden mit ihrem Wunsch-Spieler bei jeder Aufgabe abklatscht oder anstößt!" },
+                    { title: "⚡ Wahrheits-Feuerwerk 3 Sek.", desc: "Der Rad-Dreher stellt 3 schnelle Entweder-oder-Fragen – du musst jede in 3 Sek. beantworten. Zögern: 2 Schlucke (TRINKEN)!" },
+                    { title: "🍾 [TRINKEN] Geheimnis-Auktion", desc: "TRINKEN: Wer dieses Jahr am spätesten ins Bett gegangen ist, darf 3 Schlucke an einen Mitspieler vergeben!" },
+                    { title: "🎭 Red-Carpet-Einlauf", desc: "Spiele 10 Sek. lang einen völlig übertriebenen VIP-Einlauf zur exklusivsten Silvester-Gala der Welt – sonst 2 Schlucke!" },
+                    { title: "🔥 Hot-Seat-Duell", desc: "Du darfst jedem Mitspieler eine blitzkurze Ja/Nein-Frage stellen – wer nicht sofort antwortet, trinkt 1 Schluck (TRINKEN)!" }
+                ],
+                halloweenTitle: "Wahrheit oder Pflicht – Halloween-Special 🎃👻",
+                halloweenSubtitle: "Exklusiv am 31.10.: schaurig-lustige Fragen, mutige Pflichten und das Halloween-Glücksrad!",
+                halloweenSafetyHint: "🎃 Halloween-Special (nur am 31.10.): Gruselig-lustige Aufgaben, eigene Ideen & das exklusive Halloween-Glücksrad!",
+                halloweenTruthIdeas: [
+                    "Was war dein bisher gruseligstes Erlebnis – echt oder im Film?",
+                    "An welchen Mythos oder Aberglauben (schwarze Katze, Spiegel...) glaubst du heimlich ein bisschen?",
+                    "Welches Halloween-Kostüm war dein allerbestes – und welches dein peinlichstes?",
+                    "Wie lange würdest du in einer echten Geistervilla allein durchhalten?",
+                    "Wer aus dieser Runde würde in einem Horrorfilm als Erster überleben?",
+                    "Was war die witzigste oder schlimmste Panne bei einem Halloween-Abend?",
+                    "Welcher Horror- oder Mystery-Film hat dich zuletzt wirklich erschreckt?",
+                    "Welches Monster oder welche Gruselfigur passt am ehesten zu deiner Morgenlaune?",
+                    "Hast du schon einmal jemanden aus Spaß so richtig erschreckt? Was ist passiert?",
+                    "Welche Süßigkeit darf an Halloween auf gar keinen Fall in deiner Schüssel fehlen?"
+                ],
+                halloweenDareIdeas: [
+                    "Sprich die nächste Runde lang mit einer dramatischen Vampir- oder Gruselstimme!",
+                    "Mach 10 Sekunden lang deine überzeugendste Zombie-Bewegung quer durch den Raum!",
+                    "Lache 5 Sekunden lang wie eine echte Märchen-Hexe oder ein Bösewicht!",
+                    "Schick deine 3 gruseligsten Emojis mit einer kurzen Schauer-Zeile in den Live-Chat!",
+                    "Erfinde in 10 Sekunden eine Mini-Geistergeschichte in genau zwei Sätzen!",
+                    "Friere 15 Sekunden lang als gruselige Statue im Licht ein – kein Blinzeln!",
+                    "Mach das unheimlichste Eulen- oder Wolfsgeheul nach, das du hinbekommst!",
+                    "Schleiche wie ein Geist einmal um deinen Platz herum, ohne ein Geräusch zu machen!",
+                    "Erzähle eine normale Sache (z. B. Zähneputzen), als wäre sie ein totaler Thriller!",
+                    "Gib jemandem in der Runde einen lustigen Monster-Spitznamen für die nächsten 2 Runden!"
+                ],
+                halloweenWheelSectors: [
+                    { title: "🎃 Kürbis-Grimasse 10 Sek.", desc: "Mach 10 Sekunden lang die lustigste oder gruseligste Kürbis-Fratze der Runde!" },
+                    { title: "👻 Geister-Echo", desc: "Wiederhole bis zur nächsten Runde jeden ersten Satzteil leise wie ein Echo-Geist." },
+                    { title: "🦇 Fledermaus-Tanz", desc: "Schlag 10 Sekunden lang dramatisch mit imaginären Fledermausflügeln und piepse leise!" },
+                    { title: "🍬 Süßes oder Saures!", desc: "Die Runde wählt: Entweder ein nettes Kompliment (Süßes) oder eine witzige Grimasse (Saures)!" },
+                    { title: "🕷️ Spinnen-Schock", desc: "Spiele 5 Sekunden lang so, als würde gerade eine riesige Plüschspinne über deinen Arm krabbeln." },
+                    { title: "🌙 Vollmond-Heulen", desc: "Stimme gemeinsam mit deinem linken Nachbarn ein kurzes, dramatisches Werwolf-Heulen an!" },
+                    { title: "🧙 Zauberspruch", desc: "Erfinde einen völlig neuen Zauberspruch und sag, was er bewirken würde!" },
+                    { title: "💀 Skelett-Freeze 15 Sek.", desc: "Alle frieren 15 Sekunden lang als Statue ein. Wer zuerst wackelt, ist als Nächstes dran!" },
+                    { title: "🕯️ Kerzenschein-Story", desc: "Erzähle in einem Satz die spannendste Grusel-Anfangszeile, die dir einfällt." },
+                    { title: "🧟 Zombie-Zeitlupe", desc: "Bewege deine Hände 10 Sekunden lang in super langsamer Zombie-Zeitlupe." },
+                    { title: "🦉 Nacht-Wächter", desc: "Beobachte die Runde 10 Sekunden lang mit riesigen Eulenaugen ohne zu blinzeln." },
+                    { title: "🎭 Kostüm-Idee", desc: "Nenne spontan das verrückteste Halloween-Kostüm für deinen rechten Nachbarn!" },
+                    { title: "🧪 Zaubertrank-Raten", desc: "Nenne 3 verrückte Zutaten für deinen ultimativen Hexen-Drink – die Runde gibt dir Punkte von 1 bis 10!" },
+                    { title: "🧛 Vampir-Lachen 5 Sek.", desc: "Lass dein dramatischstes „Muahahaha!“-Vampir-Lachen ertönen – wer zuerst losprustet, ist als Nächstes dran!" },
+                    { title: "🔦 Taschenlampen-Blick", desc: "Mach 5 Sekunden lang das gruseligste „Ich hab ein Geräusch gehört!“-Gesicht der ganzen Runde!" },
+                    { title: "🕸️ Geister-ABC-Blitz", desc: "Nenne in 5 Sekunden 3 gruselige Wörter mit dem Buchstaben „G“ (oder „S“)!" }
+                ],
+                valentineTitle: "Wahrheit oder Pflicht – Valentinstag-Special 💘🌹",
+                valentineSubtitle: "Exklusiv am 14.02.: charmante Fragen, süße Komplimente, herzerwärmende Pflichten & das Valentinstag-Glücksrad!",
+                valentineSafetyHint: "💘 Valentinstag-Special (nur am 14.02.): Liebevolle, charmante Aufgaben, eigene Ideen & das exklusive Valentinstag-Glücksrad!",
+                valentineTruthIdeas: [
+                    "Was war das schönste Kompliment, das du jemals bekommen hast?",
+                    "Welche kleine Geste im Alltag macht dir sofort ein Lächeln ins Gesicht?",
+                    "Was ist für dich die schönste Idee für ein rundum gelungenes Date?",
+                    "Welcher Song erinnert dich sofort an einen besonderen Lieblingsmenschen?",
+                    "Glaubst du an Liebe auf den ersten Blick – oder eher auf den zweiten?",
+                    "Was schätzt du an einem Menschen in den ersten 5 Minuten am meisten?",
+                    "Was war die lustigste oder süßeste Valentinstags-Erinnerung deines Lebens?",
+                    "Welche Eigenschaft macht jemanden für dich sofort sympathisch?",
+                    "Was ist dein liebstes Zeichen von Wertschätzung (Worte, Zeit, Umarmung, kleine Hilfe…)?",
+                    "Wenn du heute eine kleine Dankeskarte schreiben würdest – wofür wäre sie?"
+                ],
+                valentineDareIdeas: [
+                    "Mach deinem linken Nachbarn ein richtig ehrliches, schönes Kompliment!",
+                    "Schick deine 3 schönsten Herz- oder Gute-Laune-Emojis in den Live-Chat!",
+                    "Sag jedem in der Runde in genau 3 Worten, was du an ihm oder ihr magst!",
+                    "Forme mit deinen Händen ein Herz und halte es 5 Sekunden lang hoch!",
+                    "Erfinde in 10 Sekunden einen kleinen, witzigen Reim über Freundschaft oder Liebe!",
+                    "Sag den schönsten Filmtitel für einen romantischen Abend mit einem breiten Lächeln!",
+                    "Nenne 3 Dinge, für die du heute richtig dankbar bist!",
+                    "Mach eine elegante Rosen-Übergabe als Pantomime für eine Person deiner Wahl!",
+                    "Sag in deinem charmantesten Tonfall: „Schön, dass es dich gibt!“",
+                    "Lächle 10 Sekunden lang in die Runde – wer zuerst mitlacht, gibt dir ein High-Five!"
+                ],
+                valentineWheelSectors: [
+                    { title: "💘 Herz-Kompliment", desc: "Gib einem Mitspieler deiner Wahl ein ehrliches Kompliment, das wirklich von Herzen kommt!" },
+                    { title: "🌹 Pantomime-Rose", desc: "Überreiche deinem rechten Nachbarn eine imaginäre Rose mit einer eleganten Verbeugung." },
+                    { title: "💌 Liebesbrief-Zeile", desc: "Formuliere eine süße oder witzige Grußkarten-Zeile für die ganze Runde!" },
+                    { title: "😊 Lächel-Challenge 15 Sek.", desc: "Halte 15 Sekunden lang dein wärmstes Lächeln – wer mitlächelt, darf sich freuen!" },
+                    { title: "🎵 Lieblings-Lovesong", desc: "Nenne oder summe kurz deinen absoluten Lieblings-Wohlfühlsong!" },
+                    { title: "✨ 3 Dankbarkeiten", desc: "Zähle spontan 3 schöne Dinge auf, die dir in letzter Zeit passiert sind." },
+                    { title: "🤝 High-Five-Runde", desc: "Klatsch einmal fröhlich mit einem Mitspieler ab (oder schick ✨🤝 in den Live-Chat)!" },
+                    { title: "🍫 Pralinen-Wahl", desc: "Verrate, welche Süßigkeit für dich das perfekte Valentinstags-Geschenk ist." },
+                    { title: "🫶 Herz-Geste", desc: "Mach das kreativste Herz-Zeichen mit Händen oder Fingern, das dir einfällt!" },
+                    { title: "🌟 Super-Sympathie", desc: "Erkläre in einem Satz, was gute Freundschaft für dich ausmacht." },
+                    { title: "🎀 Kleines Versprechen", desc: "Nimm dir eine nette Mini-Geste für morgen vor und erzähle sie kurz!" },
+                    { title: "🎉 Gruppen-Toast", desc: "Stoßt gemeinsam (mit eurem Lieblingsgetränk) auf einen richtig schönen Tag an!" },
+                    { title: "💘 3-Wort-Love-Song", desc: "Erfinde in 5 Sekunden den Titel für einen romantischen oder witzigen Chart-Hit aus genau 3 Wörtern!" },
+                    { title: "🌸 Komplimente-Kettenreaktion", desc: "Starte eine Kette: Du gibst jemandem ein Kompliment, der nächste gibt sofort das nächste weiter!" },
+                    { title: "🎬 RomCom-Szene 5 Sek.", desc: "Spiele 5 Sek. lang übertrieben romantisch vor, wie du im Zeitlupen-Regen jemandem zuwinkst!" },
+                    { title: "💐 Blumen-Quiz", desc: "Alle raten schnell deine Lieblingsfarbe für einen Strauß – wer richtig tippt, bekommt ein virtuelles Herz!" }
+                ],
+                birthdayHead: "🎂 Geburtstag",
+                birthdayLockedBadge: "🔒 Gesperrt",
+                birthdayHint: "Trage dein Geburtsdatum einmalig ein – an deinem Geburtstag wartet jedes Jahr ein Geschenk auf dich! Danach kann es nicht mehr geändert werden.",
+                birthdaySaveBtn: "Speichern",
+                birthdayLockedNote: "Dein Geburtsdatum ist dauerhaft gespeichert und kann nicht mehr geändert werden.",
+                birthdayClaimInlineBtn: "🎁 Geburtstagsgeschenk abholen",
+                birthdayEyebrow: "🎂 DEIN GEBURTSTAG",
+                birthdayTitle: "Alles Gute zum Geburtstag! 🎉",
+                birthdayDesc: "Wir feiern deinen Tag! Hol dir jetzt dein jährliches Geburtstagsgeschenk ab.",
+                birthdayConfirmBtn: "Geburtstagsgeschenk einlösen 🎁",
+                birthdayCloseBtn: "Später",
+                birthdayBadgePrefix: "Exklusives Badge:",
+                birthdaySavedToast: "🎂 Dein Geburtsdatum wurde dauerhaft gespeichert!",
+                birthdayClaimedToast: "🎉 +150 XP, +100 Coins, +2 Joker & Geburtstags-Badge erhalten!",
+                birthdayAlreadyLockedErr: "Dein Geburtsdatum wurde bereits gespeichert und kann nicht mehr geändert werden.",
+                birthdayInvalidErr: "Bitte wähle ein gültiges Geburtsdatum aus.",
+                birthdayNetworkErr: "Verbindungsfehler beim Speichern. Bitte versuche es erneut.",
+                birthdayConfirmSave: "Möchtest du {date} wirklich dauerhaft speichern? Danach kann das Geburtsdatum nicht mehr geändert werden.",
+                partyWildTitle: "Wahrheit oder Pflicht – Party-Extrem 18+ 🔥🥂",
+                partyWildSubtitle: "Ganzjährig, frech & nur für Erwachsene (18+): Eigene Fragen & Pflichten ohne Zufalls-Ideen und ein eigenes 18+-Extrem-Glücksrad!",
+                partyWildSafetyHint: "🔥🥂 Party-Extrem (nur 18+): Schreibt alle Fragen & Pflichten selbst (keine Zufalls-Ideen). Bitte respektiert Grenzen – Wasser zählt jederzeit genauso als Schluck!",
+                partyWildWheelSectors: [
+                    { title: "🔥 Heißer Beichtstuhl", desc: "Die Runde stellt dir 1 mutige 18+-Frage. Ehrlich antworten – oder 2 Schlucke (TRINKEN)!" },
+                    { title: "🥂 [TRINKEN] Gruppen-Anstoßen", desc: "TRINKEN: Alle heben das Glas, rufen ihren Lieblings-Party-Spruch und nehmen 1 großen Schluck!" },
+                    { title: "😳 Status-Check ehrlich!", desc: "Aktualisiere jetzt ehrlich deinen Blasen- & Durst-Regler – wer seinen Regler am längsten nicht bewegt hat, trinkt 1 Schluck!" },
+                    { title: "🎭 5-Sek.-Club-Drama", desc: "Spiele 5 Sekunden lang extrem dramatisch vor, wie du auf einer Party den letzten Drink rettest. Wer lacht: 1 Schluck!" },
+                    { title: "👀 Blickkontakt-Duell", desc: "20 Sekunden intensiver Blickkontakt mit deinem Gegenüber. Wer zuerst blinzelt oder grinst: 2 Schlucke (TRINKEN)!" },
+                    { title: "💃 Slow-Mo-Dance", desc: "10 Sekunden übertriebener Zeitlupen-Tanz für die ganze Runde. Kein Ausreden – sonst 2 Schlucke!" },
+                    { title: "💋 Flirt-Profi", desc: "Mach deinem linken Nachbarn den kitschigsten Anmachspruch des Abends mit voller Überzeugung!" },
+                    { title: "🚿 Toiletten-Panik-Mimik", desc: "Harmlose 5-Sekunden-Schauspiel-Challenge: Spiele völlig übertrieben, wie verzweifelt jemand eine besetzte Club-Toilette bewacht!" },
+                    { title: "🍻 Wasserfall light", desc: "TRINKEN: Alle trinken gleichzeitig einen kleinen Schluck (Wasser zählt auch) – wer zuerst absetzt, wählt die nächste Frage!" },
+                    { title: "🎯 Mutprobe-Tausch", desc: "Such dir einen Mitspieler aus: Ihr tauscht bis zur nächsten Runde eure Sitz- oder Glas-Position (oder trinkt 1 Schluck)!" },
+                    { title: "📱 Schwache-Hand-Regel", desc: "Bis zu deinem nächsten Zug darfst du dein Glas nur mit der schwachen Hand berühren. Patzer: 1 Schluck!" },
+                    { title: "👑 Party-König/in", desc: "Du darfst sofort 1 Person bestimmen, die ein ehrliches Kompliment verteilt – und 1 Person, die 1 Schluck nimmt!" },
+                    { title: "⚡ 3-Sekunden-Hot-Seat", desc: "Die Runde stellt dir 3 schnelle Fragen hintereinander – jede Antwort muss in 3 Sek. kommen! Bei Stocken: 2 Schlucke (TRINKEN)!" },
+                    { title: "🔥 [TRINKEN] Mut-Verdoppler", desc: "TRINKEN: Die Person, die in dieser Runde bisher am wenigsten gewagt hat, entscheidet zwischen 1 extra Schluck oder 10 Sek. Rampenlicht-Tanz!" },
+                    { title: "🎲 Zufalls-Duell", desc: "Wähle einen Gegner: Ihr macht gleichzeitig Schere-Stein-Papier (oder schreibt 1 Zahl 1–5 in den Chat). Der Verlierer nimmt 2 Schlucke!" },
+                    { title: "🎭 Reality-TV-Beichte", desc: "Sprich 10 Sek. lang in die imaginäre Kamera wie im Dschungelcamp-Beichtstuhl über deine aktuelle Party-Laune!" },
+                    { title: "🚫 Tabu-Wort-Falle", desc: "Du darfst 1 harmloses Wort bestimmen (z. B. „Drink“ oder „Alter“). Wer es bis zur nächsten Runde sagt, trinkt 1 Schluck!" },
+                    { title: "🥂 [TRINKEN] Alles-oder-Nichts-Toast", desc: "TRINKEN: Jeder gibt seinem Wunsch-Mitspieler ein freches Kompliment ODER trinkt sofort 2 Schlucke (Wasser zählt auch)!" }
                 ],
                 xmasAdultTitle: "Wahrheit oder Pflicht – Weihnachtsspecial 18+ 🎄❤️",
                 xmasAdultSubtitle: "Festlich, frech & nur für Erwachsene (bis 28.12.): Eigene Fragen & Pflichten ohne Zufallsfragen und ein erweitertes Weihnachts-Glücksrad!",
@@ -1057,7 +1213,11 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🥶 5 Sek. Eisregen-Zittern", desc: "Stell dich 5 Sekunden auf Zehenspitzen mit fest zusammengepressten Knien, als hätte dir der eiskalte Winterwind voll auf die Blase geschlagen!" },
                     { title: "🦌 Rentier-Klopause-Stopp", desc: "Die nächsten 2 Runden freiwillig keine Toilettenpause (bei echtem Notfall gilt natürlich immer der Leak-Button!) – oder sofort 3 Schlucke (TRINKEN)!" },
                     { title: "💧 [TRINKEN] Schneewasser-Drucktest", desc: "TRINKEN: Nimm 3 große Schlucke Wasser oder Glühwein und verrate der Runde ehrlich in Prozent (0–100 %), wie voll deine Blase gerade ist!" },
-                    { title: "🔥 5 Sek. Eilmeldung unterm Baum", desc: "Rufe 5 Sekunden lang dramatisch wie eine TV-Eilmeldung: „Eilmeldung: Ich halt’s bis zur Bescherung gleich nicht mehr trocken!“ und schick 💦🎄 in den Live-Chat!" }
+                    { title: "🔥 5 Sek. Eilmeldung unterm Baum", desc: "Rufe 5 Sekunden lang dramatisch wie eine TV-Eilmeldung: „Eilmeldung: Ich halt’s bis zur Bescherung gleich nicht mehr trocken!“ und schick 💦🎄 in den Live-Chat!" },
+                    { title: "🎲 Unartig-Duell", desc: "Wähle einen Gegner für Schere-Stein-Papier – der Verlierer beichtet 1 freche Winter-Sünde oder trinkt 2 Schlucke (TRINKEN)!" },
+                    { title: "🍷 [TRINKEN] Kamin-Blitzfrage", desc: "TRINKEN: Wer dieses Jahr schon einmal zu spät zu einer Feier kam, trinkt 2 Schlucke Glühwein oder sein Lieblingsgetränk!" },
+                    { title: "✨ Mistelzweig-Geheimnis", desc: "Flüstere (oder schreibe in den Chat), welcher Weihnachts-Film oder -Song dir insgeheim total peinlich ist – sonst 2 Schlucke!" },
+                    { title: "👑 Festtags-Boss 1 Runde", desc: "Für eine Runde darfst du beim nächsten Toast den Trinkspruch bestimmen – wer zu spät anstößt, nimmt 1 extra Schluck!" }
                 ],
                 kidsTitle: "Wahrheit oder Pflicht – Kinder & Familie 🧸🎉",
                 kidsSubtitle: "Stellt euch abwechselnd spannende Fragen oder Aufgaben (lokal oder über mehrere Geräte) – danach dreht sich das bunte Glücksrad!",
@@ -1161,7 +1321,11 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🌊 Wellen-La-Ola", desc: "Alle starten gemeinsam eine riesige Stadion-La-Ola-Welle mit beiden Armen nach oben und rufen „Juhuuu!“!" },
                     { title: "🧦 Socken- & Schuh-Farbcheck", desc: "Alle schauen auf ihre Füße und schreiben oder rufen, welche Farbe ihre Socken (oder Hausschuhe) gerade haben – gleiche Farben geben sich ein High-Five!" },
                     { title: "🦉 Nachteulen-Blick 15 Sek.", desc: "Alle machen 15 Sekunden lang riesige Kulleraugen wie eine neugierige Eule und drehen langsam den Kopf nach links und rechts!" },
-                    { title: "🎵 Klatschen-im-Kanon", desc: "Alle zählen „1, 2, 3, LOS!“ und klatschen 10 Sekunden lang genau im Takt eines bekannten Lieds (z. B. „Alle meine Entchen“ oder „Happy Birthday“)!" }
+                    { title: "🎵 Klatschen-im-Kanon", desc: "Alle zählen „1, 2, 3, LOS!“ und klatschen 10 Sekunden lang genau im Takt eines bekannten Lieds (z. B. „Alle meine Entchen“ oder „Happy Birthday“)!" },
+                    { title: "⚡ Tier-Blitz-Kette", desc: "Reihum nennt jeder blitzschnell in 3 Sekunden ein anderes Tier – wer eines doppelt sagt, macht eine lustige Tier-Grimasse!" },
+                    { title: "🦸 Superhelden-Landung", desc: "Alle springen einmal fröhlich auf der Stelle und landen in einer supercoolen Superhelden-Pose mit Umhang-Schwung!" },
+                    { title: "😄 Lach-Stopp-Duell 15 Sek.", desc: "Alle schauen ernst wie ein Stein – der Rad-Dreher macht 15 Sek. lang lustige Geräusche. Wer zuerst kichert, winkt fröhlich!" },
+                    { title: "🎩 Zauberhut-Fantasie", desc: "Tu so, als würdest du ein völlig verrücktes Tier aus einem unsichtbaren Zauberhut ziehen – alle raten, welches es ist!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Kakao- oder Kinderpunsch-Pause", desc: "Alle trinken einen großen Schluck Kakao, warmen Apfelsaft oder Wasser – „Frohe Weihnachten!“" },
@@ -1175,7 +1339,11 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🛷 Schlitten-Turbo 15 Sek.", desc: "Alle setzen sich hin, halten imaginäre Rentier-Zügel und lenken 15 Sekunden lang einen wilden Weihnachtsschlitten durch Kurven!" },
                     { title: "⛄ Schneemann-Schmelzen", desc: "Alle stehen groß wie ein Schneemann und „schmelzen“ in 10 Sekunden gaaanz langsam bis auf den Boden zusammen!" },
                     { title: "🎁 Geschenkpapier-Rascheln", desc: "Alle flüstern 15 Sekunden lang mit schnellen Händen „Ritsch-ratsch-raschel!“, als würden sie blitzschnell 10 Weihnachtsgeschenke einpacken!" },
-                    { title: "🧦 Geschenk-Auspack-Pantomime", desc: "Alle spielen 15 Sekunden lang Pantomime, als würden sie das riesigste, überraschendste Weihnachtsgeschenk der Welt auspacken!" }
+                    { title: "🧦 Geschenk-Auspack-Pantomime", desc: "Alle spielen 15 Sekunden lang Pantomime, als würden sie das riesigste, überraschendste Weihnachtsgeschenk der Welt auspacken!" },
+                    { title: "🦌 Rentier-Nasen-Stopp", desc: "Alle tippen sich mit dem Zeigefinger so schnell wie möglich 10-mal sanft an die Nasenspitze und rufen „Rudolph!“!" },
+                    { title: "🍪 Plätzchen-Wunsch", desc: "Jeder verrät in 1 Sekunde seine allerliebste Weihnachts-Süßigkeit (oder postet 🍪/🍫 im Chat)!" },
+                    { title: "🎶 Jingle-Bells-Summe", desc: "Alle summen zusammen 10 Sekunden lang fröhlich „Jingle Bells“ mit lustigem Bauch-Klopfen!" },
+                    { title: "⭐ Weihnachts-Stern-Stretch", desc: "Alle strecken Arme und Beine wie ein riesiger leuchtender Weihnachtsstern auseinander und halten 10 Sekunden still!" }
                 ],
                 kidsSilvesterWheelSectors: [
                     { title: "🧃 Kindersekt- & Saft-Prost", desc: "Alle stoßen mit Wasser, Saft oder Kinderbrause an und rufen „Frohes Neues Jahr!“" },
@@ -1189,7 +1357,11 @@ appealTitle: "⚖️ Einspruch einlegen",
                     { title: "🍀 Glücks-Emoji-Feuerwerk", desc: "Alle schicken gleichzeitig ihre 3 Lieblings-Party-Emojis in den Live-Chat (oder rufen 3 Glücksworte)!" },
                     { title: "🎺 Party-Tröten-Chor", desc: "Alle machen 10 Sekunden lang mit den Händen eine imaginäre Party-Tröte und summen laut „Törööö!“!" },
                     { title: "🌟 Neujahrs-Superkraft", desc: "Jeder sagt in einem kurzen Satz, welches lustige Mini-Ziel oder welche Superkraft er sich für das neue Jahr wünscht!" },
-                    { title: "🕛 Zeitlupen-Countdown", desc: "Alle zählen von 5 bis 0 in extrem langsamer Zeitlupe rückwärts und machen am Ende eine stumme Konfetti-Explosion!" }
+                    { title: "🕛 Zeitlupen-Countdown", desc: "Alle zählen von 5 bis 0 in extrem langsamer Zeitlupe rückwärts und machen am Ende eine stumme Konfetti-Explosion!" },
+                    { title: "🎆 Feuerwerk-Geräusche-Chor", desc: "Alle machen auf „3!“ gleichzeitig ihr lustigstes Raketen-Geräusch („Ziiiiisch – PEEENG!“)!" },
+                    { title: "🏆 Mini-Ziel-Versprechen", desc: "Jeder ruft (oder schreibt) 1 cooles Ding, das er im neuen Jahr lernen oder ausprobieren möchte!" },
+                    { title: "🪩 Disco-Kugel-Dreh 10 Sek.", desc: "Alle drehen sich 10 Sekunden lang gaaanz vorsichtig mit glitzernden Händen wie eine bunte Disco-Kugel!" },
+                    { title: "🍀 Kleeblatt-Glücks-Jump", desc: "Alle machen 4 Glücks-Hüpfer (wie ein vierblättriges Kleeblatt) und klatschen am Ende laut!" }
                 ],
                 kidsTruthIdeas: [
                     "Welches Tier magst du am allerliebsten – und was findest du an ihm so toll?",
@@ -2078,7 +2250,11 @@ appealTitle: "⚖️ File an appeal",
                     { title: "🍻 [DRINK] Birth-Half Toast", desc: "DRINK: Everyone born in the first half of the year (Jan–Jun) takes 2 sips – then everyone born Jul–Dec follows!" },
                     { title: "🤫 1 Round Without “I” or “Yes”", desc: "For one full round, nobody may say the words “I” or “Yes” (even in live chat!) – caught slipping: 1 sip (DRINK)." },
                     { title: "🎲 Quick Vote: Most Likely To…", desc: "The spinner asks “Who is most likely to oversleep?” (or makes up a question) – on 3 everyone points! The chosen player takes 2 sips (DRINK)." },
-                    { title: "💧 [DRINK] Royal Goblet Hydration", desc: "DRINK: Everyone takes 2 big sips of water or their drink holding the glass with BOTH hands like a royal chalice!" }
+                    { title: "💧 [DRINK] Royal Goblet Hydration", desc: "DRINK: Everyone takes 2 big sips of water or their drink holding the glass with BOTH hands like a royal chalice!" },
+                    { title: "⚡ 5-Second Category Blitz", desc: "The spinner picks a topic (drinks, cities, movies) – go around naming one in 3 sec. Hesitate: 2 sips (DRINK)!" },
+                    { title: "🔄 Reverse Rule!", desc: "Turn order flips in spirit: next time your left neighbor picks your challenge!" },
+                    { title: "🎤 Movie Trailer Voice 10 sec", desc: "Speak until your next turn in a deep movie-trailer voice (“In a world full of drinks…”). Break character: 1 sip!" },
+                    { title: "🏆 Double-Stakes Stare", desc: "Challenge 1 player to a 10-second no-blink contest. Loser takes 2 sips – winner hands out 1 bonus sip!" }
                 ],
                 xmasWheelSectors: [
                     { title: "🎄 [DRINK] Mulled-wine sip", desc: "DRINK: Everyone takes a big sip – if you have no mulled wine, use your own drink." },
@@ -2098,7 +2274,11 @@ appealTitle: "⚖️ File an appeal",
                     { title: "🍻 [DRINK] Double mulled", desc: "DRINK: Everyone gives 2 sips to another person – they must drink." },
                     { title: "💧 [DRINK] Water substitute Xmas", desc: "DRINK: Anyone without an alcoholic drink chugs a glass of water." },
                     { title: "⏱️ 12 squats (Advent)", desc: "Everyone immediately does 12 squats (like the 12 days of Christmas)." },
-                    { title: "🦵 One-leg angel 15 sec", desc: "Stand on one leg 15 seconds (angel pose). Lose balance: 1 sip (DRINK)." }
+                    { title: "🦵 One-leg angel 15 sec", desc: "Stand on one leg 15 seconds (angel pose). Lose balance: 1 sip (DRINK)." },
+                    { title: "🎶 Holiday Hum Duel", desc: "Hum a holiday song for 10 sec with no lyrics – first to guess hands out 1 sip (DRINK)!" },
+                    { title: "🎅 Naughty List Vote", desc: "On 3 everyone points to who belongs on the naughty list. Winner takes 2 sips (DRINK)!" },
+                    { title: "⛄ Frost Statue 15 sec", desc: "Freeze in a goofy snowman pose for 15 sec – first to laugh or wobble takes 1 sip!" },
+                    { title: "🎁 3-Word Elf Compliment", desc: "Give two players a festive compliment in max 3 words each – or take 1 sip (DRINK)!" }
                 ],
                 silvesterWheelSectors: [
                     { title: "🥂 [DRINK] New Year's cheers", desc: "DRINK: Everyone clinks glasses for the New Year and takes a big sip together!" },
@@ -2112,19 +2292,29 @@ appealTitle: "⚖️ File an appeal",
                     { title: "🎊 Lucky charm swap", desc: "Everyone switches seats or spins around once. Slowest person: 1 sip (DRINK)." },
                     { title: "🧨 Rocket launch 15 sec", desc: "Everyone crouches and jumps up like a firework rocket after 5 seconds. Last to jump: 1 sip." },
                     { title: "🍸 [DRINK] Weak-hand NYE sip", desc: "DRINK: Everyone takes their next sip this round using only their non-dominant hand." },
-                    { title: "🪩 New Year's freeze 20 sec", desc: "Everyone holds their best party pose frozen for 20 seconds. Move early: 1 sip (DRINK)." }
+                    { title: "🪩 New Year's freeze 20 sec", desc: "Everyone holds their best party pose frozen for 20 seconds. Move early: 1 sip (DRINK)." },
+                    { title: "🎆 5-Sec Wish Blitz", desc: "Name 3 things you want to happen in the new year within 5 sec – stall: 1 sip (DRINK)!" },
+                    { title: "🥂 [DRINK] Hydration Catch-Up", desc: "DRINK: Whoever has the lowest thirst slider takes 2 sips to start the new year right!" },
+                    { title: "🕺 Countdown Drumbeat 10 sec", desc: "Everyone drums a hype party beat on the table or knees for 10 sec – off-beat: 1 sip!" },
+                    { title: "🔥 Year-in-One-Word Battle", desc: "Everyone shares one word for the past year – group votes the funniest/best. Everyone else takes 1 sip!" }
                 ],
                 lobbyModeLabel: "🎭 Game Mode / Age Group:",
                 modeOptAdult: "🎉 Party Mode (Adults 18+)",
                 modeOptXmasAdult: "🎄❤️ Christmas Special (Adults Only 18+ · until Dec 28)",
                 modeOptSilvesterAdult: "🎆🥂 New Year's Special (Adults Only 18+ · Dec 29–Jan 1)",
                 modeOptSilvesterKids: "🎆🧸 New Year's Special (Kids & Family · Dec 29–Jan 1)",
+                modeOptHalloween: "🎃 Halloween Special (Oct 31 only)",
+                modeOptValentine: "💘 Valentine's Day Special (Feb 14 only)",
+                modeOptPartyWild: "🔥🥂 Party Extreme (Adults Only 18+)",
                 modeOptKids: "🧸 Kids & Family Mode (Ages 6+ · no alcohol or 18+)",
                 modeOptOffline: "📱 Offline Mode (1 Device / Pass & Play)",
                 modeHintAdult: "Party Mode: Classic adult rules (18+, party & flirty tasks).",
                 modeHintXmasAdult: "🎄❤️ Christmas Special (18+ · every year until Dec 28): Adults only! Your own questions & dares without random prompts – plus the expanded 18+ holiday wheel.",
                 modeHintSilvesterAdult: "🎆🥂 New Year's Special (18+ · every year Dec 29–Jan 1): Adults only! Spicy New Year's prompts, party dares & the expanded 18+ fireworks wheel.",
                 modeHintSilvesterKids: "🎆🧸 New Year's Special (Kids & Family · every year Dec 29–Jan 1): 100% family-friendly, zero alcohol & zero 18+ – with festive ideas & countdown wheel!",
+                modeHintHalloween: "🎃 Halloween Special (Oct 31 only): Spooky-fun prompts, dares & a dedicated Halloween wheel – live every year exclusively on Oct 31!",
+                modeHintValentine: "💘 Valentine's Day Special (Feb 14 only): Sweet, charming & playful prompts, dares & a Valentine's wheel – live every year exclusively on Feb 14!",
+                modeHintPartyWild: "🔥🥂 Party Extreme (Adults Only 18+ · year-round): Write your own questions & dares with zero random prompts – plus a dedicated 18+ extreme wheel. Play responsibly & respect boundaries!",
                 modeHintKids: "Kids & Family Mode: 100% family-friendly, zero alcohol & zero 18+ content – thrilling across multiple remote devices & locally (Pass & Play)!",
                 modeHintOffline: "Offline Mode: Play together on 1 device without internet – pick Party, seasonal Specials, or Kids Mode below.",
                 offlineSubmodeLabel: "🎭 Age Group in Offline Mode:",
@@ -2135,6 +2325,9 @@ appealTitle: "⚖️ File an appeal",
                 modeBadgeXmasAdult: "🎄❤️ Christmas Special (18+)",
                 modeBadgeSilvesterAdult: "🎆🥂 New Year's Special (18+)",
                 modeBadgeSilvesterKids: "🎆🧸 New Year's Special (Kids & Family)",
+                modeBadgeHalloween: "🎃 Halloween Special (Oct 31)",
+                modeBadgeValentine: "💘 Valentine's Special (Feb 14)",
+                modeBadgePartyWild: "🔥🥂 Party Extreme (18+)",
                 modeBadgeKids: "🧸 Kids & Family Mode (All Ages)",
                 silvesterKidsTitle: "Truth or Dare – New Year's Special Kids & Family 🎆🧸",
                 silvesterKidsSubtitle: "Cheerful New Year's fun for all ages (Dec 29–Jan 1): no alcohol or 18+, packed with festive ideas and the countdown wheel!",
@@ -2202,7 +2395,142 @@ appealTitle: "⚖️ File an appeal",
                     { title: "💃 Party Dance Check 15 sec", desc: "Show off your best NYE club move for 15 seconds. Skip: 3 sips (DRINK)!" },
                     { title: "💦 5 sec “Champagne Bladder Alarm!”", desc: "5-second show: press knees together, look panicked at the clock and shout: “10 seconds till midnight – I can't hold it!”" },
                     { title: "🥂 [DRINK] Honest Bladder Check", desc: "DRINK: Everyone takes 2 big sips and honestly bumps their bladder slider up +10% under ⚙️ Set Status!" },
-                    { title: "🎉 Lucky Partner Pick", desc: "The group picks one player who gets to toast with their favorite partner for the next 2 rounds!" }
+                    { title: "🎉 Lucky Partner Pick", desc: "The group picks one player who gets to toast with their favorite partner for the next 2 rounds!" },
+                    { title: "⚡ Rapid-Fire Truths 3 sec", desc: "The spinner asks 3 quick this-or-that questions – answer each in 3 sec. Hesitate: 2 sips (DRINK)!" },
+                    { title: "🍾 [DRINK] Late-Night Auction", desc: "DRINK: Whoever stayed up latest this year gets to hand out 3 sips!" },
+                    { title: "🎭 VIP Red Carpet Walk", desc: "Act out an over-the-top 10-second VIP red-carpet entrance to the hottest NYE gala – or take 2 sips!" },
+                    { title: "🔥 Hot-Seat Yes/No", desc: "Ask every player one rapid yes/no question – anyone who hesitates takes 1 sip (DRINK)!" }
+                ],
+                halloweenTitle: "Truth or Dare – Halloween Special 🎃👻",
+                halloweenSubtitle: "Exclusive on Oct 31: spooky-fun questions, bold dares & the Halloween wheel!",
+                halloweenSafetyHint: "🎃 Halloween Special (Oct 31 only): Spooky-fun prompts, custom ideas & the exclusive Halloween wheel!",
+                halloweenTruthIdeas: [
+                    "What was the spookiest moment you ever experienced – real or in a movie?",
+                    "Which myth or superstition (black cat, mirrors...) do you secretly believe in a little?",
+                    "What was your best Halloween costume ever – and your funniest fail?",
+                    "How long would you survive alone inside a real haunted mansion?",
+                    "Who in this group would survive first in a horror movie?",
+                    "What was the funniest or weirdest mishap on a Halloween night?",
+                    "Which horror or mystery movie genuinely startled you last?",
+                    "Which monster matches your early-morning mood the best?",
+                    "Have you ever playfully scared someone really good? What happened?",
+                    "Which candy absolutely must be in your Halloween bowl?"
+                ],
+                halloweenDareIdeas: [
+                    "Speak the entire next round in a dramatic vampire or spooky voice!",
+                    "Do your most convincing 10-second zombie walk across the room!",
+                    "Do a classic 5-second movie-witch or villain laugh!",
+                    "Drop your 3 spookiest emojis with a tiny ghost line in live chat!",
+                    "Invent a mini ghost story in exactly two sentences within 10 seconds!",
+                    "Freeze like a creepy museum statue for 15 seconds – no blinking!",
+                    "Do your best eerie owl hoot or werewolf howl!",
+                    "Sneak silently around your seat like a ghost without making a sound!",
+                    "Describe an everyday task (like brushing teeth) like an intense thriller!",
+                    "Give someone in the group a funny monster nickname for the next 2 rounds!"
+                ],
+                halloweenWheelSectors: [
+                    { title: "🎃 Pumpkin Face 10 sec", desc: "Pull your funniest or spookiest jack-o'-lantern face for 10 seconds!" },
+                    { title: "👻 Ghost Echo", desc: "Repeat the first words of your next sentence softly like a ghost echo." },
+                    { title: "🦇 Bat Flap", desc: "Flap imaginary bat wings dramatically for 10 seconds!" },
+                    { title: "🍬 Trick or Treat!", desc: "The group picks: a sweet compliment (Treat) or a goofy grimace (Trick)!" },
+                    { title: "🕷️ Spider Shock", desc: "Act for 5 seconds like a giant plush spider is crawling up your arm." },
+                    { title: "🌙 Full Moon Howl", desc: "Howl briefly together with the player on your left!" },
+                    { title: "🧙 Magic Spell", desc: "Invent a brand-new spell and say what it does!" },
+                    { title: "💀 Skeleton Freeze 15 sec", desc: "Everyone freezes like a statue for 15 seconds. First to move goes next!" },
+                    { title: "🕯️ Candlelight Opener", desc: "Say the spookiest one-sentence story opener you can think of." },
+                    { title: "🧟 Slow-Mo Zombie", desc: "Move your hands in super slow zombie motion for 10 seconds." },
+                    { title: "🦉 Night Watch", desc: "Keep wide owl eyes on the group for 10 seconds without blinking." },
+                    { title: "🎭 Costume Pick", desc: "Name the wildest Halloween costume idea for the player on your right!" },
+                    { title: "🧪 Potion Pitch", desc: "Name 3 wild ingredients for your ultimate witch's brew – the group scores it 1–10!" },
+                    { title: "🧛 Vampire Laugh 5 sec", desc: "Unleash your most dramatic “Muahahaha!” vampire laugh – first to crack up goes next!" },
+                    { title: "🔦 Flashlight Stare", desc: "Pull your best spooky “I just heard a noise!” face for 5 seconds!" },
+                    { title: "🕸️ Spooky Letter Blitz", desc: "Name 3 spooky words starting with “G” (or “S”) in 5 seconds!" }
+                ],
+                valentineTitle: "Truth or Dare – Valentine's Day Special 💘🌹",
+                valentineSubtitle: "Exclusive on Feb 14: charming questions, sweet compliments, kind dares & the Valentine's wheel!",
+                valentineSafetyHint: "💘 Valentine's Day Special (Feb 14 only): Sweet, charming prompts, custom ideas & the exclusive Valentine's wheel!",
+                valentineTruthIdeas: [
+                    "What is the sweetest compliment you have ever received?",
+                    "Which tiny everyday gesture instantly puts a smile on your face?",
+                    "What is your idea of a truly wonderful date?",
+                    "Which song immediately reminds you of someone special?",
+                    "Do you believe in love at first sight – or second sight?",
+                    "What makes someone instantly likable to you in the first 5 minutes?",
+                    "What is your funniest or sweetest Valentine's memory?",
+                    "Which trait do you admire most in a person?",
+                    "What is your favorite way to feel appreciated (words, time, hugs, help…)?",
+                    "If you wrote a little thank-you card today, who or what would it be for?"
+                ],
+                valentineDareIdeas: [
+                    "Give the player on your left a genuine, heartfelt compliment!",
+                    "Drop your 3 favorite heart or good-vibe emojis in live chat!",
+                    "Tell everyone in the group one nice thing about them in just 3 words!",
+                    "Make a big heart shape with your hands and hold it up for 5 seconds!",
+                    "Invent a cute, funny two-line rhyme about friendship or love in 10 seconds!",
+                    "Name your favorite feel-good movie title with your biggest smile!",
+                    "Share 3 things you are genuinely grateful for today!",
+                    "Mime handing an imaginary rose gracefully to a player of your choice!",
+                    "Say in your warmest voice: “I'm glad you're here!”",
+                    "Smile at the group for 10 seconds – first to smile back gives you a high-five!"
+                ],
+                valentineWheelSectors: [
+                    { title: "💘 Heartfelt Compliment", desc: "Give any player a sincere compliment straight from the heart!" },
+                    { title: "🌹 Mime Rose", desc: "Present an imaginary rose to the player on your right with a fancy bow." },
+                    { title: "💌 Greeting Card Line", desc: "Come up with a sweet or funny card message for the whole group!" },
+                    { title: "😊 Smile Challenge 15 sec", desc: "Hold your warmest smile for 15 seconds!" },
+                    { title: "🎵 Feel-Good Song", desc: "Name or hum a few notes of your favorite feel-good love song!" },
+                    { title: "✨ 3 Gratitudes", desc: "Name 3 good things that happened to you recently." },
+                    { title: "🤝 High-Five Round", desc: "Give a cheerful high-five to a player (or send ✨🤝 in live chat)!" },
+                    { title: "🍫 Sweet Choice", desc: "Share your ultimate Valentine's sweet treat!" },
+                    { title: "🫶 Creative Heart", desc: "Make the most creative heart shape you can with your hands or fingers!" },
+                    { title: "🌟 Friendship Rule", desc: "Explain in one sentence what great friendship means to you." },
+                    { title: "🎀 Mini Promise", desc: "Share one kind little thing you want to do tomorrow!" },
+                    { title: "🎉 Group Toast", desc: "Raise your favorite drink together to a wonderful day!" },
+                    { title: "💘 3-Word Love Song", desc: "Invent a romantic or funny hit song title in exactly 3 words within 5 seconds!" },
+                    { title: "🌸 Compliment Chain", desc: "Start a chain: compliment someone, and they immediately compliment the next person!" },
+                    { title: "🎬 RomCom Scene 5 sec", desc: "Mime waving dramatically in slow-motion rain for 5 seconds like a classic RomCom!" },
+                    { title: "💐 Bouquet Quiz", desc: "Everyone guesses your favorite flower color – winners get a virtual heart!" }
+                ],
+                birthdayHead: "🎂 Birthday",
+                birthdayLockedBadge: "🔒 Locked",
+                birthdayHint: "Enter your birth date once to unlock an annual birthday gift! Once saved, it cannot be changed.",
+                birthdaySaveBtn: "Save",
+                birthdayLockedNote: "Your birth date is permanently saved and can no longer be changed.",
+                birthdayClaimInlineBtn: "🎁 Claim birthday gift",
+                birthdayEyebrow: "🎂 YOUR BIRTHDAY",
+                birthdayTitle: "Happy Birthday! 🎉",
+                birthdayDesc: "We're celebrating your special day! Claim your annual birthday gift now.",
+                birthdayConfirmBtn: "Claim birthday gift 🎁",
+                birthdayCloseBtn: "Later",
+                birthdayBadgePrefix: "Exclusive badge:",
+                birthdaySavedToast: "🎂 Your birth date has been saved permanently!",
+                birthdayClaimedToast: "🎉 +150 XP, +100 Coins, +2 Jokers & Birthday badge received!",
+                birthdayAlreadyLockedErr: "Your birth date is already saved and cannot be changed anymore.",
+                birthdayInvalidErr: "Please choose a valid birth date.",
+                birthdayNetworkErr: "Connection error while saving. Please try again.",
+                birthdayConfirmSave: "Save {date} permanently? Once saved, your birth date can no longer be changed.",
+                partyWildTitle: "Truth or Dare – Party Extreme 18+ 🔥🥂",
+                partyWildSubtitle: "Year-round, bold & adults only (18+): write your own questions & dares without random prompts, plus a dedicated 18+ extreme wheel!",
+                partyWildSafetyHint: "🔥🥂 Party Extreme (18+ only): Write all questions & dares yourselves (no random prompts). Respect everyone's boundaries – water always counts as a sip!",
+                partyWildWheelSectors: [
+                    { title: "🔥 Hot Confession", desc: "The group asks you 1 bold 18+ question. Answer honestly – or take 2 sips (DRINK)!" },
+                    { title: "🥂 [DRINK] Group Toast", desc: "DRINK: Everyone raises their glass, shouts their favorite party motto, and takes 1 big sip!" },
+                    { title: "😳 Honest Status Check!", desc: "Update your bathroom & thirst sliders honestly – whoever touched theirs last takes 1 sip!" },
+                    { title: "🎭 5-Sec Club Drama", desc: "Act out saving the last drink at a party in extreme drama for 5 seconds. First to laugh: 1 sip!" },
+                    { title: "👀 Eye-Contact Duel", desc: "20 seconds of intense eye contact across the circle. First to blink or grin takes 2 sips (DRINK)!" },
+                    { title: "💃 Slow-Mo Dance", desc: "10 seconds of exaggerated slow-motion dancing for the group. Skip it for 2 sips!" },
+                    { title: "💋 Flirt Pro", desc: "Hit your left neighbor with the cheesiest pickup line of the night with total confidence!" },
+                    { title: "🚿 Club Queue Panic", desc: "Harmless 5-second acting challenge: mime guarding an occupied club restroom like your life depends on it!" },
+                    { title: "🍻 Mini Waterfall", desc: "DRINK: Everyone takes a small sip together (water counts too) – first to stop picks the next prompt!" },
+                    { title: "🎯 Seat & Glass Swap", desc: "Pick a player: swap seats or glasses until next round (or take 1 sip each)!" },
+                    { title: "📱 Weak-Hand Rule", desc: "Until your next turn, only touch your glass with your weak hand. Slip up: 1 sip!" },
+                    { title: "👑 Party Royalty", desc: "Pick 1 person to give an honest compliment – and 1 person to take 1 sip!" },
+                    { title: "⚡ 3-Second Hot Seat", desc: "The group asks you 3 fast questions in a row – answer each in 3 sec! Hesitate: 2 sips (DRINK)!" },
+                    { title: "🔥 [DRINK] Dare Doubler", desc: "DRINK: Whoever played it safest this round chooses 1 extra sip or a 10-second spotlight dance!" },
+                    { title: "🎲 Random Duel", desc: "Pick a rival for Rock-Paper-Scissors (or pick 1–5 in chat). Loser takes 2 sips!" },
+                    { title: "🎭 Reality-TV Confessional", desc: "Talk for 10 seconds to an imaginary camera like a dramatic reality-TV confessional about your party mood!" },
+                    { title: "🚫 Forbidden Word Trap", desc: "Pick 1 harmless word (like “drink” or “bro”). Anyone who says it before next round takes 1 sip!" },
+                    { title: "🥂 [DRINK] All-or-Nothing Toast", desc: "DRINK: Give your chosen player a bold compliment OR take 2 sips right now (water counts too)!" }
                 ],
                 xmasAdultTitle: "Truth or Dare – Christmas Special 18+ 🎄❤️",
                 xmasAdultSubtitle: "Festive, flirty & adults only (until Dec 28): your own questions & dares without random prompts and an expanded holiday wheel!",
@@ -2227,7 +2555,11 @@ appealTitle: "⚖️ File an appeal",
                     { title: "🥶 5 sec Freezing Shiver", desc: "Stand on tiptoes with knees clamped tight for 5 seconds as if the icy winter wind hit your bladder full force!" },
                     { title: "🦌 Reindeer Bathroom Hold", desc: "No bathroom break voluntarily for the next 2 rounds (real emergencies always use the Leak button!) – or take 3 sips right now (DRINK)!" },
                     { title: "💧 [DRINK] Snow-Water Pressure Test", desc: "DRINK: Take 3 big sips of water or mulled wine and honestly tell the group your bladder fullness percentage (0–100%)!" },
-                    { title: "🔥 5 sec Breaking Holiday News", desc: "Announce dramatically for 5 seconds like breaking news: “Breaking news: I'm barely staying dry until gift time!” and drop 💦🎄 in live chat!" }
+                    { title: "🔥 5 sec Breaking Holiday News", desc: "Announce dramatically for 5 seconds like breaking news: “Breaking news: I'm barely staying dry until gift time!” and drop 💦🎄 in live chat!" },
+                    { title: "🎲 Naughty Duel", desc: "Pick a rival for Rock-Paper-Scissors – loser confesses 1 cheeky winter secret or takes 2 sips (DRINK)!" },
+                    { title: "🍷 [DRINK] Fireside Blitz", desc: "DRINK: Anyone who showed up late to a party this year takes 2 sips!" },
+                    { title: "✨ Guilty Holiday Pleasure", desc: "Whisper (or type in chat) the holiday song or movie you secretly love – or take 2 sips!" },
+                    { title: "👑 Holiday Boss 1 Round", desc: "For one round you call the motto on the next toast – slowest person takes 1 extra sip!" }
                 ],
                 kidsTitle: "Truth or Dare – Kids & Family 🧸🎉",
                 kidsSubtitle: "Take turns asking fun questions or challenges (locally or across multiple devices) – then spin the colorful wheel together!",
@@ -2331,7 +2663,11 @@ appealTitle: "⚖️ File an appeal",
                     { title: "🌊 Stadium La-Ola Wave", desc: "Everyone launches a giant stadium wave together throwing both arms up high and cheering “Woohoo!”!" },
                     { title: "🧦 Sock & Slipper Color Check", desc: "Everyone peeks at their feet and calls out or types what color socks (or slippers) they're wearing – matching colors share a virtual high-five!" },
                     { title: "🦉 Curious Night-Owl Stare 15 sec", desc: "Everyone opens their eyes super wide like a curious owl for 15 seconds and slowly turns their head left and right!" },
-                    { title: "🎵 Group Rhythm Clap", desc: "Everyone counts “1, 2, 3, GO!” and claps along together for 10 seconds to the beat of a classic tune like “Happy Birthday”!" }
+                    { title: "🎵 Group Rhythm Clap", desc: "Everyone counts “1, 2, 3, GO!” and claps along together for 10 seconds to the beat of a classic tune like “Happy Birthday”!" },
+                    { title: "⚡ Animal Lightning Chain", desc: "Take turns naming a different animal within 3 seconds – repeat one and pull a funny animal face!" },
+                    { title: "🦸 Superhero Landing", desc: "Everyone hops once in place and lands in their coolest superhero cape-swoosh pose!" },
+                    { title: "😄 Don't-Laugh Duel 15 sec", desc: "Everyone keeps a stone-serious face while the spinner makes silly sounds for 15 sec – laughers give a cheerful wave!" },
+                    { title: "🎩 Magic Hat Surprise", desc: "Pretend to pull a totally wacky animal out of an invisible magic hat – everyone guesses what it is!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Hot cocoa or apple cider break", desc: "Everyone takes a big sip of hot cocoa, apple juice, or water – “Merry Christmas!”" },
@@ -2345,7 +2681,11 @@ appealTitle: "⚖️ File an appeal",
                     { title: "🛷 Sleigh turbo steer 15 sec", desc: "Everyone sits down, grabs imaginary reindeer reins, and steers a zooming Christmas sleigh around sharp turns for 15 seconds!" },
                     { title: "⛄ Melting snowman", desc: "Everyone stands tall like a snowman and slowly “melts” all the way down to the floor over 10 seconds!" },
                     { title: "🎁 Gift-wrap rustle 15 sec", desc: "Everyone moves their hands fast for 15 seconds going “Snip-snap-rustle!” like wrapping 10 holiday presents at turbo speed!" },
-                    { title: "🧦 Giant present unwrap", desc: "Everyone mimes unwrapping the biggest, most surprising holiday present in the world for 15 seconds!" }
+                    { title: "🧦 Giant present unwrap", desc: "Everyone mimes unwrapping the biggest, most surprising holiday present in the world for 15 seconds!" },
+                    { title: "🦌 Reindeer Nose Tap", desc: "Everyone gently taps their nose 10 times super fast and shouts “Rudolph!”!" },
+                    { title: "🍪 Favorite Treat Blitz", desc: "Everyone shouts or drops in chat their favorite holiday treat (🍪/🍫) in 1 second!" },
+                    { title: "🎶 Jingle-Bell Hum", desc: "Everyone hums “Jingle Bells” together for 10 seconds while tapping a happy beat!" },
+                    { title: "⭐ Shining Star Stretch", desc: "Everyone stretches arms and legs wide like a sparkling Christmas star and holds for 10 seconds!" }
                 ],
                 kidsSilvesterWheelSectors: [
                     { title: "🧃 Sparkling juice cheers", desc: "Everyone clinks glasses with water or sparkling juice and shouts “Happy New Year!”" },
@@ -2359,7 +2699,11 @@ appealTitle: "⚖️ File an appeal",
                     { title: "🍀 Lucky emoji fireworks", desc: "Everyone sends their 3 favorite party emojis in live chat at the same time (or shouts 3 lucky words)!" },
                     { title: "🎺 Party horn choir", desc: "Everyone holds an imaginary party horn for 10 seconds and blasts a cheerful “Toot-toot!”" },
                     { title: "🌟 New Year mini-superpower", desc: "Everyone shares in one sentence what fun goal or silly superpower they want for the new year!" },
-                    { title: "🕛 Slow-motion countdown", desc: "Everyone counts backward from 5 to 0 in ultra-slow motion and finishes with a silent confetti burst!" }
+                    { title: "🕛 Slow-motion countdown", desc: "Everyone counts backward from 5 to 0 in ultra-slow motion and finishes with a silent confetti burst!" },
+                    { title: "🎆 Firework Sound Choir", desc: "On “3!” everyone makes their funniest rocket sound (“Whoooosh – POP!”) at the same time!" },
+                    { title: "🏆 Mini-Goal Cheer", desc: "Everyone calls out or types 1 cool thing they want to learn or try in the new year!" },
+                    { title: "🪩 Disco Ball Spin 10 sec", desc: "Everyone spins gently for 10 seconds with sparkling hands like a shining disco ball!" },
+                    { title: "🍀 Four-Leaf Lucky Hop", desc: "Everyone does 4 lucky hops in place and finishes with a big clap!" }
                 ],
                 kidsTruthIdeas: [
                     "Which animal is your absolute favorite – and what makes it so awesome to you?",
@@ -3257,7 +3601,11 @@ appealTitle: "⚖️ Bezwaar indienen",
                     {"title":"🍻 [DRINKEN] Verjaardag-helft-proost","desc":"DRINKEN: Iedereen die in de eerste helft van het jaar (jan–jun) jarig is neemt 2 slokken – daarna iedereen uit jul–dec!"},
                     {"title":"🤫 1 Ronde zonder „Ik“ & „Ja“","desc":"De komende hele ronde mag niemand de woorden „Ik“ of „Ja“ gebruiken (ook niet in de chat!) – betrapt: 1 slok (DRINKEN)."},
                     {"title":"🎲 Snelle stemming: Wie het eerst…","desc":"De draaier vraagt „Wie verslaapt zich het snelst?“ (of verzint een vraag) – op 3 wijst iedereen! De gekozen speler neemt 2 slokken (DRINKEN)."},
-                    {"title":"💧 [DRINKEN] Koninklijke beker-slok","desc":"DRINKEN: Iedereen neemt 2 grote slokken water of zijn drankje terwijl hij/zij het glas met BEIDE handen tegelijk vasthoudt als een gouden kelk!"}
+                    {"title":"💧 [DRINKEN] Koninklijke beker-slok","desc":"DRINKEN: Iedereen neemt 2 grote slokken water of zijn drankje terwijl hij/zij het glas met BEIDE handen tegelijk vasthoudt als een gouden kelk!"},
+                    {"title":"⚡ 5-Seconden-categorieflits","desc":"De draaier noemt een thema (drankjes, steden, films) – om de beurt in 3 sec. een woord noemen. Twijfelen: 2 slokken (DRINKEN)!"},
+                    {"title":"🔄 Omgekeerde regel!","desc":"De speelrichting draait gevoelsmatig om: de volgende keer kiest je linkerbuur jouw opdracht!"},
+                    {"title":"🎤 Filmtrailer-stem 10 sec.","desc":"Praat tot je volgende beurt met een diepe filmtrailer-stem („In een wereld vol drankjes…“). Uit je rol: 1 slok!"},
+                    {"title":"🏆 Dubbele inzet-duel","desc":"Daag 1 speler uit: 10 sec. niet knipperen. Verliezer neemt 2 slokken – winnaar deelt 1 extra slok uit!"}
                 ],
                 xmasWheelSectors: [
                     {"title":"🎄 [DRINKEN] Glühwein-slok","desc":"DRINKEN: Iedereen neemt een grote slok – wie geen glühwein heeft, neemt zijn eigen drankje."},
@@ -3277,7 +3625,11 @@ appealTitle: "⚖️ Bezwaar indienen",
                     {"title":"🍻 [DRINKEN] Dubbele glühwein","desc":"DRINKEN: Iedereen geeft 2 slokken aan iemand anders – die moet drinken."},
                     {"title":"💧 [DRINKEN] Kerst-watervervanging","desc":"DRINKEN: Wie geen alcoholisch drankje heeft, drinkt een glas water leeg."},
                     {"title":"⏱️ 12 kniebuigingen (Advent)","desc":"Iedereen doet meteen 12 kniebuigingen (zoals de 12 dagen van Kerst)."},
-                    {"title":"🦵 Eénbeen-engel 15 sec.","desc":"15 seconden op één been staan (engel-houding). Evenwicht verliezen: 1 slok (DRINKEN)."}
+                    {"title":"🦵 Eénbeen-engel 15 sec.","desc":"15 seconden op één been staan (engel-houding). Evenwicht verliezen: 1 slok (DRINKEN)."},
+                    {"title":"🎶 Kerstlied-neuriëduel","desc":"Neuriet 10 sec. een kerstlied zonder tekst – wie het eerst raadt mag 1 slok uitdelen (DRINKEN)!"},
+                    {"title":"🎅 Stoute-lijst-stemming","desc":"Op 3 wijst iedereen naar wie op de stoute lijst hoort. Gekozen speler neemt 2 slokken (DRINKEN)!"},
+                    {"title":"⛄ Vorst-standbeeld 15 sec.","desc":"Bevries 15 sec. in een gekke sneeuwpop-pose – wie eerst lacht of wiebelt neemt 1 slok!"},
+                    {"title":"🎁 3-Woorden-elfencompliment","desc":"Geef twee spelers een feestelijk compliment in max. 3 woorden – anders 1 slok (DRINKEN)!"}
                 ],
                 silvesterWheelSectors: [
                     {"title":"🥂 [DRINKEN] Oud & Nieuw-proost","desc":"DRINKEN: Iedereen proost samen op het nieuwe jaar en neemt één grote slok!"},
@@ -3291,7 +3643,11 @@ appealTitle: "⚖️ Bezwaar indienen",
                     {"title":"🎊 Geluksbrenger-wissel","desc":"Iedereen wisselt van plek of draait één rondje. Langzaamste persoon: 1 slok (DRINKEN)."},
                     {"title":"🧨 Vuurpijl-start 15 sec.","desc":"Iedereen hurkt en springt na 5 seconden als een vuurpijl omhoog. Laatste: 1 slok."},
                     {"title":"🍸 [DRINKEN] Oud & Nieuw-slok (zwakke hand)","desc":"DRINKEN: Iedereen neemt de volgende slok deze ronde alleen met de niet-dominante hand."},
-                    {"title":"🪩 Nieuwjaars-pose 20 sec.","desc":"Iedereen houdt 20 seconden lang zijn beste feestpose stil vast. Bewegen: 1 slok (DRINKEN)."}
+                    {"title":"🪩 Nieuwjaars-pose 20 sec.","desc":"Iedereen houdt 20 seconden lang zijn beste feestpose stil vast. Bewegen: 1 slok (DRINKEN)."},
+                    {"title":"🎆 5-Sec.-wensenflits","desc":"Noem in 5 sec. 3 dingen die in het nieuwe jaar moeten gebeuren – vastlopen: 1 slok (DRINKEN)!"},
+                    {"title":"🥂 [DRINKEN] Dorst-inhaalslag","desc":"DRINKEN: Wie de laagste dorstschuif heeft neemt 2 slokken om fris het nieuwe jaar in te gaan!"},
+                    {"title":"🕺 Countdown-beat 10 sec.","desc":"Iedereen trommelt 10 sec. een feestelijke beat op tafel of knieën – uit de maat: 1 slok!"},
+                    {"title":"🔥 Jaar-in-1-woord-battle","desc":"Iedereen noemt één woord voor afgelopen jaar – de groep kiest de beste. De rest neemt 1 slok!"}
                 ],
 
                 footerDiscordHint: "Vragen? Stuur me een bericht op Discord.",
@@ -3302,12 +3658,18 @@ appealTitle: "⚖️ Bezwaar indienen",
                 modeOptXmasAdult: "🎄❤️ Kerstspecial (alleen volwassenen 18+ · t/m 28 dec)",
                 modeOptSilvesterAdult: "🎆🥂 Oud & Nieuw-special (alleen volwassenen 18+ · 29 dec–1 jan)",
                 modeOptSilvesterKids: "🎆🧸 Oud & Nieuw-special (Kids & Familie · 29 dec–1 jan)",
+                modeOptHalloween: "🎃 Halloween-special (alleen op 31 okt)",
+                modeOptValentine: "💘 Valentijnsdag-special (alleen op 14 feb)",
+                modeOptPartyWild: "🔥🥂 Party-Extrem (alleen volwassenen 18+)",
                 modeOptKids: "🧸 Kinder- & familiemodus (6+ jaar · zonder alcohol & 18+)",
                 modeOptOffline: "📱 Offline Modus (1 apparaat / Pass & Play)",
                 modeHintAdult: "Partymodus: Klassieke regels voor volwassenen (18+, party- & flirtopdrachten).",
                 modeHintXmasAdult: "🎄❤️ Kerstspecial (18+ · elk jaar t/m 28-12): Alleen voor volwassenen! Eigen vragen & opdrachten zonder willekeurige ideeën – plus uitgebreid 18+-kerstrad.",
                 modeHintSilvesterAdult: "🎆🥂 Oud & Nieuw-special (18+ · elk jaar 29 dec–1 jan): Alleen voor volwassenen! Pittige nieuwjaarsvragen, feestopdrachten & uitgebreid 18+-vuurwerkrad.",
                 modeHintSilvesterKids: "🎆🧸 Oud & Nieuw-special (Kids & Familie · elk jaar 29 dec–1 jan): 100% kindvriendelijk, zonder alcohol & 18+ – met feestelijke ideeën & aftelrad!",
+                modeHintHalloween: "🎃 Halloween-special (alleen op 31 okt): Griezelig-leuke vragen, opdrachten & een eigen Halloween-rad – elk jaar exclusief op 31 oktober!",
+                modeHintValentine: "💘 Valentijnsdag-special (alleen op 14 feb): Lieve, charmante & speelse vragen, opdrachten & een Valentijnsrad – elk jaar exclusief op 14 februari!",
+                modeHintPartyWild: "🔥🥂 Party-Extrem (alleen volwassenen 18+ · hele jaar): Eigen vragen & opdrachten helemaal zonder willekeurige ideeën – plus een eigen 18+-rad. Respecteer grenzen!",
                 modeHintKids: "Kinder- & familiemodus: 100% kindvriendelijk, zonder alcohol & zonder 18+-inhoud – spannend op meerdere apparaten op afstand én lokaal (Pass & Play)!",
                 modeHintOffline: "Offline Modus: Zonder internet samen op 1 apparaat spelen – kies hieronder Party-, seizoensspecial- of Kindermodus.",
                 offlineSubmodeLabel: "🎭 Leeftijdsgroep in Offline Modus:",
@@ -3318,6 +3680,9 @@ appealTitle: "⚖️ Bezwaar indienen",
                 modeBadgeXmasAdult: "🎄❤️ Kerstspecial (18+)",
                 modeBadgeSilvesterAdult: "🎆🥂 Oud & Nieuw-special (18+)",
                 modeBadgeSilvesterKids: "🎆🧸 Oud & Nieuw-special (Kids & Familie)",
+                modeBadgeHalloween: "🎃 Halloween-special (31 okt)",
+                modeBadgeValentine: "💘 Valentijnsdag-special (14 feb)",
+                modeBadgePartyWild: "🔥🥂 Party-Extrem (18+)",
                 modeBadgeKids: "🧸 Kinder- & familiemodus (Alle leeftijden)",
                 silvesterKidsTitle: "Waarheid of Opdracht – Oud & Nieuw-special Kids & Familie 🎆🧸",
                 silvesterKidsSubtitle: "Vrolijke jaarwisseling voor jong & oud (29 dec–1 jan): zonder alcohol & 18+, met leuke ideeën en aftelrad!",
@@ -3385,7 +3750,142 @@ appealTitle: "⚖️ Bezwaar indienen",
                     { title: "💃 Feestdans-check 15 sec.", desc: "Laat 15 seconden je beste club-move zien. Weigeren: 3 slokken (DRINKEN)!" },
                     { title: "💦 5 sec. „Champagne-blaasalarm!“", desc: "Show van 5 seconden: knieën samen, kijk in paniek naar de klok en roep: „Nog 10 seconden – ik houd het niet meer!“" },
                     { title: "🥂 [DRINKEN] Eerlijke blaascheck", desc: "DRINKEN: Iedereen neemt 2 grote slokken en zet zijn blaasschuif bij ⚙️ Status instellen eerlijk +10% hoger!" },
-                    { title: "🎉 Gelukspartner-keuze", desc: "De groep kiest één speler die de komende 2 rondes met zijn/haar favoriet proost!" }
+                    { title: "🎉 Gelukspartner-keuze", desc: "De groep kiest één speler die de komende 2 rondes met zijn/haar favoriet proost!" },
+                    { title: "⚡ Snelle-vuur-vragen 3 sec.", desc: "De draaier stelt 3 snelle kiezen-of-delen-vragen – beantwoord elk in 3 sec. Twijfelen: 2 slokken (DRINKEN)!" },
+                    { title: "🍾 [DRINKEN] Nachtbrakers-veiling", desc: "DRINKEN: Wie dit jaar het laatst naar bed ging mag 3 slokken uitdelen!" },
+                    { title: "🎭 VIP-rode-loper-entree", desc: "Speel 10 sec. lang een extreem overdreven VIP-entree op een gala – anders 2 slokken!" },
+                    { title: "🔥 Hot-Seat Ja/Nee", desc: "Stel elke speler één snelle ja/nee-vraag – wie niet direct antwoordt neemt 1 slok (DRINKEN)!" }
+                ],
+                halloweenTitle: "Waarheid of Opdracht – Halloween-special 🎃👻",
+                halloweenSubtitle: "Exclusief op 31 okt: griezelig-leuke vragen, opdrachten & het Halloween-rad!",
+                halloweenSafetyHint: "🎃 Halloween-special (alleen op 31 okt): Griezelig-leuke opdrachten, eigen ideeën & het exclusieve Halloween-rad!",
+                halloweenTruthIdeas: [
+                    "Wat was jouw spannendste of engste moment ooit – echt of in een film?",
+                    "In welk bijgeloof (zwarte kat, spiegel...) geloof je stiekem een klein beetje?",
+                    "Wat was jouw beste Halloween-kostuum ooit – en je grappigste mislukking?",
+                    "Hoe lang zou jij het alleen volhouden in een echt spookhuis?",
+                    "Wie in deze groep zou als eerste overleven in een horrorfilm?",
+                    "Wat was de grappigste blunder tijdens een Halloween-avond?",
+                    "Welke mystery- of horrorfilm liet jou als laatste echt schrikken?",
+                    "Welk monster past het best bij jouw ochtendhumeur?",
+                    "Heb je iemand weleens voor de grap flink laten schrikken? Wat gebeurde er?",
+                    "Welk snoepje mag tijdens Halloween echt niet ontbreken?"
+                ],
+                halloweenDareIdeas: [
+                    "Praat de hele volgende ronde met een dramatische vampier- of spookstem!",
+                    "Doe 10 seconden lang jouw beste zombie-loop door de kamer!",
+                    "Lach 5 seconden als een echte sprookjesheks of schurk!",
+                    "Stuur je 3 griezeligste emoji's met een kort spookzinnetje in de livechat!",
+                    "Verzin in 10 seconden een mini-spookverhaal in precies twee zinnen!",
+                    "Bevries 15 seconden als een eng standbeeld – niet knipperen!",
+                    "Doe het beste uilengehuil of weerwolfgehuil dat je kunt!",
+                    "Sluip als een spook zonder geluid om je stoel heen!",
+                    "Vertel over iets gewoons (zoals tandenpoetsen) alsof het een spannende thriller is!",
+                    "Geef iemand in de groep een grappige monster-bijnaam voor de komende 2 rondes!"
+                ],
+                halloweenWheelSectors: [
+                    { title: "🎃 Pompoen-gezicht 10 sec.", desc: "Trek 10 seconden je grappigste of engste pompoen-gezicht!" },
+                    { title: "👻 Spook-echo", desc: "Herhaal de eerste woorden van je volgende zin zachtjes als een spookecho." },
+                    { title: "🦇 Vleermuis-dans", desc: "Wapper 10 seconden dramatisch met denkbeeldige vleermuisvleugels!" },
+                    { title: "🍬 Snoep of je leven!", desc: "De groep kiest: een lief compliment of een gekke bek trekken!" },
+                    { title: "🕷️ Spinnen-schrik", desc: "Doe 5 seconden alsof er een enorme knuffelspin over je arm loopt." },
+                    { title: "🌙 Volle-maan-gehuil", desc: "Huil kort samen met de speler links van je als een weerwolf!" },
+                    { title: "🧙 Toverspreuk", desc: "Verzin een gloednieuwe toverspreuk en vertel wat hij doet!" },
+                    { title: "💀 Skelet-freeze 15 sec.", desc: "Iedereen bevriest 15 seconden als standbeeld. Eerst bewegen is volgende!" },
+                    { title: "🕯️ Kaarslicht-verhaal", desc: "Bedenk één spannende openingszin voor een spookverhaal." },
+                    { title: "🧟 Zombie-slow-motion", desc: "Beweeg je handen 10 seconden lang in trage zombie-slow-motion." },
+                    { title: "🦉 Nachtwacht", desc: "Kijk 10 seconden met grote uilenogen de groep rond zonder te knipperen." },
+                    { title: "🎭 Kostuum-idee", desc: "Noem spontaan het gekste Halloween-kostuum voor je rechterbuur!" },
+                    { title: "🧪 Toverdrank-pitch", desc: "Noem 3 gekke ingrediënten voor jouw ultieme heksendrank – de groep geeft punten 1–10!" },
+                    { title: "🧛 Vampier-lach 5 sec.", desc: "Laat je meest dramatische „Muahahaha!“-vampierlach horen – wie eerst in de lach schiet is volgende!" },
+                    { title: "🔦 Zaklamp-blik", desc: "Trek 5 seconden je engste „Ik hoorde een geluid!“-gezicht!" },
+                    { title: "🕸️ Griezel-letterflits", desc: "Noem binnen 5 seconden 3 griezelige woorden met de letter „G“ (of „S“)!" }
+                ],
+                valentineTitle: "Waarheid of Opdracht – Valentijnsdag-special 💘🌹",
+                valentineSubtitle: "Exclusief op 14 feb: lieve vragen, complimentjes, warme opdrachten & het Valentijnsrad!",
+                valentineSafetyHint: "💘 Valentijnsdag-special (alleen op 14 feb): Lieve, charmante opdrachten, eigen ideeën & het exclusieve Valentijnsrad!",
+                valentineTruthIdeas: [
+                    "Wat is het mooiste compliment dat je ooit hebt gekregen?",
+                    "Welk klein gebaar tovert meteen een glimlach op jouw gezicht?",
+                    "Wat is jouw idee van een echt geslaagde date?",
+                    "Welk liedje doet je meteen denken aan een bijzonder persoon?",
+                    "Geloof je in liefde op het eerste gezicht – of op het tweede?",
+                    "Wat maakt iemand binnen 5 minuten direct sympathiek?",
+                    "Wat is jouw leukste of liefste Valentijnsherinnering?",
+                    "Welke eigenschap bewonder je het meest in anderen?",
+                    "Hoe voel jij je het meest gewaardeerd (woorden, tijd, knuffel, hulp…)?",
+                    "Als je vandaag een bedankkaartje zou schrijven, waarvoor zou het zijn?"
+                ],
+                valentineDareIdeas: [
+                    "Geef de speler links van je een echt, oprecht compliment!",
+                    "Stuur je 3 favoriete hart- of blij-emoji's in de livechat!",
+                    "Zeg in precies 3 woorden iets aardigs over iedereen in de groep!",
+                    "Maak met je handen een hart en houd het 5 seconden omhoog!",
+                    "Verzin in 10 seconden een lief of grappig rijmpje over vriendschap!",
+                    "Noem met een grote glimlach jouw favoriete feelgoodfilm!",
+                    "Noem 3 dingen waar je vandaag echt dankbaar voor bent!",
+                    "Geef in pantomime een denkbeeldige roos aan iemand naar keuze!",
+                    "Zeg op je warmste toon: „Fijn dat jij er bent!“",
+                    "Glimlach 10 seconden naar de groep – wie teruglacht geeft een high-five!"
+                ],
+                valentineWheelSectors: [
+                    { title: "💘 Hartelijk compliment", desc: "Geef een medespeler een oprecht compliment recht uit het hart!" },
+                    { title: "🌹 Pantomime-roos", desc: "Overhandig je rechterbuur een denkbeeldige roos met een buiging." },
+                    { title: "💌 Kaartje-tekst", desc: "Verzin een lieve of grappige boodschap voor de hele groep!" },
+                    { title: "😊 Glimlach-challenge 15 sec.", desc: "Houd 15 seconden je warmste glimlach vast!" },
+                    { title: "🎵 Favoriet liedje", desc: "Noem of neurie kort je favoriete feelgood-lovesong!" },
+                    { title: "✨ 3 dankbaarheden", desc: "Noem 3 fijne dingen die je kort geleden hebt meegemaakt." },
+                    { title: "🤝 High-five-ronde", desc: "Geef een vrolijke high-five (of stuur ✨🤝 in de livechat)!" },
+                    { title: "🍫 Lekkerste keuze", desc: "Zeg wat voor jou het perfecte Valentijnssnoepje is!" },
+                    { title: "🫶 Creatief hart", desc: "Maak het creatiefste hartje dat je kunt met je handen!" },
+                    { title: "🌟 Vriendschapsregel", desc: "Vertel in één zin wat echte vriendschap voor jou betekent." },
+                    { title: "🎀 Mini-belofte", desc: "Deel één klein aardig gebaar dat je morgen wilt doen!" },
+                    { title: "🎉 Groeps-toost", desc: "Proost samen (met jullie favoriete drankje) op een fijne dag!" },
+                    { title: "💘 3-Woorden-liefdeslied", desc: "Verzin binnen 5 seconden een romantische of grappige hittitel van precies 3 woorden!" },
+                    { title: "🌸 Complimenten-ketting", desc: "Start een ketting: geef iemand een compliment en die geeft er direct een door!" },
+                    { title: "🎬 RomCom-scène 5 sec.", desc: "Zwaai 5 seconden overdreven romantisch in slow-motion regen als in een film!" },
+                    { title: "💐 Boeket-quiz", desc: "Iedereen raadt snel jouw favoriete bloemkleur – wie goed raadt krijgt een virtueel hartje!" }
+                ],
+                birthdayHead: "🎂 Verjaardag",
+                birthdayLockedBadge: "🔒 Vergrendeld",
+                birthdayHint: "Vul je geboortedatum eenmalig in voor een jaarlijks verjaardagscadeau! Daarna kan deze niet meer worden gewijzigd.",
+                birthdaySaveBtn: "Opslaan",
+                birthdayLockedNote: "Je geboortedatum is definitief opgeslagen en kan niet meer worden gewijzigd.",
+                birthdayClaimInlineBtn: "🎁 Verjaardagscadeau ophalen",
+                birthdayEyebrow: "🎂 JOUW VERJAARDAG",
+                birthdayTitle: "Gefeliciteerd met je verjaardag! 🎉",
+                birthdayDesc: "We vieren jouw dag! Haal nu je jaarlijkse verjaardagscadeau op.",
+                birthdayConfirmBtn: "Verjaardagscadeau claimen 🎁",
+                birthdayCloseBtn: "Later",
+                birthdayBadgePrefix: "Exclusieve badge:",
+                birthdaySavedToast: "🎂 Je geboortedatum is definitief opgeslagen!",
+                birthdayClaimedToast: "🎉 +150 XP, +100 Munten, +2 Jokers & Verjaardagsbadge ontvangen!",
+                birthdayAlreadyLockedErr: "Je geboortedatum is al opgeslagen en kan niet meer worden gewijzigd.",
+                birthdayInvalidErr: "Kies een geldige geboortedatum.",
+                birthdayNetworkErr: "Verbindingsfout bij opslaan. Probeer het opnieuw.",
+                birthdayConfirmSave: "Wil je {date} definitief opslaan? Daarna kan je geboortedatum niet meer worden gewijzigd.",
+                partyWildTitle: "Waarheid of Opdracht – Party-Extrem 18+ 🔥🥂",
+                partyWildSubtitle: "Het hele jaar door, ondeugend & alleen voor volwassenen (18+): eigen vragen & opdrachten zonder willekeurige ideeën en een eigen 18+-rad!",
+                partyWildSafetyHint: "🔥🥂 Party-Extrem (alleen 18+): Schrijf alle vragen & opdrachten zelf (geen willekeurige ideeën). Respecteer elkaars grenzen – water telt altijd als slok!",
+                partyWildWheelSectors: [
+                    { title: "🔥 Hete biecht", desc: "De groep stelt 1 gedurfde 18+-vraag. Eerlijk antwoorden – of 2 slokken (DRINKEN)!" },
+                    { title: "🥂 [DRINKEN] Groepstoost", desc: "DRINKEN: Iedereen heft het glas, roept zijn favoriete feestkreet en neemt 1 flinke slok!" },
+                    { title: "😳 Eerlijke status-check!", desc: "Werk eerlijk je toilet- & dorst-schuif bij – wie hem het langst niet bewoog neemt 1 slok!" },
+                    { title: "🎭 5-sec. clubdrama", desc: "Speel 5 seconden extreem dramatisch hoe je het laatste drankje redt. Wie lacht: 1 slok!" },
+                    { title: "👀 Oogcontact-duel", desc: "20 seconden diep oogcontact met je overbuur. Wie eerst knippert of lacht: 2 slokken!" },
+                    { title: "💃 Slow-mo dans", desc: "10 seconden overdreven slow-motion dansen voor de groep. Anders 2 slokken!" },
+                    { title: "💋 Flirtpro", desc: "Geef je linkerbuur de meest cheesy openingszin van de avond met vol zelfvertrouwen!" },
+                    { title: "🚿 Drukke wc-paniek", desc: "Onschuldige acteeropdracht van 5 seconden: beeld overdreven uit hoe je op een bezet clubtoilet wacht!" },
+                    { title: "🍻 Mini-waterval", desc: "DRINKEN: Iedereen neemt tegelijk een kleine slok (water telt ook) – wie eerst stopt kiest de volgende vraag!" },
+                    { title: "🎯 Wissel-uitdaging", desc: "Kies een speler: wissel tot de volgende ronde van plek of glas (of ieder 1 slok)!" },
+                    { title: "📱 Verkeerde-hand-regel", desc: "Tot je volgende beurt raak je je glas alleen met je zwakke hand aan. Foutje: 1 slok!" },
+                    { title: "👑 Party-koning(in)", desc: "Kies 1 speler voor een eerlijk compliment – en 1 speler die 1 slok neemt!" },
+                    { title: "⚡ 3-Seconden Hot Seat", desc: "De groep stelt 3 snelle vragen achter elkaar – antwoord elk in 3 sec! Twijfelen: 2 slokken (DRINKEN)!" },
+                    { title: "🔥 [DRINKEN] Durf-verdubbelaar", desc: "DRINKEN: Wie het voorzichtigst speelde kiest tussen 1 extra slok of 10 sec. schijnwerper-dans!" },
+                    { title: "🎲 Willekeurig duel", desc: "Kies een tegenstander voor steen-papier-schaar (of kies 1–5 in de chat). Verliezer neemt 2 slokken!" },
+                    { title: "🎭 Reality-TV-biechtstoel", desc: "Praat 10 sec. tegen een denkbeeldige camera als in een reality-TV-biecht over je partystemming!" },
+                    { title: "🚫 Verboden-woord-val", desc: "Kies 1 onschuldig woord (zoals „drank“ of „bro“). Wie het tot de volgende ronde zegt neemt 1 slok!" },
+                    { title: "🥂 [DRINKEN] Alles-of-niets-toost", desc: "DRINKEN: Geef je gekozen speler een gedurfd compliment OF neem nu 2 slokken (water telt ook)!" }
                 ],
                 xmasAdultTitle: "Waarheid of Opdracht – Kerstspecial 18+ 🎄❤️",
                 xmasAdultSubtitle: "Feestelijk, ondeugend & alleen voor volwassenen (t/m 28 dec): eigen vragen & opdrachten zonder willekeurige vragen en een uitgebreid kerstrad!",
@@ -3410,7 +3910,11 @@ appealTitle: "⚖️ Bezwaar indienen",
                     { title: "🥶 5 sec. IJsregen-bibber", desc: "Ga 5 seconden op je tenen staan met knieën stijf tegen elkaar alsof de koude winterwind recht op je blaas slaat!" },
                     { title: "🦌 Rendier-wc-stop", desc: "De komende 2 rondes vrijwillig geen toiletpauze (bij echte nood geldt altijd de lek-knop!) – of direct 3 slokken (DRINKEN)!" },
                     { title: "💧 [DRINKEN] Sneeuwwater-druktest", desc: "DRINKEN: Neem 3 grote slokken water of glühwein en zeg eerlijk in procenten (0–100%) hoe vol jouw blaas nu zit!" },
-                    { title: "🔥 5 sec. Kerst-nieuwsbericht", desc: "Roep 5 seconden dramatisch als nieuwslezer: „Extra nieuws: ik blijf bijna niet droog tot het uitpakken!“ en stuur 💦🎄 in de livechat!" }
+                    { title: "🔥 5 sec. Kerst-nieuwsbericht", desc: "Roep 5 seconden dramatisch als nieuwslezer: „Extra nieuws: ik blijf bijna niet droog tot het uitpakken!“ en stuur 💦🎄 in de livechat!" },
+                    { title: "🎲 Stout-duel", desc: "Kies een rivaal voor steen-papier-schaar – verliezer biecht 1 ondeugend wintergeheim op of neemt 2 slokken (DRINKEN)!" },
+                    { title: "🍷 [DRINKEN] Haardvuur-flits", desc: "DRINKEN: Wie dit jaar ooit te laat op een feestje kwam neemt 2 slokken!" },
+                    { title: "✨ Fout kerstplezier", desc: "Fluister (of typ in de chat) welk kerstliedje of welke film je stiekem geweldig vindt – anders 2 slokken!" },
+                    { title: "👑 Feestbaas 1 ronde", desc: "Eén ronde lang kies jij het motto bij de volgende toost – de traagste neemt 1 extra slok!" }
                 ],
                 kidsTitle: "Waarheid of Opdracht – Kinderen & Familie 🧸🎉",
                 kidsSubtitle: "Stel om de beurt spannende vragen of opdrachten (lokaal of op meerdere apparaten) – daarna draait het vrolijke rad!",
@@ -3514,7 +4018,11 @@ appealTitle: "⚖️ Bezwaar indienen",
                     { title: "🌊 Stadion-La-Ola", desc: "Iedereen maakt samen een enorme stadion-wave door beide armen hoog de lucht in te gooien en „Joehoe!“ te roepen!" },
                     { title: "🧦 Sokken- & sloffen-kleurcheck", desc: "Iedereen kijkt naar zijn voeten en roept of typt welke kleur sokken (of sloffen) hij/zij draagt – dezelfde kleuren geven een virtuele high-five!" },
                     { title: "🦉 Nieuwsgierige uil-blik 15 sec.", desc: "Iedereen zet 15 seconden lang supergrote uilenogen op en draait langzaam zijn hoofd naar links en rechts!" },
-                    { title: "🎵 Groepsritme-klappen", desc: "Iedereen telt „1, 2, 3, START!“ en klapt 10 seconden samen op het ritme van een bekend liedje zoals „Lang zal ze leven“!" }
+                    { title: "🎵 Groepsritme-klappen", desc: "Iedereen telt „1, 2, 3, START!“ en klapt 10 seconden samen op het ritme van een bekend liedje zoals „Lang zal ze leven“!" },
+                    { title: "⚡ Dieren-flitsketting", desc: "Noem om de beurt binnen 3 seconden een ander dier – een dubbel dier betekent een gekke dierensnoet!" },
+                    { title: "🦸 Superhelden-landing", desc: "Iedereen springt één keer vrolijk omhoog en landt in een supercoole superhelden-pose!" },
+                    { title: "😄 Niet-lachen-duel 15 sec.", desc: "Iedereen kijkt zo serieus als een steen terwijl de draaier 15 sec. gekke geluiden maakt – wie lacht zwaait vrolijk!" },
+                    { title: "🎩 Toverhoed-verrassing", desc: "Doe alsof je een supergek dier uit een onzichtbare toverhoed haalt – iedereen raadt welk dier het is!" }
                 ],
                 kidsXmasWheelSectors: [
                     { title: "☕ Warme choco- of appelsap-pauze", desc: "Iedereen neemt een grote slok warme chocomel, appelsap of water – „Vrolijk kerstfeest!“" },
@@ -3528,7 +4036,11 @@ appealTitle: "⚖️ Bezwaar indienen",
                     { title: "🛷 Arrenslee-turbo 15 sec.", desc: "Iedereen gaat zitten, pakt denkbeeldige teugels vast en stuurt 15 seconden een snelle kerstslee door scherpe bochten!" },
                     { title: "⛄ Smeltende sneeuwpop", desc: "Iedereen staat rechtop als een sneeuwpop en „smelt“ in 10 seconden heel langzaam tot op de grond!" },
                     { title: "🎁 Cadeaupapier-geritsel 15 sec.", desc: "Iedereen beweegt zijn handen razendsnel 15 seconden lang met „Rits-rats-ritsel!“ alsof je 10 kerstcadeaus inpakt!" },
-                    { title: "🧦 Reuzencadeau uitpakken", desc: "Iedereen beeldt 15 seconden uit hoe hij het grootste, meest verrassende kerstcadeau ooit uitpakt!" }
+                    { title: "🧦 Reuzencadeau uitpakken", desc: "Iedereen beeldt 15 seconden uit hoe hij het grootste, meest verrassende kerstcadeau ooit uitpakt!" },
+                    { title: "🦌 Rendier-neustik", desc: "Iedereen tikt zichzelf razendsnel 10 keer zacht op de neus en roept „Rudolph!“!" },
+                    { title: "🍪 Favoriete lekkernij-flits", desc: "Iedereen roept of stuurt in de chat binnen 1 sec. zijn favoriete kerstsnoepje (🍪/🍫)!" },
+                    { title: "🎶 Jingle-Bells-neuriën", desc: "Iedereen neuriet 10 seconden vrolijk „Jingle Bells“ met een zacht ritme!" },
+                    { title: "⭐ Kerstster-rekken", desc: "Iedereen strekt armen en benen wijd uit als een stralende kerstster en houdt 10 seconden vast!" }
                 ],
                 kidsSilvesterWheelSectors: [
                     { title: "🧃 Kinderchampagne- & sap-proost", desc: "Iedereen proost met water of vruchtensap en roept „Gelukkig nieuwjaar!“" },
@@ -3542,7 +4054,11 @@ appealTitle: "⚖️ Bezwaar indienen",
                     { title: "🍀 Geluks-emoji-vuurwerk", desc: "Iedereen stuurt tegelijk zijn 3 leukste feest-emoji's in de livechat (of roept 3 gelukswoorden)!" },
                     { title: "🎺 Feesttoeter-koor", desc: "Iedereen houdt 10 seconden een denkbeeldige feesttoeter vast en blaast vrolijk „Toet-toet!“" },
                     { title: "🌟 Nieuwjaars-superkracht", desc: "Iedereen vertelt in één zin welk leuk doel of welke gekke superkracht hij/zij wil voor het nieuwe jaar!" },
-                    { title: "🕛 Slow-motion countdown", desc: "Iedereen telt van 5 naar 0 af in extreme slow-motion en eindigt met een stille confetti-explosie!" }
+                    { title: "🕛 Slow-motion countdown", desc: "Iedereen telt van 5 naar 0 af in extreme slow-motion en eindigt met een stille confetti-explosie!" },
+                    { title: "🎆 Vuurpijl-geluidenkoor", desc: "Op „3!“ maakt iedereen tegelijk zijn grappigste vuurpijl-geluid („Ziiiiis – PANG!“)!" },
+                    { title: "🏆 Mini-doel-juich", desc: "Iedereen noemt of typt 1 leuk ding dat hij/zij in het nieuwe jaar wil leren of proberen!" },
+                    { title: "🪩 Discobal-draai 10 sec.", desc: "Iedereen draait 10 seconden rustig rond met sprankelende handen als een vrolijke discobal!" },
+                    { title: "🍀 Klavertje-4-gelukssprong", desc: "Iedereen maakt 4 gelukssprongetjes op zijn plek en sluit af met een dikke klap!" }
                 ],
                 kidsTruthIdeas: [
                     "Wat is je allerliefste dier – en wat vind je daar zo leuk of bijzonder aan?",
@@ -4392,6 +4908,9 @@ appealTitle: "⚖️ Bezwaar indienen",
             const lmXmasAdult = document.getElementById("ui-mode-opt-xmas-adult"); if (lmXmasAdult && t.modeOptXmasAdult) lmXmasAdult.innerText = t.modeOptXmasAdult;
             const lmSilvAdult = document.getElementById("ui-mode-opt-silvester-adult"); if (lmSilvAdult && t.modeOptSilvesterAdult) lmSilvAdult.innerText = t.modeOptSilvesterAdult;
             const lmSilvKids = document.getElementById("ui-mode-opt-silvester-kids"); if (lmSilvKids && t.modeOptSilvesterKids) lmSilvKids.innerText = t.modeOptSilvesterKids;
+            const lmHall = document.getElementById("ui-mode-opt-halloween"); if (lmHall && t.modeOptHalloween) lmHall.innerText = t.modeOptHalloween;
+            const lmVal = document.getElementById("ui-mode-opt-valentine"); if (lmVal && t.modeOptValentine) lmVal.innerText = t.modeOptValentine;
+            const lmPartyWild = document.getElementById("ui-mode-opt-party-wild"); if (lmPartyWild && t.modeOptPartyWild) lmPartyWild.innerText = t.modeOptPartyWild;
             const lmKids = document.getElementById("ui-mode-opt-kids"); if (lmKids && t.modeOptKids) lmKids.innerText = t.modeOptKids;
             const lmOffline = document.getElementById("ui-mode-opt-offline"); if (lmOffline && t.modeOptOffline) lmOffline.innerText = t.modeOptOffline;
             const osmLbl = document.getElementById("ui-offline-submode-label"); if (osmLbl && t.offlineSubmodeLabel) osmLbl.innerText = t.offlineSubmodeLabel;
@@ -4399,13 +4918,20 @@ appealTitle: "⚖️ Bezwaar indienen",
             const osmXmasAdult = document.getElementById("ui-offline-submode-xmas-adult"); if (osmXmasAdult && t.modeOptXmasAdult) osmXmasAdult.innerText = t.modeOptXmasAdult;
             const osmSilvAdult = document.getElementById("ui-offline-submode-silvester-adult"); if (osmSilvAdult && t.modeOptSilvesterAdult) osmSilvAdult.innerText = t.modeOptSilvesterAdult;
             const osmSilvKids = document.getElementById("ui-offline-submode-silvester-kids"); if (osmSilvKids && t.modeOptSilvesterKids) osmSilvKids.innerText = t.modeOptSilvesterKids;
+            const osmHall = document.getElementById("ui-offline-submode-halloween"); if (osmHall && t.modeOptHalloween) osmHall.innerText = t.modeOptHalloween;
+            const osmVal = document.getElementById("ui-offline-submode-valentine"); if (osmVal && t.modeOptValentine) osmVal.innerText = t.modeOptValentine;
+            const osmPartyWild = document.getElementById("ui-offline-submode-party-wild"); if (osmPartyWild && t.modeOptPartyWild) osmPartyWild.innerText = t.modeOptPartyWild;
             const osmKids = document.getElementById("ui-offline-submode-kids"); if (osmKids && t.modeOptKids) osmKids.innerText = t.modeOptKids;
             const lwmLbl = document.getElementById("ui-lobby-wait-mode-label"); if (lwmLbl && t.lobbyWaitModeLabel) lwmLbl.innerText = t.lobbyWaitModeLabel;
             const lwmAdult = document.getElementById("ui-wait-mode-opt-adult"); if (lwmAdult && t.modeOptAdult) lwmAdult.innerText = t.modeOptAdult;
             const lwmXmasAdult = document.getElementById("ui-wait-mode-opt-xmas-adult"); if (lwmXmasAdult && t.modeOptXmasAdult) lwmXmasAdult.innerText = t.modeOptXmasAdult;
             const lwmSilvAdult = document.getElementById("ui-wait-mode-opt-silvester-adult"); if (lwmSilvAdult && t.modeOptSilvesterAdult) lwmSilvAdult.innerText = t.modeOptSilvesterAdult;
             const lwmSilvKids = document.getElementById("ui-wait-mode-opt-silvester-kids"); if (lwmSilvKids && t.modeOptSilvesterKids) lwmSilvKids.innerText = t.modeOptSilvesterKids;
+            const lwmHall = document.getElementById("ui-wait-mode-opt-halloween"); if (lwmHall && t.modeOptHalloween) lwmHall.innerText = t.modeOptHalloween;
+            const lwmVal = document.getElementById("ui-wait-mode-opt-valentine"); if (lwmVal && t.modeOptValentine) lwmVal.innerText = t.modeOptValentine;
+            const lwmPartyWild = document.getElementById("ui-wait-mode-opt-party-wild"); if (lwmPartyWild && t.modeOptPartyWild) lwmPartyWild.innerText = t.modeOptPartyWild;
             const lwmKids = document.getElementById("ui-wait-mode-opt-kids"); if (lwmKids && t.modeBadgeKids) lwmKids.innerText = t.modeBadgeKids;
+            try { if (typeof updateBirthdayLanguageUI === "function") updateBirthdayLanguageUI(); } catch (_) {}
             try { applyChristmasSeasonTexts(); } catch (_) {}
             try { if (typeof applyLobbyModeUI === "function") applyLobbyModeUI(); } catch (_) {}
             const rateLbl = document.getElementById("ui-btn-rate-label");
@@ -4861,6 +5387,16 @@ let truthCount = 0;
             const md = getBerlinDateKey(d).slice(5, 10);
             return md >= "12-29" || md <= "01-01";
         }
+        /** Halloween-Special: jedes Jahr exklusiv am 31.10. (Europe/Berlin) */
+        function isHalloweenDay(d = new Date()) {
+            return getBerlinDateKey(d).slice(5, 10) === "10-31";
+        }
+        /** Valentinstag-Special: jedes Jahr exklusiv am 14.02. (Europe/Berlin) */
+        function isValentineDay(d = new Date()) {
+            return getBerlinDateKey(d).slice(5, 10) === "02-14";
+        }
+        window.isHalloweenDay = isHalloweenDay;
+        window.isValentineDay = isValentineDay;
         function getShopEmoteCatalog() {
             const list = PREMIUM_EMOTES.slice();
             if (isChristmasShopSeason()) {
@@ -5863,6 +6399,7 @@ let truthCount = 0;
                     updateOnlineStatus(true);
                 }
                 try { if (typeof checkHeiligabendReward === "function") checkHeiligabendReward(); } catch (_) {}
+                try { if (typeof checkBirthdayReward === "function") checkBirthdayReward(); } catch (_) {}
                 checkAdminPermissions();
                 try { if (typeof syncContentFilterSettingsFromServer === "function") syncContentFilterSettingsFromServer(); } catch (_) {}
                 try { if (typeof syncAdminEventSettingsFromServer === "function") syncAdminEventSettingsFromServer(); } catch (_) {}
@@ -7325,6 +7862,7 @@ let truthCount = 0;
             try { updateNotifSettingsUI(); } catch (e) {}
             try { updatePresenceButtonsUI(); } catch (e) {}
             try { updateSnowToggleUI(); } catch (e) {}
+            try { if (typeof loadAndRenderBirthdayProfile === "function") loadAndRenderBirthdayProfile(); } catch (_) {}
             const modal = document.getElementById("profile-modal");
             if (modal) modal.classList.remove("hidden");
             saveActivePage({ page: "profile" });
@@ -7398,6 +7936,12 @@ let truthCount = 0;
                                 if (typeof b === "string" && b.startsWith("🎄 Heiligabend ") && b !== hbId) {
                                     const yr = b.slice("🎄 Heiligabend ".length);
                                     items.push({ id: b, name: currentLang === "nl" ? `Kerstavond ${yr}` : currentLang === "en" ? `Christmas Eve ${yr}` : `Heiligabend ${yr}`, current: 1, target: 1, tier: "gold" });
+                                }
+                            });
+                            (unlockedBadges || []).forEach(b => {
+                                if (typeof b === "string" && b.startsWith("🎂 Geburtstag ")) {
+                                    const yr = b.slice("🎂 Geburtstag ".length);
+                                    items.push({ id: b, name: currentLang === "nl" ? `Verjaardag ${yr}` : currentLang === "en" ? `Birthday ${yr}` : `Geburtstag ${yr}`, current: 1, target: 1, tier: "gold" });
                                 }
                             });
                             return items;
@@ -7589,11 +8133,17 @@ let truthCount = 0;
                 if (typeof badge === "string" && badge.startsWith("🎄 Heiligabend ")) {
                     return "🎄 Christmas Eve " + badge.slice("🎄 Heiligabend ".length);
                 }
+                if (typeof badge === "string" && badge.startsWith("🎂 Geburtstag ")) {
+                    return "🎂 Birthday " + badge.slice("🎂 Geburtstag ".length);
+                }
                 return map[badge] || badge;
             }
             if (currentLang === "nl") {
                 if (typeof badge === "string" && badge.startsWith("🎄 Heiligabend ")) {
                     return "🎄 Kerstavond " + badge.slice("🎄 Heiligabend ".length);
+                }
+                if (typeof badge === "string" && badge.startsWith("🎂 Geburtstag ")) {
+                    return "🎂 Verjaardag " + badge.slice("🎂 Geburtstag ".length);
                 }
             }
             return badge;
@@ -8606,6 +9156,9 @@ let truthCount = 0;
             const kidsNow = (typeof isKidsMode === "function") && isKidsMode();
             const silvKidsNow = (typeof isSilvesterKidsMode === "function") && isSilvesterKidsMode();
             const silvAdultNow = (typeof isSilvesterAdultMode === "function") && isSilvesterAdultMode();
+            const hallNow = (typeof isHalloweenMode === "function") && isHalloweenMode();
+            const valNow = (typeof isValentineMode === "function") && isValentineMode();
+            const partyWildNow = (typeof isPartyWildMode === "function") && isPartyWildMode();
             const xmasAdultNow = (typeof isXmasAdultMode === "function") && isXmasAdultMode();
             if (silvKidsNow) {
                 if (mainTitle && t.silvesterKidsTitle) mainTitle.innerText = t.silvesterKidsTitle;
@@ -8623,6 +9176,21 @@ let truthCount = 0;
                 if (lobbyHint) {
                     lobbyHint.innerText = t.privateLobbyHint || lobbyHint.innerText;
                 }
+            } else if (hallNow) {
+                if (mainTitle && t.halloweenTitle) mainTitle.innerText = t.halloweenTitle;
+                if (sub && t.halloweenSubtitle) sub.innerText = t.halloweenSubtitle;
+                if (setupHead && t.setupHead) setupHead.innerText = t.setupHead;
+                if (lobbyHint && t.privateLobbyHint) lobbyHint.innerText = t.privateLobbyHint;
+            } else if (valNow) {
+                if (mainTitle && t.valentineTitle) mainTitle.innerText = t.valentineTitle;
+                if (sub && t.valentineSubtitle) sub.innerText = t.valentineSubtitle;
+                if (setupHead && t.setupHead) setupHead.innerText = t.setupHead;
+                if (lobbyHint && t.privateLobbyHint) lobbyHint.innerText = t.privateLobbyHint;
+            } else if (partyWildNow) {
+                if (mainTitle && t.partyWildTitle) mainTitle.innerText = t.partyWildTitle;
+                if (sub && t.partyWildSubtitle) sub.innerText = t.partyWildSubtitle;
+                if (setupHead && t.setupHead) setupHead.innerText = t.setupHead;
+                if (lobbyHint && t.privateLobbyHint) lobbyHint.innerText = t.privateLobbyHint;
             } else if (silvAdultNow) {
                 if (mainTitle && t.silvesterAdultTitle) mainTitle.innerText = t.silvesterAdultTitle;
                 if (sub && t.silvesterAdultSubtitle) sub.innerText = t.silvesterAdultSubtitle;
@@ -9054,6 +9622,8 @@ let truthCount = 0;
                             closeHeiligabendModal();
                         }
                     } catch (_) {}
+                    try { if (typeof applyLobbyModeUI === "function") applyLobbyModeUI(); } catch (_) {}
+                    try { if (typeof checkBirthdayReward === "function") checkBirthdayReward(); } catch (_) {}
                     try { checkAdventReward(); } catch (_) {}
                 } catch (_) {}
             }, 15000);
@@ -9358,15 +9928,24 @@ let truthCount = 0;
             const xmasAdultN = Number(m.xmas_adult) || 0;
             const silvKidsN = Number(m.silvester_kids) || 0;
             const silvAdultN = Number(m.silvester_adult) || 0;
+            const hallN = Number(m.halloween) || 0;
+            const valN = Number(m.valentine) || 0;
+            const partyWildN = Number(m.party_wild) || 0;
             let valText = "";
             if (pop === "party") {
                 valText = lang === "de" ? "Partymodus" : lang === "nl" ? "Partymodus" : "Party Mode";
+            } else if (pop === "party_wild") {
+                valText = lang === "de" ? "Party-Extrem 18+" : lang === "nl" ? "Party-Extrem 18+" : "Party Extreme 18+";
             } else if (pop === "kids") {
                 valText = lang === "de" ? "Kinder & Familie" : lang === "nl" ? "Kinderen & Familie" : "Kids & Family";
             } else if (pop === "silvester_kids") {
                 valText = lang === "de" ? "Silvester Kids & Familie" : lang === "nl" ? "Oud & Nieuw Kids & Familie" : "New Year's Kids & Family";
             } else if (pop === "silvester_adult") {
                 valText = lang === "de" ? "Silvester-Special 18+" : lang === "nl" ? "Oud & Nieuw-special 18+" : "New Year's Special 18+";
+            } else if (pop === "halloween") {
+                valText = lang === "de" ? "Halloween-Special" : lang === "nl" ? "Halloween-special" : "Halloween Special";
+            } else if (pop === "valentine") {
+                valText = lang === "de" ? "Valentinstag-Special" : lang === "nl" ? "Valentijnsdag-special" : "Valentine's Special";
             } else if (pop === "xmas_adult") {
                 valText = lang === "de" ? "Weihnachtsspecial 18+" : lang === "nl" ? "Kerstspecial 18+" : "Christmas Special 18+";
             } else if (pop === "tie") {
@@ -9380,10 +9959,10 @@ let truthCount = 0;
                 ? `🔥 Populairste modus vandaag: ${valText}`
                 : `🔥 Top mode today: ${valText}`;
             const title = lang === "de"
-                ? `Heutige Runden/Lobbys – Party: ${fmtNum(partyN)} · Silvester 18+: ${fmtNum(silvAdultN)} · Silvester Kids: ${fmtNum(silvKidsN)} · Weihnachtsspecial 18+: ${fmtNum(xmasAdultN)} · Kinder & Familie: ${fmtNum(kidsN)}`
+                ? `Heutige Runden/Lobbys – Party: ${fmtNum(partyN)} · Party-Extrem 18+: ${fmtNum(partyWildN)} · Silvester 18+: ${fmtNum(silvAdultN)} · Silvester Kids: ${fmtNum(silvKidsN)} · Halloween: ${fmtNum(hallN)} · Valentinstag: ${fmtNum(valN)} · Weihnachtsspecial 18+: ${fmtNum(xmasAdultN)} · Kinder & Familie: ${fmtNum(kidsN)}`
                 : lang === "nl"
-                ? `Vandaag gespeeld – Party: ${fmtNum(partyN)} · Oud & Nieuw 18+: ${fmtNum(silvAdultN)} · Oud & Nieuw Kids: ${fmtNum(silvKidsN)} · Kerstspecial 18+: ${fmtNum(xmasAdultN)} · Kinderen & Familie: ${fmtNum(kidsN)}`
-                : `Today's sessions – Party: ${fmtNum(partyN)} · NYE 18+: ${fmtNum(silvAdultN)} · NYE Kids: ${fmtNum(silvKidsN)} · Christmas Special 18+: ${fmtNum(xmasAdultN)} · Kids & Family: ${fmtNum(kidsN)}`;
+                ? `Vandaag gespeeld – Party: ${fmtNum(partyN)} · Party-Extrem 18+: ${fmtNum(partyWildN)} · Oud & Nieuw 18+: ${fmtNum(silvAdultN)} · Oud & Nieuw Kids: ${fmtNum(silvKidsN)} · Halloween: ${fmtNum(hallN)} · Valentijnsdag: ${fmtNum(valN)} · Kerstspecial 18+: ${fmtNum(xmasAdultN)} · Kinderen & Familie: ${fmtNum(kidsN)}`
+                : `Today's rounds/lobbies – Party: ${fmtNum(partyN)} · Party Extreme 18+: ${fmtNum(partyWildN)} · NYE 18+: ${fmtNum(silvAdultN)} · NYE Kids: ${fmtNum(silvKidsN)} · Halloween: ${fmtNum(hallN)} · Valentine's: ${fmtNum(valN)} · Christmas 18+: ${fmtNum(xmasAdultN)} · Kids & Family: ${fmtNum(kidsN)}`;
             return { label, title };
         }
 
@@ -10483,6 +11062,260 @@ let truthCount = 0;
         window.claimHeiligabendReward = claimHeiligabendReward;
         setTimeout(function () { try { checkHeiligabendReward(); } catch (_) {} }, 2400);
 
+        // --- Einmaliges Geburtsdatum & jährliches Geburtstagsgeschenk ---
+        let _birthdayStatusCache = null;
+        let _birthdayDismissedInSession = false;
+
+        function formatBirthDateDisplay(isoDate) {
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || "").trim());
+            if (!m) return String(isoDate || "—");
+            if (currentLang === "en") return `${m[2]}/${m[3]}/${m[1]}`;
+            return `${m[3]}.${m[2]}.${m[1]}`;
+        }
+
+        function setBirthdayFeedback(msg, kind = "") {
+            const el = document.getElementById("birthday-feedback-msg");
+            if (!el) return;
+            if (!msg) {
+                el.innerText = "";
+                el.classList.add("hidden");
+                el.classList.remove("is-error", "is-success");
+                return;
+            }
+            el.innerText = msg;
+            el.classList.remove("hidden", "is-error", "is-success");
+            if (kind === "error") el.classList.add("is-error");
+            if (kind === "success") el.classList.add("is-success");
+        }
+
+        function updateBirthdayLanguageUI() {
+            const t = translations[currentLang] || translations.de || {};
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.innerText = val; };
+            setTxt("ui-birthday-head", t.birthdayHead || "🎂 Geburtstag");
+            setTxt("birthday-locked-badge", t.birthdayLockedBadge || "🔒 Gesperrt");
+            setTxt("ui-birthday-hint", t.birthdayHint || "");
+            setTxt("ui-birthday-save-btn", t.birthdaySaveBtn || "Speichern");
+            setTxt("ui-birthday-locked-note", t.birthdayLockedNote || "");
+            setTxt("ui-birthday-claim-inline-btn", t.birthdayClaimInlineBtn || "🎁 Geburtstagsgeschenk abholen");
+            setTxt("birthday-eyebrow", t.birthdayEyebrow || "🎂 DEIN GEBURTSTAG");
+            setTxt("birthday-title", t.birthdayTitle || "Alles Gute zum Geburtstag! 🎉");
+            setTxt("birthday-desc", t.birthdayDesc || "");
+            setTxt("birthday-confirm-btn", t.birthdayConfirmBtn || "Geburtstagsgeschenk einlösen 🎁");
+            setTxt("birthday-close-btn", t.birthdayCloseBtn || "Später");
+            const badgeLbl = document.getElementById("birthday-badge-label");
+            if (badgeLbl) {
+                const yr = (_birthdayStatusCache && _birthdayStatusCache.year) || getBerlinDateKey().slice(0, 4);
+                const localizedBadge = currentLang === "nl" ? `Verjaardag ${yr}` : currentLang === "en" ? `Birthday ${yr}` : `Geburtstag ${yr}`;
+                badgeLbl.innerText = `${t.birthdayBadgePrefix || "Exklusives Badge:"} 🎂 ${localizedBadge}`;
+            }
+            const dateInp = document.getElementById("profile-birthday-input");
+            if (dateInp) dateInp.max = getBerlinDateKey();
+        }
+
+        function renderBirthdayProfileState(data) {
+            updateBirthdayLanguageUI();
+            const box = document.getElementById("profile-birthday-box");
+            if (!box) return;
+            if (isOfflineGuest) {
+                box.classList.add("hidden");
+                return;
+            }
+            box.classList.remove("hidden");
+            const inpWrap = document.getElementById("birthday-input-wrap");
+            const lockedWrap = document.getElementById("birthday-locked-wrap");
+            const lockedBadge = document.getElementById("birthday-locked-badge");
+            const savedDisp = document.getElementById("birthday-saved-display");
+            const claimBtn = document.getElementById("ui-birthday-claim-inline-btn");
+            const birthDate = String((data && data.birthDate) || "").trim();
+            if (birthDate) {
+                if (inpWrap) inpWrap.classList.add("hidden");
+                if (lockedWrap) lockedWrap.classList.remove("hidden");
+                if (lockedBadge) lockedBadge.classList.remove("hidden");
+                if (savedDisp) savedDisp.innerText = `🎂 ${formatBirthDateDisplay(birthDate)}`;
+                if (claimBtn) {
+                    const canClaim = Boolean(data && data.isBirthday && !data.claimed);
+                    claimBtn.classList.toggle("hidden", !canClaim);
+                }
+            } else {
+                if (inpWrap) inpWrap.classList.remove("hidden");
+                if (lockedWrap) lockedWrap.classList.add("hidden");
+                if (lockedBadge) lockedBadge.classList.add("hidden");
+                if (claimBtn) claimBtn.classList.add("hidden");
+            }
+        }
+
+        async function loadAndRenderBirthdayProfile() {
+            const box = document.getElementById("profile-birthday-box");
+            if (!box) return;
+            if (isOfflineGuest || typeof myEmail === "undefined" || !myEmail) {
+                box.classList.add("hidden");
+                return;
+            }
+            setBirthdayFeedback("");
+            if (_birthdayStatusCache) renderBirthdayProfileState(_birthdayStatusCache);
+            try {
+                const res = await fetch("/api/user/birthday-status?email=" + encodeURIComponent(String(myEmail).trim().toLowerCase()));
+                if (!res.ok) return;
+                const data = await res.json();
+                _birthdayStatusCache = data;
+                renderBirthdayProfileState(data);
+            } catch (_) {}
+        }
+
+        async function saveProfileBirthDate() {
+            const t = translations[currentLang] || translations.de || {};
+            if (isOfflineGuest || typeof myEmail === "undefined" || !myEmail) return;
+            const dateInp = document.getElementById("profile-birthday-input");
+            const btn = document.getElementById("ui-birthday-save-btn");
+            const rawDate = String(dateInp ? dateInp.value : "").trim();
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+                setBirthdayFeedback(t.birthdayInvalidErr || "Bitte wähle ein gültiges Geburtsdatum aus.", "error");
+                return;
+            }
+            const pretty = formatBirthDateDisplay(rawDate);
+            const confirmMsg = String(t.birthdayConfirmSave || "Möchtest du {date} wirklich dauerhaft speichern? Danach kann das Geburtsdatum nicht mehr geändert werden.").replace("{date}", pretty);
+            const ok = (typeof window.customConfirm === "function")
+                ? await window.customConfirm(confirmMsg, t.birthdayHead || "🎂 Geburtstag")
+                : true;
+            if (!ok) return;
+            if (btn) btn.disabled = true;
+            setBirthdayFeedback("");
+            try {
+                const res = await fetch("/api/user/set-birthday", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: String(myEmail).trim().toLowerCase(), birthDate: rawDate })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success) {
+                    _birthdayStatusCache = {
+                        ...(_birthdayStatusCache || {}),
+                        birthDate: data.birthDate || rawDate,
+                        locked: true,
+                        isBirthday: Boolean(data.isBirthday),
+                        claimed: Boolean(data.claimed),
+                        year: data.year || getBerlinDateKey().slice(0, 4)
+                    };
+                    renderBirthdayProfileState(_birthdayStatusCache);
+                    setBirthdayFeedback(t.birthdaySavedToast || "🎂 Dein Geburtsdatum wurde dauerhaft gespeichert!", "success");
+                    if (data.isBirthday && !data.claimed) {
+                        _birthdayDismissedInSession = false;
+                        showBirthdayModal();
+                    }
+                } else if (res.status === 409 && data.alreadySet) {
+                    _birthdayStatusCache = {
+                        ...(_birthdayStatusCache || {}),
+                        birthDate: data.birthDate || "",
+                        locked: true
+                    };
+                    renderBirthdayProfileState(_birthdayStatusCache);
+                    setBirthdayFeedback(data.error || t.birthdayAlreadyLockedErr || "Bereits gespeichert.", "error");
+                } else {
+                    setBirthdayFeedback(data.error || t.birthdayInvalidErr || "Fehler beim Speichern.", "error");
+                }
+            } catch (_) {
+                setBirthdayFeedback(t.birthdayNetworkErr || "Verbindungsfehler beim Speichern. Bitte versuche es erneut.", "error");
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function showBirthdayModal() {
+            updateBirthdayLanguageUI();
+            const modal = document.getElementById("birthday-modal");
+            const btn = document.getElementById("birthday-confirm-btn");
+            if (btn) btn.disabled = false;
+            if (modal) modal.classList.remove("hidden");
+        }
+
+        function closeBirthdayModal() {
+            _birthdayDismissedInSession = true;
+            document.getElementById("birthday-modal")?.classList.add("hidden");
+        }
+
+        async function checkBirthdayReward() {
+            try {
+                if (isOfflineGuest || isNetworkUnavailable() || typeof myEmail === "undefined" || !myEmail || !userDataHydrated) return;
+                const res = await fetch("/api/user/birthday-status?email=" + encodeURIComponent(String(myEmail).trim().toLowerCase()));
+                if (!res.ok) return;
+                const data = await res.json();
+                _birthdayStatusCache = data;
+                renderBirthdayProfileState(data);
+                if (!data || !data.isBirthday || data.claimed) {
+                    document.getElementById("birthday-modal")?.classList.add("hidden");
+                    return;
+                }
+                if (!_birthdayDismissedInSession) {
+                    showBirthdayModal();
+                }
+            } catch (e) {
+                console.warn("birthday-status", e);
+            }
+        }
+
+        async function claimBirthdayReward() {
+            if (isOfflineGuest || typeof myEmail === "undefined" || !myEmail) return;
+            const btn = document.getElementById("birthday-confirm-btn");
+            if (btn) btn.disabled = true;
+            const t = translations[currentLang] || translations.de || {};
+            try {
+                const res = await fetch("/api/user/birthday-claim", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: String(myEmail).trim().toLowerCase() })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success) {
+                    _birthdayStatusCache = {
+                        ...(_birthdayStatusCache || {}),
+                        isBirthday: true,
+                        claimed: true,
+                        year: data.year || getBerlinDateKey().slice(0, 4)
+                    };
+                    if (typeof data.xp === "number") userXP = Math.max(userXP, data.xp);
+                    if (typeof data.coins === "number") userCoins = data.coins;
+                    if (typeof data.monthlyCoins === "number") monthlyCoins = data.monthlyCoins;
+                    if (data.monthlyCoinsMonth) monthlyCoinsMonth = data.monthlyCoinsMonth;
+                    if (typeof data.jokerSkip === "number") jokerSkipCount = data.jokerSkip;
+                    if (typeof data.jokerForce === "number") jokerForceCount = data.jokerForce;
+                    if (Array.isArray(data.badges)) {
+                        unlockedBadges = [...new Set([...(unlockedBadges || []), ...data.badges])];
+                    }
+                    calculateLevel();
+                    checkBadges();
+                    updateHUD();
+                    updateProfileModal();
+                    saveProgressBackup();
+                    renderBirthdayProfileState(_birthdayStatusCache);
+                    closeBirthdayModal();
+                    showAppToast(
+                        t.birthdayTitle || "Alles Gute zum Geburtstag! 🎉",
+                        t.birthdayClaimedToast || "🎉 +150 XP, +100 Coins, +2 Joker & Geburtstags-Badge erhalten!",
+                        null,
+                        "",
+                        "🎂"
+                    );
+                } else if (data.alreadyClaimed) {
+                    _birthdayStatusCache = { ...(_birthdayStatusCache || {}), claimed: true };
+                    renderBirthdayProfileState(_birthdayStatusCache);
+                    closeBirthdayModal();
+                } else {
+                    if (btn) btn.disabled = false;
+                    showAppToast(t.birthdayHead || "🎂 Geburtstag", data.error || "Fehler", null, "", "⚠️");
+                }
+            } catch (_) {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        window.loadAndRenderBirthdayProfile = loadAndRenderBirthdayProfile;
+        window.saveProfileBirthDate = saveProfileBirthDate;
+        window.showBirthdayModal = showBirthdayModal;
+        window.closeBirthdayModal = closeBirthdayModal;
+        window.checkBirthdayReward = checkBirthdayReward;
+        window.claimBirthdayReward = claimBirthdayReward;
+        setTimeout(function () { try { checkBirthdayReward(); } catch (_) {} }, 2900);
+
 
 
         let _loginInFlight = false;
@@ -10575,6 +11408,7 @@ let truthCount = 0;
                 try { if (typeof trackUserIp === "function") trackUserIp(); } catch (_) {}
                 try { if (typeof checkAdventReward === "function") checkAdventReward(); } catch (_) {}
                 try { if (typeof checkHeiligabendReward === "function") checkHeiligabendReward(); } catch (_) {}
+                try { if (typeof checkBirthdayReward === "function") checkBirthdayReward(); } catch (_) {}
 
                 const loaded = await loadUserDataFromCloud();
                 if (!loaded) return;
@@ -10649,6 +11483,12 @@ let truthCount = 0;
             userCreatedAt = "";
             lastMonthlyRecapSeen = "";
             lastYearlyRecapSeen = "";
+            _birthdayStatusCache = null;
+            _birthdayDismissedInSession = false;
+            document.getElementById("birthday-modal")?.classList.add("hidden");
+            const bdayInpReset = document.getElementById("profile-birthday-input");
+            if (bdayInpReset) bdayInpReset.value = "";
+            setBirthdayFeedback("");
             if (wasOfflineGuest) {
                 userXP = 0; userCoins = 50; monthlyCoins = 0; monthlyCoinsMonth = "";
                 bestMonthlyCoins = 0; bestMonthlyMonth = ""; userStreak = 0; gameStreak = 0;
@@ -16848,6 +17688,15 @@ function openAdminApplyModal() {
             if (clean === "xmas_adult" || clean === "xmas-adult" || clean === "christmas_adult" || clean === "christmas-adult") {
                 return isXmasAdultSeason(d) ? "xmas_adult" : "adult";
             }
+            if (clean === "halloween") {
+                return (typeof isHalloweenDay === "function" && isHalloweenDay(d)) ? "halloween" : "adult";
+            }
+            if (clean === "valentine" || clean === "valentinstag" || clean === "valentines") {
+                return (typeof isValentineDay === "function" && isValentineDay(d)) ? "valentine" : "adult";
+            }
+            if (clean === "party_wild" || clean === "party-wild" || clean === "adult_wild" || clean === "adult-wild" || clean === "party_extreme" || clean === "extreme_18") {
+                return "party_wild";
+            }
             return "adult";
         }
         let lobbyMode = "adult";
@@ -16867,11 +17716,23 @@ function openAdminApplyModal() {
         function isXmasAdultMode() {
             return lobbyMode === "xmas_adult" && isXmasAdultSeason();
         }
+        function isHalloweenMode() {
+            return lobbyMode === "halloween" && typeof isHalloweenDay === "function" && isHalloweenDay();
+        }
+        function isValentineMode() {
+            return lobbyMode === "valentine" && typeof isValentineDay === "function" && isValentineDay();
+        }
+        function isPartyWildMode() {
+            return lobbyMode === "party_wild";
+        }
         window.isXmasAdultSeason = isXmasAdultSeason;
         window.isKidsMode = isKidsMode;
         window.isSilvesterKidsMode = isSilvesterKidsMode;
         window.isSilvesterAdultMode = isSilvesterAdultMode;
         window.isXmasAdultMode = isXmasAdultMode;
+        window.isHalloweenMode = isHalloweenMode;
+        window.isValentineMode = isValentineMode;
+        window.isPartyWildMode = isPartyWildMode;
 
         // ==============================================================================
         // KINDER- & FAMILIENMODUS: LIVE-ÜBERSETZUNG (SPRACHE & TEXT) + VORLESEN
@@ -17576,12 +18437,19 @@ function openAdminApplyModal() {
             syncSeasonalOpts("__wopXmasAdultOpts", ["ui-mode-opt-xmas-adult", "ui-offline-submode-xmas-adult", "ui-wait-mode-opt-xmas-adult"], t.modeOptXmasAdult, xmasSeasonActive);
             syncSeasonalOpts("__wopSilvAdultOpts", ["ui-mode-opt-silvester-adult", "ui-offline-submode-silvester-adult", "ui-wait-mode-opt-silvester-adult"], t.modeOptSilvesterAdult, silvSeasonActive);
             syncSeasonalOpts("__wopSilvKidsOpts", ["ui-mode-opt-silvester-kids", "ui-offline-submode-silvester-kids", "ui-wait-mode-opt-silvester-kids"], t.modeOptSilvesterKids, silvSeasonActive);
+            const halloweenActive = (typeof isHalloweenDay === "function") && isHalloweenDay();
+            const valentineActive = (typeof isValentineDay === "function") && isValentineDay();
+            syncSeasonalOpts("__wopHalloweenOpts", ["ui-mode-opt-halloween", "ui-offline-submode-halloween", "ui-wait-mode-opt-halloween"], t.modeOptHalloween, halloweenActive);
+            syncSeasonalOpts("__wopValentineOpts", ["ui-mode-opt-valentine", "ui-offline-submode-valentine", "ui-wait-mode-opt-valentine"], t.modeOptValentine, valentineActive);
 
             const kids = isKidsMode();
             const silvKids = isSilvesterKidsMode();
             const silvAdult = isSilvesterAdultMode();
             const xmasAdult = isXmasAdultMode();
-            const isSpecialMode = kids || xmasAdult || silvAdult;
+            const hallMode = isHalloweenMode();
+            const valMode = isValentineMode();
+            const partyWildMode = isPartyWildMode();
+            const isSpecialMode = kids || xmasAdult || silvAdult || hallMode || valMode || partyWildMode;
             const offlineModeSelected = !!isSetupOfflineSelected;
 
             const setupSelect = document.getElementById("lobby-mode-select");
@@ -17600,6 +18468,9 @@ function openAdminApplyModal() {
                 box.classList.toggle("lobby-mode-box--xmas-adult", xmasAdult);
                 box.classList.toggle("lobby-mode-box--silvester-adult", silvAdult);
                 box.classList.toggle("lobby-mode-box--silvester-kids", silvKids);
+                box.classList.toggle("lobby-mode-box--halloween", hallMode);
+                box.classList.toggle("lobby-mode-box--valentine", valMode);
+                box.classList.toggle("lobby-mode-box--party-wild", partyWildMode);
             });
 
             const setupHint = document.getElementById("ui-lobby-mode-hint");
@@ -17610,9 +18481,15 @@ function openAdminApplyModal() {
                         ? (t.modeHintSilvesterKids || t.modeHintKids || "")
                         : (kids
                             ? (t.modeHintKids || "")
-                            : (silvAdult
-                                ? (t.modeHintSilvesterAdult || t.modeHintAdult || "")
-                                : (xmasAdult ? (t.modeHintXmasAdult || "") : (t.modeHintAdult || "")))));
+                            : (hallMode
+                                ? (t.modeHintHalloween || t.modeHintAdult || "")
+                                : (valMode
+                                    ? (t.modeHintValentine || t.modeHintAdult || "")
+                                    : (partyWildMode
+                                        ? (t.modeHintPartyWild || t.modeHintAdult || "")
+                                        : (silvAdult
+                                            ? (t.modeHintSilvesterAdult || t.modeHintAdult || "")
+                                            : (xmasAdult ? (t.modeHintXmasAdult || "") : (t.modeHintAdult || ""))))))));
             }
 
             const waitSelect = document.getElementById("lobby-wait-mode-select");
@@ -17624,17 +18501,26 @@ function openAdminApplyModal() {
                 ? (t.modeBadgeSilvesterKids || "🎆🧸 Silvester-Special (Kids & Familie)")
                 : (kids
                     ? (t.modeBadgeKids || "🧸 Kids Mode")
-                    : (silvAdult
-                        ? (t.modeBadgeSilvesterAdult || "🎆🥂 Silvester-Special (18+)")
-                        : (xmasAdult
-                            ? (t.modeBadgeXmasAdult || "🎄❤️ Christmas Special (18+)")
-                            : (t.modeBadgeAdult || "🎉 Party Mode (18+)"))));
+                    : (hallMode
+                        ? (t.modeBadgeHalloween || "🎃 Halloween-Special (31.10.)")
+                        : (valMode
+                            ? (t.modeBadgeValentine || "💘 Valentinstag-Special (14.02.)")
+                            : (partyWildMode
+                                ? (t.modeBadgePartyWild || "🔥🥂 Party-Extrem (18+)")
+                                : (silvAdult
+                                    ? (t.modeBadgeSilvesterAdult || "🎆🥂 Silvester-Special (18+)")
+                                    : (xmasAdult
+                                        ? (t.modeBadgeXmasAdult || "🎄❤️ Christmas Special (18+)")
+                                        : (t.modeBadgeAdult || "🎉 Party Mode (18+)")))))));
             const waitBadge = document.getElementById("lobby-mode-badge");
             if (waitBadge) {
                 waitBadge.innerText = badgeText;
                 waitBadge.classList.toggle("lobby-mode-badge--kids", kids && !silvKids);
                 waitBadge.classList.toggle("lobby-mode-badge--silvester-kids", silvKids);
                 waitBadge.classList.toggle("lobby-mode-badge--silvester-adult", silvAdult);
+                waitBadge.classList.toggle("lobby-mode-badge--halloween", hallMode);
+                waitBadge.classList.toggle("lobby-mode-badge--valentine", valMode);
+                waitBadge.classList.toggle("lobby-mode-badge--party-wild", partyWildMode);
                 waitBadge.classList.toggle("lobby-mode-badge--xmas-adult", xmasAdult);
                 waitBadge.classList.toggle("lobby-mode-badge--adult", !isSpecialMode);
             }
@@ -17645,6 +18531,9 @@ function openAdminApplyModal() {
                 el.classList.toggle("lobby-mode-badge--kids", kids && !silvKids);
                 el.classList.toggle("lobby-mode-badge--silvester-kids", silvKids);
                 el.classList.toggle("lobby-mode-badge--silvester-adult", silvAdult);
+                el.classList.toggle("lobby-mode-badge--halloween", hallMode);
+                el.classList.toggle("lobby-mode-badge--valentine", valMode);
+                el.classList.toggle("lobby-mode-badge--party-wild", partyWildMode);
                 el.classList.toggle("lobby-mode-badge--xmas-adult", xmasAdult);
                 el.classList.toggle("lobby-mode-badge--adult", !isSpecialMode);
                 el.classList.toggle("hidden", !isSpecialMode);
@@ -17655,10 +18544,19 @@ function openAdminApplyModal() {
                 safetyHint.classList.toggle("xmas-adult-safety-hint", xmasAdult);
                 safetyHint.classList.toggle("silvester-kids-safety-hint", silvKids);
                 safetyHint.classList.toggle("silvester-adult-safety-hint", silvAdult);
+                safetyHint.classList.toggle("halloween-safety-hint", hallMode);
+                safetyHint.classList.toggle("valentine-safety-hint", valMode);
+                safetyHint.classList.toggle("party-wild-safety-hint", partyWildMode);
                 if (silvKids && t.silvesterKidsSafetyHint) {
                     safetyHint.innerText = t.silvesterKidsSafetyHint;
                 } else if (kids && t.kidsSafetyHint) {
                     safetyHint.innerText = t.kidsSafetyHint;
+                } else if (hallMode && t.halloweenSafetyHint) {
+                    safetyHint.innerText = t.halloweenSafetyHint;
+                } else if (valMode && t.valentineSafetyHint) {
+                    safetyHint.innerText = t.valentineSafetyHint;
+                } else if (partyWildMode && t.partyWildSafetyHint) {
+                    safetyHint.innerText = t.partyWildSafetyHint;
                 } else if (silvAdult && t.silvesterAdultSafetyHint) {
                     safetyHint.innerText = t.silvesterAdultSafetyHint;
                 } else if (xmasAdult && t.xmasAdultSafetyHint) {
@@ -17667,7 +18565,7 @@ function openAdminApplyModal() {
                 safetyHint.classList.toggle("hidden", !isSpecialMode);
             }
             const ideaBtn = document.getElementById("ui-task-idea-btn");
-            if (ideaBtn) ideaBtn.classList.toggle("hidden", xmasAdult);
+            if (ideaBtn) ideaBtn.classList.toggle("hidden", xmasAdult || partyWildMode);
 
             const classicChoiceWrap = document.getElementById("wop-choice-classic");
             if (classicChoiceWrap) classicChoiceWrap.classList.add("hidden");
@@ -17714,6 +18612,24 @@ function openAdminApplyModal() {
                     : currentLang === "nl"
                     ? "Waarheid of Opdracht – Kinderen & Familie"
                     : "Truth or Dare – Kids & Family";
+            } else if (hallMode) {
+                document.title = currentLang === "de"
+                    ? "Wahrheit oder Pflicht – Halloween-Special 🎃👻"
+                    : currentLang === "nl"
+                    ? "Waarheid of Opdracht – Halloween-special 🎃👻"
+                    : "Truth or Dare – Halloween Special 🎃👻";
+            } else if (valMode) {
+                document.title = currentLang === "de"
+                    ? "Wahrheit oder Pflicht – Valentinstag-Special 💘🌹"
+                    : currentLang === "nl"
+                    ? "Waarheid of Opdracht – Valentijnsdag-special 💘🌹"
+                    : "Truth or Dare – Valentine's Special 💘🌹";
+            } else if (partyWildMode) {
+                document.title = currentLang === "de"
+                    ? "Wahrheit oder Pflicht – Party-Extrem 18+ 🔥🥂"
+                    : currentLang === "nl"
+                    ? "Waarheid of Opdracht – Party-Extrem 18+ 🔥🥂"
+                    : "Truth or Dare – Party Extreme 18+ 🔥🥂";
             } else if (silvAdult) {
                 document.title = currentLang === "de"
                     ? "Wahrheit oder Pflicht – Silvester-Special 18+ 🎆🥂"
@@ -17775,22 +18691,35 @@ function openAdminApplyModal() {
             kids: { truth: [], dare: [] },
             silvester_kids: { truth: [], dare: [] },
             silvester_adult: { truth: [], dare: [] },
+            halloween: { truth: [], dare: [] },
+            valentine: { truth: [], dare: [] },
+            party_wild: { truth: [], dare: [] },
             party: { truth: [], dare: [] }
         };
         function fillTaskIdea() {
-            if (isXmasAdultMode()) return;
+            if (isXmasAdultMode() || isPartyWildMode()) return;
             const silvKids = isSilvesterKidsMode();
             const silvAdult = isSilvesterAdultMode();
+            const hallMode = isHalloweenMode();
+            const valMode = isValentineMode();
             const kids = isKidsMode();
             const t = translations[currentLang] || translations.de;
             const isTruth = pendingChoice === "truth";
-            const modeKey = silvKids ? "silvester_kids" : (kids ? "kids" : (silvAdult ? "silvester_adult" : "party"));
+            const modeKey = silvKids ? "silvester_kids" : (kids ? "kids" : (hallMode ? "halloween" : (valMode ? "valentine" : (silvAdult ? "silvester_adult" : "party"))));
             const bucketKey = isTruth ? "truth" : "dare";
             let pool;
             if (silvKids) {
                 const sPool = isTruth ? (t.silvesterKidsTruthIdeas || translations.de.silvesterKidsTruthIdeas || []) : (t.silvesterKidsDareIdeas || translations.de.silvesterKidsDareIdeas || []);
                 const basePool = isTruth ? (t.kidsTruthIdeas || translations.de.kidsTruthIdeas || []) : (t.kidsDareIdeas || translations.de.kidsDareIdeas || []);
                 pool = sPool.length ? sPool.concat(basePool) : basePool;
+            } else if (hallMode) {
+                pool = isTruth
+                    ? (t.halloweenTruthIdeas || translations.de.halloweenTruthIdeas || [])
+                    : (t.halloweenDareIdeas || translations.de.halloweenDareIdeas || []);
+            } else if (valMode) {
+                pool = isTruth
+                    ? (t.valentineTruthIdeas || translations.de.valentineTruthIdeas || [])
+                    : (t.valentineDareIdeas || translations.de.valentineDareIdeas || []);
             } else if (silvAdult) {
                 const sPool = isTruth ? (t.silvesterAdultTruthIdeas || translations.de.silvesterAdultTruthIdeas || []) : (t.silvesterAdultDareIdeas || translations.de.silvesterAdultDareIdeas || []);
                 const basePool = isTruth ? (t.partyTruthIdeas || translations.de.partyTruthIdeas || []) : (t.partyDareIdeas || translations.de.partyDareIdeas || []);
@@ -19352,9 +20281,15 @@ function openAdminApplyModal() {
                             ? "silvester_kids"
                             : ((typeof isKidsMode === "function" && isKidsMode())
                                 ? "kids"
-                                : ((typeof isSilvesterAdultMode === "function" && isSilvesterAdultMode())
-                                    ? "silvester_adult"
-                                    : ((typeof isXmasAdultMode === "function" && isXmasAdultMode()) ? "xmas_adult" : "party")))
+                                : ((typeof isHalloweenMode === "function" && isHalloweenMode())
+                                    ? "halloween"
+                                    : ((typeof isValentineMode === "function" && isValentineMode())
+                                        ? "valentine"
+                                        : ((typeof isPartyWildMode === "function" && isPartyWildMode())
+                                            ? "party_wild"
+                                            : ((typeof isSilvesterAdultMode === "function" && isSilvesterAdultMode())
+                                                ? "silvester_adult"
+                                                : ((typeof isXmasAdultMode === "function" && isXmasAdultMode()) ? "xmas_adult" : "party"))))))
                     })
                 });
                 const data = await res.json().catch(() => ({}));
@@ -20945,7 +21880,7 @@ function resetSessionStats() {
             if (canControlPlayer(creatorName) && !isSpectator) {
                 document.getElementById("creator-input-area").classList.remove("hidden");
                 const ideaBtn = document.getElementById("ui-task-idea-btn");
-                if (ideaBtn) ideaBtn.classList.remove("hidden");
+                if (ideaBtn) ideaBtn.classList.toggle("hidden", isXmasAdultMode() || isPartyWildMode());
                 const customInp = document.getElementById("custom-task-input");
                 if (customInp) {
                     if (!customInp.dataset.activeTarget || customInp.dataset.activeTarget !== targetPlayer || customInp.dataset.activeChoice !== choice) {
@@ -21568,6 +22503,31 @@ function resetSessionStats() {
             const silvKids = isSilvesterKidsMode();
             const silvAdult = isSilvesterAdultMode();
             const xmasAdult = isXmasAdultMode();
+            const hallMode = isHalloweenMode();
+            const valMode = isValentineMode();
+            const partyWildMode = isPartyWildMode();
+            if (hallMode) {
+                const hPool = Array.isArray(t.halloweenWheelSectors)
+                    ? t.halloweenWheelSectors.slice()
+                    : (translations.de.halloweenWheelSectors || []).slice();
+                if (hPool.length > 0) return hPool;
+            }
+            if (valMode) {
+                const vPool = Array.isArray(t.valentineWheelSectors)
+                    ? t.valentineWheelSectors.slice()
+                    : (translations.de.valentineWheelSectors || []).slice();
+                if (vPool.length > 0) return vPool;
+            }
+            if (partyWildMode) {
+                const pwPool = Array.isArray(t.partyWildWheelSectors)
+                    ? t.partyWildWheelSectors.slice()
+                    : (translations.de.partyWildWheelSectors || []).slice();
+                const adultBase = Array.isArray(t.wheelSectors)
+                    ? t.wheelSectors.slice()
+                    : (translations.de.wheelSectors || []).slice();
+                const combined = pwPool.concat(adultBase);
+                if (combined.length > 0) return combined;
+            }
             if (silvAdult) {
                 const special = Array.isArray(t.silvesterAdultWheelSectors)
                     ? t.silvesterAdultWheelSectors.slice()
@@ -21622,11 +22582,22 @@ function resetSessionStats() {
             const silvKids = isSilvesterKidsMode();
             const silvAdult = isSilvesterAdultMode();
             const xmasAdult = isXmasAdultMode();
+            const hallMode = isHalloweenMode();
+            const valMode = isValentineMode();
+            const partyWildMode = isPartyWildMode();
             for (const l of langs) {
                 const lt = translations[l];
                 if (!lt) continue;
                 let pool;
-                if (silvAdult) {
+                if (hallMode) {
+                    pool = Array.isArray(lt.halloweenWheelSectors) ? lt.halloweenWheelSectors.slice() : [];
+                } else if (valMode) {
+                    pool = Array.isArray(lt.valentineWheelSectors) ? lt.valentineWheelSectors.slice() : [];
+                } else if (partyWildMode) {
+                    const pwPool = Array.isArray(lt.partyWildWheelSectors) ? lt.partyWildWheelSectors.slice() : [];
+                    const adultBase = Array.isArray(lt.wheelSectors) ? lt.wheelSectors.slice() : [];
+                    pool = pwPool.concat(adultBase);
+                } else if (silvAdult) {
                     const special = Array.isArray(lt.silvesterAdultWheelSectors) ? lt.silvesterAdultWheelSectors.slice() : [];
                     const silvBase = Array.isArray(lt.silvesterWheelSectors) ? lt.silvesterWheelSectors.slice() : [];
                     pool = special.concat(silvBase);
@@ -21691,7 +22662,7 @@ function resetSessionStats() {
             if (!Array.isArray(recentWheelSectors)) recentWheelSectors = [];
             recentWheelSectors = recentWheelSectors.filter(n => Number.isInteger(n) && n >= 0 && n < totalLen && n !== idx);
             recentWheelSectors.push(idx);
-            const modeKey = isSilvesterKidsMode() ? "silvester_kids" : (isKidsMode() ? "kids" : (isSilvesterAdultMode() ? "silvester_adult" : (isXmasAdultMode() ? "xmas_adult" : "party")));
+            const modeKey = isSilvesterKidsMode() ? "silvester_kids" : (isKidsMode() ? "kids" : (isHalloweenMode() ? "halloween" : (isValentineMode() ? "valentine" : (isPartyWildMode() ? "party_wild" : (isSilvesterAdultMode() ? "silvester_adult" : (isXmasAdultMode() ? "xmas_adult" : "party"))))));
             try {
                 const raw = localStorage.getItem(WHEEL_RECENT_LS_KEY);
                 const parsed = (raw && typeof JSON.parse(raw) === "object") ? JSON.parse(raw) : {};
@@ -21707,7 +22678,7 @@ function resetSessionStats() {
         function pickNextWheelSectorIndex(sectors) {
             const total = Array.isArray(sectors) ? sectors.length : 0;
             if (total <= 1) return 0;
-            const modeKey = isSilvesterKidsMode() ? "silvester_kids" : (isKidsMode() ? "kids" : (isSilvesterAdultMode() ? "silvester_adult" : (isXmasAdultMode() ? "xmas_adult" : "party")));
+            const modeKey = isSilvesterKidsMode() ? "silvester_kids" : (isKidsMode() ? "kids" : (isHalloweenMode() ? "halloween" : (isValentineMode() ? "valentine" : (isPartyWildMode() ? "party_wild" : (isSilvesterAdultMode() ? "silvester_adult" : (isXmasAdultMode() ? "xmas_adult" : "party"))))));
             const usedInLobby = new Set(
                 (Array.isArray(recentWheelSectors) ? recentWheelSectors : [])
                     .filter(n => Number.isInteger(n) && n >= 0 && n < total)
@@ -23561,6 +24532,11 @@ function resetSessionStats() {
                 closeHeiligabendModal();
                 return;
             }
+            const bdEl = document.getElementById("birthday-modal");
+            if (bdEl && !bdEl.classList.contains("hidden")) {
+                closeBirthdayModal();
+                return;
+            }
             const recapEl = document.getElementById("recap-modal");
             if (recapEl && !recapEl.classList.contains("hidden")) {
                 closeRecapModal();
@@ -23620,8 +24596,10 @@ function resetSessionStats() {
             if (authModal && !authModal.classList.contains("hidden")) return;
             const adventModal = document.getElementById("advent-modal");
             const hbModal = document.getElementById("heiligabend-modal");
+            const bdModal = document.getElementById("birthday-modal");
             if ((adventModal && !adventModal.classList.contains("hidden")) ||
-                (hbModal && !hbModal.classList.contains("hidden"))) {
+                (hbModal && !hbModal.classList.contains("hidden")) ||
+                (bdModal && !bdModal.classList.contains("hidden"))) {
                 return;
             }
             _recapPopupChecked = true;

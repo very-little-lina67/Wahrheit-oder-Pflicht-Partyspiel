@@ -1671,7 +1671,6 @@ textarea:focus {
 
 /* Runden-Statistik Modal */
 #round-stats-modal .modal-content {
-    background: rgba(15, 12, 41, 0.96);
     border: 1px solid rgba(124, 58, 237, 0.35);
 }
 .round-stats-grid {
@@ -3539,6 +3538,175 @@ body:not(.wop-authed) #app-bottom-nav {
     cursor: pointer;
 }
 
+/* ===== Geburtstag Special Modal & Profil-Box ===== */
+#birthday-modal.modal-overlay {
+    background: radial-gradient(ellipse at center, rgba(190, 24, 93, 0.42) 0%, rgba(15, 23, 42, 0.94) 76%);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+.birthday-modal-card {
+    position: relative;
+    width: min(440px, 93vw);
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1.5px solid rgba(244, 114, 182, 0.72);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68), 0 0 50px rgba(236, 72, 153, 0.28);
+    background: linear-gradient(155deg, rgba(131, 24, 67, 0.97) 0%, rgba(88, 28, 135, 0.97) 52%, rgba(30, 58, 138, 0.98) 100%);
+    color: #fdf2f8;
+}
+.birthday-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(253, 224, 71, 0.24), transparent 56%);
+    pointer-events: none;
+}
+.birthday-modal-inner {
+    position: relative;
+    z-index: 1;
+    padding: 24px 20px 20px;
+    text-align: center;
+}
+.birthday-eyebrow {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #f9a8d4;
+}
+.birthday-modal-inner h2 {
+    margin: 0 0 10px;
+    font-size: 1.52rem;
+    color: #fef08a;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+.birthday-desc {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #fce7f3;
+}
+.birthday-confirm-btn {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #1f2937;
+    background: linear-gradient(135deg, #fde047, #f472b6 58%, #fb7185);
+    box-shadow: 0 6px 20px rgba(244, 114, 182, 0.42);
+}
+.birthday-confirm-btn:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+.birthday-profile-box {
+    padding: 12px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(244, 114, 182, 0.32);
+    background: linear-gradient(145deg, rgba(131, 24, 67, 0.2), rgba(88, 28, 135, 0.16));
+}
+.birthday-profile-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.birthday-profile-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fce7f3;
+}
+.birthday-locked-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.18);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    color: #cbd5e1;
+}
+.birthday-profile-hint {
+    margin: 0 0 8px 0;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: #cbd5e1;
+}
+.birthday-input-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.birthday-date-input {
+    flex: 1 1 150px;
+    min-width: 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(244, 114, 182, 0.42);
+    background: rgba(15, 23, 42, 0.72);
+    color: #f8fafc;
+    font-size: 13px;
+    margin: 0;
+}
+.birthday-save-btn {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(253, 224, 71, 0.55);
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.birthday-save-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+.birthday-saved-value {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fef08a;
+    margin-bottom: 4px;
+}
+.birthday-locked-note {
+    margin: 0;
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.38;
+}
+.birthday-claim-inline-btn {
+    width: 100%;
+    margin: 10px 0 0 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #fde047, #f472b6);
+    color: #1f2937;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.birthday-status-msg {
+    margin: 8px 0 0 0;
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: #fde68a;
+}
+.birthday-status-msg.is-error {
+    color: #fda4af;
+}
+.birthday-status-msg.is-success {
+    color: #86efac;
+}
+
 /* Fallback App Toast Notification */
 .wop-app-toast-container {
     position: fixed;
@@ -4114,6 +4282,7 @@ body {
 .wop-dialog-card,
 .advent-modal-card,
 .heiligabend-modal-card,
+.birthday-modal-card,
 .discord-contact-card,
 .discord-contact-meta {
     min-width: 0;
@@ -5029,14 +5198,72 @@ body.theme-silvester-default .wop-focused-overlay.hidden {
     border-color: rgba(253, 224, 71, 0.5);
     color: #fef08a;
 }
+.lobby-mode-badge--halloween {
+    background: linear-gradient(135deg, rgba(234, 88, 12, 0.36), rgba(88, 28, 135, 0.42));
+    border: 1px solid rgba(251, 146, 60, 0.72);
+    color: #ffedd5;
+    box-shadow: 0 0 16px rgba(249, 115, 22, 0.32), inset 0 1px 0 rgba(254, 215, 170, 0.22);
+}
+.lobby-mode-box--halloween {
+    border-color: rgba(251, 146, 60, 0.58) !important;
+    background: linear-gradient(145deg, rgba(124, 45, 18, 0.34), rgba(59, 7, 100, 0.3)) !important;
+    box-shadow: 0 0 24px rgba(249, 115, 22, 0.22), inset 0 1px 0 rgba(253, 186, 116, 0.18);
+}
+.kids-safety-hint.halloween-safety-hint {
+    background: linear-gradient(135deg, rgba(234, 88, 12, 0.24), rgba(88, 28, 135, 0.28));
+    border-color: rgba(251, 146, 60, 0.55);
+    color: #fed7aa;
+}
+.lobby-mode-badge--valentine {
+    background: linear-gradient(135deg, rgba(225, 29, 72, 0.34), rgba(219, 39, 119, 0.34));
+    border: 1px solid rgba(251, 113, 133, 0.72);
+    color: #ffe4e6;
+    box-shadow: 0 0 16px rgba(244, 63, 94, 0.34), inset 0 1px 0 rgba(255, 228, 230, 0.24);
+}
+.lobby-mode-box--valentine {
+    border-color: rgba(251, 113, 133, 0.58) !important;
+    background: linear-gradient(145deg, rgba(136, 19, 55, 0.34), rgba(131, 24, 67, 0.26)) !important;
+    box-shadow: 0 0 24px rgba(244, 63, 94, 0.24), inset 0 1px 0 rgba(254, 205, 211, 0.18);
+}
+.kids-safety-hint.valentine-safety-hint {
+    background: linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(219, 39, 119, 0.2));
+    border-color: rgba(251, 113, 133, 0.55);
+    color: #fecdd3;
+}
+.lobby-mode-badge--party-wild {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.38), rgba(234, 88, 12, 0.38));
+    border: 1px solid rgba(251, 146, 60, 0.78);
+    color: #fef3c7;
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.36), inset 0 1px 0 rgba(254, 243, 199, 0.24);
+}
+.lobby-mode-box--party-wild {
+    border-color: rgba(249, 115, 22, 0.62) !important;
+    background: linear-gradient(145deg, rgba(127, 29, 29, 0.36), rgba(124, 45, 18, 0.28)) !important;
+    box-shadow: 0 0 24px rgba(239, 68, 68, 0.24), inset 0 1px 0 rgba(253, 186, 116, 0.18);
+}
+.kids-safety-hint.party-wild-safety-hint {
+    background: linear-gradient(135deg, rgba(185, 28, 28, 0.26), rgba(217, 119, 6, 0.22));
+    border-color: rgba(251, 146, 60, 0.6);
+    color: #fed7aa;
+}
 .creator-btn-row {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
+    align-items: stretch;
 }
 .creator-btn-row > button {
-    flex: 1 1 130px;
+    flex: 1 1 120px;
+    min-width: 0;
     margin: 0 !important;
+}
+.creator-btn-row > .kids-mic-btn {
+    flex: 0 0 auto !important;
+    width: auto !important;
+}
+.creator-btn-row > #ui-send-task-btn {
+    flex: 1 1 140px;
+    min-width: 0;
 }
 #custom-task-input,
 #player-answer-input {
@@ -5246,16 +5473,19 @@ body.theme-silvester-default .wop-focused-overlay.hidden {
     align-items: center;
     justify-content: center;
     gap: 4px;
+    width: auto !important;
+    max-width: fit-content;
+    white-space: nowrap;
     background: linear-gradient(135deg, #0284c7, #2563eb) !important;
     border: 1px solid rgba(125, 211, 252, 0.5) !important;
     color: #fff !important;
-    font-size: 12px !important;
+    font-size: 11.5px !important;
     font-weight: 700 !important;
-    padding: 8px 11px !important;
+    padding: 6px 9px !important;
     border-radius: 8px !important;
     margin: 0 !important;
     cursor: pointer;
-    flex-shrink: 0;
+    flex: 0 0 auto !important;
     transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
 }
 .kids-mic-btn--chat {
@@ -5281,8 +5511,14 @@ body.theme-silvester-default .wop-focused-overlay.hidden {
     align-items: stretch;
     margin-top: 6px;
 }
+.kids-answer-btn-row > .kids-mic-btn {
+    flex: 0 0 auto !important;
+    width: auto !important;
+}
 .kids-answer-btn-row > button:last-child {
     flex: 1 1 0;
+    min-width: 0;
+    width: auto !important;
     margin: 0 !important;
 }
 
@@ -6583,11 +6819,13 @@ body:has(#leaderboard-modal:not(.hidden)) .container,
 body:has(#feedback-modal:not(.hidden)) .container,
 body:has(#admin-apply-modal:not(.hidden)) .container,
 body:has(#rate-game-modal:not(.hidden)) .container,
+body:has(#round-stats-modal:not(.hidden)) .container,
 body:has(#admin-modal:not(.hidden)) .app-bottom-nav,
 body:has(#leaderboard-modal:not(.hidden)) .app-bottom-nav,
 body:has(#feedback-modal:not(.hidden)) .app-bottom-nav,
 body:has(#admin-apply-modal:not(.hidden)) .app-bottom-nav,
-body:has(#rate-game-modal:not(.hidden)) .app-bottom-nav {
+body:has(#rate-game-modal:not(.hidden)) .app-bottom-nav,
+body:has(#round-stats-modal:not(.hidden)) .app-bottom-nav {
     visibility: hidden !important;
     opacity: 0 !important;
     pointer-events: none !important;
@@ -6597,7 +6835,8 @@ body:has(#admin-modal:not(.hidden)),
 body:has(#leaderboard-modal:not(.hidden)),
 body:has(#feedback-modal:not(.hidden)),
 body:has(#admin-apply-modal:not(.hidden)),
-body:has(#rate-game-modal:not(.hidden)) {
+body:has(#rate-game-modal:not(.hidden)),
+body:has(#round-stats-modal:not(.hidden)) {
     overflow: hidden;
 }
 
@@ -6606,16 +6845,19 @@ body:has(#rate-game-modal:not(.hidden)) {
 #feedback-modal.modal-overlay,
 #admin-apply-modal.modal-overlay,
 #rate-game-modal.modal-overlay,
+#round-stats-modal.modal-overlay,
 body.theme-christmas-default #admin-modal.modal-overlay,
 body.theme-christmas-default #leaderboard-modal.modal-overlay,
 body.theme-christmas-default #feedback-modal.modal-overlay,
 body.theme-christmas-default #admin-apply-modal.modal-overlay,
 body.theme-christmas-default #rate-game-modal.modal-overlay,
+body.theme-christmas-default #round-stats-modal.modal-overlay,
 body.theme-silvester-default #admin-modal.modal-overlay,
 body.theme-silvester-default #leaderboard-modal.modal-overlay,
 body.theme-silvester-default #feedback-modal.modal-overlay,
 body.theme-silvester-default #admin-apply-modal.modal-overlay,
-body.theme-silvester-default #rate-game-modal.modal-overlay {
+body.theme-silvester-default #rate-game-modal.modal-overlay,
+body.theme-silvester-default #round-stats-modal.modal-overlay {
     background: transparent !important;
     background-image: none !important;
     -webkit-backdrop-filter: none !important;
@@ -6625,7 +6867,8 @@ body.theme-silvester-default #rate-game-modal.modal-overlay {
 #leaderboard-modal > .modal-content,
 #feedback-modal > .modal-content,
 #admin-apply-modal > .modal-box,
-#rate-game-modal > .modal-content {
+#rate-game-modal > .modal-content,
+#round-stats-modal > .modal-content {
     background: rgba(12, 16, 30, 0.44) !important;
     -webkit-backdrop-filter: blur(10px) saturate(122%);
     backdrop-filter: blur(10px) saturate(122%);

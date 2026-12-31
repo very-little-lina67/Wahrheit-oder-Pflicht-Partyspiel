@@ -14,6 +14,14 @@ import {
     isLobbyKidsMode,
     isLobbySilvesterKidsMode,
     isLobbySilvesterAdultMode,
+    isHalloweenDay,
+    isValentineDay,
+    isLobbyHalloweenMode,
+    isLobbyValentineMode,
+    isLobbyPartyWildMode,
+    isValidBirthDateString,
+    isBirthdayToday,
+    getBirthdayBadgeId,
     evaluateLobbyDataPolicy,
     sanitizeLobbyStateForPolicy
 } from '../lib/lobby-policy.mjs';
@@ -109,3 +117,58 @@ test('Silvester Special Kids & Family and Adults 18+ modes follow seasonal windo
     assert.equal(isLobbySilvesterAdultMode(adultLobby), true);
     assert.equal(isLobbySilvesterKidsMode(adultLobby), false);
 });
+
+test('Halloween mode is only active on Oct 31 and Valentine mode is only active on Feb 14 every year', () => {
+    for (const yr of [2026, 2027, 2028, 2030]) {
+        assert.equal(isHalloweenDay(`${yr}-10-30`), false);
+        assert.equal(isHalloweenDay(`${yr}-10-31`), true);
+        assert.equal(isHalloweenDay(`${yr}-11-01`), false);
+        assert.equal(normalizeLobbyMode('halloween', `${yr}-10-30`), 'adult');
+        assert.equal(normalizeLobbyMode('halloween', `${yr}-10-31`), 'halloween');
+        assert.equal(normalizeLobbyMode('halloween', `${yr}-11-01`), 'adult');
+
+        assert.equal(isValentineDay(`${yr}-02-13`), false);
+        assert.equal(isValentineDay(`${yr}-02-14`), true);
+        assert.equal(isValentineDay(`${yr}-02-15`), false);
+        assert.equal(normalizeLobbyMode('valentine', `${yr}-02-13`), 'adult');
+        assert.equal(normalizeLobbyMode('valentine', `${yr}-02-14`), 'valentine');
+        assert.equal(normalizeLobbyMode('valentine', `${yr}-02-15`), 'adult');
+    }
+    assert.equal(typeof isLobbyHalloweenMode, 'function');
+    assert.equal(typeof isLobbyValentineMode, 'function');
+});
+
+test('Birthday validation and matching handle valid dates, reject future/invalid dates, and handle Feb 29', () => {
+    assert.equal(isValidBirthDateString('1998-05-12', '2026-12-31'), true);
+    assert.equal(isValidBirthDateString('2000-02-29', '2026-12-31'), true);
+    assert.equal(isValidBirthDateString('2025-02-29', '2026-12-31'), false);
+    assert.equal(isValidBirthDateString('2027-01-01', '2026-12-31'), false);
+    assert.equal(isValidBirthDateString('1899-12-31', '2026-12-31'), false);
+    assert.equal(isValidBirthDateString('not-a-date', '2026-12-31'), false);
+
+    assert.equal(isBirthdayToday('1998-12-31', '2026-12-31'), true);
+    assert.equal(isBirthdayToday('1998-12-31', '2026-12-30'), false);
+    assert.equal(isBirthdayToday('2000-02-29', '2026-02-28'), true);
+    assert.equal(isBirthdayToday('2000-02-29', '2028-02-29'), true);
+    assert.equal(isBirthdayToday('2000-02-29', '2028-02-28'), false);
+    assert.equal(getBirthdayBadgeId('2026-12-31'), '🎂 Geburtstag 2026');
+});
+
+test('Party Extreme (party_wild) mode is available year-round, accepts aliases, and stays strictly separate from kids modes', () => {
+    for (const dateKey of ['2026-02-14', '2026-07-01', '2026-10-31', '2026-12-31', '2027-01-02']) {
+        assert.equal(normalizeLobbyMode('party_wild', dateKey), 'party_wild');
+        assert.equal(normalizeLobbyMode('party-wild', dateKey), 'party_wild');
+        assert.equal(normalizeLobbyMode('adult_wild', dateKey), 'party_wild');
+        assert.equal(normalizeLobbyMode('party_extreme', dateKey), 'party_wild');
+        assert.equal(normalizeLobbyMode('extreme_18', dateKey), 'party_wild');
+    }
+    const partyWildLobby = { settings: { lobbyMode: 'party_wild' }, state: { started: false } };
+    assert.equal(isLobbyPartyWildMode(partyWildLobby), true);
+    assert.equal(isLobbyKidsMode(partyWildLobby), false);
+    assert.equal(isLobbySilvesterKidsMode(partyWildLobby), false);
+
+    const kidsLobby = { settings: { lobbyMode: 'kids' }, state: { started: false } };
+    assert.equal(isLobbyPartyWildMode(kidsLobby), false);
+    assert.equal(isLobbyKidsMode(kidsLobby), true);
+});
+

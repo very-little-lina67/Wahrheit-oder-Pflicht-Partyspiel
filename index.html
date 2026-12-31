@@ -22,12 +22,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.52"></script>
+    <script src="js/wop-socket-client.js?v=2.1.57"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.52">
+    <link rel="stylesheet" href="css/style.css?v=2.1.57">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.52">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.57">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -266,7 +266,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.52</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.57</span>
             </div>
         </div>
     </div>
@@ -732,6 +732,24 @@
                     </div>
                 </div>
                 <p id="ui-presence-hint" style="font-size:11px;color:#94a3b8;margin:8px 0 0 0;"></p>
+            </div>
+
+            <div class="box-section birthday-profile-box" id="profile-birthday-box">
+                <div class="birthday-profile-head">
+                    <span class="birthday-profile-title" id="ui-birthday-head">🎂 Geburtstag</span>
+                    <span class="birthday-locked-pill hidden" id="birthday-locked-badge">🔒 Gesperrt</span>
+                </div>
+                <p class="birthday-profile-hint" id="ui-birthday-hint">Trage dein Geburtsdatum einmalig ein – an deinem Geburtstag wartet jedes Jahr ein Geschenk auf dich! Danach kann es nicht mehr geändert werden.</p>
+                <div id="birthday-input-wrap" class="birthday-input-row">
+                    <input type="date" id="profile-birthday-input" class="birthday-date-input" min="1900-01-01" aria-label="Geburtsdatum">
+                    <button type="button" id="ui-birthday-save-btn" class="birthday-save-btn" onclick="window.saveProfileBirthDate && saveProfileBirthDate()">Speichern</button>
+                </div>
+                <div id="birthday-locked-wrap" class="birthday-locked-wrap hidden">
+                    <div class="birthday-saved-value" id="birthday-saved-display">—</div>
+                    <p class="birthday-locked-note" id="ui-birthday-locked-note">Dein Geburtsdatum ist dauerhaft gespeichert und kann nicht mehr geändert werden.</p>
+                    <button type="button" id="ui-birthday-claim-inline-btn" class="birthday-claim-inline-btn hidden" onclick="window.showBirthdayModal && showBirthdayModal()">🎁 Geburtstagsgeschenk abholen</button>
+                </div>
+                <p id="birthday-feedback-msg" class="birthday-status-msg hidden" role="status"></p>
             </div>
 
             <div class="box-section" id="profile-settings-entry" style="padding:10px; margin-top:10px; margin-bottom:12px;">
@@ -1508,9 +1526,12 @@
                 <label for="lobby-mode-select" id="ui-lobby-mode-label" class="lobby-mode-label">🎭 Spielmodus / Altersgruppe:</label>
                 <select id="lobby-mode-select" onchange="onSetupLobbyModeChange(this.value)" style="font-size: 13px; padding: 8px; margin: 4px 0 6px;">
                     <option value="adult" id="ui-mode-opt-adult">🎉 Partymodus (Erwachsene 18+)</option>
+                    <option value="party_wild" id="ui-mode-opt-party-wild">🔥🥂 Party-Extrem (nur Erwachsene 18+)</option>
                     <option value="xmas_adult" id="ui-mode-opt-xmas-adult">🎄❤️ Weihnachtsspecial (nur Erwachsene 18+ · bis 28.12.)</option>
                     <option value="silvester_adult" id="ui-mode-opt-silvester-adult">🎆🥂 Silvester-Special (nur Erwachsene 18+ · 29.12.–01.01.)</option>
                     <option value="silvester_kids" id="ui-mode-opt-silvester-kids">🎆🧸 Silvester-Special (Kids &amp; Familie · 29.12.–01.01.)</option>
+                    <option value="halloween" id="ui-mode-opt-halloween">🎃 Halloween-Special (nur am 31.10.)</option>
+                    <option value="valentine" id="ui-mode-opt-valentine">💘 Valentinstag-Special (nur am 14.02.)</option>
                     <option value="kids" id="ui-mode-opt-kids">🧸 Kinder- &amp; Familienmodus (ab 6 Jahren · ohne Alkohol &amp; 18+)</option>
                     <option value="offline" id="ui-mode-opt-offline">📱 Offline-Modus (1 Gerät / Pass &amp; Play)</option>
                 </select>
@@ -1525,9 +1546,12 @@
                     <label for="offline-submode-select" id="ui-offline-submode-label" class="lobby-mode-label" style="margin-top:8px;">🎭 Altersgruppe im Offline-Modus:</label>
                     <select id="offline-submode-select" onchange="onOfflineSubmodeChange(this.value)" style="font-size: 13px; padding: 8px; margin: 4px 0 6px;">
                         <option value="adult" id="ui-offline-submode-adult">🎉 Partymodus (Erwachsene 18+)</option>
+                        <option value="party_wild" id="ui-offline-submode-party-wild">🔥🥂 Party-Extrem (nur Erwachsene 18+)</option>
                         <option value="xmas_adult" id="ui-offline-submode-xmas-adult">🎄❤️ Weihnachtsspecial (nur Erwachsene 18+ · bis 28.12.)</option>
                         <option value="silvester_adult" id="ui-offline-submode-silvester-adult">🎆🥂 Silvester-Special (nur Erwachsene 18+ · 29.12.–01.01.)</option>
                         <option value="silvester_kids" id="ui-offline-submode-silvester-kids">🎆🧸 Silvester-Special (Kids &amp; Familie · 29.12.–01.01.)</option>
+                        <option value="halloween" id="ui-offline-submode-halloween">🎃 Halloween-Special (nur am 31.10.)</option>
+                        <option value="valentine" id="ui-offline-submode-valentine">💘 Valentinstag-Special (nur am 14.02.)</option>
                         <option value="kids" id="ui-offline-submode-kids">🧸 Kinder- &amp; Familienmodus (ab 6 Jahren · ohne Alkohol &amp; 18+)</option>
                     </select>
                 </div>
@@ -1568,9 +1592,12 @@
                     <label for="lobby-wait-mode-select" id="ui-lobby-wait-mode-label" style="font-size:11px; color:#cbd5e1; display:block; margin-bottom:4px;">Spielmodus ändern:</label>
                     <select id="lobby-wait-mode-select" onchange="hostChangeLobbyMode(this.value)" style="font-size:12px; padding:6px 8px; margin:0;">
                         <option value="adult" id="ui-wait-mode-opt-adult">🎉 Partymodus (Erwachsene 18+)</option>
+                        <option value="party_wild" id="ui-wait-mode-opt-party-wild">🔥🥂 Party-Extrem (nur Erwachsene 18+)</option>
                         <option value="xmas_adult" id="ui-wait-mode-opt-xmas-adult">🎄❤️ Weihnachtsspecial (nur Erwachsene 18+ · bis 28.12.)</option>
                         <option value="silvester_adult" id="ui-wait-mode-opt-silvester-adult">🎆🥂 Silvester-Special (nur Erwachsene 18+ · 29.12.–01.01.)</option>
                         <option value="silvester_kids" id="ui-wait-mode-opt-silvester-kids">🎆🧸 Silvester-Special (Kids &amp; Familie · 29.12.–01.01.)</option>
+                        <option value="halloween" id="ui-wait-mode-opt-halloween">🎃 Halloween-Special (nur am 31.10.)</option>
+                        <option value="valentine" id="ui-wait-mode-opt-valentine">💘 Valentinstag-Special (nur am 14.02.)</option>
                         <option value="kids" id="ui-wait-mode-opt-kids">🧸 Kinder- &amp; Familienmodus (FSK 0)</option>
                     </select>
                 </div>
@@ -1866,21 +1893,21 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.52</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.57</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.52"></script>
+    <script src="js/cookie-consent.js?v=2.1.57"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.52"></script>
+    <script src="js/sileo-bundle.js?v=2.1.57"></script>
     <!-- Gemeinsamer Inhalts- & Kindermodus-Filter -->
-    <script src="js/content-filter.js?v=2.1.52"></script>
+    <script src="js/content-filter.js?v=2.1.57"></script>
     <!-- Gebündelte Chat-Sticker (ohne lose Bilddateien) -->
-    <script src="js/stickers.js?v=2.1.52"></script>
+    <script src="js/stickers.js?v=2.1.57"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.52"></script>
+    <script src="js/app.js?v=2.1.57"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
@@ -2035,6 +2062,27 @@
                 <p class="heiligabend-bonus-hint" id="heiligabend-bonus-hint">⚡ Heiligabend-Aktivbonus: Heute gibt es 2x XP &amp; +5 Bonus-Coins pro Aufgabe sowie +50 XP am Glücksrad!</p>
                 <button type="button" class="heiligabend-confirm-btn" id="heiligabend-confirm-btn" onclick="window.claimHeiligabendReward && claimHeiligabendReward()">Heiligabend-Geschenk einlösen 🎁</button>
                 <button type="button" class="heiligabend-close-btn" id="heiligabend-close-btn" onclick="window.closeHeiligabendModal && closeHeiligabendModal()">Später</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Geburtstags-Geschenk: einmal jährlich am eigenen Geburtstag -->
+    <div id="birthday-modal" class="modal-overlay hidden" style="z-index: 99999;" onclick="if(event.target===this)window.closeBirthdayModal&&closeBirthdayModal()">
+        <div class="birthday-modal-card" role="dialog" aria-modal="true" aria-labelledby="birthday-title">
+            <div class="birthday-glow" aria-hidden="true"></div>
+            <div class="birthday-modal-inner">
+                <p class="birthday-eyebrow" id="birthday-eyebrow">🎂 DEIN GEBURTSTAG</p>
+                <h2 id="birthday-title">Alles Gute zum Geburtstag! 🎉</h2>
+                <p class="birthday-desc" id="birthday-desc">Wir feiern deinen Tag! Hol dir jetzt dein jährliches Geburtstagsgeschenk ab.</p>
+                <div class="heiligabend-rewards-grid" id="birthday-rewards-list">
+                    <div class="hb-reward-pill">✨ <strong>+150 XP</strong></div>
+                    <div class="hb-reward-pill">💰 <strong>+100 Coins</strong></div>
+                    <div class="hb-reward-pill">🃏 <strong>+1 Skip-Joker</strong></div>
+                    <div class="hb-reward-pill">🚫 <strong>+1 Force-Joker</strong></div>
+                    <div class="hb-reward-pill hb-reward-wide">🎂 <strong id="birthday-badge-label">Exklusives Badge: Geburtstag</strong></div>
+                </div>
+                <button type="button" class="birthday-confirm-btn" id="birthday-confirm-btn" onclick="window.claimBirthdayReward && claimBirthdayReward()">Geburtstagsgeschenk einlösen 🎁</button>
+                <button type="button" class="heiligabend-close-btn" id="birthday-close-btn" onclick="window.closeBirthdayModal && closeBirthdayModal()">Später</button>
             </div>
         </div>
     </div>

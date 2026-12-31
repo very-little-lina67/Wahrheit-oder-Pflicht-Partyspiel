@@ -5,6 +5,80 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.57] - 2026-12-31
+
+### Verbeteringen & Fixes
+- **Rondestatistieken zonder spel-achtergrond (`css/style.css`):** `#round-stats-modal` gebruikt nu dezelfde Clear-Glass-weergave als Admin, Ranglijst & Season Pass – de spelinterface en bottom-nav worden erachter verborgen zodat alleen de bestaande achtergrond zichtbaar blijft.
+- **Meer & spannendere rad-challenges in elke modus (`js/app.js`):** Elk rad in **DE, EN & NL** is uitgebreid met nieuwe uitdagingen (**+4 per modus**, **+6 in Party-Extrem 18+**), zoals 3-sec. hot seats, categorieflitsen, duels en veilige groepsopdrachten in de kindermodi.
+
+### Overig
+- Versie **2.1.57** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.57`; SW **`wop-party-v136`**.
+
+---
+
+
+## [2.1.56] - 2026-12-31
+
+### Opgeloste bugs & Verbeteringen
+- **Compacte spreekknop in Kindermodus (`css/style.css`):** `.kids-mic-btn` overschrijft nu de globale `width: 100%`-regel (`width: auto !important; flex: 0 0 auto !important;`), zodat de `🎤 Sprechen`-knop compact blijft en de bevestigingsknoppen ook op smalle schermen goed zichtbaar zijn.
+- **Geen willekeurige ideeën in Party-Extrem (`js/app.js`):** De knop `#ui-task-idea-btn` is verborgen, de `party_wild`-ideeënlijsten zijn verwijderd en `fillTaskIdea()` is geblokkeerd zodat spelers alles zelf schrijven (ook opgelost dat de knop bij het openen van het invoerveld weer zichtbaar werd in `xmas_adult` / `party_wild`). Hints in DE/EN/NL bijgewerkt.
+
+### Overig
+- Versie **2.1.56** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.56`; SW **`wop-party-v135`**.
+
+---
+
+
+## [2.1.55] - 2026-12-31
+
+### Nieuwe functies & Verbeteringen
+- **Nieuwe 18+-modus „🔥🥂 Party-Extrem“ (`lib/lobby-policy.mjs`, `database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`, `tests/seasonal.test.mjs`):**
+  - Het hele jaar door beschikbare modus voor volwassenen (**18+**) naast de klassieke Partymodus – beschikbaar in online lobby's, Offline Modus en de host-wachtruimte.
+  - Met eigen gedurfde party-, flirt- & drankvragen, speelse 5-seconden-acteeropdrachten, eerlijke status-checks (DE/EN/NL) en een eigen 12-delig rad in warme rood/goud-stijl.
+  - Livestatistieken (`party_wild`) voor de populairste modus van vandaag, speeltijdregistratie en nieuwe unit-tests.
+  - **Veiligheid & Beleid:** Het bestaande inhoudsfilter (`js/content-filter.js`, `lib/content-filter.mjs`) en beide Kinder- & Familiemodi blijven volgens `AGENTS.md` volledig ongewijzigd.
+
+### Overig
+- Versie **2.1.55** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.55`; SW **`wop-party-v134`**.
+
+---
+
+
+## [2.1.54] - 2026-12-31
+
+### Opgeloste bugs
+- **Bevestiging geboortedatum in iFrames/WebViews (`js/app.js`):** Gebruikt nu de ingebouwde `customConfirm()`-dialoog in plaats van het native `confirm()`-venster, zodat eenmalig opslaan overal betrouwbaar werkt.
+- **Atomische beveiliging tegen dubbel claimen (`database.js`):** `claimBirthdayReward()` controleert `birthdayClaimYear` nu direct in de SQL-`UPDATE`-voorwaarde (`changes === 0`), zodat gelijktijdige verzoeken geen dubbele beloning geven.
+- **Opruimen bij uitloggen (`js/app.js`):** `logoutUser()` wist voortaan `_birthdayStatusCache`, `_birthdayDismissedInSession`, de modal, het invoerveld en de statusmelding.
+- **`Escape`-toets & overlappende pop-ups (`js/app.js`):** `#birthday-modal` sluit nu met `Escape` en voorkomt overlappende terugblik-pop-ups in `checkRecapPopups()`.
+- **Foutmelding & serversynchronisatie (`js/app.js`, `server.js`):** Verbindingsfouten tonen nu een duidelijke netwerkfoutmelding (DE/EN/NL) en `POST /api/user/set-birthday` geeft `claimed` en `year` direct vanaf de server terug.
+- **Verjaardagsbadge & responsive weergave (`js/app.js`, `css/style.css`):** `🎂 Geburtstag {jaar}` staat nu in de badge-showcase met EN/NL-vertaling en `.birthday-modal-card` is toegevoegd aan de gedeelde `min-width: 0; max-width: 100%;`-regel.
+
+### Overig
+- Versie **2.1.54** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.54`; SW **`wop-party-v133`**.
+
+---
+
+
+## [2.1.53] - 2026-12-31
+
+### Nieuwe functies & Verbeteringen
+- **Halloween-special & Valentijnsdag-special (`lib/lobby-policy.mjs`, `server.js`, `database.js`, `index.html`, `css/style.css`, `js/app.js`, `tests/seasonal.test.mjs`):**
+  - **🎃 Halloween-special (`halloween`):** Elk jaar automatisch **alleen op 31 okt** (Europe/Berlin) beschikbaar in online lobby's, Offline Modus en de host-wachtruimte – met griezelig-leuke vragen & opdrachten (DE/EN/NL), een eigen Halloween-rad en bijpassende oranje/paarse styling.
+  - **💘 Valentijnsdag-special (`valentine`):** Elk jaar automatisch **alleen op 14 feb** (Europe/Berlin) beschikbaar – met lieve vragen & opdrachten (DE/EN/NL), een eigen Valentijnsrad en warme roze styling.
+  - Buiten hun datum worden beide modi automatisch verborgen en vallen ze op client en server netjes terug; incl. livestatistieken en tests.
+- **Eenmalige vaste geboortedatum & jaarlijks verjaardagscadeau (`database.js`, `server.js`, `lib/lobby-policy.mjs`, `index.html`, `css/style.css`, `js/app.js`):**
+  - Spelers kunnen hun geboortedatum **eenmalig** invullen in hun profiel (`POST /api/user/set-birthday`). Daarna is deze **definitief vergrendeld** en kan niet meer worden gewijzigd via de app of API (`HTTP 409`).
+  - Elk jaar op hun verjaardag (29 feb wordt in niet-schrikkeljaren op 28 feb gevierd) wacht een verjaardagscadeau (`+150 XP`, `+100 Munten`, `+1 Skip-joker`, `+1 Force-joker`, exclusieve badge `🎂 Geburtstag {jaar}`).
+- **Permanente inhoudsfilter-regel (`AGENTS.md`):**
+  - Vastgelegd als permanente projectregel dat het bestaande kindvriendelijke inhoudsfilter (`js/content-filter.js`, `lib/content-filter.mjs`) en de kinderbescherming blijvend ongewijzigd blijven.
+
+### Overig
+- Versie **2.1.53** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.53`; SW **`wop-party-v132`**.
+
+---
+
+
 ## [2.1.52] - 2026-12-31
 
 ### Nieuwe functies & Verbeteringen

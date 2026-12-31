@@ -1,6 +1,80 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.57] - 2026-12-31
+
+### Improvements & Fixes
+- **Round Stats Clear-Glass backdrop (`css/style.css`):** `#round-stats-modal` now matches Admin, Leaderboard & Season Pass – hiding the game UI and bottom nav behind it so only the existing background shows beneath the frosted glass card.
+- **More exciting Wheel challenges in every mode (`js/app.js`):** Expanded every wheel in **DE, EN & NL** with fresh, varied challenges (**+4 per mode**, **+6 in Party Extreme 18+**), including 3-sec hot seats, category blitzes, duels, and safe, active group fun in Kids modes.
+
+### Misc
+- Version **2.1.57** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.57`; SW **`wop-party-v136`**.
+
+---
+
+
+## [2.1.56] - 2026-12-31
+
+### Bug Fixes & Improvements
+- **Compact Kids Mode speak button (`css/style.css`):** `.kids-mic-btn` now overrides the global `width: 100%` button rule (`width: auto !important; flex: 0 0 auto !important;`), keeping `🎤 Sprechen` compact so the send/confirm buttons stay fully visible on narrow screens.
+- **No random ideas in Party Extreme (`js/app.js`):** Hid `#ui-task-idea-btn`, removed the `party_wild` random idea pools, and blocked `fillTaskIdea()` so players write every question & dare themselves (also fixed `openCreatorInput()` re-showing the idea button in `xmas_adult` / `party_wild`). Updated DE/EN/NL hints.
+
+### Misc
+- Version **2.1.56** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.56`; SW **`wop-party-v135`**.
+
+---
+
+
+## [2.1.55] - 2026-12-31
+
+### New Features & Improvements
+- **New 18+ mode "🔥🥂 Party Extreme" (`lib/lobby-policy.mjs`, `database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`, `tests/seasonal.test.mjs`):**
+  - Year-round adults-only (**18+**) mode alongside the classic Party Mode – available in online lobbies, Offline Mode, and the host waiting room.
+  - Features its own bold party, flirt & drinking prompts, cheeky 5-second acting challenges, honest status checks (DE/EN/NL), and a dedicated 12-sector extreme wheel with fiery crimson/amber styling.
+  - Added live statistics tracking (`party_wild`) for top mode today and playtime reports, plus unit tests.
+  - **Safety & Policy:** The existing content filter (`js/content-filter.js`, `lib/content-filter.mjs`) and both Kids & Family modes remain completely unchanged per `AGENTS.md`.
+
+### Misc
+- Version **2.1.55** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.55`; SW **`wop-party-v134`**.
+
+---
+
+
+## [2.1.54] - 2026-12-31
+
+### Bug Fixes
+- **Birth date confirmation in iFrames/WebViews (`js/app.js`):** Switched to the app's built-in `customConfirm()` dialog instead of native `confirm()`, so saving your birth date once works reliably everywhere.
+- **Atomic double-claim protection (`database.js`):** Guarded the SQL `UPDATE` in `claimBirthdayReward()` with `birthdayClaimYear != ?` and checked `changes === 0` to prevent duplicate birthday rewards on concurrent requests.
+- **Logout & account-switch cleanup (`js/app.js`):** `logoutUser()` now clears `_birthdayStatusCache`, `_birthdayDismissedInSession`, the modal, input field, and feedback text.
+- **`Escape` key & popup stacking (`js/app.js`):** `#birthday-modal` now closes with `Escape` and prevents overlapping recap popups in `checkRecapPopups()`.
+- **Error messaging & server sync (`js/app.js`, `server.js`):** Network failures show a dedicated connection error message (DE/EN/NL), and `POST /api/user/set-birthday` now returns `claimed` and `year` straight from the server.
+- **Birthday badge & responsive layout (`js/app.js`, `css/style.css`):** Added `🎂 Geburtstag {year}` to the badge showcase with EN/NL translations, and added `.birthday-modal-card` to the shared `min-width: 0; max-width: 100%;` rule.
+
+### Misc
+- Version **2.1.54** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.54`; SW **`wop-party-v133`**.
+
+---
+
+
+## [2.1.53] - 2026-12-31
+
+### New Features & Improvements
+- **Halloween Special & Valentine's Day Special (`lib/lobby-policy.mjs`, `server.js`, `database.js`, `index.html`, `css/style.css`, `js/app.js`, `tests/seasonal.test.mjs`):**
+  - **🎃 Halloween Special (`halloween`):** Automatically active every year **only on Oct 31** (Europe/Berlin) across online lobbies, Offline Mode, and the host waiting room – with spooky-fun prompts (DE/EN/NL), dedicated Halloween wheel, and orange/purple styling.
+  - **💘 Valentine's Day Special (`valentine`):** Automatically active every year **only on Feb 14** (Europe/Berlin) – with charming prompts (DE/EN/NL), dedicated Valentine's wheel, and rose/pink styling.
+  - Outside their calendar day both modes are automatically hidden and safely fall back on both client and server; includes live mode statistics and automated tests.
+- **One-Time Immutable Birth Date & Annual Birthday Gift (`database.js`, `server.js`, `lib/lobby-policy.mjs`, `index.html`, `css/style.css`, `js/app.js`):**
+  - Players can enter their birth date **once** in their profile (`POST /api/user/set-birthday`). Once saved, it is **permanently locked** and cannot be changed via UI or API (`HTTP 409`).
+  - On their birthday each year (Feb 29 celebrated on Feb 28 in non-leap years), players receive a birthday gift (`+150 XP`, `+100 Coins`, `+1 Skip Joker`, `+1 Force Joker`, exclusive badge `🎂 Geburtstag {year}`).
+- **Permanent Content-Filter Rule (`AGENTS.md`):**
+  - Recorded as a permanent project rule that the existing youth-safe content filter (`js/content-filter.js`, `lib/content-filter.mjs`) and kids safety protections remain permanently unchanged.
+
+### Misc
+- Version **2.1.53** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.53`; SW **`wop-party-v132`**.
+
+---
+
+
 ## [2.1.52] - 2026-12-31
 
 ### New Features & Improvements

@@ -22,7 +22,10 @@ import {
 } from './lib/progression.mjs';
 import {
     isHeiligabendSpecial,
-    getHeiligabendBadgeId
+    getHeiligabendBadgeId,
+    isValidBirthDateString,
+    isBirthdayToday,
+    getBirthdayBadgeId
 } from './lib/lobby-policy.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -261,6 +264,8 @@ export async function initializeDatabase() {
             warnNotes TEXT DEFAULT '[]',
             adventClaimDate TEXT DEFAULT '',
             heiligabendClaimDate TEXT DEFAULT '',
+            birthDate TEXT DEFAULT '',
+            birthdayClaimYear TEXT DEFAULT '',
             resetCode TEXT DEFAULT '',
             resetExpires TEXT DEFAULT '',
             resetAttempts INTEGER DEFAULT 0,
@@ -496,6 +501,8 @@ export async function initializeDatabase() {
         ['warnNotes', "TEXT DEFAULT '[]'"],
         ['adventClaimDate', "TEXT DEFAULT ''"],
         ['heiligabendClaimDate', "TEXT DEFAULT ''"],
+        ['birthDate', "TEXT DEFAULT ''"],
+        ['birthdayClaimYear', "TEXT DEFAULT ''"],
         ['resetCode', "TEXT DEFAULT ''"],
         ['resetExpires', "TEXT DEFAULT ''"],
         ['resetAttempts', 'INTEGER DEFAULT 0'],
@@ -716,8 +723,8 @@ export async function createUser({ email, name, passHash, role = 'user', emailVe
             jokersUsedSkip, jokersUsedForce, lastLoginDate, theme, isOnline, currentLobby,
             presenceStatus, totalPlaySeconds, playSessionCount, emailVerified, verificationCode,
             verificationExpires, verificationAttempts, lastIp, banned, banReason, bannedAt, bannedBy, warnCount, warnNotes,
-            adventClaimDate, heiligabendClaimDate, resetCode, resetExpires, resetAttempts, lastActive, createdAt, updatedAt
-        ) VALUES (?, ?, ?, ?, 0, 50, 0, '', 0, '', 0, 0, '', '😊', '[]', '[]', '[]', '[]', 0, 0, 0, 0, 0, 0, '', 'theme-default', 0, '', 'online', 0, 0, ?, ?, ?, 0, '', 0, '', '', '', 0, '[]', '', '', '', '', 0, ?, ?, ?)`,
+            adventClaimDate, heiligabendClaimDate, birthDate, birthdayClaimYear, resetCode, resetExpires, resetAttempts, lastActive, createdAt, updatedAt
+        ) VALUES (?, ?, ?, ?, 0, 50, 0, '', 0, '', 0, 0, '', '😊', '[]', '[]', '[]', '[]', 0, 0, 0, 0, 0, 0, '', 'theme-default', 0, '', 'online', 0, 0, ?, ?, ?, 0, '', 0, '', '', '', 0, '[]', '', '', '', '', '', '', 0, ?, ?, ?)`,
         [
             cleanEmail,
             String(name || '').trim(),
@@ -1993,6 +2000,136 @@ export async function claimHeiligabendReward(email, dayKey) {
     };
 }
 
+/** Speichert das Geburtsdatum einmalig – spätere Änderungen sind strikt gesperrt. */
+export async function setUserBirthDateOnce(email, birthDate, dayKey) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const cleanDate = String(birthDate || '').trim();
+    if (!cleanEmail || !isValidBirthDateString(cleanDate, dayKey)) {
+        return { ok: false, error: 'invalid_date' };
+    }
+    const u = await dbGet('SELECT birthDate, banned FROM users WHERE email = ?', [cleanEmail]);
+    if (!u) return { ok: false, error: 'not_found' };
+    if (u.banned) return { ok: false, error: 'banned' };
+    const existing = String(u.birthDate || '').trim();
+    if (existing) {
+        return { ok: false, error: 'already_set', birthDate: existing };
+    }
+    const now = new Date().toISOString();
+    const result = await dbRun(
+        "UPDATE users SET birthDate = ?, updatedAt = ? WHERE email = ? AND (birthDate IS NULL OR TRIM(birthDate) = '')",
+        [cleanDate, now, cleanEmail]
+    );
+    if (!result || result.changes === 0) {
+        const latest = await dbGet('SELECT birthDate FROM users WHERE email = ?', [cleanEmail]);
+        return { ok: false, error: 'already_set', birthDate: String(latest?.birthDate || '').trim() };
+    }
+    return { ok: true, birthDate: cleanDate };
+}
+
+/** Löst das jährliche Geburtstagsgeschenk am eigenen Geburtstag ein (1× pro Kalenderjahr). */
+export async function claimBirthdayReward(email, dayKey) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const key = String(dayKey || '').trim();
+    if (!cleanEmail || !/^\d{4}-\d{2}-\d{2}$/.test(key)) return { ok: false, error: 'invalid' };
+    const u = await dbGet(
+        'SELECT xp, coins, monthlyCoins, monthlyCoinsMonth, bestMonthlyCoins, bestMonthlyMonth, jokerSkip, jokerForce, badges, banned, birthDate, birthdayClaimYear FROM users WHERE email = ?',
+        [cleanEmail]
+    );
+    if (!u) return { ok: false, error: 'not_found' };
+    if (u.banned) return { ok: false, error: 'banned' };
+    const birthDate = String(u.birthDate || '').trim();
+    if (!birthDate) return { ok: false, error: 'no_birthdate' };
+    if (!isBirthdayToday(birthDate, key)) return { ok: false, error: 'not_birthday' };
+
+    const year = key.slice(0, 4);
+    const alreadyYear = String(u.birthdayClaimYear || '').trim();
+    if (alreadyYear === year) {
+        return {
+            ok: false,
+            error: 'already_claimed',
+            xp: Number(u.xp) || 0,
+            coins: Number(u.coins) || 0,
+            jokerSkip: Number(u.jokerSkip) || 0,
+            jokerForce: Number(u.jokerForce) || 0,
+            birthdayClaimYear: alreadyYear
+        };
+    }
+
+    const xpGain = 150;
+    const coinGain = 100;
+    const jokerSkipGain = 1;
+    const jokerForceGain = 1;
+    const badgeId = getBirthdayBadgeId(key);
+
+    const newXp = (Number(u.xp) || 0) + xpGain;
+    const newCoins = (Number(u.coins) || 0) + coinGain;
+    const currentMonth = key.slice(0, 7);
+    let monthlyCoins = Number(u.monthlyCoins) || 0;
+    let monthlyCoinsMonth = String(u.monthlyCoinsMonth || '').trim();
+    let bestMonthlyCoins = Number(u.bestMonthlyCoins) || 0;
+    let bestMonthlyMonth = String(u.bestMonthlyMonth || '').trim();
+    if (monthlyCoinsMonth !== currentMonth) {
+        if (monthlyCoins > bestMonthlyCoins) {
+            bestMonthlyCoins = monthlyCoins;
+            bestMonthlyMonth = monthlyCoinsMonth;
+        }
+        monthlyCoins = 0;
+        monthlyCoinsMonth = currentMonth;
+    }
+    monthlyCoins += coinGain;
+    const newJokerSkip = (Number(u.jokerSkip) || 0) + jokerSkipGain;
+    const newJokerForce = (Number(u.jokerForce) || 0) + jokerForceGain;
+    const badges = parseJsonArray(u.badges);
+    if (!badges.includes(badgeId)) badges.push(badgeId);
+
+    const now = new Date().toISOString();
+    const updateRes = await dbRun(
+        `UPDATE users SET
+            xp = ?, coins = ?, monthlyCoins = ?, monthlyCoinsMonth = ?,
+            bestMonthlyCoins = ?, bestMonthlyMonth = ?,
+            jokerSkip = ?, jokerForce = ?, badges = ?,
+            birthdayClaimYear = ?, updatedAt = ?
+        WHERE email = ? AND (birthdayClaimYear IS NULL OR TRIM(birthdayClaimYear) != ?)`,
+        [
+            newXp, newCoins, monthlyCoins, monthlyCoinsMonth,
+            bestMonthlyCoins, bestMonthlyMonth,
+            newJokerSkip, newJokerForce, JSON.stringify(badges),
+            year, now, cleanEmail, year
+        ]
+    );
+    if (!updateRes || updateRes.changes === 0) {
+        const latest = await dbGet('SELECT xp, coins, jokerSkip, jokerForce, birthdayClaimYear FROM users WHERE email = ?', [cleanEmail]);
+        return {
+            ok: false,
+            error: 'already_claimed',
+            xp: Number(latest?.xp) || 0,
+            coins: Number(latest?.coins) || 0,
+            jokerSkip: Number(latest?.jokerSkip) || 0,
+            jokerForce: Number(latest?.jokerForce) || 0,
+            birthdayClaimYear: String(latest?.birthdayClaimYear || year).trim()
+        };
+    }
+    try {
+        await recordPeriodStatsDelta(cleanEmail, { xpEarned: xpGain, coinsEarned: coinGain, markActiveDay: true });
+    } catch (_) {}
+    return {
+        ok: true,
+        xpGain,
+        coinGain,
+        jokerSkipGain,
+        jokerForceGain,
+        badge: badgeId,
+        xp: newXp,
+        coins: newCoins,
+        monthlyCoins,
+        monthlyCoinsMonth,
+        jokerSkip: newJokerSkip,
+        jokerForce: newJokerForce,
+        badges,
+        birthdayClaimYear: year
+    };
+}
+
 export async function grantUserXp(email, amount) {
     const cleanEmail = String(email || '').trim().toLowerCase();
     const delta = Math.trunc(Number(amount));
@@ -2889,10 +3026,16 @@ export async function recordDailyModeUsage(mode) {
             ? 'silvester_kids'
             : (raw === 'silvester_adult' || raw === 'silvester-adult' || raw === 'newyear_adult' || raw === 'newyear-adult')
                 ? 'silvester_adult'
-                : (raw === 'xmas_adult' || raw === 'xmas-adult' || raw === 'christmas_adult' || raw === 'christmas-adult')
-                    ? 'xmas_adult'
-                    : 'party';
-    let current = { dayKey: parts.dayKey, party: 0, kids: 0, xmas_adult: 0, silvester_kids: 0, silvester_adult: 0 };
+                : raw === 'halloween'
+                    ? 'halloween'
+                    : (raw === 'valentine' || raw === 'valentinstag' || raw === 'valentines')
+                        ? 'valentine'
+                        : (raw === 'party_wild' || raw === 'party-wild' || raw === 'adult_wild' || raw === 'adult-wild' || raw === 'party_extreme' || raw === 'extreme_18')
+                            ? 'party_wild'
+                            : (raw === 'xmas_adult' || raw === 'xmas-adult' || raw === 'christmas_adult' || raw === 'christmas-adult')
+                                ? 'xmas_adult'
+                                : 'party';
+    let current = { dayKey: parts.dayKey, party: 0, kids: 0, xmas_adult: 0, silvester_kids: 0, silvester_adult: 0, halloween: 0, valentine: 0, party_wild: 0 };
     try {
         const row = await dbGet("SELECT value FROM server_settings WHERE key = 'daily_mode_stats'");
         if (row && row.value) {
@@ -2903,6 +3046,9 @@ export async function recordDailyModeUsage(mode) {
                 current.xmas_adult = Math.max(0, Number(parsed.xmas_adult) || 0);
                 current.silvester_kids = Math.max(0, Number(parsed.silvester_kids) || 0);
                 current.silvester_adult = Math.max(0, Number(parsed.silvester_adult) || 0);
+                current.halloween = Math.max(0, Number(parsed.halloween) || 0);
+                current.valentine = Math.max(0, Number(parsed.valentine) || 0);
+                current.party_wild = Math.max(0, Number(parsed.party_wild) || 0);
             }
         }
         current[cleanMode] += 1;
@@ -3083,6 +3229,9 @@ export async function getOrComputeDailyGlobalAverages() {
     let todayXmasAdultCount = 0;
     let todaySilvesterKidsCount = 0;
     let todaySilvesterAdultCount = 0;
+    let todayHalloweenCount = 0;
+    let todayValentineCount = 0;
+    let todayPartyWildCount = 0;
     try {
         const modeRow = await dbGet("SELECT value FROM server_settings WHERE key = 'daily_mode_stats'");
         if (modeRow && modeRow.value) {
@@ -3093,6 +3242,9 @@ export async function getOrComputeDailyGlobalAverages() {
                 todayXmasAdultCount = Math.max(0, Number(parsedMode.xmas_adult) || 0);
                 todaySilvesterKidsCount = Math.max(0, Number(parsedMode.silvester_kids) || 0);
                 todaySilvesterAdultCount = Math.max(0, Number(parsedMode.silvester_adult) || 0);
+                todayHalloweenCount = Math.max(0, Number(parsedMode.halloween) || 0);
+                todayValentineCount = Math.max(0, Number(parsedMode.valentine) || 0);
+                todayPartyWildCount = Math.max(0, Number(parsedMode.party_wild) || 0);
             }
         }
     } catch (_) {}
@@ -3120,7 +3272,10 @@ export async function getOrComputeDailyGlobalAverages() {
             kids: todayKidsCount,
             xmas_adult: todayXmasAdultCount,
             silvester_kids: todaySilvesterKidsCount,
-            silvester_adult: todaySilvesterAdultCount
+            silvester_adult: todaySilvesterAdultCount,
+            halloween: todayHalloweenCount,
+            valentine: todayValentineCount,
+            party_wild: todayPartyWildCount
         },
         trends: {
             active7d: active7dTrend,

@@ -91,6 +91,8 @@ import {
     getIpBanList,
     claimAdventReward,
     claimHeiligabendReward,
+    setUserBirthDateOnce,
+    claimBirthdayReward,
     recordUserPlayTime,
     grantUserXp,
     createUserReport,
@@ -138,7 +140,10 @@ import {
     isAdventSunday,
     getAdventSundayIndex,
     isHeiligabendSpecial,
-    getHeiligabendBadgeId
+    getHeiligabendBadgeId,
+    isValidBirthDateString,
+    isBirthdayToday,
+    getBirthdayBadgeId
 } from './lib/lobby-policy.mjs';
 import {
     textContainsProfanity
@@ -417,6 +422,8 @@ function toPublicProfileFields(user) {
     delete clean.emailVerified;
     delete clean.adventClaimDate;
     delete clean.heiligabendClaimDate;
+    delete clean.birthDate;
+    delete clean.birthdayClaimYear;
     return clean;
 }
 
@@ -998,6 +1005,9 @@ function computeLiveLobbySnapshot() {
     let activeXmasAdultCount = 0;
     let activeSilvesterKidsCount = 0;
     let activeSilvesterAdultCount = 0;
+    let activeHalloweenCount = 0;
+    let activeValentineCount = 0;
+    let activePartyWildCount = 0;
     let latestLobbyActivityMs = 0;
     const lobbyPlayerKeys = new Set();
     const activeGamePlayerKeys = new Set();
@@ -1011,6 +1021,9 @@ function computeLiveLobbySnapshot() {
         if (mode === 'kids') activeKidsCount += 1;
         else if (mode === 'silvester_kids') activeSilvesterKidsCount += 1;
         else if (mode === 'silvester_adult') activeSilvesterAdultCount += 1;
+        else if (mode === 'halloween') activeHalloweenCount += 1;
+        else if (mode === 'valentine') activeValentineCount += 1;
+        else if (mode === 'party_wild') activePartyWildCount += 1;
         else if (mode === 'xmas_adult') activeXmasAdultCount += 1;
         else activePartyCount += 1;
         const upd = Number(lobby.updatedAt) || 0;
@@ -1061,7 +1074,10 @@ function computeLiveLobbySnapshot() {
             kids: activeKidsCount,
             xmas_adult: activeXmasAdultCount,
             silvester_kids: activeSilvesterKidsCount,
-            silvester_adult: activeSilvesterAdultCount
+            silvester_adult: activeSilvesterAdultCount,
+            halloween: activeHalloweenCount,
+            valentine: activeValentineCount,
+            party_wild: activePartyWildCount
         },
         latestActivityAtMs: latestLobbyActivityMs > 0 ? latestLobbyActivityMs : null,
         updatedAt: Date.now()
@@ -1085,21 +1101,27 @@ function formatGlobalAveragesPayload(snapshot) {
     const dbLastMs = Number(snapshot.lastUserActivityAtMs) || 0;
     const liveLastMs = Number(live.latestActivityAtMs) || 0;
     const lastActivityAtMs = Math.max(dbLastMs, liveLastMs) || null;
-    const dbTodayMode = snapshot.todayModeStats || { dayKey: snapshot.dayKey, party: 0, kids: 0, xmas_adult: 0, silvester_kids: 0, silvester_adult: 0 };
+    const dbTodayMode = snapshot.todayModeStats || { dayKey: snapshot.dayKey, party: 0, kids: 0, xmas_adult: 0, silvester_kids: 0, silvester_adult: 0, halloween: 0, valentine: 0, party_wild: 0 };
     const partyToday = Math.max(Number(dbTodayMode.party) || 0, Number(live.activeModeCounts?.party) || 0);
     const kidsToday = Math.max(Number(dbTodayMode.kids) || 0, Number(live.activeModeCounts?.kids) || 0);
     const xmasAdultToday = Math.max(Number(dbTodayMode.xmas_adult) || 0, Number(live.activeModeCounts?.xmas_adult) || 0);
     const silvesterKidsToday = Math.max(Number(dbTodayMode.silvester_kids) || 0, Number(live.activeModeCounts?.silvester_kids) || 0);
     const silvesterAdultToday = Math.max(Number(dbTodayMode.silvester_adult) || 0, Number(live.activeModeCounts?.silvester_adult) || 0);
+    const halloweenToday = Math.max(Number(dbTodayMode.halloween) || 0, Number(live.activeModeCounts?.halloween) || 0);
+    const valentineToday = Math.max(Number(dbTodayMode.valentine) || 0, Number(live.activeModeCounts?.valentine) || 0);
+    const partyWildToday = Math.max(Number(dbTodayMode.party_wild) || 0, Number(live.activeModeCounts?.party_wild) || 0);
     let popularModeToday = null;
     const modeEntries = [
         ['party', partyToday],
         ['kids', kidsToday],
         ['xmas_adult', xmasAdultToday],
         ['silvester_kids', silvesterKidsToday],
-        ['silvester_adult', silvesterAdultToday]
+        ['silvester_adult', silvesterAdultToday],
+        ['halloween', halloweenToday],
+        ['valentine', valentineToday],
+        ['party_wild', partyWildToday]
     ];
-    const maxCount = Math.max(partyToday, kidsToday, xmasAdultToday, silvesterKidsToday, silvesterAdultToday);
+    const maxCount = Math.max(partyToday, kidsToday, xmasAdultToday, silvesterKidsToday, silvesterAdultToday, halloweenToday, valentineToday, partyWildToday);
     if (maxCount > 0) {
         const winners = modeEntries.filter(([, count]) => count === maxCount);
         popularModeToday = winners.length === 1 ? winners[0][0] : 'tie';
@@ -1124,6 +1146,9 @@ function formatGlobalAveragesPayload(snapshot) {
             xmas_adult: xmasAdultToday,
             silvester_kids: silvesterKidsToday,
             silvester_adult: silvesterAdultToday,
+            halloween: halloweenToday,
+            valentine: valentineToday,
+            party_wild: partyWildToday,
             popularMode: popularModeToday
         },
         trends: snapshot.trends || null,
@@ -1168,7 +1193,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.52',
+        version: '2.1.57',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -2106,6 +2131,133 @@ app.post('/api/user/heiligabend-claim', requireAuth, async (req, res) => {
     }
 });
 
+// --- Einmaliges Geburtsdatum & jährliches Geburtstagsgeschenk ---
+app.post('/api/user/set-birthday', requireAuth, async (req, res) => {
+    try {
+        const email = String((req.body && req.body.email) || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        const birthDate = String((req.body && req.body.birthDate) || '').trim();
+        const dayKey = getAdventDayKey();
+        if (!isValidBirthDateString(birthDate, dayKey)) {
+            return res.status(400).json({ error: 'Bitte gib ein gültiges Geburtsdatum ein.' });
+        }
+        const result = await setUserBirthDateOnce(email, birthDate, dayKey);
+        if (!result.ok) {
+            if (result.error === 'already_set') {
+                return res.status(409).json({
+                    error: 'Dein Geburtsdatum wurde bereits gespeichert und kann nicht mehr geändert werden.',
+                    alreadySet: true,
+                    birthDate: result.birthDate
+                });
+            }
+            return res.status(400).json({ error: 'Geburtsdatum konnte nicht gespeichert werden.' });
+        }
+        emitToUser(email, 'user:profile_updated', {
+            email,
+            birthDate: result.birthDate
+        });
+        const year = dayKey.slice(0, 4);
+        const isBirthday = isBirthdayToday(result.birthDate, dayKey);
+        const claimed = Boolean(isBirthday && String((req.authDbUser && req.authDbUser.birthdayClaimYear) || '').trim() === year);
+        res.json({
+            success: true,
+            birthDate: result.birthDate,
+            isBirthday,
+            claimed,
+            year
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/user/birthday-status', requireAuth, async (req, res) => {
+    try {
+        const email = String(req.query.email || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        const user = req.authDbUser || {};
+        const dayKey = getAdventDayKey();
+        const year = dayKey.slice(0, 4);
+        const birthDate = String(user.birthDate || '').trim();
+        const isBirthday = Boolean(birthDate && isBirthdayToday(birthDate, dayKey));
+        const claimed = isBirthday && String(user.birthdayClaimYear || '').trim() === year;
+        res.json({
+            birthDate,
+            locked: Boolean(birthDate),
+            isBirthday,
+            claimed,
+            year,
+            dayKey,
+            xpReward: 150,
+            coinReward: 100,
+            jokerSkipReward: 1,
+            jokerForceReward: 1,
+            badge: getBirthdayBadgeId(dayKey),
+            birthdayClaimYear: user.birthdayClaimYear || ''
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/user/birthday-claim', requireAuth, async (req, res) => {
+    try {
+        const email = String((req.body && req.body.email) || req.authUser.email).trim().toLowerCase();
+        if (email !== req.authUser.email) return res.status(403).json({ error: 'Zugriff verweigert.' });
+        const dayKey = getAdventDayKey();
+        const result = await claimBirthdayReward(email, dayKey);
+        if (!result.ok) {
+            if (result.error === 'already_claimed') {
+                return res.json({
+                    success: false,
+                    alreadyClaimed: true,
+                    xp: result.xp,
+                    coins: result.coins,
+                    jokerSkip: result.jokerSkip,
+                    jokerForce: result.jokerForce,
+                    year: dayKey.slice(0, 4)
+                });
+            }
+            if (result.error === 'not_birthday') {
+                return res.status(400).json({ error: 'Dein Geburtstagsgeschenk ist nur an deinem Geburtstag verfügbar.' });
+            }
+            if (result.error === 'no_birthdate') {
+                return res.status(400).json({ error: 'Bitte trage zuerst dein Geburtsdatum im Profil ein.' });
+            }
+            return res.status(400).json({ error: result.error || 'Claim fehlgeschlagen.' });
+        }
+        broadcastGlobalAveragesUpdate();
+        emitToUser(email, 'user:profile_updated', {
+            email,
+            xp: result.xp,
+            coins: result.coins,
+            monthlyCoins: result.monthlyCoins,
+            monthlyCoinsMonth: result.monthlyCoinsMonth,
+            jokerSkip: result.jokerSkip,
+            jokerForce: result.jokerForce,
+            badges: result.badges
+        });
+        res.json({
+            success: true,
+            xpGain: result.xpGain,
+            coinGain: result.coinGain,
+            jokerSkipGain: result.jokerSkipGain,
+            jokerForceGain: result.jokerForceGain,
+            badge: result.badge,
+            xp: result.xp,
+            coins: result.coins,
+            monthlyCoins: result.monthlyCoins,
+            monthlyCoinsMonth: result.monthlyCoinsMonth,
+            jokerSkip: result.jokerSkip,
+            jokerForce: result.jokerForce,
+            badges: result.badges,
+            year: result.birthdayClaimYear
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 // --- Monats- & Jahresrückblick (jeweils einmalig beim ersten Login ab dem 1. des Monats bzw. ab 1.1.) ---
 app.get('/api/user/recap-status', requireAuth, async (req, res) => {
     try {
@@ -2248,9 +2400,9 @@ app.post('/api/user/record-playtime', requireAuth, async (req, res) => {
             const status = result.error === 'not_found' ? 404 : 400;
             return res.status(status).json({ error: result.error || 'Speichern fehlgeschlagen.' });
         }
-        if (body && (body.mode === 'kids' || body.mode === 'party' || body.mode === 'xmas_adult' || body.mode === 'silvester_kids' || body.mode === 'silvester_adult')) {
+        if (body && (body.mode === 'kids' || body.mode === 'party' || body.mode === 'party_wild' || body.mode === 'xmas_adult' || body.mode === 'silvester_kids' || body.mode === 'silvester_adult' || body.mode === 'halloween' || body.mode === 'valentine')) {
             const norm = normalizeLobbyMode(body.mode);
-            const normalizedUsageMode = (norm === 'kids' || norm === 'xmas_adult' || norm === 'silvester_kids' || norm === 'silvester_adult')
+            const normalizedUsageMode = (norm === 'kids' || norm === 'party_wild' || norm === 'xmas_adult' || norm === 'silvester_kids' || norm === 'silvester_adult' || norm === 'halloween' || norm === 'valentine')
                 ? norm
                 : 'party';
             await recordDailyModeUsage(normalizedUsageMode).catch(() => {});
@@ -2378,6 +2530,7 @@ app.put('/api/user/profile', requireAuth, async (req, res) => {
             'warnCount', 'warnNotes', 'emailVerified', 'verificationCode', 'verificationExpires',
             'verificationAttempts', 'resetCode', 'resetExpires', 'resetAttempts',
             'friendsToAdd', 'friendsToRemove', 'friends', 'lastIp', 'adventClaimDate', 'heiligabendClaimDate',
+            'birthDate', 'birthdayClaimYear',
             'createdAt', 'updatedAt', 'lastActive', 'lastMonthlyRecapSeen', 'lastYearlyRecapSeen',
             'isOnline', 'presenceStatus',
             'eliminationWins', 'eliminationPlayed', 'leaksTriggered', 'investigatorPoints',

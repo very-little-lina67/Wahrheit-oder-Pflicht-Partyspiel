@@ -5,6 +5,80 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.57] - 2026-12-31
+
+### Verbesserungen & Fixes
+- **Runden-Statistik ohne Spiel-Hintergrund (`css/style.css`):** `#round-stats-modal` nutzt jetzt dasselbe Clear-Glass-Verhalten wie Admin, Rangliste & Season Pass – die Spieloberfläche und Bottom-Nav werden dahinter ausgeblendet und nur der bestehende Hintergrund bleibt unter der transparenten Glaskarte sichtbar.
+- **Mehr & spannendere Glücksrad-Challenges in jedem Modus (`js/app.js`):** Jedes Glücksrad in **DE, EN und NL** hat neue, abwechslungsreiche Challenges erhalten (**+4 pro Modus**, **+6 im Party-Extrem 18+**) – von 3-Sek.-Hot-Seat & Kategorie-Blitz über Duelle bis hin zu kreativen, altersgerechten Gruppen-Challenges in den Kids-Modi.
+
+### Sonstiges
+- Version **2.1.57** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.57`; SW **`wop-party-v136`**.
+
+---
+
+
+## [2.1.56] - 2026-12-31
+
+### Behobene Bugs & Verbesserungen
+- **Kinder-Modus Sprech-Button kompakt (`css/style.css`):** `.kids-mic-btn` überschreibt jetzt die globale `width: 100%`-Regel (`width: auto !important; flex: 0 0 auto !important;`), sodass der `🎤 Sprechen`-Button in Aufgaben- und Antwortzeilen kompakt bleibt und die Bestätigungs-Buttons (`An Spieler senden 🚀` / `✅ Antwort abschicken`) auch auf schmalen Smartphones vollständig sichtbar sind.
+- **Keine Zufalls-Ideen im Party-Extrem-Modus (`js/app.js`):** Im Modus **🔥🥂 Party-Extrem (18+)** ist der `💡 Zufalls-Idee`-Button jetzt ausgeblendet und `fillTaskIdea()` blockiert, sodass alle Fragen & Pflichten komplett selbst geschrieben werden müssen (inkl. Fix, dass der Button beim Öffnen des Eingabefelds nicht mehr versehentlich für `xmas_adult` / `party_wild` wieder eingeblendet wird). Hinweise in DE/EN/NL angepasst.
+
+### Sonstiges
+- Version **2.1.56** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.56`; SW **`wop-party-v135`**.
+
+---
+
+
+## [2.1.55] - 2026-12-31
+
+### Neue Features & Verbesserungen
+- **Neuer 18+-Modus „🔥🥂 Party-Extrem“ (`lib/lobby-policy.mjs`, `database.js`, `server.js`, `index.html`, `css/style.css`, `js/app.js`, `tests/seasonal.test.mjs`):**
+  - Ganzjährig verfügbarer Erwachsenen-Modus (**18+**) neben dem klassischen Partymodus – in Online-Lobbys, im Offline-Modus und im Host-Wartesaal wählbar.
+  - Eigene mutige Party-, Flirt- & Trinkspiel-Fragen, freche 5-Sekunden-Schauspiel-Challenges, ehrliche Status-Checks (DE/EN/NL) sowie ein eigenes 12-Felder-Extrem-Glücksrad im feurigen Rot/Gold-Look.
+  - Live-Statistik-Tracking (`party_wild`) für „Beliebtester Modus heute“ und Spielzeit-Auswertung sowie neue Unit-Tests.
+  - **Sicherheit & Regeln:** Der bestehende jugendfreie Inhaltsfilter (`js/content-filter.js`, `lib/content-filter.mjs`) sowie beide Kinder- & Familienmodi bleiben gemäß `AGENTS.md` vollständig unverändert.
+
+### Sonstiges
+- Version **2.1.55** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.55`; SW **`wop-party-v134`**.
+
+---
+
+
+## [2.1.54] - 2026-12-31
+
+### Behobene Bugs
+- **Geburtsdatum-Bestätigung im iFrame/Webview (`js/app.js`):** Nutzt jetzt den eigenen `customConfirm()`-Dialog der App statt des blockierbaren nativen `confirm()`-Fensters, damit das einmalige Speichern des Geburtsdatums zuverlässig funktioniert.
+- **Atomarer Schutz gegen Doppel-Einlösung (`database.js`):** `claimBirthdayReward()` prüft `birthdayClaimYear` jetzt direkt atomar in der SQL-`UPDATE`-Bedingung (`changes === 0`-Prüfung), sodass gleichzeitige Anfragen kein doppeltes Geburtstagsgeschenk vergeben können.
+- **Logout-Reset & Account-Wechsel (`js/app.js`):** Beim Ausloggen werden `_birthdayStatusCache`, `_birthdayDismissedInSession`, Modal, Eingabefeld und Hinweistext sauber zurückgesetzt.
+- **`Escape`-Taste & Modal-Überlagerung (`js/app.js`):** `#birthday-modal` lässt sich per `Escape` schließen und blockiert wie Advent/Heiligabend überlappende Rückblick-Popups.
+- **Fehlermeldung & Status-Konsistenz (`js/app.js`, `server.js`):** Netzwerkfehler beim Speichern des Geburtsdatums zeigen nun eine eigene Verbindungsfehlermeldung (DE/EN/NL); `POST /api/user/set-birthday` liefert `claimed` und `year` direkt vom Server zurück.
+- **Geburtstags-Badge & Responsivität (`js/app.js`, `css/style.css`):** `🎂 Geburtstag {Jahr}` wird im Badge-Showcase angezeigt und in EN/NL übersetzt; `.birthday-modal-card` nutzt die gemeinsame `min-width: 0; max-width: 100%;`-Regel für schmale Bildschirme.
+
+### Sonstiges
+- Version **2.1.54** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.54`; SW **`wop-party-v133`**.
+
+---
+
+
+## [2.1.53] - 2026-12-31
+
+### Neue Features & Verbesserungen
+- **Halloween-Special & Valentinstag-Special (`lib/lobby-policy.mjs`, `server.js`, `database.js`, `index.html`, `css/style.css`, `js/app.js`, `tests/seasonal.test.mjs`):**
+  - **🎃 Halloween-Special (`halloween`):** Jedes Jahr automatisch **nur am 31.10.** (Europe/Berlin) in Online-Lobbys, im Offline-Modus und im Host-Wartesaal verfügbar – mit eigenen gruselig-lustigen Fragen, Pflichten (DE/EN/NL), exklusivem Halloween-Glücksrad und passendem Orange/Violett-Look.
+  - **💘 Valentinstag-Special (`valentine`):** Jedes Jahr automatisch **nur am 14.02.** (Europe/Berlin) verfügbar – mit charmanten Fragen, Pflichten (DE/EN/NL), exklusivem Valentinstag-Glücksrad und passendem Rosé-Look.
+  - Beide Modi werden außerhalb ihres Stichtags automatisch ausgeblendet und fallen serverseitig sowie im Client sauber auf den normalen Modus zurück; inkl. Live-Statistik und Tests.
+- **Einmalig speicherbares Geburtsdatum & jährliches Geburtstagsgeschenk (`database.js`, `server.js`, `lib/lobby-policy.mjs`, `index.html`, `css/style.css`, `js/app.js`):**
+  - Im Profil kann das Geburtsdatum jetzt **einmalig** eingetragen werden (`POST /api/user/set-birthday`). Einmal gespeichert, ist es **dauerhaft gesperrt** und kann weder über die Oberfläche noch über die API geändert werden (`HTTP 409`).
+  - Jedes Jahr am eigenen Geburtstag (29.02. in Nicht-Schaltjahren am 28.02.) wartet ein festliches Geburtstagsgeschenk (`+150 XP`, `+100 Coins`, `+1 Skip-Joker`, `+1 Force-Joker`, exklusives Badge `🎂 Geburtstag {Jahr}`).
+- **Dauerhafte Jugendschutz- & Filter-Regel (`AGENTS.md`):**
+  - Als verbindliche Projektregel festgehalten, dass der bestehende jugendfreie Inhaltsfilter (`js/content-filter.js`, `lib/content-filter.mjs`) sowie der Kinderschutz dauerhaft unverändert bleiben.
+
+### Sonstiges
+- Version **2.1.53** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.53`; SW **`wop-party-v132`**.
+
+---
+
+
 ## [2.1.52] - 2026-12-31
 
 ### Neue Features & Verbesserungen
