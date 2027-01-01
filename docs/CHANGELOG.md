@@ -5,6 +5,32 @@ Alle wesentlichen Änderungen am Projekt werden in dieser Datei präzise und tec
 ---
 
 
+## [2.1.59] - 2027-01-01
+
+### Verbesserungen & Fixes
+- **Übersetzungs- & Textkorrekturen in DE, EN, NL und JA (`js/lang-ja.js`, `js/app.js`, `index.html`, `regelwerk.html`, `datenschutz.html`, `server.js`):** Einheitliche Formulierungen, japanische Verfeinerungen, Tippfehler-Fix im Niederländischen (`iemand wilt` → `iemand wil`), aktualisierte Beschreibungen für Glücksrad & Live-Übersetzer sowie durchgängige Bezeichnung **`🇯🇵 Japanese`** in allen Sprachauswahlen.
+- **Japanische Fallback-Texte vervollständigt (`js/app.js`, `index.html`):** Fehlende `ja`-Übersetzungen ergänzt – u. a. für Live-Statistiken & Tooltips auf dem Startbildschirm, den Footer-Link `Cookie設定`, Ranglisten, Online-Spieler, Freunde & Suche, Badges, Monats-/Jahresrückblicke, E-Mail-Bestätigung, Geburtstags-/Heiligabend-Hinweise, Bewertungsfragen, Emotes, Theme-Freischaltung, Benachrichtigungen, Chat/Sticker sowie Kids-Warte- und Übersetzer-Meldungen.
+- **Code-Bereinigung im Sprachwechsel (`js/app.js`):** 5 ungenutzte `getElementById`-Abfragen in `changeLanguage()` entfernt (`ui-badges-head`, `ui-mini-title`, `ui-mini-desc`, `ui-btn-players`, `ui-btn-players-label`).
+
+### Sonstiges
+- Version **2.1.59** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.59`; SW **`wop-party-v138`**.
+
+---
+
+
+## [2.1.58] - 2026-12-31
+
+### Neue Features
+- **Japanisch (`ja` · 🇯🇵 Japanese) als 4. App-Sprache (`js/lang-ja.js`, `js/app.js`, `index.html`):** Vollständige japanische Übersetzung aller UI-Texte, Menüs, Profil, Shop, Einstellungen, Glücksräder und altersgerechter Kinder-Modi (inkl. automatischem EN-Fallback für 100 % Key-Abdeckung).
+- **Kids-Live-Übersetzer & Spracheingabe/TTS (`lib/kids-translate.mjs`, `index.html`, `js/app.js`):** Übersetzung, Mikrofon (`ja-JP`) und Vorlesen unterstützen jetzt auch Japanisch (`DE / EN / NL / JA`).
+- **Unterseiten, Cookie-Consent & E-Mail (`js/cookie-consent.js`, `changelog.html`, `durchschnitt.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `server.js`):** Japanische Sprachauswahl (`🇯🇵 Japanese`), `ja-JP`-Zahlen-/Datumsformat, japanischer Changelog (`docs/CHANGELOG.ja.md`) und japanische Passwort-Reset-E-Mail ergänzt.
+
+### Sonstiges
+- Version **2.1.58** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.58`; SW **`wop-party-v137`**.
+
+---
+
+
 ## [2.1.57] - 2026-12-31
 
 ### Verbesserungen & Fixes

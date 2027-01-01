@@ -194,6 +194,7 @@
                 <button type="button" id="btn-de" class="active" onclick="setAveragesLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setAveragesLang('en')">🇬🇧 English</button>
                 <button type="button" id="btn-nl" onclick="setAveragesLang('nl')">🇳🇱 Netherlands</button>
+                <button type="button" id="btn-ja" onclick="setAveragesLang('ja')">🇯🇵 Japanese</button>
             </div>
         </header>
 
@@ -355,6 +356,49 @@
                 imprint: "Colofon",
                 privacy: "Privacy",
                 changelog: "Changelog"
+            },
+            ja: {
+                docTitle: "プレイヤー平均統計 – 真実か挑戦か パーティーゲーム",
+                title: "📊 全体プレイヤー平均統計",
+                subtitle: "全アクティブプレイヤーのライブ平均値 – 変更があるたびにリアルタイム更新",
+                back: "← ゲームに戻る",
+                loading: "統計を読み込み中…",
+                error: "現在、統計を読み込めませんでした。",
+                metaHead: "📅 概要＆更新状況",
+                avgHead: "📈 プレイヤーあたりの平均",
+                totalsHead: "🌍 コミュニティ合計",
+                lastCalc: "最終更新",
+                nextCalc: "更新頻度",
+                liveMode: "⚡ 即時（リアルタイム）",
+                players: "総プレイヤー数",
+                verified: "認証済み",
+                active7: "アクティブ（7日）",
+                active30: "アクティブ（30日）",
+                avgLevel: "平均レベル",
+                avgXp: "平均XP",
+                avgCoins: "平均コイン",
+                avgMonthly: "平均コイン（今月）",
+                avgStreak: "平均連続記録",
+                avgTasks: "平均お題数",
+                avgTruth: "平均真実",
+                avgDare: "平均挑戦",
+                avgPlay: "平均プレイ時間 / 人",
+                avgSessions: "平均セッション数",
+                avgSessionDur: "平均セッション時間",
+                avgTasksSession: "平均お題数 / セッション",
+                avgJokers: "平均ジョーカー使用",
+                truthDareRatio: "真実 / 挑戦",
+                truthLabel: "💡 真実",
+                dareLabel: "🔥 挑戦",
+                truthWord: "真実",
+                dareWord: "挑戦",
+                tasksUnit: "お題",
+                sessionsUnit: "セッション",
+                game: "ゲーム",
+                rules: "ルール",
+                imprint: "運営情報",
+                privacy: "プライバシー",
+                changelog: "更新履歴"
             }
         };
 
@@ -381,7 +425,7 @@
 
         function formatNum(val) {
             var n = Number(val) || 0;
-            var loc = currentLang === "en" ? "en-US" : (currentLang === "nl" ? "nl-NL" : "de-DE");
+            var loc = currentLang === "en" ? "en-US" : (currentLang === "nl" ? "nl-NL" : (currentLang === "ja" ? "ja-JP" : "de-DE"));
             return n.toLocaleString(loc);
         }
 
@@ -401,6 +445,8 @@
             document.getElementById("btn-en").classList.toggle("active", lang === "en");
             var btnNl = document.getElementById("btn-nl");
             if (btnNl) btnNl.classList.toggle("active", lang === "nl");
+            var btnJa = document.getElementById("btn-ja");
+            if (btnJa) btnJa.classList.toggle("active", lang === "ja");
         }
 
         function renderSnapshot() {
@@ -567,7 +613,7 @@
         }
 
         window.setAveragesLang = function (lang) {
-            if (lang === "en" || lang === "nl") currentLang = lang;
+            if (lang === "en" || lang === "nl" || lang === "ja") currentLang = lang;
             else currentLang = "de";
             try { localStorage.setItem("wop_legal_lang", currentLang); } catch (e) {}
             try { if (window.wopCookieConsent) window.wopCookieConsent.updateLang(currentLang); } catch (e) {}
@@ -581,10 +627,11 @@
         } catch (e) {}
         if (!pref && typeof navigator !== "undefined" && navigator.language) {
             var nav = navigator.language.toLowerCase();
-            if (nav.indexOf("en") === 0) pref = "en";
+            if (nav.indexOf("ja") === 0) pref = "ja";
+            else if (nav.indexOf("en") === 0) pref = "en";
             else if (nav.indexOf("nl") === 0) pref = "nl";
         }
-        currentLang = (pref === "en" || pref === "nl") ? pref : "de";
+        currentLang = (pref === "en" || pref === "nl" || pref === "ja") ? pref : "de";
         applyChrome(currentLang);
         fetchAverages(false);
 

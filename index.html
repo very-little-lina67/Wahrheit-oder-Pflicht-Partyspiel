@@ -22,12 +22,12 @@
     
     <!-- Socket.io Client für latenzfreie WebSocket-Kommunikation -->
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/wop-socket-client.js?v=2.1.57"></script>
+    <script src="js/wop-socket-client.js?v=2.1.59"></script>
 
     <!-- Ausgelagertes Stylesheet für Themes, Layout & Komponenten -->
-    <link rel="stylesheet" href="css/style.css?v=2.1.57">
+    <link rel="stylesheet" href="css/style.css?v=2.1.59">
     <!-- Sileo Toast (React) Fluid Spring Notification Styles -->
-    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.57">
+    <link rel="stylesheet" href="js/sileo-bundle.css?v=2.1.59">
     <style id="wop-early-auth-hide">
       /* Verhindert Login-Flash beim Reload wenn Session vorhanden */
       html.wop-authed #auth-modal,
@@ -110,6 +110,7 @@
                         <option value="de">🇩🇪 Deutsch</option>
                         <option value="en">🇬🇧 English</option>
                         <option value="nl">🇳🇱 Netherlands</option>
+                        <option value="ja">🇯🇵 Japanese</option>
                     </select>
                 </div>
             </div>
@@ -266,7 +267,7 @@
                 <span style="color: rgba(255,255,255,0.2);">·</span>
                 <a id="auth-link-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);" style="color: #94a3b8; text-decoration: none;">Cookies</a>
                 <span style="color: rgba(255,255,255,0.2);">·</span>
-                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.57</span>
+                <span id="auth-version" class="legal-version" title="App-Version" style="color: #94a3b8; font-weight: 600;">v2.1.59</span>
             </div>
         </div>
     </div>
@@ -1157,7 +1158,7 @@
                 <label style="font-size:12px;"><span id="ui-aa-q6">6. Was hast du schon programmiert oder wie könntest du WOP technisch/inhaltlich helfen?</span>
                     <textarea id="aa-q6" rows="2" style="width:100%;margin-top:4px;" maxlength="400"></textarea>
                 </label>
-                <label style="font-size:12px;"><span id="ui-aa-q7">7. Über dich (Sprachen wie DE/EN/NL, persönliche Stärken, Geduld &amp; Teamfähigkeit):</span>
+                <label style="font-size:12px;"><span id="ui-aa-q7">7. Über dich (Sprachen wie DE/EN/NL/JA, persönliche Stärken, Geduld &amp; Teamfähigkeit):</span>
                     <textarea id="aa-q7" rows="2" style="width:100%;margin-top:4px;" maxlength="400"></textarea>
                 </label>
                 <label style="font-size:12px;"><span id="ui-aa-q8">8. Verfügbarkeit (Stunden/Woche, typische Uhrzeiten &amp; optional Discord-Name)?</span>
@@ -1496,6 +1497,7 @@
                     <option value="de">🇩🇪 Deutsch</option>
                     <option value="en">🇬🇧 English</option>
                     <option value="nl">🇳🇱 Netherlands</option>
+                    <option value="ja">🇯🇵 Japanese</option>
                 </select>
             </div>
         </div>
@@ -1602,7 +1604,7 @@
                     </select>
                 </div>
                 <div id="kids-translate-wait-box" class="kids-translate-wait-box hidden">
-                    <div id="ui-kids-translate-wait-desc" class="kids-translate-wait-desc">🌐 Live-Übersetzer im Kinder- &amp; Familienmodus: Gesprochene (🎤) &amp; geschriebene Nachrichten, Aufgaben &amp; Antworten werden live zwischen DE / EN / NL übersetzt.</div>
+                    <div id="ui-kids-translate-wait-desc" class="kids-translate-wait-desc">🌐 Live-Übersetzer im Kinder- &amp; Familienmodus: Gesprochene (🎤) &amp; geschriebene Nachrichten, Aufgaben &amp; Antworten werden live zwischen DE / EN / NL / JA übersetzt.</div>
                 </div>
                 <div class="elim-wait-row" style="margin-top:8px;">
                     <span id="lobby-elim-badge" class="lobby-elim-badge hidden">☠️ Ausscheidungs-Modus aktiv</span>
@@ -1781,6 +1783,7 @@
                         <option value="de">🎤 DE</option>
                         <option value="en">🎤 EN</option>
                         <option value="nl">🎤 NL</option>
+                        <option value="ja">🎤 JA</option>
                     </select>
                 </div>
             </div>
@@ -1893,21 +1896,23 @@
             <span class="legal-sep">·</span>
             <a id="ui-footer-cookies" href="#" onclick="event.preventDefault(); window.wopCookieConsent && window.wopCookieConsent.open(true);">Cookies</a>
             <span class="legal-sep">·</span>
-            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.57</span>
+            <span id="ui-footer-version" class="legal-version" title="App-Version">v2.1.59</span>
         </div>
         <div class="bottom-nav-spacer" aria-hidden="true"></div>
     </div>
 
     <!-- DSGVO / TDDDG Cookie-Consent -->
-    <script src="js/cookie-consent.js?v=2.1.57"></script>
+    <script src="js/cookie-consent.js?v=2.1.59"></script>
     <!-- Sileo Toast (React-basierte flüssige In-App Benachrichtigungskomponente) -->
-    <script src="js/sileo-bundle.js?v=2.1.57"></script>
+    <script src="js/sileo-bundle.js?v=2.1.59"></script>
     <!-- Gemeinsamer Inhalts- & Kindermodus-Filter -->
-    <script src="js/content-filter.js?v=2.1.57"></script>
+    <script src="js/content-filter.js?v=2.1.59"></script>
     <!-- Gebündelte Chat-Sticker (ohne lose Bilddateien) -->
-    <script src="js/stickers.js?v=2.1.57"></script>
+    <script src="js/stickers.js?v=2.1.59"></script>
+    <!-- Japanisches Sprachpaket (日本語) -->
+    <script src="js/lang-ja.js?v=2.1.59"></script>
     <!-- Ausgelagerte Spiellogik, Socket-Sync & Client-Interaktionen -->
-    <script src="js/app.js?v=2.1.57"></script>
+    <script src="js/app.js?v=2.1.59"></script>
     <script>
       // Service Worker registrieren → Chrome zeigt „App installieren“ statt nur Verknüpfung
       if ("serviceWorker" in navigator) {
@@ -1969,7 +1974,8 @@
         var labels = {
             de: { rules: "Regelwerk", imprint: "Impressum", privacy: "Datenschutz", changelog: "Changelog", averages: "Durchschnitt", cookies: "Cookies" },
             en: { rules: "Rules", imprint: "Legal notice", privacy: "Privacy", changelog: "Changelog", averages: "Averages", cookies: "Cookies" },
-            nl: { rules: "Regels", imprint: "Colofon", privacy: "Privacy", changelog: "Changelog", averages: "Gemiddelden", cookies: "Cookies" }
+            nl: { rules: "Regels", imprint: "Colofon", privacy: "Privacy", changelog: "Changelog", averages: "Gemiddelden", cookies: "Cookies" },
+            ja: { rules: "ルール", imprint: "運営情報", privacy: "プライバシー", changelog: "更新履歴", averages: "平均統計", cookies: "Cookie設定" }
         };
         function applyLegalLang(lang) {
             var L = labels[lang] || labels.de;

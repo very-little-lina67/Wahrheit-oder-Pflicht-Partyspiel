@@ -1,4 +1,4 @@
-/* DSGVO / TDDDG Cookie Consent Manager (DE / EN / NL) */
+/* DSGVO / TDDDG Cookie Consent Manager (DE / EN / NL / JA) */
 (function () {
     "use strict";
 
@@ -55,6 +55,20 @@
             btnNecessary: "Alleen noodzakelijke cookies",
             btnAll: "Alles accepteren",
             closeAria: "Dialoog sluiten"
+        },
+        ja: {
+            title: "🍪 Cookie・プライバシー設定",
+            intro: "ログイン、進行中のラウンド、言語、セキュリティのために必須のCookieとローカルストレージを使用します。同意いただいた場合のみ、便利な設定保存およびDiscordライブステータス（api.lanyard.rest）の取得を行います。",
+            detailsSummary: "カテゴリの詳細を表示",
+            essTitle: "必須（常に有効）",
+            essDesc: "ロビーセッションCookie（wop_lobby_session_v8）、同意状態（wop_cookie_consent_v1）、ログイン情報、進行中のゲーム、チャットフィルター、言語設定。",
+            optTitle: "任意 / 快適機能・外部サービス",
+            optDesc: "最後に開いたページの復元、ローカル進行状況バックアップ、雪エフェクト設定、およびapi.lanyard.restを通じたDiscordライブステータス表示（IPアドレスが送信されます）。",
+            privacy: "プライバシーポリシー",
+            imprint: "運営情報",
+            btnNecessary: "必須Cookieのみ",
+            btnAll: "すべて許可",
+            closeAria: "ダイアログを閉じる"
         }
     };
 
@@ -64,17 +78,18 @@
     var currentLang = detectLang();
 
     function normalizeLang(lang) {
-        return (lang === "en" || lang === "nl") ? lang : "de";
+        return (lang === "en" || lang === "nl" || lang === "ja") ? lang : "de";
     }
 
     function detectLang() {
         try {
             var docLang = document.documentElement && document.documentElement.lang;
             var stored = localStorage.getItem("wop_lang") || localStorage.getItem("lang") || localStorage.getItem("wop_legal_lang") || localStorage.getItem("wop_rules_lang") || localStorage.getItem("wop_changelog_lang");
-            if (stored === "de" || stored === "en" || stored === "nl") return stored;
-            if (docLang === "en" || docLang === "nl") return docLang;
+            if (stored === "de" || stored === "en" || stored === "nl" || stored === "ja") return stored;
+            if (docLang === "en" || docLang === "nl" || docLang === "ja") return docLang;
             if (typeof navigator !== "undefined" && navigator.language) {
                 var nav = String(navigator.language).toLowerCase();
+                if (nav.indexOf("ja") === 0) return "ja";
                 if (nav.indexOf("nl") === 0) return "nl";
                 if (nav.indexOf("en") === 0) return "en";
             }
@@ -233,6 +248,7 @@
             '      <button type="button" data-cc-lang="de">DE</button>',
             '      <button type="button" data-cc-lang="en">EN</button>',
             '      <button type="button" data-cc-lang="nl">NL</button>',
+            '      <button type="button" data-cc-lang="ja">JA</button>',
             '    </div>',
             '    <button type="button" id="wop-cc-close-btn" class="wop-cc-close hidden">×</button>',
             '  </div>',

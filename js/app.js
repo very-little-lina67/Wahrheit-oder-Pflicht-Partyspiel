@@ -30,7 +30,7 @@
         let currentLang = "de";
         try {
             const storedLang = localStorage.getItem("lang") || localStorage.getItem("wop_lang");
-            if (storedLang === "en" || storedLang === "de" || storedLang === "nl") {
+            if (storedLang === "en" || storedLang === "de" || storedLang === "nl" || storedLang === "ja") {
                 currentLang = storedLang;
             }
         } catch (e) {}
@@ -41,7 +41,7 @@
 // 2. KRYPTO-, SICHERHEITS- & DATENSCHUTZ-HELFER
 // ==============================================================================
         // --- HELFER: BENUTZERNAME SICHER LESEN ---
-        function getUserDisplayName(user, fallback = (currentLang === "de" ? "Spieler" : currentLang === "nl" ? "Speler" : "Player")) {
+        function getUserDisplayName(user, fallback = (currentLang === "de" ? "Spieler" : currentLang === "nl" ? "Speler" : currentLang === "ja" ? "プレイヤー" : "Player")) {
             if (!user) return fallback;
             if (typeof user === "string") return user.trim() || fallback;
             if (typeof user === "object") {
@@ -730,7 +730,7 @@
                 aaQ4: "4. Wie würdest du mit einem toxischen Spieler oder Regelverstoß umgehen?",
                 aaQ5: "5. Programmierkenntnisse & Technik (Sprachen, Tools, Web/Backend – oder „noch keine“):",
                 aaQ6: "6. Was hast du schon programmiert oder wie könntest du WOP technisch/inhaltlich helfen?",
-                aaQ7: "7. Über dich (Sprachen wie DE/EN/NL, Stärken, Geduld & Teamfähigkeit):",
+                aaQ7: "7. Über dich (Sprachen wie DE/EN/NL/JA, Stärken, Geduld & Teamfähigkeit):",
                 aaQ8: "8. Verfügbarkeit (Stunden/Woche, typische Uhrzeiten & optional Discord-Name)?",
                 aaPh1: "Was motiviert dich für die Rolle als Admin oder Moderator?",
                 aaPh2: "z. B. spiele seit 3 Monaten regelmäßig am Abend / ~40 Runden",
@@ -1227,7 +1227,7 @@ appealTitle: "⚖️ Einspruch einlegen",
                 taskIdeaBtn: "💡 Zufalls-Idee",
                 kidsMicBtn: "🎤 Sprechen",
                 kidsMicRecBtn: "⏹️ Stopp",
-                kidsTranslateWaitDesc: "🌐 Live-Übersetzer im Kinder- & Familienmodus: Gesprochene (🎤) & geschriebene Nachrichten, Aufgaben & Antworten werden live zwischen DE / EN / NL übersetzt.",
+                kidsTranslateWaitDesc: "🌐 Live-Übersetzer im Kinder- & Familienmodus: Gesprochene (🎤) & geschriebene Nachrichten, Aufgaben & Antworten werden live zwischen DE / EN / NL / JA übersetzt.",
                 kidsTranslateOn: "🌐 Übersetzer: AN",
                 kidsTranslateOff: "🌐 Übersetzer: AUS",
                 kidsAutoTtsOn: "🔊 Vorlesen: AN",
@@ -1236,8 +1236,8 @@ appealTitle: "⚖️ Einspruch einlegen",
                 kidsSpeakingBtn: "⏹️ Stopp",
                 kidsOrigBtn: "Original",
                 kidsTransBtn: "Übersetzung",
-                kidsVoiceBannerRec: "🔴 Mikrofon aktiv… Sprich jetzt in der gewählten Sprache (🎤 DE/EN/NL)!",
-                kidsVoiceBannerProc: "⏳ Text wird in DE / EN / NL übersetzt…",
+                kidsVoiceBannerRec: "🔴 Mikrofon aktiv… Sprich jetzt in der gewählten Sprache (🎤 DE/EN/NL/JA)!",
+                kidsVoiceBannerProc: "⏳ Text wird in DE / EN / NL / JA übersetzt…",
                 kidsTaskBlocked: "🧸 Im Kinder- & Familienmodus sind nur freundliche, alkoholfreie und jugendfreie Fragen & Aufgaben erlaubt!",
                 kidsToiletLabel: "💧 Pipi-Pause / Toilette",
                 kidsToiletShort: "Pipi-Pause",
@@ -2092,7 +2092,7 @@ appealTitle: "⚖️ Einspruch einlegen",
                 aaQ4: "4. How would you handle a toxic player or rule violation?",
                 aaQ5: "5. Programming & technical skills (languages, tools, web/backend – or “none yet”):",
                 aaQ6: "6. What have you built/coded so far or how could you help WOP technically/creatively?",
-                aaQ7: "7. About yourself (languages like DE/EN/NL, strengths, patience & teamwork):",
+                aaQ7: "7. About yourself (languages like DE/EN/NL/JA, strengths, patience & teamwork):",
                 aaQ8: "8. Availability (hours/week, usual times & optional Discord handle)?",
                 aaPh1: "What motivates you to help as an Admin or Moderator?",
                 aaPh2: "e.g., playing regularly for 3 months in the evenings / ~40 games",
@@ -2569,7 +2569,7 @@ appealTitle: "⚖️ File an appeal",
                 taskIdeaBtn: "💡 Random idea",
                 kidsMicBtn: "🎤 Speak",
                 kidsMicRecBtn: "⏹️ Stop",
-                kidsTranslateWaitDesc: "🌐 Live Translator in Kids & Family Mode: Spoken (🎤) and written messages, tasks & answers are translated live between DE / EN / NL.",
+                kidsTranslateWaitDesc: "🌐 Live Translator in Kids & Family Mode: Spoken (🎤) and written messages, tasks & answers are translated live between DE / EN / NL / JA.",
                 kidsTranslateOn: "🌐 Translate: ON",
                 kidsTranslateOff: "🌐 Translate: OFF",
                 kidsAutoTtsOn: "🔊 Read aloud: ON",
@@ -2578,8 +2578,8 @@ appealTitle: "⚖️ File an appeal",
                 kidsSpeakingBtn: "⏹️ Stop",
                 kidsOrigBtn: "Original",
                 kidsTransBtn: "Translation",
-                kidsVoiceBannerRec: "🔴 Microphone active… Speak now in the selected language (🎤 DE/EN/NL)!",
-                kidsVoiceBannerProc: "⏳ Translating into DE / EN / NL…",
+                kidsVoiceBannerRec: "🔴 Microphone active… Speak now in the selected language (🎤 DE/EN/NL/JA)!",
+                kidsVoiceBannerProc: "⏳ Translating into DE / EN / NL / JA…",
                 kidsTaskBlocked: "🧸 In Kids & Family Mode, only friendly, alcohol-free and kid-safe questions & dares are allowed!",
                 kidsToiletLabel: "💧 Restroom / Pee",
                 kidsToiletShort: "Restroom",
@@ -3443,7 +3443,7 @@ appealTitle: "⚖️ File an appeal",
                 aaQ4: "4. Hoe zou je met een toxische speler of regelovertreding omgaan?",
                 aaQ5: "5. Programmeerkennis & techniek (talen, tools, web/backend – of ‘nog geen’):",
                 aaQ6: "6. Wat heb je al geprogrammeerd of hoe kun je WOP technisch/creatief helpen?",
-                aaQ7: "7. Over jezelf (talen zoals NL/DE/EN, sterke punten, geduld & teamwork):",
+                aaQ7: "7. Over jezelf (talen zoals NL/DE/EN/JA, sterke punten, geduld & teamwork):",
                 aaQ8: "8. Beschikbaarheid (uren/week, gebruikelijke tijden & optioneel Discord-naam)?",
                 aaPh1: "Wat motiveert je voor de rol van Admin of Moderator?",
                 aaPh2: "bijv. ik speel al 3 maanden regelmatig 's avonds / ~40 potjes",
@@ -3924,7 +3924,7 @@ appealTitle: "⚖️ Bezwaar indienen",
                 taskIdeaBtn: "💡 Willekeurig idee",
                 kidsMicBtn: "🎤 Spreek in",
                 kidsMicRecBtn: "⏹️ Stop",
-                kidsTranslateWaitDesc: "🌐 Live-Vertaler in de Kinder- & familiemodus: Gesproken (🎤) & geschreven berichten, opdrachten & antwoorden worden live vertaald tussen NL / DE / EN.",
+                kidsTranslateWaitDesc: "🌐 Live-Vertaler in de Kinder- & familiemodus: Gesproken (🎤) & geschreven berichten, opdrachten & antwoorden worden live vertaald tussen DE / EN / NL / JA.",
                 kidsTranslateOn: "🌐 Vertaler: AAN",
                 kidsTranslateOff: "🌐 Vertaler: UIT",
                 kidsAutoTtsOn: "🔊 Voorlezen: AAN",
@@ -3933,8 +3933,8 @@ appealTitle: "⚖️ Bezwaar indienen",
                 kidsSpeakingBtn: "⏹️ Stop",
                 kidsOrigBtn: "Origineel",
                 kidsTransBtn: "Vertaling",
-                kidsVoiceBannerRec: "🔴 Microfoon actief… Spreek nu in de gekozen taal (🎤 DE/EN/NL)!",
-                kidsVoiceBannerProc: "⏳ Bezig met vertalen naar NL / DE / EN…",
+                kidsVoiceBannerRec: "🔴 Microfoon actief… Spreek nu in de gekozen taal (🎤 DE/EN/NL/JA)!",
+                kidsVoiceBannerProc: "⏳ Bezig met vertalen naar DE / EN / NL / JA…",
                 kidsTaskBlocked: "🧸 In de Kinder- & familiemodus zijn alleen vriendelijke, alcoholvrije en kindvriendelijke vragen & opdrachten toegestaan!",
                 kidsToiletLabel: "💧 Toilet / Plaspauze",
                 kidsToiletShort: "Toiletpauze",
@@ -4279,6 +4279,14 @@ appealTitle: "⚖️ Bezwaar indienen",
             }
         };
 
+        // Japanisch (日本語) aus separatem Sprachmodul (js/lang-ja.js) einbinden –
+        // Fallback auf EN verhindert jemals fehlende Keys.
+        translations.ja = Object.assign(
+            {},
+            translations.en,
+            (typeof window !== "undefined" && window.WOP_LANG_JA) ? window.WOP_LANG_JA : {}
+        );
+
 
         // Discord-Profil + Online-Status (über Lanyard-API)
         const DISCORD_USER_ID = "1098681560426881096";
@@ -4289,11 +4297,11 @@ appealTitle: "⚖️ Bezwaar indienen",
         function discordStatusLabel(status) {
             const lang = currentLang;
             switch (status) {
-                case "online": return "Online";
-                case "idle": return lang === "de" ? "Abwesend" : lang === "nl" ? "Afwezig" : "Idle";
-                case "dnd": return lang === "de" ? "Bitte nicht stören" : lang === "nl" ? "Niet storen" : "Do not disturb";
-                case "offline": return "Offline";
-                default: return lang === "de" ? "Status unbekannt" : lang === "nl" ? "Status onbekend" : "Status unknown";
+                case "online": return lang === "ja" ? "オンライン" : "Online";
+                case "idle": return lang === "de" ? "Abwesend" : lang === "nl" ? "Afwezig" : lang === "ja" ? "退席中" : "Idle";
+                case "dnd": return lang === "de" ? "Bitte nicht stören" : lang === "nl" ? "Niet storen" : lang === "ja" ? "取り込み中" : "Do not disturb";
+                case "offline": return lang === "ja" ? "オフライン" : "Offline";
+                default: return lang === "de" ? "Status unbekannt" : lang === "nl" ? "Status onbekend" : lang === "ja" ? "ステータス不明" : "Status unknown";
             }
         }
 
@@ -4306,6 +4314,8 @@ appealTitle: "⚖️ Bezwaar indienen",
                 ? "Live-Status deaktiviert (Cookies)"
                 : currentLang === "nl"
                 ? "Livestatus uitgeschakeld (Cookies)"
+                : currentLang === "ja"
+                ? "ライブステータス無効 (Cookie)"
                 : "Live status disabled (Cookies)";
             ["discord-status-footer", "discord-status-feedback", "discord-status-auth"].forEach(id => {
                 const el = document.getElementById(id);
@@ -4399,7 +4409,7 @@ appealTitle: "⚖️ Bezwaar indienen",
         }
 
 
-        /** Einheitliche Kurz-Meldungen (DE/EN/NL) – nutzt translations[currentLang] */
+        /** Einheitliche Kurz-Meldungen (DE/EN/NL/JA) – nutzt translations[currentLang] */
         function msg(key, fallbackDe, fallbackEn) {
             const t = translations[currentLang] || {};
             if (key && t[key]) return t[key];
@@ -4412,7 +4422,7 @@ appealTitle: "⚖️ Bezwaar indienen",
             const authSelect = document.getElementById("auth-lang-select");
             const appSelect = document.getElementById("lang-select");
             
-            if (forcedLang === "de" || forcedLang === "en" || forcedLang === "nl") {
+            if (forcedLang === "de" || forcedLang === "en" || forcedLang === "nl" || forcedLang === "ja") {
                 currentLang = forcedLang;
             } else if (authSelect && document.activeElement === authSelect) {
                 currentLang = authSelect.value;
@@ -4437,12 +4447,16 @@ appealTitle: "⚖️ Bezwaar indienen",
                     ? "Wahrheit oder Pflicht – Kinder & Familie"
                     : currentLang === "nl"
                     ? "Waarheid of Opdracht – Kinderen & Familie"
+                    : currentLang === "ja"
+                    ? "真実か挑戦か – キッズ＆ファミリー"
                     : "Truth or Dare – Kids & Family";
             } else {
                 document.title = currentLang === "de"
                     ? "Wahrheit oder Pflicht Partyspiel 🍻🚻"
                     : currentLang === "nl"
                     ? "Waarheid of Opdracht Partyspel 🍻🚻"
+                    : currentLang === "ja"
+                    ? "真実か挑戦か パーティーゲーム 🍻🚻"
                     : "Truth or Dare Party Game 🍻🚻";
             }
             const t = translations[currentLang] || translations.de;
@@ -4486,13 +4500,13 @@ appealTitle: "⚖️ Bezwaar indienen",
             const statPlayersLbl = document.getElementById("ui-auth-stat-players-lbl"); if (statPlayersLbl && t.authStatPlayersLbl) statPlayersLbl.innerText = t.authStatPlayersLbl;
 
             const cardPlaying = document.getElementById("auth-card-playing");
-            if (cardPlaying) cardPlaying.title = currentLang === "de" ? "Spieler in aktiven Online-Lobbys" : currentLang === "nl" ? "Spelers in actieve online lobby’s" : "Players currently in active online lobbies";
+            if (cardPlaying) cardPlaying.title = currentLang === "de" ? "Spieler in aktiven Online-Lobbys" : currentLang === "nl" ? "Spelers in actieve online lobby’s" : currentLang === "ja" ? "アクティブなオンラインロビーのプレイヤー" : "Players currently in active online lobbies";
             const cardRounds = document.getElementById("auth-card-rounds");
-            if (cardRounds) cardRounds.title = currentLang === "de" ? "Gesamtzahl bisher gespielter Runden" : currentLang === "nl" ? "Totaal aantal gespeelde ronden tot nu toe" : "Total rounds played across the community";
+            if (cardRounds) cardRounds.title = currentLang === "de" ? "Gesamtzahl bisher gespielter Runden" : currentLang === "nl" ? "Totaal aantal gespeelde ronden tot nu toe" : currentLang === "ja" ? "これまでにプレイされた合計ラウンド数" : "Total rounds played across the community";
             const cardTasks = document.getElementById("auth-card-tasks");
-            if (cardTasks) cardTasks.title = currentLang === "de" ? "Insgesamt abgeschlossene Wahrheit- und Pflicht-Aufgaben" : currentLang === "nl" ? "Totaal voltooide Waarheid- en Opdracht-taken" : "Total Truth and Dare tasks completed";
+            if (cardTasks) cardTasks.title = currentLang === "de" ? "Insgesamt abgeschlossene Wahrheit- und Pflicht-Aufgaben" : currentLang === "nl" ? "Totaal voltooide Waarheid- en Opdracht-taken" : currentLang === "ja" ? "クリアされた真実・挑戦の合計お題数" : "Total Truth and Dare tasks completed";
             const cardPlayers = document.getElementById("auth-card-players");
-            if (cardPlayers) cardPlayers.title = currentLang === "de" ? "Registrierte Community-Spieler & Aktivität" : currentLang === "nl" ? "Geregistreerde community-spelers & activiteit" : "Registered community players & activity";
+            if (cardPlayers) cardPlayers.title = currentLang === "de" ? "Registrierte Community-Spieler & Aktivität" : currentLang === "nl" ? "Geregistreerde community-spelers & activiteit" : currentLang === "ja" ? "登録コミュニティプレイヤーと活動状況" : "Registered community players & activity";
 
             const authEmailElLang = document.getElementById("auth-email");
             const labelEmail = document.getElementById("ui-label-email");
@@ -4541,11 +4555,10 @@ appealTitle: "⚖️ Bezwaar indienen",
             const tabJok = document.getElementById("ui-shop-tab-jokers"); if (tabJok) tabJok.innerText = t.shopTabJokers || "Joker";
             const tabTh = document.getElementById("ui-shop-tab-themes"); if (tabTh) tabTh.innerText = t.shopTabThemes || "Themes";
             const coinsTxt = document.getElementById("ui-coins-text"); if (coinsTxt) coinsTxt.innerText = t.coinsText;
-            const badgesHead = document.getElementById("ui-badges-head"); if (badgesHead) badgesHead.innerText = t.badgesHead;
             const accHead = document.getElementById("ui-accessories-head"); if (accHead) accHead.innerText = t.accessoriesHead;
             // Profil-Modal Texte
             const profileTitle = document.getElementById("ui-profile-title"); if (profileTitle) profileTitle.innerText = t.profileTitle || (currentLang === "de" ? "👤 Profil & Statistiken" : currentLang === "nl" ? "👤 Profiel & statistieken" : "👤 Profile & Statistics");
-            const profileStatsHead = document.getElementById("ui-profile-stats-head"); if (profileStatsHead) profileStatsHead.innerText = currentLang === "de" ? "Statistiken" : currentLang === "nl" ? "Statistieken" : "Statistics";
+            const profileStatsHead = document.getElementById("ui-profile-stats-head"); if (profileStatsHead) profileStatsHead.innerText = t.profileStatsHead || (currentLang === "de" ? "Statistiken" : currentLang === "nl" ? "Statistieken" : currentLang === "ja" ? "統計" : "Statistics");
             const profileBadgesHead = document.getElementById("ui-profile-badges-head"); if (profileBadgesHead) profileBadgesHead.innerText = t.profileBadgesHead || (currentLang === "de" ? "🏆 Badges & Trophäen" : currentLang === "nl" ? "🏆 Badges & trofeeën" : "🏆 Badges & Trophies");
             const profileClose = document.getElementById("ui-profile-close-btn"); if (profileClose) profileClose.innerText = t.profileClose || t.btnClose || (currentLang === "de" ? "Schließen" : currentLang === "nl" ? "Sluiten" : "Close");
             // profile button translated in HUD block above
@@ -4565,7 +4578,7 @@ appealTitle: "⚖️ Bezwaar indienen",
                 "ui-stat-items-label": t.statItems || "Items",
                 "ui-stat-themes-label": t.statThemes || "Themes",
                 "ui-stat-avg-play-label": t.statAvgPlay || (currentLang === "de" ? "Ø Spielzeit" : currentLang === "nl" ? "Gem. speeltijd" : "Avg play time"),
-                "ui-profile-averages-head": currentLang === "de" ? "Durchschnitt" : currentLang === "nl" ? "Gemiddelden" : "Averages",
+                "ui-profile-averages-head": t.profileAveragesHead || (currentLang === "de" ? "Durchschnitt" : currentLang === "nl" ? "Gemiddelden" : currentLang === "ja" ? "平均" : "Averages"),
                 "ui-stat-avg-play-day-label": t.statAvgPlayDay || "Ø Spielzeit / Tag",
                 "ui-stat-avg-xp-session-label": t.statAvgXpSession || "Ø XP / Sitzung",
                 "ui-stat-avg-xp-day-label": t.statAvgXpDay || "Ø XP / Tag",
@@ -4611,6 +4624,10 @@ appealTitle: "⚖️ Bezwaar indienen",
             const peDesc = document.getElementById("ui-profile-emotes-desc");
             if (peDesc) peDesc.innerText = t.profileEmotesDesc || (currentLang === "de"
                 ? "Kaufe Emojis und wähle sie im Profil als dein Avatar-Emoji – nicht als Dekoration!"
+                : currentLang === "nl"
+                ? "Koop emoji's en kies ze in je profiel als avatar-emoji – niet als decoratie!"
+                : currentLang === "ja"
+                ? "絵文字を購入してプロフィールのアバターとして選べます！"
                 : "Buy emojis and select them as your profile avatar emoji – not as decoration!");
             const emoteShopIds = {
                 "ui-emote-shop-moon": t.itemMoon,
@@ -4645,7 +4662,7 @@ appealTitle: "⚖️ Bezwaar indienen",
             const jfpDesc = document.getElementById("ui-joker-force-pack-desc"); if (jfpDesc) jfpDesc.innerText = t.jokerForcePackDesc || "";
             const jsBtn = document.getElementById("ui-joker-skip-btn-text"); if (jsBtn) jsBtn.innerText = t.jokerSkipBtnText || "Aufgabe überspringen";
             const jfBtn = document.getElementById("ui-joker-force-btn-text"); if (jfBtn) jfBtn.innerText = t.jokerForceBtnText || "Spieler aussetzen";
-            const cjfBtn = document.getElementById("ui-creator-joker-force-text"); if (cjfBtn) cjfBtn.innerText = currentLang === "de" ? "Spieler vorab aussetzen" : currentLang === "nl" ? "Speler forceren over te slaan" : "Force player skip";
+            const cjfBtn = document.getElementById("ui-creator-joker-force-text"); if (cjfBtn) cjfBtn.innerText = currentLang === "de" ? "Spieler vorab aussetzen" : currentLang === "nl" ? "Speler forceren over te slaan" : currentLang === "ja" ? "相手を事前にスキップ" : "Force player skip";
             const themeIds = {
                 "ui-theme-cyberpunk": t.themeCyberpunk,
                 "ui-theme-retro": t.themeRetro,
@@ -4706,8 +4723,8 @@ appealTitle: "⚖️ Bezwaar indienen",
             // Feedback Modal
             const fbTitle = document.getElementById("ui-fb-title"); if (fbTitle) fbTitle.innerText = t.fbTitle;
             const fbDesc = document.getElementById("ui-fb-desc"); if (fbDesc) fbDesc.innerText = t.fbDesc;
-            const discordBtnLabel = currentLang === "de" ? "Profil öffnen" : currentLang === "nl" ? "Profiel openen" : "Open profile";
-            const discordBtnTitle = currentLang === "de" ? "Discord-Support-Profil in neuem Tab öffnen" : currentLang === "nl" ? "Open Discord-supportprofiel in nieuw tabblad" : "Open Discord support profile in new tab";
+            const discordBtnLabel = currentLang === "de" ? "Profil öffnen" : currentLang === "nl" ? "Profiel openen" : currentLang === "ja" ? "プロフィールを開く" : "Open profile";
+            const discordBtnTitle = currentLang === "de" ? "Discord-Support-Profil in neuem Tab öffnen" : currentLang === "nl" ? "Open Discord-supportprofiel in nieuw tabblad" : currentLang === "ja" ? "Discordサポートプロフィールを新しいタブで開く" : "Open Discord support profile in new tab";
             const fbDiscord = document.getElementById("ui-fb-discord-link");
             if (fbDiscord) { fbDiscord.innerText = t.fbDiscordLink || discordBtnLabel; fbDiscord.title = discordBtnTitle; }
             const footDiscord = document.getElementById("ui-footer-discord");
@@ -4730,6 +4747,10 @@ appealTitle: "⚖️ Bezwaar indienen",
             if (footDiscordHint) {
                 footDiscordHint.innerHTML = (t.discordCardHint) || (currentLang === "de"
                     ? 'Status aktualisiert sich automatisch. <span class="ds-online">Grün = online</span> · <span class="ds-idle">Gelb = abwesend</span> · <span class="ds-dnd">Rot = bitte nicht stören</span> · <span class="ds-offline">Grau = offline</span>.'
+                    : currentLang === "nl"
+                    ? 'Status wordt automatisch bijgewerkt. <span class="ds-online">Groen = online</span> · <span class="ds-idle">Geel = afwezig</span> · <span class="ds-dnd">Rood = niet storen</span> · <span class="ds-offline">Grijs = offline</span>.'
+                    : currentLang === "ja"
+                    ? 'ステータスは自動更新。<span class="ds-online">緑 = オンライン</span> · <span class="ds-idle">黄 = 退席中</span> · <span class="ds-dnd">赤 = 取り込み中</span> · <span class="ds-offline">灰 = オフライン</span>。'
                     : 'Status updates automatically. <span class="ds-online">Green = online</span> · <span class="ds-idle">Yellow = idle</span> · <span class="ds-dnd">Red = do not disturb</span> · <span class="ds-offline">Gray = offline</span>.');
             }
             if (typeof applyDiscordStatusUI === "function") applyDiscordStatusUI(lastDiscordStatus || "unknown");
@@ -4782,10 +4803,14 @@ appealTitle: "⚖️ Bezwaar indienen",
             const frTitle = document.getElementById("ui-friends-title"); if (frTitle) frTitle.innerText = t.friendsTitle;
             const frTabListText = document.getElementById("ui-friends-tab-list-text"); if (frTabListText) frTabListText.innerText = t.friendsListTab || (currentLang === "de" ? "Freunde" : currentLang === "nl" ? "Vrienden" : "Friends");
             const frTabOnline = document.getElementById("ui-friends-tab-online-text");
-            if (frTabOnline) frTabOnline.innerText = currentLang === "de" ? "Online" : currentLang === "nl" ? "Online" : "Online";
+            if (frTabOnline) frTabOnline.innerText = currentLang === "de" ? "Online" : currentLang === "nl" ? "Online" : currentLang === "ja" ? "オンライン" : "Online";
             const frOnlineDesc = document.getElementById("ui-friends-online-desc");
             if (frOnlineDesc) frOnlineDesc.innerText = currentLang === "de"
                 ? "Spieler, die gerade online sind – Nachricht, Einladung oder Freundschaftsanfrage."
+                : currentLang === "nl"
+                ? "Spelers die nu online zijn – bericht, uitnodiging of vriendschapsverzoek."
+                : currentLang === "ja"
+                ? "現在オンラインのプレイヤー – メッセージ・招待・フレンド申請。"
                 : "Players currently online – message, invite or friend request.";
             const frTabReqText = document.getElementById("ui-friends-tab-req-text"); if (frTabReqText) frTabReqText.innerText = t.friendsReqTab;
             const frTabAddText = document.getElementById("ui-friends-tab-add-text"); if (frTabAddText) frTabAddText.innerText = t.friendsAddTab;
@@ -4793,10 +4818,18 @@ appealTitle: "⚖️ Bezwaar indienen",
             const frDmHint = document.getElementById("ui-friends-dm-hint");
             if (frDmHint) frDmHint.innerText = currentLang === "de"
                 ? "💬 Tippe bei einem Freund auf „Nachricht“, um privat zu schreiben – auch ohne Lobby."
+                : currentLang === "nl"
+                ? "💬 Tik bij een vriend op ‘Bericht’ om privé te chatten – ook zonder lobby."
+                : currentLang === "ja"
+                ? "💬 フレンドの「メッセージ」をタップして個別チャット（ロビーなしでもOK）。"
                 : "💬 Tap “Message” on a friend to chat privately – even without a lobby.";
             const opDmHint = document.getElementById("ui-op-dm-hint");
             if (opDmHint) opDmHint.innerText = currentLang === "de"
                 ? "💬 „Nachricht“ = privat schreiben (auch ohne gemeinsame Lobby)."
+                : currentLang === "nl"
+                ? "💬 ‘Bericht’ = privé chatten (ook zonder gedeelde lobby)."
+                : currentLang === "ja"
+                ? "💬「メッセージ」= 個別チャット（ロビーなしでもOK）。"
                 : "💬 “Message” = private chat (even without a shared lobby).";
             const frReqDesc = document.getElementById("ui-friends-req-desc"); if (frReqDesc) frReqDesc.innerText = t.friendsReqDesc;
             const frAddDesc = document.getElementById("ui-friends-add-desc"); if (frAddDesc) frAddDesc.innerText = t.friendsAddDesc;
@@ -4807,11 +4840,9 @@ appealTitle: "⚖️ Bezwaar indienen",
             // HUD & Navigation
             const hudStreak = document.getElementById("ui-hud-streak-text"); if (hudStreak) hudStreak.innerText = t.hudStreakText;
             const hudTimer = document.getElementById("ui-hud-timer-text");
-            if (hudTimer) hudTimer.innerText = currentLang === "de" ? "Spielzeit" : currentLang === "nl" ? "Speeltijd" : "Play time";
+            if (hudTimer) hudTimer.innerText = currentLang === "de" ? "Spielzeit" : currentLang === "nl" ? "Speeltijd" : currentLang === "ja" ? "プレイ時間" : "Play time";
             const hudCoins = document.getElementById("ui-hud-coins-text"); if (hudCoins) hudCoins.innerText = t.hudCoinsText;
             const hudJokers = document.getElementById("ui-hud-jokers-text"); if (hudJokers) hudJokers.innerText = t.hudJokersText || "Joker";
-            const miniTitle = document.getElementById("ui-mini-title"); if (miniTitle) miniTitle.innerText = t.miniTitle || "⏱️ Blitz-Reaktion";
-            const miniDesc = document.getElementById("ui-mini-desc"); if (miniDesc) miniDesc.innerText = t.miniDesc || "";
             refreshMiniGameLabels();
             // HUD-Action-Buttons: Labels in Spans setzen, damit Badge/Icons erhalten bleiben
             const setHudLabel = (btnId, labelId, text) => {
@@ -4834,23 +4865,27 @@ appealTitle: "⚖️ Bezwaar indienen",
                 else lbBtn.innerText = t.btnLeaderboard;
             }
             const msgBtnLabel = document.getElementById("ui-btn-messages-label");
-            if (msgBtnLabel) msgBtnLabel.innerText = currentLang === "de" ? "Chat" : currentLang === "nl" ? "Chat" : "Chat";
+            if (msgBtnLabel) msgBtnLabel.innerText = currentLang === "ja" ? "チャット" : "Chat";
             const frSub = document.getElementById("ui-btn-friends-sub");
-            if (frSub) frSub.innerText = currentLang === "de" ? "+ online" : "+ online";
+            if (frSub) frSub.innerText = currentLang === "ja" ? "+ オンライン" : "+ online";
             const frMain = document.querySelector("#ui-btn-friends-label .app-nav-label-main");
-            if (frMain) frMain.innerText = currentLang === "de" ? "Freunde" : currentLang === "nl" ? "Vrienden" : "Friends";
+            if (frMain) frMain.innerText = currentLang === "de" ? "Freunde" : currentLang === "nl" ? "Vrienden" : currentLang === "ja" ? "フレンド" : "Friends";
             const dmInboxTitle = document.getElementById("ui-dm-inbox-title");
-            if (dmInboxTitle) dmInboxTitle.innerText = currentLang === "de" ? "💬 Nachrichten" : currentLang === "nl" ? "💬 Berichten" : "💬 Messages";
+            if (dmInboxTitle) dmInboxTitle.innerText = currentLang === "de" ? "💬 Nachrichten" : currentLang === "nl" ? "💬 Berichten" : currentLang === "ja" ? "💬 メッセージ" : "💬 Messages";
             const dmInboxDesc = document.getElementById("ui-dm-inbox-desc");
             if (dmInboxDesc) dmInboxDesc.innerText = currentLang === "de"
                 ? "Private Chats – auch ohne Lobby. Tippe auf eine Person, um zu antworten."
+                : currentLang === "nl"
+                ? "Privéchats – ook zonder lobby. Tik op een persoon om te antwoorden."
+                : currentLang === "ja"
+                ? "個別チャット – ロビーなしでもOK。相手をタップして返信。"
                 : "Private chats – even without a lobby. Tap a person to reply.";
             const dmInboxClose = document.getElementById("ui-dm-inbox-close");
             if (dmInboxClose) {
                 // Kleiner Zurück-Button: nur Pfeil, kein langer Text (sonst läuft Schrift raus)
                 dmInboxClose.innerHTML = "←";
-                dmInboxClose.setAttribute("aria-label", currentLang === "de" ? "Zurück" : currentLang === "nl" ? "Terug" : "Back");
-                dmInboxClose.title = currentLang === "de" ? "Zurück" : currentLang === "nl" ? "Terug" : "Back";
+                dmInboxClose.setAttribute("aria-label", currentLang === "de" ? "Zurück" : currentLang === "nl" ? "Terug" : currentLang === "ja" ? "戻る" : "Back");
+                dmInboxClose.title = currentLang === "de" ? "Zurück" : currentLang === "nl" ? "Terug" : currentLang === "ja" ? "戻る" : "Back";
             }
             const frBtn = document.getElementById("ui-btn-friends");
             if (frBtn) {
@@ -4858,21 +4893,15 @@ appealTitle: "⚖️ Bezwaar indienen",
                 // gestapeltes Label: nur Haupt-/Unterzeile setzen
                 const frMain2 = document.querySelector("#ui-btn-friends-label .app-nav-label-main");
                 const frSub2 = document.getElementById("ui-btn-friends-sub");
-                if (frMain2) frMain2.innerText = currentLang === "de" ? "Freunde" : currentLang === "nl" ? "Vrienden" : "Friends";
-                else if (fl) fl.innerText = currentLang === "de" ? "Freunde" : currentLang === "nl" ? "Vrienden" : "Friends";
-                if (frSub2) frSub2.innerText = currentLang === "de" ? "+ online" : "+ online";
+                if (frMain2) frMain2.innerText = currentLang === "de" ? "Freunde" : currentLang === "nl" ? "Vrienden" : currentLang === "ja" ? "フレンド" : "Friends";
+                else if (fl) fl.innerText = currentLang === "de" ? "Freunde" : currentLang === "nl" ? "Vrienden" : currentLang === "ja" ? "フレンド" : "Friends";
+                if (frSub2) frSub2.innerText = currentLang === "ja" ? "+ オンライン" : "+ online";
                 else {
                     // Preserve badge if present
                     const badge = document.getElementById("hud-friend-req-badge");
                     const badgeHtml = badge ? badge.outerHTML : "";
                     frBtn.innerHTML = (t.btnFriends || "👥 Freunde") + " " + badgeHtml;
                 }
-            }
-            const playersBtn = document.getElementById("ui-btn-players");
-            if (playersBtn) {
-                const pl = document.getElementById("ui-btn-players-label");
-                if (pl) pl.innerText = (t.btnPlayers || "Spieler").replace(/^🌐\s*/, "");
-                else playersBtn.innerText = t.btnPlayers;
             }
             const fbBtn = document.getElementById("ui-btn-feedback");
             if (fbBtn) {
@@ -4935,7 +4964,7 @@ appealTitle: "⚖️ Bezwaar indienen",
             try { applyChristmasSeasonTexts(); } catch (_) {}
             try { if (typeof applyLobbyModeUI === "function") applyLobbyModeUI(); } catch (_) {}
             const rateLbl = document.getElementById("ui-btn-rate-label");
-            if (rateLbl) rateLbl.innerText = currentLang === "de" ? "Bewerten" : currentLang === "nl" ? "Beoordelen" : "Rate";
+            if (rateLbl) rateLbl.innerText = currentLang === "de" ? "Bewerten" : currentLang === "nl" ? "Beoordelen" : currentLang === "ja" ? "評価" : "Rate";
             const rateTitle = document.getElementById("ui-rate-title");
             if (rateTitle) rateTitle.innerText = t.rateGameTitle || rateTitle.innerText;
             const rateDesc = document.getElementById("ui-rate-desc");
@@ -4965,12 +4994,12 @@ appealTitle: "⚖️ Bezwaar indienen",
             const offName = document.getElementById("auth-offline-name");
             if (offName && t.authOfflineNamePlaceholder) {
                 offName.placeholder = t.authOfflineNamePlaceholder;
-                offName.title = currentLang === "de" ? "Optionaler Spielername für lokales Spiel" : currentLang === "nl" ? "Optionele spelersnaam voor lokaal spel" : "Optional player name for local play";
+                offName.title = currentLang === "de" ? "Optionaler Spielername für lokales Spiel" : currentLang === "nl" ? "Optionele spelersnaam voor lokaal spel" : currentLang === "ja" ? "ローカルプレイ用のプレイヤー名（任意）" : "Optional player name for local play";
             }
             const offBtn = document.getElementById("ui-btn-offline-play");
             if (offBtn && t.btnOfflinePlay) {
                 offBtn.innerText = t.btnOfflinePlay;
-                offBtn.title = currentLang === "de" ? "Sofort ohne Konto lokal auf diesem Gerät spielen" : currentLang === "nl" ? "Direct zonder account lokaal op dit apparaat spelen" : "Start playing locally on this device right away without an account";
+                offBtn.title = currentLang === "de" ? "Sofort ohne Konto lokal auf diesem Gerät spielen" : currentLang === "nl" ? "Direct zonder account lokaal op dit apparaat spelen" : currentLang === "ja" ? "アカウント不要ですぐにこの端末でローカルプレイ" : "Start playing locally on this device right away without an account";
             }
             const offSetupHint = document.getElementById("ui-offline-setup-hint");
             if (offSetupHint && t.offlineSetupHint) offSetupHint.innerText = t.offlineSetupHint;
@@ -5003,11 +5032,13 @@ appealTitle: "⚖️ Bezwaar indienen",
                 ? "📱 Mitspieler ohne Gerät? Namen hier hinzufügen – nur du steuerst diese Sitze auf deinem Gerät."
                 : currentLang === "nl"
                 ? "📱 Speler zonder apparaat? Voeg de naam hier toe – alleen jij bestuurt deze speler op jouw apparaat."
+                : currentLang === "ja"
+                ? "📱 端末を持っていない参加者？ここに名前を追加 – この端末で操作できます。"
                 : "📱 Player without a device? Add their name here – only you control that seat on your device.";
             const addLocalBtn = document.getElementById("ui-add-local-player-btn");
-            if (addLocalBtn) addLocalBtn.innerText = currentLang === "de" ? "+ Hinzufügen" : currentLang === "nl" ? "+ Toevoegen" : "+ Add";
+            if (addLocalBtn) addLocalBtn.innerText = currentLang === "de" ? "+ Hinzufügen" : currentLang === "nl" ? "+ Toevoegen" : currentLang === "ja" ? "+ 追加" : "+ Add";
             const localInput = document.getElementById("local-player-name-input");
-            if (localInput) localInput.placeholder = currentLang === "de" ? "Name des Mitspielers" : currentLang === "nl" ? "Spelersnaam" : "Player name";
+            if (localInput) localInput.placeholder = currentLang === "de" ? "Name des Mitspielers" : currentLang === "nl" ? "Spelersnaam" : currentLang === "ja" ? "プレイヤー名" : "Player name";
             const clientWait = document.getElementById("client-wait-msg"); if (clientWait) clientWait.innerText = t.clientWaitMsg;
             try { if (typeof updateOfflineGuestUI === "function") updateOfflineGuestUI(); } catch (_) {}
 
@@ -5022,13 +5053,13 @@ appealTitle: "⚖️ Bezwaar indienen",
             const optDare = document.getElementById("ui-opt-dare"); if (optDare) optDare.innerText = t.optDare;
             const selectBtn = document.getElementById("ui-select-btn"); if (selectBtn) selectBtn.innerText = t.selectBtn;
             const kidsTruthTitle = document.getElementById("ui-kids-truth-title");
-            if (kidsTruthTitle) kidsTruthTitle.innerText = currentLang === "de" ? "Wahrheit" : currentLang === "nl" ? "Waarheid" : "Truth";
+            if (kidsTruthTitle) kidsTruthTitle.innerText = currentLang === "de" ? "Wahrheit" : currentLang === "nl" ? "Waarheid" : currentLang === "ja" ? "真実" : "Truth";
             const kidsTruthSub = document.getElementById("ui-kids-truth-sub");
-            if (kidsTruthSub) kidsTruthSub.innerText = currentLang === "nl" ? "+XP / +4 Munten" : "+XP / +4 Coins";
+            if (kidsTruthSub) kidsTruthSub.innerText = currentLang === "nl" ? "+XP / +4 Munten" : currentLang === "ja" ? "+XP / +4 コイン" : "+XP / +4 Coins";
             const kidsDareTitle = document.getElementById("ui-kids-dare-title");
-            if (kidsDareTitle) kidsDareTitle.innerText = currentLang === "de" ? "Pflicht" : currentLang === "nl" ? "Opdracht" : "Dare";
+            if (kidsDareTitle) kidsDareTitle.innerText = currentLang === "de" ? "Pflicht" : currentLang === "nl" ? "Opdracht" : currentLang === "ja" ? "挑戦" : "Dare";
             const kidsDareSub = document.getElementById("ui-kids-dare-sub");
-            if (kidsDareSub) kidsDareSub.innerText = currentLang === "nl" ? "+XP / +8 Munten" : "+XP / +8 Coins";
+            if (kidsDareSub) kidsDareSub.innerText = currentLang === "nl" ? "+XP / +8 Munten" : currentLang === "ja" ? "+XP / +8 コイン" : "+XP / +8 Coins";
             const taskIdeaBtn = document.getElementById("ui-task-idea-btn"); if (taskIdeaBtn && t.taskIdeaBtn) taskIdeaBtn.innerText = t.taskIdeaBtn;
             const kidsSafetyHintEl = document.getElementById("creator-kids-safety-hint"); if (kidsSafetyHintEl && t.kidsSafetyHint) kidsSafetyHintEl.innerText = t.kidsSafetyHint;
             const sendTaskBtn = document.getElementById("ui-send-task-btn"); if (sendTaskBtn) sendTaskBtn.innerText = t.sendTaskBtn;
@@ -5041,14 +5072,14 @@ appealTitle: "⚖️ Bezwaar indienen",
             const nextTurnBtn = document.getElementById("next-turn-btn");
             if (nextTurnBtn) {
                 if (isSpectator) {
-                    nextTurnBtn.innerText = currentLang === "de" ? "👁️ [Zuschauer]" : currentLang === "nl" ? "👁️ [Toeschouwer]" : "👁️ [Spectator]";
+                    nextTurnBtn.innerText = currentLang === "de" ? "👁️ [Zuschauer]" : currentLang === "nl" ? "👁️ [Toeschouwer]" : currentLang === "ja" ? "👁️ [観戦者]" : "👁️ [Spectator]";
                 } else if (currentSharedResult) {
                     const hasUnvotedTurn = getNextControllableUnvotedName(nextTurnVotedPlayers);
                     if (!hasUnvotedTurn) {
                         const isSelfTarget = canControlPlayer(currentSharedResult.targetPlayer);
                         nextTurnBtn.innerText = isSelfTarget
-                            ? (currentLang === "de" ? "✅ Erledigt (Warte auf Mitspieler…)" : currentLang === "nl" ? "✅ Klaar (Wachten op spelers…)" : "✅ Done (Waiting for players…)")
-                            : (currentLang === "de" ? "✅ Bestätigt" : currentLang === "nl" ? "✅ Bevestigd" : "✅ Confirmed");
+                            ? (currentLang === "de" ? "✅ Erledigt (Warte auf Mitspieler…)" : currentLang === "nl" ? "✅ Klaar (Wachten op spelers…)" : currentLang === "ja" ? "✅ 完了（他プレイヤー待ち…）" : "✅ Done (Waiting for players…)")
+                            : (currentLang === "de" ? "✅ Bestätigt" : currentLang === "nl" ? "✅ Bevestigd" : currentLang === "ja" ? "✅ 確認済み" : "✅ Confirmed");
                     } else {
                         nextTurnBtn.innerText = t.nextTurnBtn;
                     }
@@ -5074,7 +5105,7 @@ appealTitle: "⚖️ Bezwaar indienen",
             } else {
                 if (wheelCont) {
                     const txt = (wheelCont.innerText || "").trim();
-                    if (gamePhase !== "wheel" || !txt || txt === "Rad bereit!" || txt === "Wheel ready!" || txt === "Rad is klaar!") {
+                    if (gamePhase !== "wheel" || !txt || txt === "Rad bereit!" || txt === "Wheel ready!" || txt === "Rad is klaar!" || txt === "ルーレット準備OK！") {
                         wheelCont.innerText = t.wheelReady;
                     }
                 }
@@ -5154,8 +5185,8 @@ appealTitle: "⚖️ Bezwaar indienen",
             const rulesLbl = t.footerRules || (currentLang === "de" ? "Regelwerk" : currentLang === "nl" ? "Spelregels" : "Rules");
             const impLbl = t.footerImprint || (currentLang === "de" ? "Impressum" : currentLang === "nl" ? "Colofon" : "Legal Notice");
             const privLbl = t.footerPrivacy || (currentLang === "de" ? "Datenschutz" : currentLang === "nl" ? "Privacy" : "Privacy");
-            const avgLbl = t.footerAverages || (currentLang === "en" ? "Averages" : currentLang === "nl" ? "Gemiddelden" : "Durchschnitt");
-            const verTitle = currentLang === "de" ? "App-Version" : currentLang === "nl" ? "App-versie" : "App version";
+            const avgLbl = t.footerAverages || (currentLang === "en" ? "Averages" : currentLang === "nl" ? "Gemiddelden" : currentLang === "ja" ? "平均統計" : "Durchschnitt");
+            const verTitle = currentLang === "de" ? "App-Version" : currentLang === "nl" ? "App-versie" : currentLang === "ja" ? "アプリバージョン" : "App version";
 
             const footerRules = document.getElementById("ui-footer-rules"); if (footerRules) footerRules.innerText = rulesLbl;
             const authRules = document.getElementById("auth-link-rules"); if (authRules) authRules.innerText = rulesLbl;
@@ -5178,6 +5209,8 @@ appealTitle: "⚖️ Bezwaar indienen",
                         ? `${currentSharedResult.targetPlayer} hat abgeschlossen!`
                         : currentLang === 'nl'
                         ? `${currentSharedResult.targetPlayer} is klaar!`
+                        : currentLang === 'ja'
+                        ? `${currentSharedResult.targetPlayer} が完了しました！`
                         : `${currentSharedResult.targetPlayer} finished!`;
                 }
                 const fbTask = document.getElementById("feedback-task-info");
@@ -5190,6 +5223,8 @@ appealTitle: "⚖️ Bezwaar indienen",
                         ? `Aufgabe: "${locTask}"`
                         : currentLang === 'nl'
                         ? `Opdracht: "${locTask}"`
+                        : currentLang === 'ja'
+                        ? `お題: "${locTask}"`
                         : `Task: "${locTask}"`;
                 }
                 const fbRes = document.getElementById("feedback-result-box");
@@ -6791,7 +6826,7 @@ let truthCount = 0;
                     if (!arr.length) {
                         const empty = document.createElement("span");
                         empty.style.cssText = "font-size:12px;color:#888;";
-                        empty.textContent = currentLang === "de" ? "Keine Einträge." : currentLang === "nl" ? "Geen vermeldingen." : "No entries.";
+                        empty.textContent = currentLang === "de" ? "Keine Einträge." : currentLang === "nl" ? "Geen vermeldingen." : currentLang === "ja" ? "まだデータがありません。" : "No entries.";
                         section.appendChild(empty);
                     }
                     arr.forEach((data, i) => {
@@ -6806,7 +6841,7 @@ let truthCount = 0;
                             const lbl = currentLang === "de" ? tb.labelDe : currentLang === "nl" ? tb.labelNl : tb.labelEn;
                             return `<span class="lb-temp-badge-icon" title="${escapeHtml(lbl || "")}">${escapeHtml(tb.icon || "🏅")}</span>`;
                         }).join("");
-                        name.innerHTML = `${i+1}. ${i===0?'👑 ':i===1?'🥈 ':i===2?'🥉 ':''}${String(data.name||"").replace(/</g,"&lt;")}${tbIcons ? " " + tbIcons : ""}${rankPart}${isMe ? (currentLang === "de" ? " (Du)" : currentLang === "nl" ? " (Jij)" : " (You)") : ""}`;
+                        name.innerHTML = `${i+1}. ${i===0?'👑 ':i===1?'🥈 ':i===2?'🥉 ':''}${String(data.name||"").replace(/</g,"&lt;")}${tbIcons ? " " + tbIcons : ""}${rankPart}${isMe ? (currentLang === "de" ? " (Du)" : currentLang === "nl" ? " (Jij)" : currentLang === "ja" ? " (あなた)" : " (You)") : ""}`;
                         if (isMe) name.style.color = "var(--primary-color)";
                         const left = document.createElement("div");
                         left.style.cssText = "flex:1 1 auto;min-width:0;overflow-wrap:anywhere;";
@@ -6825,7 +6860,7 @@ let truthCount = 0;
                             const pts = Number(data.investigatorPoints) || 0;
                             const wins = Number(data.eliminationWins) || 0;
                             const surv = Number(data.roundsSurvived) || 0;
-                            const ptsLbl = currentLang === "de" ? "Pkt." : currentLang === "nl" ? "ptn." : "pts";
+                            const ptsLbl = currentLang === "de" ? "Pkt." : currentLang === "nl" ? "ptn." : currentLang === "ja" ? "pt" : "pts";
                             val.textContent = `🕵️ ${pts} ${ptsLbl} · 🏆 ${wins} · 🛡️ ${surv}`;
                         } else {
                             val.textContent = `${icon} ${data[key]} ${t.lbCoins || "Coins"}`;
@@ -6838,18 +6873,18 @@ let truthCount = 0;
 
                 container.innerHTML = "";
                 const prefix = currentLbTab === "friends"
-                    ? (currentLang === "de" ? "👥 Freunde – " : currentLang === "nl" ? "👥 Vrienden – " : "👥 Friends – ")
-                    : (currentLang === "de" ? "🌍 " : "🌍 ");
+                    ? (currentLang === "de" ? "👥 Freunde – " : currentLang === "nl" ? "👥 Vrienden – " : currentLang === "ja" ? "👥 フレンド – " : "👥 Friends – ")
+                    : "🌍 ";
                 // Eine Liste je Metrik – Level-Rangliste sortiert nach XP, Ermittler nach Punkten
                 if (currentLbMetric === "monthly") {
-                    render(prefix + (t.lbMonthlyTitle || (currentLang === "de" ? "Monatliche Coin-Rangliste" : currentLang === "nl" ? "Maandelijkse muntenranking" : "Monthly coin ranking")), "monthlyCoins", "🪙");
+                    render(prefix + (t.lbMonthlyTitle || (currentLang === "de" ? "Monatliche Coin-Rangliste" : currentLang === "nl" ? "Maandelijkse muntenranking" : currentLang === "ja" ? "月間コインランキング" : "Monthly coin ranking")), "monthlyCoins", "🪙");
                 } else if (currentLbMetric === "level") {
                     // Sortierung über XP (key), Anzeige Level + XP
-                    render(prefix + (t.lbLevelTitle || (currentLang === "de" ? "Level-Rangliste (nach XP)" : currentLang === "nl" ? "Level-ranking (op XP)" : "Level ranking (by XP)")), "xp", "⭐");
+                    render(prefix + (t.lbLevelTitle || (currentLang === "de" ? "Level-Rangliste (nach XP)" : currentLang === "nl" ? "Level-ranking (op XP)" : currentLang === "ja" ? "レベルランキング（XP順）" : "Level ranking (by XP)")), "xp", "⭐");
                 } else if (currentLbMetric === "detective") {
-                    render(prefix + (currentLang === "de" ? "Ermittler- & Überlebens-Ranking" : currentLang === "nl" ? "Speurders- & Overlevingsranking" : "Detective & Survival Ranking"), "investigatorPoints", "🕵️");
+                    render(prefix + (currentLang === "de" ? "Ermittler- & Überlebens-Ranking" : currentLang === "nl" ? "Speurders- & Overlevingsranking" : currentLang === "ja" ? "探偵＆サバイバルランキング" : "Detective & Survival Ranking"), "investigatorPoints", "🕵️");
                 } else {
-                    render(prefix + (t.lbGlobalTitle || (currentLang === "de" ? "Allgemeine Coin-Rangliste" : currentLang === "nl" ? "All-time muntenranking" : "All-time coin ranking")), "coins", "💰");
+                    render(prefix + (t.lbGlobalTitle || (currentLang === "de" ? "Allgemeine Coin-Rangliste" : currentLang === "nl" ? "All-time muntenranking" : currentLang === "ja" ? "総合コインランキング" : "All-time coin ranking")), "coins", "💰");
                 }
             } catch(e) {
                 console.error(e);
@@ -6935,7 +6970,7 @@ let truthCount = 0;
                             <div><b>${safeAccessory} ${safeDisplayName}</b><br>${statusHtml}</div>
                             <div style="display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;">
                                 ${spectateBtnHtml}
-                                <button type="button" class="btn-blue" style="padding:4px 8px; font-size:11px; margin:0; width:auto;" data-op-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                                <button type="button" class="btn-blue" style="padding:4px 8px; font-size:11px; margin:0; width:auto;" data-op-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : currentLang === "ja" ? "💬 メッセージ" : "💬 Message"}</button>
                                 <button type="button" class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-op-act="report" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${escapeHtml((translations[currentLang]||{}).reportBtn || "🚩")}</button>
                                 <button type="button" class="btn-blue" style="padding:4px 6px; font-size:10px; margin:0; width:auto;" data-op-act="friend" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">👥</button>
                                 ${inviteBtn}
@@ -6945,16 +6980,16 @@ let truthCount = 0;
                 });
 
                 if (!found) {
-                    container.innerHTML = `<span style="font-size:12px; color:#888;">${currentLang === "de" ? "Keine anderen Spieler online." : "No other players online."}</span>`;
+                    container.innerHTML = `<span style="font-size:12px; color:#888;">${currentLang === "de" ? "Keine anderen Spieler online." : currentLang === "nl" ? "Geen andere spelers online." : currentLang === "ja" ? "他にオンラインのプレイヤーはいません。" : "No other players online."}</span>`;
                 }
             } catch(e) {
-                container.innerHTML = currentLang === "de" ? "Fehler beim Laden der Spieler." : currentLang === "nl" ? "Fout bij het laden van spelers." : "Error loading players.";
+                container.innerHTML = currentLang === "de" ? "Fehler beim Laden der Spieler." : currentLang === "nl" ? "Fout bij het laden van spelers." : currentLang === "ja" ? "プレイヤーの読み込みに失敗しました。" : "Error loading players.";
             }
         }
 
         async function sendGameInvite(targetEmail, targetName) {
             if (!activeLobbyCode) {
-                alert(translations[currentLang]?.alertNeedLobbyHost || (currentLang === "de" ? "Du musst zuerst eine Lobby erstellen (Host), um jemanden einzuladen!" : currentLang === "nl" ? "Je moet eerst een lobby maken (Host) om iemand uit te nodigen!" : "You must first create a lobby (Host) to invite someone!"));
+                alert(translations[currentLang]?.alertNeedLobbyHost || (currentLang === "de" ? "Du musst zuerst eine Lobby erstellen (Host), um jemanden einzuladen!" : currentLang === "nl" ? "Je moet eerst een lobby maken (Host) om iemand uit te nodigen!" : currentLang === "ja" ? "招待するには先にロビーを作成（ホスト）してください！" : "You must first create a lobby (Host) to invite someone!"));
                 return;
             }
             try {
@@ -6971,8 +7006,8 @@ let truthCount = 0;
                 if (!canInvitePresence(targetStatus)) {
                     const tt = translations[currentLang] || translations.de || {};
                     alert(targetStatus === "dnd"
-                        ? (tt.alertInviteDnd || (currentLang === "de" ? "Dieser Spieler möchte nicht gestört werden." : currentLang === "nl" ? "Deze speler wil niet gestoord worden." : "This player does not want to be disturbed."))
-                        : (tt.alertInviteOffline || (currentLang === "de" ? "Dieser Spieler ist offline." : currentLang === "nl" ? "Deze speler is offline." : "This player is offline.")));
+                        ? (tt.alertInviteDnd || (currentLang === "de" ? "Dieser Spieler möchte nicht gestört werden." : currentLang === "nl" ? "Deze speler wil niet gestoord worden." : currentLang === "ja" ? "このプレイヤーは取り込み中です。" : "This player does not want to be disturbed."))
+                        : (tt.alertInviteOffline || (currentLang === "de" ? "Dieser Spieler ist offline." : currentLang === "nl" ? "Deze speler is offline." : currentLang === "ja" ? "このプレイヤーはオフラインです。" : "This player is offline.")));
                     return;
                 }
 
@@ -7214,6 +7249,8 @@ let truthCount = 0;
                     ? "Bestes Monatsergebnis"
                     : currentLang === "nl"
                     ? "Beste maandresultaat"
+                    : currentLang === "ja"
+                    ? "月間最高記録"
                     : "Best monthly result";
             }
         }
@@ -7228,6 +7265,8 @@ let truthCount = 0;
                     text.innerText = `${prog.into} / ${prog.need} XP · noch ${prog.remaining} XP bis Level ${prog.level + 1}`;
                 } else if (currentLang === "nl") {
                     text.innerText = `${prog.into} / ${prog.need} XP · nog ${prog.remaining} XP tot niveau ${prog.level + 1}`;
+                } else if (currentLang === "ja") {
+                    text.innerText = `${prog.into} / ${prog.need} XP · レベル ${prog.level + 1} まであと ${prog.remaining} XP`;
                 } else {
                     text.innerText = `${prog.into} / ${prog.need} XP · ${prog.remaining} XP to level ${prog.level + 1}`;
                 }
@@ -7251,7 +7290,7 @@ let truthCount = 0;
             const badge = document.getElementById("hud-spectator-badge");
             if (badge) {
                 badge.classList.toggle("hidden", !isSpectator);
-                badge.innerText = currentLang === "de" ? "👁️ ZUSCHAUER" : currentLang === "nl" ? "👁️ TOESCHOUWER" : "👁️ SPECTATOR";
+                badge.innerText = currentLang === "de" ? "👁️ ZUSCHAUER" : currentLang === "nl" ? "👁️ TOESCHOUWER" : currentLang === "ja" ? "👁️ 観戦者" : "👁️ SPECTATOR";
             }
         }
 
@@ -7339,7 +7378,7 @@ let truthCount = 0;
             }
             const avgLabel = document.getElementById("ui-stat-avg-play-label");
             if (avgLabel) {
-                avgLabel.innerText = currentLang === "de" ? "Ø Spielzeit" : currentLang === "nl" ? "Gem. speeltijd" : "Avg play time";
+                avgLabel.innerText = currentLang === "de" ? "Ø Spielzeit" : currentLang === "nl" ? "Gem. speeltijd" : currentLang === "ja" ? "平均プレイ時間" : "Avg play time";
             }
 
             // Persönliche Durchschnitte im Profil
@@ -7930,18 +7969,18 @@ let truthCount = 0;
                             const owned = (unlockedBadges || []).includes(hbId);
                             const items = [];
                             if (isHeiligabendSpecial() || owned) {
-                                items.push({ id: hbId, name: currentLang === "nl" ? `Kerstavond ${hbYear}` : currentLang === "en" ? `Christmas Eve ${hbYear}` : `Heiligabend ${hbYear}`, current: owned ? 1 : 0, target: 1, tier: "gold" });
+                                items.push({ id: hbId, name: currentLang === "nl" ? `Kerstavond ${hbYear}` : currentLang === "ja" ? `クリスマスイブ ${hbYear}` : currentLang === "en" ? `Christmas Eve ${hbYear}` : `Heiligabend ${hbYear}`, current: owned ? 1 : 0, target: 1, tier: "gold" });
                             }
                             (unlockedBadges || []).forEach(b => {
                                 if (typeof b === "string" && b.startsWith("🎄 Heiligabend ") && b !== hbId) {
                                     const yr = b.slice("🎄 Heiligabend ".length);
-                                    items.push({ id: b, name: currentLang === "nl" ? `Kerstavond ${yr}` : currentLang === "en" ? `Christmas Eve ${yr}` : `Heiligabend ${yr}`, current: 1, target: 1, tier: "gold" });
+                                    items.push({ id: b, name: currentLang === "nl" ? `Kerstavond ${yr}` : currentLang === "ja" ? `クリスマスイブ ${yr}` : currentLang === "en" ? `Christmas Eve ${yr}` : `Heiligabend ${yr}`, current: 1, target: 1, tier: "gold" });
                                 }
                             });
                             (unlockedBadges || []).forEach(b => {
                                 if (typeof b === "string" && b.startsWith("🎂 Geburtstag ")) {
                                     const yr = b.slice("🎂 Geburtstag ".length);
-                                    items.push({ id: b, name: currentLang === "nl" ? `Verjaardag ${yr}` : currentLang === "en" ? `Birthday ${yr}` : `Geburtstag ${yr}`, current: 1, target: 1, tier: "gold" });
+                                    items.push({ id: b, name: currentLang === "nl" ? `Verjaardag ${yr}` : currentLang === "ja" ? `誕生日 ${yr}` : currentLang === "en" ? `Birthday ${yr}` : `Geburtstag ${yr}`, current: 1, target: 1, tier: "gold" });
                                 }
                             });
                             return items;
@@ -7950,7 +7989,7 @@ let truthCount = 0;
                 },
                 {
                     id: "saison_und_ermittler",
-                    title: de ? "Ausscheidung, Ermittler & Saison" : currentLang === "nl" ? "Eliminatie, Speurder & Seizoen" : "Elimination, Detective & Season",
+                    title: de ? "Ausscheidung, Ermittler & Saison" : currentLang === "nl" ? "Eliminatie, Speurder & Seizoen" : currentLang === "ja" ? "サバイバル・探偵・シーズン" : "Elimination, Detective & Season",
                     items: (() => {
                         const ps = (window.__wopProgressionState && window.__wopProgressionState.stats) || {};
                         const sTier = (window.__wopProgressionState && window.__wopProgressionState.season && window.__wopProgressionState.season.tier) || 0;
@@ -8091,7 +8130,7 @@ let truthCount = 0;
                 const claimBtnHtml = (typeof window.getAchievementClaimButtonHtml === "function")
                     ? window.getAchievementClaimButtonHtml(item.id, has || cur >= target)
                     : "";
-                card.innerHTML = msg + claimBtnHtml + `<button type="button" style="margin-top:10px;width:100%;padding:10px;border-radius:10px;border:none;background:#334155;color:#fff;font-weight:600;cursor:pointer" onclick="document.getElementById('badge-detail-overlay')?.remove()">${de ? "Schließen" : currentLang === "nl" ? "Sluiten" : "Close"}</button>`;
+                card.innerHTML = msg + claimBtnHtml + `<button type="button" style="margin-top:10px;width:100%;padding:10px;border-radius:10px;border:none;background:#334155;color:#fff;font-weight:600;cursor:pointer" onclick="document.getElementById('badge-detail-overlay')?.remove()">${de ? "Schließen" : currentLang === "nl" ? "Sluiten" : currentLang === "ja" ? "閉じる" : "Close"}</button>`;
             }
             if (!document.getElementById("badge-detail-overlay").parentNode) document.body.appendChild(overlay);
         }
@@ -8342,7 +8381,7 @@ let truthCount = 0;
             };
             const premiumLabels = {};
             PREMIUM_EMOTES.concat(XMAS_SHOP_EMOTES, SILVESTER_SHOP_EMOTES).forEach(p => {
-                premiumLabels[p.emoji] = currentLang === "de" ? (p.de || p.emoji) : currentLang === "nl" ? (p.nl || p.en || p.emoji) : (p.en || p.emoji);
+                premiumLabels[p.emoji] = currentLang === "de" ? (p.de || p.emoji) : currentLang === "nl" ? (p.nl || p.en || p.emoji) : currentLang === "ja" ? (p.ja || p.en || p.emoji) : (p.en || p.emoji);
             });
 
             const current = avatarEmote || "😊";
@@ -8385,8 +8424,8 @@ let truthCount = 0;
         function updateShopEmoteButtons() {
             const grid = document.getElementById("shop-emotes-grid");
             const t = translations[currentLang] || translations.de;
-            const unlockLabel = t.unlockBtn || (currentLang === "de" ? "Freischalten" : "Unlock");
-            const selectLabel = currentLang === "de" ? "Auswählen" : currentLang === "nl" ? "Kiezen" : "Select";
+            const unlockLabel = t.unlockBtn || (currentLang === "de" ? "Freischalten" : currentLang === "ja" ? "解放する" : "Unlock");
+            const selectLabel = currentLang === "de" ? "Auswählen" : currentLang === "nl" ? "Kiezen" : currentLang === "ja" ? "選択" : "Select";
             const banner = document.getElementById("ui-xmas-emote-banner");
             if (banner) {
                 const showXmas = isChristmasShopSeason();
@@ -8402,7 +8441,7 @@ let truthCount = 0;
                 grid.innerHTML = "";
                 getShopEmoteCatalog().forEach(p => {
                     const owned = unlockedEmotes.includes(p.emoji);
-                    const name = currentLang === "de" ? p.de : currentLang === "nl" ? (p.nl || p.en) : p.en;
+                    const name = currentLang === "de" ? p.de : currentLang === "nl" ? (p.nl || p.en) : currentLang === "ja" ? (p.ja || p.en) : p.en;
                     const item = document.createElement("div");
                     item.className = "shop-item shop-item-emote";
                     item.innerHTML =
@@ -8745,7 +8784,7 @@ let truthCount = 0;
 
                 userCoins -= cost;
                 unlockedThemes.push(themeName);
-                alert(currentLang === "de" ? "Theme freigeschaltet!" : currentLang === "nl" ? "Thema ontgrendeld!" : "Theme unlocked!");
+                alert(currentLang === "de" ? "Theme freigeschaltet!" : currentLang === "nl" ? "Thema ontgrendeld!" : currentLang === "ja" ? "テーマを解放しました！" : "Theme unlocked!");
             }
 
             // Bereits ausgerüstet → Ablegen und zurück zum Standard-Hintergrund
@@ -9861,11 +9900,11 @@ let truthCount = 0;
             const sec = Math.max(0, Math.round(Number(seconds) || 0));
             const mins = Math.round(sec / 60);
             if (mins < 60) {
-                return lang === "en" ? `${mins} min` : `${mins} Min.`;
+                return lang === "en" ? `${mins} min` : lang === "ja" ? `${mins}分` : `${mins} Min.`;
             }
             const hrs = sec / 3600;
-            const num = hrs >= 100 ? Math.round(hrs).toString() : hrs.toFixed(1).replace(".", lang === "en" ? "." : ",");
-            return lang === "de" ? `${num} Std.` : lang === "nl" ? `${num} uur` : `${num} hrs`;
+            const num = hrs >= 100 ? Math.round(hrs).toString() : hrs.toFixed(1).replace(".", (lang === "en" || lang === "ja") ? "." : ",");
+            return lang === "de" ? `${num} Std.` : lang === "nl" ? `${num} uur` : lang === "ja" ? `${num}時間` : `${num} hrs`;
         }
 
         let _lastAuthSplitState = { truthPct: null, totalTasks: null };
@@ -9887,6 +9926,8 @@ let truthCount = 0;
                 ? `Trend zur Vorwoche: ${arrow} (aktuell ${cur}, Vorwoche ${prev})`
                 : lang === "nl"
                 ? `Trend t.o.v. vorige week: ${arrow} (nu ${cur}, vorige week ${prev})`
+                : lang === "ja"
+                ? `先週比トレンド: ${arrow} (現在 ${cur}、先週 ${prev})`
                 : `Trend vs. last week: ${arrow} (now ${cur}, last week ${prev})`;
         }
 
@@ -9894,29 +9935,29 @@ let truthCount = 0;
             const ms = Number(tsMs);
             if (!Number.isFinite(ms) || ms <= 0) {
                 return {
-                    label: lang === "de" ? "🕒 Letzte Aktivität: –" : lang === "nl" ? "🕒 Laatste activiteit: –" : "🕒 Last activity: –",
-                    title: lang === "de" ? "Noch keine Aktivitätsdaten" : lang === "nl" ? "Nog geen activiteitsgegevens" : "No activity recorded yet"
+                    label: lang === "de" ? "🕒 Letzte Aktivität: –" : lang === "nl" ? "🕒 Laatste activiteit: –" : lang === "ja" ? "🕒 最終アクティブ: –" : "🕒 Last activity: –",
+                    title: lang === "de" ? "Noch keine Aktivitätsdaten" : lang === "nl" ? "Nog geen activiteitsgegevens" : lang === "ja" ? "まだアクティビティ記録がありません" : "No activity recorded yet"
                 };
             }
             const diffMin = Math.max(0, Math.floor((Date.now() - ms) / 60000));
             let relText = "";
             if (diffMin < 1) {
-                relText = lang === "de" ? "gerade eben" : lang === "nl" ? "zojuist" : "just now";
+                relText = lang === "de" ? "gerade eben" : lang === "nl" ? "zojuist" : lang === "ja" ? "たった今" : "just now";
             } else if (diffMin < 60) {
-                relText = lang === "de" ? `vor ${diffMin} Min.` : lang === "nl" ? `${diffMin} min geleden` : `${diffMin} min ago`;
+                relText = lang === "de" ? `vor ${diffMin} Min.` : lang === "nl" ? `${diffMin} min geleden` : lang === "ja" ? `${diffMin}分前` : `${diffMin} min ago`;
             } else {
                 const diffHours = Math.floor(diffMin / 60);
                 if (diffHours < 24) {
-                    relText = lang === "de" ? `vor ${diffHours} Std.` : lang === "nl" ? `${diffHours} uur geleden` : `${diffHours}h ago`;
+                    relText = lang === "de" ? `vor ${diffHours} Std.` : lang === "nl" ? `${diffHours} uur geleden` : lang === "ja" ? `${diffHours}時間前` : `${diffHours}h ago`;
                 } else {
                     const diffDays = Math.floor(diffHours / 24);
-                    relText = lang === "de" ? `vor ${diffDays} T.` : lang === "nl" ? `${diffDays} d geleden` : `${diffDays}d ago`;
+                    relText = lang === "de" ? `vor ${diffDays} T.` : lang === "nl" ? `${diffDays} d geleden` : lang === "ja" ? `${diffDays}日前` : `${diffDays}d ago`;
                 }
             }
             const exact = new Date(ms).toLocaleString(locale);
             return {
-                label: lang === "de" ? `🕒 Letzte Aktivität: ${relText}` : lang === "nl" ? `🕒 Laatste activiteit: ${relText}` : `🕒 Last activity: ${relText}`,
-                title: lang === "de" ? `Zuletzt aktiv am ${exact}` : lang === "nl" ? `Laatst actief op ${exact}` : `Last active at ${exact}`
+                label: lang === "de" ? `🕒 Letzte Aktivität: ${relText}` : lang === "nl" ? `🕒 Laatste activiteit: ${relText}` : lang === "ja" ? `🕒 最終アクティブ: ${relText}` : `🕒 Last activity: ${relText}`,
+                title: lang === "de" ? `Zuletzt aktiv am ${exact}` : lang === "nl" ? `Laatst actief op ${exact}` : lang === "ja" ? `最終アクティブ日時: ${exact}` : `Last active at ${exact}`
             };
         }
 
@@ -9933,35 +9974,39 @@ let truthCount = 0;
             const partyWildN = Number(m.party_wild) || 0;
             let valText = "";
             if (pop === "party") {
-                valText = lang === "de" ? "Partymodus" : lang === "nl" ? "Partymodus" : "Party Mode";
+                valText = lang === "de" ? "Partymodus" : lang === "nl" ? "Partymodus" : lang === "ja" ? "パーティーモード" : "Party Mode";
             } else if (pop === "party_wild") {
-                valText = lang === "de" ? "Party-Extrem 18+" : lang === "nl" ? "Party-Extrem 18+" : "Party Extreme 18+";
+                valText = lang === "de" ? "Party-Extrem 18+" : lang === "nl" ? "Party-Extrem 18+" : lang === "ja" ? "パーティー・エクストリーム 18+" : "Party Extreme 18+";
             } else if (pop === "kids") {
-                valText = lang === "de" ? "Kinder & Familie" : lang === "nl" ? "Kinderen & Familie" : "Kids & Family";
+                valText = lang === "de" ? "Kinder & Familie" : lang === "nl" ? "Kinderen & Familie" : lang === "ja" ? "キッズ＆ファミリー" : "Kids & Family";
             } else if (pop === "silvester_kids") {
-                valText = lang === "de" ? "Silvester Kids & Familie" : lang === "nl" ? "Oud & Nieuw Kids & Familie" : "New Year's Kids & Family";
+                valText = lang === "de" ? "Silvester Kids & Familie" : lang === "nl" ? "Oud & Nieuw Kids & Familie" : lang === "ja" ? "大晦日キッズ＆ファミリー" : "New Year's Kids & Family";
             } else if (pop === "silvester_adult") {
-                valText = lang === "de" ? "Silvester-Special 18+" : lang === "nl" ? "Oud & Nieuw-special 18+" : "New Year's Special 18+";
+                valText = lang === "de" ? "Silvester-Special 18+" : lang === "nl" ? "Oud & Nieuw-special 18+" : lang === "ja" ? "大晦日スペシャル 18+" : "New Year's Special 18+";
             } else if (pop === "halloween") {
-                valText = lang === "de" ? "Halloween-Special" : lang === "nl" ? "Halloween-special" : "Halloween Special";
+                valText = lang === "de" ? "Halloween-Special" : lang === "nl" ? "Halloween-special" : lang === "ja" ? "ハロウィンスペシャル" : "Halloween Special";
             } else if (pop === "valentine") {
-                valText = lang === "de" ? "Valentinstag-Special" : lang === "nl" ? "Valentijnsdag-special" : "Valentine's Special";
+                valText = lang === "de" ? "Valentinstag-Special" : lang === "nl" ? "Valentijnsdag-special" : lang === "ja" ? "バレンタインスペシャル" : "Valentine's Special";
             } else if (pop === "xmas_adult") {
-                valText = lang === "de" ? "Weihnachtsspecial 18+" : lang === "nl" ? "Kerstspecial 18+" : "Christmas Special 18+";
+                valText = lang === "de" ? "Weihnachtsspecial 18+" : lang === "nl" ? "Kerstspecial 18+" : lang === "ja" ? "クリスマススペシャル 18+" : "Christmas Special 18+";
             } else if (pop === "tie") {
-                valText = lang === "de" ? "Ausgeglichen" : lang === "nl" ? "Gelijk" : "Tied";
+                valText = lang === "de" ? "Ausgeglichen" : lang === "nl" ? "Gelijk" : lang === "ja" ? "同数" : "Tied";
             } else {
-                valText = lang === "de" ? "Noch offen" : lang === "nl" ? "Nog open" : "None yet";
+                valText = lang === "de" ? "Noch offen" : lang === "nl" ? "Nog open" : lang === "ja" ? "まだなし" : "None yet";
             }
             const label = lang === "de"
                 ? `🔥 Beliebtester Modus heute: ${valText}`
                 : lang === "nl"
                 ? `🔥 Populairste modus vandaag: ${valText}`
+                : lang === "ja"
+                ? `🔥 今日の人気モード: ${valText}`
                 : `🔥 Top mode today: ${valText}`;
             const title = lang === "de"
                 ? `Heutige Runden/Lobbys – Party: ${fmtNum(partyN)} · Party-Extrem 18+: ${fmtNum(partyWildN)} · Silvester 18+: ${fmtNum(silvAdultN)} · Silvester Kids: ${fmtNum(silvKidsN)} · Halloween: ${fmtNum(hallN)} · Valentinstag: ${fmtNum(valN)} · Weihnachtsspecial 18+: ${fmtNum(xmasAdultN)} · Kinder & Familie: ${fmtNum(kidsN)}`
                 : lang === "nl"
                 ? `Vandaag gespeeld – Party: ${fmtNum(partyN)} · Party-Extrem 18+: ${fmtNum(partyWildN)} · Oud & Nieuw 18+: ${fmtNum(silvAdultN)} · Oud & Nieuw Kids: ${fmtNum(silvKidsN)} · Halloween: ${fmtNum(hallN)} · Valentijnsdag: ${fmtNum(valN)} · Kerstspecial 18+: ${fmtNum(xmasAdultN)} · Kinderen & Familie: ${fmtNum(kidsN)}`
+                : lang === "ja"
+                ? `本日のラウンド/ロビー – パーティー: ${fmtNum(partyN)} · エクストリーム 18+: ${fmtNum(partyWildN)} · 大晦日 18+: ${fmtNum(silvAdultN)} · 大晦日キッズ: ${fmtNum(silvKidsN)} · ハロウィン: ${fmtNum(hallN)} · バレンタイン: ${fmtNum(valN)} · クリスマス 18+: ${fmtNum(xmasAdultN)} · キッズ＆ファミリー: ${fmtNum(kidsN)}`
                 : `Today's rounds/lobbies – Party: ${fmtNum(partyN)} · Party Extreme 18+: ${fmtNum(partyWildN)} · NYE 18+: ${fmtNum(silvAdultN)} · NYE Kids: ${fmtNum(silvKidsN)} · Halloween: ${fmtNum(hallN)} · Valentine's: ${fmtNum(valN)} · Christmas 18+: ${fmtNum(xmasAdultN)} · Kids & Family: ${fmtNum(kidsN)}`;
             return { label, title };
         }
@@ -9991,8 +10036,8 @@ let truthCount = 0;
             }
             _lastAuthLiveStatsData = merged;
 
-            const lang = currentLang === "de" || currentLang === "nl" ? currentLang : "en";
-            const locale = lang === "de" ? "de-DE" : lang === "nl" ? "nl-NL" : "en-US";
+            const lang = currentLang === "de" || currentLang === "nl" || currentLang === "ja" ? currentLang : "en";
+            const locale = lang === "de" ? "de-DE" : lang === "nl" ? "nl-NL" : lang === "ja" ? "ja-JP" : "en-US";
             const fmtNum = (n) => (Number(n) || 0).toLocaleString(locale);
             const hasFullData = Boolean(_lastAuthLiveStatsData && _lastAuthLiveStatsData.totals && typeof _lastAuthLiveStatsData.totalPlayers === "number");
 
@@ -10035,6 +10080,8 @@ let truthCount = 0;
                     ? `${fmtNum(onlineAccounts)} Online · ${fmtNum(activeLobbies)} Lobbys`
                     : lang === "nl"
                     ? `${fmtNum(onlineAccounts)} online · ${fmtNum(activeLobbies)} lobby’s`
+                    : lang === "ja"
+                    ? `${fmtNum(onlineAccounts)}人オンライン · ${fmtNum(activeLobbies)}ロビー`
                     : `${fmtNum(onlineAccounts)} online · ${fmtNum(activeLobbies)} lobbies`;
             }
 
@@ -10045,6 +10092,8 @@ let truthCount = 0;
                     ? `${fmtNum(activeGames)} aktive Spiele gerade`
                     : lang === "nl"
                     ? `${fmtNum(activeGames)} actieve spellen nu`
+                    : lang === "ja"
+                    ? `現在 ${fmtNum(activeGames)} ゲーム進行中`
                     : `${fmtNum(activeGames)} active games now`;
             }
 
@@ -10055,6 +10104,8 @@ let truthCount = 0;
                     ? `${fmtNum(truthCountTotal)} W · ${fmtNum(dareCountTotal)} P`
                     : lang === "nl"
                     ? `${fmtNum(truthCountTotal)} W · ${fmtNum(dareCountTotal)} O`
+                    : lang === "ja"
+                    ? `真実 ${fmtNum(truthCountTotal)} · 挑戦 ${fmtNum(dareCountTotal)}`
                     : `${fmtNum(truthCountTotal)} T · ${fmtNum(dareCountTotal)} D`;
             }
 
@@ -10064,7 +10115,7 @@ let truthCount = 0;
                 const activeTrend = trends.active7d || null;
                 const aDir = activeTrend ? (activeTrend.dir === "up" ? "up" : activeTrend.dir === "down" ? "down" : "flat") : "";
                 const aArrow = aDir === "up" ? "↑" : aDir === "down" ? "↓" : aDir === "flat" ? "→" : "";
-                const aTitle = lang === "de" ? "Aktive Spieler vs. Vorwoche" : lang === "nl" ? "Actieve spelers t.o.v. vorige week" : "Active players vs. last week";
+                const aTitle = lang === "de" ? "Aktive Spieler vs. Vorwoche" : lang === "nl" ? "Actieve spelers t.o.v. vorige week" : lang === "ja" ? "アクティブプレイヤー（先週比）" : "Active players vs. last week";
                 const aHtml = aArrow
                     ? ` <span class="auth-inline-trend auth-trend--${aDir}" title="${aTitle}">${aArrow}</span>`
                     : "";
@@ -10072,6 +10123,8 @@ let truthCount = 0;
                     ? `${fmtNum(active7d)} aktiv (7T)${aHtml} · ${playDurationText}`
                     : lang === "nl"
                     ? `${fmtNum(active7d)} actief (7d)${aHtml} · ${playDurationText}`
+                    : lang === "ja"
+                    ? `直近7日アクティブ ${fmtNum(active7d)}${aHtml} · ${playDurationText}`
                     : `${fmtNum(active7d)} active (7d)${aHtml} · ${playDurationText}`;
             }
 
@@ -10084,6 +10137,8 @@ let truthCount = 0;
                     ? `Verhältnis: ${truthPct}% Wahrheit vs. ${darePct}% Pflicht`
                     : lang === "nl"
                     ? `Verhouding: ${truthPct}% Waarheid vs. ${darePct}% Opdracht`
+                    : lang === "ja"
+                    ? `割合: 真実 ${truthPct}% / 挑戦 ${darePct}%`
                     : `Split: ${truthPct}% Truth vs. ${darePct}% Dare`;
             }
             if (splitChanged && elSplitBar) {
@@ -10100,6 +10155,8 @@ let truthCount = 0;
                     ? `${truthPct}% Wahrheit · ${darePct}% Pflicht · ${playDurationText} Spielzeit`
                     : lang === "nl"
                     ? `${truthPct}% Waarheid · ${darePct}% Opdracht · ${playDurationText} speeltijd`
+                    : lang === "ja"
+                    ? `真実 ${truthPct}% · 挑戦 ${darePct}% · 総プレイ ${playDurationText}`
                     : `${truthPct}% Truth · ${darePct}% Dare · ${playDurationText} played`;
             }
 
@@ -10222,6 +10279,8 @@ let truthCount = 0;
                     ? "Bitte eine echte E-Mail-Adresse eingeben (z. B. name@domain.de)."
                     : currentLang === "nl"
                     ? "Voer een geldig e-mailadres in (bijv. naam@domein.nl)."
+                    : currentLang === "ja"
+                    ? "有効なメールアドレスを入力してください（例: name@domain.com）。"
                     : "Please enter a real email address (e.g. name@domain.com).");
                 return;
             }
@@ -10232,7 +10291,7 @@ let truthCount = 0;
             const prevRegText = btnReg ? btnReg.innerText : null;
             if (btnReg) {
                 btnReg.disabled = true;
-                btnReg.innerText = currentLang === "de" ? "Registriere..." : currentLang === "nl" ? "Registreren..." : "Registering...";
+                btnReg.innerText = currentLang === "de" ? "Registriere..." : currentLang === "nl" ? "Registreren..." : currentLang === "ja" ? "登録中..." : "Registering...";
             }
             if (btnLog) btnLog.disabled = true;
 
@@ -10252,15 +10311,19 @@ let truthCount = 0;
                             ? "Ein Account mit dieser E-Mail existiert bereits."
                             : currentLang === "nl"
                             ? "Er bestaat al een account met dit e-mailadres."
+                            : currentLang === "ja"
+                            ? "このメールアドレスのアカウントは既に存在します。"
                             : "An account with this email already exists.");
                         const hint = currentLang === "de"
                             ? "\nBitte logge dich ein oder nutze „Passwort vergessen?“."
                             : currentLang === "nl"
                             ? "\nLog in of gebruik „Wachtwoord vergeten?“."
+                            : currentLang === "ja"
+                            ? "\nログインするか「パスワードをお忘れですか？」をご利用ください。"
                             : "\nPlease log in or use \"Forgot password?\".";
                         alert(baseErr + hint);
                     } else {
-                        alert(regData.error || (currentLang === "de" ? "Registrierung fehlgeschlagen." : currentLang === "nl" ? "Registratie mislukt." : "Registration failed."));
+                        alert(regData.error || (currentLang === "de" ? "Registrierung fehlgeschlagen." : currentLang === "nl" ? "Registratie mislukt." : currentLang === "ja" ? "登録に失敗しました。" : "Registration failed."));
                     }
                     return;
                 }
@@ -10282,6 +10345,8 @@ let truthCount = 0;
                             ? "Konto angelegt, aber die E-Mail mit dem Code konnte nicht gesendet werden. Bitte „Code erneut senden“ tippen oder später erneut versuchen."
                             : currentLang === "nl"
                             ? "Account aangemaakt, maar de verificatiemail kon niet worden verzonden. Tik op code opnieuw verzenden of probeer het later opnieuw."
+                            : currentLang === "ja"
+                            ? "アカウントは作成されましたが、確認コードのメールを送信できませんでした。「コードを再送」を押すか、後でもう一度お試しください。"
                             : "Account created, but the verification email could not be sent. Please tap resend code or try again later.");
                     }
                     showEmailVerifyModal(myEmail);
@@ -10312,7 +10377,7 @@ let truthCount = 0;
                 listenForFriendRequests();
             } catch (e) {
                 console.error("Registrierungsfehler:", e);
-                alert((currentLang === "de" ? "Fehler bei der Registrierung: " : currentLang === "nl" ? "Registratiefout: " : "Registration error: ") + e.message);
+                alert((currentLang === "de" ? "Fehler bei der Registrierung: " : currentLang === "nl" ? "Registratiefout: " : currentLang === "ja" ? "登録エラー: " : "Registration error: ") + e.message);
             } finally {
                 _registerInFlight = false;
                 if (btnReg) {
@@ -10326,7 +10391,7 @@ let truthCount = 0;
         window.registerUser = registerUser;
 
         function showEmailVerifyModal(email) {
-            const lang = currentLang === "de" || currentLang === "nl" ? currentLang : "en";
+            const lang = currentLang === "de" || currentLang === "nl" || currentLang === "ja" ? currentLang : "en";
             const copy = {
                 de: {
                     title: "E-Mail bestätigen",
@@ -10349,6 +10414,17 @@ let truthCount = 0;
                     invalidCode: "Ongeldige code.",
                     verifiedOk: "E-mail bevestigd – welkom!",
                     resentOk: "Er is een nieuwe code naar je e-mail gestuurd."
+                },
+                ja: {
+                    title: "メール確認",
+                    hint: (safe) => `<strong>${safe}</strong> に6桁の確認コードを送信しました。受信トレイ（迷惑メールフォルダ含む）をご確認ください。`,
+                    confirm: "確認する",
+                    resend: "コードを再送信",
+                    cancel: "キャンセル / メール変更",
+                    invalidLen: "6桁のコードを入力してください。",
+                    invalidCode: "無効なコードです。",
+                    verifiedOk: "メールが確認されました。ようこそ！",
+                    resentOk: "新しい確認コードをメールに送信しました。"
                 },
                 en: {
                     title: "Confirm email",
@@ -10795,7 +10871,7 @@ let truthCount = 0;
             const closeBtn = document.getElementById("advent-close-btn");
             if (eyebrow) eyebrow.textContent = "🎄 " + (t[idx] || t[0]);
             if (title) {
-                title.textContent = lang === "nl" ? "Zalige Advent!" : lang === "en" ? "Happy Advent!" : "Frohen Advent!";
+                title.textContent = lang === "nl" ? "Zalige Advent!" : lang === "en" ? "Happy Advent!" : lang === "ja" ? "ハッピーアドベント！" : "Frohen Advent!";
             }
             if (quote) quote.textContent = sayings[idx] || sayings[0];
             if (reward) {
@@ -10803,14 +10879,16 @@ let truthCount = 0;
                     ? `+${xpReward} XP & +${coinReward} Munten als klein cadeautje ❤️`
                     : lang === "en"
                     ? `+${xpReward} XP & +${coinReward} Coins as a little gift ❤️`
+                    : lang === "ja"
+                    ? `ささやかなギフトとして +${xpReward} XP & +${coinReward} コイン ❤️`
                     : `+${xpReward} XP & +${coinReward} Coins als kleines Geschenk ❤️`;
             }
             if (btn) {
                 btn.disabled = false;
-                btn.textContent = lang === "nl" ? "Cadeau aannemen 🎁" : lang === "en" ? "Accept gift 🎁" : "Geschenk annehmen 🎁";
+                btn.textContent = lang === "nl" ? "Cadeau aannemen 🎁" : lang === "en" ? "Accept gift 🎁" : lang === "ja" ? "ギフトを受け取る 🎁" : "Geschenk annehmen 🎁";
             }
             if (closeBtn) {
-                closeBtn.textContent = lang === "nl" ? "Later" : lang === "en" ? "Later" : "Später";
+                closeBtn.textContent = lang === "nl" ? "Later" : lang === "en" ? "Later" : lang === "ja" ? "あとで" : "Später";
             }
             modal.classList.remove("hidden");
         }
@@ -10846,11 +10924,13 @@ let truthCount = 0;
                     const lang = (typeof currentLang !== "undefined" && currentLang) || "de";
                     const xpG = Number(data.xpGain) || 20;
                     const coinG = Number(data.coinGain) || 15;
-                    const titleTxt = lang === "nl" ? "Zalige Advent!" : lang === "en" ? "Happy Advent!" : "Frohen Advent!";
+                    const titleTxt = lang === "nl" ? "Zalige Advent!" : lang === "en" ? "Happy Advent!" : lang === "ja" ? "ハッピーアドベント！" : "Frohen Advent!";
                     const msg = lang === "nl"
                         ? `🎄 +${xpG} XP & +${coinG} Munten! Zalige Advent! ❤️`
                         : lang === "en"
                         ? `🎄 +${xpG} XP & +${coinG} Coins! Happy Advent! ❤️`
+                        : lang === "ja"
+                        ? `🎄 +${xpG} XP & +${coinG} コイン！ハッピーアドベント！❤️`
                         : `🎄 +${xpG} XP & +${coinG} Coins! Frohen Advent! ❤️`;
                     try {
                         if (typeof showAppToast === "function") showAppToast(titleTxt, msg, null, "", "🎄");
@@ -10863,8 +10943,8 @@ let truthCount = 0;
                 } else {
                     if (btn) btn.disabled = false;
                     const lang = (typeof currentLang !== "undefined" && currentLang) || "de";
-                    const errTitle = lang === "nl" ? "Fout" : lang === "en" ? "Error" : "Fehler";
-                    const errBody = data.error || (lang === "nl" ? "Kon cadeau niet ophalen." : lang === "en" ? "Could not claim gift." : "Geschenk konnte nicht abgeholt werden.");
+                    const errTitle = lang === "nl" ? "Fout" : lang === "en" ? "Error" : lang === "ja" ? "エラー" : "Fehler";
+                    const errBody = data.error || (lang === "nl" ? "Kon cadeau niet ophalen." : lang === "en" ? "Could not claim gift." : lang === "ja" ? "ギフトを受け取れませんでした。" : "Geschenk konnte nicht abgeholt werden.");
                     try {
                         if (typeof showAppToast === "function") showAppToast(errTitle, errBody, null, "", "⚠️");
                         else if (typeof showToast === "function") showToast(errBody);
@@ -10911,6 +10991,8 @@ let truthCount = 0;
                     ? `🎄 ALLEEN VANDAAG · 24-12-${hbYear}`
                     : currentLang === "en"
                     ? `🎄 TODAY ONLY · 24 DEC ${hbYear}`
+                    : currentLang === "ja"
+                    ? `🎄 本日限定 · ${hbYear}年12月24日`
                     : `🎄 NUR HEUTE · 24.12.${hbYear}`;
             }
             if (title && t.heiligabendTitle) title.textContent = t.heiligabendTitle;
@@ -10920,6 +11002,8 @@ let truthCount = 0;
                     ? `Exclusieve badge: Kerstavond ${hbYear}`
                     : currentLang === "en"
                     ? `Exclusive Badge: Christmas Eve ${hbYear}`
+                    : currentLang === "ja"
+                    ? `限定バッジ：クリスマスイブ ${hbYear}`
                     : `Exklusives Badge: Heiligabend ${hbYear}`;
             }
             if (bonusHint && t.heiligabendBonusHint) bonusHint.textContent = t.heiligabendBonusHint;
@@ -11046,8 +11130,8 @@ let truthCount = 0;
                 } else {
                     if (btn) btn.disabled = false;
                     const lang = (typeof currentLang !== "undefined" && currentLang) || "de";
-                    const errTitle = lang === "nl" ? "Fout" : lang === "en" ? "Error" : "Fehler";
-                    const errBody = data.error || (lang === "nl" ? "Kon cadeau niet ophalen." : lang === "en" ? "Could not claim gift." : "Geschenk konnte nicht abgeholt werden.");
+                    const errTitle = lang === "nl" ? "Fout" : lang === "ja" ? "エラー" : lang === "en" ? "Error" : "Fehler";
+                    const errBody = data.error || (lang === "nl" ? "Kon cadeau niet ophalen." : lang === "ja" ? "プレゼントを受け取れませんでした。" : lang === "en" ? "Could not claim gift." : "Geschenk konnte nicht abgeholt werden.");
                     try {
                         if (typeof showAppToast === "function") showAppToast(errTitle, errBody, null, "", "⚠️");
                         else if (typeof showToast === "function") showToast(errBody);
@@ -11070,6 +11154,7 @@ let truthCount = 0;
             const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || "").trim());
             if (!m) return String(isoDate || "—");
             if (currentLang === "en") return `${m[2]}/${m[3]}/${m[1]}`;
+            if (currentLang === "ja") return `${m[1]}/${m[2]}/${m[3]}`;
             return `${m[3]}.${m[2]}.${m[1]}`;
         }
 
@@ -11105,7 +11190,7 @@ let truthCount = 0;
             const badgeLbl = document.getElementById("birthday-badge-label");
             if (badgeLbl) {
                 const yr = (_birthdayStatusCache && _birthdayStatusCache.year) || getBerlinDateKey().slice(0, 4);
-                const localizedBadge = currentLang === "nl" ? `Verjaardag ${yr}` : currentLang === "en" ? `Birthday ${yr}` : `Geburtstag ${yr}`;
+                const localizedBadge = currentLang === "nl" ? `Verjaardag ${yr}` : currentLang === "ja" ? `誕生日 ${yr}` : currentLang === "en" ? `Birthday ${yr}` : `Geburtstag ${yr}`;
                 badgeLbl.innerText = `${t.birthdayBadgePrefix || "Exklusives Badge:"} 🎂 ${localizedBadge}`;
             }
             const dateInp = document.getElementById("profile-birthday-input");
@@ -11331,6 +11416,8 @@ let truthCount = 0;
                     ? "Bitte E-Mail oder Benutzername und Passwort eingeben!"
                     : currentLang === "nl"
                     ? "Vul e-mailadres of gebruikersnaam en wachtwoord in!"
+                    : currentLang === "ja"
+                    ? "メールアドレス（またはユーザー名）とパスワードを入力してください！"
                     : "Please enter email or username and password!");
                 return;
             }
@@ -11341,7 +11428,7 @@ let truthCount = 0;
             const prevLogText = btnLog ? btnLog.innerText : null;
             if (btnLog) {
                 btnLog.disabled = true;
-                btnLog.innerText = currentLang === "de" ? "Logge ein..." : currentLang === "nl" ? "Inloggen..." : "Logging in...";
+                btnLog.innerText = currentLang === "de" ? "Logge ein..." : currentLang === "nl" ? "Inloggen..." : currentLang === "ja" ? "ログイン中..." : "Logging in...";
             }
             if (btnReg) btnReg.disabled = true;
 
@@ -12062,7 +12149,7 @@ let truthCount = 0;
         window.setGameRatingStars = setGameRatingStars;
 
         function getRateQuestionsConfig() {
-            const lang = currentLang === "en" ? "en" : (currentLang === "nl" ? "nl" : "de");
+            const lang = currentLang === "en" ? "en" : currentLang === "nl" ? "nl" : currentLang === "ja" ? "ja" : "de";
             const cfg = {
                 de: {
                     hint: "Kurze Fragen (optional):",
@@ -12183,6 +12270,46 @@ let truthCount = 0;
                     wishlistPh: "bijv. nieuwe modi, opdrachten, thema’s …",
                     noteLabel: "Optionele opmerking",
                     notePh: "Wat vind je leuk / wat ontbreekt?"
+                },
+                ja: {
+                    hint: "簡単なアンケート（任意）：",
+                    favModeLabel: "一番楽しいモードはどれですか？",
+                    favModeOpts: [
+                        ["", "— 未選択 —"],
+                        ["party", "🎉 パーティーモード"],
+                        ["kids", "🧸 キッズ＆ファミリーモード"],
+                        ["elimination", "🏆 サバイバルモード"],
+                        ["wheel", "🎡 ルーレット"],
+                        ["online", "🌐 オンラインロビー / マルチプレイ"],
+                        ["offline", "📱 ローカル（パス＆プレイ）"]
+                    ],
+                    tasksLabel: "真実と挑戦のお題はどうですか？",
+                    tasksOpts: [
+                        ["", "— 未選択 —"],
+                        ["great", "🔥 バラエティ豊かで最高"],
+                        ["good", "👍 良い"],
+                        ["ok", "👌 まあまあ"],
+                        ["more", "➕ もっと増やしてほしい"]
+                    ],
+                    designLabel: "デザインや使いやすさはどうですか？",
+                    designOpts: [
+                        ["", "— 未選択 —"],
+                        ["top", "✨ とても見やすい"],
+                        ["good", "👍 良くて分かりやすい"],
+                        ["ok", "👌 普通"],
+                        ["confusing", "🤔 少し分かりにくい"]
+                    ],
+                    recommendLabel: "友達にこのゲームをおすすめしますか？",
+                    recommendOpts: [
+                        ["", "— 未選択 —"],
+                        ["yes", "💯 ぜひおすすめしたい！"],
+                        ["probably", "🙂 たぶんおすすめする"],
+                        ["no", "🙃 たぶんしない"]
+                    ],
+                    wishlistLabel: "次のアップデートで欲しい機能は？",
+                    wishlistPh: "例：新モード、お題、テーマ …",
+                    noteLabel: "コメント（任意）",
+                    notePh: "気に入った点・改善してほしい点"
                 }
             };
             return cfg[lang];
@@ -12355,7 +12482,7 @@ let truthCount = 0;
             const snippet = String(item.text || "").trim().slice(0, 75);
             const prefix = t.fbNotifBody || "Wir kümmern uns jetzt um dein Feedback:";
             const body = snippet ? `${prefix} „${snippet}“` : prefix;
-            const actionLabel = currentLang === "nl" ? "Bekijken" : currentLang === "en" ? "View" : "Ansehen";
+            const actionLabel = currentLang === "nl" ? "Bekijken" : currentLang === "ja" ? "見る" : currentLang === "en" ? "View" : "Ansehen";
 
             showAppToast(title, body, () => openFeedbackModal(), actionLabel, "🛠️");
             if (isAppOutsideForeground() && typeof showAppNotification === "function") {
@@ -12416,7 +12543,7 @@ let truthCount = 0;
                         ? (t.fbOptBug || "🐛 Bug")
                         : (t.fbOptImp || "💡 Idee");
                     const dateStr = fb.statusUpdatedAt || fb.createdAt
-                        ? new Date(fb.statusUpdatedAt || fb.createdAt).toLocaleString(currentLang === "en" ? "en-GB" : currentLang === "nl" ? "nl-NL" : "de-DE")
+                        ? new Date(fb.statusUpdatedAt || fb.createdAt).toLocaleString(currentLang === "en" ? "en-GB" : currentLang === "nl" ? "nl-NL" : currentLang === "ja" ? "ja-JP" : "de-DE")
                         : "";
                     return `<div class="my-feedback-item ${status === "in_progress" ? "is-in-progress" : ""}">
                         <div class="my-feedback-top">
@@ -15869,7 +15996,7 @@ function isAdminOrMasterForApplyPreview() {
                 "4. Wie würdest du mit einem toxischen Spieler oder Regelverstoß umgehen?",
                 "5. Programmierkenntnisse & Technik (z. B. JS, HTML/CSS, Node.js, SQL, Python, Git – oder „noch keine“):",
                 "6. Was hast du schon programmiert oder wie könntest du WOP technisch/inhaltlich helfen?",
-                "7. Über dich (Sprachen wie DE/EN/NL, persönliche Stärken, Geduld & Teamfähigkeit):",
+                "7. Über dich (Sprachen wie DE/EN/NL/JA, persönliche Stärken, Geduld & Teamfähigkeit):",
                 "8. Verfügbarkeit (Stunden/Woche, typische Uhrzeiten & optional Discord-Name)?"
             ];
             const questions = [];
@@ -17290,7 +17417,7 @@ function openAdminApplyModal() {
                         <div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere;"><b>${accessory} ${safeDisplayName}</b><br>${statusHtml}</div>
                         <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:100%;">
                             ${spectateBtnHtml}
-                            <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-soc-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                            <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-soc-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : currentLang === "ja" ? "💬 メッセージ" : "💬 Message"}</button>
                             <button type="button" class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-soc-act="report" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${escapeHtml((translations[currentLang]||{}).reportBtn || "🚩")}</button>
                             <button type="button" class="btn-blue" style="padding:4px 6px;font-size:10px;margin:0;width:auto;" data-soc-act="friend" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">👥</button>
                             ${inviteBtn}
@@ -17299,10 +17426,10 @@ function openAdminApplyModal() {
                 });
                 container.innerHTML = found
                     ? html
-                    : `<span style="font-size:12px;color:#888;">${currentLang === "de" ? "Keine anderen Spieler gerade online." : "No other players online right now."}</span>`;
+                    : `<span style="font-size:12px;color:#888;">${currentLang === "de" ? "Keine anderen Spieler gerade online." : currentLang === "nl" ? "Momenteel geen andere spelers online." : currentLang === "ja" ? "他にオンラインのプレイヤーはいません。" : "No other players online right now."}</span>`;
             } catch (e) {
                 console.error(e);
-                container.innerHTML = currentLang === "de" ? "Fehler beim Laden der Spieler." : currentLang === "nl" ? "Fout bij het laden van spelers." : "Error loading players.";
+                container.innerHTML = currentLang === "de" ? "Fehler beim Laden der Spieler." : currentLang === "nl" ? "Fout bij het laden van spelers." : currentLang === "ja" ? "プレイヤーの読み込みに失敗しました。" : "Error loading players.";
             }
         }
 
@@ -17390,7 +17517,7 @@ function openAdminApplyModal() {
                             ${statusHtml}
                         </div>
                         <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:100%;">
-                            <button type="button" class="btn-blue" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" data-fr-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                            <button type="button" class="btn-blue" style="padding:3px 6px;font-size:10px;width:auto;margin:0;" data-fr-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : currentLang === "ja" ? "💬 メッセージ" : "💬 Message"}</button>
                             <button type="button" class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-fr-act="report" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${escapeHtml((translations[currentLang]||{}).reportBtn || "🚩")}</button>
                             ${spectateBtn}
                             ${inviteBtn}
@@ -17398,9 +17525,9 @@ function openAdminApplyModal() {
                         </div>
                     </div>`;
                 }
-                container.innerHTML = html || `<span style="font-size:12px;color:#888;">${currentLang === "de" ? "Keine Freunde gefunden." : "No friends found."}</span>`;
+                container.innerHTML = html || `<span style="font-size:12px;color:#888;">${currentLang === "de" ? "Keine Freunde gefunden." : currentLang === "nl" ? "Geen vrienden gevonden." : currentLang === "ja" ? "フレンドが見つかりません。" : "No friends found."}</span>`;
             } catch (e) {
-                container.innerHTML = currentLang === "de" ? "Fehler beim Laden." : "Error loading.";
+                container.innerHTML = currentLang === "de" ? "Fehler beim Laden." : currentLang === "nl" ? "Fout bij laden." : currentLang === "ja" ? "読み込みエラー。" : "Error loading.";
             }
         }
 
@@ -17421,7 +17548,7 @@ function openAdminApplyModal() {
                 });
             }
             if (!myFriendRequests.length) {
-                container.innerHTML = `<span style="font-size:12px;color:#888;">${currentLang === "de" ? "Keine offenen Anfragen." : "No pending requests."}</span>`;
+                container.innerHTML = `<span style="font-size:12px;color:#888;">${currentLang === "de" ? "Keine offenen Anfragen." : currentLang === "nl" ? "Geen openstaande verzoeken." : currentLang === "ja" ? "未処理の申請はありません。" : "No pending requests."}</span>`;
                 return;
             }
             let html = "";
@@ -17447,7 +17574,7 @@ function openAdminApplyModal() {
                 alert(msg("msgNeedEmailName", "Bitte E-Mail oder Namen eingeben.", "Please enter email or name."));
                 return;
             }
-            results.innerHTML = currentLang === "de" ? "Suche..." : "Searching...";
+            results.innerHTML = currentLang === "de" ? "Suche..." : currentLang === "nl" ? "Zoeken..." : currentLang === "ja" ? "検索中..." : "Searching...";
             if (!results.__wopSearchBound) {
                 results.__wopSearchBound = true;
                 results.addEventListener("click", (ev) => {
@@ -17478,11 +17605,11 @@ function openAdminApplyModal() {
                         html += `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
                             <div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere;"><b>${escapeHtml(displayName)}</b><br><span style="font-size:10px;color:#888;">${escapeHtml(maskEmail(email))}</span></div>
                             <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:100%;">
-                                <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" data-fs-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                                <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" data-fs-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : currentLang === "ja" ? "💬 メッセージ" : "💬 Message"}</button>
                                 <button type="button" class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-fs-act="report" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${escapeHtml((translations[currentLang]||{}).reportBtn || "🚩")}</button>
                                 ${alreadyFriend
-                                    ? `<span style="color:#28a745;font-size:11px;align-self:center;">${currentLang === "de" ? "✓ Freund" : "✓ Friend"}</span>`
-                                    : `<button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" data-fs-act="request" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "Anfrage" : "Request"}</button>`}
+                                    ? `<span style="color:#28a745;font-size:11px;align-self:center;">${currentLang === "de" ? "✓ Freund" : currentLang === "nl" ? "✓ Vriend" : currentLang === "ja" ? "✓ フレンド" : "✓ Friend"}</span>`
+                                    : `<button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" data-fs-act="request" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "Anfrage" : currentLang === "nl" ? "Verzoek" : currentLang === "ja" ? "申請" : "Request"}</button>`}
                             </div>
                         </div>`;
                     }
@@ -17504,19 +17631,19 @@ function openAdminApplyModal() {
                             html += `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.05);padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px;gap:6px;">
                                 <div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere;"><b>${escapeHtml(displayName)}</b><br><span style="font-size:10px;color:#888;">${escapeHtml(maskEmail(email))}</span></div>
                                 <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:100%;">
-                                    <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" data-fs-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : "💬 Message"}</button>
+                                    <button type="button" class="btn-blue" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" data-fs-act="dm" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "💬 Nachricht" : currentLang === "nl" ? "💬 Bericht" : currentLang === "ja" ? "💬 メッセージ" : "💬 Message"}</button>
                                     <button type="button" class="btn-danger" style="padding:4px 8px;font-size:11px;margin:0;width:auto;" data-fs-act="report" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${escapeHtml((translations[currentLang]||{}).reportBtn || "🚩")}</button>
                                     ${alreadyFriend
-                                        ? `<span style="color:#28a745;font-size:11px;align-self:center;">${currentLang === "de" ? "✓ Freund" : "✓ Friend"}</span>`
-                                        : `<button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" data-fs-act="request" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "Anfrage" : "Request"}</button>`}
+                                        ? `<span style="color:#28a745;font-size:11px;align-self:center;">${currentLang === "de" ? "✓ Freund" : currentLang === "nl" ? "✓ Vriend" : currentLang === "ja" ? "✓ フレンド" : "✓ Friend"}</span>`
+                                        : `<button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;width:auto;margin:0;" data-fs-act="request" data-email="${safeEmailAttr}" data-name="${safeNameAttr}">${currentLang === "de" ? "Anfrage" : currentLang === "nl" ? "Verzoek" : currentLang === "ja" ? "申請" : "Request"}</button>`}
                                 </div>
                             </div>`;
                         }
                     });
                 }
-                results.innerHTML = found ? html : `<span style="font-size:12px;color:#888;">${currentLang === "de" ? "Niemand gefunden." : "Nobody found."}</span>`;
+                results.innerHTML = found ? html : `<span style="font-size:12px;color:#888;">${currentLang === "de" ? "Niemand gefunden." : currentLang === "nl" ? "Niemand gevonden." : currentLang === "ja" ? "見つかりませんでした。" : "Nobody found."}</span>`;
             } catch (e) {
-                results.innerHTML = currentLang === "de" ? "Fehler bei der Suche." : "Error searching.";
+                results.innerHTML = currentLang === "de" ? "Fehler bei der Suche." : currentLang === "nl" ? "Fout bij zoeken." : currentLang === "ja" ? "検索エラーが発生しました。" : "Error searching.";
             }
         }
 
@@ -17553,7 +17680,7 @@ function openAdminApplyModal() {
                     toEmail: toEmail,
                     timestamp: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                alert(currentLang === "de" ? `Freundschaftsanfrage an ${targetName} gesendet! 👥` : `Friend request sent to ${targetName}! 👥`);
+                alert(currentLang === "de" ? `Freundschaftsanfrage an ${targetName} gesendet! 👥` : currentLang === "nl" ? `Vriendschapsverzoek verzonden naar ${targetName}! 👥` : currentLang === "ja" ? `${targetName} にフレンド申請を送信しました！👥` : `Friend request sent to ${targetName}! 👥`);
             } catch (e) {
                 console.error(e);
                 alert(msg("msgErrorSend", "Senden fehlgeschlagen.", "Could not send."));
@@ -17587,10 +17714,10 @@ function openAdminApplyModal() {
                 updateFriendRequestBadge();
                 renderFriendRequests();
                 renderFriendsList();
-                alert(currentLang === "de" ? `Du bist jetzt mit ${fromName || "Spieler"} befreundet! 🎉` : `You are now friends with ${fromName || "player"}! 🎉`);
+                alert(currentLang === "de" ? `Du bist jetzt mit ${fromName || "Spieler"} befreundet! 🎉` : currentLang === "nl" ? `Je bent nu bevriend met ${fromName || "speler"}! 🎉` : currentLang === "ja" ? `${fromName || "プレイヤー"} とフレンドになりました！🎉` : `You are now friends with ${fromName || "player"}! 🎉`);
             } catch (e) {
                 console.error(e);
-                alert(currentLang === "de" ? "Fehler beim Annehmen." : "Error accepting request.");
+                alert(currentLang === "de" ? "Fehler beim Annehmen." : currentLang === "nl" ? "Fout bij accepteren." : currentLang === "ja" ? "承認中にエラーが発生しました。" : "Error accepting request.");
             }
         }
 
@@ -17606,7 +17733,7 @@ function openAdminApplyModal() {
         }
 
         async function removeFriend(friendEmail) {
-            if (!await customConfirm(currentLang === "de" ? "Freund wirklich entfernen?" : "Really remove this friend?")) return;
+            if (!await customConfirm(currentLang === "de" ? "Freund wirklich entfernen?" : currentLang === "nl" ? "Vriend echt verwijderen?" : currentLang === "ja" ? "本当にこのフレンドを削除しますか？" : "Really remove this friend?")) return;
             const email = String(friendEmail || "").trim().toLowerCase();
             if (!email) return;
             try {
@@ -17747,7 +17874,7 @@ function openAdminApplyModal() {
             if (localStorage.getItem(KIDS_TRANSLATE_KEY) === "0") kidsTranslateEnabled = false;
             if (localStorage.getItem(KIDS_AUTOTTS_KEY) === "1") kidsAutoTtsEnabled = true;
             const savedVoiceLang = String(localStorage.getItem(KIDS_VOICE_LANG_KEY) || "").trim().toLowerCase();
-            if (savedVoiceLang === "de" || savedVoiceLang === "en" || savedVoiceLang === "nl") {
+            if (savedVoiceLang === "de" || savedVoiceLang === "en" || savedVoiceLang === "nl" || savedVoiceLang === "ja") {
                 kidsVoiceLang = savedVoiceLang;
             }
         } catch (_) {}
@@ -17772,6 +17899,7 @@ function openAdminApplyModal() {
 
         function toBcp47VoiceLang(langCode) {
             const clean = String(langCode || "de").trim().toLowerCase().slice(0, 2);
+            if (clean === "ja") return "ja-JP";
             if (clean === "nl") return "nl-NL";
             if (clean === "en") return "en-US";
             return "de-DE";
@@ -17779,7 +17907,7 @@ function openAdminApplyModal() {
 
         function onKidsVoiceLangChange(val) {
             const clean = String(val || "").trim().toLowerCase();
-            if (clean === "de" || clean === "en" || clean === "nl") {
+            if (clean === "de" || clean === "en" || clean === "nl" || clean === "ja") {
                 kidsVoiceLang = clean;
                 try { localStorage.setItem(KIDS_VOICE_LANG_KEY, clean); } catch (_) {}
             }
@@ -17845,7 +17973,7 @@ function openAdminApplyModal() {
             }
             const voiceLangSel = document.getElementById("kids-voice-lang-select");
             if (voiceLangSel) {
-                const effectiveVoiceLang = kidsVoiceLang || (currentLang === "nl" || currentLang === "en" ? currentLang : "de");
+                const effectiveVoiceLang = kidsVoiceLang || (currentLang === "nl" || currentLang === "en" || currentLang === "ja" ? currentLang : "de");
                 if (voiceLangSel.value !== effectiveVoiceLang) voiceLangSel.value = effectiveVoiceLang;
             }
 
@@ -17883,7 +18011,7 @@ function openAdminApplyModal() {
                 } else if (_kidsVoiceProcessing) {
                     banner.classList.remove("hidden");
                     banner.classList.add("processing");
-                    banner.innerText = t.kidsVoiceBannerProc || "⏳ Text wird in DE / EN / NL übersetzt…";
+                    banner.innerText = t.kidsVoiceBannerProc || "⏳ Text wird in DE / EN / NL / JA übersetzt…";
                 } else {
                     banner.classList.remove("hidden");
                     banner.classList.remove("processing");
@@ -17957,11 +18085,13 @@ function openAdminApplyModal() {
             if (!currentP || !currentTaskText) return;
             const tp = getUserDisplayName(currentP, "Spieler");
             const displayTask = resolveKidsLocalizedText(currentTaskTranslations, currentTaskText);
-            const rolePrefix = isSpectator ? (currentLang === 'de' ? "[Zuschauer] " : currentLang === 'nl' ? "[Toeschouwer] " : "[Spectator] ") : "";
+            const rolePrefix = isSpectator ? (currentLang === 'de' ? "[Zuschauer] " : currentLang === 'nl' ? "[Toeschouwer] " : currentLang === 'ja' ? "[観戦者] " : "[Spectator] ") : "";
             waitInfo.innerText = currentLang === 'de'
                 ? `${rolePrefix}${tp} führt aus: „${displayTask}“`
                 : currentLang === 'nl'
                 ? `${rolePrefix}${tp} voert uit: „${displayTask}“`
+                : currentLang === 'ja'
+                ? `${rolePrefix}${tp} のお題:「${displayTask}」`
                 : `${rolePrefix}${tp}'s task: "${displayTask}"`;
             updateKidsWaitingDisplayBar();
         }
@@ -18044,9 +18174,11 @@ function openAdminApplyModal() {
                 ? "Vertaling is momenteel niet beschikbaar."
                 : currentLang === "en"
                 ? "Translation is currently unavailable."
+                : currentLang === "ja"
+                ? "現在、翻訳を利用できません。"
                 : "Übersetzung ist gerade nicht verfügbar.";
             const msgText = String(message || fallbackMsg);
-            const titleText = currentLang === "nl" ? "🌐 Vertaler" : currentLang === "en" ? "🌐 Translator" : "🌐 Übersetzer";
+            const titleText = currentLang === "nl" ? "🌐 Vertaler" : currentLang === "en" ? "🌐 Translator" : currentLang === "ja" ? "🌐 翻訳" : "🌐 Übersetzer";
             if (window.sileo && typeof window.sileo.error === "function") {
                 try {
                     window.sileo.error({ title: titleText, description: msgText });
@@ -18209,7 +18341,7 @@ function openAdminApplyModal() {
             }
 
             try {
-                const selectedSourceLang = kidsVoiceLang || (currentLang === "nl" || currentLang === "en" ? currentLang : "de");
+                const selectedSourceLang = kidsVoiceLang || (currentLang === "nl" || currentLang === "en" || currentLang === "ja" ? currentLang : "de");
                 const recognition = new SpeechRec();
                 recognition.lang = toBcp47VoiceLang(selectedSourceLang);
                 recognition.interimResults = false;
@@ -18572,13 +18704,13 @@ function openAdminApplyModal() {
             const kidsChoiceWrap = document.getElementById("wop-choice-kids-buttons");
             if (kidsChoiceWrap) kidsChoiceWrap.classList.remove("hidden");
             const kidsTruthTitle = document.getElementById("ui-kids-truth-title");
-            if (kidsTruthTitle) kidsTruthTitle.innerText = currentLang === "de" ? "Wahrheit" : currentLang === "nl" ? "Waarheid" : "Truth";
+            if (kidsTruthTitle) kidsTruthTitle.innerText = currentLang === "de" ? "Wahrheit" : currentLang === "nl" ? "Waarheid" : currentLang === "ja" ? "真実" : "Truth";
             const kidsTruthSub = document.getElementById("ui-kids-truth-sub");
-            if (kidsTruthSub) kidsTruthSub.innerText = currentLang === "nl" ? "+XP / +4 Munten" : "+XP / +4 Coins";
+            if (kidsTruthSub) kidsTruthSub.innerText = currentLang === "nl" ? "+XP / +4 Munten" : currentLang === "ja" ? "+XP / +4 コイン" : "+XP / +4 Coins";
             const kidsDareTitle = document.getElementById("ui-kids-dare-title");
-            if (kidsDareTitle) kidsDareTitle.innerText = currentLang === "de" ? "Pflicht" : currentLang === "nl" ? "Opdracht" : "Dare";
+            if (kidsDareTitle) kidsDareTitle.innerText = currentLang === "de" ? "Pflicht" : currentLang === "nl" ? "Opdracht" : currentLang === "ja" ? "挑戦" : "Dare";
             const kidsDareSub = document.getElementById("ui-kids-dare-sub");
-            if (kidsDareSub) kidsDareSub.innerText = currentLang === "nl" ? "+XP / +8 Munten" : "+XP / +8 Coins";
+            if (kidsDareSub) kidsDareSub.innerText = currentLang === "nl" ? "+XP / +8 Munten" : currentLang === "ja" ? "+XP / +8 コイン" : "+XP / +8 Coins";
 
             const rowHorny = document.getElementById("status-row-horny");
             if (rowHorny) rowHorny.classList.toggle("hidden", kids);
@@ -18605,48 +18737,64 @@ function openAdminApplyModal() {
                     ? "Wahrheit oder Pflicht – Silvester-Special Kids & Familie 🎆🧸"
                     : currentLang === "nl"
                     ? "Waarheid of Opdracht – Oud & Nieuw Kids & Familie 🎆🧸"
+                    : currentLang === "ja"
+                    ? "真実か挑戦か – 大晦日キッズ＆ファミリー 🎆🧸"
                     : "Truth or Dare – New Year's Special Kids & Family 🎆🧸";
             } else if (kids) {
                 document.title = currentLang === "de"
                     ? "Wahrheit oder Pflicht – Kinder & Familie"
                     : currentLang === "nl"
                     ? "Waarheid of Opdracht – Kinderen & Familie"
+                    : currentLang === "ja"
+                    ? "真実か挑戦か – キッズ＆ファミリー"
                     : "Truth or Dare – Kids & Family";
             } else if (hallMode) {
                 document.title = currentLang === "de"
                     ? "Wahrheit oder Pflicht – Halloween-Special 🎃👻"
                     : currentLang === "nl"
                     ? "Waarheid of Opdracht – Halloween-special 🎃👻"
+                    : currentLang === "ja"
+                    ? "真実か挑戦か – ハロウィンスペシャル 🎃👻"
                     : "Truth or Dare – Halloween Special 🎃👻";
             } else if (valMode) {
                 document.title = currentLang === "de"
                     ? "Wahrheit oder Pflicht – Valentinstag-Special 💘🌹"
                     : currentLang === "nl"
                     ? "Waarheid of Opdracht – Valentijnsdag-special 💘🌹"
+                    : currentLang === "ja"
+                    ? "真実か挑戦か – バレンタインスペシャル 💘🌹"
                     : "Truth or Dare – Valentine's Special 💘🌹";
             } else if (partyWildMode) {
                 document.title = currentLang === "de"
                     ? "Wahrheit oder Pflicht – Party-Extrem 18+ 🔥🥂"
                     : currentLang === "nl"
                     ? "Waarheid of Opdracht – Party-Extrem 18+ 🔥🥂"
+                    : currentLang === "ja"
+                    ? "真実か挑戦か – パーティー・エクストリーム 18+ 🔥🥂"
                     : "Truth or Dare – Party Extreme 18+ 🔥🥂";
             } else if (silvAdult) {
                 document.title = currentLang === "de"
                     ? "Wahrheit oder Pflicht – Silvester-Special 18+ 🎆🥂"
                     : currentLang === "nl"
                     ? "Waarheid of Opdracht – Oud & Nieuw-special 18+ 🎆🥂"
+                    : currentLang === "ja"
+                    ? "真実か挑戦か – 大晦日スペシャル 18+ 🎆🥂"
                     : "Truth or Dare – New Year's Special 18+ 🎆🥂";
             } else if (xmasAdult) {
                 document.title = currentLang === "de"
                     ? "Wahrheit oder Pflicht – Weihnachtsspecial 18+ 🎄❤️"
                     : currentLang === "nl"
                     ? "Waarheid of Opdracht – Kerstspecial 18+ 🎄❤️"
+                    : currentLang === "ja"
+                    ? "真実か挑戦か – クリスマススペシャル 18+ 🎄❤️"
                     : "Truth or Dare – Christmas Special 18+ 🎄❤️";
             } else {
                 document.title = currentLang === "de"
                     ? "Wahrheit oder Pflicht Partyspiel 🍻🚻"
                     : currentLang === "nl"
                     ? "Waarheid of Opdracht Partyspel 🍻🚻"
+                    : currentLang === "ja"
+                    ? "真実か挑戦か パーティーゲーム 🍻🚻"
                     : "Truth or Dare Party Game 🍻🚻";
             }
             try { applyChristmasSeasonTexts(); } catch (_) {}
@@ -19439,10 +19587,10 @@ function openAdminApplyModal() {
                         if (!hasUnvoted) {
                             const isSelfTarget = canControlPlayer(data.currentSharedResult.targetPlayer);
                             ntb.innerText = isSelfTarget
-                                ? (currentLang === 'de' ? "✅ Erledigt (Warte auf Mitspieler…)" : currentLang === 'nl' ? "✅ Klaar (Wachten op spelers…)" : "✅ Done (Waiting for players…)")
-                                : (currentLang === 'de' ? "✅ Bestätigt" : currentLang === 'nl' ? "✅ Bevestigd" : "✅ Confirmed");
+                                ? (currentLang === 'de' ? "✅ Erledigt (Warte auf Mitspieler…)" : currentLang === 'nl' ? "✅ Klaar (Wachten op spelers…)" : currentLang === 'ja' ? "✅ 完了（他プレイヤー待ち…）" : "✅ Done (Waiting for players…)")
+                                : (currentLang === 'de' ? "✅ Bestätigt" : currentLang === 'nl' ? "✅ Bevestigd" : currentLang === 'ja' ? "✅ 確認済み" : "✅ Confirmed");
                         } else {
-                            ntb.innerText = currentLang === 'de' ? "Weiter" : currentLang === 'nl' ? "Volgende" : "Next";
+                            ntb.innerText = currentLang === 'de' ? "Weiter" : currentLang === 'nl' ? "Volgende" : currentLang === 'ja' ? "次へ" : "Next";
                         }
                     }
                 }
@@ -19892,7 +20040,7 @@ function openAdminApplyModal() {
             const code = normalizeLobbyCode(rawCode);
 
             if (!code) {
-                if (!restoring) alert(currentLang === "de" ? "Bitte gib einen Lobby-Code ein." : currentLang === "nl" ? "Voer een lobbycode in." : "Please enter a lobby code.");
+                if (!restoring) alert(currentLang === "de" ? "Bitte gib einen Lobby-Code ein." : currentLang === "nl" ? "Voer een lobbycode in." : currentLang === "ja" ? "ロビーコードを入力してください。" : "Please enter a lobby code.");
                 return;
             }
 
@@ -21045,13 +21193,13 @@ function resetSessionStats() {
                 const accessory = String(p.accessory || "");
                 const isSpec = !!p.isSpectator;
                 if (!isSpec) nonSpectatorCount++;
-                const specText = currentLang === "de" ? "Zuschauer" : currentLang === "nl" ? "Toeschouwer" : "Spectator";
+                const specText = currentLang === "de" ? "Zuschauer" : currentLang === "nl" ? "Toeschouwer" : currentLang === "ja" ? "観戦者" : "Spectator";
                 const specBadge = isSpec ? ` <span style="font-size:10px;color:#b388ff;font-weight:normal;">[${specText}]</span>` : "";
                 let localBadge = "";
                 if (isLocalSeat(p)) {
                     const ownerLabel = p.localOwner
-                        ? (currentLang === "de" ? `Gerät von ${p.localOwner}` : currentLang === "nl" ? `Apparaat van ${p.localOwner}` : `${p.localOwner}'s device`)
-                        : (currentLang === "de" ? "dieses Gerät" : currentLang === "nl" ? "dit apparaat" : "this device");
+                        ? (currentLang === "de" ? `Gerät von ${p.localOwner}` : currentLang === "nl" ? `Apparaat van ${p.localOwner}` : currentLang === "ja" ? `${p.localOwner} の端末` : `${p.localOwner}'s device`)
+                        : (currentLang === "de" ? "dieses Gerät" : currentLang === "nl" ? "dit apparaat" : currentLang === "ja" ? "この端末" : "this device");
                     localBadge = ` <span style="font-size:10px;color:#67e8f9;font-weight:normal;">[${ownerLabel}]</span>`;
                 }
                 let removeBtn = "";
@@ -22033,10 +22181,10 @@ function resetSessionStats() {
             if (canControlPlayer(targetPlayer) && !isSpectator) {
                 document.getElementById("active-task-area").classList.remove("hidden");
                 document.getElementById("task-title-text").innerText = choice === "truth"
-                    ? (currentLang === 'de' ? "💡 WAHRHEIT" : currentLang === 'nl' ? "💡 WAARHEID" : "💡 TRUTH")
-                    : (currentLang === 'de' ? "🔥 PFLICHT" : currentLang === 'nl' ? "🔥 OPDRACHT" : "🔥 DARE");
+                    ? (currentLang === 'de' ? "💡 WAHRHEIT" : currentLang === 'nl' ? "💡 WAARHEID" : currentLang === 'ja' ? "💡 真実" : "💡 TRUTH")
+                    : (currentLang === 'de' ? "🔥 PFLICHT" : currentLang === 'nl' ? "🔥 OPDRACHT" : currentLang === 'ja' ? "🔥 挑戦" : "🔥 DARE");
                 document.getElementById("task-assigner-info").innerText = creator
-                    ? ((currentLang === 'de' ? "Von: " : currentLang === 'nl' ? "Van: " : "From: ") + creator)
+                    ? ((currentLang === 'de' ? "Von: " : currentLang === 'nl' ? "Van: " : currentLang === 'ja' ? "出題者: " : "From: ") + creator)
                     : "";
                 document.getElementById("task-content-desc").innerText = displayTask;
                 
@@ -22071,11 +22219,13 @@ function resetSessionStats() {
                 document.getElementById("active-task-area").classList.add("hidden");
                 document.getElementById("waiting-for-player-box").classList.remove("hidden"); updateMinigameVisibility();
                 const tp = getUserDisplayName({ name: targetPlayer }, targetPlayer);
-                const rolePrefix = isSpectator ? (currentLang === 'de' ? "[Zuschauer] " : currentLang === 'nl' ? "[Toeschouwer] " : "[Spectator] ") : "";
+                const rolePrefix = isSpectator ? (currentLang === 'de' ? "[Zuschauer] " : currentLang === 'nl' ? "[Toeschouwer] " : currentLang === 'ja' ? "[観戦者] " : "[Spectator] ") : "";
                 document.getElementById("waiting-info-text").innerText = currentLang === 'de'
                     ? `${rolePrefix}${tp} führt aus: „${displayTask}“`
                     : currentLang === 'nl'
                     ? `${rolePrefix}${tp} voert uit: „${displayTask}“`
+                    : currentLang === 'ja'
+                    ? `${rolePrefix}${tp} のお題:「${displayTask}」`
                     : `${rolePrefix}${tp}'s task: "${displayTask}"`;
 
                 updateForceJokerUI(targetPlayer);
@@ -22106,7 +22256,7 @@ function resetSessionStats() {
 
             let resultTranslations = null;
             let resultDetectedLang = currentLang;
-            let resultOriginalText = currentLang === 'de' ? `Antwort: "${ans}"` : currentLang === 'nl' ? `Antwoord: "${ans}"` : `Answer: "${ans}"`;
+            let resultOriginalText = currentLang === 'de' ? `Antwort: "${ans}"` : currentLang === 'nl' ? `Antwoord: "${ans}"` : currentLang === 'ja' ? `回答: 「${ans}」` : `Answer: "${ans}"`;
 
             if (isKidsMode() && kidsTranslateEnabled) {
                 if (_kidsTranslateAnswerDraft && _kidsTranslateAnswerDraft.text === ans && _kidsTranslateAnswerDraft.translations) {
@@ -22158,7 +22308,7 @@ function resetSessionStats() {
             const targetPlayerName = getUserDisplayName(currentP);
             const localizedResultText = resolveKidsLocalizedText(
                 resultTranslations,
-                currentLang === 'de' ? `Antwort: "${ans}"` : currentLang === 'nl' ? `Antwoord: "${ans}"` : `Answer: "${ans}"`
+                currentLang === 'de' ? `Antwort: "${ans}"` : currentLang === 'nl' ? `Antwoord: "${ans}"` : currentLang === 'ja' ? `回答: 「${ans}」` : `Answer: "${ans}"`
             );
             const resultData = {
                 type: 'SHOW_RESULT',
@@ -22349,20 +22499,20 @@ function resetSessionStats() {
             if (isSpectator) {
                 if (nextBtn) {
                     nextBtn.disabled = true;
-                    nextBtn.innerText = currentLang === 'de' ? "👁️ [Zuschauer]" : currentLang === 'nl' ? "👁️ [Toeschouwer]" : "👁️ [Spectator]";
+                    nextBtn.innerText = currentLang === 'de' ? "👁️ [Zuschauer]" : currentLang === 'nl' ? "👁️ [Toeschouwer]" : currentLang === 'ja' ? "👁️ [観戦者]" : "👁️ [Spectator]";
                 }
             } else if (!hasControllableUnvoted) {
                 if (nextBtn) {
                     nextBtn.disabled = true;
                     const isSelfTarget = canControlPlayer(targetPlayer);
                     nextBtn.innerText = isSelfTarget
-                        ? (currentLang === 'de' ? "✅ Erledigt (Warte auf Mitspieler…)" : currentLang === 'nl' ? "✅ Klaar (Wachten op spelers…)" : "✅ Done (Waiting for players…)")
-                        : (currentLang === 'de' ? "✅ Bestätigt" : currentLang === 'nl' ? "✅ Bevestigd" : "✅ Confirmed");
+                        ? (currentLang === 'de' ? "✅ Erledigt (Warte auf Mitspieler…)" : currentLang === 'nl' ? "✅ Klaar (Wachten op spelers…)" : currentLang === 'ja' ? "✅ 完了（他プレイヤー待ち…）" : "✅ Done (Waiting for players…)")
+                        : (currentLang === 'de' ? "✅ Bestätigt" : currentLang === 'nl' ? "✅ Bevestigd" : currentLang === 'ja' ? "✅ 確認済み" : "✅ Confirmed");
                 }
             } else {
                 if (nextBtn) {
                     nextBtn.disabled = false;
-                    nextBtn.innerText = currentLang === 'de' ? "Weiter" : currentLang === 'nl' ? "Volgende" : "Next";
+                    nextBtn.innerText = currentLang === 'de' ? "Weiter" : currentLang === 'nl' ? "Volgende" : currentLang === 'ja' ? "次へ" : "Next";
                 }
             }
 
@@ -22426,10 +22576,10 @@ function resetSessionStats() {
                     if (!hasUnvoted) {
                         const isSelfTarget = currentSharedResult && canControlPlayer(currentSharedResult.targetPlayer);
                         nb.innerText = isSelfTarget
-                            ? (currentLang === 'de' ? "✅ Erledigt (Warte auf Mitspieler…)" : currentLang === 'nl' ? "✅ Klaar (Wachten op spelers…)" : "✅ Done (Waiting for players…)")
-                            : (currentLang === 'de' ? "✅ Bestätigt" : currentLang === 'nl' ? "✅ Bevestigd" : "✅ Confirmed");
+                            ? (currentLang === 'de' ? "✅ Erledigt (Warte auf Mitspieler…)" : currentLang === 'nl' ? "✅ Klaar (Wachten op spelers…)" : currentLang === 'ja' ? "✅ 完了（他プレイヤー待ち…）" : "✅ Done (Waiting for players…)")
+                            : (currentLang === 'de' ? "✅ Bestätigt" : currentLang === 'nl' ? "✅ Bevestigd" : currentLang === 'ja' ? "✅ 確認済み" : "✅ Confirmed");
                     } else {
-                        nb.innerText = currentLang === 'de' ? "Weiter" : currentLang === 'nl' ? "Volgende" : "Next";
+                        nb.innerText = currentLang === 'de' ? "Weiter" : currentLang === 'nl' ? "Volgende" : currentLang === 'ja' ? "次へ" : "Next";
                     }
                 }
             }
@@ -22479,7 +22629,7 @@ function resetSessionStats() {
             const nextBtn = document.getElementById("next-turn-btn");
             if (nextBtn) {
                 nextBtn.disabled = false;
-                nextBtn.innerText = currentLang === 'de' ? "Weiter" : currentLang === 'nl' ? "Volgende" : "Next";
+                nextBtn.innerText = currentLang === 'de' ? "Weiter" : currentLang === 'nl' ? "Volgende" : currentLang === 'ja' ? "次へ" : "Next";
             }
             const selectBtn = document.getElementById("ui-select-btn");
             if (selectBtn) { selectBtn.disabled = false; selectBtn.style.opacity = ""; selectBtn.style.pointerEvents = ""; }
@@ -23531,21 +23681,21 @@ function resetSessionStats() {
                 return {
                     cls: "chat-msg-status chat-status-pending",
                     icon: "⏳",
-                    title: currentLang === "de" ? "Wird gesendet…" : currentLang === "nl" ? "Verzenden…" : "Sending…"
+                    title: currentLang === "de" ? "Wird gesendet…" : currentLang === "nl" ? "Verzenden…" : currentLang === "ja" ? "送信中…" : "Sending…"
                 };
             }
             if (status === "sent") {
                 return {
                     cls: "chat-msg-status chat-status-sent",
                     icon: "✓",
-                    title: currentLang === "de" ? "Gesendet" : currentLang === "nl" ? "Verzonden" : "Sent"
+                    title: currentLang === "de" ? "Gesendet" : currentLang === "nl" ? "Verzonden" : currentLang === "ja" ? "送信済み" : "Sent"
                 };
             }
             if (status === "failed") {
                 return {
                     cls: "chat-msg-status chat-status-failed",
                     icon: "⚠️",
-                    title: currentLang === "de" ? "Nicht zugestellt (Verbindung prüfen)" : currentLang === "nl" ? "Niet bezorgd (controleer verbinding)" : "Not delivered (check connection)"
+                    title: currentLang === "de" ? "Nicht zugestellt (Verbindung prüfen)" : currentLang === "nl" ? "Niet bezorgd (controleer verbinding)" : currentLang === "ja" ? "送信失敗（接続を確認してください）" : "Not delivered (check connection)"
                 };
             }
             return null;
@@ -23764,8 +23914,8 @@ function resetSessionStats() {
         function renderStickerPicker(scope) {
             const picker = document.getElementById(scope + "-sticker-picker");
             if (!picker || !Array.isArray(window.WOP_STICKERS)) return;
-            const titleText = currentLang === "de" ? "Sticker senden" : (currentLang === "nl" ? "Sticker sturen" : "Send sticker");
-            const closeLabel = currentLang === "de" ? "Schließen" : (currentLang === "nl" ? "Sluiten" : "Close");
+            const titleText = currentLang === "de" ? "Sticker senden" : (currentLang === "nl" ? "Sticker sturen" : (currentLang === "ja" ? "スタンプ送信" : "Send sticker"));
+            const closeLabel = currentLang === "de" ? "Schließen" : (currentLang === "nl" ? "Sluiten" : (currentLang === "ja" ? "閉じる" : "Close"));
             picker.innerHTML = "";
             const head = document.createElement("div");
             head.className = "wop-sticker-picker-head";
@@ -23999,7 +24149,7 @@ function resetSessionStats() {
             const y = Number(parts[0]);
             const m = Number(parts[1]);
             if (!y || !m) return String(periodKey);
-            const locale = lang === "nl" ? "nl-NL" : lang === "en" ? "en-US" : "de-DE";
+            const locale = lang === "nl" ? "nl-NL" : lang === "en" ? "en-US" : lang === "ja" ? "ja-JP" : "de-DE";
             try {
                 const d = new Date(Date.UTC(y, m - 1, 15));
                 return new Intl.DateTimeFormat(locale, {
@@ -24129,7 +24279,7 @@ function resetSessionStats() {
             if (!myEmail) return;
             const totalsGrid = document.getElementById("recap-totals-grid");
             const avgGrid = document.getElementById("recap-averages-grid");
-            const loadingText = currentLang === "de" ? "Lade…" : currentLang === "nl" ? "Laden…" : "Loading…";
+            const loadingText = currentLang === "de" ? "Lade…" : currentLang === "nl" ? "Laden…" : currentLang === "ja" ? "読み込み中…" : "Loading…";
             if (totalsGrid) totalsGrid.innerHTML = `<div class="stat-card" style="grid-column:1/-1;"><span class="stat-value" style="font-size:13px;">${escapeHtml(loadingText)}</span></div>`;
             if (avgGrid) avgGrid.innerHTML = "";
             try {
@@ -24140,7 +24290,7 @@ function resetSessionStats() {
                 renderRecapData(data);
             } catch (e) {
                 console.warn("loadAndRenderRecap", e);
-                const errText = currentLang === "nl" ? "Laden mislukt" : currentLang === "en" ? "Failed to load" : "Fehler beim Laden";
+                const errText = currentLang === "nl" ? "Laden mislukt" : currentLang === "ja" ? "読み込みに失敗しました" : currentLang === "en" ? "Failed to load" : "Fehler beim Laden";
                 if (totalsGrid) totalsGrid.innerHTML = `<div class="stat-card" style="grid-column:1/-1;"><span class="stat-value" style="font-size:13px;color:#f87171;">${escapeHtml(errText)}</span></div>`;
             }
         }
@@ -24273,7 +24423,7 @@ function resetSessionStats() {
         }
 
         function applyProfileYearlyAvgLabels() {
-            const lang = currentLang === "nl" ? "nl" : currentLang === "en" ? "en" : "de";
+            const lang = currentLang === "nl" ? "nl" : currentLang === "en" ? "en" : currentLang === "ja" ? "ja" : "de";
             const map = {
                 de: {
                     menuStats: "Statistiken",
@@ -24304,6 +24454,16 @@ function resetSessionStats() {
                     btnCommunity: "Community",
                     recapAvgHead: "📈 Jouw gemiddelde in deze periode",
                     backSimple: "← Terug"
+                },
+                ja: {
+                    menuStats: "統計",
+                    menuRanks: "月間ランク",
+                    menuAvg: "平均値",
+                    btnMonth: "月間ふりかえり",
+                    btnYear: "年間ふりかえり",
+                    btnCommunity: "コミュニティ",
+                    recapAvgHead: "📈 この期間のあなたの平均",
+                    backSimple: "← 戻る"
                 }
             }[lang];
 
@@ -24336,8 +24496,8 @@ function resetSessionStats() {
             const subEl = document.getElementById("inline-recap-sub");
             if (eyebrowEl) {
                 eyebrowEl.textContent = type === "year"
-                    ? (t.recapEyebrowYear || (currentLang === "nl" ? "Jaaroverzicht" : currentLang === "en" ? "Yearly Recap" : "Jahresrückblick"))
-                    : (t.recapEyebrowMonth || (currentLang === "nl" ? "Maandoverzicht" : currentLang === "en" ? "Monthly Recap" : "Monatsrückblick"));
+                    ? (t.recapEyebrowYear || (currentLang === "nl" ? "Jaaroverzicht" : currentLang === "ja" ? "年間ふりかえり" : currentLang === "en" ? "Yearly Recap" : "Jahresrückblick"))
+                    : (t.recapEyebrowMonth || (currentLang === "nl" ? "Maandoverzicht" : currentLang === "ja" ? "月間ふりかえり" : currentLang === "en" ? "Monthly Recap" : "Monatsrückblick"));
             }
             if (titleEl) {
                 titleEl.textContent = formatRecapPeriodLabel(type, data.periodKey, currentLang);
@@ -24348,11 +24508,13 @@ function resetSessionStats() {
                         ? "Lokale Übersicht (Offline-/Gastmodus)"
                         : currentLang === "nl"
                         ? "Lokaal overzicht (offline-/gastmodus)"
+                        : currentLang === "ja"
+                        ? "ローカル概要（オフライン／ゲストモード）"
                         : "Local overview (offline / guest mode)";
                 } else {
                     subEl.textContent = data.isCurrentPeriod
-                        ? (t.recapSubCurrent || (currentLang === "nl" ? "Huidige periode – wordt live bijgehouden." : currentLang === "en" ? "Current period – tracked live." : "Aktueller Zeitraum – wird live mitgezählt."))
-                        : (t.recapSubClosed || (currentLang === "nl" ? "Afgesloten periode." : currentLang === "en" ? "Completed period." : "Abgeschlossener Zeitraum."));
+                        ? (t.recapSubCurrent || (currentLang === "nl" ? "Huidige periode – wordt live bijgehouden." : currentLang === "ja" ? "現在の期間（リアルタイム集計中）。" : currentLang === "en" ? "Current period – tracked live." : "Aktueller Zeitraum – wird live mitgezählt."))
+                        : (t.recapSubClosed || (currentLang === "nl" ? "Afgesloten periode." : currentLang === "ja" ? "終了した期間。" : currentLang === "en" ? "Completed period." : "Abgeschlossener Zeitraum."));
                 }
             }
 
@@ -24426,6 +24588,8 @@ function resetSessionStats() {
                     && (totals.playSeconds || 0) === 0;
                 emptyHint.textContent = t.recapEmptyHint || (currentLang === "nl"
                     ? "Voor deze periode zijn nog geen spelactiviteiten geregistreerd."
+                    : currentLang === "ja"
+                    ? "この期間のプレイ記録はまだありません。"
                     : currentLang === "en"
                     ? "No game activity recorded for this period yet."
                     : "Für diesen Zeitraum liegen noch keine aufgezeichneten Spielaktivitäten vor.");
@@ -24451,7 +24615,7 @@ function resetSessionStats() {
             const avgGrid = document.getElementById("inline-recap-averages-grid");
             const emptyHint = document.getElementById("inline-recap-empty-hint");
             const splitWrap = document.getElementById("inline-recap-split-wrap");
-            const loadingText = currentLang === "de" ? "Lade…" : currentLang === "nl" ? "Laden…" : "Loading…";
+            const loadingText = currentLang === "de" ? "Lade…" : currentLang === "nl" ? "Laden…" : currentLang === "ja" ? "読み込み中…" : "Loading…";
             if (totalsGrid) totalsGrid.innerHTML = `<div class="stat-card" style="grid-column:1/-1;"><span class="stat-value" style="font-size:13px;">${escapeHtml(loadingText)}</span></div>`;
             if (avgGrid) avgGrid.innerHTML = "";
             if (emptyHint) emptyHint.classList.add("hidden");
@@ -24473,7 +24637,7 @@ function resetSessionStats() {
                     renderInlineProfileRecap(cached.data);
                     return;
                 }
-                const errText = currentLang === "nl" ? "Laden mislukt" : currentLang === "en" ? "Failed to load" : "Fehler beim Laden";
+                const errText = currentLang === "nl" ? "Laden mislukt" : currentLang === "ja" ? "読み込みに失敗しました" : currentLang === "en" ? "Failed to load" : "Fehler beim Laden";
                 if (totalsGrid) totalsGrid.innerHTML = `<div class="stat-card" style="grid-column:1/-1;"><span class="stat-value" style="font-size:13px;color:#f87171;">${escapeHtml(errText)}</span></div>`;
             }
         }

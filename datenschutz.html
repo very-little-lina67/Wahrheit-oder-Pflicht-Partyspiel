@@ -236,6 +236,7 @@
                 <button type="button" id="btn-de" class="active" onclick="setLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
                 <button type="button" id="btn-nl" onclick="setLang('nl')">🇳🇱 Netherlands</button>
+                <button type="button" id="btn-ja" onclick="setLang('ja')">🇯🇵 Japanese</button>
             </div>
             <p id="policy-version-line">Version 1.1 · Zuletzt geändert am 16.12.2026</p>
         </header>
@@ -352,7 +353,7 @@
                                 <td><code>lang</code>, <code>wop_lang</code>, <code>wop_legal_lang</code>, <code>wop_rules_lang</code>, <code>wop_changelog_lang</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-ess">Technisch notwendig</span></td>
-                                <td>Merkt sich deine gewählte Anzeigesprache (DE / EN / NL) über App und Rechtstexte hinweg.</td>
+                                <td>Merkt sich deine gewählte Anzeigesprache (DE / EN / NL / JA) über App und Rechtstexte hinweg.</td>
                                 <td>Dauerhaft (lokal)</td>
                             </tr>
                             <tr>
@@ -598,7 +599,7 @@
                                 <td><code>lang</code>, <code>wop_lang</code>, <code>wop_legal_lang</code>, <code>wop_rules_lang</code>, <code>wop_changelog_lang</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-ess">Strictly necessary</span></td>
-                                <td>Remembers your chosen display language (DE / EN / NL) across the app and legal pages.</td>
+                                <td>Remembers your chosen display language (DE / EN / NL / JA) across the app and legal pages.</td>
                                 <td>Persistent (local)</td>
                             </tr>
                             <tr>
@@ -820,7 +821,7 @@
                                 <td><code>lang</code>, <code>wop_lang</code>, <code>wop_legal_lang</code>, <code>wop_rules_lang</code>, <code>wop_changelog_lang</code></td>
                                 <td>LocalStorage</td>
                                 <td><span class="badge-ess">Technisch noodzakelijk</span></td>
-                                <td>Onthoudt je gekozen taal (DE / EN / NL) in de app en juridische pagina’s.</td>
+                                <td>Onthoudt je gekozen taal (DE / EN / NL / JA) in de app en juridische pagina’s.</td>
                                 <td>Permanent (lokaal)</td>
                             </tr>
                             <tr>
@@ -952,8 +953,9 @@
             const bDe = document.getElementById('btn-de');
             const bEn = document.getElementById('btn-en');
             const bNl = document.getElementById('btn-nl');
+            const bJa = document.getElementById('btn-ja');
             [de, en, nl].forEach(function (el) { if (el) el.classList.remove('visible'); });
-            [bDe, bEn, bNl].forEach(function (el) { if (el) el.classList.remove('active'); });
+            [bDe, bEn, bNl, bJa].forEach(function (el) { if (el) el.classList.remove('active'); });
             if (lang === 'en') {
                 if (en) en.classList.add('visible');
                 if (bEn) bEn.classList.add('active');
@@ -962,6 +964,10 @@
                 if (nl) nl.classList.add('visible');
                 if (bNl) bNl.classList.add('active');
                 document.documentElement.lang = 'nl';
+            } else if (lang === 'ja') {
+                if (en) en.classList.add('visible');
+                if (bJa) bJa.classList.add('active');
+                document.documentElement.lang = 'ja';
             } else {
                 if (de) de.classList.add('visible');
                 if (bDe) bDe.classList.add('active');
@@ -972,6 +978,8 @@
                     ? 'Version 1.1 · Last updated December 16, 2026'
                     : lang === 'nl'
                     ? 'Versie 1.1 · Laatst gewijzigd op 16 december 2026'
+                    : lang === 'ja'
+                    ? 'バージョン 1.1 · 最終更新 2026年12月16日（法的基準は英語版・ドイツ語版）'
                     : 'Version 1.1 · Zuletzt geändert am 16.12.2026';
             }
             try { localStorage.setItem('wop_legal_lang', lang); } catch (e) {}
@@ -982,7 +990,7 @@
             try {
                 pref = localStorage.getItem('wop_legal_lang') || localStorage.getItem('wop_lang') || localStorage.getItem('lang') || 'de';
             } catch (e) {}
-            setLang(pref === 'en' || pref === 'nl' ? pref : 'de');
+            setLang(pref === 'en' || pref === 'nl' || pref === 'ja' ? pref : 'de');
         })();
     </script>
 </body>

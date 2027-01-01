@@ -1,6 +1,32 @@
 # Changelog: Truth or Dare
 
 
+## [2.1.59] - 2027-01-01
+
+### Improvements & Fixes
+- **Translation & copy fixes across DE, EN, NL & JA (`js/lang-ja.js`, `js/app.js`, `index.html`, `regelwerk.html`, `datenschutz.html`, `server.js`):** Polished wording, refined Japanese translations, fixed Dutch typo (`iemand wilt` → `iemand wil`), updated wheel & live-translator descriptions, and kept **`🇯🇵 Japanese`** consistent across every language selector.
+- **Completed Japanese fallback texts (`js/app.js`, `index.html`):** Added missing `ja` strings for start-screen live stats & tooltips, the `Cookie設定` footer link, leaderboards, online players, friends & search, badges, monthly/yearly recaps, email verification, birthday/Christmas Eve prompts, rating questions, emotes, theme unlock, notifications, chat/stickers, and Kids waiting/translator messages.
+- **Language-switch cleanup (`js/app.js`):** Removed 5 unused `getElementById` lookups in `changeLanguage()` (`ui-badges-head`, `ui-mini-title`, `ui-mini-desc`, `ui-btn-players`, `ui-btn-players-label`).
+
+### Misc
+- Version **2.1.59** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.59`; SW **`wop-party-v138`**.
+
+---
+
+
+## [2.1.58] - 2026-12-31
+
+### New Features
+- **Japanese (`ja` · 🇯🇵 Japanese) as 4th app language (`js/lang-ja.js`, `js/app.js`, `index.html`):** Added complete natural Japanese translations for UI, auth, profile, shop, settings, all wheels, and safe kid-friendly Kids modes (with automatic EN fallback ensuring zero missing keys).
+- **Kids Live Translator & Voice/TTS (`lib/kids-translate.mjs`, `index.html`, `js/app.js`):** Live translation, speech recognition (`ja-JP`), and text-to-speech now support Japanese alongside DE, EN, and NL.
+- **Sub-pages, Cookie Consent & Email (`js/cookie-consent.js`, `changelog.html`, `durchschnitt.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `server.js`):** Added Japanese toggle (`🇯🇵 Japanese`), `ja-JP` formatting, `docs/CHANGELOG.ja.md`, and Japanese password reset email copy.
+
+### Misc
+- Version **2.1.58** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.58`; SW **`wop-party-v137`**.
+
+---
+
+
 ## [2.1.57] - 2026-12-31
 
 ### Improvements & Fixes

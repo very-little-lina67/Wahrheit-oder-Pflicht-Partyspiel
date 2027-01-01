@@ -142,11 +142,12 @@
         <header>
             <h1 id="page-title">Changelog</h1>
             <p id="page-subtitle">Alle wesentlichen Änderungen am Projekt</p>
-            <span class="version-badge" id="version-badge">Aktuell: v2.1.57</span>
+            <span class="version-badge" id="version-badge">Aktuell: v2.1.59</span>
             <div class="lang-switch">
                 <button type="button" id="btn-de" class="active" onclick="setChangelogLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setChangelogLang('en')">🇬🇧 English</button>
                 <button type="button" id="btn-nl" onclick="setChangelogLang('nl')">🇳🇱 Netherlands</button>
+                <button type="button" id="btn-ja" onclick="setChangelogLang('ja')">🇯🇵 Japanese</button>
             </div>
         </header>
 
@@ -169,20 +170,20 @@
         </footer>
     </div>
 
-    <script src="js/cookie-consent.js?v=2.1.57"></script>
+    <script src="js/cookie-consent.js?v=2.1.59"></script>
 
     <script>
     (function () {
         var container = document.getElementById("changelog-content");
         var currentLang = "de";
-        var cachedMd = { de: null, en: null, nl: null };
+        var cachedMd = { de: null, en: null, nl: null, ja: null };
 
         var i18n = {
             de: {
                 title: "Changelog",
                 docTitle: "Changelog – Wahrheit oder Pflicht Partyspiel",
                 subtitle: "Alle wesentlichen Änderungen am Projekt",
-                badge: "Aktuell: v2.1.57",
+                badge: "Aktuell: v2.1.59",
                 back: "← Zurück zum Spiel",
                 loading: "Changelog wird geladen …",
                 game: "Spiel",
@@ -197,7 +198,7 @@
                 title: "Changelog",
                 docTitle: "Changelog – Truth or Dare Party Game",
                 subtitle: "All notable changes to this project",
-                badge: "Current: v2.1.57",
+                badge: "Current: v2.1.59",
                 back: "← Back to game",
                 loading: "Loading changelog …",
                 game: "Game",
@@ -212,7 +213,7 @@
                 title: "Changelog",
                 docTitle: "Changelog – Waarheid of Opdracht Partyspel",
                 subtitle: "Alle belangrijke wijzigingen aan dit project",
-                badge: "Actueel: v2.1.57",
+                badge: "Actueel: v2.1.59",
                 back: "← Terug naar het spel",
                 loading: "Changelog wordt geladen …",
                 game: "Spel",
@@ -222,6 +223,21 @@
                 averages: "Gemiddelden",
                 fallbackTitle: "Volledige changelog kon niet worden geladen.",
                 fallbackHint: "Controleer docs/CHANGELOG.nl.md."
+            },
+            ja: {
+                title: "更新履歴",
+                docTitle: "更新履歴 – 真実か挑戦か パーティーゲーム",
+                subtitle: "このプロジェクトの主な変更点",
+                badge: "最新: v2.1.59",
+                back: "← ゲームに戻る",
+                loading: "更新履歴を読み込み中…",
+                game: "ゲーム",
+                rules: "ルール",
+                imprint: "運営情報",
+                privacy: "プライバシー",
+                averages: "平均統計",
+                fallbackTitle: "更新履歴を読み込めませんでした。",
+                fallbackHint: "docs/CHANGELOG.ja.md をご確認ください。"
             }
         };
 
@@ -251,6 +267,8 @@
             document.getElementById("btn-en").classList.toggle("active", lang === "en");
             var btnNl = document.getElementById("btn-nl");
             if (btnNl) btnNl.classList.toggle("active", lang === "nl");
+            var btnJa = document.getElementById("btn-ja");
+            if (btnJa) btnJa.classList.toggle("active", lang === "ja");
         }
 
         function formatInline(s) {
@@ -392,6 +410,9 @@
             if (lang === "nl") {
                 return ["docs/CHANGELOG.nl.md", "CHANGELOG.nl.md", "docs/CHANGELOG.md", "CHANGELOG.md"];
             }
+            if (lang === "ja") {
+                return ["docs/CHANGELOG.ja.md", "CHANGELOG.ja.md", "docs/CHANGELOG.en.md", "docs/CHANGELOG.md"];
+            }
             return ["docs/CHANGELOG.md", "CHANGELOG.md"];
         }
 
@@ -427,7 +448,7 @@
         }
 
         window.setChangelogLang = function (lang) {
-            if (lang === "en" || lang === "nl") currentLang = lang;
+            if (lang === "en" || lang === "nl" || lang === "ja") currentLang = lang;
             else currentLang = "de";
             try { localStorage.setItem("wop_changelog_lang", currentLang); } catch (e) {}
             try { if (window.wopCookieConsent) window.wopCookieConsent.updateLang(currentLang); } catch (e) {}
@@ -440,20 +461,21 @@
         if (!pref) {
             try {
                 var appLang = localStorage.getItem("wop_lang") || localStorage.getItem("lang");
-                if (appLang === "en" || appLang === "nl") pref = appLang;
+                if (appLang === "en" || appLang === "nl" || appLang === "ja") pref = appLang;
             } catch (e2) {}
         }
         if (!pref && typeof navigator !== "undefined" && navigator.language) {
             var nav = navigator.language.toLowerCase();
-            if (nav.indexOf("en") === 0) pref = "en";
+            if (nav.indexOf("ja") === 0) pref = "ja";
+            else if (nav.indexOf("en") === 0) pref = "en";
             else if (nav.indexOf("nl") === 0) pref = "nl";
         }
-        if (pref === "en" || pref === "nl") currentLang = pref;
+        if (pref === "en" || pref === "nl" || pref === "ja") currentLang = pref;
         else currentLang = "de";
         applyChrome(currentLang);
         loadLang(currentLang);
         setTimeout(function () {
-            ["de", "en", "nl"].forEach(function (l) {
+            ["de", "en", "nl", "ja"].forEach(function (l) {
                 if (l !== currentLang) loadLang(l);
             });
         }, 300);

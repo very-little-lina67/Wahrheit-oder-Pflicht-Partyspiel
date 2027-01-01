@@ -5,6 +5,32 @@ Alle belangrijke wijzigingen aan dit project worden in dit bestand vastgelegd.
 ---
 
 
+## [2.1.59] - 2027-01-01
+
+### Verbeteringen & Fixes
+- **Vertaal- & tekstfixes in DE, EN, NL en JA (`js/lang-ja.js`, `js/app.js`, `index.html`, `regelwerk.html`, `datenschutz.html`, `server.js`):** Formuleringen verfijnd, Japanse vertalingen verbeterd, Nederlandse typefout opgelost (`iemand wilt` → `iemand wil`), beschrijvingen van het rad en de live-vertaler bijgewerkt en **`🇯🇵 Japanese`** overal consequent in de taalkeuze gezet.
+- **Japanse fallbackteksten aangevuld (`js/app.js`, `index.html`):** Ontbrekende `ja`-vertalingen toegevoegd voor live-statistieken & tooltips op het startscherm, de footerlink `Cookie設定`, ranglijsten, online spelers, vrienden & zoeken, badges, maand-/jaaroverzichten, e-mailbevestiging, verjaardag-/kerstavondmeldingen, beoordelingsvragen, emotes, thema-ontgrendeling, meldingen, chat/stickers en Kids wacht-/vertalermeldingen.
+- **Opschoning bij taalwissel (`js/app.js`):** 5 ongebruikte `getElementById`-aanroepen in `changeLanguage()` verwijderd (`ui-badges-head`, `ui-mini-title`, `ui-mini-desc`, `ui-btn-players`, `ui-btn-players-label`).
+
+### Overig
+- Versie **2.1.59** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.59`; SW **`wop-party-v138`**.
+
+---
+
+
+## [2.1.58] - 2026-12-31
+
+### Nieuwe functies
+- **Japans (`ja` · 🇯🇵 Japanese) als 4e app-taal (`js/lang-ja.js`, `js/app.js`, `index.html`):** Volledige Japanse vertaling voor UI, profiel, shop, instellingen, alle wielen en kindvriendelijke Kids-modi (met automatische EN-fallback voor 100% dekking).
+- **Kids Live-vertaler & Spraak/TTS (`lib/kids-translate.mjs`, `index.html`, `js/app.js`):** Live vertaling, spraakherkenning (`ja-JP`) en voorlezen ondersteunen nu ook Japans naast DE, EN en NL.
+- **Subpagina’s, Cookie-consent & E-mail (`js/cookie-consent.js`, `changelog.html`, `durchschnitt.html`, `regelwerk.html`, `impressum.html`, `datenschutz.html`, `server.js`):** Japanse taalknop (`🇯🇵 Japanese`), `ja-JP`-opmaak, `docs/CHANGELOG.ja.md` en Japanse wachtwoordreset-e-mail toegevoegd.
+
+### Overig
+- Versie **2.1.58** (`package.json`, `server.js`, `index.html`, `changelog.html`, `docs/CHANGELOG*.md`); `?v=2.1.58`; SW **`wop-party-v137`**.
+
+---
+
+
 ## [2.1.57] - 2026-12-31
 
 ### Verbeteringen & Fixes

@@ -134,6 +134,7 @@
                 <button type="button" id="btn-de" class="active" onclick="setLang('de')">🇩🇪 Deutsch</button>
                 <button type="button" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
                 <button type="button" id="btn-nl" onclick="setLang('nl')">🇳🇱 Netherlands</button>
+                <button type="button" id="btn-ja" onclick="setLang('ja')">🇯🇵 Japanese</button>
             </div>
         </header>
 
@@ -330,8 +331,9 @@
             const bDe = document.getElementById('btn-de');
             const bEn = document.getElementById('btn-en');
             const bNl = document.getElementById('btn-nl');
+            const bJa = document.getElementById('btn-ja');
             [de, en, nl].forEach(function (el) { if (el) el.classList.remove('visible'); });
-            [bDe, bEn, bNl].forEach(function (el) { if (el) el.classList.remove('active'); });
+            [bDe, bEn, bNl, bJa].forEach(function (el) { if (el) el.classList.remove('active'); });
             if (lang === 'en') {
                 if (en) en.classList.add('visible');
                 if (bEn) bEn.classList.add('active');
@@ -340,6 +342,10 @@
                 if (nl) nl.classList.add('visible');
                 if (bNl) bNl.classList.add('active');
                 document.documentElement.lang = 'nl';
+            } else if (lang === 'ja') {
+                if (en) en.classList.add('visible');
+                if (bJa) bJa.classList.add('active');
+                document.documentElement.lang = 'ja';
             } else {
                 if (de) de.classList.add('visible');
                 if (bDe) bDe.classList.add('active');
@@ -353,7 +359,7 @@
             try {
                 pref = localStorage.getItem('wop_legal_lang') || localStorage.getItem('wop_lang') || localStorage.getItem('lang') || 'de';
             } catch (e) {}
-            setLang(pref === 'en' || pref === 'nl' ? pref : 'de');
+            setLang(pref === 'en' || pref === 'nl' || pref === 'ja' ? pref : 'de');
         })();
     </script>
 </body>

@@ -491,9 +491,9 @@ async function sendVerificationEmail(toEmail, code) {
     return sendAppEmail({ toEmail, subject, text, html, logTag: '[VERIFY]' });
 }
 
-/** Passwort-Reset-Code per E-Mail senden (DE / EN / NL) – Code niemals an Client zurückgeben */
+/** Passwort-Reset-Code per E-Mail senden (DE / EN / NL / JA) – Code niemals an Client zurückgeben */
 async function sendPasswordResetEmail(toEmail, code, lang = 'de') {
-    const l = (lang === 'en' || lang === 'nl') ? lang : 'de';
+    const l = (lang === 'en' || lang === 'nl' || lang === 'ja') ? lang : 'de';
     const copy = {
         de: {
             subject: 'Passwort zurücksetzen – Wahrheit oder Pflicht',
@@ -518,6 +518,14 @@ async function sendPasswordResetEmail(toEmail, code, lang = 'de') {
             textIntro: 'Je resetcode voor Waarheid of Opdracht is:',
             valid: 'Deze code is 15 minuten geldig.',
             ignore: 'Als je geen nieuw wachtwoord hebt aangevraagd, kun je deze e-mail negeren.'
+        },
+        ja: {
+            subject: 'パスワードリセット – 真実か挑戦か',
+            heading: 'パスワードをリセット',
+            intro: '<strong>真実か挑戦か</strong>のパスワードリセットコードのリクエストを受け付けました:',
+            textIntro: '真実か挑戦かのパスワードリセットコード:',
+            valid: 'このコードの有効期限は15分です。',
+            ignore: '心当たりがない場合は、このメールを無視してください。'
         }
     }[l];
 
@@ -842,7 +850,8 @@ const PUBLIC_STATIC_FILES = new Set([
     '/favicon-48.png',
     '/docs/CHANGELOG.md',
     '/docs/CHANGELOG.en.md',
-    '/docs/CHANGELOG.nl.md'
+    '/docs/CHANGELOG.nl.md',
+    '/docs/CHANGELOG.ja.md'
 ]);
 const PUBLIC_STATIC_PREFIXES = ['/css/', '/js/'];
 
@@ -1193,7 +1202,7 @@ app.get('/api/health', (req, res) => {
     res.json({
         status: 'ok',
         service: 'wop-backend',
-        version: '2.1.57',
+        version: '2.1.59',
         uptime: process.uptime(),
         activeConnections: socketUsers.size,
         activeLobbies: activeLobbies.size,
@@ -3430,7 +3439,7 @@ app.get('/api/global-averages', async (req, res) => {
 });
 
 // ==============================================================================
-// KINDER- & FAMILIENMODUS: LIVE-ÜBERSETZUNG (DE / EN / NL)
+// KINDER- & FAMILIENMODUS: LIVE-ÜBERSETZUNG (DE / EN / NL / JA)
 // ==============================================================================
 const kidsTranslateRateWindows = new Map();
 const KIDS_TRANSLATE_RATE_MAX = 100;
