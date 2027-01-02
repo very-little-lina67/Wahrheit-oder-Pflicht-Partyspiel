@@ -4202,6 +4202,12 @@ body.wop-modal-scroll-lock {
 
 
 /* Settings modal (eigenes Fenster) */
+#settings-modal.modal-overlay {
+    z-index: 10050 !important;
+}
+#settings-modal.modal-overlay:not(.hidden) {
+    display: flex !important;
+}
 #settings-modal .settings-modal-content {
     max-height: min(90vh, 720px);
     overflow-y: auto;
