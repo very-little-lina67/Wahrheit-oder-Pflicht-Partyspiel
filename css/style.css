@@ -6820,12 +6820,14 @@ body:has(#feedback-modal:not(.hidden)) .container,
 body:has(#admin-apply-modal:not(.hidden)) .container,
 body:has(#rate-game-modal:not(.hidden)) .container,
 body:has(#round-stats-modal:not(.hidden)) .container,
+body:has(#status-settings-modal:not(.hidden)) .container,
 body:has(#admin-modal:not(.hidden)) .app-bottom-nav,
 body:has(#leaderboard-modal:not(.hidden)) .app-bottom-nav,
 body:has(#feedback-modal:not(.hidden)) .app-bottom-nav,
 body:has(#admin-apply-modal:not(.hidden)) .app-bottom-nav,
 body:has(#rate-game-modal:not(.hidden)) .app-bottom-nav,
-body:has(#round-stats-modal:not(.hidden)) .app-bottom-nav {
+body:has(#round-stats-modal:not(.hidden)) .app-bottom-nav,
+body:has(#status-settings-modal:not(.hidden)) .app-bottom-nav {
     visibility: hidden !important;
     opacity: 0 !important;
     pointer-events: none !important;
@@ -6836,7 +6838,8 @@ body:has(#leaderboard-modal:not(.hidden)),
 body:has(#feedback-modal:not(.hidden)),
 body:has(#admin-apply-modal:not(.hidden)),
 body:has(#rate-game-modal:not(.hidden)),
-body:has(#round-stats-modal:not(.hidden)) {
+body:has(#round-stats-modal:not(.hidden)),
+body:has(#status-settings-modal:not(.hidden)) {
     overflow: hidden;
 }
 
@@ -6846,18 +6849,21 @@ body:has(#round-stats-modal:not(.hidden)) {
 #admin-apply-modal.modal-overlay,
 #rate-game-modal.modal-overlay,
 #round-stats-modal.modal-overlay,
+#status-settings-modal.modal-overlay,
 body.theme-christmas-default #admin-modal.modal-overlay,
 body.theme-christmas-default #leaderboard-modal.modal-overlay,
 body.theme-christmas-default #feedback-modal.modal-overlay,
 body.theme-christmas-default #admin-apply-modal.modal-overlay,
 body.theme-christmas-default #rate-game-modal.modal-overlay,
 body.theme-christmas-default #round-stats-modal.modal-overlay,
+body.theme-christmas-default #status-settings-modal.modal-overlay,
 body.theme-silvester-default #admin-modal.modal-overlay,
 body.theme-silvester-default #leaderboard-modal.modal-overlay,
 body.theme-silvester-default #feedback-modal.modal-overlay,
 body.theme-silvester-default #admin-apply-modal.modal-overlay,
 body.theme-silvester-default #rate-game-modal.modal-overlay,
-body.theme-silvester-default #round-stats-modal.modal-overlay {
+body.theme-silvester-default #round-stats-modal.modal-overlay,
+body.theme-silvester-default #status-settings-modal.modal-overlay {
     background: transparent !important;
     background-image: none !important;
     -webkit-backdrop-filter: none !important;
@@ -6868,7 +6874,8 @@ body.theme-silvester-default #round-stats-modal.modal-overlay {
 #feedback-modal > .modal-content,
 #admin-apply-modal > .modal-box,
 #rate-game-modal > .modal-content,
-#round-stats-modal > .modal-content {
+#round-stats-modal > .modal-content,
+#status-settings-modal > .modal-content {
     background: rgba(12, 16, 30, 0.44) !important;
     -webkit-backdrop-filter: blur(10px) saturate(122%);
     backdrop-filter: blur(10px) saturate(122%);
